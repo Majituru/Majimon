@@ -1,0 +1,157 @@
+[
+ {
+  "id": "first_steps",
+  "steam_api_name": "ACH_FIRST_STEPS",
+  "condition": "flag:prologue_done"
+ },
+ {
+  "id": "awakening",
+  "steam_api_name": "ACH_AWAKENING",
+  "condition": "node:awakening"
+ },
+ {
+  "id": "first_boss",
+  "steam_api_name": "ACH_FIRST_BOSS",
+  "condition": "boss:10"
+ },
+ {
+  "id": "first_evolve",
+  "steam_api_name": "ACH_FIRST_EVOLVE",
+  "condition": "evolves >= 1"
+ },
+ {
+  "id": "hands_free",
+  "steam_api_name": "ACH_HANDS_FREE",
+  "condition": "node:auto_strike"
+ },
+ {
+  "id": "blitz",
+  "steam_api_name": "ACH_BLITZ",
+  "condition": "best_run_blitz_floors >= 50"
+ },
+ {
+  "id": "halfway_wild",
+  "steam_api_name": "ACH_HALFWAY_WILD",
+  "condition": "boss:50"
+ },
+ {
+  "id": "full_roster",
+  "steam_api_name": "ACH_FULL_ROSTER",
+  "condition": "classes_unlocked >= 9"
+ },
+ {
+  "id": "hearthwood_saved",
+  "steam_api_name": "ACH_HEARTHWOOD_SAVED",
+  "condition": "boss:100"
+ },
+ {
+  "id": "reborn",
+  "steam_api_name": "ACH_REBORN",
+  "condition": "rebirths >= 1"
+ },
+ {
+  "id": "first_fusion",
+  "steam_api_name": "ACH_FIRST_FUSION",
+  "condition": "fusions_made >= 1"
+ },
+ {
+  "id": "fully_evolved",
+  "steam_api_name": "ACH_FULLY_EVOLVED",
+  "condition": "classes_evolved >= 9"
+ },
+ {
+  "id": "deep_roots",
+  "steam_api_name": "ACH_DEEP_ROOTS",
+  "condition": "node_levels >= 100"
+ },
+ {
+  "id": "mythic_draw",
+  "steam_api_name": "ACH_MYTHIC_DRAW",
+  "condition": "mythic_cards >= 1"
+ },
+ {
+  "id": "legion",
+  "steam_api_name": "ACH_LEGION",
+  "condition": "run_class_units >= 100"
+ },
+ {
+  "id": "card_collector",
+  "steam_api_name": "ACH_CARD_COLLECTOR",
+  "condition": "cards_picked >= 100"
+ },
+ {
+  "id": "swift_justice",
+  "steam_api_name": "ACH_SWIFT_JUSTICE",
+  "condition": "boss_kill_seconds <= 10"
+ },
+ {
+  "id": "master_of_elements",
+  "steam_api_name": "ACH_MASTER_OF_ELEMENTS",
+  "condition": "fusion_collection >= 28"
+ },
+ {
+  "id": "tenfold",
+  "steam_api_name": "ACH_TENFOLD",
+  "condition": "rebirths >= 10"
+ },
+ {
+  "id": "rebirth_architect",
+  "steam_api_name": "ACH_REBIRTH_ARCHITECT",
+  "condition": "flag:rb_tree_complete"
+ },
+ {
+  "id": "the_capital",
+  "steam_api_name": "ACH_THE_CAPITAL",
+  "condition": "floor_reached >= 191"
+ },
+ {
+  "id": "chancellor_falls",
+  "steam_api_name": "ACH_CHANCELLOR_FALLS",
+  "condition": "boss:200"
+ },
+ {
+  "id": "crown_of_eternity",
+  "steam_api_name": "ACH_CROWN_OF_ETERNITY",
+  "condition": "flag:crown"
+ },
+ {
+  "id": "tree_of_life",
+  "steam_api_name": "ACH_TREE_OF_LIFE",
+  "condition": "flag:node_tree_complete"
+ },
+ {
+  "id": "beyond_the_crown",
+  "steam_api_name": "ACH_BEYOND_THE_CROWN",
+  "condition": "floor_reached >= 300"
+ },
+ {
+  "id": "half_a_thousand",
+  "steam_api_name": "ACH_HALF_A_THOUSAND",
+  "condition": "floor_reached >= 500"
+ },
+ {
+  "id": "ascendant",
+  "steam_api_name": "ACH_ASCENDANT",
+  "condition": "ascension >= 50"
+ },
+ {
+  "id": "eternal_power",
+  "steam_api_name": "ACH_ETERNAL_POWER",
+  "condition": "eternal_power >= 10"
+ },
+ {
+  "id": "monster_hunter",
+  "steam_api_name": "ACH_MONSTER_HUNTER",
+  "condition": "kills >= 100000"
+ },
+ {
+  "id": "three_quarters",
+  "steam_api_name": "ACH_THREE_QUARTERS",
+  "condition": "floor_reached >= 750"
+ },
+ {
+  "id": "eternity_complete",
+  "steam_api_name": "ACH_ETERNITY_COMPLETE",
+  "condition": "boss:999"
+ }
+]

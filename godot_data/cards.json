@@ -1,0 +1,651 @@
+{
+ "rarities": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
+  "mythic"
+ ],
+ "rarity_weights": {
+  "common": 45,
+  "uncommon": 28,
+  "rare": 15,
+  "epic": 7,
+  "legendary": 4,
+  "mythic": 1
+ },
+ "luck1_delta": {
+  "common": -3,
+  "uncommon": 1,
+  "rare": 2,
+  "epic": 0,
+  "legendary": 0,
+  "mythic": 0
+ },
+ "luck2_delta": {
+  "common": -3,
+  "uncommon": -1.6,
+  "rare": 0.4,
+  "epic": 2.2,
+  "legendary": 1.6,
+  "mythic": 0.4
+ },
+ "mythic_awakening_mult": 2.0,
+ "rarity_colors": {
+  "common": "#B8C0C8",
+  "uncommon": "#5BC46A",
+  "rare": "#4A90E2",
+  "epic": "#A55EEA",
+  "legendary": "#F5A623",
+  "mythic": "#FF4D6D"
+ },
+ "cards": [
+  {
+   "id": "sharpened_focus",
+   "rarity": "common",
+   "name": "Sharpened Focus",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "mouse_dmg_pct",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "iron_will",
+   "rarity": "common",
+   "name": "Iron Will",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "hero_hp_pct",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "stone_skin",
+   "rarity": "common",
+   "name": "Stone Skin",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "armor_pts",
+     0.04
+    ]
+   ]
+  },
+  {
+   "id": "quick_hands",
+   "rarity": "common",
+   "name": "Quick Hands",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "speed_all_pct",
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "keen_eye",
+   "rarity": "common",
+   "name": "Keen Eye",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "crit_chance_add",
+     0.06
+    ]
+   ]
+  },
+  {
+   "id": "brutal_impact",
+   "rarity": "common",
+   "name": "Brutal Impact",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "crit_damage_add",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wide_sweep",
+   "rarity": "common",
+   "name": "Wide Sweep",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "mouse_area_pct",
+     0.18
+    ]
+   ]
+  },
+  {
+   "id": "copper_rush",
+   "rarity": "common",
+   "name": "Copper Rush",
+   "req": null,
+   "max_stack": 5,
+   "effects": [
+    [
+     "moncoin_pct",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "commanders_banner",
+   "rarity": "uncommon",
+   "name": "Commander's Banner",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "majimon_dmg_pct",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "vital_surge",
+   "rarity": "uncommon",
+   "name": "Vital Surge",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "hero_hp_pct",
+     0.25
+    ],
+    [
+     "regen_mult_pct",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "arcane_tempo",
+   "rarity": "uncommon",
+   "name": "Arcane Tempo",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "skill_haste",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "lethal_precision",
+   "rarity": "uncommon",
+   "name": "Lethal Precision",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "crit_chance_add",
+     0.08
+    ],
+    [
+     "crit_damage_add",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "giant_slayer",
+   "rarity": "uncommon",
+   "name": "Giant Slayer",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "boss_dmg_pct",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "shockwave_click",
+   "rarity": "uncommon",
+   "name": "Shockwave Click",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "mouse_dmg_pct",
+     0.25
+    ],
+    [
+     "mouse_area_pct",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "node_magnet",
+   "rarity": "uncommon",
+   "name": "Node Magnet",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "nodecoin_pct",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "fortified_line",
+   "rarity": "uncommon",
+   "name": "Fortified Line",
+   "req": null,
+   "max_stack": 4,
+   "effects": [
+    [
+     "armor_pts",
+     0.05
+    ],
+    [
+     "ranged_dmg_taken_pct",
+     -0.1
+    ]
+   ]
+  },
+  {
+   "id": "chain_strike",
+   "rarity": "rare",
+   "name": "Chain Strike",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "chain_strike",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "chilling_field",
+   "rarity": "rare",
+   "name": "Chilling Field",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "chill_field",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "vampiric_harvest",
+   "rarity": "rare",
+   "name": "Vampiric Harvest",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "heal_per_10_kills",
+     0.02
+    ]
+   ]
+  },
+  {
+   "id": "backline_hunter",
+   "rarity": "rare",
+   "name": "Backline Hunter",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "mouse_vs_ranged_pct",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "executioners_mark",
+   "rarity": "rare",
+   "name": "Executioner's Mark",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "dmg_vs_low_hp_pct",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "skill_echo",
+   "rarity": "rare",
+   "name": "Skill Echo",
+   "req": null,
+   "max_stack": 2,
+   "effects": [
+    [
+     "skill_echo",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "golden_crit",
+   "rarity": "rare",
+   "name": "Golden Crit",
+   "req": null,
+   "max_stack": 3,
+   "effects": [
+    [
+     "crit_coin_bonus",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "kinetic_burst",
+   "rarity": "rare",
+   "name": "Kinetic Burst",
+   "req": "class:naji",
+   "max_stack": 3,
+   "effects": [
+    [
+     "naji_crit_shockwave",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "wildfire_spread",
+   "rarity": "epic",
+   "name": "Wildfire Spread",
+   "req": "class:fire",
+   "max_stack": 2,
+   "effects": [
+    [
+     "class_dmg_pct:fire",
+     0.45
+    ],
+    [
+     "burn_spread",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "riptide_surge",
+   "rarity": "epic",
+   "name": "Riptide Surge",
+   "req": "class:water",
+   "max_stack": 2,
+   "effects": [
+    [
+     "soak_bonus",
+     0.2
+    ],
+    [
+     "dmg_vs_slowed_pct",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "tremor_echo",
+   "rarity": "epic",
+   "name": "Tremor Echo",
+   "req": "class:earth",
+   "max_stack": 2,
+   "effects": [
+    [
+     "poison_rate_mult",
+     2.0
+    ],
+    [
+     "stun_poison_wave",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tailwind_barrage",
+   "rarity": "epic",
+   "name": "Tailwind Barrage",
+   "req": "class:air",
+   "max_stack": 2,
+   "effects": [
+    [
+     "pierce_ramp",
+     0.1
+    ],
+    [
+     "pull_radius_pct",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "blinding_radiance",
+   "rarity": "epic",
+   "name": "Blinding Radiance",
+   "req": "class:light",
+   "max_stack": 2,
+   "effects": [
+    [
+     "mark_bonus",
+     0.25
+    ],
+    [
+     "crit_vs_marked",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "abyssal_fracture",
+   "rarity": "epic",
+   "name": "Abyssal Fracture",
+   "req": "class:void",
+   "max_stack": 2,
+   "effects": [
+    [
+     "shred_rate_mult",
+     2.0
+    ],
+    [
+     "true_dmg_at_zero_resist",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "natures_ward",
+   "rarity": "epic",
+   "name": "Nature's Ward",
+   "req": "class:life",
+   "max_stack": 2,
+   "effects": [
+    [
+     "root_duration_pct",
+     0.4
+    ],
+    [
+     "dmg_vs_rooted_pct",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "soul_siphon",
+   "rarity": "epic",
+   "name": "Soul Siphon",
+   "req": "class:death",
+   "max_stack": 2,
+   "effects": [
+    [
+     "execute_threshold_add",
+     0.05
+    ],
+    [
+     "execute_frenzy",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "eternal_fire",
+   "rarity": "legendary",
+   "name": "Eternal Fire",
+   "req": "classes:fire+air",
+   "max_stack": 1,
+   "effects": [
+    [
+     "eternal_fire",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "permafrost_mire",
+   "rarity": "legendary",
+   "name": "Permafrost Mire",
+   "req": "classes:water+earth",
+   "max_stack": 1,
+   "effects": [
+    [
+     "permafrost",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "solar_eclipse",
+   "rarity": "legendary",
+   "name": "Solar Eclipse",
+   "req": "classes:light+void",
+   "max_stack": 1,
+   "effects": [
+    [
+     "solar_eclipse",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "circle_of_rebirth",
+   "rarity": "legendary",
+   "name": "Circle of Rebirth",
+   "req": "classes:life+death",
+   "max_stack": 1,
+   "effects": [
+    [
+     "execute_heal",
+     0.03
+    ],
+    [
+     "overheal_to_dmg",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "magma_tempest",
+   "rarity": "legendary",
+   "name": "Magma Tempest",
+   "req": "classes:fire+earth",
+   "max_stack": 1,
+   "effects": [
+    [
+     "magma_tempest",
+     0.03
+    ]
+   ]
+  },
+  {
+   "id": "astral_storm",
+   "rarity": "legendary",
+   "name": "Astral Storm",
+   "req": "classes:water+air",
+   "max_stack": 1,
+   "effects": [
+    [
+     "astral_storm",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "prismatic_resonance",
+   "rarity": "mythic",
+   "name": "Prismatic Resonance",
+   "req": "elements>=3",
+   "max_stack": 1,
+   "effects": [
+    [
+     "majimon_dmg_pct",
+     1.0
+    ],
+    [
+     "passive_power_pct",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "chrono_overdrive",
+   "rarity": "mythic",
+   "name": "Chrono Overdrive",
+   "req": null,
+   "max_stack": 1,
+   "effects": [
+    [
+     "speed_all_pct",
+     0.5
+    ],
+    [
+     "skill_haste_cap_chrono",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "sovereigns_decree",
+   "rarity": "mythic",
+   "name": "Sovereign's Decree",
+   "req": "mythic_awakening+fusions>=1",
+   "max_stack": 1,
+   "effects": [
+    [
+     "decree_per_star",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "cataclysmic_convergence",
+   "rarity": "mythic",
+   "name": "Cataclysmic Convergence",
+   "req": "mythic_awakening+fusions>=2",
+   "max_stack": 1,
+   "effects": [
+    [
+     "convergence_nova",
+     10
+    ]
+   ]
+  }
+ ]
+}

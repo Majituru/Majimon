@@ -1,0 +1,811 @@
+# -*- coding: utf-8 -*-
+"""
+GDD v2.0 ureticisi.
+
+gdd_src/*.md sablonlarini birlestirir ve yer tutuculari doldurur:
+  {{P:param}}         -> content.PARAMS degeri
+  {{X:ad}}            -> hesaplanan / simulasyon skaleri
+  {{T:tablo}}         -> uretilen markdown tablosu
+  {{V1:bas|son}}      -> GDD v1.0 docx'inden iki baslik arasindaki metin (tablolar dahil)
+
+Ciktilar:
+  GDD & Balance/Majimon_GDD_v2.0.md
+  GDD & Balance/Majimon_GDD_v2.0.blocks.json  (md2docx.js girdisi; gecici)
+Kullanim:  python tools/build_gdd.py
+"""
+import sys, os, re, json, math, glob, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import content as C
+import sim
+from content import PARAMS as P
+
+OUT_DIR = os.path.join(ROOT, "GDD & Balance")
+V1_DOCX = os.path.join(OUT_DIR, "Majimon - Game Design Document (GDD v1.0).docx")
+SIM = json.load(open(os.path.join(HERE, "sim_results.json")))
+
+# ---------------------------------------------------------------------------
+# Sayi bicimleri
+# ---------------------------------------------------------------------------
+SUFFIX = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+
+
+def num(x, sig=3):
+    """Oyunun sayi bicimi (§12.3): <1000 tam/ondalik, sonra K..Dc, sonra bilimsel."""
+    if x is None:
+        return "—"
+    if isinstance(x, bool):
+        return "evet" if x else "hayır"
+    ax = abs(x)
+    if ax < 1000:
+        if float(x).is_integer():
+            return str(int(x))
+        if ax >= 100:
+            return "%.0f" % x
+        if ax >= 10:
+            return ("%.1f" % x).rstrip("0").rstrip(".")
+        return ("%.2f" % x).rstrip("0").rstrip(".")
+    e = int(math.floor(math.log10(ax) / 3))
+    if e < len(SUFFIX):
+        v = x / 1000 ** e
+        s = ("%.*g" % (sig, v))
+        if "e" in s:
+            s = "%.0f" % v
+        return s + SUFFIX[e]
+    m, ex = ("%.2e" % x).split("e")
+    return "%se%d" % (m, int(ex))
+
+
+def pval(v):
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        if v.is_integer():
+            return str(int(v))
+        return ("%.6f" % v).rstrip("0").rstrip(".")
+    return str(v)
+
+
+def pct(v, d=0):
+    return ("%." + str(d) + "f") % (100 * v)
+
+
+def md_table(header, rows):
+    def cell(c):
+        s = str(c) if c is not None else ""
+        return s.replace("|", "\\|").replace("\n", " ")
+    out = ["| " + " | ".join(cell(h) for h in header) + " |", "|" + "---|" * len(header)]
+    for r in rows:
+        out.append("| " + " | ".join(cell(c) for c in r) + " |")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Yardimci veri
+# ---------------------------------------------------------------------------
+ROLE_TR = {k: v["name_tr"] for k, v in C.ENEMY_ROLES.items()}
+ROLE_SHORT = {"front": "Ön", "tank": "Tank", "back": "Arka", "swarm": "Sürü", "boss": "Boss"}
+EL_TR = {"normal": "Normal", "neutral": "Nötr", "fire": "Fire", "water": "Water", "earth": "Earth", "air": "Air",
+         "light": "Light", "void": "Void", "life": "Life", "death": "Death"}
+BRANCH_TR = {"root": "Root", "naji": "NajiMon", "health": "Health", "attack": "Attack", "utility": "Utility", "chance": "Chance"}
+RARITY_TR = {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "mythic": "Mythic"}
+agg = SIM["aggregate"]
+END = SIM["endless_probe"]
+
+
+def class_name(cid):
+    c = C.CLASS_BY_ID[cid]
+    return c["base"]
+
+
+def req_tr(req):
+    if req is None:
+        return "—"
+    if req.startswith("class:"):
+        return class_name(req[6:]) + " sahnede"
+    if req.startswith("classes:"):
+        a, b = req[8:].split("+")
+        return class_name(a) + " + " + class_name(b)
+    if req == "elements>=3":
+        return "≥3 element sahnede"
+    if req.startswith("mythic_awakening+fusions>="):
+        return "Mythic Awakening + ≥%s Fusion" % req.split(">=")[1]
+    return req
+
+
+# ---------------------------------------------------------------------------
+# X: skalerler
+# ---------------------------------------------------------------------------
+def endless_first(floor):
+    for r in END["all_runs"]:
+        if r["end"] >= floor and (floor < P["endless_last_floor"] or r["reason"] == "cap"):
+            return r
+    return None
+
+
+X = {
+    "run_len": num(agg["run_len_min_median"]["mean"]),
+    "run_floors": num(agg["floors_per_run_median"]["mean"]),
+    "act1_h": num(agg["act1_h"]["mean"]),
+    "f200_h": num(agg["f200_h"]["mean"]),
+    "endless_h": num(END["hours_to_best"]),
+    "endless_runs": str(END["runs"]),
+    "endless_run_len": num(END["run_minutes_median"]),
+    "endless_asc": str(END["ascension"]),
+    "eternal_power": str(END["eternal_power"]),
+    "boss_heal_pct": pct(P["boss_kill_heal_pct"]),
+    "floor_coin_units": num(sim.floor_coin_units(0)),
+    "reclimb_min": num(agg["reclimb_min_median"]["mean"]),
+    "endless_reclimb": num(END["reclimb_minutes_median"]),
+    "role_unlock": ", ".join("%s F%d" % (ROLE_TR[r].split(" (")[0], f) for r, f in
+                             sorted(C.ROLE_UNLOCK_FLOOR.items(), key=lambda kv: kv[1])),
+    "boss_interval": pval(C.ENEMY_ROLES["boss"]["interval"]),
+    "boss_resist": pval(C.ENEMY_ROLES["boss"]["resist"]),
+    "second_wind_pct": pct(P["second_wind_hp"]),
+    "node_anchors": ", ".join("F%d → 10^%.2f" % (a, b) for a, b in P["node_cost_anchors"]),
+    "rc_tree_cost": str(sum(r["cost"] for r in C.REBIRTH_NODES if r["path"] != "hidden")),
+    "armor_cap_pct": pct(P["armor_cap"]),
+    "armor_cap_endless_pct": pct(P["armor_cap_endless"]),
+    "regen_cap_pct": pct(P["regen_cap"]),
+    "regen_cap_endless_pct": pct(P["regen_cap_endless"]),
+    "double_card_pct": pct(P["double_card_chance"]),
+    "region_adv_pct": pct(P["region_advantage_bonus"]),
+    "en_glyphs": " ".join(C.EN_ALLOWED_NON_ASCII),
+    "ui_count": str(len(C.UI_STRINGS)),
+    "story_count": str(len(C.STORY_STRINGS)),
+    "ach_count": str(len(C.ACHIEVEMENTS)),
+}
+
+
+# ---------------------------------------------------------------------------
+# T: tablolar
+# ---------------------------------------------------------------------------
+def T_identity():
+    n_nodes = len(C.NODES)
+    n_rb = len([r for r in C.REBIRTH_NODES if r["path"] != "hidden"])
+    return md_table(["Özellik", "Tanım"], [
+        ["Oyun Adı", "Majimon (çalışma başlığı)"],
+        ["Tür", "2D Top-Down Elemental-Fusion Roguelite Node-Base Incremental"],
+        ["Platform", "PC — Steam (offline kazanç yok; aktif oturum odaklı premium PC oyunu), Steam Deck uyumlu"],
+        ["Motor", "Godot 4.x, GDScript; dahili çözünürlük 640×360, integer scaling"],
+        ["Görsel stil", "2D pixel art, yukarıdan bakış, sola akan 3 katmanlı harita"],
+        ["İçerik", "2 Act (F1–F200) + Endless (F201–F999), 20 bölge, 100 Monster, 9 temel + 9 Evolved Majimon, "
+                   "%d Fusion, %d kart, %d Normal Node, %d Rebirth Node + Crown of Eternity + Eternal Power"
+         % (len(C.FUSIONS), len(C.CARDS), n_nodes, n_rb)],
+        ["Oynanış süresi (simülasyon)", "Act 1 ≈ %s sa · F200 ≈ %s sa · Endless (F201–F999) ≈ %s sa; gerçek oyuncu ≈ ×1.3–1.5"
+         % (X["act1_h"], X["f200_h"], X["endless_h"])],
+        ["Denge kaynağı", "tools/content.py → Majimon_Balance_v2.0.xlsx ve godot_data/*.json (tek kaynak)"],
+        ["Oyun dili", "Yalnızca İngilizce: oyunda görünen her metin İngilizcedir (§0.2, §21). Bu tasarım belgesi Türkçedir."],
+    ])
+
+
+def T_climb():
+    rows = []
+    for r in SIM["climb"]:
+        rows.append([r["band"], r["runs"], "—" if r["reclimb_min_median"] is None else num(r["reclimb_min_median"]),
+                     "—" if r["reclimb_min_max"] is None else num(r["reclimb_min_max"]), num(r["blitz_floors_median"]),
+                     num(r["blitz_s_per_floor"]), "%%%s" % num(r["guard_pct"]), num(r["passed_median"]), "%%%s" % num(r["reached_pct"])])
+    return md_table(["Rekor Boss", "Run", "Tırmanış (dk, medyan)", "Tırmanış (dk, en çok)", "Blitz kat (medyan)",
+                     "Blitz sn/kat", "Koruma devreye giren run", "Boss Pass (medyan)", "Rekoru aşan run"], rows)
+
+
+def T_climb_zones():
+    tbl = P["blitz_cruise_floors"]
+    rows = []
+    for lv, n in enumerate(tbl):
+        src = "Taban (Node yok)" if lv == 0 else ("Blitz Path I, Sv %d" % lv if lv <= 3 else "Blitz Path II, Sv %d" % (lv - 3))
+        rows.append([str(lv), src, str(n), "F1 – F%d" % max(0, 50 - n), "F1 – F%d" % max(0, 150 - n)])
+    return md_table(["Blitz seviyesi", "Kaynak", "Cruise uzunluğu (kat)", "Blitz bölgesi (Rekor Boss F50)",
+                     "Blitz bölgesi (Rekor Boss F150)"], rows)
+
+
+def T_enemy_roles():
+    rows = []
+    for k in ("front", "tank", "back", "swarm", "boss"):
+        r = C.ENEMY_ROLES[k]
+        rows.append([r["name_tr"], "×%s" % pval(r["hp"]) if r["hp"] else "§3.4", "×%s" % pval(r["dmg"]) if r["dmg"] else "§3.4",
+                     pval(r["interval"]), r["speed"], r["stop"], pval(r["resist"]),
+                     "×%s" % pval(r["coin"]) if r["coin"] else "§2.3", "evet" if r["ranged"] else "hayır",
+                     "F%d" % C.ROLE_UNLOCK_FLOOR[k] if k in C.ROLE_UNLOCK_FLOOR else "her 10. kat"])
+    return md_table(["Rol", "hp", "dmg", "interval (sn)", "hız (px/sn)", "durma (px)", "resist", "coin", "menzilli", "açılış"], rows)
+
+
+def T_wave_pattern():
+    max_slots = P["wave_base_slots"] + 5
+    rows = []
+    for w in range(P["waves_per_floor"]):
+        rows.append(["w=%d" % w] + [ROLE_SHORT[C.WAVE_PATTERN[(w + 3 * i) % 10]] for i in range(max_slots)])
+    return md_table(["Dalga"] + ["yuva %d%s" % (i, " (temel)" if i < P["wave_base_slots"] else " (+WD%d)" % (i - P["wave_base_slots"] + 1))
+                                 for i in range(max_slots)], rows)
+
+
+def T_floor_table():
+    rows = []
+    for F in (1, 2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 150, 190, 200, 250, 300, 500, 750, 999):
+        boss = sim.boss_hp(F) if sim.is_boss_floor(F) else None
+        rows.append(["F%d" % F, num(sim.hp_base(F)), num(sim.dmg_base(F)), num(boss) if boss else "—",
+                     num(sim.moncoin_base(F)), num(sim.nodecoin_base(F)), num(sim.nodecoin_base(F, True)),
+                     C.REGIONS[sim.region_index(F) - 1]["name"]])
+    return md_table(["Kat", "Ön Sıra HP", "Ön Sıra hasar", "Boss HP", "MonCoin (Ön)", "NodeCoin (Ön)", "NodeCoin (Overflow)", "Bölge"], rows) + \
+        "\n\nEndless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F − 4L` katından okunur."
+
+
+def T_boss_abilities():
+    rows = []
+    for k, a in C.BOSS_ABILITIES.items():
+        rows.append([k, a["name_en"], pval(a.get("cd", 0)) if a.get("cd") else "sürekli", a["desc_tr"]])
+    return md_table(["id", "oyundaki ad (EN)", "bekleme (sn)", "etki"], rows)
+
+
+def T_stats():
+    rows = []
+    for k, (kind, cap, desc) in C.STAT_DEFS.items():
+        rows.append(["`%s`" % k, kind, pval(cap) if cap is not None else "—", desc])
+    return md_table(["stat", "tür", "tavan", "açıklama"], rows)
+
+
+def T_classes():
+    rows = []
+    for c in C.CLASSES:
+        sp = []
+        if c["mark"]:
+            sp.append("Mark %s" % pval(c["mark"]))
+        if c["shred"]:
+            sp.append("Shred %s" % pval(c["shred"]))
+        if c["execute"]:
+            sp.append("İnfaz %s" % pval(c["execute"]))
+        rows.append(["%s (%s)" % (c["base"], EL_TR[c["element"]]), c["dmg"], pval(c["rate"]), pct(c["crit"]) + "%",
+                     c["targets"], pval(c["sec"]), pval(c["dot"]), ", ".join(sp) or "—", pval(c["cc"]),
+                     "%s× / %d / %ss" % (pval(c["skill_mult"]), c["skill_targets"], pval(c["skill_cd"])), c["hit_type_tr"]])
+    t1 = md_table(["Temel form", "dmg", "hız", "krit", "hedef", "ikincil", "dot", "özel", "cc", "skill x / hedef / cd", "vuruş tipi"], rows)
+    rows = []
+    for c in C.CLASSES:
+        sp = []
+        if c["evo_mark"]:
+            sp.append("Mark %s" % pval(c["evo_mark"]))
+        if c["evo_shred"]:
+            sp.append("Shred %s" % pval(c["evo_shred"]))
+        if c["evo_execute"]:
+            sp.append("İnfaz %s" % pval(c["evo_execute"]))
+        if c["evo_crit_bonus"]:
+            sp.append("krit +%s, krit hasarı +%s" % (pval(c["evo_crit_bonus"]), pval(c["evo_critdmg_bonus"])))
+        rows.append([c["evo"], c["evo_targets"], pval(c["evo_sec"]), pval(c["evo_dot"]), ", ".join(sp) or "—", pval(c["evo_cc"]),
+                     "%s× / %d" % (pval(c["evo_skill_mult"]), c["evo_skill_targets"]),
+                     "%s → %s → %s" % (c["evo_basic"], c["evo_fx"], c["evo_skill"])])
+    t2 = md_table(["Evolved form", "hedef", "ikincil", "dot", "özel", "cc", "skill x / hedef", "vuruş → etki → skill"], rows)
+    return t1 + "\n\n**Evolved formlar** (dmg, hız ve skill bekleme süresi temel formla aynıdır; güç §4.3):\n\n" + t2
+
+
+def T_passives():
+    rows = []
+    for el, p in C.PASSIVES.items():
+        c = C.CLASS_BY_ID[el]
+        scale = 100 if ("%" in p["text_tr"] or p["stat"] == "armor_pts") else 1   # armor: 0.01 = 1 puan
+        rows.append([EL_TR[el], c["base"] + " / " + c["evo"], "`%s`" % p["stat"], pval(p["base"]), p["text_tr"].replace("{v}", pval(p["base"] * scale))])
+    return md_table(["Element", "Sınıf", "stat", "taban (L=0)", "metin (taban değerle)"], rows)
+
+
+def T_fusions():
+    rows = []
+    for i, (a, b, name, theme, skill) in enumerate(C.FUSIONS, 1):
+        ca, cb = C.CLASS_BY_ID[a], C.CLASS_BY_ID[b]
+        rows.append([i, "NovajiMon + %s + %s" % (ca["evo"], cb["evo"]), name, theme, skill,
+                     "%s+%s" % (a, b)])
+    return md_table(["#", "Tarif", "Fusion", "Tema", "Skill", "id"], rows)
+
+
+def T_upgrade_lines():
+    kind_tr = {"dmg": "hasar × M(L)", "hp": "Max HP × V(L)", "passive": "pasif × P(L)"}
+    vis = {"mouse_attack": "her zaman", "hero_vitality": "her zaman", "class_power": "sınıf sahnedeyken",
+           "passive": "pasif Node'u alınmış ve sınıf sahnedeyken"}
+    rows = [[v["name_tr"], num(v["base_cost"]), kind_tr[v["kind"]], vis[k], "`%s`" % k] for k, v in C.UPGRADE_LINES.items()]
+    return md_table(["Satır", "Taban fiyat (MonCoin)", "Etki", "Görünürlük", "id"], rows)
+
+
+def T_upgrade_curve():
+    rows = []
+    for L in (0, 1, 5, 10, 20, 30, 50, 100, 150, 250):
+        rows.append([L, num(sim.upg_dmg_mult(L)), num(sim.upg_hp_mult(L)), num(sim.upg_passive_mult(L)),
+                     num(P["upgrade_cost_growth"] ** L)])
+    return md_table(["L", "M(L) hasar", "V(L) Max HP", "P(L) pasif", "fiyat çarpanı 1.25^L"], rows)
+
+
+def T_unit_cost():
+    rows = []
+    for k in (0, 1, 4, 5, 9, 10, 19, 20, 39, 40, 99):
+        rows.append([k, num(sim.unit_cost(k)), num(sum(sim.unit_cost(j) for j in range(k + 1)))])
+    return md_table(["k (alınmış birim)", "UnitCost(k)", "0..k toplamı"], rows)
+
+
+def T_node_summary():
+    rows = []
+    for b in ("root", "naji", "health", "attack", "utility", "chance"):
+        ns = [n for n in C.NODES if n["branch"] == b]
+        mc = [n for n in ns if n["currency"] == "mc"]
+        nc = [n for n in ns if n["currency"] == "nc"]
+        rows.append([BRANCH_TR[b], len(ns), len(mc), sum(n["max_lv"] for n in nc), num(sum(sum(n["costs"]) for n in nc))])
+    ns = C.NODES
+    rows.append(["**Toplam**", len(ns), len([n for n in ns if n["currency"] == "mc"]),
+                 sum(n["max_lv"] for n in ns if n["currency"] == "nc"),
+                 num(sum(sum(n["costs"]) for n in ns if n["currency"] == "nc"))])
+    return md_table(["Dal", "Node", "MC Node", "NC seviyesi", "Tüm NC seviyeleri toplam bedeli"], rows)
+
+
+def eff_tr(n):
+    if not n["effects"]:
+        return ""
+    return ", ".join("`%s` +%s" % (s, pval(v)) for s, v in n["effects"])
+
+
+def T_nodes(branches):
+    rows = []
+    for b in branches.split("+"):
+        for n in C.NODES:
+            if n["branch"] != b:
+                continue
+            if n["currency"] == "mc":
+                costs, tfs = "1 MC", "—"
+            else:
+                costs = " / ".join(num(c, 2) for c in n["costs"])
+                tfs = " / ".join(str(t) if t is not None else "—" for t in n["level_tf"])
+            par = C.NODE_BY_ID[n["parent"]]["name"] if n["parent"] else "—"
+            gx, gy = C.node_grid_pos(n)
+            name = n["name"] + (" (Act 1'de mühürlü)" if n["sealed_until_rebirth"] else "")
+            rows.append([name, "`%s`" % n["id"], par, n["max_lv"], n["currency"].upper(), costs, tfs, n["desc_tr"],
+                         "(%d,%d)" % (gx, gy)])
+    return md_table(["Node", "id", "üst", "sv", "para", "fiyatlar (L1…)", "hedef kat", "etki", "ızgara"], rows)
+
+
+def T_rebirth_gates():
+    cyc_h = {}
+    cyc_r = {}
+    for s in SIM["per_seed"].values():
+        for k, v in s["summary"]["cycle_hours"].items():
+            cyc_h.setdefault(int(k), []).append(v)
+        for k, v in s["summary"]["cycle_runs"].items():
+            cyc_r.setdefault(int(k), []).append(v)
+    rows = []
+    for R in range(0, 11):
+        gate = "F%d" % (100 + 10 * R) if R < 10 else "F200 (Crown)"
+        rows.append([R, "F%d" % min(200, 100 + 10 * R), gate, "×" + num(P["rebirth_moncoin_mult"] ** R),
+                     "×" + num(P["rebirth_nodecoin_mult"] ** R), R * P["rebirth_rc_per_rebirth"]])
+    return md_table(["R", "Kat tavanı", "Kapı Boss'u", "MonCoin çarpanı", "NodeCoin çarpanı", "Toplam RC (Rebirth'ten)"], rows)
+
+
+def T_cycles():
+    cyc_h, cyc_r = {}, {}
+    for s in SIM["per_seed"].values():
+        for k, v in s["summary"]["cycle_hours"].items():
+            cyc_h.setdefault(int(k), []).append(v)
+        for k, v in s["summary"]["cycle_runs"].items():
+            cyc_r.setdefault(int(k), []).append(v)
+    rows = []
+    tot = 0.0
+    for R in range(0, 11):
+        h = statistics.mean(cyc_h.get(R, [0]))
+        tot += h
+        rows.append(["R%d" % R, "F%d" % (100 + 10 * R) if R < 10 else "F200 (Crown)", num(h), num(tot),
+                     num(statistics.mean(cyc_r.get(R, [0])))])
+    return md_table(["Döngü", "Hedef Boss", "Döngü süresi (sa, ort.)", "Kümülatif (sa)", "Döngüdeki run (ort.)"], rows) + \
+        "\n\nEski rekora dönüş hızlanır: R0 ≈ %s sa sürerken R4–R7 döngüleri ≈ 1 sa sürer. Pecorella'nın prestige ölçütü " \
+        "(prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir." % num(statistics.mean(cyc_h.get(0, [0])))
+
+
+def T_rebirth_nodes():
+    path_tr = {"root": "Kök", "automation": "Otomasyon", "economy": "Ekonomi", "power": "Füzyon & Güç", "hidden": "Gizli"}
+    rows = []
+    for r in C.REBIRTH_NODES:
+        par = next((x["name"] for x in C.REBIRTH_NODES if x["id"] == r["parent"]), "—")
+        cost = "Relic" if r.get("special_cost") == "relic" else ("%d RC%s" % (r["cost"], " / alım" if r.get("repeatable") else ""))
+        rows.append([r["name"], "`%s`" % r["id"], path_tr[r["path"]], cost, par, r["desc_tr"]])
+    return md_table(["Node", "id", "yol", "bedel", "üst", "etki"], rows)
+
+
+def T_rarity():
+    rows = []
+    full = {}
+    for r in C.RARITIES:
+        w = C.RARITY_BASE_WEIGHTS[r] + 5 * C.CARD_LUCK_1_DELTA[r] + 5 * C.CARD_LUCK_2_DELTA[r]
+        full[r] = max(0.0, w)
+    full_m = dict(full)
+    full_m["mythic"] *= C.MYTHIC_AWAKENING_MYTHIC_WEIGHT_MULT
+    tf, tm = sum(full.values()), sum(full_m.values())
+    for r in C.RARITIES:
+        n = len([c for c in C.CARDS if c["rarity"] == r])
+        rows.append([RARITY_TR[r], n, C.RARITY_COLORS[r], pval(C.RARITY_BASE_WEIGHTS[r]), pval(C.CARD_LUCK_1_DELTA[r]),
+                     pval(C.CARD_LUCK_2_DELTA[r]), "%s%%" % pct(full[r] / tf, 1), "%s%%" % pct(full_m[r] / tm, 1)])
+    return md_table(["Nadirlik", "Kart", "Renk", "Taban ağırlık (=%)", "Card Luck I Δ / sv", "Card Luck II Δ / sv",
+                     "Tam şans (I5+II5)", "Tam şans + Mythic Awakening"], rows)
+
+
+def T_cards():
+    rows = []
+    for c in C.CARDS:
+        rows.append([c["name"], "`%s`" % c["id"], RARITY_TR[c["rarity"]], req_tr(c["req"]), c["max_stack"], c["desc_tr"],
+                     ", ".join("`%s` %s" % (s, pval(v)) for s, v in c["effects"])])
+    return md_table(["Kart", "id", "nadirlik", "koşul", "maks yığın", "etki", "stat (yığın başı)"], rows)
+
+
+def T_regions():
+    rows = []
+    for r in C.REGIONS:
+        lo = (r["idx"] - 1) * 10 + 1
+        boss = next(m for role, m in r["monsters"] if role == "boss")
+        adv = C.CLASS_BY_ID[r["advantage"]]["base"]
+        rows.append([r["idx"], "F%d–F%d" % (lo, lo + 9), r["name"], r["theme_en"], adv, boss, ", ".join(r["boss_kit"])])
+    return md_table(["#", "Katlar", "Bölge", "Tema (oyunda, EN)", "Avantajlı", "Region Boss", "Boss kiti"], rows)
+
+
+def mm(k, f=num):
+    a = agg[k]
+    return "%s – %s (ort. %s)" % (f(a["min"]), f(a["max"]), f(a["mean"]))
+
+
+def T_sim_summary():
+    t = SIM["targets"]
+    ok = lambda b: "✔" if b else "✘"
+    rows = [
+        ["Act 1 (F100 kapısı) süresi", "%s–%s sa" % tuple(t["act1_hours"]), mm("act1_h") + " sa",
+         ok(t["act1_hours"][0] <= agg["act1_h"]["mean"] <= t["act1_hours"][1])],
+        ["F200 (Crown) süresi", "%s–%s sa" % tuple(t["f200_hours"]), mm("f200_h") + " sa",
+         ok(t["f200_hours"][0] <= agg["f200_h"]["mean"] <= t["f200_hours"][1])],
+        ["Node alamadan biten ölüm", "≤ %10", mm("zero_node_pct") + " %", ok(agg["zero_node_pct"]["max"] <= 10)],
+        ["Normal Boss başına run (ort.)", "1–3", mm("normal_boss_runs_mean"), ok(agg["normal_boss_runs_mean"]["max"] <= 3)],
+        ["Normal Boss başına run (en kötü)", "≤ 3", mm("normal_boss_runs_max"), ok(agg["normal_boss_runs_max"]["max"] <= 3)],
+        ["3 run'ı aşan normal Boss sayısı", "0", mm("normal_boss_over3"), ok(agg["normal_boss_over3"]["max"] == 0)],
+        ["Milestone Boss başına run", "1–5", mm("milestone_runs"), ok(agg["milestone_runs"]["max"] <= 5)],
+        ["Endless: Crown → F999 Final Boss", "%s–%s sa" % tuple(t["endless_hours"]),
+         "%s sa, %d run, Final Boss: %s" % (num(END["hours_to_best"]), END["runs"], "kesildi" if END.get("final_boss_killed") else "—"),
+         ok(t["endless_hours"][0] <= END["hours_to_best"] <= t["endless_hours"][1] and END.get("final_boss_killed"))],
+        ["Run süresi (medyan)", "—", mm("run_len_min_median") + " dk", "bilgi"],
+        ["Run başına kat (medyan)", "—", mm("floors_per_run_median"), "bilgi"],
+        ["F200'e kadar toplam run", "—", mm("runs"), "bilgi"],
+    ]
+    return md_table(["Ölçüt", "Hedef", "Sonuç (6 tohum: min – maks)", "Durum"], rows)
+
+
+def T_boss_runs():
+    by = {}
+    for s in SIM["per_seed"].values():
+        for r in s["boss_runs"]:
+            by.setdefault((r["rb"], r["boss"]), []).append(r)
+    rows = []
+    for (rb, f) in sorted(by):
+        if rb > 0 and f < 90 + 10 * rb and f % 50 != 0:
+            continue   # Act 2 dongulerinde yalnizca Milestone ve yeni kapilari goster
+        v = by[(rb, f)]
+        runs = [x["runs"] for x in v]
+        kind = "Milestone" if f % 50 == 0 else ("Kapı" if f == 100 + 10 * rb else "Normal")
+        rows.append(["R%d" % rb, "F%d" % f, kind, num(statistics.mean(runs)), max(runs),
+                     num(statistics.mean(x["hours"] for x in v))])
+    return md_table(["Döngü", "Boss", "Tür", "Run (ort.)", "Run (en kötü)", "İlk kesim (sa, ort.)"], rows) + \
+        "\n\nAct 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; hepsi 1–3 run'dır ve kabul ölçütüne dahildir."
+
+
+def T_endless_progress():
+    rows = []
+    for F in (210, 250, 300, 350, 400, 500, 600, 700, 800, 900, 990, 999):
+        r = endless_first(F)
+        if not r:
+            rows.append(["F%d" % F, "—", "—", "—", "—"])
+            continue
+        rows.append(["F%d%s" % (F, " (Final Boss)" if F == 999 else ""), num(r["hours_after_crown"]), r["ascension"], r["rc_earned"],
+                     r["eternal"]])
+    return md_table(["İlk ulaşılan kat", "Crown'dan sonra (sa)", "Ascension", "Toplam kazanılan RC", "Eternal Power"], rows)
+
+
+def T_glossary():
+    return md_table(["Tasarım terimi (GDD)", "Oyundaki terim (EN)"], [[a, b] for a, b in C.GLOSSARY])
+
+
+def T_ui_strings():
+    return md_table(["Anahtar", "Oyundaki metin (EN)"], [["`%s`" % k, v.replace("|", "\\|")] for k, v in C.UI_STRINGS.items()])
+
+
+def T_story_strings():
+    return md_table(["Anahtar", "Oyundaki metin (EN)"], [["`%s`" % k, v] for k, v in C.STORY_STRINGS.items()])
+
+
+def T_achievements():
+    return md_table(["#", "id", "Ad (EN)", "Açıklama (EN)", "Koşul"],
+                    [[i, "`%s`" % a[0], a[1], a[2], "`%s`" % a[3]] for i, a in enumerate(C.ACHIEVEMENTS, start=1)])
+
+
+def T_strings_nodes():
+    return md_table(["Node", "Açıklama (EN)"], [[n["name"], n["desc_en"]] for n in C.NODES])
+
+
+def T_strings_rb():
+    return md_table(["Rebirth Node", "Açıklama (EN)"], [[n["name"], n["desc_en"]] for n in C.REBIRTH_NODES])
+
+
+def T_strings_cards():
+    return md_table(["Kart", "Nadirlik", "Açıklama (EN)"], [[c["name"], C.RARITY_NAME_EN[c["rarity"]], c["desc_en"]] for c in C.CARDS])
+
+
+def T_strings_misc():
+    rows = []
+    for el, p in C.PASSIVES.items():
+        sc = 100 if ("%" in p["text_tr"] or p["stat"] == "armor_pts") else 1
+        rows.append(["`passive.%s.text`" % el, p["text_en"].replace("{v}", pval(p["base"] * sc))])
+    for k, a in C.BOSS_ABILITIES.items():
+        rows.append(["`boss_ability.%s`" % k, "%s: %s" % (a["name_en"], a["desc_en"])])
+    for k, r in C.ENEMY_ROLES.items():
+        rows.append(["`role.%s.name`" % k, r["name_en"]])
+    for c in C.CLASSES:
+        rows.append(["`class.%s.hit_type`" % c["id"], c["hit_type_en"]])
+    for g in C.REGIONS:
+        rows.append(["`region.%d.theme`" % g["idx"], g["theme_en"]])
+    for k, v in C.ELEMENT_NAME_EN.items():
+        rows.append(["`element.%s.name`" % k, v])
+    for k, v in C.RARITY_NAME_EN.items():
+        rows.append(["`rarity.%s.name`" % k, v])
+    return md_table(["Anahtar", "Oyundaki metin (EN)"], rows)
+
+
+TABLES = {
+    "identity": T_identity, "climb": T_climb, "climb_zones": T_climb_zones, "enemy_roles": T_enemy_roles,
+    "wave_pattern": T_wave_pattern, "floor_table": T_floor_table, "boss_abilities": T_boss_abilities, "stats": T_stats,
+    "classes": T_classes, "passives": T_passives, "fusions": T_fusions, "upgrade_lines": T_upgrade_lines,
+    "upgrade_curve": T_upgrade_curve, "unit_cost": T_unit_cost, "node_summary": T_node_summary,
+    "rebirth_gates": T_rebirth_gates, "rebirth_nodes": T_rebirth_nodes, "rarity": T_rarity, "cards": T_cards,
+    "regions": T_regions, "sim_summary": T_sim_summary, "boss_runs": T_boss_runs, "cycles": T_cycles,
+    "endless_progress": T_endless_progress,
+    "glossary": T_glossary, "ui_strings": T_ui_strings, "story_strings": T_story_strings, "achievements": T_achievements,
+    "strings_nodes": T_strings_nodes, "strings_rb": T_strings_rb, "strings_cards": T_strings_cards, "strings_misc": T_strings_misc,
+}
+
+
+# ---------------------------------------------------------------------------
+# V1: docx'ten metin cikarma
+# ---------------------------------------------------------------------------
+_V1 = None
+
+
+def v1_blocks():
+    """v1 docx govdesini sirali [('p', style, text_md, plain) | ('t', rows)] listesine cevirir."""
+    global _V1
+    if _V1 is not None:
+        return _V1
+    import docx
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+    d = docx.Document(V1_DOCX)
+    out = []
+    for el in d.element.body.iterchildren():
+        tag = el.tag.split("}")[1]
+        if tag == "p":
+            p = Paragraph(el, d)
+            plain = p.text
+            parts = []
+            for r in p.runs:
+                t = r.text
+                if not t:
+                    continue
+                if r.bold and t.strip():
+                    lead = t[:len(t) - len(t.lstrip())]
+                    trail = t[len(t.rstrip()):]
+                    parts.append(lead + "**" + t.strip() + "**" + trail)
+                else:
+                    parts.append(t)
+            md = "".join(parts).replace("****", "")
+            out.append(("p", p.style.name, md, plain))
+        elif tag == "tbl":
+            t = Table(el, d)
+            rows = []
+            for row in t.rows:
+                cells = []
+                for c in row.cells:
+                    cells.append(" ".join(x.text.strip() for x in c.paragraphs if x.text.strip()))
+                rows.append(cells)
+            out.append(("t", rows))
+    _V1 = out
+    return out
+
+
+def v1_extract(start, end):
+    bl = v1_blocks()
+    si = next((i for i, b in enumerate(bl) if b[0] == "p" and b[3].strip() == start), None)
+    if si is None:
+        raise KeyError("V1 baslik bulunamadi: " + start)
+    ei = next((i for i in range(si + 1, len(bl)) if bl[i][0] == "p" and bl[i][3].strip() == end), None)
+    if ei is None:
+        raise KeyError("V1 bitis basligi bulunamadi: " + end)
+    lines = []
+    for b in bl[si + 1:ei]:
+        if b[0] == "t":
+            rows = b[1]
+            lines.append("")
+            lines.append(md_table(rows[0], rows[1:]))
+            lines.append("")
+            continue
+        _, style, md, plain = b
+        if not plain.strip():
+            continue
+        md = md.strip()
+        if style == "List Bullet":
+            lines.append("- " + md)
+        elif style == "List Number":
+            lines.append("1. " + md)
+        else:
+            if re.match(r"^\*\*[^*]+\*\*$", md) or (len(plain) < 110 and re.match(r"^\d+\.\s", plain)):
+                # kalin alt baslik (or. "1. Hearthwood Village (Floor 1–10)")
+                inner = md.strip("*") if md.startswith("**") else md
+                lines.append("")
+                lines.append("**" + inner.replace("**", "") + "**")
+                lines.append("")
+            else:
+                lines.append("")
+                lines.append(md)
+                lines.append("")
+    txt = "\n".join(lines)
+    txt = re.sub(r"\n{3,}", "\n\n", txt).strip()
+    for a, b in V1_REPLACE:
+        if a in txt:
+            V1_REPLACE_USED.add(a)
+            txt = txt.replace(a, b)
+    return txt
+
+
+V1_REPLACE_USED = set()
+
+
+# v1 metninde v2 kararlariyla celisen ifadeler (kaynak docx degismez; GDD ciktisinda duzeltilir)
+V1_REPLACE = [
+    ("çıkışta **Türkçe** ve **İngilizce** tam destek hedeflenir.",
+     "oyun yalnızca **İngilizce** yayınlanır (v2.0 kullanıcı kararı, §0.2). Anahtar tablosu korunur; metin koda gömülmez."),
+    ("İlk Evolve, İlk Fusion, Tüm 28 Fusion'ı Keşfet, Act 1 Finali (F100), 10. Rebirth (F200), Endless Mode Açılışı, "
+     "Tek Run'da Mythic Kart, Tek Sınıfla x100 Ordu gibi 30+ başarım.",
+     "31 başarım; İngilizce adları ve koşulları §21.6'dadır (ör. Evolution, Elemental Fusion, Master of Elements, "
+     "Hearthwood Saved, Tenfold, Crown of Eternity, Mythic Draw, Legion)."),
+    ("TR/EN yerelleştirme", "İngilizce metin redaksiyonu (oyun yalnızca İngilizce, §0.2)"),
+]
+
+
+# ---------------------------------------------------------------------------
+# Birlestirme
+# ---------------------------------------------------------------------------
+def fill(text):
+    def rep(m):
+        kind, arg = m.group(1), m.group(2)
+        if kind == "P":
+            if arg not in P:
+                raise KeyError("P bulunamadi: " + arg)
+            return pval(P[arg])
+        if kind == "X":
+            if arg not in X:
+                raise KeyError("X bulunamadi: " + arg)
+            return X[arg]
+        if kind == "T":
+            if arg.startswith("nodes:"):
+                return T_nodes(arg[6:])
+            if arg not in TABLES:
+                raise KeyError("T bulunamadi: " + arg)
+            return TABLES[arg]()
+        if kind == "V1":
+            a, b = arg.split("|")
+            return v1_extract(a, b)
+        raise KeyError(kind)
+    return re.sub(r"\{\{(P|X|T|V1):([^}]*)\}\}", rep, text)
+
+
+def build_md():
+    parts = []
+    for f in sorted(glob.glob(os.path.join(HERE, "gdd_src", "*.md"))):
+        parts.append(fill(open(f, encoding="utf-8").read()).strip())
+    md = "\n\n".join(parts) + "\n"
+    unused = [a for a, _ in V1_REPLACE if a not in V1_REPLACE_USED]
+    if unused:
+        raise ValueError("V1_REPLACE uygulanamadi (v1 metni degismis olabilir): %s" % unused)
+    left = re.findall(r"\{\{[^}]*\}\}", md)
+    if left:
+        raise ValueError("Doldurulmamis yer tutucu: %s" % left[:5])
+    return md
+
+
+# ---------------------------------------------------------------------------
+# Markdown -> blok JSON (md2docx.js girdisi)
+# ---------------------------------------------------------------------------
+def inline(s):
+    """'**kalin**' ve '`kod`' -> [{t, b, c}]"""
+    runs = []
+    pos = 0
+    for m in re.finditer(r"(\*\*(.+?)\*\*|`([^`]+)`)", s):
+        if m.start() > pos:
+            runs.append(dict(t=s[pos:m.start()]))
+        if m.group(2) is not None:
+            for r in inline(m.group(2)):
+                r["b"] = True
+                runs.append(r)
+        else:
+            runs.append(dict(t=m.group(3), c=True))
+        pos = m.end()
+    if pos < len(s):
+        runs.append(dict(t=s[pos:]))
+    for r in runs:
+        r["t"] = r["t"].replace("\\|", "|")
+    return runs
+
+
+def split_row(line):
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    cells = re.split(r"(?<!\\)\|", s)
+    return [c.strip() for c in cells]
+
+
+def md_to_blocks(md):
+    lines = md.split("\n")
+    blocks = []
+    i = 0
+    para = []
+
+    def flush():
+        if para:
+            blocks.append(dict(k="p", runs=inline(" ".join(x.strip() for x in para))))
+            para.clear()
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("```"):
+            flush()
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            blocks.append(dict(k="code", lines=code))
+            i += 1
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", ln)
+        if m:
+            flush()
+            blocks.append(dict(k="h", level=len(m.group(1)), runs=inline(m.group(2))))
+            i += 1
+            continue
+        if ln.strip().startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                if not re.match(r"^\|(\s*-+\s*\|)+\s*$", lines[i].strip()):
+                    rows.append([inline(c) for c in split_row(lines[i])])
+                i += 1
+            blocks.append(dict(k="table", rows=rows))
+            continue
+        m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", ln)
+        if m:
+            flush()
+            level = len(m.group(1)) // 2
+            blocks.append(dict(k="li", ordered=m.group(2)[0].isdigit(), level=min(level, 2), runs=inline(m.group(3))))
+            i += 1
+            continue
+        if ln.startswith(">"):
+            flush()
+            blocks.append(dict(k="quote", runs=inline(ln.lstrip("> ").strip())))
+            i += 1
+            continue
+        if not ln.strip():
+            flush()
+            i += 1
+            continue
+        para.append(ln)
+        i += 1
+    flush()
+    return blocks
+
+
+if __name__ == "__main__":
+    md = build_md()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    md_path = os.path.join(OUT_DIR, "Majimon_GDD_v2.0.md")
+    open(md_path, "w", encoding="utf-8").write(md)
+    blocks = md_to_blocks(md)
+    bj = os.path.join(HERE, "gdd_blocks.json")
+    json.dump(blocks, open(bj, "w", encoding="utf-8"), ensure_ascii=False)
+    print("yazildi:", md_path, "(%d satir, %d blok)" % (md.count("\n"), len(blocks)))
+    print("bloklar:", bj)

@@ -1,0 +1,34 @@
+{
+ "fire": {
+  "stat": "dmg_all_pct",
+  "base": 0.1
+ },
+ "water": {
+  "stat": "regen_pct",
+  "base": 0.004
+ },
+ "earth": {
+  "stat": "armor_pts",
+  "base": 0.02
+ },
+ "air": {
+  "stat": "speed_all_pct",
+  "base": 0.06
+ },
+ "light": {
+  "stat": "crit_chance_add",
+  "base": 0.02
+ },
+ "void": {
+  "stat": "mouse_area_pct",
+  "base": 0.08
+ },
+ "life": {
+  "stat": "hero_hp_pct",
+  "base": 0.12
+ },
+ "death": {
+  "stat": "crit_damage_add",
+  "base": 0.1
+ }
+}

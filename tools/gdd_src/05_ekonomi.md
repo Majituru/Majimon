@@ -1,0 +1,76 @@
+## 5. Ekonomi, Para Birimleri ve Sayısal Denge Modeli
+
+### 5.1. Dört Para Birimi
+
+| Para | Tür (Godot) | Kazanım | Harcama | Ölümde | Rebirth'te |
+|---|---|---|---|---|---|
+| MonCoin (MC değil, "Mon") | float | Her öldürme: `MonCoinBase(F) × rol_coin × Π(1+moncoin_pct) × 10^R × (Lucky Drop ise ×2)`. Boss: ×{{P:boss_coin_mult}} (Milestone ek ×{{P:milestone_boss_coin_mult}}). Run 0 MonCoin ile başlar (§2.4). | Realm Upgrade, birim, Evolve ücreti, Fusion ücreti | Silinir | Silinir |
+| NodeCoin (NC) | float | Her öldürme: `NodeCoinBase(F) × rol_coin × Π(1+nodecoin_pct) × 3^R × (Lucky Drop ise ×2)`. Boss ×{{P:boss_coin_mult}} (Milestone ek ×{{P:milestone_boss_coin_mult}}). | Normal Node ağacı (NC Node'ları) | **Korunur** (anında profile yazılır) | Bakiye **sıfırlanır** |
+| MutateCoin (MC) | int | Bir Region Boss'u bu Rebirth döngüsünde **ilk kez** kesmek: 1 MC (Mutate Abundance I: 2, II: 3). Mutate Abundance II her Rebirth başında +2 MC. | Unlock ve Evolve Node'ları (her biri 1 MC) | Korunur | Bakiye sıfırlanır; harcananlar Node'larla birlikte sıfırlanır |
+| Rebirth Coin (RC) | int | Her Rebirth +{{P:rebirth_rc_per_rebirth}} RC. Endless'ta F200 üstü her yeni 10'luk Boss eşiğinin ilk kesimi +{{P:endless_rc_per_threshold}} RC. | Rebirth ağacı; ağaç bitince Eternal Power | Korunur | **Korunur** (kalıcı) |
+
+- **Taban eğriler:** `MonCoinBase(F) = {{P:moncoin_base}} × {{P:moncoin_growth}}^(F−1)`, `NodeCoinBase(F) = {{P:nodecoin_base}} × {{P:nodecoin_growth}}^(F−1)` (Node Overflow ile taban {{P:nodecoin_growth_overflow}}).
+- **Rol coin çarpanı:** §3.2 tablosundaki `coin` sütunu (Ön Sıra 1.0, Tank 2.0, Arka Sıra 1.2, Sürü 0.4 × 3 kişi).
+- **Yuvarlama yok:** düşümler float olarak toplanır. Ekranda §14.4 sayı biçimiyle gösterilir. v1'deki INT/ROUND farkı (inceleme s.2) böylece ortadan kalkar.
+- **Endless:** coin'ler her zaman **gerçek kattan** hesaplanır; Eternal Ascension yalnızca düşman statlarını aşağı çeker (§8).
+
+### 5.2. Realm Upgrade Menüsü (MonCoin, run içi)
+
+{{T:upgrade_lines}}
+
+- **Fiyat:** `UpgradeCost(satır, L) = taban × {{P:upgrade_cost_growth}}^L`. L = mevcut seviye; ilk alım L=0 fiyatıdır. MonCoin kat başına ×{{P:moncoin_growth}} büyüdüğü için oyuncu kat başına yaklaşık 1 seviye alır.
+- **Hasar etkisi:** `M(L) = (1 + {{P:upg_dmg_linear}} × L) × {{P:upg_dmg_step}}^(L/10)`. Üs süreklidir; Godot'ta `pow(2.0, L / 10.0)`.
+- **Hero Vitality etkisi:** `V(L) = (1 + {{P:upg_hp_linear}} × L) × {{P:upg_hp_step}}^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
+- **Pasif etkisi:** `P(L) = 1 + {{P:upg_passive_linear}} × L` (§4.4).
+- **Tavan:** her satırın en yüksek seviyesi `{{P:upgrade_cap_base}} + Upgrade Cap I/II`; sırasıyla 20 → 100 → 250. Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner.
+- **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
+
+{{T:upgrade_curve}}
+
+### 5.3. Birim, Evolve ve Fusion Fiyatları
+
+- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k` (her sınıf kendi `k` sayacını tutar, run başında 0).
+- **Evolve ücreti:** o sınıfın sıradaki birim fiyatı × {{P:evolve_fee_units}} (§4.3).
+- **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
+
+{{T:unit_cost}}
+
+### 5.4. Harcama Önceliği ve Otomasyon
+
+Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **aynı tek algoritmayı** kullanır. Simülasyon da bu algoritmayla oynar:
+
+1. **Evolve önce:** Evolve Node'u açık ve stoğu `gerekli` sayıya ulaşmış her sınıf için, ücret karşılanıyorsa Evolve yapılır. Döngü başa döner.
+2. **En ucuz aday:** açık adaylar şunlardır:
+   - Mouse Attack ve Hero Vitality.
+   - Her açık sınıf için birim (ordu limitine kadar).
+   - Sahnedeki her sınıfın Gücü ve aktif Pasifi.
+
+   En ucuz aday alınır. Yetmiyorsa döngü biter.
+3. **Fusion en son:** Fusion açıksa, NovajiMon ★ ve iki farklı Evolved ★ varken ücret yetiyorsa birleştirilir. Önce koleksiyonda **olmayan** tarif (pasif katlaması için), sonra yıldız başına en güçlü malzeme çifti seçilir. Auto-Fusion Favorite yalnızca favori tarifleri bu sırayla üretir.
+
+**Oyuncu kontrolleri (karar §18):** oyunu etkileyen anahtarlar Ayarlar ekranında değil, oyun sırasında elin altında olsun diye Realm'dedir.
+
+- **Realm Auto şeridi** (sağ panelin altı, her sekmede görünür; §12.2):
+  - **Upgrades** (`ui.auto.upgrades`): Auto-Upgrade Node'u. Mouse, Vitality, Güç ve Pasif adaylarını alır.
+  - **Majimon** (`ui.auto.units`): Auto-Recruit Majimon (Rebirth). Birimleri alır; Auto-Evolve alındıysa Evolve de yapar.
+  - **Cards** (`ui.auto.cards`): Auto-Pick Cards Node'u (§9.1).
+  - Kilitli anahtar soluk ve kilit simgeli görünür; üstüne gelince onu açan Node'u söyler (`ui.auto.locked`). Bir otomasyon ilk kez alındığında anahtarı açık gelir.
+- **Fusion sekmesinin altı** (Act 2; Act 1'de Fusion sekmesi gizlidir ve Auto-Recruit henüz yoktur):
+  - **Fusion Reserve** (%0–50, `ui.fusion.reserve`): otomatik harcama MonCoin'in bu kadarını Fusion ücreti için ayırır.
+  - **Excluded Classes** (`ui.fusion.exclude`): otomatik harcama bu sınıfların birimlerini almaz ve onları Evolve etmez. Manuel alım serbesttir.
+  - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
+- Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
+
+Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, dalga sonu) bir kez çalışır.
+
+**Run başı:** run F1'den 0 MonCoin ile başlar; hazırlık adımı yoktur. Ordu, kazanılan her MonCoin'le bu algoritmayla canlı kurulur (§2.4). Blitz katları hasar vermediği için Auto-Recruit'i olmayan oyuncu da güvenle başlar.
+
+### 5.5. Matematiksel Omurga (neden bu sayılar)
+
+- **Düşman canı:** kat başına ×{{P:hp_growth}}. MonCoin ×{{P:moncoin_growth}} ve Upgrade fiyatı ×{{P:upgrade_cost_growth}} olduğundan oyuncu her satırda kat başına yaklaşık 1 seviye alır.
+  - Tek seviyenin hasar etkisi `M(L+1)/M(L)`: L=10'da ×1.13, L=30'da ×1.10.
+  - Oyuncu Mouse, ordu, Güç ve Pasif satırlarını birlikte büyütür, ama run içi toplam büyüme düşman canının ×{{P:hp_growth}}'ünün altında kalır.
+  - Bu açık her katta birikir ve run'ı bitirir. Bu bir **koşu içi açık** (in-run deficit) tasarımıdır (Pecorella, Math of Idle Games I).
+- **Açığı kapatan kalıcı güç:** Node'lar, MC ile açılan sınıflar, Rebirth çarpanları. Node fiyatları her seviyenin hedef katından üretilir (§6.3). Böylece neredeyse her ölümde en az 1 Node seviyesi alınır.
+- **NodeCoin ×{{P:nodecoin_growth}} < HP ×{{P:hp_growth}}:** aşağı katta farm yapmak NC/HP oranında verimsizdir (F100'de F1'in ~%1.6'sı). İlerlemenin yolu yeni katlardır.
+- **Momentum Climb ekonomisi:** her run F1'den başladığı için oyuncu alt katların coin'ini de toplar. MonCoin ×{{P:moncoin_growth}} büyüdüğü için F1 – B−10 arasının toplamı son katların küçük bir kısmıdır. Trail Memory dalga azaltsa da katın toplam coin'i korunur (§2.4).

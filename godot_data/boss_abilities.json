@@ -1,0 +1,47 @@
+{
+ "heavy_strike": {
+  "cd": 6.0,
+  "dmg_mult": 2.5
+ },
+ "multi_strike": {
+  "cd": 7.0,
+  "dmg_mult": 0.8,
+  "hits": 3
+ },
+ "projectile_volley": {
+  "cd": 8.0,
+  "dmg_mult": 0.6,
+  "hits": 3
+ },
+ "armor_stance": {
+  "cd": 12.0,
+  "duration": 4.0,
+  "resist_add": 0.3
+ },
+ "regen": {
+  "cd": 0.0,
+  "regen_pct": 0.01
+ },
+ "breath_cone": {
+  "cd": 9.0,
+  "dmg_mult": 0.5,
+  "duration": 2.0
+ },
+ "wave_blast": {
+  "cd": 10.0,
+  "dmg_mult": 1.8
+ },
+ "laser_rain": {
+  "cd": 9.0,
+  "dmg_mult": 0.5,
+  "hits": 5
+ },
+ "summon_adds": {
+  "cd": 15.0,
+  "adds": 2
+ },
+ "milestone_phase": {
+  "cd": 0.0,
+  "phase_hp": 0.5
+ }
+}

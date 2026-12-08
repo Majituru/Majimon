@@ -1,0 +1,2573 @@
+[
+ {
+  "id": "awakening",
+  "name": "MajiMon Awakening",
+  "branch": "root",
+  "tier": 0,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   0,
+   0
+  ],
+  "parent": null,
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   1
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:naji"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "naji_mastery_1",
+  "name": "NajiMon Mastery I",
+  "branch": "naji",
+  "tier": 1,
+  "d": 1,
+  "l": 0,
+  "grid": [
+   1,
+   -1
+  ],
+  "parent": "awakening",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   11000,
+   13000,
+   15000,
+   17000,
+   68000
+  ],
+  "level_tf": [
+   27,
+   28,
+   29,
+   29,
+   39
+  ],
+  "effects": [
+   [
+    "class_dmg_pct:naji",
+    0.2
+   ],
+   [
+    "class_speed_pct:naji",
+    0.05
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "naji_mastery_2",
+  "name": "NajiMon Mastery II",
+  "branch": "naji",
+  "tier": 2,
+  "d": 2,
+  "l": 0,
+  "grid": [
+   2,
+   -2
+  ],
+  "parent": "naji_mastery_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   68000000,
+   250000000,
+   480000000,
+   930000000,
+   1200000000
+  ],
+  "level_tf": [
+   74,
+   80,
+   83,
+   86,
+   87
+  ],
+  "effects": [
+   [
+    "class_dmg_pct:naji",
+    0.4
+   ],
+   [
+    "class_speed_pct:naji",
+    0.08
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "novaji_evolve",
+  "name": "NovajiMon Evolve",
+  "branch": "naji",
+  "tier": 2,
+  "d": 3,
+  "l": 0,
+  "grid": [
+   3,
+   -3
+  ],
+  "parent": "naji_mastery_2",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:naji"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "vitality_1",
+  "name": "Vitality I",
+  "branch": "health",
+  "tier": 1,
+  "d": 1,
+  "l": 0,
+  "grid": [
+   0,
+   -1
+  ],
+  "parent": "awakening",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   9100,
+   13000,
+   14000,
+   15000,
+   18000
+  ],
+  "level_tf": [
+   26,
+   28,
+   28,
+   29,
+   30
+  ],
+  "effects": [
+   [
+    "hero_hp_pct",
+    0.2
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "regen_1",
+  "name": "Regeneration I",
+  "branch": "health",
+  "tier": 1,
+  "d": 2,
+  "l": -1,
+  "grid": [
+   -1,
+   -2
+  ],
+  "parent": "vitality_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   18000,
+   68000,
+   94000,
+   100000,
+   110000
+  ],
+  "level_tf": [
+   30,
+   39,
+   41,
+   41,
+   42
+  ],
+  "effects": [
+   [
+    "regen_pct",
+    0.004
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "army_cap_1",
+  "name": "Army Cap I",
+  "branch": "health",
+  "tier": 1,
+  "d": 2,
+  "l": 0,
+  "grid": [
+   0,
+   -2
+  ],
+  "parent": "vitality_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   15000,
+   68000,
+   94000,
+   110000,
+   130000
+  ],
+  "level_tf": [
+   29,
+   39,
+   41,
+   42,
+   43
+  ],
+  "effects": [
+   [
+    "army_cap",
+    2
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_water",
+  "name": "Unlock: WajiMon",
+  "branch": "health",
+  "tier": 1,
+  "d": 2,
+  "l": 1,
+  "grid": [
+   1,
+   -2
+  ],
+  "parent": "vitality_1",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:water"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "regen_2",
+  "name": "Regeneration II",
+  "branch": "health",
+  "tier": 2,
+  "d": 3,
+  "l": -1,
+  "grid": [
+   -1,
+   -3
+  ],
+  "parent": "regen_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   4900000,
+   6100000,
+   6700000,
+   7400000,
+   8100000
+  ],
+  "level_tf": [
+   62,
+   63,
+   63,
+   63,
+   64
+  ],
+  "effects": [
+   [
+    "regen_mult_pct",
+    0.25
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "vitality_2",
+  "name": "Vitality II",
+  "branch": "health",
+  "tier": 2,
+  "d": 3,
+  "l": 0,
+  "grid": [
+   0,
+   -3
+  ],
+  "parent": "army_cap_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000,
+   1500000,
+   4900000,
+   5400000,
+   5900000
+  ],
+  "level_tf": [
+   56,
+   56,
+   62,
+   62,
+   62
+  ],
+  "effects": [
+   [
+    "hero_hp_pct",
+    0.35
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "water_passive",
+  "name": "WajiMon Passive",
+  "branch": "health",
+  "tier": 1,
+  "d": 3,
+  "l": 1,
+  "grid": [
+   1,
+   -3
+  ],
+  "parent": "unlock_water",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   43000000000
+  ],
+  "level_tf": [
+   103
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:water"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_life",
+  "name": "Unlock: LiajiMon",
+  "branch": "health",
+  "tier": 2,
+  "d": 4,
+  "l": -1,
+  "grid": [
+   -1,
+   -4
+  ],
+  "parent": "regen_2",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:life"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "army_cap_2",
+  "name": "Army Cap II",
+  "branch": "health",
+  "tier": 2,
+  "d": 4,
+  "l": 0,
+  "grid": [
+   0,
+   -4
+  ],
+  "parent": "vitality_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   7600000,
+   9400000,
+   15000000,
+   18000000,
+   35000000
+  ],
+  "level_tf": [
+   64,
+   65,
+   67,
+   68,
+   71
+  ],
+  "effects": [
+   [
+    "army_cap",
+    4
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_water",
+  "name": "Evolve: TsujiMon",
+  "branch": "health",
+  "tier": 2,
+  "d": 4,
+  "l": 1,
+  "grid": [
+   1,
+   -4
+  ],
+  "parent": "water_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:water"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "life_passive",
+  "name": "LiajiMon Passive",
+  "branch": "health",
+  "tier": 2,
+  "d": 5,
+  "l": -1,
+  "grid": [
+   -1,
+   -5
+  ],
+  "parent": "unlock_life",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   83000000000
+  ],
+  "level_tf": [
+   106
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:life"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "vitality_3",
+  "name": "Vitality III",
+  "branch": "health",
+  "tier": 3,
+  "d": 5,
+  "l": 0,
+  "grid": [
+   0,
+   -5
+  ],
+  "parent": "army_cap_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   3500000000,
+   5600000000,
+   6200000000,
+   6800000000,
+   7500000000
+  ],
+  "level_tf": [
+   92,
+   94,
+   94,
+   94,
+   94
+  ],
+  "effects": [
+   [
+    "hero_hp_pct",
+    0.5
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_life",
+  "name": "Evolve: VerjiMon",
+  "branch": "health",
+  "tier": 3,
+  "d": 6,
+  "l": -1,
+  "grid": [
+   -1,
+   -6
+  ],
+  "parent": "life_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:life"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "second_wind",
+  "name": "Second Wind",
+  "branch": "health",
+  "tier": 3,
+  "d": 6,
+  "l": 0,
+  "grid": [
+   0,
+   -6
+  ],
+  "parent": "vitality_3",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   5600000000
+  ],
+  "level_tf": [
+   94
+  ],
+  "effects": [
+   [
+    "second_wind",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "vitality_4",
+  "name": "Vitality IV",
+  "branch": "health",
+  "tier": 4,
+  "d": 7,
+  "l": 0,
+  "grid": [
+   0,
+   -7
+  ],
+  "parent": "second_wind",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5300000000000,
+   7200000000000,
+   9700000000000,
+   13000000000000,
+   18000000000000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "hero_hp_pct",
+    0.8
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "army_cap_3",
+  "name": "Army Cap III",
+  "branch": "health",
+  "tier": 4,
+  "d": 7,
+  "l": 1,
+  "grid": [
+   1,
+   -7
+  ],
+  "parent": "second_wind",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   140000000000000,
+   210000000000000,
+   320000000000000,
+   470000000000000,
+   710000000000000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "army_cap",
+    12
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "sharp_click_1",
+  "name": "Sharp Click I",
+  "branch": "attack",
+  "tier": 1,
+  "d": 1,
+  "l": 0,
+  "grid": [
+   1,
+   0
+  ],
+  "parent": "awakening",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   4600,
+   11000,
+   13000,
+   14000,
+   15000
+  ],
+  "level_tf": [
+   22,
+   27,
+   28,
+   28,
+   29
+  ],
+  "effects": [
+   [
+    "mouse_dmg_pct",
+    0.25
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "auto_strike",
+  "name": "Auto-Strike",
+  "branch": "attack",
+  "tier": 1,
+  "d": 2,
+  "l": -1,
+  "grid": [
+   2,
+   -1
+  ],
+  "parent": "sharp_click_1",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   4600
+  ],
+  "level_tf": [
+   22
+  ],
+  "effects": [
+   [
+    "auto_strike",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "swift_strike_1",
+  "name": "Swift Strike I",
+  "branch": "attack",
+  "tier": 1,
+  "d": 2,
+  "l": 0,
+  "grid": [
+   2,
+   0
+  ],
+  "parent": "sharp_click_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   15000,
+   18000,
+   79000,
+   94000,
+   110000
+  ],
+  "level_tf": [
+   29,
+   30,
+   40,
+   41,
+   42
+  ],
+  "effects": [
+   [
+    "speed_all_pct",
+    0.1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_fire",
+  "name": "Unlock: FajiMon",
+  "branch": "attack",
+  "tier": 1,
+  "d": 2,
+  "l": 1,
+  "grid": [
+   2,
+   1
+  ],
+  "parent": "sharp_click_1",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:fire"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "sharp_click_2",
+  "name": "Sharp Click II",
+  "branch": "attack",
+  "tier": 2,
+  "d": 3,
+  "l": -1,
+  "grid": [
+   3,
+   -1
+  ],
+  "parent": "auto_strike",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000,
+   1500000,
+   4900000,
+   5400000,
+   5900000
+  ],
+  "level_tf": [
+   56,
+   56,
+   62,
+   62,
+   62
+  ],
+  "effects": [
+   [
+    "mouse_dmg_pct",
+    0.4
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "majimon_might_1",
+  "name": "Majimon Might I",
+  "branch": "attack",
+  "tier": 2,
+  "d": 3,
+  "l": 0,
+  "grid": [
+   3,
+   0
+  ],
+  "parent": "swift_strike_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   130000,
+   800000,
+   980000,
+   1200000,
+   1300000
+  ],
+  "level_tf": [
+   43,
+   53,
+   54,
+   55,
+   55
+  ],
+  "effects": [
+   [
+    "majimon_dmg_pct",
+    0.25
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "fire_passive",
+  "name": "FajiMon Passive",
+  "branch": "attack",
+  "tier": 1,
+  "d": 3,
+  "l": 1,
+  "grid": [
+   3,
+   1
+  ],
+  "parent": "unlock_fire",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   28000000000
+  ],
+  "level_tf": [
+   101
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:fire"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "backline_focus",
+  "name": "Backline Focus",
+  "branch": "attack",
+  "tier": 2,
+  "d": 4,
+  "l": -1,
+  "grid": [
+   4,
+   -1
+  ],
+  "parent": "sharp_click_2",
+  "max_lv": 3,
+  "currency": "nc",
+  "costs": [
+   9400000,
+   15000000,
+   18000000
+  ],
+  "level_tf": [
+   65,
+   67,
+   68
+  ],
+  "effects": [
+   [
+    "backline_focus",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "majimon_might_2",
+  "name": "Majimon Might II",
+  "branch": "attack",
+  "tier": 3,
+  "d": 4,
+  "l": 0,
+  "grid": [
+   4,
+   0
+  ],
+  "parent": "majimon_might_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   18000000,
+   44000000,
+   200000000,
+   390000000,
+   600000000
+  ],
+  "level_tf": [
+   68,
+   72,
+   79,
+   82,
+   84
+  ],
+  "effects": [
+   [
+    "majimon_dmg_pct",
+    0.45
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_fire",
+  "name": "Evolve: InfajiMon",
+  "branch": "attack",
+  "tier": 2,
+  "d": 4,
+  "l": 1,
+  "grid": [
+   4,
+   1
+  ],
+  "parent": "fire_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:fire"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_air",
+  "name": "Unlock: AajiMon",
+  "branch": "attack",
+  "tier": 2,
+  "d": 4,
+  "l": 2,
+  "grid": [
+   4,
+   2
+  ],
+  "parent": "fire_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:air"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "swift_strike_2",
+  "name": "Swift Strike II",
+  "branch": "attack",
+  "tier": 3,
+  "d": 5,
+  "l": -1,
+  "grid": [
+   5,
+   -1
+  ],
+  "parent": "backline_focus",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1800000000,
+   2000000000,
+   2800000000,
+   3100000000,
+   3500000000
+  ],
+  "level_tf": [
+   89,
+   89,
+   91,
+   91,
+   92
+  ],
+  "effects": [
+   [
+    "speed_all_pct",
+    0.15
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "skill_haste_1",
+  "name": "Skill Haste I",
+  "branch": "attack",
+  "tier": 3,
+  "d": 5,
+  "l": 0,
+  "grid": [
+   5,
+   0
+  ],
+  "parent": "majimon_might_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5600000000,
+   6200000000,
+   6800000000,
+   7500000000,
+   8300000000
+  ],
+  "level_tf": [
+   94,
+   94,
+   94,
+   94,
+   94
+  ],
+  "effects": [
+   [
+    "skill_haste",
+    0.05
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "air_passive",
+  "name": "AajiMon Passive",
+  "branch": "attack",
+  "tier": 2,
+  "d": 5,
+  "l": 2,
+  "grid": [
+   5,
+   2
+  ],
+  "parent": "unlock_air",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   67000000000
+  ],
+  "level_tf": [
+   105
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:air"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "majimon_might_3",
+  "name": "Majimon Might III",
+  "branch": "attack",
+  "tier": 4,
+  "d": 6,
+  "l": 0,
+  "grid": [
+   6,
+   0
+  ],
+  "parent": "skill_haste_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   11000000000,
+   200000000000,
+   310000000000,
+   480000000000,
+   740000000000
+  ],
+  "level_tf": [
+   97,
+   110,
+   112,
+   114,
+   116
+  ],
+  "effects": [
+   [
+    "majimon_dmg_pct",
+    0.75
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_air",
+  "name": "Evolve: HurjiMon",
+  "branch": "attack",
+  "tier": 3,
+  "d": 6,
+  "l": 2,
+  "grid": [
+   6,
+   2
+  ],
+  "parent": "air_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:air"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "skill_haste_2",
+  "name": "Skill Haste II",
+  "branch": "attack",
+  "tier": 4,
+  "d": 7,
+  "l": 0,
+  "grid": [
+   7,
+   0
+  ],
+  "parent": "majimon_might_3",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1300000000000000,
+   2000000000000000,
+   2900000000000000,
+   4400000000000000,
+   6600000000000000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "skill_haste",
+    0.06
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "coin_gain_1",
+  "name": "Coin Gain I",
+  "branch": "utility",
+  "tier": 1,
+  "d": 1,
+  "l": 0,
+  "grid": [
+   -1,
+   0
+  ],
+  "parent": "awakening",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   11000,
+   13000,
+   15000,
+   68000,
+   94000
+  ],
+  "level_tf": [
+   27,
+   28,
+   29,
+   39,
+   41
+  ],
+  "effects": [
+   [
+    "moncoin_pct",
+    0.2
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "armor_1",
+  "name": "Armor I",
+  "branch": "utility",
+  "tier": 1,
+  "d": 2,
+  "l": -1,
+  "grid": [
+   -2,
+   -1
+  ],
+  "parent": "coin_gain_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   13000,
+   15000,
+   18000,
+   68000,
+   94000
+  ],
+  "level_tf": [
+   28,
+   29,
+   30,
+   39,
+   41
+  ],
+  "effects": [
+   [
+    "armor_pts",
+    0.03
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "wave_density_1",
+  "name": "Wave Density I",
+  "branch": "utility",
+  "tier": 1,
+  "d": 2,
+  "l": 0,
+  "grid": [
+   -2,
+   0
+  ],
+  "parent": "coin_gain_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   24000,
+   94000,
+   110000,
+   130000,
+   140000
+  ],
+  "level_tf": [
+   32,
+   41,
+   42,
+   43,
+   43
+  ],
+  "effects": [
+   [
+    "wave_density",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "blast_radius_1",
+  "name": "Blast Radius I",
+  "branch": "utility",
+  "tier": 1,
+  "d": 2,
+  "l": 1,
+  "grid": [
+   -2,
+   1
+  ],
+  "parent": "coin_gain_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   13000,
+   15000,
+   24000,
+   94000,
+   100000
+  ],
+  "level_tf": [
+   28,
+   29,
+   32,
+   41,
+   41
+  ],
+  "effects": [
+   [
+    "mouse_area_pct",
+    0.15
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "auto_upgrade",
+  "name": "Auto-Upgrade",
+  "branch": "utility",
+  "tier": 1,
+  "d": 3,
+  "l": -1,
+  "grid": [
+   -3,
+   -1
+  ],
+  "parent": "armor_1",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   15000
+  ],
+  "level_tf": [
+   29
+  ],
+  "effects": [
+   [
+    "auto_upgrade",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "coin_gain_2",
+  "name": "Coin Gain II",
+  "branch": "utility",
+  "tier": 2,
+  "d": 3,
+  "l": 0,
+  "grid": [
+   -3,
+   0
+  ],
+  "parent": "wave_density_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000,
+   1500000,
+   1700000,
+   4900000,
+   5400000
+  ],
+  "level_tf": [
+   56,
+   56,
+   56,
+   62,
+   62
+  ],
+  "effects": [
+   [
+    "moncoin_pct",
+    0.35
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_earth",
+  "name": "Unlock: EajiMon",
+  "branch": "utility",
+  "tier": 1,
+  "d": 3,
+  "l": 1,
+  "grid": [
+   -3,
+   1
+  ],
+  "parent": "blast_radius_1",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:earth"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "upgrade_cap_1",
+  "name": "Upgrade Cap I",
+  "branch": "utility",
+  "tier": 1,
+  "d": 4,
+  "l": -1,
+  "grid": [
+   -4,
+   -1
+  ],
+  "parent": "auto_upgrade",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   24000,
+   160000,
+   1400000,
+   6100000,
+   18000000
+  ],
+  "level_tf": [
+   32,
+   44,
+   56,
+   63,
+   68
+  ],
+  "effects": [
+   [
+    "upgrade_cap",
+    16
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "node_harvester_1",
+  "name": "Node Harvester I",
+  "branch": "utility",
+  "tier": 2,
+  "d": 4,
+  "l": 0,
+  "grid": [
+   -4,
+   0
+  ],
+  "parent": "coin_gain_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   4900000,
+   5400000,
+   5900000,
+   6500000,
+   7200000
+  ],
+  "level_tf": [
+   62,
+   62,
+   62,
+   63,
+   63
+  ],
+  "effects": [
+   [
+    "nodecoin_pct",
+    0.2
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "earth_passive",
+  "name": "EajiMon Passive",
+  "branch": "utility",
+  "tier": 1,
+  "d": 4,
+  "l": 1,
+  "grid": [
+   -4,
+   1
+  ],
+  "parent": "unlock_earth",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   54000000000
+  ],
+  "level_tf": [
+   104
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:earth"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "blitz_path_1",
+  "name": "Blitz Path I",
+  "branch": "utility",
+  "tier": 2,
+  "d": 5,
+  "l": -1,
+  "grid": [
+   -5,
+   -1
+  ],
+  "parent": "upgrade_cap_1",
+  "max_lv": 3,
+  "currency": "nc",
+  "costs": [
+   18000,
+   27000,
+   41000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "blitz_level",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "continuous_wave",
+  "name": "Continuous Wave",
+  "branch": "utility",
+  "tier": 3,
+  "d": 5,
+  "l": 0,
+  "grid": [
+   -5,
+   0
+  ],
+  "parent": "node_harvester_1",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   9400000
+  ],
+  "level_tf": [
+   65
+  ],
+  "effects": [
+   [
+    "continuous_wave",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_earth",
+  "name": "Evolve: QuajiMon",
+  "branch": "utility",
+  "tier": 2,
+  "d": 5,
+  "l": 1,
+  "grid": [
+   -5,
+   1
+  ],
+  "parent": "earth_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:earth"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_void",
+  "name": "Unlock: VajiMon",
+  "branch": "utility",
+  "tier": 2,
+  "d": 5,
+  "l": 2,
+  "grid": [
+   -5,
+   2
+  ],
+  "parent": "earth_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:void"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "wave_rush",
+  "name": "Wave Rush",
+  "branch": "utility",
+  "tier": 3,
+  "d": 6,
+  "l": -1,
+  "grid": [
+   -6,
+   -1
+  ],
+  "parent": "blitz_path_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000000,
+   1500000000,
+   1800000000,
+   2200000000,
+   2800000000
+  ],
+  "level_tf": [
+   88,
+   88,
+   89,
+   90,
+   91
+  ],
+  "effects": [
+   [
+    "enemy_speed_pct",
+    0.12
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "node_harvester_2",
+  "name": "Node Harvester II",
+  "branch": "utility",
+  "tier": 3,
+  "d": 6,
+  "l": 0,
+  "grid": [
+   -6,
+   0
+  ],
+  "parent": "continuous_wave",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000000,
+   1800000000,
+   2800000000,
+   3100000000,
+   5600000000
+  ],
+  "level_tf": [
+   88,
+   89,
+   91,
+   91,
+   94
+  ],
+  "effects": [
+   [
+    "nodecoin_pct",
+    0.35
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "void_passive",
+  "name": "VajiMon Passive",
+  "branch": "utility",
+  "tier": 2,
+  "d": 6,
+  "l": 2,
+  "grid": [
+   -6,
+   2
+  ],
+  "parent": "unlock_void",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   100000000000
+  ],
+  "level_tf": [
+   107
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:void"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "merge_mastery",
+  "name": "Merge Mastery",
+  "branch": "utility",
+  "tier": 3,
+  "d": 7,
+  "l": -1,
+  "grid": [
+   -7,
+   -1
+  ],
+  "parent": "wave_rush",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5600000000,
+   6200000000,
+   6800000000,
+   7500000000,
+   8300000000
+  ],
+  "level_tf": [
+   94,
+   94,
+   94,
+   94,
+   94
+  ],
+  "effects": [
+   [
+    "evolve_req",
+    -1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "coin_gain_3",
+  "name": "Coin Gain III",
+  "branch": "utility",
+  "tier": 4,
+  "d": 7,
+  "l": 0,
+  "grid": [
+   -7,
+   0
+  ],
+  "parent": "node_harvester_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5600000000,
+   7100000000,
+   8900000000,
+   160000000000,
+   250000000000
+  ],
+  "level_tf": [
+   94,
+   95,
+   96,
+   109,
+   111
+  ],
+  "effects": [
+   [
+    "moncoin_pct",
+    0.6
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_void",
+  "name": "Evolve: SinjiMon",
+  "branch": "utility",
+  "tier": 3,
+  "d": 7,
+  "l": 2,
+  "grid": [
+   -7,
+   2
+  ],
+  "parent": "void_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:void"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "blitz_path_2",
+  "name": "Blitz Path II",
+  "branch": "utility",
+  "tier": 3,
+  "d": 8,
+  "l": -1,
+  "grid": [
+   -8,
+   -1
+  ],
+  "parent": "merge_mastery",
+  "max_lv": 2,
+  "currency": "nc",
+  "costs": [
+   750000000,
+   1100000000
+  ],
+  "level_tf": [
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "blitz_level",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "fusion_synergy",
+  "name": "Fusion Synergy",
+  "branch": "utility",
+  "tier": 4,
+  "d": 8,
+  "l": 0,
+  "grid": [
+   -8,
+   0
+  ],
+  "parent": "coin_gain_3",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   16000000000000,
+   24000000000000,
+   36000000000000,
+   54000000000000,
+   81000000000000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "fusion_transfer",
+    0.05
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": true
+ },
+ {
+  "id": "upgrade_cap_2",
+  "name": "Upgrade Cap II",
+  "branch": "utility",
+  "tier": 4,
+  "d": 9,
+  "l": -1,
+  "grid": [
+   -9,
+   -1
+  ],
+  "parent": "blitz_path_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5600000000,
+   6200000000,
+   380000000000,
+   2200000000000,
+   2800000000000
+  ],
+  "level_tf": [
+   94,
+   94,
+   113,
+   121,
+   122
+  ],
+  "effects": [
+   [
+    "upgrade_cap",
+    30
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "crit_chance_1",
+  "name": "Crit Chance I",
+  "branch": "chance",
+  "tier": 1,
+  "d": 1,
+  "l": 0,
+  "grid": [
+   0,
+   1
+  ],
+  "parent": "awakening",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   13000,
+   14000,
+   18000,
+   79000,
+   94000
+  ],
+  "level_tf": [
+   28,
+   28,
+   30,
+   40,
+   41
+  ],
+  "effects": [
+   [
+    "crit_chance_add",
+    0.02
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "crit_power_1",
+  "name": "Crit Power I",
+  "branch": "chance",
+  "tier": 1,
+  "d": 2,
+  "l": 0,
+  "grid": [
+   0,
+   2
+  ],
+  "parent": "crit_chance_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   68000,
+   94000,
+   100000,
+   110000,
+   130000
+  ],
+  "level_tf": [
+   39,
+   41,
+   41,
+   42,
+   43
+  ],
+  "effects": [
+   [
+    "crit_damage_add",
+    0.15
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "card_luck_1",
+  "name": "Card Luck I",
+  "branch": "chance",
+  "tier": 1,
+  "d": 2,
+  "l": -1,
+  "grid": [
+   -1,
+   2
+  ],
+  "parent": "crit_chance_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   130000,
+   800000,
+   1200000,
+   1300000,
+   1400000
+  ],
+  "level_tf": [
+   43,
+   53,
+   55,
+   55,
+   56
+  ],
+  "effects": [
+   [
+    "card_luck_1",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_light",
+  "name": "Unlock: LajiMon",
+  "branch": "chance",
+  "tier": 1,
+  "d": 2,
+  "l": 1,
+  "grid": [
+   1,
+   2
+  ],
+  "parent": "crit_chance_1",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:light"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "lucky_drop_1",
+  "name": "Lucky Drop I",
+  "branch": "chance",
+  "tier": 2,
+  "d": 3,
+  "l": 0,
+  "grid": [
+   0,
+   3
+  ],
+  "parent": "crit_power_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   1400000,
+   4900000,
+   5400000,
+   6100000,
+   6700000
+  ],
+  "level_tf": [
+   56,
+   62,
+   62,
+   63,
+   63
+  ],
+  "effects": [
+   [
+    "lucky_drop",
+    0.05
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "card_reroll",
+  "name": "Card Reroll",
+  "branch": "chance",
+  "tier": 2,
+  "d": 3,
+  "l": -1,
+  "grid": [
+   -1,
+   3
+  ],
+  "parent": "card_luck_1",
+  "max_lv": 3,
+  "currency": "nc",
+  "costs": [
+   6100000,
+   6700000,
+   7600000
+  ],
+  "level_tf": [
+   63,
+   63,
+   64
+  ],
+  "effects": [
+   [
+    "card_rerolls",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "auto_pick_cards",
+  "name": "Auto-Pick Cards",
+  "branch": "chance",
+  "tier": 2,
+  "d": 3,
+  "l": -2,
+  "grid": [
+   -2,
+   3
+  ],
+  "parent": "card_luck_1",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   6500
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [
+   [
+    "auto_pick_cards",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "light_passive",
+  "name": "LajiMon Passive",
+  "branch": "chance",
+  "tier": 1,
+  "d": 3,
+  "l": 1,
+  "grid": [
+   1,
+   3
+  ],
+  "parent": "unlock_light",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   35000000000
+  ],
+  "level_tf": [
+   102
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:light"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "crit_chance_2",
+  "name": "Crit Chance II",
+  "branch": "chance",
+  "tier": 3,
+  "d": 4,
+  "l": 0,
+  "grid": [
+   0,
+   4
+  ],
+  "parent": "lucky_drop_1",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   750000000,
+   1400000000,
+   1500000000,
+   1700000000,
+   2200000000
+  ],
+  "level_tf": [
+   85,
+   88,
+   88,
+   88,
+   90
+  ],
+  "effects": [
+   [
+    "crit_chance_add",
+    0.03
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "trail_memory",
+  "name": "Trail Memory",
+  "branch": "chance",
+  "tier": 2,
+  "d": 4,
+  "l": -1,
+  "grid": [
+   -1,
+   4
+  ],
+  "parent": "card_reroll",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   79000,
+   120000,
+   180000,
+   270000,
+   400000
+  ],
+  "level_tf": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "effects": [
+   [
+    "trail_thin",
+    0.06
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_light",
+  "name": "Evolve: RadjiMon",
+  "branch": "chance",
+  "tier": 2,
+  "d": 4,
+  "l": 1,
+  "grid": [
+   1,
+   4
+  ],
+  "parent": "light_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:light"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "unlock_death",
+  "name": "Unlock: DajiMon",
+  "branch": "chance",
+  "tier": 2,
+  "d": 4,
+  "l": 2,
+  "grid": [
+   2,
+   4
+  ],
+  "parent": "light_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "class:death"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "crit_power_2",
+  "name": "Crit Power II",
+  "branch": "chance",
+  "tier": 3,
+  "d": 5,
+  "l": 0,
+  "grid": [
+   0,
+   5
+  ],
+  "parent": "crit_chance_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   2200000000,
+   2800000000,
+   3100000000,
+   4500000000,
+   5600000000
+  ],
+  "level_tf": [
+   90,
+   91,
+   91,
+   93,
+   94
+  ],
+  "effects": [
+   [
+    "crit_damage_add",
+    0.35
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "card_choice",
+  "name": "Card Choice +1",
+  "branch": "chance",
+  "tier": 3,
+  "d": 5,
+  "l": -1,
+  "grid": [
+   -1,
+   5
+  ],
+  "parent": "trail_memory",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   5600000000
+  ],
+  "level_tf": [
+   94
+  ],
+  "effects": [
+   [
+    "card_choices",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "death_passive",
+  "name": "DajiMon Passive",
+  "branch": "chance",
+  "tier": 2,
+  "d": 5,
+  "l": 2,
+  "grid": [
+   2,
+   5
+  ],
+  "parent": "unlock_death",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   130000000000
+  ],
+  "level_tf": [
+   108
+  ],
+  "effects": [],
+  "unlocks": [
+   "passive:death"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "crit_power_3",
+  "name": "Crit Power III",
+  "branch": "chance",
+  "tier": 4,
+  "d": 6,
+  "l": 0,
+  "grid": [
+   0,
+   6
+  ],
+  "parent": "crit_power_2",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   600000000000,
+   920000000000,
+   1100000000000,
+   1400000000000,
+   1800000000000
+  ],
+  "level_tf": [
+   115,
+   117,
+   118,
+   119,
+   120
+  ],
+  "effects": [
+   [
+    "crit_damage_add",
+    0.75
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "card_luck_2",
+  "name": "Card Luck II",
+  "branch": "chance",
+  "tier": 3,
+  "d": 6,
+  "l": -1,
+  "grid": [
+   -1,
+   6
+  ],
+  "parent": "card_choice",
+  "max_lv": 5,
+  "currency": "nc",
+  "costs": [
+   5600000000,
+   6200000000,
+   6800000000,
+   7500000000,
+   8300000000
+  ],
+  "level_tf": [
+   94,
+   94,
+   94,
+   94,
+   94
+  ],
+  "effects": [
+   [
+    "card_luck_2",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "evolve_death",
+  "name": "Evolve: ReajiMon",
+  "branch": "chance",
+  "tier": 3,
+  "d": 6,
+  "l": 2,
+  "grid": [
+   2,
+   6
+  ],
+  "parent": "death_passive",
+  "max_lv": 1,
+  "currency": "mc",
+  "costs": [
+   1
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [
+   "evolve:death"
+  ],
+  "sealed_until_rebirth": false
+ },
+ {
+  "id": "double_card",
+  "name": "Double Card",
+  "branch": "chance",
+  "tier": 4,
+  "d": 7,
+  "l": -1,
+  "grid": [
+   -1,
+   7
+  ],
+  "parent": "card_luck_2",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   11000000000000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [
+   [
+    "double_card",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false
+ }
+]

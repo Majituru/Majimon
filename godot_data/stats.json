@@ -1,0 +1,298 @@
+{
+ "mouse_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "majimon_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "class_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "class_speed_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "speed_all_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "dmg_all_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "boss_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "skill_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "crit_chance_add": {
+  "kind": "add",
+  "cap": 1.0
+ },
+ "crit_damage_add": {
+  "kind": "add",
+  "cap": null
+ },
+ "skill_haste": {
+  "kind": "add",
+  "cap": 0.55
+ },
+ "mouse_area_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "hero_hp_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "regen_pct": {
+  "kind": "add",
+  "cap": 0.1
+ },
+ "regen_mult_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "armor_pts": {
+  "kind": "add",
+  "cap": 0.8
+ },
+ "second_wind": {
+  "kind": "flag",
+  "cap": null
+ },
+ "ranged_dmg_taken_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "enemy_dps_taken_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "moncoin_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "nodecoin_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "lucky_drop": {
+  "kind": "add",
+  "cap": 1.0
+ },
+ "crit_coin_bonus": {
+  "kind": "add",
+  "cap": null
+ },
+ "army_cap": {
+  "kind": "count",
+  "cap": null
+ },
+ "upgrade_cap": {
+  "kind": "count",
+  "cap": null
+ },
+ "evolve_req": {
+  "kind": "count",
+  "cap": null
+ },
+ "fusion_transfer": {
+  "kind": "add",
+  "cap": null
+ },
+ "wave_density": {
+  "kind": "count",
+  "cap": null
+ },
+ "enemy_speed_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "blitz_level": {
+  "kind": "count",
+  "cap": 5
+ },
+ "trail_thin": {
+  "kind": "add",
+  "cap": 0.3
+ },
+ "auto_strike": {
+  "kind": "flag",
+  "cap": null
+ },
+ "auto_upgrade": {
+  "kind": "flag",
+  "cap": null
+ },
+ "continuous_wave": {
+  "kind": "flag",
+  "cap": null
+ },
+ "auto_pick_cards": {
+  "kind": "flag",
+  "cap": null
+ },
+ "backline_focus": {
+  "kind": "count",
+  "cap": null
+ },
+ "card_luck_1": {
+  "kind": "count",
+  "cap": null
+ },
+ "card_luck_2": {
+  "kind": "count",
+  "cap": null
+ },
+ "card_rerolls": {
+  "kind": "count",
+  "cap": null
+ },
+ "card_choices": {
+  "kind": "count",
+  "cap": null
+ },
+ "double_card": {
+  "kind": "flag",
+  "cap": null
+ },
+ "passive_power_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "skill_haste_cap_chrono": {
+  "kind": "flag",
+  "cap": null
+ },
+ "chain_strike": {
+  "kind": "add",
+  "cap": null
+ },
+ "chill_field": {
+  "kind": "add",
+  "cap": 0.6
+ },
+ "heal_per_10_kills": {
+  "kind": "add",
+  "cap": null
+ },
+ "mouse_vs_ranged_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "dmg_vs_low_hp_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "skill_echo": {
+  "kind": "add",
+  "cap": 1.0
+ },
+ "naji_crit_shockwave": {
+  "kind": "add",
+  "cap": null
+ },
+ "burn_spread": {
+  "kind": "count",
+  "cap": null
+ },
+ "soak_bonus": {
+  "kind": "add",
+  "cap": null
+ },
+ "dmg_vs_slowed_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "poison_rate_mult": {
+  "kind": "add",
+  "cap": null
+ },
+ "stun_poison_wave": {
+  "kind": "flag",
+  "cap": null
+ },
+ "pierce_ramp": {
+  "kind": "add",
+  "cap": null
+ },
+ "pull_radius_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "mark_bonus": {
+  "kind": "add",
+  "cap": null
+ },
+ "crit_vs_marked": {
+  "kind": "add",
+  "cap": null
+ },
+ "shred_rate_mult": {
+  "kind": "add",
+  "cap": null
+ },
+ "true_dmg_at_zero_resist": {
+  "kind": "pct",
+  "cap": null
+ },
+ "root_duration_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "dmg_vs_rooted_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "execute_threshold_add": {
+  "kind": "add",
+  "cap": null
+ },
+ "execute_frenzy": {
+  "kind": "add",
+  "cap": null
+ },
+ "eternal_fire": {
+  "kind": "flag",
+  "cap": null
+ },
+ "permafrost": {
+  "kind": "flag",
+  "cap": null
+ },
+ "solar_eclipse": {
+  "kind": "flag",
+  "cap": null
+ },
+ "execute_heal": {
+  "kind": "add",
+  "cap": null
+ },
+ "overheal_to_dmg": {
+  "kind": "add",
+  "cap": null
+ },
+ "magma_tempest": {
+  "kind": "add",
+  "cap": null
+ },
+ "astral_storm": {
+  "kind": "add",
+  "cap": null
+ },
+ "decree_per_star": {
+  "kind": "add",
+  "cap": null
+ },
+ "convergence_nova": {
+  "kind": "count",
+  "cap": null
+ }
+}

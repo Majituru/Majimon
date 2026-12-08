@@ -1,0 +1,249 @@
+## 15. Godot Uygulama Rehberi
+
+Bu bölüm, oyunu Godot'ta yazarken sırayla izlenecek tariftir. Sayılar her zaman `GameData`'dan okunur; aşağıdaki kodlarda sabit sayı yoktur.
+
+### 15.1. Veri Dosyaları (`res://data/`)
+
+Dosyalar proje klasöründe `godot_data/` altında üretilir ve Godot projesine kopyalanır (yerleşim: `godot_data/README.md`). Metinler JSON'da değil `i18n/strings.csv`'dedir; JSON yalnızca id ve sayı taşır (`name` alanları yalnızca geliştirici kolaylığı içindir).
+
+| Dosya | İçerik | Ana alanlar |
+|---|---|---|
+| `params.json` | Tüm global parametreler (§0'daki `P:` değerleri) | `version`, `hp_base`, `hp_growth`, … |
+| `enemy_roles.json` | 5 rol + dalga deseni + açılış katları | `roles{front:{hp,dmg,interval,speed,stop,resist,coin,ranged}}`, `wave_pattern[10]`, `role_unlock_floor{}` |
+| `regions.json` | 20 bölge | `idx, act, name, theme, element, advantage, monsters[{role,name}], boss_kit[]` |
+| `boss_abilities.json` | 10 yetenek şablonu | `cd, dmg_mult, hits, duration, resist_add, regen_pct, adds, phase_hp` |
+| `classes.json` | 9 sınıf, temel + Evolved statlar | §4.1 tablosundaki tüm alanlar |
+| `passives.json` | 8 pasif | `stat, base` |
+| `upgrade_lines.json` | 4 Upgrade satırı türü | `base_cost, kind` |
+| `nodes.json` | 79 Node | `id, branch, tier, d, l, grid, parent, max_lv, currency, costs[], level_tf[], effects[[stat,value]], unlocks[], sealed_until_rebirth` |
+| `rebirth_nodes.json` | 18 kayıt (16 RC + Crown + Eternal Power) | `id, path, cost, parent, special_cost, repeatable` |
+| `cards.json` | 42 kart + nadirlik ağırlıkları | `cards[{id,rarity,req,max_stack,effects}]`, `rarity_weights`, `luck1_delta`, `luck2_delta`, `mythic_awakening_mult` |
+| `fusions.json` | 28 tarif | `id` (`"fire+air"`, kayıttaki `fusion_collection` anahtarı), `a, b, name, theme, skill` |
+| `stats.json` | Stat sözlüğü (StatSystem; açıklamalar GDD §3'te) | `stat: {kind, cap}` |
+| `achievements.json` | 31 Steam başarımı | `id, steam_api_name, condition` (metinler `ach.<id>.*`) |
+| `i18n/strings.csv` | Oyundaki tüm İngilizce metinler (§21) → `res://i18n/` | `keys,en` |
+| `test_vectors.json` | Formül doğrulama girdileri ve beklenen çıktılar (§15.6); `res://tests/` altına konur | `version, tolerance_rel, vectors[{fn, args, expect}]` |
+
+**Godot JSON tuzağı:** `JSON.parse_string()` tüm sayıları **float** döndürür. `GameData` yüklerken int alanlarını (`max_lv`, `cost` (RC), `max_stack`, `idx`, `d`, `l`, `adds`, `hits`) `int()` ile çevirir.
+
+### 15.2. Çekirdek Formüller (`Formulas.gd`)
+
+```gdscript
+class_name Formulas
+# Tum sayilar GameData.P (params.json) uzerinden gelir.
+
+static func enemy_floor(F: int, asc: int) -> int:
+    var P := GameData.P
+    if F > int(P.act2_last_floor):
+        return max(int(P.act2_last_floor) + 1, F - int(P.endless_asc_floors) * asc)
+    return F
+
+static func hp(F: int, asc: int = 0) -> float:
+    var P := GameData.P
+    return P.hp_base * pow(P.hp_growth, enemy_floor(F, asc) - 1)
+
+static func dmg(F: int, asc: int = 0) -> float:
+    var P := GameData.P
+    var A := int(P.act2_last_floor)
+    if F > A:
+        return P.dmg_base * pow(P.dmg_growth, A - 1) * pow(P.endless_dmg_growth, enemy_floor(F, asc) - A)
+    return P.dmg_base * pow(P.dmg_growth, F - 1)
+
+static func moncoin(F: int) -> float:          # gercek kat, carpansiz
+    return GameData.P.moncoin_base * pow(GameData.P.moncoin_growth, F - 1)
+
+static func nodecoin(F: int, overflow: bool) -> float:
+    var g: float = GameData.P.nodecoin_growth_overflow if overflow else GameData.P.nodecoin_growth
+    return GameData.P.nodecoin_base * pow(g, F - 1)
+
+static func is_boss_floor(F: int) -> bool:
+    return F % int(GameData.P.boss_every) == 0 or F == int(GameData.P.endless_last_floor)
+
+static func is_milestone_floor(F: int) -> bool:
+    return F % int(GameData.P.milestone_every) == 0 or F == int(GameData.P.endless_last_floor)
+
+static func region_index(F: int) -> int:        # 1..20, Endless'ta dongusel
+    return ((F - 1) / 10) % 20 + 1
+
+static func M(L: int) -> float:                 # Upgrade hasar egrisi (surekli us)
+    return (1.0 + GameData.P.upg_dmg_linear * L) * pow(GameData.P.upg_dmg_step, L / 10.0)
+
+static func V(L: int) -> float:                 # Hero Vitality
+    return (1.0 + GameData.P.upg_hp_linear * L) * pow(GameData.P.upg_hp_step, L / 10.0)
+
+static func upgrade_cost(base_cost: float, L: int) -> float:
+    return base_cost * pow(GameData.P.upgrade_cost_growth, L)
+
+static func upgrade_cost_bulk(base_cost: float, L: int, n: int) -> float:   # x10 / Max
+    var g: float = GameData.P.upgrade_cost_growth
+    return base_cost * pow(g, L) * (pow(g, n) - 1.0) / (g - 1.0)
+
+static func unit_cost(k: int) -> float:
+    return GameData.P.unit_cost_base * pow(GameData.P.unit_cost_growth, k)
+
+static func floor_coin_units(density: int, F: int, waves: int = -1) -> float:   # ilk `waves` dalganin Front-esdeger coin birimi
+    var tot := 0.0
+    var slots := int(GameData.P.wave_base_slots) + density
+    var n := int(GameData.P.waves_per_floor) if waves < 0 else waves
+    for w in n:
+        for i in slots:
+            var role: String = GameData.wave_pattern[(w + 3 * i) % 10]
+            if F < GameData.role_unlock_floor[role]:
+                role = "front"
+            var cnt := int(GameData.P.swarm_group_size) if role == "swarm" else 1
+            tot += GameData.roles[role].coin * cnt
+    return tot
+
+static func blitz_last_floor(record_boss: int, blitz_level: int, swift_return: bool) -> int:   # 0 = Blitz yok
+    var tbl: Array = GameData.P.blitz_cruise_floors
+    var n := int(tbl[clampi(blitz_level, 0, tbl.size() - 1)])
+    if swift_return:
+        n = maxi(int(GameData.P.blitz_min_cruise), n - int(GameData.P.swift_return_reach))
+    return maxi(0, record_boss - n)
+
+static func trail_waves(trail_thin: float) -> int:   # Cruise katinin dalga sayisi (yarim yukari)
+    var thin := clampf(trail_thin, 0.0, GameData.P.trail_thin_cap)
+    return maxi(1, int(floor(GameData.P.waves_per_floor * (1.0 - thin) + 0.5 + 1e-9)))
+
+static func trail_coin_scale(density: int, F: int, waves: int) -> float:   # katin toplam coin'i korunur
+    if waves >= int(GameData.P.waves_per_floor):
+        return 1.0
+    return floor_coin_units(density, F) / floor_coin_units(density, F, waves)
+
+static func can_afford(balance: float, price: float) -> bool:
+    return balance >= price * (1.0 - 1e-9)
+```
+
+**Node fiyatı** JSON'da her seviye için hazırdır (`costs[L-1]`). Oyun fiyat üretmez, yalnızca okur.
+
+### 15.3. StatSystem
+
+```gdscript
+# StatSystem.gd (autoload)
+var _src := {}      # "pct" statlar: stat -> {kaynak_id: toplam}
+var _add := {}      # "add"/"count"/"flag": stat -> toplam
+
+func rebuild(profile, run) -> void:
+    _src.clear(); _add.clear()
+    for id in profile.nodes:                         # her Node = bir kaynak
+        var n = GameData.node_by_id[id]
+        for e in n.effects:
+            put("node:" + id, e[0], e[1] * profile.nodes[id])
+    for id in profile.rb_nodes:                      # Rebirth Node'lari (bayraklar)
+        pass                                         # etkileri RunManager/Formulas icinde dogrudan okunur
+    if profile.eternal_power > 0:
+        put("eternal", "dmg_all_pct", 0.10 * profile.eternal_power)
+        put("eternal", "hero_hp_pct", 0.10 * profile.eternal_power)
+    if run:
+        for id in run.cards:                         # her kart = bir kaynak, yiginlar toplanir
+            for e in GameData.card_by_id[id].effects:
+                put("card:" + id, e[0], e[1] * run.cards[id])
+        for el in run.active_passives():             # §4.4
+            put("passive:" + el, GameData.passives[el].stat, run.passive_value(el))
+
+func put(source: String, stat: String, v: float) -> void:
+    # "class_dmg_pct:fire+air" -> iki ayri stat
+    var parts := stat.split(":")
+    if parts.size() == 2 and "+" in parts[1]:
+        for c in parts[1].split("+"):
+            put(source, parts[0] + ":" + c, v)
+        return
+    var base := parts[0]
+    if GameData.stats[base].kind == "pct":
+        if not _src.has(stat): _src[stat] = {}
+        _src[stat][source] = _src[stat].get(source, 0.0) + v
+    else:
+        _add[stat] = _add.get(stat, 0.0) + v
+
+func mult(stat: String) -> float:
+    var m := 1.0
+    for v in _src.get(stat, {}).values():
+        m *= max(0.0, 1.0 + v)
+    return m
+
+func add(stat: String) -> float:
+    var v: float = _add.get(stat, 0.0)
+    var cap = GameData.stats[stat.split(":")[0]].cap
+    return v if cap == null else min(v, cap)    # Endless tavanlari ayrica (§8.1)
+```
+
+### 15.4. Savaş Döngüsü (sabit 60 Hz)
+
+Her `_physics_process(delta)` adımında `RunManager.combat_step(dt)` şu **sabit sırayla** çalışır:
+
+1. **Doğuş:** zamanı gelen yuvalar doğar. Sahnede canlı düşman yoksa sıradaki yuva hemen doğar (hızlı doğma kuralı, §2.3).
+2. **Hareket:** düşmanlar `stop` mesafesine kadar yürür (`speed × Π(1+enemy_speed_pct)`). Durum etkilerinin yavaşlatma ve sabitleme kuralları uygulanır.
+3. **Hedef sıralaması:** aktif düşmanlar ana karaktere uzaklığa göre sıralanır (§3.1).
+4. **Mouse:** bekleme süresi dolduysa (manuel tık veya Auto-Strike) imleç alanındaki tüm düşmanlara vuruş (§3.7).
+5. **Majimon:** her form kendi saldırı zamanlayıcısıyla vurur; skill zamanlayıcıları dolduysa skill kullanılır.
+6. **Durum etkileri:** DoT tikleri, Mark/Shred süreleri, Boss yenilenmesi.
+7. **Ölümler:** canı ≤ 0 olanlar ölür. Execute kontrolü yapılır. Coin'ler eklenir (`EventBus.enemy_killed`).
+8. **Öfke çarpanı:** dalga veya Boss süresine göre hesaplanır (§3.4).
+9. **Düşman saldırıları:** zamanlayıcısı dolan ve menzilde olan düşmanlar vurur (§3.5 hasar formülü).
+10. **Can:** önce yenilenme (tavanlı), sonra alınan hasar uygulanır. Can ≤ 0 ise Second Wind kontrol edilir, yoksa ölüm.
+11. **Dalga sonu:** canlı düşman kalmadıysa `wave_cleared` sinyali verilir, harcama algoritması (§5.4) çalışır ve dalga arası bekleme başlar.
+
+> Simülatör aynı sırayı DPS akışı olarak 0.1 sn adımla yaklaşık hesaplar (`tools/sim.py::fight`). Godot, vuruşları ayrık olaylar olarak uygular. İki modelin ortalama sonucu aynı olmalıdır; sapma §15.6'daki test 7 ile ölçülür.
+
+### 15.5. Run Akışı (`RunManager` durum makinesi)
+
+```
+IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
+     → [F ≤ blitz_last_floor] BLITZ (10 dalga tek seferde, hasarsız; 8 sn koruması → kalan dalgalar WAVE)
+     | [F ≤ B] CRUISE_WAVE (trail_waves dalga, coin × trail_coin_scale)
+     | WAVE (w = 0..9)
+     → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → kapı/Crown ise END)
+     → [F % 10 == 0] pending_cards += 1 (card_earned sinyali; ekran açılmaz)
+     → FLOOR_TRANSITION (Blitz 0.3 / Cruise 1 / normal 4 sn, otomatik kayıt, snapshot) → ...
+     → END (ölüm | Retreat | kapı | Crown | F999) → SUMMARY → NODE_SCREEN / REBIRTH_SCREEN → IDLE
+```
+
+- **Prolog:** `profile.stats.runs == 0` ve Root alınmamışsa START yerine `PROLOGUE` oynar (§6.2).
+- **Auto-Pick Cards:** `profile.automation.cards` açık ve Node alınmışsa `RunManager` hak doğduğu anda `CardOffer.generate()` + `CardOffer.auto_pick()` çağırır; `CardPicker` açılmaz, oyun durmaz, `card_offered` ve `card_picked` sinyalleri yine verilir. Anahtar açıldığında bekleyen haklar aynı yoldan sırayla işlenir.
+- **Kart seçimi (durum makinesinin dışında):** `CardPicker` bir arayüz katmanıdır. Oyuncu Select Card'a (ya da `K`'ye) basınca `get_tree().paused = true` olur, `pending_cards[0]` için teklif yoksa üretilir (`card_offered`), seçim yapılınca kart run'a eklenir (`card_picked`) ve sıradaki hak gösterilir. "Later" ya da son hak seçilince oyun devam eder. Run hangi durumda olursa olsun (Blitz, dalga, Boss) açılabilir; END'de kalan haklar `cards_unpicked` olarak özete yazılır.
+- **BOSS_PASS sırası:** coin'ler eklenir → Endless ise Ascension yükü → can %100. MC ve RC verilmez (ilk kesimde alınmıştı).
+- **BOSS_REWARD sırası:**
+  1. Coin'ler eklenir.
+  2. MC verilir (döngüde ilk kesimse).
+  3. Endless ise RC ve Ascension yükü işlenir.
+  4. Can, Max HP'nin %100'üne çıkarılır.
+  5. Rekor Boss güncellenir (`boss_killed_cycle`).
+  6. Kat temizlendiği için kart hakkı doğar (her 10 katta; Boss'tan bağımsız kural).
+
+### 15.6. Prototip Ölçümleri ve Kabul Testleri
+
+**A. Birim testleri (`tests/test_formulas.gd`):** `test_vectors.json` içindeki her girdi `Formulas` fonksiyonuna verilir ve sonuç beklenen değerle `abs(a−b) ≤ 1e-9 × max(1, |b|)` toleransıyla karşılaştırılır. Vektörler `tools/export_json.py` tarafından simülatörün kendi fonksiyonlarından üretilir. Godot ve simülasyon bu yüzden **aynı sayıyı** vermek zorundadır.
+
+**B. Senaryo testleri (inceleme s.9'dan):**
+
+| # | Senaryo | Geçiş ölçütü |
+|---|---|---|
+| 1 | Prolog ve Root | Prolog 2 kesimle biter ve 2 NC verir. Root 1 NC'dir. Root sonrası 4 dal görünür. Sıfır kesimde (oyuncu hiç tıklamazsa) Prolog 30 sn sonra yine biter ve en az 1 NC verir. |
+| 2 | F10 zafer / yenilgi | Boss'a 0 kartla girilir; zaferde 1 kart hakkı doğar ve seçim ekranı kendiliğinden açılmaz. Yenilgide Boss ödülü ve kart hakkı 0'dır. Aynı döngüde ikinci kesim MC vermez, kart hakkı verir. |
+| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: F1–F30 Blitz (hasarsız), F31–F50 Cruise, F10–F50 Boss'ları Boss Pass ile geçilir ve 5 kart hakkı Select Card'da birikir (Blitz hiç bölünmez). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Blitz katı 8 sn'de bitmezse kalan dalgalar hasar verir. |
+| 4 | Node fiyatı | Coin Gain I'in 5 seviyesi tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
+| 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
+| 6 | R10 → F200 → Endless RC | F190 kapısı R10'u verir ve F200 açılır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
+| 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de 20'şer dalga oynatılır. Godot'taki ortalama dalga süresi ve alınan hasar, `sim.py::fight` sonucunun ±%15 içinde olmalıdır. Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
+| 8 | Kart teklifi | Aynı tohumla 10 000 teklif üretilir. Nadirlik frekansları ağırlıkların ±%1 içinde olmalıdır. Kopya teklif ve uygunsuz kart görülmemelidir. |
+| 9 | Kayıt | Kart teklifi açıkken ya da "Later" ile kapatılmışken çıkış yapılıp girilir: aynı teklif ve aynı sayıda bekleyen hak gelir. Kat ortasında çıkış yapılıp girilir: kat başından devam edilir ve o katın NC'si iki kez verilmez. |
+| 10 | Akış kuralları | Gerçek oyuncu playtest'inde normal Boss başına run sayısı ≤ 3 ve ölümlerin %90'ında ≥ 1 Node alınmalıdır. Tırmanış medyanı ≤ 5 dk olmalıdır. Değilse yalnızca `node_cost_scale` (±0.1) veya `blitz_cruise_floors` ayarlanır. |
+| 11 | Dil (yalnızca İngilizce) | `crosscheck.py` geçer: her anahtar dolu, Türkçe harf yok, yalnızca izinli semboller. Godot'ta `grep` ile `.gd`/`.tscn` dosyalarında oyuncuya görünen sabit metin bulunmaz; eksik anahtar çalışma zamanında anahtarın kendisi olarak görünür ve test bunu yakalar. |
+| 12 | Auto-Pick Cards | Teklif [Common, Epic, Rare, Epic] iken ilk Epic alınır; seçim ekranı açılmaz, oyun durmaz. Anahtar kapalıyken 2 hak birikir; anahtar açılınca ikisi de hemen seçilir ve Select Card butonu gizlenir. Reroll hakkı harcanmaz. |
+
+**C. Ölçülecek telemetri (playtest):**
+
+- **Run bazında:** run başına başlangıç/bitiş katı, süre, NC, alınan Node sayısı, ölüm nedeni.
+- **Kart bazında:** teklif edilen, seçilen ve o run'daki Boss sonucu (Slay the Spire yaklaşımı: teklif / seçilme / kazanma oranları ayrı izlenir).
+
+### 15.7. Önerilen Kodlama Sırası
+
+1. `GameData` + `Formulas` + birim testleri (test_vectors yeşil olmadan ilerleme yok).
+2. Realm sahnesi (görseller yer tutucu şekil, §13 üretim notu): Hero, Mouse, tek düşman rolü, dalga ve kat döngüsü, MonCoin, Mouse Attack / Hero Vitality Upgrade'leri.
+3. Ölüm → Özet → Node ekranı (Root + 4 dal, fiyatlar JSON'dan) → Revive (F1'den) ve Momentum Climb: Rekor Boss, Boss Pass, Blitz, Cruise.
+4. Ordu: NajiMon, sınıf Unlock'ları (MC), Evolve, pasifler, harcama algoritması (§5.4).
+5. Boss: kit yetenekleri, öfke, kontrol kuralları; kart teklifi ve 42 kart.
+6. Kayıt sistemi (§14.3) ve Prolog / FTUE.
+7. Rebirth, Fusion, Rebirth ağacı (Act 2).
+8. Endless, Ascension, F999.
+9. Steam, yerelleştirme, cila.

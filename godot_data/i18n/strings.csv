@@ -1,0 +1,870 @@
+keys,en
+ui.menu.revive,Revive
+ui.menu.settings,Settings
+ui.menu.profile,Profile
+ui.menu.hero_name,Hero Name
+ui.menu.quit,Quit
+ui.currency.moncoin,MonCoin
+ui.currency.nodecoin,NodeCoin
+ui.currency.mutatecoin,MutateCoin
+ui.currency.rebirthcoin,Rebirth Coin
+ui.hud.floor,Floor {floor}
+ui.hud.wave,Wave {wave}/{waves}
+ui.hud.hp,HP {hp}/{max_hp}
+ui.hud.regen,+{value}/s
+ui.hud.armor,Armor {value}%
+ui.hud.wave_rage,WAVE RAGE
+ui.hud.boss_rage,BOSS RAGE
+ui.hud.continuous_wave,Continuous Wave
+ui.hud.retreat,Retreat
+ui.hud.paused,Paused
+ui.tab.upgrade,Upgrade
+ui.tab.majimon,MajiMon
+ui.tab.fusion,Fusion
+ui.tab.locked,???
+ui.buy.x1,x1
+ui.buy.x10,x10
+ui.buy.max,Max
+ui.buy.cost,Cost: {cost}
+ui.buy.level,Lv {level}
+ui.buy.capped,Max Level
+ui.majimon.owned,Owned: {count}/{cap}
+ui.majimon.evolve,Evolve
+ui.majimon.evolve_ready,Evolve ready!
+ui.fusion.inventory,Inventory
+ui.fusion.table,Fusion Table
+ui.fusion.collection,Collection
+ui.fusion.favorites,Favorites
+ui.fusion.fuse,Fuse
+ui.fusion.missing,Missing: {items}
+ui.fusion.fee,Fee: {cost} MonCoin
+ui.fusion.reserve,Fusion Reserve
+ui.fusion.reserve_tip,Auto-buy keeps {pct}% of MonCoin for Fusion fees.
+ui.fusion.exclude,Excluded Classes
+ui.fusion.exclude_tip,Auto-buy never buys or evolves these classes.
+ui.card.title,Choose a Card
+ui.card.reroll,Reroll ({count})
+ui.card.double,Double Card! Choose one more.
+ui.card.select,Select Card
+ui.card.waiting,{count} waiting
+ui.card.milestone,Floor {floor} reward
+ui.card.later,Later
+ui.card.max_stack,Stack {stack}/{max}
+ui.card.auto_picked,Auto-picked: {card}
+ui.auto.buy,Auto-buy
+ui.auto.pick,Auto-pick
+ui.auto.upgrades,Upgrades
+ui.auto.units,Majimon
+ui.auto.cards,Cards
+ui.auto.upgrades_tip,"Buys Realm Upgrades, cheapest first."
+ui.auto.units_tip,Buys and evolves Majimon. Skips Excluded Classes.
+ui.auto.cards_tip,Takes the highest-rarity card for you.
+ui.auto.locked,Unlock: {node}
+ui.cutscene.skip,Skip
+ui.summary.title,Run Summary
+ui.summary.floor_reached,Floor Reached
+ui.summary.kills,Monsters Defeated
+ui.summary.nodecoin,NodeCoin Earned
+ui.summary.mutatecoin,MutateCoin Earned
+ui.summary.rebirthcoin,Rebirth Coin Earned
+ui.summary.time,Run Time
+ui.summary.cause,Cause: {cause}
+ui.summary.cause_death,The Hero fell
+ui.summary.cause_retreat,Retreated
+ui.summary.cards_unpicked,Cards left unpicked: {count}
+ui.summary.upgrade,Upgrade
+ui.summary.revive,Revive
+ui.nodes.title,Node Tree
+ui.nodes.respec,Respec (Free)
+ui.nodes.respec_confirm,Refund all Nodes except the Root?
+ui.nodes.template,Template {n}
+ui.nodes.template_save,Save Template
+ui.nodes.template_load,Load Template
+ui.nodes.rebirth_tree,Rebirth Tree
+ui.nodes.sealed,Sealed
+ui.nodes.level,Lv {level}/{max}
+ui.nodes.cost,Cost: {cost}
+ui.nodes.locked,Requires {node}
+ui.climb.blitz,BLITZ
+ui.climb.cruise,CRUISE
+ui.climb.frontier,New Ground
+ui.climb.record_boss,Record Boss: Floor {floor}
+ui.climb.boss_pass,Boss Pass: Floor {floor} cleared
+ui.climb.blitz_ended,Blitz ended: the army needs to catch up
+ui.rebirth.title,Rebirth
+ui.rebirth.gain,Gain {rc} Rebirth Coin
+ui.rebirth.multipliers,MonCoin x{mc} · NodeCoin x{nc}
+ui.rebirth.resets,"Resets: Node Tree, NodeCoin, MutateCoin, Record Boss"
+ui.rebirth.keeps,"Keeps: Rebirth Tree, Rebirth Coin, Fusion Collection"
+ui.rebirth.confirm,Rebirth
+ui.rebirth.later,Later
+ui.endless.ascension,Eternal Ascension {level}
+ui.endless.shift,Enemies are {floors} floors weaker
+ui.endless.record,Record: Floor {floor}
+ui.endless.eternal_power,Eternal Power {level}
+ui.settings.title,Settings
+ui.settings.display,Display
+ui.settings.audio,Audio
+ui.settings.controls,Controls
+ui.settings.window_mode,Window Mode
+ui.settings.saved,Changes save automatically
+ui.settings.rebind,Press a key…
+ui.settings.reset_keys,Reset to Default
+ui.settings.key_fixed,Esc always opens Settings.
+ui.settings.dmg_numbers,Damage Numbers
+ui.settings.vfx,VFX Intensity
+ui.settings.numbers,Number Format
+ui.settings.skip_seen,Auto-skip Seen Cutscenes
+ui.settings.audio_master,Master Volume
+ui.settings.audio_music,Music
+ui.settings.audio_sfx,Sound Effects
+ui.opt.all,All
+ui.opt.crits_only,Crits Only
+ui.opt.off,Off
+ui.opt.on,On
+ui.opt.full,Full
+ui.opt.balanced,Balanced
+ui.opt.minimal,Minimal
+ui.opt.short,Short (1.25M)
+ui.opt.scientific,Scientific (1.25e6)
+ui.opt.fullscreen,Fullscreen
+ui.opt.windowed,Windowed
+ui.key.tab_upgrade,Upgrade Tab
+ui.key.tab_majimon,MajiMon Tab
+ui.key.tab_fusion,Fusion Tab
+ui.key.pause,Pause
+ui.key.continuous_wave,Continuous Wave
+ui.key.revive,Revive
+ui.key.select_card,Select Card
+ui.key.settings,Settings
+ui.hint.click,Click monsters to attack!
+ui.hint.awakening,Spend NodeCoin to awaken your first MajiMon.
+ui.hint.buy_majimon,Buy NajiMon. They fight at your side.
+ui.hint.upgrades,Upgrades make you stronger for this run.
+ui.hint.card_ready,A card is ready! Open Select Card whenever you like.
+ui.hint.mutatecoin,Region Bosses drop MutateCoin. Use it on special Nodes.
+ui.hint.boss_pass,Bosses you have beaten step aside. Their rewards are still yours.
+ui.hint.blitz,Blitz! Cleared floors rush in all at once.
+ui.hint.evolve,Your Majimon is ready to Evolve!
+ui.hint.fusion,Combine NovajiMon with two Evolved Majimon.
+ui.common.confirm,Confirm
+ui.common.cancel,Cancel
+ui.common.back,Back
+ui.common.close,Close
+ui.common.saving,Saving...
+story.prologue.title,Realm Collapse
+story.prologue.proclamation,The monsters can no longer be controlled. The Capital cannot protect the outer settlements. Everyone must now take responsibility for their own fate.
+story.prologue.wake,You wake in Hearthwood Square. A small light hovers at your side: LunaMon.
+story.prologue.awakening,LunaMon points to the glowing Node. Awaken your first MajiMon.
+story.region.enter,{region}
+story.act1_end.title,Hearthwood Stands
+story.act1_end.line1,"The village is saved, but smoke rises on every horizon."
+story.act1_end.line2,Every city of the Realm is under siege. The journey is not over.
+story.city_gate.line,The gates of {city} open. Its people are still fighting.
+story.capital.title,Aurelia Capital
+story.capital.line,No ruins. No siege. People and monsters walk the marble avenues in perfect peace.
+story.finale.title,The Grand Chancellor
+story.finale.line,The power behind the invasion was the Capital's own ruler all along.
+story.finale.relic,The Aurelia Sovereign Relic falls. A Crown awaits.
+story.endless.title,Endless Realm
+story.endless.line,"The regions return, touched by an eternal light."
+story.eternity.title,Eternity Complete
+story.eternity.line,"Floor 999 falls silent. The Realm is at peace, for now."
+element.normal.name,Normal
+element.neutral.name,Neutral
+element.fire.name,Fire
+element.water.name,Water
+element.earth.name,Earth
+element.air.name,Air
+element.light.name,Light
+element.void.name,Void
+element.life.name,Life
+element.death.name,Death
+rarity.common.name,Common
+rarity.uncommon.name,Uncommon
+rarity.rare.name,Rare
+rarity.epic.name,Epic
+rarity.legendary.name,Legendary
+rarity.mythic.name,Mythic
+role.front.name,Front Line
+role.tank.name,Tank
+role.back.name,Backline
+role.swarm.name,Swarm (group of 3)
+role.boss.name,Region Boss
+node.awakening.name,MajiMon Awakening
+node.awakening.desc,Unlocks NajiMon; reveals the 4 main branches.
+node.naji_mastery_1.name,NajiMon Mastery I
+node.naji_mastery_1.desc,"NajiMon/NovajiMon damage +20%, attack speed +5% per level."
+node.naji_mastery_2.name,NajiMon Mastery II
+node.naji_mastery_2.desc,"NajiMon/NovajiMon damage +40%, attack speed +8% per level."
+node.novaji_evolve.name,NovajiMon Evolve
+node.novaji_evolve.desc,Unlocks NajiMon → NovajiMon evolution.
+node.vitality_1.name,Vitality I
+node.vitality_1.desc,Hero Max HP +20% per level.
+node.regen_1.name,Regeneration I
+node.regen_1.desc,Regenerate 0.4% Max HP/s per level (cap 10%/s).
+node.army_cap_1.name,Army Cap I
+node.army_cap_1.desc,Per-class Majimon purchase limit +2 (10 → 20).
+node.unlock_water.name,Unlock: WajiMon
+node.unlock_water.desc,Unlocks the WajiMon class.
+node.regen_2.name,Regeneration II
+node.regen_2.desc,All Health Regen +25% per level (multiplicative).
+node.vitality_2.name,Vitality II
+node.vitality_2.desc,Hero Max HP +35% per level.
+node.water_passive.name,WajiMon Passive
+node.water_passive.desc,Activates the WajiMon Health Regen passive.
+node.unlock_life.name,Unlock: LiajiMon
+node.unlock_life.desc,Unlocks the LiajiMon class.
+node.army_cap_2.name,Army Cap II
+node.army_cap_2.desc,Per-class Majimon limit +4 (20 → 40).
+node.evolve_water.name,Evolve: TsujiMon
+node.evolve_water.desc,Unlocks WajiMon → TsujiMon evolution.
+node.life_passive.name,LiajiMon Passive
+node.life_passive.desc,Activates the LiajiMon Max HP passive.
+node.vitality_3.name,Vitality III
+node.vitality_3.desc,Hero Max HP +50% per level.
+node.evolve_life.name,Evolve: VerjiMon
+node.evolve_life.desc,Unlocks LiajiMon → VerjiMon evolution.
+node.second_wind.name,Second Wind
+node.second_wind.desc,"Once per run, survive lethal damage at 30% HP."
+node.vitality_4.name,Vitality IV
+node.vitality_4.desc,Hero Max HP +80% per level.
+node.army_cap_3.name,Army Cap III
+node.army_cap_3.desc,Per-class Majimon limit +12 (40 → 100).
+node.sharp_click_1.name,Sharp Click I
+node.sharp_click_1.desc,Mouse Attack damage +25% per level.
+node.auto_strike.name,Auto-Strike
+node.auto_strike.desc,Automatically strikes under the cursor; no clicking needed.
+node.swift_strike_1.name,Swift Strike I
+node.swift_strike_1.desc,Mouse and all Majimon Attack Speed +10% per level.
+node.unlock_fire.name,Unlock: FajiMon
+node.unlock_fire.desc,Unlocks the FajiMon class.
+node.sharp_click_2.name,Sharp Click II
+node.sharp_click_2.desc,Mouse Attack damage +40% per level.
+node.majimon_might_1.name,Majimon Might I
+node.majimon_might_1.desc,All Majimon basic and skill damage +25% per level.
+node.fire_passive.name,FajiMon Passive
+node.fire_passive.desc,Activates the FajiMon Attack % passive.
+node.backline_focus.name,Backline Focus
+node.backline_focus.desc,1 / 2 / 3 chosen Majimon classes may target ranged back-row enemies directly.
+node.majimon_might_2.name,Majimon Might II
+node.majimon_might_2.desc,All Majimon damage +45% per level.
+node.evolve_fire.name,Evolve: InfajiMon
+node.evolve_fire.desc,Unlocks FajiMon → InfajiMon evolution.
+node.unlock_air.name,Unlock: AajiMon
+node.unlock_air.desc,Unlocks the AajiMon class.
+node.swift_strike_2.name,Swift Strike II
+node.swift_strike_2.desc,Mouse and all Majimon Attack Speed +15% per level.
+node.skill_haste_1.name,Skill Haste I
+node.skill_haste_1.desc,Majimon skill cooldown -5% per level.
+node.air_passive.name,AajiMon Passive
+node.air_passive.desc,Activates the AajiMon Attack Speed % passive.
+node.majimon_might_3.name,Majimon Might III
+node.majimon_might_3.desc,All Majimon damage +75% per level.
+node.evolve_air.name,Evolve: HurjiMon
+node.evolve_air.desc,Unlocks AajiMon → HurjiMon evolution.
+node.skill_haste_2.name,Skill Haste II
+node.skill_haste_2.desc,Skill cooldown -6% per level (total cap -55%).
+node.coin_gain_1.name,Coin Gain I
+node.coin_gain_1.desc,MonCoin gain +20% per level.
+node.armor_1.name,Armor I
+node.armor_1.desc,Hero Armor +3 points (3% damage reduction) per level (cap 80%).
+node.wave_density_1.name,Wave Density I
+node.wave_density_1.desc,Enemy slots per wave +1 per level.
+node.blast_radius_1.name,Blast Radius I
+node.blast_radius_1.desc,Mouse Attack area +15% per level.
+node.auto_upgrade.name,Auto-Upgrade
+node.auto_upgrade.desc,Automatically buys Realm Upgrades cheapest-first while MonCoin allows (toggle).
+node.coin_gain_2.name,Coin Gain II
+node.coin_gain_2.desc,MonCoin gain +35% per level.
+node.unlock_earth.name,Unlock: EajiMon
+node.unlock_earth.desc,Unlocks the EajiMon class.
+node.upgrade_cap_1.name,Upgrade Cap I
+node.upgrade_cap_1.desc,Realm Upgrade max level +16 per level (20 → 100).
+node.node_harvester_1.name,Node Harvester I
+node.node_harvester_1.desc,NodeCoin gain +20% per level.
+node.earth_passive.name,EajiMon Passive
+node.earth_passive.desc,Activates the EajiMon Armor passive.
+node.blitz_path_1.name,Blitz Path I
+node.blitz_path_1.desc,"Blitz: floors up to 40 / 30 / 20 below your Record Boss arrive all at once (no Boss, fast transitions)."
+node.continuous_wave.name,Continuous Wave
+node.continuous_wave.desc,Wave gap 2.0 s → 0.5 s (toggle in Realm).
+node.evolve_earth.name,Evolve: QuajiMon
+node.evolve_earth.desc,Unlocks EajiMon → QuajiMon evolution.
+node.unlock_void.name,Unlock: VajiMon
+node.unlock_void.desc,Unlocks the VajiMon class.
+node.wave_rush.name,Wave Rush
+node.wave_rush.desc,Enemy walk speed +12% per level (faster farming).
+node.node_harvester_2.name,Node Harvester II
+node.node_harvester_2.desc,NodeCoin gain +35% per level.
+node.void_passive.name,VajiMon Passive
+node.void_passive.desc,Activates the VajiMon Mouse Attack Area passive.
+node.merge_mastery.name,Merge Mastery
+node.merge_mastery.desc,Units needed to Evolve -1 per level (10 → 5). Evolved power scales with units spent.
+node.coin_gain_3.name,Coin Gain III
+node.coin_gain_3.desc,MonCoin gain +60% per level.
+node.evolve_void.name,Evolve: SinjiMon
+node.evolve_void.desc,Unlocks VajiMon → SinjiMon evolution.
+node.blitz_path_2.name,Blitz Path II
+node.blitz_path_2.desc,Blitz reaches 15 / 10 floors below your Record Boss.
+node.fusion_synergy.name,Fusion Synergy
+node.fusion_synergy.desc,Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.
+node.upgrade_cap_2.name,Upgrade Cap II
+node.upgrade_cap_2.desc,Realm Upgrade max level +30 per level (100 → 250). In Endless the cap stretches +1 per floor.
+node.crit_chance_1.name,Crit Chance I
+node.crit_chance_1.desc,Mouse and all Majimon Crit Chance +2% per level.
+node.crit_power_1.name,Crit Power I
+node.crit_power_1.desc,Crit Damage multiplier +0.15x per level (x1.50 → x2.25 at max level).
+node.card_luck_1.name,Card Luck I
+node.card_luck_1.desc,"Card rarity weights: Common -3, Uncommon +1, Rare +2 per level."
+node.unlock_light.name,Unlock: LajiMon
+node.unlock_light.desc,Unlocks the LajiMon class.
+node.lucky_drop_1.name,Lucky Drop I
+node.lucky_drop_1.desc,5% chance per level for a kill to drop 2x MonCoin & NodeCoin.
+node.card_reroll.name,Card Reroll
+node.card_reroll.desc,1 / 2 / 3 free rerolls per card offer.
+node.auto_pick_cards.name,Auto-Pick Cards
+node.auto_pick_cards.desc,"When a card right arrives, the highest-rarity card in the offer is taken without opening the picker (ties: leftmost; no rerolls). Toggle it in the Realm Auto bar."
+node.light_passive.name,LajiMon Passive
+node.light_passive.desc,Activates the LajiMon Crit Chance passive.
+node.crit_chance_2.name,Crit Chance II
+node.crit_chance_2.desc,Crit Chance +3% per level (total cap 100%).
+node.trail_memory.name,Trail Memory
+node.trail_memory.desc,"Cleared floors (up to your Record Boss, outside Blitz) have 6% fewer waves per level (10 → 7). Floor MonCoin and NodeCoin totals stay the same."
+node.evolve_light.name,Evolve: RadjiMon
+node.evolve_light.desc,Unlocks LajiMon → RadjiMon evolution.
+node.unlock_death.name,Unlock: DajiMon
+node.unlock_death.desc,Unlocks the DajiMon class.
+node.crit_power_2.name,Crit Power II
+node.crit_power_2.desc,Crit Damage +0.35x per level.
+node.card_choice.name,Card Choice +1
+node.card_choice.desc,Card offers show 4 cards instead of 3.
+node.death_passive.name,DajiMon Passive
+node.death_passive.desc,Activates the DajiMon Crit Damage passive.
+node.crit_power_3.name,Crit Power III
+node.crit_power_3.desc,Crit Damage +0.75x per level.
+node.card_luck_2.name,Card Luck II
+node.card_luck_2.desc,"Card rarity weights: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 per level."
+node.evolve_death.name,Evolve: ReajiMon
+node.evolve_death.desc,Unlocks DajiMon → ReajiMon evolution.
+node.double_card.name,Double Card
+node.double_card.desc,20% chance to pick a 2nd card from the same offer after a boss.
+rb.rb_elemental_fusion.name,Elemental Fusion (Root)
+rb.rb_elemental_fusion.desc,"Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick."
+rb.rb_auto_recruit.name,Auto-Recruit Majimon
+rb.rb_auto_recruit.desc,Automatically buys unlocked Majimon while MonCoin allows (follows spend priority).
+rb.rb_auto_evolve.name,Auto-Evolve
+rb.rb_auto_evolve.desc,Automatically evolves Majimon that reach the required count.
+rb.rb_swift_return.name,Swift Return
+rb.rb_swift_return.desc,Blitz reaches 5 floors further (at least 5 Cruise floors remain) and Blitz enemies arrive 50% faster.
+rb.rb_auto_fusion.name,Auto-Fusion Favorite
+rb.rb_auto_fusion.desc,Auto-fuses favourite recipes when stars and MonCoin are ready.
+rb.rb_auto_node.name,Auto-Node Architect
+rb.rb_auto_node.desc,"At run end, auto-buys the selected Node Template cheapest-first."
+rb.rb_mutate_abundance_1.name,Mutate Abundance I
+rb.rb_mutate_abundance_1.desc,Each Region Boss first kill drops 2 MutateCoin instead of 1.
+rb.rb_remembered_path.name,Remembered Path
+rb.rb_remembered_path.desc,"After Rebirth, Bosses up to 50 floors below the gate you just cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once."
+rb.rb_mutate_abundance_2.name,Mutate Abundance II
+rb.rb_mutate_abundance_2.desc,Each Region Boss first kill drops 3 MutateCoin; +2 MutateCoin at the start of each Rebirth.
+rb.rb_node_overflow.name,Node Overflow
+rb.rb_node_overflow.desc,"NodeCoin floor growth base 1.18 → 1.19 (~x2.3 at F100, ~x5.3 at F200)."
+rb.rb_keep_merge.name,Keep Merge Mastery
+rb.rb_keep_merge.desc,Merge Mastery levels are kept through Rebirth.
+rb.rb_star_resonance.name,Star Resonance
+rb.rb_star_resonance.desc,Each Evolved/Fusion unit gains +25% damage per weighted star (a Fusion star counts as 3; additive).
+rb.rb_twin_evolution.name,Twin Evolution
+rb.rb_twin_evolution.desc,25% chance to gain +2 stars instead of +1 when evolving (bonus star carries the same unit power).
+rb.rb_fusion_overdrive.name,Fusion Overdrive
+rb.rb_fusion_overdrive.desc,Fusion power transfer +30% (up to 155% with Synergy).
+rb.rb_passive_mastery.name,Passive Mastery
+rb.rb_passive_mastery.desc,Passive stacking coefficient per distinct Fusion type becomes 1.5 instead of 1.
+rb.rb_mythic_awakening.name,Mythic Awakening
+rb.rb_mythic_awakening.desc,Mythic card weight x2; adds Sovereign's Decree and Cataclysmic Convergence to the pool.
+rb.rb_crown_of_eternity.name,Crown of Eternity
+rb.rb_crown_of_eternity.desc,Unlocked with the Aurelia Sovereign Relic from the F200 boss; starts Endless Mode (F201–F999).
+rb.rb_eternal_power.name,Eternal Power
+rb.rb_eternal_power.desc,"Opens after all RC nodes are owned. Each purchase: all damage +10% and Max HP +10% (unlimited, additive)."
+card.sharpened_focus.name,Sharpened Focus
+card.sharpened_focus.desc,Mouse Attack damage +20%
+card.iron_will.name,Iron Will
+card.iron_will.desc,Hero Max HP +20%
+card.stone_skin.name,Stone Skin
+card.stone_skin.desc,Hero Armor +4 points (capped)
+card.quick_hands.name,Quick Hands
+card.quick_hands.desc,Mouse & Majimon Attack Speed +12%
+card.keen_eye.name,Keen Eye
+card.keen_eye.desc,Mouse & Majimon Crit Chance +6%
+card.brutal_impact.name,Brutal Impact
+card.brutal_impact.desc,Crit Damage +0.30x
+card.wide_sweep.name,Wide Sweep
+card.wide_sweep.desc,Mouse Attack area +18%
+card.copper_rush.name,Copper Rush
+card.copper_rush.desc,MonCoin gain +25% this run
+card.commanders_banner.name,Commander's Banner
+card.commanders_banner.desc,All Majimon damage +25%
+card.vital_surge.name,Vital Surge
+card.vital_surge.desc,Max HP +25% and Health Regen +15%
+card.arcane_tempo.name,Arcane Tempo
+card.arcane_tempo.desc,Majimon skill cooldown -10% (capped)
+card.lethal_precision.name,Lethal Precision
+card.lethal_precision.desc,Crit Chance +8% and Crit Damage +0.40x
+card.giant_slayer.name,Giant Slayer
+card.giant_slayer.desc,All damage vs Region Bosses +35%
+card.shockwave_click.name,Shockwave Click
+card.shockwave_click.desc,Mouse Attack +25% and Mouse area +20%
+card.node_magnet.name,Node Magnet
+card.node_magnet.desc,NodeCoin gain +20% this run
+card.fortified_line.name,Fortified Line
+card.fortified_line.desc,Armor +5 points and -10% damage from ranged enemies
+card.chain_strike.name,Chain Strike
+card.chain_strike.desc,Every 5th Mouse strike chains to 3 nearby enemies for 100% Mouse damage
+card.chilling_field.name,Chilling Field
+card.chilling_field.desc,Enemies within 120 px in front of the hero are slowed 25% (+10% area per stack)
+card.vampiric_harvest.name,Vampiric Harvest
+card.vampiric_harvest.desc,Every 10 kills heals 2% Max HP
+card.backline_hunter.name,Backline Hunter
+card.backline_hunter.desc,Mouse deals +60% damage to ranged back-row enemies
+card.executioners_mark.name,Executioner's Mark
+card.executioners_mark.desc,+50% damage from all sources to enemies below 30% HP
+card.skill_echo.name,Skill Echo
+card.skill_echo.desc,Majimon skills have 20% chance to recast at 50% power
+card.golden_crit.name,Golden Crit
+card.golden_crit.desc,Kills by critical hits drop +15% MonCoin
+card.kinetic_burst.name,Kinetic Burst
+card.kinetic_burst.desc,NajiMon/NovajiMon crits release a 50%-damage knockback ripple
+card.wildfire_spread.name,Wildfire Spread
+card.wildfire_spread.desc,Burn damage +45%; burning enemies spread fire to 2 nearby on death
+card.riptide_surge.name,Riptide Surge
+card.riptide_surge.desc,Soak slow +20%; slowed enemies take +25% damage
+card.tremor_echo.name,Tremor Echo
+card.tremor_echo.desc,Poison stacks build 2x faster; stuns end with a poison wave
+card.tailwind_barrage.name,Tailwind Barrage
+card.tailwind_barrage.desc,Pierce shots gain +10% per enemy pierced; Pull radius +25%
+card.blinding_radiance.name,Blinding Radiance
+card.blinding_radiance.desc,Mark multiplier +25%; +15% Crit Chance vs marked enemies
+card.abyssal_fracture.name,Abyssal Fracture
+card.abyssal_fracture.desc,Armor Shred works 2x faster; zero-resist enemies take +35% true damage
+card.natures_ward.name,Nature's Ward
+card.natures_ward.desc,Root duration +40%; all Majimon deal +30% to rooted enemies
+card.soul_siphon.name,Soul Siphon
+card.soul_siphon.desc,Execute threshold +5%; each execute grants +20% damage for 3 s
+card.eternal_fire.name,Eternal Fire
+card.eternal_fire.desc,Fire & Air hits become piercing undying blue flame
+card.permafrost_mire.name,Permafrost Mire
+card.permafrost_mire.desc,Soaked + poisoned enemies freeze 2 s and take +100% poison damage
+card.solar_eclipse.name,Solar Eclipse
+card.solar_eclipse.desc,Mark + Shred makes black-hole blasts guaranteed crits
+card.circle_of_rebirth.name,Circle of Rebirth
+card.circle_of_rebirth.desc,Each execute heals 3% HP; overheal converts to up to +40% damage
+card.magma_tempest.name,Magma Tempest
+card.magma_tempest.desc,Burning + stunned enemies erupt for 3% Max HP/s (0.5% on bosses)
+card.astral_storm.name,Astral Storm
+card.astral_storm.desc,Icicles rain on enemies inside Pull vortexes (+80% area damage)
+card.prismatic_resonance.name,Prismatic Resonance
+card.prismatic_resonance.desc,All Majimon & Fusion damage x2.0; all active passives +50%
+card.chrono_overdrive.name,Chrono Overdrive
+card.chrono_overdrive.desc,Mouse & Majimon Attack Speed x1.5; Skill Haste cap 55% → 65%
+card.sovereigns_decree.name,Sovereign's Decree
+card.sovereigns_decree.desc,"Each weighted star on the field (Evolved ★ = 1, Fusion ★ = 3) gives the army +35% damage (additive)"
+card.cataclysmic_convergence.name,Cataclysmic Convergence
+card.cataclysmic_convergence.desc,Every 10th Majimon skill triggers a screen-wide elemental nova (5x that skill's damage)
+class.naji.base,NajiMon
+class.naji.evo,NovajiMon
+class.naji.hit_type,Single / Ricochet
+class.naji.basic,Kinetic Bolt
+class.naji.basic_fx,Precision Crit
+class.naji.skill,Kinetic Shockwave
+class.naji.evo_basic,Hyper Pulse
+class.naji.evo_fx,Overcrit
+class.naji.evo_skill,Astral Shockwave
+class.fire.base,FajiMon
+class.fire.evo,InfajiMon
+class.fire.hit_type,Area (AoE)
+class.fire.basic,Ember Bolt
+class.fire.basic_fx,Burn
+class.fire.skill,Magma Eruption
+class.fire.evo_basic,Blaze Orb
+class.fire.evo_fx,Intense Burn
+class.fire.evo_skill,Supernova
+class.water.base,WajiMon
+class.water.evo,TsujiMon
+class.water.hit_type,Single / Wave
+class.water.basic,Aqua Jet
+class.water.basic_fx,Soak
+class.water.skill,Tidal Bomb
+class.water.evo_basic,Hydro Spear
+class.water.evo_fx,Deep Soak
+class.water.evo_skill,Abyssal Tsunami
+class.earth.base,EajiMon
+class.earth.evo,QuajiMon
+class.earth.hit_type,Area (AoE)
+class.earth.basic,Venom Stone
+class.earth.basic_fx,Poison
+class.earth.skill,Tectonic Rupture
+class.earth.evo_basic,Blight Boulder
+class.earth.evo_fx,Corrosive Poison
+class.earth.evo_skill,Cataclysmic Quake
+class.air.base,AajiMon
+class.air.evo,HurjiMon
+class.air.hit_type,Pierce
+class.air.basic,Gale Blade
+class.air.basic_fx,Pierce
+class.air.skill,Tempest Vortex
+class.air.evo_basic,Cyclone Crescent
+class.air.evo_fx,Multi-Pierce
+class.air.evo_skill,Eye of the Hurricane
+class.light.base,LajiMon
+class.light.evo,RadjiMon
+class.light.hit_type,Single / Pillar
+class.light.basic,Radiant Bolt
+class.light.basic_fx,Mark
+class.light.skill,Solar Pillar
+class.light.evo_basic,Solar Lance
+class.light.evo_fx,Radiant Mark
+class.light.evo_skill,Heavenly Convergence
+class.void.base,VajiMon
+class.void.evo,SinjiMon
+class.void.hit_type,Contact / Black Hole
+class.void.basic,Null Orb
+class.void.basic_fx,Armor Shred
+class.void.skill,Singularity
+class.void.evo_basic,Abyssal Sphere
+class.void.evo_fx,Total Shred
+class.void.evo_skill,Supermassive Collapse
+class.life.base,LiajiMon
+class.life.evo,VerjiMon
+class.life.hit_type,Multi-Shot / Area
+class.life.basic,Thorn Dart
+class.life.basic_fx,Root
+class.life.skill,Overgrowth
+class.life.evo_basic,Briar Volley
+class.life.evo_fx,Entangle
+class.life.evo_skill,World Tree's Embrace
+class.death.base,DajiMon
+class.death.evo,ReajiMon
+class.death.hit_type,Scythe / Execute
+class.death.basic,Soul Scythe
+class.death.basic_fx,Execute
+class.death.skill,Reaper's Harvest
+class.death.evo_basic,Phantom Cleaver
+class.death.evo_fx,Grim Execute
+class.death.evo_skill,Soul Apocalypse
+region.1.name,Hearthwood Village
+region.1.theme,Village (Neutral)
+region.1.front,Tusker Cub
+region.1.tank,Mossback Brute
+region.1.back,Pebble Gremlin
+region.1.swarm,Timber Wolf
+region.1.boss,Bramblefang Alpha
+region.2.name,Brambledeep Wilds
+region.2.theme,Earth / Grass
+region.2.front,Thorn Lasher
+region.2.tank,Granite Tortoise
+region.2.back,Spore Pod
+region.2.swarm,Briar Viper
+region.2.boss,Ironbark Colossus
+region.3.name,Tidebreak Coast
+region.3.theme,Water
+region.3.front,Reef Ripper
+region.3.tank,Coral Hulk
+region.3.back,Brine Spitter
+region.3.swarm,Skim Fin
+region.3.boss,Tidebreaker Kraken
+region.4.name,Windspire Ridge
+region.4.theme,Air
+region.4.front,Talon Harpy
+region.4.tank,Cumulus Ram
+region.4.back,Gale Hawk
+region.4.swarm,Zephyr Wisp
+region.4.boss,Tempest Roc
+region.5.name,Cinderfall Caldera
+region.5.theme,Fire
+region.5.front,Magma Jackal
+region.5.tank,Basalt Shell
+region.5.back,Cinder Salamander
+region.5.swarm,Ember Beetle
+region.5.boss,Vulcan Wyrm
+region.6.name,Elderbloom Canopy
+region.6.theme,Life
+region.6.front,Sap Mantis
+region.6.tank,Heartwood Bull
+region.6.back,Nectar Moth
+region.6.swarm,Canopy Hopper
+region.6.boss,Verdant Stag
+region.7.name,Ashen Hollow
+region.7.theme,Death
+region.7.front,Marrow Ripper
+region.7.tank,Ossuary Hulk
+region.7.back,Wail Specter
+region.7.swarm,Dusk Bat
+region.7.boss,Dread Revenant
+region.8.name,Sunspire Sanctum
+region.8.theme,Light
+region.8.front,Sunmane Lion
+region.8.tank,Alabaster Rhino
+region.8.back,Prism Owl
+region.8.swarm,Halo Firefly
+region.8.boss,Solar Griffin
+region.9.name,Nullveil Expanse
+region.9.theme,Void
+region.9.front,Rift Panther
+region.9.tank,Nebula Crab
+region.9.back,Star Beholder
+region.9.swarm,Void Leech
+region.9.boss,Astral Leviathan
+region.10.name,Shattered Hearthwood
+region.10.theme,Ruined Village (Neutral)
+region.10.front,Blight Ravager
+region.10.tank,Ash Juggernaut
+region.10.back,Hex Crow
+region.10.swarm,Cinder Wolf
+region.10.boss,Ruinbringer Beast
+region.11.name,Ironwall Bastion
+region.11.theme,Border Fortress (Neutral)
+region.11.front,Ironjaw Hound
+region.11.tank,Siege Tusker
+region.11.back,Sling Kobold
+region.11.swarm,Barricade Rat
+region.11.boss,Wallbreaker Direbear
+region.12.name,Stonebloom Keep
+region.12.theme,Earth / Grass
+region.12.front,Crag Creeper
+region.12.tank,Keep Tortoise
+region.12.back,Bramble Spitter
+region.12.swarm,Cobble Scarab
+region.12.boss,Bastion Treant
+region.13.name,Port Maris
+region.13.theme,Water
+region.13.front,Hull Ripper
+region.13.tank,Anchor Troll
+region.13.back,Barnacle Eel
+region.13.swarm,Pier Piranha
+region.13.boss,Dread Megalodon
+region.14.name,Cloudcrest Spire
+region.14.theme,Air
+region.14.front,Storm Wyvern
+region.14.tank,Nimbus Ox
+region.14.back,Thunder Shrike
+region.14.swarm,Squall Mote
+region.14.boss,Skyrend Chimera
+region.15.name,Pyreforge Foundry
+region.15.theme,Fire
+region.15.front,Slag Hound
+region.15.tank,Crucible Brute
+region.15.back,Furnace Drake
+region.15.swarm,Spark Mite
+region.15.boss,Molten Behemoth
+region.16.name,Sylvanhold Haven
+region.16.theme,Life
+region.16.front,Blight Mantis
+region.16.tank,Overgrown Mammoth
+region.16.back,Rot Blossom
+region.16.swarm,Thorn Hornet
+region.16.boss,Bramble Sovereign
+region.17.name,Gloomspire Ward
+region.17.theme,Death
+region.17.front,Crypt Stalker
+region.17.tank,Gargoyle Fiend
+region.17.back,Lantern Wraith
+region.17.swarm,Shade Jackal
+region.17.boss,Gloomfang Lord
+region.18.name,Dawncrest Basilica
+region.18.theme,Light
+region.18.front,Glare Panther
+region.18.tank,Basilica Golem
+region.18.back,Sunbeam Moth
+region.18.swarm,Prism Wasp
+region.18.boss,Radiant Seraphim
+region.19.name,Riftwatch Outpost
+region.19.theme,Void
+region.19.front,Warp Prowler
+region.19.tank,Void Monolith
+region.19.back,Singularity Eye
+region.19.swarm,Rift Swarm
+region.19.boss,Riftborn Devourer
+region.20.name,Aurelia Capital
+region.20.theme,Capital (Neutral)
+region.20.front,Royal Mane
+region.20.tank,Crowned Mammoth
+region.20.back,Imperial Phoenix
+region.20.swarm,Aurelian Hound
+region.20.boss,Grand Chancellor & Royal Beasts
+fusion.fire+water.name,StajiMon
+fusion.fire+water.theme,Steam
+fusion.fire+water.skill,Scalding Geyser
+fusion.fire+earth.name,MagjiMon
+fusion.fire+earth.theme,Magma
+fusion.fire+earth.skill,Volcanic Fissure
+fusion.fire+air.name,PlajiMon
+fusion.fire+air.theme,Plasma
+fusion.fire+air.skill,Inferno Cyclone
+fusion.fire+light.name,SolajiMon
+fusion.fire+light.theme,Solar
+fusion.fire+light.skill,Solar Flare
+fusion.fire+void.name,NethajiMon
+fusion.fire+void.theme,Nether
+fusion.fire+void.skill,Abyssal Nova
+fusion.fire+life.name,PhojiMon
+fusion.fire+life.theme,Phoenix
+fusion.fire+life.skill,Ashen Bloom
+fusion.fire+death.name,HelajiMon
+fusion.fire+death.theme,Hellfire
+fusion.fire+death.skill,Cremation
+fusion.water+earth.name,SwajiMon
+fusion.water+earth.theme,Swamp
+fusion.water+earth.skill,Toxic Mire
+fusion.water+air.name,BliajiMon
+fusion.water+air.theme,Blizzard
+fusion.water+air.skill,Raging Blizzard
+fusion.water+light.name,PrijiMon
+fusion.water+light.theme,Prism
+fusion.water+light.skill,Prismatic Deluge
+fusion.water+void.name,AbajiMon
+fusion.water+void.theme,Abyss
+fusion.water+void.skill,Crushing Trench
+fusion.water+life.name,OajiMon
+fusion.water+life.theme,Oasis
+fusion.water+life.skill,Tidal Sanctuary
+fusion.water+death.name,StyjiMon
+fusion.water+death.theme,Styx
+fusion.water+death.skill,Undertow Harvest
+fusion.earth+air.name,SanjiMon
+fusion.earth+air.theme,Sandstorm
+fusion.earth+air.skill,Venom Sandstorm
+fusion.earth+light.name,CryjiMon
+fusion.earth+light.theme,Crystal
+fusion.earth+light.skill,Radiant Spires
+fusion.earth+void.name,ObjiMon
+fusion.earth+void.theme,Obsidian
+fusion.earth+void.skill,Gravity Quake
+fusion.earth+life.name,BriajiMon
+fusion.earth+life.theme,Briar
+fusion.earth+life.skill,Bramble Prison
+fusion.earth+death.name,GrajiMon
+fusion.earth+death.theme,Grave
+fusion.earth+death.skill,Plague Tomb
+fusion.air+light.name,AurojiMon
+fusion.air+light.theme,Aurora
+fusion.air+light.skill,Luminous Cyclone
+fusion.air+void.name,RifjiMon
+fusion.air+void.theme,Rift
+fusion.air+void.skill,Vacuum Rift
+fusion.air+life.name,SpojiMon
+fusion.air+life.theme,Spore
+fusion.air+life.skill,Pollen Whirlwind
+fusion.air+death.name,WrajiMon
+fusion.air+death.theme,Wraith
+fusion.air+death.skill,Soul Maelstrom
+fusion.light+void.name,EclijiMon
+fusion.light+void.theme,Eclipse
+fusion.light+void.skill,Total Eclipse
+fusion.light+life.name,BlojiMon
+fusion.light+life.theme,Bloom
+fusion.light+life.skill,Sanctuary Beam
+fusion.light+death.name,JudjiMon
+fusion.light+death.theme,Judgment
+fusion.light+death.skill,Final Verdict
+fusion.void+life.name,ParajiMon
+fusion.void+life.theme,Parasite
+fusion.void+life.skill,Siphon Singularity
+fusion.void+death.name,OblijiMon
+fusion.void+death.theme,Oblivion
+fusion.void+death.skill,Event Horizon
+fusion.life+death.name,CycjiMon
+fusion.life+death.theme,Cycle
+fusion.life+death.skill,Circle of Fate
+boss_ability.heavy_strike.name,Heavy Strike
+boss_ability.heavy_strike.desc,"A 1.0 s warning ring, then a melee blow for 2.5x normal damage."
+boss_ability.multi_strike.name,Multi-Strike
+boss_ability.multi_strike.desc,"3 hits 0.25 s apart, each for 0.8x normal damage."
+boss_ability.projectile_volley.name,Projectile Volley
+boss_ability.projectile_volley.desc,"3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."
+boss_ability.armor_stance.name,Armor Stance
+boss_ability.armor_stance.desc,+30% resistance for 4 s. Armor Shred breaks it too.
+boss_ability.regen.name,Regeneration
+boss_ability.regen.desc,Heals 1% of Max HP per second. Stops while Execute or Mark is applied.
+boss_ability.breath_cone.name,Flame Breath
+boss_ability.breath_cone.desc,Deals 0.5x normal damage per second for 2 s.
+boss_ability.wave_blast.name,Wave Blast
+boss_ability.wave_blast.desc,A screen-wide hit for 1.8x normal damage. Delays front-row Majimon skills by 1 s.
+boss_ability.laser_rain.name,Laser Rain
+boss_ability.laser_rain.desc,"5 hits, each for 0.5x normal damage."
+boss_ability.summon_adds.name,Royal Summons
+boss_ability.summon_adds.desc,"Calls 2 Tank-role Royal Beasts, each with 5% of the Boss's HP."
+boss_ability.milestone_phase.name,Milestone Phase
+boss_ability.milestone_phase.desc,At 50% HP the Boss enters Phase 2: +25% attack speed and -20% ability cooldowns.
+passive.fire.text,Mouse and all Majimon damage +{v}%
+passive.water.text,Hero Health Regen +{v}% of Max HP/s
+passive.earth.text,Hero Armor +{v} points (damage reduction)
+passive.air.text,Mouse and all Majimon Attack Speed +{v}%
+passive.light.text,Mouse and all Majimon Crit Chance +{v}%
+passive.void.text,Mouse Attack area +{v}%
+passive.life.text,Hero Max HP +{v}%
+passive.death.text,Mouse and all Majimon Crit Damage +{v}x
+upgrade.mouse_attack.name,Mouse Attack
+upgrade.hero_vitality.name,Hero Vitality
+upgrade.class_power.name,{class} Power
+upgrade.passive.name,{class} Passive
+ach.first_steps.name,First Steps
+ach.first_steps.desc,Complete the Prologue.
+ach.awakening.name,Awakening
+ach.awakening.desc,Buy MajiMon Awakening.
+ach.first_boss.name,Region Cleared
+ach.first_boss.desc,Defeat your first Region Boss.
+ach.first_evolve.name,Evolution
+ach.first_evolve.desc,Evolve a Majimon for the first time.
+ach.hands_free.name,Hands Free
+ach.hands_free.desc,Unlock Auto-Strike.
+ach.blitz.name,Blitz
+ach.blitz.desc,Blitz through 50 floors in a single run.
+ach.halfway_wild.name,Halfway Wild
+ach.halfway_wild.desc,Defeat the Floor 50 Milestone Boss.
+ach.full_roster.name,Full Roster
+ach.full_roster.desc,Unlock all 9 Majimon classes.
+ach.hearthwood_saved.name,Hearthwood Saved
+ach.hearthwood_saved.desc,Defeat the Floor 100 Boss.
+ach.reborn.name,Reborn
+ach.reborn.desc,Rebirth for the first time.
+ach.first_fusion.name,Elemental Fusion
+ach.first_fusion.desc,Perform your first Fusion.
+ach.fully_evolved.name,Fully Evolved
+ach.fully_evolved.desc,Evolve all 9 classes.
+ach.deep_roots.name,Deep Roots
+ach.deep_roots.desc,Own 100 Node levels.
+ach.mythic_draw.name,Mythic Draw
+ach.mythic_draw.desc,Pick a Mythic card.
+ach.legion.name,Legion
+ach.legion.desc,Own 100 units of a single class in one run.
+ach.card_collector.name,Card Collector
+ach.card_collector.desc,Pick 100 cards.
+ach.swift_justice.name,Swift Justice
+ach.swift_justice.desc,Defeat a Region Boss within 10 seconds.
+ach.master_of_elements.name,Master of Elements
+ach.master_of_elements.desc,Discover all 28 Fusions.
+ach.tenfold.name,Tenfold
+ach.tenfold.desc,Reach Rebirth 10.
+ach.rebirth_architect.name,Rebirth Architect
+ach.rebirth_architect.desc,Buy every Rebirth Coin Node.
+ach.the_capital.name,The Capital
+ach.the_capital.desc,Reach Aurelia Capital (Floor 191).
+ach.chancellor_falls.name,The Chancellor Falls
+ach.chancellor_falls.desc,Defeat the Floor 200 Boss.
+ach.crown_of_eternity.name,Crown of Eternity
+ach.crown_of_eternity.desc,Unlock Endless Mode.
+ach.tree_of_life.name,Tree of Life
+ach.tree_of_life.desc,Max out every Node in the Node Tree.
+ach.beyond_the_crown.name,Beyond the Crown
+ach.beyond_the_crown.desc,Reach Floor 300.
+ach.half_a_thousand.name,Half a Thousand
+ach.half_a_thousand.desc,Reach Floor 500.
+ach.ascendant.name,Ascendant
+ach.ascendant.desc,Reach Eternal Ascension 50.
+ach.eternal_power.name,Eternal Power
+ach.eternal_power.desc,Buy Eternal Power 10 times.
+ach.monster_hunter.name,Monster Hunter
+ach.monster_hunter.desc,"Defeat 100,000 monsters."
+ach.three_quarters.name,Three Quarters
+ach.three_quarters.desc,Reach Floor 750.
+ach.eternity_complete.name,Eternity Complete
+ach.eternity_complete.desc,Defeat the Floor 999 Final Boss.

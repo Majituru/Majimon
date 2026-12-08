@@ -1,0 +1,164 @@
+[
+ {
+  "id": "rb_elemental_fusion",
+  "name": "Elemental Fusion (Root)",
+  "path": "root",
+  "cost": 1,
+  "parent": null,
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_auto_recruit",
+  "name": "Auto-Recruit Majimon",
+  "path": "automation",
+  "cost": 1,
+  "parent": "rb_elemental_fusion",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_auto_evolve",
+  "name": "Auto-Evolve",
+  "path": "automation",
+  "cost": 1,
+  "parent": "rb_auto_recruit",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_swift_return",
+  "name": "Swift Return",
+  "path": "automation",
+  "cost": 1,
+  "parent": "rb_auto_recruit",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_auto_fusion",
+  "name": "Auto-Fusion Favorite",
+  "path": "automation",
+  "cost": 2,
+  "parent": "rb_auto_evolve",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_auto_node",
+  "name": "Auto-Node Architect",
+  "path": "automation",
+  "cost": 2,
+  "parent": "rb_swift_return",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_mutate_abundance_1",
+  "name": "Mutate Abundance I",
+  "path": "economy",
+  "cost": 1,
+  "parent": "rb_elemental_fusion",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_remembered_path",
+  "name": "Remembered Path",
+  "path": "economy",
+  "cost": 1,
+  "parent": "rb_mutate_abundance_1",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_mutate_abundance_2",
+  "name": "Mutate Abundance II",
+  "path": "economy",
+  "cost": 2,
+  "parent": "rb_mutate_abundance_1",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_node_overflow",
+  "name": "Node Overflow",
+  "path": "economy",
+  "cost": 2,
+  "parent": "rb_remembered_path",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_keep_merge",
+  "name": "Keep Merge Mastery",
+  "path": "economy",
+  "cost": 2,
+  "parent": "rb_mutate_abundance_2",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_star_resonance",
+  "name": "Star Resonance",
+  "path": "power",
+  "cost": 1,
+  "parent": "rb_elemental_fusion",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_twin_evolution",
+  "name": "Twin Evolution",
+  "path": "power",
+  "cost": 2,
+  "parent": "rb_star_resonance",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_fusion_overdrive",
+  "name": "Fusion Overdrive",
+  "path": "power",
+  "cost": 2,
+  "parent": "rb_star_resonance",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_passive_mastery",
+  "name": "Passive Mastery",
+  "path": "power",
+  "cost": 2,
+  "parent": "rb_fusion_overdrive",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_mythic_awakening",
+  "name": "Mythic Awakening",
+  "path": "power",
+  "cost": 2,
+  "parent": "rb_twin_evolution",
+  "special_cost": null,
+  "repeatable": false
+ },
+ {
+  "id": "rb_crown_of_eternity",
+  "name": "Crown of Eternity",
+  "path": "hidden",
+  "cost": 0,
+  "parent": null,
+  "special_cost": "relic",
+  "repeatable": false
+ },
+ {
+  "id": "rb_eternal_power",
+  "name": "Eternal Power",
+  "path": "hidden",
+  "cost": 1,
+  "parent": "rb_crown_of_eternity",
+  "special_cost": null,
+  "repeatable": true
+ }
+]
