@@ -10,7 +10,7 @@
 
 ### 2.2. Realm ve "Revive" Felsefesi
 
-{{V1:2.2. Realm ve "Revive" Felsefesi|2.3. Wave, Floor ve Boss Akışı}}
+Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adını oyuncu belirler. Oyunda klasik "Start" veya "Play" butonu yoktur. Oyuncu ister ana menüden, ister ölüm özet ekranından, ister Node ekranından oyuna girerken her zaman **Revive** butonuna basar. Bu tercih, ölümün bir yenilgi değil, kalıcı güçlenme döngüsünün doğal bir parçası olduğunu vurgular.
 
 ### 2.3. Dalga, Kat ve Boss Akışı
 

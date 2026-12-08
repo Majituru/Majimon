@@ -6,7 +6,6 @@ gdd_src/*.md sablonlarini birlestirir ve yer tutuculari doldurur:
   {{P:param}}         -> content.PARAMS degeri
   {{X:ad}}            -> hesaplanan / simulasyon skaleri
   {{T:tablo}}         -> uretilen markdown tablosu
-  {{V1:bas|son}}      -> GDD v1.0 docx'inden iki baslik arasindaki metin (tablolar dahil)
 
 Ciktilar:
   GDD & Balance/Majimon_GDD_v2.0.md
@@ -22,7 +21,6 @@ import sim
 from content import PARAMS as P
 
 OUT_DIR = os.path.join(ROOT, "GDD & Balance")
-V1_DOCX = os.path.join(OUT_DIR, "Majimon - Game Design Document (GDD v1.0).docx")
 SIM = json.load(open(os.path.join(HERE, "sim_results.json")))
 
 # ---------------------------------------------------------------------------
@@ -153,6 +151,7 @@ X = {
     "regen_cap_endless_pct": pct(P["regen_cap_endless"]),
     "double_card_pct": pct(P["double_card_chance"]),
     "region_adv_pct": pct(P["region_advantage_bonus"]),
+    "fusion_reserve_max_pct": pct(P["fusion_reserve_max"]),
     "en_glyphs": " ".join(C.EN_ALLOWED_NON_ASCII),
     "ui_count": str(len(C.UI_STRINGS)),
     "story_count": str(len(C.STORY_STRINGS)),
@@ -315,7 +314,7 @@ def T_upgrade_curve():
 
 def T_unit_cost():
     rows = []
-    for k in (0, 1, 4, 5, 9, 10, 19, 20, 39, 40, 99):
+    for k in (0, 1, 5, 9, 10, 15, 20, 25, 30, 40, 50):
         rows.append([k, num(sim.unit_cost(k)), num(sum(sim.unit_cost(j) for j in range(k + 1)))])
     return md_table(["k (alınmış birim)", "UnitCost(k)", "0..k toplamı"], rows)
 
@@ -560,112 +559,6 @@ TABLES = {
 
 
 # ---------------------------------------------------------------------------
-# V1: docx'ten metin cikarma
-# ---------------------------------------------------------------------------
-_V1 = None
-
-
-def v1_blocks():
-    """v1 docx govdesini sirali [('p', style, text_md, plain) | ('t', rows)] listesine cevirir."""
-    global _V1
-    if _V1 is not None:
-        return _V1
-    import docx
-    from docx.table import Table
-    from docx.text.paragraph import Paragraph
-    d = docx.Document(V1_DOCX)
-    out = []
-    for el in d.element.body.iterchildren():
-        tag = el.tag.split("}")[1]
-        if tag == "p":
-            p = Paragraph(el, d)
-            plain = p.text
-            parts = []
-            for r in p.runs:
-                t = r.text
-                if not t:
-                    continue
-                if r.bold and t.strip():
-                    lead = t[:len(t) - len(t.lstrip())]
-                    trail = t[len(t.rstrip()):]
-                    parts.append(lead + "**" + t.strip() + "**" + trail)
-                else:
-                    parts.append(t)
-            md = "".join(parts).replace("****", "")
-            out.append(("p", p.style.name, md, plain))
-        elif tag == "tbl":
-            t = Table(el, d)
-            rows = []
-            for row in t.rows:
-                cells = []
-                for c in row.cells:
-                    cells.append(" ".join(x.text.strip() for x in c.paragraphs if x.text.strip()))
-                rows.append(cells)
-            out.append(("t", rows))
-    _V1 = out
-    return out
-
-
-def v1_extract(start, end):
-    bl = v1_blocks()
-    si = next((i for i, b in enumerate(bl) if b[0] == "p" and b[3].strip() == start), None)
-    if si is None:
-        raise KeyError("V1 baslik bulunamadi: " + start)
-    ei = next((i for i in range(si + 1, len(bl)) if bl[i][0] == "p" and bl[i][3].strip() == end), None)
-    if ei is None:
-        raise KeyError("V1 bitis basligi bulunamadi: " + end)
-    lines = []
-    for b in bl[si + 1:ei]:
-        if b[0] == "t":
-            rows = b[1]
-            lines.append("")
-            lines.append(md_table(rows[0], rows[1:]))
-            lines.append("")
-            continue
-        _, style, md, plain = b
-        if not plain.strip():
-            continue
-        md = md.strip()
-        if style == "List Bullet":
-            lines.append("- " + md)
-        elif style == "List Number":
-            lines.append("1. " + md)
-        else:
-            if re.match(r"^\*\*[^*]+\*\*$", md) or (len(plain) < 110 and re.match(r"^\d+\.\s", plain)):
-                # kalin alt baslik (or. "1. Hearthwood Village (Floor 1–10)")
-                inner = md.strip("*") if md.startswith("**") else md
-                lines.append("")
-                lines.append("**" + inner.replace("**", "") + "**")
-                lines.append("")
-            else:
-                lines.append("")
-                lines.append(md)
-                lines.append("")
-    txt = "\n".join(lines)
-    txt = re.sub(r"\n{3,}", "\n\n", txt).strip()
-    for a, b in V1_REPLACE:
-        if a in txt:
-            V1_REPLACE_USED.add(a)
-            txt = txt.replace(a, b)
-    return txt
-
-
-V1_REPLACE_USED = set()
-
-
-# v1 metninde v2 kararlariyla celisen ifadeler (kaynak docx degismez; GDD ciktisinda duzeltilir)
-V1_REPLACE = [
-    ("çıkışta **Türkçe** ve **İngilizce** tam destek hedeflenir.",
-     "oyun yalnızca **İngilizce** yayınlanır (v2.0 kullanıcı kararı, §0.2). Anahtar tablosu korunur; metin koda gömülmez."),
-    ("İlk Evolve, İlk Fusion, Tüm 28 Fusion'ı Keşfet, Act 1 Finali (F100), 10. Rebirth (F200), Endless Mode Açılışı, "
-     "Tek Run'da Mythic Kart, Tek Sınıfla x100 Ordu gibi 30+ başarım.",
-     "31 başarım; İngilizce adları ve koşulları §21.6'dadır (ör. Evolution, Elemental Fusion, Master of Elements, "
-     "Hearthwood Saved, Tenfold, Crown of Eternity, Mythic Draw, Legion)."),
-    ("TR/EN yerelleştirme", "İngilizce metin redaksiyonu (oyun yalnızca İngilizce, §0.2)"),
-]
-
-
-# ---------------------------------------------------------------------------
 # Birlestirme
 # ---------------------------------------------------------------------------
 def fill(text):
@@ -685,11 +578,8 @@ def fill(text):
             if arg not in TABLES:
                 raise KeyError("T bulunamadi: " + arg)
             return TABLES[arg]()
-        if kind == "V1":
-            a, b = arg.split("|")
-            return v1_extract(a, b)
         raise KeyError(kind)
-    return re.sub(r"\{\{(P|X|T|V1):([^}]*)\}\}", rep, text)
+    return re.sub(r"\{\{(P|X|T):([^}]*)\}\}", rep, text)
 
 
 def build_md():
@@ -697,9 +587,6 @@ def build_md():
     for f in sorted(glob.glob(os.path.join(HERE, "gdd_src", "*.md"))):
         parts.append(fill(open(f, encoding="utf-8").read()).strip())
     md = "\n\n".join(parts) + "\n"
-    unused = [a for a, _ in V1_REPLACE if a not in V1_REPLACE_USED]
-    if unused:
-        raise ValueError("V1_REPLACE uygulanamadi (v1 metni degismis olabilir): %s" % unused)
     left = re.findall(r"\{\{[^}]*\}\}", md)
     if left:
         raise ValueError("Doldurulmamis yer tutucu: %s" % left[:5])

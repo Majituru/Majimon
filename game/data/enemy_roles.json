@@ -1,0 +1,72 @@
+{
+ "roles": {
+  "front": {
+   "hp": 1.0,
+   "dmg": 1.0,
+   "interval": 1.0,
+   "speed": 80,
+   "stop": 30,
+   "resist": 0.0,
+   "coin": 1.0,
+   "ranged": false
+  },
+  "tank": {
+   "hp": 2.5,
+   "dmg": 1.3,
+   "interval": 1.6,
+   "speed": 50,
+   "stop": 30,
+   "resist": 0.2,
+   "coin": 2.0,
+   "ranged": false
+  },
+  "back": {
+   "hp": 0.7,
+   "dmg": 0.5,
+   "interval": 1.8,
+   "speed": 70,
+   "stop": 200,
+   "resist": 0.0,
+   "coin": 1.2,
+   "ranged": true
+  },
+  "swarm": {
+   "hp": 0.3,
+   "dmg": 0.35,
+   "interval": 0.7,
+   "speed": 120,
+   "stop": 30,
+   "resist": 0.0,
+   "coin": 0.4,
+   "ranged": false
+  },
+  "boss": {
+   "hp": null,
+   "dmg": null,
+   "interval": 1.5,
+   "speed": 50,
+   "stop": 50,
+   "resist": 0.25,
+   "coin": null,
+   "ranged": false
+  }
+ },
+ "wave_pattern": [
+  "front",
+  "front",
+  "swarm",
+  "front",
+  "back",
+  "front",
+  "swarm",
+  "tank",
+  "back",
+  "front"
+ ],
+ "role_unlock_floor": {
+  "front": 1,
+  "swarm": 2,
+  "back": 4,
+  "tank": 6
+ }
+}

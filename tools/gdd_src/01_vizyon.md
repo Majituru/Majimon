@@ -2,7 +2,7 @@
 
 ### 1.1. Tek Cümlelik Özet
 
-{{V1:1.1. Tek Cümlelik Özet (Elevator Pitch)|1.2. Oyun Kimlik Kartı}}
+**Majimon**, oyuncuların düşman sürülerine karşı önce tıklama ve ardından otomatik saldırılarla direnerek kendi **Majimon** ordularını kurduğu, aynı sınıfları birleştirerek **Evolve** ettiği, farklı elementleri üçlü füzyonla bir araya getirdiği ve her ölüm sonrası kalıcı **Node Ağacı** ile **Rebirth** sistemleri üzerinden güçlenerek iki perdelik bir dünyayı kurtardığı **2D Pixel Top-Down Elemental-Fusion Roguelite Node-Base Incremental** oyunudur.
 
 ### 1.2. Oyun Kimlik Kartı
 
@@ -10,7 +10,8 @@
 
 ### 1.3. Hedef Kitle ve Oyuncu Fantezisi
 
-{{V1:1.3. Hedef Kitle ve Oyuncu Fantezisi|1.4. Tasarım Sütunları (Design Pillars)}}
+- **Hedef Kitle:** Nodebuster, Vampire Survivors, Brotato, Loop Hero, Digimon/Pokémon evrim mekanikleri ve derin Incremental / Prestige ağaçlarını seven PC/Steam oyuncuları.
+- **Oyuncu Fantezisi:** Tek bir tıklama ve tek bir sade yaratıkla başlayan savunmasız bir maceracıdan, arkasında element fırtınaları estiren, kara delikler ve süpernovalar patlatan seçkin bir Majimon ordusunun komutanına dönüşmek; her yeni denemede (Run) ve her **Rebirth** sonrasında hissedilir bir güç sıçraması yaşamak.
 
 ### 1.4. Tasarım Sütunları
 
@@ -32,4 +33,7 @@
 
 ### 1.5. Kapsam Dışı Kurallar (Non-Goals)
 
-{{V1:1.5. Kapsam Dışı Kurallar (Non-Goals)|2. Temel Oynanış Döngüsü ve Oyun Modları}}
+- **Offline Kazanç Yoktur:** Oyun kapalıyken kaynak birikmez; tüm ilerleme aktif oynanış ve stratejik run optimizasyonuna dayanır.
+- **Refleks / Kaçınma (Dodge / Parry) Yoktur:** Savaş tamamen **DPS Check**, zırh (Armor), can yenileme (Regen), hedef önceliği ve element sinerjisi üzerine kuruludur.
+- **Kopya Sprite Kalabalığı Yoktur:** Sahnede aynı Majimon sınıfının birden fazla kopyası yan yana dizilmez.
+- **Erken Spoiler Yoktur:** **Rebirth** ve **Act 2** mekanikleri 100. Floor'daki Act 1 Final Boss'u kesilene kadar oyuncuya açıklanmaz; Fusion sekmesi kilitli ve gizemli tutulur.

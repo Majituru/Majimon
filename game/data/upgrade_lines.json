@@ -1,0 +1,18 @@
+{
+ "mouse_attack": {
+  "base_cost": 3.0,
+  "kind": "dmg"
+ },
+ "hero_vitality": {
+  "base_cost": 4.0,
+  "kind": "hp"
+ },
+ "class_power": {
+  "base_cost": 6.0,
+  "kind": "dmg"
+ },
+ "passive": {
+  "base_cost": 25.0,
+  "kind": "passive"
+ }
+}

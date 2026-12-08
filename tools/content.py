@@ -60,6 +60,37 @@ PARAMS = {
     "boss_cc_duration_mult": 0.25,     # Boss'lara stun/root yerine 0.25 sureli "Stagger"
     "boss_cc_immunity_s": 8.0,
 
+    # --- Durum etkileri (GDD §3.8; Godot gercek sureleri uygular, sim cc_factor ile yaklasik hesaplar) ---
+    "burn_duration_s": 2.0,            # Burn: dot x vurus DPS'i / sn, yeni vurus sureyi yeniler
+    "poison_duration_s": 4.0,          # Poison: vurus basina 1 yuk, yuk basina dot/5 x vurus DPS'i
+    "poison_max_stacks": 5,
+    "poison_stun_s": 0.5,              # QuajiMon: 5 yukte stun
+    "earth_skill_stun_s": 0.5,         # EajiMon / QuajiMon skill'i (GDD'de sure yazmiyordu; QuajiMon stun'u ile ayni)
+    "soak_duration_s": 2.0,
+    "soak_slow": 0.20,                 # WajiMon: hareket -%20
+    "deep_soak_slow": 0.35,            # TsujiMon: hareket -%35
+    "deep_soak_attack_slow": 0.15,     # TsujiMon: saldiri hizi -%15
+    "root_duration_s": 1.0,            # LiajiMon
+    "verdant_root_duration_s": 1.5,    # VerjiMon
+    "pull_radius_px": 120.0,           # AajiMon skill'i
+    "hurricane_pull_radius_px": 180.0, # HurjiMon skill'i
+    "mark_duration_s": 3.0,
+    "shred_duration_s": 4.0,
+    "knockback_px": 20.0,              # NajiMon kritigi / NovajiMon vurusu
+    "life_skill_heal": 0.03,           # LiajiMon skill'i: ana karaktere Max HP'nin %3'u (her kullanimda)
+    "verdant_skill_heal": 0.06,        # VerjiMon skill'i: %6
+    "evolved_passive_mult": 1.5,       # pasif, sinifin Evolved/Fusion formu sahnedeyse x1.5 (GDD §4.4)
+    "passive_mastery_k": 1.5,          # Rebirth Passive Mastery: farkli Fusion turu basina katlama
+    "star_resonance_per_star": 0.25,   # Rebirth Star Resonance: Evolved hasari x(1 + 0.25 x yildiz)
+    "decree_per_star": 0.35,           # Sovereign's Decree karti: x(1 + 0.35 x agirlikli yildiz)
+    "fusion_star_weight": 3,           # agirlikli yildiz: Fusion yildizi = 3 (kullanici karari)
+    "twin_evolution_chance": 0.25,     # Rebirth Twin Evolution: Evolve'da +2 yildiz sansi
+    # sim yaklasimi (Godot Army.expected ayni hesabi yapar; Blitz Overrun ve test 7 kullanir)
+    "sim_mouse_aoe_per_area": 1.5,     # Mouse alanindaki her +%100 -> 1.5 ek hedef esdegeri
+    "sim_mouse_aoe_max": 6,            # en fazla 6 ek hedef
+    "sim_cc_cap": 0.6,                 # siniflarin cc toplami en fazla %60 dusman DPS'i keser
+    "visible_army_max": 12,            # sahnede en fazla 12 sprite, fazlasi "+N" rozeti (GDD §13.2)
+
     # --- Ana karakter ---
     "hero_base_hp": 20.0,
     "min_damage_per_hit": 1.0,
@@ -92,9 +123,13 @@ PARAMS = {
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
 
     # --- Majimon satin alma ---
-    "army_cap_base": 10,
     "unit_cost_base": 8.0,
-    "unit_cost_growth": 1.22,
+    "unit_cost_growth": 1.20,
+    "unit_cost_accel": 1.04,           # UnitCost(k) = taban x 1.20^k x 1.04^(k^2): ordu sinirsiz, egri dogal olarak ~x20-x40'ta durur
+    "stack_tier_volley": 3,            # xN esikleri (GDD 4.2): x3 coklu atis gorseli
+    "stack_tier_trail": 6,             # x6 buyuk atis + iz gorseli; x10 halka = Evolve hazir (evolve_req)
+    "volley_bolts": 3,                 # x3'ten (ve Evolved formda) atis bu kadar parcadir; Spread modunda parcalar farkli dusmanlara gider
+    "volley_focus_default": 1,         # 1 = sinif ilk kez acildiginda Focus (tum parcalar tek dusmana), 0 = Spread
     "evolve_req_base": 10,
     "evolve_req_min": 5,
     "evolve_power_mult": 1.5,          # Evolved form = harcanan birim gucu x1.5
@@ -102,6 +137,12 @@ PARAMS = {
 
     # --- Fusion ---
     "fusion_transfer_base": 1.00,
+    "fusion_overdrive_transfer": 0.30, # RC Fusion Overdrive: aktarim +0.30 (Synergy 5 sv ile en fazla 1.55)
+    "fusion_crit_bonus": 0.05,         # Fusion kritigi = iki elementin buyuk temel kritigi + 0.05
+    "fusion_skill_mult": 1.3,          # Fusion skill carpani = Evolved skill carpanlarinin ortalamasi x1.3
+    "fusion_extra_targets": 1,         # Fusion hedefi = buyuk Evolved hedef sayisi + 1
+    "fusion_extra_skill_targets": 2,   # Fusion skill hedefi = buyuk Evolved skill hedefi + 2
+    "fusion_reserve_max": 0.50,        # Fusion Reserve kaydiricisi: MonCoin gelirinin en fazla %50'si Fusion ucretine ayrilir
     "fusion_fee_front_drops": 20.0,    # Fusion ucreti = 20 x MonCoinBase(F) (carpansiz taban On Sira dusumu; Rebirth/Coin Gain UYGULANMAZ -> Act 2/Endless'ta kucuk bir coin cukuru; asil bedel yildizlar)
 
     # --- FTUE Prolog (ilk run, senaryolu) ---
@@ -135,6 +176,22 @@ PARAMS = {
                                        #   ekrana kendiliginden gelmez, HUD'daki "Select Card" butonuyla istenince acilir)
     "card_choices_base": 3,
     "double_card_chance": 0.20,
+    # Mekanik kartlarin sayilari (GDD 9.5; oyun gercek mekanigi uygular, sim sim_value yaklasimini kullanir)
+    "chain_strike_every": 5,           # Chain Strike: her 5. Mouse vurusu
+    "chain_strike_targets": 3,         # ... en yakin 3 dusmana zincirlenir
+    "chill_radius_px": 120,            # Chilling Field: ana karakterin onundeki alan
+    "chill_area_per_stack": 0.10,      # ... ek yigin basina alan +%10
+    "vampiric_kills": 10,              # Vampiric Harvest: her 10 oldurmede iyilesme
+    "low_hp_threshold": 0.30,          # Executioner's Mark: canin %30 alti
+    "skill_echo_power": 0.5,           # Skill Echo: tekrar %50 guc
+    "kinetic_radius_px": 60,           # Kinetic Burst dalgasi yaricapi
+    "poison_wave_radius_px": 80,       # Tremor Echo: stun bitince zehir dalgasi
+    "frenzy_duration_s": 3.0,          # Soul Siphon: infazdan sonra hasar penceresi
+    "permafrost_freeze_s": 2.0,        # Permafrost Mire: donma suresi
+    "permafrost_poison_bonus": 1.0,    # ... +%100 zehir hasari
+    "overheal_window_s": 5.0,          # Circle of Rebirth: tasan iyilesme penceresi
+    "boss_pct_hp_div": 6,              # Max HP yuzdesi hasari Boss'ta /6 (GDD 3.4)
+    "convergence_nova_mult": 5.0,      # Cataclysmic Convergence: nova = o skill'in 5 kati
 
     # --- Rebirth ---
     "rebirth_moncoin_mult": 10.0,
@@ -142,6 +199,9 @@ PARAMS = {
     "rebirth_rc_per_rebirth": 1,
     "endless_rc_per_threshold": 1,     # F200 ustu her yeni 10'luk Boss ilk kesimde 1 RC
     "eternal_power_per_rc": 0.10,      # agac bittikten sonra her RC: +%10 hasar ve +%10 Max HP
+    "boss_mutatecoin": [1, 2, 3],      # Region Boss ilk kesiminde MutateCoin: temel / Mutate Abundance I / II
+    "mutate_abundance_rebirth_mc": 2,  # RC Mutate Abundance II: her Rebirth basinda +2 MutateCoin
+    "remembered_path_below_gate": 50,  # RC Remembered Path: yeni kesilen kapinin 50 kat altina kadarki Boss'lar kesilmis sayilir
 
     # --- Zaman / sahne (sim ve oyun) ---
     "spawn_distance_px": 440,
@@ -169,8 +229,8 @@ PARAMS = {
 ENEMY_ROLES = {
     #        hp_mult dmg_mult atk_int  speed  stop_px resist coin_mult  ranged
     "front": dict(hp=1.0, dmg=1.0, interval=1.0, speed=80, stop=30, resist=0.00, coin=1.0, ranged=False, name_tr="Ön Sıra"),
-    "tank":  dict(hp=3.0, dmg=1.3, interval=1.6, speed=50, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
-    "back":  dict(hp=0.7, dmg=0.9, interval=1.8, speed=70, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
+    "tank":  dict(hp=2.5, dmg=1.3, interval=1.6, speed=50, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
+    "back":  dict(hp=0.7, dmg=0.5, interval=1.8, speed=70, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
     "swarm": dict(hp=0.3, dmg=0.35, interval=0.7, speed=120, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
     "boss":  dict(hp=None, dmg=None, interval=1.5, speed=50, stop=50, resist=0.25, coin=None, ranged=False, name_tr="Region Boss"),
 }
@@ -319,26 +379,26 @@ NODES = [
       "Ana karakter Max HP +%20 (seviye başına).", "Hero Max HP +20% per level."),
     N("regen_1", "health", 1, 2, -1, "vitality_1", 5, 15, R_STD, [("regen_pct", 0.004)], "Regeneration I",
       "Saniyede Max HP'nin %0.4'ü kadar can yenileme (seviye başına; tavan %10/sn).", "Regenerate 0.4% Max HP/s per level (cap 10%/s)."),
-    N("army_cap_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("army_cap", 2)], "Army Cap I",
-      "Sınıf başına Majimon satın alma limiti +2 (10 → 20).", "Per-class Majimon purchase limit +2 (10 → 20)."),
+    N("recruit_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("unit_cost_pct", -0.03)], "Recruiter I",
+      "Majimon birim fiyatı -%3 (seviye başına).", "Majimon unit price -3% per level."),
     N("unlock_water", "health", 1, 2, 1, "vitality_1", 1, 1, 1.0, [], "Unlock: WajiMon",
       "WajiMon sınıfını açar.", "Unlocks the WajiMon class.", currency="mc", unlocks=["class:water"]),
     N("regen_2", "health", 2, 3, -1, "regen_1", 5, 2500, R_STD, [("regen_mult_pct", 0.25)], "Regeneration II",
       "Tüm Health Regen etkisi +%25 (seviye başına; can yenilemeyi çarpar).", "All Health Regen +25% per level (multiplicative)."),
-    N("vitality_2", "health", 2, 3, 0, "army_cap_1", 5, 900, R_STD, [("hero_hp_pct", 0.35)], "Vitality II",
+    N("vitality_2", "health", 2, 3, 0, "recruit_1", 5, 900, R_STD, [("hero_hp_pct", 0.35)], "Vitality II",
       "Ana karakter Max HP +%35 (seviye başına).", "Hero Max HP +35% per level."),
     N("water_passive", "health", 1, 3, 1, "unlock_water", 1, 80, 1.0, [], "WajiMon Passive",
       "WajiMon Health Regen pasifini açar (Upgrade menüsünde geliştirilir).", "Activates the WajiMon Health Regen passive.",
       unlocks=["passive:water"]),
     N("unlock_life", "health", 2, 4, -1, "regen_2", 1, 1, 1.0, [], "Unlock: LiajiMon",
       "LiajiMon sınıfını açar.", "Unlocks the LiajiMon class.", currency="mc", unlocks=["class:life"]),
-    N("army_cap_2", "health", 2, 4, 0, "vitality_2", 5, 15000, R_ECO, [("army_cap", 4)], "Army Cap II",
-      "Sınıf başına Majimon limiti +4 (20 → 40).", "Per-class Majimon limit +4 (20 → 40)."),
+    N("recruit_2", "health", 2, 4, 0, "vitality_2", 5, 15000, R_ECO, [("unit_cost_pct", -0.04)], "Recruiter II",
+      "Majimon birim fiyatı -%4 (seviye başına).", "Majimon unit price -4% per level."),
     N("evolve_water", "health", 2, 4, 1, "water_passive", 1, 1, 1.0, [], "Evolve: TsujiMon",
       "WajiMon → TsujiMon Evolve'unu açar.", "Unlocks WajiMon → TsujiMon evolution.", currency="mc", unlocks=["evolve:water"]),
     N("life_passive", "health", 2, 5, -1, "unlock_life", 1, 9000, 1.0, [], "LiajiMon Passive",
       "LiajiMon Max HP pasifini açar.", "Activates the LiajiMon Max HP passive.", unlocks=["passive:life"]),
-    N("vitality_3", "health", 3, 5, 0, "army_cap_2", 5, 150000, R_STD, [("hero_hp_pct", 0.50)], "Vitality III",
+    N("vitality_3", "health", 3, 5, 0, "recruit_2", 5, 150000, R_STD, [("hero_hp_pct", 0.50)], "Vitality III",
       "Ana karakter Max HP +%50 (seviye başına).", "Hero Max HP +50% per level."),
     N("evolve_life", "health", 3, 6, -1, "life_passive", 1, 1, 1.0, [], "Evolve: VerjiMon",
       "LiajiMon → VerjiMon Evolve'unu açar.", "Unlocks LiajiMon → VerjiMon evolution.", currency="mc", unlocks=["evolve:life"]),
@@ -346,8 +406,8 @@ NODES = [
       "Her run'da 1 kez can 0'a inince %30 HP ile hayatta kalır.", "Once per run, survive lethal damage at 30% HP."),
     N("vitality_4", "health", 4, 7, 0, "second_wind", 5, 20000000, R_STD, [("hero_hp_pct", 0.80)], "Vitality IV",
       "Ana karakter Max HP +%80 (seviye başına).", "Hero Max HP +80% per level."),
-    N("army_cap_3", "health", 4, 7, 1, "second_wind", 5, 40000000, R_ECO, [("army_cap", 12)], "Army Cap III",
-      "Sınıf başına Majimon limiti +12 (40 → 100).", "Per-class Majimon limit +12 (40 → 100)."),
+    N("recruit_3", "health", 4, 7, 1, "second_wind", 5, 40000000, R_ECO, [("unit_cost_pct", -0.05)], "Recruiter III",
+      "Majimon birim fiyatı -%5 (seviye başına).", "Majimon unit price -5% per level."),
 
     # ---------------- ATTACK (Dogu) ----------------
     N("sharp_click_1", "attack", 1, 1, 0, "awakening", 5, 5, R_STD, [("mouse_dmg_pct", 0.25)], "Sharp Click I",
@@ -501,8 +561,8 @@ def round_price(x):
 # efektif kat = gercek kat + 6.64 x Rebirth sayisi (x3 NodeCoin carpani 1.18 tabaninda ~6.64 kata esittir).
 NODE_TF = {
     "naji_mastery_1": 3, "naji_mastery_2": 60,
-    "vitality_1": 2, "regen_1": 8, "army_cap_1": 8, "water_passive": 22, "regen_2": 40, "vitality_2": 30,
-    "life_passive": 55, "army_cap_2": 50, "vitality_3": 75, "second_wind": 92, "vitality_4": 125, "army_cap_3": 140,
+    "vitality_1": 2, "regen_1": 8, "recruit_1": 8, "water_passive": 22, "regen_2": 40, "vitality_2": 30,
+    "life_passive": 55, "recruit_2": 50, "vitality_3": 75, "second_wind": 92, "vitality_4": 125, "recruit_3": 140,
     "sharp_click_1": 1, "auto_strike": 6, "swift_strike_1": 7, "sharp_click_2": 30, "majimon_might_1": 20,
     "fire_passive": 12, "backline_focus": 45, "majimon_might_2": 58, "air_passive": 48, "swift_strike_2": 70,
     "skill_haste_1": 80, "majimon_might_3": 115, "skill_haste_2": 150,
@@ -612,8 +672,8 @@ REBIRTH_NODES = [
     dict(id="rb_auto_evolve", path="automation", cost=1, parent="rb_auto_recruit", name="Auto-Evolve",
          desc_tr="Gerekli sayıya ulaşan Majimon'ları otomatik Evolve eder.", desc_en="Automatically evolves Majimon that reach the required count."),
     dict(id="rb_swift_return", path="automation", cost=1, parent="rb_auto_recruit", name="Swift Return",
-         desc_tr="Blitz 5 kat daha ileri uzanır (Cruise en az 5 kat kalır) ve Blitz düşmanları %50 daha hızlı gelir.",
-         desc_en="Blitz reaches 5 floors further (at least 5 Cruise floors remain) and Blitz enemies arrive 50% faster."),
+         desc_tr="Blitz 2 kat daha ileri uzanır (Cruise en az 3 kat kalır) ve Blitz düşmanları %50 daha hızlı gelir.",
+         desc_en="Blitz reaches 2 floors further (at least 3 Cruise floors remain) and Blitz enemies arrive 50% faster."),
     dict(id="rb_auto_fusion", path="automation", cost=2, parent="rb_auto_evolve", name="Auto-Fusion Favorite",
          desc_tr="Favori Fusion tarifleri için stok ve MonCoin hazır olunca otomatik birleştirir.",
          desc_en="Auto-fuses favourite recipes when stars and MonCoin are ready."),
@@ -828,16 +888,16 @@ REGIONS = [
 
 # Boss yetenek sablonlari (Godot: BossAbility kaynaklari). Sayilar boss'un normal vurus hasarina gore.
 BOSS_ABILITIES = {
-    "heavy_strike":      dict(cd=6.0, dmg_mult=2.5, desc_tr="Ağır yakın darbe: 1.0 sn uyarı halkası, ardından normal hasarın 2.5 katı."),
-    "multi_strike":      dict(cd=7.0, dmg_mult=0.8, hits=3, desc_tr="Çoklu darbe: 0.25 sn arayla 3 vuruş, her biri normal hasarın 0.8 katı."),
-    "projectile_volley": dict(cd=8.0, dmg_mult=0.6, hits=3, desc_tr="Mermi salvosu: 3 mermi, her biri normal hasarın 0.6 katı; mermiler Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i)."),
+    "heavy_strike":      dict(cd=6.0, dmg_mult=2.5, warn_s=1.0, desc_tr="Ağır yakın darbe: 1.0 sn uyarı halkası, ardından normal hasarın 2.5 katı."),
+    "multi_strike":      dict(cd=7.0, dmg_mult=0.8, hits=3, gap_s=0.25, desc_tr="Çoklu darbe: 0.25 sn arayla 3 vuruş, her biri normal hasarın 0.8 katı."),
+    "projectile_volley": dict(cd=8.0, dmg_mult=0.6, hits=3, gap_s=0.3, proj_hp_pct=0.005, proj_speed_px=140.0, desc_tr="Mermi salvosu: 3 mermi, her biri normal hasarın 0.6 katı; mermiler Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i)."),
     "armor_stance":      dict(cd=12.0, duration=4.0, resist_add=0.30, desc_tr="Zırh duruşu: 4 sn boyunca direnç +%30 (Armor Shred bunu da kırar)."),
-    "regen":             dict(cd=0.0, regen_pct=0.01, desc_tr="Yenilenme: saniyede Max HP'nin %1'i (Execute/Mark etkisi altında durur). Örn. Verdant Stag, Bramble Sovereign."),
-    "breath_cone":       dict(cd=9.0, dmg_mult=0.5, duration=2.0, desc_tr="Alev nefesi: 2 sn boyunca saniyede normal hasarın 0.5 katı."),
-    "wave_blast":        dict(cd=10.0, dmg_mult=1.8, desc_tr="Geniş dalga: tüm ekrana normal hasarın 1.8 katı; ön sıradaki Majimon skill'lerini 1 sn geciktirir."),
-    "laser_rain":        dict(cd=9.0, dmg_mult=0.5, hits=5, desc_tr="Lazer yağmuru: 5 vuruş x normal hasarın 0.5 katı."),
-    "summon_adds":       dict(cd=15.0, adds=2, desc_tr="Kraliyet çağrısı: 2 Tank rolünde 'Royal Beast' çağırır (Boss HP'sinin %5'i kadar HP)."),
-    "milestone_phase":   dict(cd=0.0, phase_hp=0.5, desc_tr="Milestone Evresi: Boss %50 HP'de Faz 2'ye geçer; saldırı hızı +%25 ve tüm yetenek bekleme süreleri -%20."),
+    "regen":             dict(cd=0.0, regen_pct=0.01, desc_tr="Yenilenme: saniyede Max HP'nin %1'i (Mark veya Poison altında durur). Örn. Verdant Stag, Bramble Sovereign."),
+    "breath_cone":       dict(cd=9.0, dmg_mult=0.5, duration=2.0, tick_s=0.25, desc_tr="Alev nefesi: 2 sn boyunca saniyede normal hasarın 0.5 katı."),
+    "wave_blast":        dict(cd=10.0, dmg_mult=1.8, skill_delay_s=1.0, desc_tr="Geniş dalga: tüm ekrana normal hasarın 1.8 katı; ön sıradaki Majimon skill'lerini 1 sn geciktirir."),
+    "laser_rain":        dict(cd=9.0, dmg_mult=0.5, hits=5, gap_s=0.2, desc_tr="Lazer yağmuru: 5 vuruş x normal hasarın 0.5 katı."),
+    "summon_adds":       dict(cd=15.0, adds=2, add_hp_pct=0.05, add_role="tank", desc_tr="Kraliyet çağrısı: 2 Tank rolünde 'Royal Beast' çağırır (Boss HP'sinin %5'i kadar HP)."),
+    "milestone_phase":   dict(cd=0.0, phase_hp=0.5, speed_add=0.25, cd_cut=0.20, desc_tr="Milestone Evresi: Boss %50 HP'de Faz 2'ye geçer; saldırı hızı +%25 ve tüm yetenek bekleme süreleri -%20."),
 }
 
 # ---------------------------------------------------------------------------
@@ -893,7 +953,7 @@ STAT_DEFS = {
     "lucky_drop":           ("add", 1.0, "Öldürmede 2x MonCoin+NodeCoin düşme şansı"),
     "crit_coin_bonus":      ("add", None, "Kritik vuruşla öldürülen düşmandan +MonCoin oranı"),
     # --- ordu / menü ---
-    "army_cap":             ("count", None, "Sınıf başına satın alma limiti eklentisi (taban 10)"),
+    "unit_cost_pct":        ("pct", None, "Majimon birim fiyatı çarpanı (Evolve ücreti dahil; Recruiter Node'ları, negatif)"),
     "upgrade_cap":          ("count", None, "Realm Upgrade maks. seviye eklentisi (taban 20)"),
     "evolve_req":           ("count", None, "Evolve için gereken birim eklentisi (negatif; taban 10, en az 5)"),
     "fusion_transfer":      ("add", None, "Fusion güç aktarım oranına eklenir (taban 1.00)"),
@@ -978,7 +1038,7 @@ BOSS_ABILITY_EN = {
     "multi_strike": ("Multi-Strike", "3 hits 0.25 s apart, each for 0.8x normal damage."),
     "projectile_volley": ("Projectile Volley", "3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."),
     "armor_stance": ("Armor Stance", "+30% resistance for 4 s. Armor Shred breaks it too."),
-    "regen": ("Regeneration", "Heals 1% of Max HP per second. Stops while Execute or Mark is applied."),
+    "regen": ("Regeneration", "Heals 1% of Max HP per second. Stops while the Boss is Marked or Poisoned."),
     "breath_cone": ("Flame Breath", "Deals 0.5x normal damage per second for 2 s."),
     "wave_blast": ("Wave Blast", "A screen-wide hit for 1.8x normal damage. Delays front-row Majimon skills by 1 s."),
     "laser_rain": ("Laser Rain", "5 hits, each for 0.5x normal damage."),
@@ -1012,11 +1072,27 @@ RARITY_NAME_EN = {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "e
 # Oyuncuya gorunen arayuz metinleri. {ad} = calisma zamaninda doldurulan deger (Godot: tr(key).format({...})).
 UI_STRINGS = {
     # Ana menu
+    "ui.menu.title": "Majimon",
+    "ui.menu.subtitle": "Elemental Fusion Roguelite",
     "ui.menu.revive": "Revive",
     "ui.menu.settings": "Settings",
     "ui.menu.profile": "Profile",
     "ui.menu.hero_name": "Hero Name",
     "ui.menu.quit": "Quit",
+    "ui.menu.best_floor": "Best Floor",
+    "ui.menu.record_boss": "Record Boss",
+    "ui.menu.rebirth": "Rebirth",
+    "ui.menu.achievements": "Achievements",
+    "ui.menu.hint": "Enter = Revive",
+    "ui.menu.continue": "Continue",
+    "ui.menu.continue_floor": "Floor {floor} resumes from its first wave",
+    "ui.menu.hint_continue": "Enter = Continue",
+    "ui.menu.choose_profile": "Choose a Profile",
+    "ui.menu.slot": "Profile {n}",
+    "ui.menu.slot_empty": "Empty — a new journey",
+    "ui.menu.slot_info": "Best Floor {floor} · Runs {runs}",
+    "ui.menu.slot_in_run": "Run in progress",
+    "ui.menu.slot_active": "Active",
     # Para birimleri
     "ui.currency.moncoin": "MonCoin",
     "ui.currency.nodecoin": "NodeCoin",
@@ -1030,9 +1106,13 @@ UI_STRINGS = {
     "ui.hud.armor": "Armor {value}%",
     "ui.hud.wave_rage": "WAVE RAGE",
     "ui.hud.boss_rage": "BOSS RAGE",
+    "ui.hud.boss_phase": "Phase 2! The Boss attacks faster.",
     "ui.hud.continuous_wave": "Continuous Wave",
     "ui.hud.retreat": "Retreat",
     "ui.hud.paused": "Paused",
+    "ui.pause.resume": "Resume",
+    "ui.pause.retreat_note": "ends the run",
+    "ui.pause.quit_note": "Quitting mid-run resumes from the start of this floor.",
     # Sag panel
     "ui.tab.upgrade": "Upgrade",
     "ui.tab.majimon": "MajiMon",
@@ -1043,10 +1123,25 @@ UI_STRINGS = {
     "ui.buy.max": "Max",
     "ui.buy.cost": "Cost: {cost}",
     "ui.buy.level": "Lv {level}",
+    "ui.buy.detail_dmg": "Lv {level} · dmg ×{mult}",
+    "ui.buy.detail_hp": "Lv {level} · HP ×{mult}",
     "ui.buy.capped": "Max Level",
-    "ui.majimon.owned": "Owned: {count}/{cap}",
+    "ui.majimon.owned": "Owned: {count}",
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.evolve_ready": "Evolve ready!",
+    "ui.majimon.army": "Army {count}",
+    "ui.majimon.only_unlocked": "Only unlocked classes",
+    "ui.majimon.buy": "Buy · {cost}",
+    "ui.majimon.evolve_progress": "Evolve {have}/{req}",
+    "ui.majimon.evolve_cost": "Evolve · {cost}",
+    "ui.majimon.on_field": "{form} ★{stars} on the field",
+    "ui.majimon.evolved": "{form} evolved! ★{stars}",
+    "ui.majimon.focus": "Focus",
+    "ui.majimon.spread": "Spread",
+    "ui.majimon.target_tip": "Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch.",
+    "ui.upgrade.power": "Majimon Power",
+    "ui.upgrade.passives": "Passives",
+    "ui.buy.detail_passive": "Lv {level} · power ×{mult}",
     "ui.fusion.inventory": "Inventory",
     "ui.fusion.table": "Fusion Table",
     "ui.fusion.collection": "Collection",
@@ -1058,6 +1153,17 @@ UI_STRINGS = {
     "ui.fusion.reserve_tip": "Auto-buy keeps {pct}% of MonCoin for Fusion fees.",
     "ui.fusion.exclude": "Excluded Classes",
     "ui.fusion.exclude_tip": "Auto-buy never buys or evolves these classes.",
+    "ui.fusion.ready": "Ready",
+    "ui.fusion.unknown": "???",
+    "ui.fusion.undiscovered": "Undiscovered recipe",
+    "ui.fusion.pick": "Pick NovajiMon and two Evolved Majimon.",
+    "ui.fusion.discovered": "Discovered {count}/{total}",
+    "ui.fusion.favorite_tip": "Click a discovered recipe to add it to Favorites.",
+    "ui.fusion.no_favorites": "No favourites yet. Add them in the Collection.",
+    "ui.fusion.auto": "Auto-Fusion Favorite",
+    "ui.fusion.auto_tip": "Fuses favourites when stars and MonCoin are ready.",
+    "ui.fusion.more": "+{count}",
+    "ui.fusion.made": "{name} ★{stars}",
     # Kart secimi
     "ui.card.title": "Choose a Card",
     "ui.card.reroll": "Reroll ({count})",
@@ -1068,6 +1174,12 @@ UI_STRINGS = {
     "ui.card.later": "Later",
     "ui.card.max_stack": "Stack {stack}/{max}",
     "ui.card.auto_picked": "Auto-picked: {card}",
+    "ui.card.paused": "game paused",
+    "ui.card.waiting_list": "{count} waiting: {floors}",
+    "ui.card.floor": "Floor {floor}",
+    "ui.card.key": "Key {n}",
+    "ui.card.later_hint": "Later keeps your cards waiting in Select Card.",
+    "ui.card.empty": "No card can be offered right now.",
     # Realm Auto seridi (sag panelin alti; her sekmede gorunur)
     "ui.auto.buy": "Auto-buy",
     "ui.auto.pick": "Auto-pick",
@@ -1080,6 +1192,11 @@ UI_STRINGS = {
     "ui.auto.locked": "Unlock: {node}",
     # Ara sahne
     "ui.cutscene.skip": "Skip",
+    "ui.cutscene.prologue": "Prologue",
+    "ui.cutscene.act1": "Act 1 Complete",
+    "ui.cutscene.finale": "Finale",
+    "ui.cutscene.eternity": "Eternity",
+    "ui.cutscene.next": "Click or Space = next",
     # Olum / run ozeti
     "ui.summary.title": "Run Summary",
     "ui.summary.floor_reached": "Floor Reached",
@@ -1087,11 +1204,13 @@ UI_STRINGS = {
     "ui.summary.nodecoin": "NodeCoin Earned",
     "ui.summary.mutatecoin": "MutateCoin Earned",
     "ui.summary.rebirthcoin": "Rebirth Coin Earned",
+    "ui.summary.ascension": "Ascension Earned",
     "ui.summary.time": "Run Time",
     "ui.summary.cause": "Cause: {cause}",
     "ui.summary.cause_death": "The Hero fell",
     "ui.summary.cause_retreat": "Retreated",
     "ui.summary.cards_unpicked": "Cards left unpicked: {count}",
+    "ui.summary.affordable": "You can afford {count} new Nodes.",
     "ui.summary.upgrade": "Upgrade",
     "ui.summary.revive": "Revive",
     # Node agaci
@@ -1102,10 +1221,26 @@ UI_STRINGS = {
     "ui.nodes.template_save": "Save Template",
     "ui.nodes.template_load": "Load Template",
     "ui.nodes.rebirth_tree": "Rebirth Tree",
+    "ui.nodes.endless": "Endless",
+    "ui.nodes.template_auto": "Auto-Node Architect buys Template {n} after each run.",
     "ui.nodes.sealed": "Sealed",
     "ui.nodes.level": "Lv {level}/{max}",
     "ui.nodes.cost": "Cost: {cost}",
     "ui.nodes.locked": "Requires {node}",
+    "ui.nodes.buy": "Buy · {cost}",
+    "ui.nodes.next": "Next: Lv {level}",
+    "ui.nodes.then": "Then: Lv {level}",
+    "ui.nodes.maxed": "Max level",
+    "ui.nodes.hint": "Drag to pan · wheel to zoom",
+    "ui.nodes.legend_owned": "Owned",
+    "ui.nodes.legend_affordable": "Affordable",
+    "ui.nodes.legend_locked": "Locked",
+    "ui.nodes.branch.root": "Root",
+    "ui.nodes.branch.naji": "NajiMon trunk",
+    "ui.nodes.branch.health": "Health branch",
+    "ui.nodes.branch.attack": "Attack branch",
+    "ui.nodes.branch.utility": "Utility branch",
+    "ui.nodes.branch.chance": "Chance branch",
     # Momentum Climb (Revive her zaman F1'den)
     "ui.climb.blitz": "BLITZ",
     "ui.climb.cruise": "CRUISE",
@@ -1113,19 +1248,54 @@ UI_STRINGS = {
     "ui.climb.record_boss": "Record Boss: Floor {floor}",
     "ui.climb.boss_pass": "Boss Pass: Floor {floor} cleared",
     "ui.climb.blitz_ended": "Blitz ended: the army needs to catch up",
+    "ui.climb.blitz_progress": "Floor {floor} → {to}",
     # Rebirth
     "ui.rebirth.title": "Rebirth",
     "ui.rebirth.gain": "Gain {rc} Rebirth Coin",
     "ui.rebirth.multipliers": "MonCoin x{mc} · NodeCoin x{nc}",
-    "ui.rebirth.resets": "Resets: Node Tree, NodeCoin, MutateCoin, Record Boss",
-    "ui.rebirth.keeps": "Keeps: Rebirth Tree, Rebirth Coin, Fusion Collection",
+    "ui.rebirth.resets": "Resets",
+    "ui.rebirth.resets_list": "Node Tree, NodeCoin, MutateCoin, Record Boss",
+    "ui.rebirth.keeps": "Keeps",
+    "ui.rebirth.keeps_list": "Rebirth Tree, Rebirth Coin, Fusion Collection",
     "ui.rebirth.confirm": "Rebirth",
     "ui.rebirth.later": "Later",
+    "ui.rebirth.gate_defeated": "Floor {floor} Gate Boss defeated",
+    "ui.rebirth.done": "Rebirth {count} complete",
+    "ui.rebirth.current": "Rebirth {count}",
+    "ui.rebirth.next_gate": "Next gate: Floor {floor}",
+    "ui.rebirth.balance": "{rc} Rebirth Coin",
+    "ui.rebirth.spend_hint": "Spend Rebirth Coin in the Rebirth Tree.",
+    "ui.rebirth.continue": "Continue",
+    "ui.rebirth.first_required": "The first buy is required",
+    "ui.rebirth.tree_note": "16 RC Nodes + Crown of Eternity + Eternal Power",
+    "ui.rebirth.path.automation": "Automation",
+    "ui.rebirth.path.economy": "Economy",
+    "ui.rebirth.path.power": "Fusion & Power",
+    "ui.rebirth.buy": "Buy · {cost} RC",
+    "ui.rebirth.owned": "Owned",
+    "ui.rebirth.needs_relic": "Opens with the Aurelia Sovereign Relic.",
+    "ui.rebirth.needs_tree": "Opens when every RC Node is owned.",
+    "ui.rebirth.select": "Select a Node to see what it does.",
     # Endless
     "ui.endless.ascension": "Eternal Ascension {level}",
     "ui.endless.shift": "Enemies are {floors} floors weaker",
     "ui.endless.record": "Record: Floor {floor}",
     "ui.endless.eternal_power": "Eternal Power {level}",
+    "ui.endless.shift_title": "Enemy shift",
+    "ui.endless.thresholds": "{count} thresholds earned",
+    "ui.endless.eternal_bonus": "+{dmg}% damage · +{hp}% Max HP",
+    "ui.endless.eternal_none": "Opens when every RC Node is owned",
+    "ui.endless.progress": "Progress F{from} → F{to}",
+    "ui.endless.record_short": "Record F{floor}",
+    "ui.endless.boss": "F{floor} Boss",
+    "ui.endless.milestone": "F{floor} Milestone",
+    "ui.endless.final": "F{floor} Final Boss",
+    "ui.endless.rc_earned": "RC earned",
+    "ui.endless.next": "Next",
+    "ui.endless.band": "Bosses from Floor {floor} up add Ascension; it grows when the run ends.",
+    "ui.endless.complete": "Eternity Complete",
+    # Basarim bildirimi (Steam basarimlari; adlar ach.<id>.name)
+    "ui.achievement.unlocked": "Achievement Unlocked",
     # Ayarlar
     "ui.settings.title": "Settings",
     "ui.settings.display": "Display",

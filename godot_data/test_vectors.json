@@ -2905,49 +2905,49 @@
    "args": [
     1
    ],
-   "expect": 9.76
+   "expect": 9.984
   },
   {
    "fn": "unit_cost",
    "args": [
     2
    ],
-   "expect": 11.9072
+   "expect": 13.476770611200003
   },
   {
    "fn": "unit_cost",
    "args": [
     9
    ],
-   "expect": 47.89922239624863
+   "expect": 989.51341098089
   },
   {
    "fn": "unit_cost",
    "args": [
     10
    ],
-   "expect": 58.43705132342333
+   "expect": 2501.706617471733
   },
   {
    "fn": "unit_cost",
    "args": [
     19
    ],
-   "expect": 349.8861646902062
+   "expect": 360221100.55531627
   },
   {
    "fn": "unit_cost",
    "args": [
     30
    ],
-   "expect": 3118.0631539119922
+   "expect": 4.0600626704212296e+18
   },
   {
    "fn": "unit_cost",
    "args": [
     60
    ],
-   "expect": 1215289.72897295
+   "expect": 9.418597230340437e+66
   },
   {
    "fn": "floor_coin_units",
@@ -6667,6 +6667,1100 @@
     1.0
    ],
    "expect": false
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    10,
+    0
+   ],
+   "expect": 644.3858614676333
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    10
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    20,
+    0
+   ],
+   "expect": 5107.367603050423
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    20
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    50,
+    0
+   ],
+   "expect": 3305931.2125238846
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    50
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 103406868106.04434
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    100
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    150,
+    0
+   ],
+   "expect": 3234483624762835.0
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    150
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    200,
+    0
+   ],
+   "expect": 1.011720450534311e+20
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    200
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    210,
+    0
+   ],
+   "expect": 6.16833981169868e+20
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    210,
+    3
+   ],
+   "expect": 9.572431955055405e+19
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    210,
+    50
+   ],
+   "expect": 9.572431955055405e+19
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    210
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    250,
+    0
+   ],
+   "expect": 3.1645801579978705e+24
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    250,
+    3
+   ],
+   "expect": 2.6390934173887475e+23
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    250,
+    50
+   ],
+   "expect": 1.2444161541572026e+20
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    250
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    500,
+    0
+   ],
+   "expect": 9.475321629972617e+46
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    500,
+    3
+   ],
+   "expect": 7.901919904952772e+45
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    500,
+    50
+   ],
+   "expect": 9.898552086304983e+28
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    500
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    999,
+    0
+   ],
+   "expect": 6.906286153186688e+91
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    999,
+    3
+   ],
+   "expect": 5.759479430285398e+90
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    999,
+    50
+   ],
+   "expect": 7.214766514521246e+73
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    999
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.1
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    5
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    10
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    30
+   ],
+   "expect": 4.0
+  },
+  {
+   "fn": "passive_mult",
+   "args": [
+    250
+   ],
+   "expect": 26.0
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    0.0,
+    1.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    0.05,
+    1.5
+   ],
+   "expect": 1.025
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    0.3,
+    2.0
+   ],
+   "expect": 1.3
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    0.95,
+    3.1
+   ],
+   "expect": 2.995
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    1.4,
+    2.5
+   ],
+   "expect": 2.5
+  },
+  {
+   "fn": "crit_factor",
+   "args": [
+    -0.2,
+    1.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "upgrade_cap",
+   "args": [
+    0.0,
+    0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "upgrade_cap",
+   "args": [
+    80.0,
+    0
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "upgrade_cap",
+   "args": [
+    230.0,
+    3
+   ],
+   "expect": 250
+  },
+  {
+   "fn": "upgrade_cap",
+   "args": [
+    0.0,
+    10
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "evolve_req",
+   "args": [
+    0.0
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "evolve_req",
+   "args": [
+    -2.0
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "evolve_req",
+   "args": [
+    -5.0
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "evolve_req",
+   "args": [
+    -9.0
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    0
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    0,
+    false
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    0
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    0,
+    true
+   ],
+   "expect": 999
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    1
+   ],
+   "expect": 110
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    1,
+    false
+   ],
+   "expect": 110
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    1
+   ],
+   "expect": 110
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    1,
+    true
+   ],
+   "expect": 999
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    5
+   ],
+   "expect": 150
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    5,
+    false
+   ],
+   "expect": 150
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    5
+   ],
+   "expect": 150
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    5,
+    true
+   ],
+   "expect": 999
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    9
+   ],
+   "expect": 190
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    9,
+    false
+   ],
+   "expect": 190
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    9
+   ],
+   "expect": 190
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    9,
+    true
+   ],
+   "expect": 999
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    10
+   ],
+   "expect": 200
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    10,
+    false
+   ],
+   "expect": 200
+  },
+  {
+   "fn": "gate_floor",
+   "args": [
+    10
+   ],
+   "expect": 200
+  },
+  {
+   "fn": "max_floor",
+   "args": [
+    10,
+    true
+   ],
+   "expect": 999
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    1
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    50
+   ],
+   "expect": 756297.3324893769
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    100
+   ],
+   "expect": 35463110618.09392
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    101
+   ],
+   "expect": 43974257166.436455
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    150
+   ],
+   "expect": 1662880669658887.5
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    200
+   ],
+   "expect": 7.797319731209224e+19
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    201
+   ],
+   "expect": 9.668676466699438e+19
+  },
+  {
+   "fn": "fusion_fee",
+   "args": [
+    999
+   ],
+   "expect": 3.43456537685691e+94
+  },
+  {
+   "fn": "remembered_path_floor",
+   "args": [
+    1
+   ],
+   "expect": 50
+  },
+  {
+   "fn": "remembered_path_floor",
+   "args": [
+    2
+   ],
+   "expect": 60
+  },
+  {
+   "fn": "remembered_path_floor",
+   "args": [
+    5
+   ],
+   "expect": 90
+  },
+  {
+   "fn": "remembered_path_floor",
+   "args": [
+    10
+   ],
+   "expect": 140
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    190,
+    0
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    200,
+    200
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    210,
+    200
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    230,
+    200
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    230,
+    230
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    240,
+    230
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    500,
+    340
+   ],
+   "expect": 16
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    990,
+    980
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    999,
+    990
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_rc_gain",
+   "args": [
+    999,
+    999
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    150,
+    200
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    200,
+    200
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    210,
+    200
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    290,
+    300
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    289,
+    300
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    280,
+    300
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    400,
+    300
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "asc_charge",
+   "args": [
+    999,
+    999
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    1
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    100
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    200
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    201
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    250
+   ],
+   "expect": 50
+  },
+  {
+   "fn": "endless_cap_bonus",
+   "args": [
+    999
+   ],
+   "expect": 799
+  }
+ ],
+ "combat": [
+  {
+   "floor": 30,
+   "nodes": {
+    "awakening": 1,
+    "auto_strike": 1,
+    "unlock_fire": 1,
+    "unlock_water": 1,
+    "water_passive": 1
+   },
+   "upg": {
+    "mouse_attack": 8,
+    "hero_vitality": 36,
+    "cp:naji": 4,
+    "cp:fire": 4,
+    "cp:water": 4,
+    "pas:water": 3
+   },
+   "base": {
+    "naji": 10,
+    "fire": 8,
+    "water": 6
+   },
+   "evo": {},
+   "power": {
+    "mouse_st": 32.12331578562698,
+    "maj_st": 944.2241148213478,
+    "mark": 0.0,
+    "shred": 0.0,
+    "execute": 0.0,
+    "cc_factor": 0.89,
+    "max_hp": 1115.567392951653,
+    "regen": 5.800950443348595,
+    "dr": 0.0,
+    "maj_aoe_sum": 1371.2725579812911,
+    "mouse_aoe_sum": 0,
+    "maj_st_boss": 944.2241148213478
+   },
+   "waves": 20,
+   "avg_time": 8.099999999999987,
+   "avg_dmg": 119.3881707319172,
+   "tolerance": 0.15
+  },
+  {
+   "floor": 60,
+   "nodes": {
+    "awakening": 1,
+    "auto_strike": 1,
+    "unlock_fire": 1,
+    "unlock_earth": 1,
+    "unlock_light": 1,
+    "novaji_evolve": 1,
+    "fire_passive": 1,
+    "earth_passive": 1
+   },
+   "upg": {
+    "mouse_attack": 45,
+    "hero_vitality": 82,
+    "cp:naji": 51,
+    "cp:fire": 51,
+    "cp:earth": 51,
+    "cp:light": 51,
+    "pas:fire": 5,
+    "pas:earth": 5
+   },
+   "base": {
+    "naji": 6,
+    "fire": 14,
+    "earth": 10,
+    "light": 8
+   },
+   "evo": {
+    "naji": [
+     2,
+     20.0
+    ]
+   },
+   "power": {
+    "mouse_st": 1466.9637282496112,
+    "maj_st": 419736.2845150007,
+    "mark": 0.15,
+    "shred": 0.0,
+    "execute": 0.0,
+    "cc_factor": 0.84,
+    "max_hp": 54108.28731378032,
+    "regen": 0.0,
+    "dr": 0.03,
+    "maj_aoe_sum": 842420.8454219084,
+    "mouse_aoe_sum": 0,
+    "maj_st_boss": 419736.2845150007
+   },
+   "waves": 20,
+   "avg_time": 7.949999999999987,
+   "avg_dmg": 5823.890380119838,
+   "tolerance": 0.15
+  },
+  {
+   "floor": 100,
+   "nodes": {
+    "awakening": 1,
+    "auto_strike": 1,
+    "unlock_fire": 1,
+    "unlock_void": 1,
+    "unlock_death": 1,
+    "unlock_life": 1,
+    "novaji_evolve": 1,
+    "evolve_fire": 1,
+    "evolve_death": 1,
+    "life_passive": 1,
+    "death_passive": 1
+   },
+   "upg": {
+    "mouse_attack": 125,
+    "hero_vitality": 148,
+    "cp:naji": 142,
+    "cp:fire": 142,
+    "cp:void": 142,
+    "cp:death": 142,
+    "cp:life": 142,
+    "pas:life": 10,
+    "pas:death": 10
+   },
+   "base": {
+    "naji": 8,
+    "fire": 9,
+    "void": 15,
+    "death": 7,
+    "life": 12
+   },
+   "evo": {
+    "naji": [
+     3,
+     30.0
+    ],
+    "fire": [
+     2,
+     20.0
+    ],
+    "death": [
+     2,
+     20.0
+    ]
+   },
+   "power": {
+    "mouse_st": 813283.6727078197,
+    "maj_st": 1362450343.7615778,
+    "mark": 0.0,
+    "shred": 0.3,
+    "execute": 0.15,
+    "cc_factor": 0.8,
+    "max_hp": 11177706.544232972,
+    "regen": 33533.119632698916,
+    "dr": 0.0,
+    "maj_aoe_sum": 3609770360.8144107,
+    "mouse_aoe_sum": 0,
+    "maj_st_boss": 1362450343.7615778
+   },
+   "waves": 20,
+   "avg_time": 8.619999999999985,
+   "avg_dmg": 1177645.7117644842,
+   "tolerance": 0.15
+  }
+ ],
+ "power": [
+  {
+   "floor": 150,
+   "nodes": {
+    "awakening": 1,
+    "auto_strike": 1,
+    "unlock_fire": 1,
+    "unlock_water": 1,
+    "unlock_light": 1,
+    "novaji_evolve": 1,
+    "evolve_fire": 1,
+    "evolve_water": 1,
+    "evolve_light": 1,
+    "fire_passive": 1,
+    "water_passive": 1,
+    "fusion_synergy": 5
+   },
+   "rb": [
+    "rb_elemental_fusion",
+    "rb_star_resonance",
+    "rb_fusion_overdrive",
+    "rb_passive_mastery"
+   ],
+   "eternal": 3,
+   "upg": {
+    "mouse_attack": 160,
+    "hero_vitality": 170,
+    "cp:naji": 150,
+    "cp:fire": 150,
+    "cp:water": 150,
+    "cp:light": 150,
+    "pas:fire": 12,
+    "pas:water": 12
+   },
+   "base": {
+    "naji": 4,
+    "fire": 6,
+    "water": 3,
+    "light": 2
+   },
+   "evo": {
+    "naji": [
+     1,
+     10.0
+    ],
+    "fire": [
+     2,
+     25.0
+    ],
+    "light": [
+     1,
+     10.0
+    ]
+   },
+   "fusions": {
+    "fire+water": [
+     2,
+     20.0,
+     22.0,
+     18.0
+    ],
+    "fire+light": [
+     1,
+     10.0,
+     12.0,
+     10.0
+    ]
+   },
+   "power": {
+    "mouse_st": 29542629.376,
+    "maj_st": 33107769618.839413,
+    "mark": 0.3,
+    "shred": 0.0,
+    "execute": 0.0,
+    "cc_factor": 0.69,
+    "max_hp": 61341696.00000001,
+    "regen": 1214565.5808,
+    "dr": 0.0,
+    "maj_aoe_sum": 154118630248.14053,
+    "mouse_aoe_sum": 0,
+    "maj_st_boss": 33107769618.839413
+   }
+  },
+  {
+   "floor": 125,
+   "nodes": {
+    "awakening": 1,
+    "unlock_fire": 1,
+    "unlock_air": 1,
+    "unlock_earth": 1,
+    "novaji_evolve": 1,
+    "evolve_fire": 1,
+    "evolve_air": 1,
+    "earth_passive": 1,
+    "air_passive": 1,
+    "fusion_synergy": 2
+   },
+   "rb": [
+    "rb_elemental_fusion"
+   ],
+   "eternal": 0,
+   "upg": {
+    "mouse_attack": 120,
+    "hero_vitality": 130,
+    "cp:naji": 110,
+    "cp:fire": 110,
+    "cp:air": 110,
+    "cp:earth": 110,
+    "pas:air": 8,
+    "pas:earth": 4
+   },
+   "base": {
+    "naji": 2,
+    "fire": 1,
+    "air": 0,
+    "earth": 7
+   },
+   "evo": {
+    "fire": [
+     1,
+     10.0
+    ]
+   },
+   "fusions": {
+    "fire+air": [
+     1,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "power": {
+    "mouse_st": 475657.7279999999,
+    "maj_st": 76681016.8247389,
+    "mark": 0.0,
+    "shred": 0.0,
+    "execute": 0.0,
+    "cc_factor": 0.79,
+    "max_hp": 2293760.0,
+    "regen": 0.0,
+    "dr": 0.027999999999999997,
+    "maj_aoe_sum": 403439460.5216116,
+    "mouse_aoe_sum": 0,
+    "maj_st_boss": 76681016.8247389
+   }
   }
  ]
 }

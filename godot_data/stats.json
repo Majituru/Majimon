@@ -91,8 +91,8 @@
   "kind": "add",
   "cap": null
  },
- "army_cap": {
-  "kind": "count",
+ "unit_cost_pct": {
+  "kind": "pct",
   "cap": null
  },
  "upgrade_cap": {

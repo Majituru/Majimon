@@ -24,7 +24,6 @@
 | Health Regen | Max HP %{{X:regen_cap_pct}}/sn | Max HP %{{X:regen_cap_endless_pct}}/sn |
 | Skill Haste | %55 (Chrono Overdrive ile %65) | %65 |
 | Kritik şansı | %100 | %100 (esnemez) |
-| Ordu limiti | 10 / 20 / 40 / 100 | Esnemez |
 
 ### 8.2. Eternal Ascension (kendi kendini dengeleyen ilerleme)
 

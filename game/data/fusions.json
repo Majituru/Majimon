@@ -1,0 +1,226 @@
+[
+ {
+  "id": "fire+water",
+  "a": "fire",
+  "b": "water",
+  "name": "StajiMon",
+  "theme": "Steam",
+  "skill": "Scalding Geyser"
+ },
+ {
+  "id": "fire+earth",
+  "a": "fire",
+  "b": "earth",
+  "name": "MagjiMon",
+  "theme": "Magma",
+  "skill": "Volcanic Fissure"
+ },
+ {
+  "id": "fire+air",
+  "a": "fire",
+  "b": "air",
+  "name": "PlajiMon",
+  "theme": "Plasma",
+  "skill": "Inferno Cyclone"
+ },
+ {
+  "id": "fire+light",
+  "a": "fire",
+  "b": "light",
+  "name": "SolajiMon",
+  "theme": "Solar",
+  "skill": "Solar Flare"
+ },
+ {
+  "id": "fire+void",
+  "a": "fire",
+  "b": "void",
+  "name": "NethajiMon",
+  "theme": "Nether",
+  "skill": "Abyssal Nova"
+ },
+ {
+  "id": "fire+life",
+  "a": "fire",
+  "b": "life",
+  "name": "PhojiMon",
+  "theme": "Phoenix",
+  "skill": "Ashen Bloom"
+ },
+ {
+  "id": "fire+death",
+  "a": "fire",
+  "b": "death",
+  "name": "HelajiMon",
+  "theme": "Hellfire",
+  "skill": "Cremation"
+ },
+ {
+  "id": "water+earth",
+  "a": "water",
+  "b": "earth",
+  "name": "SwajiMon",
+  "theme": "Swamp",
+  "skill": "Toxic Mire"
+ },
+ {
+  "id": "water+air",
+  "a": "water",
+  "b": "air",
+  "name": "BliajiMon",
+  "theme": "Blizzard",
+  "skill": "Raging Blizzard"
+ },
+ {
+  "id": "water+light",
+  "a": "water",
+  "b": "light",
+  "name": "PrijiMon",
+  "theme": "Prism",
+  "skill": "Prismatic Deluge"
+ },
+ {
+  "id": "water+void",
+  "a": "water",
+  "b": "void",
+  "name": "AbajiMon",
+  "theme": "Abyss",
+  "skill": "Crushing Trench"
+ },
+ {
+  "id": "water+life",
+  "a": "water",
+  "b": "life",
+  "name": "OajiMon",
+  "theme": "Oasis",
+  "skill": "Tidal Sanctuary"
+ },
+ {
+  "id": "water+death",
+  "a": "water",
+  "b": "death",
+  "name": "StyjiMon",
+  "theme": "Styx",
+  "skill": "Undertow Harvest"
+ },
+ {
+  "id": "earth+air",
+  "a": "earth",
+  "b": "air",
+  "name": "SanjiMon",
+  "theme": "Sandstorm",
+  "skill": "Venom Sandstorm"
+ },
+ {
+  "id": "earth+light",
+  "a": "earth",
+  "b": "light",
+  "name": "CryjiMon",
+  "theme": "Crystal",
+  "skill": "Radiant Spires"
+ },
+ {
+  "id": "earth+void",
+  "a": "earth",
+  "b": "void",
+  "name": "ObjiMon",
+  "theme": "Obsidian",
+  "skill": "Gravity Quake"
+ },
+ {
+  "id": "earth+life",
+  "a": "earth",
+  "b": "life",
+  "name": "BriajiMon",
+  "theme": "Briar",
+  "skill": "Bramble Prison"
+ },
+ {
+  "id": "earth+death",
+  "a": "earth",
+  "b": "death",
+  "name": "GrajiMon",
+  "theme": "Grave",
+  "skill": "Plague Tomb"
+ },
+ {
+  "id": "air+light",
+  "a": "air",
+  "b": "light",
+  "name": "AurojiMon",
+  "theme": "Aurora",
+  "skill": "Luminous Cyclone"
+ },
+ {
+  "id": "air+void",
+  "a": "air",
+  "b": "void",
+  "name": "RifjiMon",
+  "theme": "Rift",
+  "skill": "Vacuum Rift"
+ },
+ {
+  "id": "air+life",
+  "a": "air",
+  "b": "life",
+  "name": "SpojiMon",
+  "theme": "Spore",
+  "skill": "Pollen Whirlwind"
+ },
+ {
+  "id": "air+death",
+  "a": "air",
+  "b": "death",
+  "name": "WrajiMon",
+  "theme": "Wraith",
+  "skill": "Soul Maelstrom"
+ },
+ {
+  "id": "light+void",
+  "a": "light",
+  "b": "void",
+  "name": "EclijiMon",
+  "theme": "Eclipse",
+  "skill": "Total Eclipse"
+ },
+ {
+  "id": "light+life",
+  "a": "light",
+  "b": "life",
+  "name": "BlojiMon",
+  "theme": "Bloom",
+  "skill": "Sanctuary Beam"
+ },
+ {
+  "id": "light+death",
+  "a": "light",
+  "b": "death",
+  "name": "JudjiMon",
+  "theme": "Judgment",
+  "skill": "Final Verdict"
+ },
+ {
+  "id": "void+life",
+  "a": "void",
+  "b": "life",
+  "name": "ParajiMon",
+  "theme": "Parasite",
+  "skill": "Siphon Singularity"
+ },
+ {
+  "id": "void+death",
+  "a": "void",
+  "b": "death",
+  "name": "OblijiMon",
+  "theme": "Oblivion",
+  "skill": "Event Horizon"
+ },
+ {
+  "id": "life+death",
+  "a": "life",
+  "b": "death",
+  "name": "CycjiMon",
+  "theme": "Cycle",
+  "skill": "Circle of Fate"
+ }
+]

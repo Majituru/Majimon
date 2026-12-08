@@ -1,0 +1,196 @@
+## Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades, Majimon units and Evolve.
+class_name Spending
+extends RefCounted
+
+## Upgrade lines that are always visible.
+const ALWAYS_LINES := ["mouse_attack", "hero_vitality"]
+
+
+## Level cap of every Realm Upgrade line on the run's current floor (Endless stretches it, GDD 8.1).
+static func level_cap(run: RunState) -> int:
+	return Formulas.upgrade_cap(StatSystem.add("upgrade_cap"), Profile.rebirths) + Formulas.endless_cap_bonus(run.floor_num)
+
+
+## upgrade_lines.json record of a line key ("cp:<class>" -> class_power, "pas:<class>" -> passive).
+static func line_data(line: String) -> Dictionary:
+	if line.begins_with("cp:"):
+		return GameData.upgrade_lines["class_power"]
+	if line.begins_with("pas:"):
+		return GameData.upgrade_lines["passive"]
+	return GameData.upgrade_lines[line]
+
+
+## Base price of an upgrade line.
+static func base_cost(line: String) -> float:
+	return float(line_data(line)["base_cost"])
+
+
+## Class Power lines of classes on the field, then Passive lines of active passives (GDD 5.2).
+static func class_lines(run: RunState) -> Array[String]:
+	var out: Array[String] = []
+	for cid in run.present_classes():
+		out.append("cp:" + cid)
+	for cid in run.present_classes():
+		if Profile.passive_active(cid):
+			out.append("pas:" + cid)
+	return out
+
+
+## Price of buying n levels of a line now (n <= 0 means none affordable).
+static func price(run: RunState, line: String, n: int) -> float:
+	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n)
+
+
+## How many levels a buy mode gives: 1, 10 or -1 (Max), clamped by cap and (for Max) by balance.
+static func amount(run: RunState, line: String, mode: int) -> int:
+	var room := level_cap(run) - run.level(line)
+	if room <= 0:
+		return 0
+	if mode < 0:
+		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, room))
+	return mini(mode, room)
+
+
+## Buys n levels of a line if affordable; returns true on success.
+static func buy_upgrade(run: RunState, line: String, n: int) -> bool:
+	if n <= 0:
+		return false
+	var cost := price(run, line, n)
+	if not Formulas.can_afford(run.moncoin, cost):
+		return false
+	run.moncoin = maxf(0.0, run.moncoin - cost)
+	var before := run.max_hp
+	run.upg[line] = run.level(line) + n
+	if line == "hero_vitality":
+		RunManager.refresh_hero_max_hp()
+		run.hero_hp += run.max_hp - before
+	elif line.begins_with("cp:") or line.begins_with("pas:"):
+		EventBus.army_changed.emit()
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	return true
+
+
+## Price of the next unit of a class (counts units spent on Evolve too; Recruiter discount).
+static func unit_price(run: RunState, cid: String) -> float:
+	return Formulas.unit_cost(int(run.purchased[cid])) * StatSystem.mult("unit_cost_pct")
+
+
+## The class is unlocked (the army has no cap; GDD 4.2, 18).
+static func can_recruit(_run: RunState, cid: String) -> bool:
+	return Profile.class_unlocked(cid)
+
+
+## Buys one unit of a class if possible; returns true on success.
+static func buy_unit(run: RunState, cid: String) -> bool:
+	if not can_recruit(run, cid):
+		return false
+	var cost := unit_price(run, cid)
+	if not Formulas.can_afford(run.moncoin, cost):
+		return false
+	run.moncoin = maxf(0.0, run.moncoin - cost)
+	run.purchased[cid] = int(run.purchased[cid]) + 1
+	run.base[cid] = int(run.base[cid]) + 1
+	EventBus.army_changed.emit()
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	return true
+
+
+## Base units needed for Evolve.
+static func evolve_req() -> int:
+	return Formulas.evolve_req(StatSystem.add("evolve_req"))
+
+
+## Evolve fee: the next unit's price x evolve_fee_units (GDD 4.3).
+static func evolve_fee(run: RunState, cid: String) -> float:
+	return unit_price(run, cid) * float(GameData.P["evolve_fee_units"])
+
+
+## Evolve node owned and enough base units (the fee is checked separately).
+static func evolve_ready(run: RunState, cid: String) -> bool:
+	return Profile.evolve_unlocked(cid) and int(run.base[cid]) >= evolve_req()
+
+
+## Evolves a class: spends evolve_req base units and the fee; Twin Evolution may give 2 stars. Returns success.
+static func evolve(run: RunState, cid: String) -> bool:
+	if not evolve_ready(run, cid):
+		return false
+	var fee := evolve_fee(run, cid)
+	if not Formulas.can_afford(run.moncoin, fee):
+		return false
+	var P := GameData.P
+	run.moncoin = maxf(0.0, run.moncoin - fee)
+	var req := evolve_req()
+	run.base[cid] = int(run.base[cid]) - req
+	var twin := Profile.has_rb("rb_twin_evolution") and RNG.twin_rng.randf() < float(P["twin_evolution_chance"])
+	var stars := 2 if twin else 1
+	run.evo_stars[cid] = int(run.evo_stars[cid]) + stars
+	run.evo_units[cid] = float(run.evo_units[cid]) + req * stars
+	EventBus.class_evolved.emit(cid, stars)
+	EventBus.army_changed.emit()
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	return true
+
+
+## MonCoin auto-buy may use: the balance minus the Fusion Reserve bank (the bank never exceeds the balance).
+static func spendable(run: RunState) -> float:
+	run.fusion_bank = clampf(run.fusion_bank, 0.0, run.moncoin)
+	return run.moncoin - run.fusion_bank
+
+
+## Auto-spend (GDD 5.4, same order as sim.spend): Evolve first, then the cheapest candidate, Fusion last.
+## Upgrades need Auto-Upgrade; units and Evolve need the Rebirth automation nodes and skip Excluded Classes; the
+## Fusion Reserve bank is left for fees. Auto-Fusion Favorite fuses favourites last. force = buy everything as the sim
+## does (tests): no reserve, no exclusions, every recipe fused.
+static func auto_spend(run: RunState, force := false) -> void:
+	var upgrades := force or (StatSystem.flag("auto_upgrade") and bool(Profile.automation["upgrades"]))
+	var units_on := force or bool(Profile.automation["units"])
+	var recruit := units_on and (force or Profile.has_rb("rb_auto_recruit"))
+	var evolving := units_on and (force or Profile.has_rb("rb_auto_evolve"))
+	if upgrades or recruit or evolving:
+		_buy_loop(run, force, upgrades, recruit, evolving)
+	if force:
+		FusionTable.auto_fuse(run, false)
+	elif Profile.has_rb("rb_auto_fusion") and bool(Profile.automation["fusion"]):
+		FusionTable.auto_fuse(run, true)
+
+
+## Steps 1-2 of the auto-spend: Evolve when ready, else the cheapest open candidate, until nothing is affordable.
+static func _buy_loop(run: RunState, force: bool, upgrades: bool, recruit: bool, evolving: bool) -> void:
+	var guard := 0
+	while guard < 2000:
+		guard += 1
+		var budget := run.moncoin if force else spendable(run)
+		var did := false
+		if evolving:
+			for c: Dictionary in GameData.classes:
+				var cid := str(c["id"])
+				if (force or not Profile.excluded(cid)) and evolve_ready(run, cid) \
+						and Formulas.can_afford(budget, evolve_fee(run, cid)) and evolve(run, cid):
+					did = true
+					budget = run.moncoin if force else spendable(run)
+		if did:
+			continue
+		var best := ""
+		var best_cost := INF
+		if upgrades:
+			var lines: Array[String] = []
+			lines.assign(ALWAYS_LINES)
+			lines.append_array(class_lines(run))
+			for line in lines:
+				if run.level(line) >= level_cap(run):
+					continue
+				var c := price(run, line, 1)
+				if c < best_cost:
+					best_cost = c
+					best = line
+		if recruit:
+			for c: Dictionary in GameData.classes:
+				var cid := str(c["id"])
+				if (force or not Profile.excluded(cid)) and can_recruit(run, cid) and unit_price(run, cid) < best_cost:
+					best_cost = unit_price(run, cid)
+					best = "unit:" + cid
+		if best == "" or not Formulas.can_afford(budget, best_cost):
+			return
+		var ok := buy_unit(run, best.substr(5)) if best.begins_with("unit:") else buy_upgrade(run, best, 1)
+		if not ok:
+			return

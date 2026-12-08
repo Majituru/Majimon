@@ -16,7 +16,7 @@
 - **Satın alma koşulu:** bir Node'un ilk seviyesi için **üst Node'unun en az 1 seviyesi** alınmış olmalıdır. Seviyeler tek tek alınır.
 - **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir.
 - **Ne zaman alınır:** yalnızca Node ekranında, yani run dışında (ölüm, Retreat veya Rebirth sonrası).
-- **Respec (ücretsiz):** Node ekranında "Sıfırla" Root dışındaki bütün Node'ların NC ve MC bedelini tam iade eder. Respec yalnızca **run'lar arasında** yapılır. Run içinde ağaç değişmez; böylece run'daki ordu limiti, Second Wind ve pasiflerle ilgili belirsizlik oluşmaz (inceleme s.8).
+- **Respec (ücretsiz):** Node ekranında "Sıfırla" Root dışındaki bütün Node'ların NC ve MC bedelini tam iade eder. Respec yalnızca **run'lar arasında** yapılır. Run içinde ağaç değişmez; böylece run'daki birim fiyatı, Second Wind ve pasiflerle ilgili belirsizlik oluşmaz (inceleme s.8).
 - **5 Node Template:** oyuncu mevcut ağacını 5 yuvadan birine kaydeder. "Uygula" respec yapar ve şablondaki Node'ları **en ucuzdan başlayarak** bakiye yettiğince alır. Auto-Node Architect (Rebirth) bunu her run sonunda otomatik yapar.
 - **Mühürlü Node:** Fusion Synergy, ilk Rebirth'e kadar adı ve açıklaması "???" ile maskelenir ve alınamaz. Fusion sürprizi böylece Act 1'de korunur (inceleme s.8). Fusion sekmesi de Act 1'de "???" görünür.
 - **Izgara konumu (Godot):** dal-yerel `(d = derinlik, l = şerit)` → ekran ızgarası. 1 hücre = 96 px önerilir.
@@ -30,7 +30,7 @@
 Oyunun ilk run'ı **senaryolu Prolog**dur (v1 FTUE, dakika 0–2). Realm henüz uyanmamıştır:
 
 1. Oyuncu Mouse ile {{P:prologue_kills}} Ön Sıra düşmanı keser ({{P:prologue_kills}} NC).
-2. Ardından "Realm Çöküşü" ara sahnesiyle run biter. Bu bir savaş sonucu değildir. Oyuncu 30 sn içinde hiç kesim yapmazsa Prolog yine biter ve en az 1 NC verilir; Root her durumda alınabilir.
+2. Ardından "Realm Çöküşü" ara sahnesiyle run biter. Bu bir savaş sonucu değildir. Oyuncu {{P:prologue_seconds}} sn içinde {{P:prologue_kills}} kesimi tamamlamazsa Prolog yine biter ve en az 1 NC verilir; Root her durumda alınabilir.
 3. Node ekranında yalnızca parlayan Root görünür: **MajiMon Awakening (1 NC)**.
 4. Root alınınca NajiMon satın alımı ve 4 dal açılır.
 

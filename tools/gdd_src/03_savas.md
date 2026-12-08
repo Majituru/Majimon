@@ -2,12 +2,19 @@
 
 ### 3.1. Kamera, Konumlandırma ve Hedefleme
 
-{{V1:3.1. Kamera, Konumlandırma ve Akış|3.2. Hasar, Zırh ve DPS Check Kuralları}}
+- **2D Top-Down Perspektif:** Ana karakter ekranın sol tarafında sağa doğru yürüyormuş gibi animasyon yapar; arka plan yavaşça sola doğru akarak sürekli ilerleme hissi yaratır.
+- **Ordu Dizilimi:** Majimon'lar ana karakterin arkasında, düzenli bir savaş formasyonu halinde dizilir. En yakın dost **LunaMon**, savaş dışı görsel yoldaş olarak her zaman ana karakterin hemen yanında yer alır.
+- **Düşman Girişi ve Menzil:** Monster'lar ekranın sağından gelir ve ana karakterin dibine kadar yapışmak yerine rollerine göre belirli bir saldırı mesafesinde durur. Yakın dövüşçüler (Ön Sıra / Tank / Sürü) önde dururken menzilli yaratıklar (Arka Sıra) geride kalır.
+- **Hedefleme Kuralları:**
+- Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
+- Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
+- **Mouse Attack** (manuel tıklama veya Auto-Strike) ekranın herhangi bir noktasındaki düşmanlara — arka sıra dahil — doğrudan hasar verebilir.
 
 **Kesinleşen hedefleme kuralları:**
 
 - **Birincil hedef:** ana karaktere en yakın, sahnede **aktif** (doğmuş) düşmandır.
 - **Ek hedefler:** bir saldırının vurduğu diğer düşmanlar (`targets` > 1), birincil hedefe en yakın düşmanlardır.
+- **Focus / Spread (yaylım, §4.2):** x{{P:stack_tier_volley}}'ten itibaren (ve Evolved formda) bir saldırı {{P:volley_bolts}} parçalı yaylımdır. **Focus**'ta parçaların hepsi birincil hedefe gider. **Spread**'de birincil hasar parçalara eşit bölünür ve parçalar sırayla en yakın düşmanlara dağıtılır. Tek düşman varsa (ör. Boss) bütün yaylım ona gider. Toplam hasar iki modda da aynıdır; kontrol şansı parça başına `cc × pay` olur. Ek hedefler (`targets`) ve skill bölünmez.
 - **Arka sıra:** Arka Sıra (menzilli) düşmanlara Majimon'lar ancak önlerinde Ön Sıra / Tank / Sürü kalmadığında vurabilir. İstisnalar:
   - Backline Focus ile seçilen sınıflar arka sıraya doğrudan vurabilir.
   - Mouse her yere vurur.
@@ -125,15 +132,15 @@
 
 | Etki | Sahibi | Kural |
 |---|---|---|
-| Burn | FajiMon (dot 0.33) / InfajiMon (0.75) | Vuruş, hedefe 2 sn boyunca `dot × formun vuruş DPS'i` kadar saniyelik yanma uygular. Yeni vuruş süreyi yeniler. InfajiMon'da yanma ölümde en yakın düşmana sıçrar. |
-| Poison | EajiMon (0.24) / QuajiMon (0.48) | Her vuruş 1 yük ekler (en fazla 5), yük başına `dot/5 × vuruş DPS'i` saniyelik hasar verir ve 4 sn sürer. QuajiMon'da 5 yükte 0.5 sn Stun. |
-| Soak | WajiMon / TsujiMon | 2 sn boyunca hareket −%20 (Tsuji: −%35 ve saldırı hızı −%15) |
-| Stun | EajiMon skill, QuajiMon | Hareket ve saldırı durur. Boss'ta Stagger kuralı geçerlidir. |
-| Root | LiajiMon / VerjiMon | 1.0 / 1.5 sn yere sabitler (saldırabilir). VerjiMon'da sabitlenen düşman saniyede vuruşun %20'si kadar hasar alır. |
-| Pull | AajiMon / HurjiMon skill | 120 px / 180 px yarıçapta merkeze çeker |
-| Mark | LajiMon (0.15) / RadjiMon (0.30) | 3 sn boyunca alınan tüm hasar +Mark. Radiant Mark ölümde aktarılır. |
-| Armor Shred | VajiMon (0.30) / SinjiMon (0.60) | Hedefin direncini 4 sn boyunca bu kadar düşürür (en düşük 0) |
+| Burn | FajiMon (dot 0.33) / InfajiMon (0.75) | Vuruş, hedefe {{P:burn_duration_s}} sn boyunca `dot × formun vuruş DPS'i` kadar saniyelik yanma uygular. Yeni vuruş süreyi yeniler. InfajiMon'da yanma ölümde en yakın düşmana sıçrar. |
+| Poison | EajiMon (0.24) / QuajiMon (0.48) | Her vuruş 1 yük ekler (en fazla {{P:poison_max_stacks}}), yük başına `dot/{{P:poison_max_stacks}} × vuruş DPS'i` saniyelik hasar verir ve {{P:poison_duration_s}} sn sürer. QuajiMon'da {{P:poison_max_stacks}} yükte {{P:poison_stun_s}} sn Stun. |
+| Soak | WajiMon / TsujiMon | Vuruş, formun `cc` değeri olasılığıyla {{P:soak_duration_s}} sn boyunca hareket hızı ×(1 − {{P:soak_slow}}) (Tsuji: ×(1 − {{P:deep_soak_slow}}) ve saldırı hızı ×(1 − {{P:deep_soak_attack_slow}})) |
+| Stun | EajiMon skill, QuajiMon | Hareket ve saldırı durur. Skill stun'u {{P:earth_skill_stun_s}} sn. Boss'ta Stagger kuralı geçerlidir. |
+| Root | LiajiMon / VerjiMon | Her vuruş, formun `cc` değeri olasılığıyla {{P:root_duration_s}} / {{P:verdant_root_duration_s}} sn yere sabitler (saldırabilir). VerjiMon'da sabitlenen düşman saniyede `evo_dot × vuruş DPS'i` kadar diken hasarı alır. |
+| Pull | AajiMon / HurjiMon skill | {{P:pull_radius_px}} px / {{P:hurricane_pull_radius_px}} px yarıçapta skill hedefine çeker |
+| Mark | LajiMon (0.15) / RadjiMon (0.30) | {{P:mark_duration_s}} sn boyunca alınan tüm hasar +Mark. Radiant Mark ölümde aktarılır. |
+| Armor Shred | VajiMon (0.30) / SinjiMon (0.60) | Hedefin direncini {{P:shred_duration_s}} sn boyunca bu kadar düşürür (en düşük 0) |
 | Execute | DajiMon (0.08) / ReajiMon (0.15) | Normal düşmanın canı Max HP'nin bu oranının altına inince ölür. Boss bağışıktır. |
-| Knockback | NajiMon kritiği / NovajiMon | Hedef 20 px geri itilir (Boss: Stagger) |
+| Knockback | NajiMon / NovajiMon | Vuruş, formun `cc` değeri olasılığıyla hedefi {{P:knockback_px}} px geri iter; geri itilen düşmanın saldırı hazırlığı sürer, menzile dönünce vurur (Boss'a etkisiz) |
 
-**Kontrolün hasar azaltmaya katkısı (simülasyon yaklaşımı).** Simülatör, kontrol etkilerinin alınan hasarı ne kadar azalttığını sınıf `cc` değerleriyle yaklaşık hesaplar: `x max(0.4, 1 − min(0.6, Σcc))`, Boss'ta bu azalmanın %25'i. Godot'ta etkiler gerçek süreleriyle uygulanır. Bu sapma prototipte ölçülecek (§15.6).
+**Kontrolün hasar azaltmaya katkısı (simülasyon yaklaşımı).** Simülatör, kontrol etkilerinin alınan hasarı ne kadar azalttığını sınıf `cc` değerleriyle yaklaşık hesaplar: `x (1 − min({{P:sim_cc_cap}}, Σcc))`, Boss'ta bu azalmanın %25'i. Godot'ta etkiler gerçek süreleriyle uygulanır. Bu sapma prototipte ölçülecek (§15.6).

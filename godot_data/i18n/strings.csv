@@ -1,9 +1,25 @@
 keys,en
+ui.menu.title,Majimon
+ui.menu.subtitle,Elemental Fusion Roguelite
 ui.menu.revive,Revive
 ui.menu.settings,Settings
 ui.menu.profile,Profile
 ui.menu.hero_name,Hero Name
 ui.menu.quit,Quit
+ui.menu.best_floor,Best Floor
+ui.menu.record_boss,Record Boss
+ui.menu.rebirth,Rebirth
+ui.menu.achievements,Achievements
+ui.menu.hint,Enter = Revive
+ui.menu.continue,Continue
+ui.menu.continue_floor,Floor {floor} resumes from its first wave
+ui.menu.hint_continue,Enter = Continue
+ui.menu.choose_profile,Choose a Profile
+ui.menu.slot,Profile {n}
+ui.menu.slot_empty,Empty — a new journey
+ui.menu.slot_info,Best Floor {floor} · Runs {runs}
+ui.menu.slot_in_run,Run in progress
+ui.menu.slot_active,Active
 ui.currency.moncoin,MonCoin
 ui.currency.nodecoin,NodeCoin
 ui.currency.mutatecoin,MutateCoin
@@ -15,9 +31,13 @@ ui.hud.regen,+{value}/s
 ui.hud.armor,Armor {value}%
 ui.hud.wave_rage,WAVE RAGE
 ui.hud.boss_rage,BOSS RAGE
+ui.hud.boss_phase,Phase 2! The Boss attacks faster.
 ui.hud.continuous_wave,Continuous Wave
 ui.hud.retreat,Retreat
 ui.hud.paused,Paused
+ui.pause.resume,Resume
+ui.pause.retreat_note,ends the run
+ui.pause.quit_note,Quitting mid-run resumes from the start of this floor.
 ui.tab.upgrade,Upgrade
 ui.tab.majimon,MajiMon
 ui.tab.fusion,Fusion
@@ -27,10 +47,25 @@ ui.buy.x10,x10
 ui.buy.max,Max
 ui.buy.cost,Cost: {cost}
 ui.buy.level,Lv {level}
+ui.buy.detail_dmg,Lv {level} · dmg ×{mult}
+ui.buy.detail_hp,Lv {level} · HP ×{mult}
 ui.buy.capped,Max Level
-ui.majimon.owned,Owned: {count}/{cap}
+ui.majimon.owned,Owned: {count}
 ui.majimon.evolve,Evolve
 ui.majimon.evolve_ready,Evolve ready!
+ui.majimon.army,Army {count}
+ui.majimon.only_unlocked,Only unlocked classes
+ui.majimon.buy,Buy · {cost}
+ui.majimon.evolve_progress,Evolve {have}/{req}
+ui.majimon.evolve_cost,Evolve · {cost}
+ui.majimon.on_field,{form} ★{stars} on the field
+ui.majimon.evolved,{form} evolved! ★{stars}
+ui.majimon.focus,Focus
+ui.majimon.spread,Spread
+ui.majimon.target_tip,Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch.
+ui.upgrade.power,Majimon Power
+ui.upgrade.passives,Passives
+ui.buy.detail_passive,Lv {level} · power ×{mult}
 ui.fusion.inventory,Inventory
 ui.fusion.table,Fusion Table
 ui.fusion.collection,Collection
@@ -42,6 +77,17 @@ ui.fusion.reserve,Fusion Reserve
 ui.fusion.reserve_tip,Auto-buy keeps {pct}% of MonCoin for Fusion fees.
 ui.fusion.exclude,Excluded Classes
 ui.fusion.exclude_tip,Auto-buy never buys or evolves these classes.
+ui.fusion.ready,Ready
+ui.fusion.unknown,???
+ui.fusion.undiscovered,Undiscovered recipe
+ui.fusion.pick,Pick NovajiMon and two Evolved Majimon.
+ui.fusion.discovered,Discovered {count}/{total}
+ui.fusion.favorite_tip,Click a discovered recipe to add it to Favorites.
+ui.fusion.no_favorites,No favourites yet. Add them in the Collection.
+ui.fusion.auto,Auto-Fusion Favorite
+ui.fusion.auto_tip,Fuses favourites when stars and MonCoin are ready.
+ui.fusion.more,+{count}
+ui.fusion.made,{name} ★{stars}
 ui.card.title,Choose a Card
 ui.card.reroll,Reroll ({count})
 ui.card.double,Double Card! Choose one more.
@@ -51,6 +97,12 @@ ui.card.milestone,Floor {floor} reward
 ui.card.later,Later
 ui.card.max_stack,Stack {stack}/{max}
 ui.card.auto_picked,Auto-picked: {card}
+ui.card.paused,game paused
+ui.card.waiting_list,{count} waiting: {floors}
+ui.card.floor,Floor {floor}
+ui.card.key,Key {n}
+ui.card.later_hint,Later keeps your cards waiting in Select Card.
+ui.card.empty,No card can be offered right now.
 ui.auto.buy,Auto-buy
 ui.auto.pick,Auto-pick
 ui.auto.upgrades,Upgrades
@@ -61,17 +113,24 @@ ui.auto.units_tip,Buys and evolves Majimon. Skips Excluded Classes.
 ui.auto.cards_tip,Takes the highest-rarity card for you.
 ui.auto.locked,Unlock: {node}
 ui.cutscene.skip,Skip
+ui.cutscene.prologue,Prologue
+ui.cutscene.act1,Act 1 Complete
+ui.cutscene.finale,Finale
+ui.cutscene.eternity,Eternity
+ui.cutscene.next,Click or Space = next
 ui.summary.title,Run Summary
 ui.summary.floor_reached,Floor Reached
 ui.summary.kills,Monsters Defeated
 ui.summary.nodecoin,NodeCoin Earned
 ui.summary.mutatecoin,MutateCoin Earned
 ui.summary.rebirthcoin,Rebirth Coin Earned
+ui.summary.ascension,Ascension Earned
 ui.summary.time,Run Time
 ui.summary.cause,Cause: {cause}
 ui.summary.cause_death,The Hero fell
 ui.summary.cause_retreat,Retreated
 ui.summary.cards_unpicked,Cards left unpicked: {count}
+ui.summary.affordable,You can afford {count} new Nodes.
 ui.summary.upgrade,Upgrade
 ui.summary.revive,Revive
 ui.nodes.title,Node Tree
@@ -81,27 +140,77 @@ ui.nodes.template,Template {n}
 ui.nodes.template_save,Save Template
 ui.nodes.template_load,Load Template
 ui.nodes.rebirth_tree,Rebirth Tree
+ui.nodes.endless,Endless
+ui.nodes.template_auto,Auto-Node Architect buys Template {n} after each run.
 ui.nodes.sealed,Sealed
 ui.nodes.level,Lv {level}/{max}
 ui.nodes.cost,Cost: {cost}
 ui.nodes.locked,Requires {node}
+ui.nodes.buy,Buy · {cost}
+ui.nodes.next,Next: Lv {level}
+ui.nodes.then,Then: Lv {level}
+ui.nodes.maxed,Max level
+ui.nodes.hint,Drag to pan · wheel to zoom
+ui.nodes.legend_owned,Owned
+ui.nodes.legend_affordable,Affordable
+ui.nodes.legend_locked,Locked
+ui.nodes.branch.root,Root
+ui.nodes.branch.naji,NajiMon trunk
+ui.nodes.branch.health,Health branch
+ui.nodes.branch.attack,Attack branch
+ui.nodes.branch.utility,Utility branch
+ui.nodes.branch.chance,Chance branch
 ui.climb.blitz,BLITZ
 ui.climb.cruise,CRUISE
 ui.climb.frontier,New Ground
 ui.climb.record_boss,Record Boss: Floor {floor}
 ui.climb.boss_pass,Boss Pass: Floor {floor} cleared
 ui.climb.blitz_ended,Blitz ended: the army needs to catch up
+ui.climb.blitz_progress,Floor {floor} → {to}
 ui.rebirth.title,Rebirth
 ui.rebirth.gain,Gain {rc} Rebirth Coin
 ui.rebirth.multipliers,MonCoin x{mc} · NodeCoin x{nc}
-ui.rebirth.resets,"Resets: Node Tree, NodeCoin, MutateCoin, Record Boss"
-ui.rebirth.keeps,"Keeps: Rebirth Tree, Rebirth Coin, Fusion Collection"
+ui.rebirth.resets,Resets
+ui.rebirth.resets_list,"Node Tree, NodeCoin, MutateCoin, Record Boss"
+ui.rebirth.keeps,Keeps
+ui.rebirth.keeps_list,"Rebirth Tree, Rebirth Coin, Fusion Collection"
 ui.rebirth.confirm,Rebirth
 ui.rebirth.later,Later
+ui.rebirth.gate_defeated,Floor {floor} Gate Boss defeated
+ui.rebirth.done,Rebirth {count} complete
+ui.rebirth.current,Rebirth {count}
+ui.rebirth.next_gate,Next gate: Floor {floor}
+ui.rebirth.balance,{rc} Rebirth Coin
+ui.rebirth.spend_hint,Spend Rebirth Coin in the Rebirth Tree.
+ui.rebirth.continue,Continue
+ui.rebirth.first_required,The first buy is required
+ui.rebirth.tree_note,16 RC Nodes + Crown of Eternity + Eternal Power
+ui.rebirth.path.automation,Automation
+ui.rebirth.path.economy,Economy
+ui.rebirth.path.power,Fusion & Power
+ui.rebirth.buy,Buy · {cost} RC
+ui.rebirth.owned,Owned
+ui.rebirth.needs_relic,Opens with the Aurelia Sovereign Relic.
+ui.rebirth.needs_tree,Opens when every RC Node is owned.
+ui.rebirth.select,Select a Node to see what it does.
 ui.endless.ascension,Eternal Ascension {level}
 ui.endless.shift,Enemies are {floors} floors weaker
 ui.endless.record,Record: Floor {floor}
 ui.endless.eternal_power,Eternal Power {level}
+ui.endless.shift_title,Enemy shift
+ui.endless.thresholds,{count} thresholds earned
+ui.endless.eternal_bonus,+{dmg}% damage · +{hp}% Max HP
+ui.endless.eternal_none,Opens when every RC Node is owned
+ui.endless.progress,Progress F{from} → F{to}
+ui.endless.record_short,Record F{floor}
+ui.endless.boss,F{floor} Boss
+ui.endless.milestone,F{floor} Milestone
+ui.endless.final,F{floor} Final Boss
+ui.endless.rc_earned,RC earned
+ui.endless.next,Next
+ui.endless.band,Bosses from Floor {floor} up add Ascension; it grows when the run ends.
+ui.endless.complete,Eternity Complete
+ui.achievement.unlocked,Achievement Unlocked
 ui.settings.title,Settings
 ui.settings.display,Display
 ui.settings.audio,Audio
@@ -203,8 +312,8 @@ node.vitality_1.name,Vitality I
 node.vitality_1.desc,Hero Max HP +20% per level.
 node.regen_1.name,Regeneration I
 node.regen_1.desc,Regenerate 0.4% Max HP/s per level (cap 10%/s).
-node.army_cap_1.name,Army Cap I
-node.army_cap_1.desc,Per-class Majimon purchase limit +2 (10 → 20).
+node.recruit_1.name,Recruiter I
+node.recruit_1.desc,Majimon unit price -3% per level.
 node.unlock_water.name,Unlock: WajiMon
 node.unlock_water.desc,Unlocks the WajiMon class.
 node.regen_2.name,Regeneration II
@@ -215,8 +324,8 @@ node.water_passive.name,WajiMon Passive
 node.water_passive.desc,Activates the WajiMon Health Regen passive.
 node.unlock_life.name,Unlock: LiajiMon
 node.unlock_life.desc,Unlocks the LiajiMon class.
-node.army_cap_2.name,Army Cap II
-node.army_cap_2.desc,Per-class Majimon limit +4 (20 → 40).
+node.recruit_2.name,Recruiter II
+node.recruit_2.desc,Majimon unit price -4% per level.
 node.evolve_water.name,Evolve: TsujiMon
 node.evolve_water.desc,Unlocks WajiMon → TsujiMon evolution.
 node.life_passive.name,LiajiMon Passive
@@ -229,8 +338,8 @@ node.second_wind.name,Second Wind
 node.second_wind.desc,"Once per run, survive lethal damage at 30% HP."
 node.vitality_4.name,Vitality IV
 node.vitality_4.desc,Hero Max HP +80% per level.
-node.army_cap_3.name,Army Cap III
-node.army_cap_3.desc,Per-class Majimon limit +12 (40 → 100).
+node.recruit_3.name,Recruiter III
+node.recruit_3.desc,Majimon unit price -5% per level.
 node.sharp_click_1.name,Sharp Click I
 node.sharp_click_1.desc,Mouse Attack damage +25% per level.
 node.auto_strike.name,Auto-Strike
@@ -356,7 +465,7 @@ rb.rb_auto_recruit.desc,Automatically buys unlocked Majimon while MonCoin allows
 rb.rb_auto_evolve.name,Auto-Evolve
 rb.rb_auto_evolve.desc,Automatically evolves Majimon that reach the required count.
 rb.rb_swift_return.name,Swift Return
-rb.rb_swift_return.desc,Blitz reaches 5 floors further (at least 5 Cruise floors remain) and Blitz enemies arrive 50% faster.
+rb.rb_swift_return.desc,Blitz reaches 2 floors further (at least 3 Cruise floors remain) and Blitz enemies arrive 50% faster.
 rb.rb_auto_fusion.name,Auto-Fusion Favorite
 rb.rb_auto_fusion.desc,Auto-fuses favourite recipes when stars and MonCoin are ready.
 rb.rb_auto_node.name,Auto-Node Architect
@@ -783,7 +892,7 @@ boss_ability.projectile_volley.desc,"3 projectiles, each for 0.6x normal damage.
 boss_ability.armor_stance.name,Armor Stance
 boss_ability.armor_stance.desc,+30% resistance for 4 s. Armor Shred breaks it too.
 boss_ability.regen.name,Regeneration
-boss_ability.regen.desc,Heals 1% of Max HP per second. Stops while Execute or Mark is applied.
+boss_ability.regen.desc,Heals 1% of Max HP per second. Stops while the Boss is Marked or Poisoned.
 boss_ability.breath_cone.name,Flame Breath
 boss_ability.breath_cone.desc,Deals 0.5x normal damage per second for 2 s.
 boss_ability.wave_blast.name,Wave Blast

@@ -2,7 +2,13 @@
 
 ### 19.1. Üretim Aşamaları
 
-{{V1:13.1. Üretim Aşamaları (Milestones)|13.2. Çıkış Sonrası (Post-Launch) Genişletme Planı}}
+| Faz | Kapsam ve Teslimatlar | Başarı Kriteri (Çıkış Kapısı) |
+|---|---|---|
+| Faz 1: Çekirdek Prototip | 2D Top-Down sahne, Mouse Attack, 1 Bölge, 5 Monster, NajiMon + 2 Element, MonCoin/NodeCoin, temel Node Ağacı ve Revive döngüsü. | İlk 15 dakikalık oynanış döngüsünün akıcı ve tatmin edici olması; Runs-to-Afford testinin 1–3 run aralığında oturması. |
+| Faz 2: Vertical Slice / Demo | İlk 3 Bölge (F1–30), 4 Element + Evolve mekaniği, Öz Birikimi (x1→x10), ilk 20 Roguelite Kartı, temel VFX/SFX, Steam Next Fest Demo paketi. | Dış test oyuncularından ortalama 45+ dk demo oynama süresi ve anlaşılır FTUE geri bildirimi. |
+| Faz 3: Act 1 Tamamlanması | Tüm 10 Act 1 Bölgesi (F1–100), 50 Monster, 9 Temel Majimon + 9 Evolve, 78 Normal Node, 42 Kart havuzu, Act 1 dergi sayfası ara sahneleri. | F1'den F100 Boss'una kadar kesintisiz, Respec/Build stratejisi gerektiren dengeli Act 1 deneyimi. |
+| Faz 4: Act 2, Fusion ve Rebirth | 10 Act 2 Şehri (F101–200), 50 Monster, 28 Fusion + 3'lü Birleşim Masası + Collection/Favori, 17 Rebirth Node, F200 Finali ve Endless Mode (201+). | 1.–10. Rebirth temposunun Excel modeliyle doğrulanması, otomasyon Node'larının geç-oyun yorgunluğunu sıfırlaması. |
+| Faz 5: Polish & Steam Çıkışı | Tüm pixel art & ses cilası, performans/pooling stres testi (F200+), İngilizce metin redaksiyonu (oyun yalnızca İngilizce, §0.2), Steam Cloud & Başarımlar, kapalı beta denge turu. | 60 FPS hedefi, sıfır kritik kayıt/denge hatası ve Steam mağaza yayınına hazır sürüm. |
 
 **v2.0 eki:** her aşamanın çıkış kapısına §15.6'daki ilgili kabul testleri eklenir:
 
@@ -14,7 +20,11 @@
 
 ### 19.2. Çıkış Sonrası Genişletme
 
-{{V1:13.2. Çıkış Sonrası (Post-Launch) Genişletme Planı|13.3. Belge Sürüm Geçmişi (Changelog)}}
+Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozmadan eklenebilir:
+
+- **Tier 2 ve Tier 3 Evolve Katmanları:** Her element sınıfı için ileri evrim basamakları.
+- **Yeni Element Sınıfları:** 8'li temel element setine ek yeni sınıflar ve buna bağlı genişleyen Fusion tarifleri.
+- **Zorluk / Ascension Katmanları:** Endless Mode oyuncuları için ek kurallar ve prestij ödülleri sunan isteğe bağlı zorluk basamakları.
 
 ### 19.3. Belge Sürüm Geçmişi
 

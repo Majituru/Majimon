@@ -1,0 +1,102 @@
+## Realm screen: the world fills the field (left 900 px) under a floating HUD; right purchase panel (380 px).
+extends Control
+
+## Settings was asked for from the Pause overlay.
+signal settings_requested
+## Quit to the main menu was asked for from the Pause overlay.
+signal quit_requested
+
+var world_container: SubViewportContainer
+var hud: Control
+var panel: Control
+var _picker: Control = null
+var _pause: Control = null
+
+
+## Builds the screen tree in code.
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	theme = UiTheme.get_theme()
+	var bg := ColorRect.new()
+	bg.color = Color("#0D1322")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	var view := Visuals.world_view_size()
+	world_container = SubViewportContainer.new()
+	world_container.stretch = true
+	world_container.size = Vector2(view)
+	world_container.scale = Vector2(Visuals.WORLD_SCALE, Visuals.WORLD_SCALE)
+	world_container.position = ((Visuals.FIELD_SIZE - Vector2(view) * Visuals.WORLD_SCALE) * 0.5).floor()
+	world_container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	world_container.clip_contents = true
+	add_child(world_container)
+	var vp := SubViewport.new()
+	vp.size = view
+	vp.handle_input_locally = true
+	vp.snap_2d_transforms_to_pixel = true
+	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	world_container.add_child(vp)
+	var wv := Node2D.new()
+	wv.set_script(load("res://scenes/realm/world_view.gd"))
+	vp.add_child(wv)
+	hud = load("res://scenes/ui/hud.gd").new()
+	hud.position = Vector2.ZERO
+	hud.size = Visuals.FIELD_SIZE
+	add_child(hud)
+	panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.position = Vector2(Visuals.FIELD_SIZE.x, 0)
+	panel.size = Vector2(1280.0 - Visuals.FIELD_SIZE.x, 720)
+	add_child(panel)
+	hud.cards_requested.connect(open_cards)
+
+
+## Opens the Card Pick layer over the whole screen when a right waits (Select Card, K key).
+func open_cards() -> void:
+	var run := RunManager.run
+	if _picker != null or run == null or run.pending_cards() == 0 or RunManager.state == RunManager.State.END \
+			or RunManager.paused:
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 5   # over the HUD and the right panel
+	add_child(layer)
+	_picker = load("res://scenes/ui/card_picker.gd").new()
+	_picker.theme = theme
+	_picker.closed.connect(func() -> void:
+		_picker = null
+		layer.queue_free())
+	layer.add_child(_picker)
+
+
+## The Pause overlay follows RunManager.paused (Pause key, HUD button, Esc); it closes when the run ends.
+func _process(_delta: float) -> void:
+	var st := RunManager.state
+	var want := RunManager.paused and st != RunManager.State.END and st != RunManager.State.IDLE
+	if want and _pause == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 6   # over the Card Pick layer
+		add_child(layer)
+		_pause = load("res://scenes/ui/pause_menu.gd").new()
+		_pause.theme = theme
+		_pause.connect("settings_requested", func() -> void: settings_requested.emit())
+		_pause.connect("quit_requested", func() -> void: quit_requested.emit())
+		layer.add_child(_pause)
+	elif not want and _pause != null:
+		_pause.get_parent().queue_free()
+		_pause = null
+
+
+## Keyboard shortcuts (GDD 12.3, rebindable in Settings): Pause, Continuous Wave, Select Card; F5 cycles game speed
+## (developer only). Esc (Settings) is handled by main.gd.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if GameSettings.pressed(event, "pause"):
+		RunManager.paused = not RunManager.paused
+	elif GameSettings.pressed(event, "continuous_wave"):
+		RunManager.continuous_wave = not RunManager.continuous_wave
+	elif GameSettings.pressed(event, "select_card"):
+		open_cards()
+	elif k.keycode == KEY_F5:
+		RunManager.speed = 1 if RunManager.speed >= 4 else RunManager.speed * 2

@@ -208,8 +208,8 @@
   "sealed_until_rebirth": false
  },
  {
-  "id": "army_cap_1",
-  "name": "Army Cap I",
+  "id": "recruit_1",
+  "name": "Recruiter I",
   "branch": "health",
   "tier": 1,
   "d": 2,
@@ -222,23 +222,23 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   15000,
-   68000,
-   94000,
-   110000,
-   130000
+   370,
+   560,
+   830,
+   1200,
+   1900
   ],
   "level_tf": [
-   29,
-   39,
-   41,
-   42,
-   43
+   null,
+   null,
+   null,
+   null,
+   null
   ],
   "effects": [
    [
-    "army_cap",
-    2
+    "unit_cost_pct",
+    -0.03
    ]
   ],
   "unlocks": [],
@@ -318,7 +318,7 @@
    0,
    -3
   ],
-  "parent": "army_cap_1",
+  "parent": "recruit_1",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -397,8 +397,8 @@
   "sealed_until_rebirth": false
  },
  {
-  "id": "army_cap_2",
-  "name": "Army Cap II",
+  "id": "recruit_2",
+  "name": "Recruiter II",
   "branch": "health",
   "tier": 2,
   "d": 4,
@@ -411,23 +411,23 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   7600000,
-   9400000,
-   15000000,
-   18000000,
-   35000000
+   450000,
+   680000,
+   1000000,
+   1500000,
+   2300000
   ],
   "level_tf": [
-   64,
-   65,
-   67,
-   68,
-   71
+   null,
+   null,
+   null,
+   null,
+   null
   ],
   "effects": [
    [
-    "army_cap",
-    4
+    "unit_cost_pct",
+    -0.04
    ]
   ],
   "unlocks": [],
@@ -496,7 +496,7 @@
    0,
    -5
   ],
-  "parent": "army_cap_2",
+  "parent": "recruit_2",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -615,8 +615,8 @@
   "sealed_until_rebirth": false
  },
  {
-  "id": "army_cap_3",
-  "name": "Army Cap III",
+  "id": "recruit_3",
+  "name": "Recruiter III",
   "branch": "health",
   "tier": 4,
   "d": 7,
@@ -644,8 +644,8 @@
   ],
   "effects": [
    [
-    "army_cap",
-    12
+    "unit_cost_pct",
+    -0.05
    ]
   ],
   "unlocks": [],

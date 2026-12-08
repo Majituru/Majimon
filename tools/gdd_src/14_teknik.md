@@ -17,7 +17,7 @@
 | `res://scripts/combat/` | `CombatSim.gd`, `StatusEffects.gd`, `BossAI.gd` |
 | `res://scripts/systems/` | `Formulas.gd` (statik, §14.2), `CardOffer.gd`, `Spending.gd`, `FusionTable.gd`, `NodeTree.gd`, `NumberFormat.gd` |
 | `res://tests/` | GUT/GdUnit testleri ve `test_vectors.json` (§15.6) |
-| `res://test_saves/` | Geliştirici test kayıtları (R1, R5/F150, Crown/F201) |
+| `res://scripts/systems/dev_saves.gd` | Geliştirici test profilleri (R1, R5/F150, Crown/F201); veriden kurulur, F12 geliştirici menüsünden yüklenir (§12.5) |
 
 ### 14.2. Autoload'lar (Global Tekiller) ve Statik Sınıflar
 
@@ -46,6 +46,7 @@
   - Her kat başında `floor_snapshot` alınır. Snapshot şunları içerir: kat, MonCoin, ordu ve formlar, Upgrade seviyeleri, kartlar, can, Second Wind durumu, RNG durumları.
   - O katta kazanılan NodeCoin ve MutateCoin **anında** profile yazılır ve kaybolmaz.
   - Oyuna dönüşte run, `floor_snapshot`'tan, yani o katın 1. dalgasından devam eder. Kısmi kattaki MonCoin snapshot değerine döner; tekrar kazanılır.
+  - Kayıtta run varken Ana Menü'deki altın buton `Continue` olur (`ui.menu.continue`, altında kat bilgisi). Yeni run yine yalnızca Revive ile başlar; sürmekte olan run Retreat ile bitirilir.
   - NodeCoin'in kısmi katta ikinci kez kazanılmasını önlemek için snapshot'ta `nc_floor_earned_at_snapshot` tutulur. Aynı kat tekrar oynanırken o katın NC'si yalnızca bu değeri **aşan** kısım kadar eklenir.
 - **Bekleyen kart hakları ve teklif:**
   - `pending_cards = [kazanıldığı kat, …]` run kaydında tutulur; floor_snapshot'a da girer. Kat başından devam edildiğinde haklar kaybolmaz ve iki kez verilmez.
@@ -105,7 +106,11 @@
 
 ### 14.6. Steam ve Yerelleştirme
 
-{{V1:12.3. Steam Platform Özellikleri ve Yerelleştirme|13. Üretim Kapsamı, Yol Haritası ve Sürüm Geçmişi}}
+- **Steamworks Entegrasyonu:**
+- **Steam Cloud:** Kayıt dosyalarının cihazlar arası otomatik senkronizasyonu.
+- **Steam Başarımları (Achievements):** 31 başarım; İngilizce adları ve koşulları §21.6'dadır (ör. Evolution, Elemental Fusion, Master of Elements, Hearthwood Saved, Tenfold, Crown of Eternity, Mythic Draw, Legion).
+- **Steam Deck / Çözünürlük Desteği:** 16:9 ve 16:10 (1280×800) uyumlu ölçeklenebilir UI, trackpad/fare tam desteği.
+- **Yerelleştirme (Localization):** Tüm metinler anahtar-değer (localization key) tablolarıyla yönetilir; oyun yalnızca **İngilizce** yayınlanır (v2.0 kullanıcı kararı, §0.2). Anahtar tablosu korunur; metin koda gömülmez.
 
 - **GodotSteam:** GDExtension sürümü kullanılır (`addons/godotsteam`). Steam yoksa (geliştirme, itch build) `SteamBridge.gd` sessizce devre dışı kalır.
 - **Steam Cloud:** `user://save_*.json` ve `.bak` dosyaları senkronlanır.

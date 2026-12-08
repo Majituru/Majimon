@@ -290,6 +290,46 @@ for bal, price, exp in [(100.0, 100.0, True), (99.9999999999, 100.0, True), (99.
     got = bool(bal >= price * (1.0 - 1e-9))
     assert got == exp, (bal, price)
     tv("can_afford", [bal, price], got)
+# Vektorsuz kalan sim fonksiyonlari (TECHNICAL §5, §11): Boss, pasif, kritik, tavanlar, kapi
+class _St:
+    """sim.Stats yerine gecen tek statli sahte nesne (yalnizca .a())."""
+    def __init__(self, **kw):
+        self.kw = kw
+
+    def a(self, k):
+        return self.kw.get(k, 0.0)
+
+
+for F in [10, 20, 50, 100, 150, 200, 210, 250, 500, 999]:
+    for asc in ([0, 3, 50] if F > 200 else [0]):
+        tv("boss_hp", [F, asc], with_asc(asc, S.boss_hp, F))
+    tv("boss_coin_mult", [F], S.boss_coin_mult(F))
+for L in [0, 1, 5, 10, 30, 250]:
+    tv("passive_mult", [L], S.upg_passive_mult(L))
+for ch, cd in [(0.0, 1.5), (0.05, 1.5), (0.3, 2.0), (0.95, 3.1), (1.4, 2.5), (-0.2, 1.5)]:
+    tv("crit_factor", [ch, cd], S.crit_factor(ch, cd))
+for add, rb in [(0.0, 0), (80.0, 0), (230.0, 3), (0.0, 10)]:
+    tv("upgrade_cap", [add, rb], S.upgrade_cap(_St(upgrade_cap=add), type("Pr", (), {"rebirths": rb})()))
+for add in [0.0, -2.0, -5.0, -9.0]:
+    tv("evolve_req", [add], S.evolve_req(None, _St(evolve_req=add)))
+for rb in [0, 1, 5, 9, 10]:
+    for crown in (False, True):
+        pr = type("Pr", (), {"rebirths": rb, "crown": crown})()
+        tv("gate_floor", [rb], S.Profile.gate_floor(pr))
+        tv("max_floor", [rb, crown], S.Profile.max_floor(pr))
+# Act 2 (GDD §4.5, §7.3): Fusion ucreti ve Remembered Path kati
+for F in [1, 50, 100, 101, 150, 200, 201, 999]:
+    tv("fusion_fee", [F], S.fusion_fee(F))
+for rb in [1, 2, 5, 10]:
+    tv("remembered_path_floor", [rb], S.remembered_path_floor(rb))
+# Endless (GDD §8.1–8.2): RC esikleri, Ascension yuku, Upgrade tavaninin esnemesi
+for F, rew in [(190, 0), (200, 200), (210, 200), (230, 200), (230, 230), (240, 230), (500, 340), (990, 980),
+               (999, 990), (999, 999)]:
+    tv("endless_rc_gain", [F, rew], S.endless_rc_gain(F, rew))
+for F, rec in [(150, 200), (200, 200), (210, 200), (290, 300), (289, 300), (280, 300), (400, 300), (999, 999)]:
+    tv("asc_charge", [F, rec], S.asc_charge(F, rec))
+for F in [1, 100, 200, 201, 250, 999]:
+    tv("endless_cap_bonus", [F], S.endless_cap_bonus(F))
 # bulk kapali form = dongu toplami (Formulas.upgrade_cost_bulk)
 for t in TV:
     if t["fn"] == "upgrade_cost_bulk":
@@ -297,9 +337,109 @@ for t in TV:
         g = P["upgrade_cost_growth"]
         closed = b * g ** L * (g ** n - 1) / (g - 1)
         assert abs(closed - t["expect"]) <= 1e-9 * max(1.0, abs(t["expect"])), t
+
+# Savas senaryolari (GDD §15.6-B test 7): sabit ordu, F30/F60/F100'de 20 normal dalga (w = k mod 10), her dalga tam canla.
+# Ordular, dalgalar ortalama ~8 sn surecek (Tank dalgalari < 19 sn, Dalga Ofkesi yok) ve dusmanlar menzilde
+# anlamli sure kalacak sekilde secildi: esikteki (varmadan olen) ya da Ofkeye giren dalgalarda hasar sureyle
+# orantisiz degisir ve olcum anlamsizlasir.
+# "power": sim.compute_power ciktisi (Godot Army.expected ile 1e-9 esit olmali);
+# "avg_time"/"avg_dmg": sim.fight ortalamalari (Godot ayrik savasi +-%15 icinde olmali).
+COMBAT_SCENARIOS = [
+    (30, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_water": 1, "water_passive": 1},
+     {"mouse_attack": 8, "hero_vitality": 36, "cp:naji": 4, "cp:fire": 4, "cp:water": 4, "pas:water": 3},
+     {"naji": 10, "fire": 8, "water": 6}, {}),
+    (60, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_earth": 1, "unlock_light": 1, "novaji_evolve": 1,
+          "fire_passive": 1, "earth_passive": 1},
+     {"mouse_attack": 45, "hero_vitality": 82, "cp:naji": 51, "cp:fire": 51, "cp:earth": 51, "cp:light": 51, "pas:fire": 5, "pas:earth": 5},
+     {"naji": 6, "fire": 14, "earth": 10, "light": 8}, {"naji": (2, 20.0)}),
+    (100, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_void": 1, "unlock_death": 1, "unlock_life": 1,
+           "novaji_evolve": 1, "evolve_fire": 1, "evolve_death": 1, "life_passive": 1, "death_passive": 1},
+     {"mouse_attack": 125, "hero_vitality": 148, "cp:naji": 142, "cp:fire": 142, "cp:void": 142, "cp:death": 142,
+      "cp:life": 142, "pas:life": 10, "pas:death": 10},
+     {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
+]
+COMBAT = []
+for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
+    pr = S.Profile()
+    pr.nodes = dict(nodes)
+    run = S.RunState(F)
+    run.upg = dict(upg)
+    for c, n in base.items():
+        run.base[c] = n
+        run.purchased[c] = n
+    for c, (stars, units) in evo.items():
+        run.evo_stars[c] = stars
+        run.evo_units[c] = units
+    st = S.build_stats(pr, run)
+    pw = S.compute_power(pr, run, st, F)
+    pwb = S.compute_power(pr, run, st, F, vs_boss=True)
+    times, dmgs = [], []
+    for k in range(20):
+        run.hero_hp = pw["max_hp"]
+        en = S.make_wave(F, k % 10, int(st.a("wave_density")), st.mult("enemy_speed_pct"), pw["execute"])
+        res, t, _ = S.fight(en, pw, run, pr, st, F)
+        check(res == "win", "savas senaryosu F%d dalga %d: sim '%s' (ordu ayari degismeli)" % (F, k, res))
+        times.append(t)
+        dmgs.append(pw["max_hp"] - run.hero_hp)
+    power = {k: pw[k] for k in ("mouse_st", "maj_st", "mark", "shred", "execute", "cc_factor", "max_hp", "regen", "dr")}
+    power["maj_aoe_sum"] = sum(pw["maj_aoe"])
+    power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
+    power["maj_st_boss"] = pwb["maj_st"]
+    COMBAT.append(dict(floor=F, nodes=nodes, upg=upg, base=base, evo={c: [s_, u] for c, (s_, u) in evo.items()},
+                       power=power, waves=20, avg_time=sum(times) / 20, avg_dmg=sum(dmgs) / 20, tolerance=0.15))
+# Act 2 guc senaryolari (GDD §4.5, §7.3): Fusion formlari, Star Resonance, Fusion Overdrive, Passive Mastery, bolge
+# avantaji (bir kez), Eternal Power. Yalnizca "power" karsilastirilir (Godot Army.expected, 1e-9); savas yok.
+POWER_SCENARIOS = [
+    (150, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_water": 1, "unlock_light": 1, "novaji_evolve": 1,
+           "evolve_fire": 1, "evolve_water": 1, "evolve_light": 1, "fire_passive": 1, "water_passive": 1,
+           "fusion_synergy": 5},
+     ["rb_elemental_fusion", "rb_star_resonance", "rb_fusion_overdrive", "rb_passive_mastery"], 3,
+     {"mouse_attack": 160, "hero_vitality": 170, "cp:naji": 150, "cp:fire": 150, "cp:water": 150, "cp:light": 150,
+      "pas:fire": 12, "pas:water": 12},
+     {"naji": 4, "fire": 6, "water": 3, "light": 2}, {"naji": (1, 10.0), "fire": (2, 25.0), "light": (1, 10.0)},
+     {"fire+water": (2, 20.0, 22.0, 18.0), "fire+light": (1, 10.0, 12.0, 10.0)}),
+    (125, {"awakening": 1, "unlock_fire": 1, "unlock_air": 1, "unlock_earth": 1, "novaji_evolve": 1, "evolve_fire": 1,
+           "evolve_air": 1, "earth_passive": 1, "air_passive": 1, "fusion_synergy": 2},
+     ["rb_elemental_fusion"], 0,
+     {"mouse_attack": 120, "hero_vitality": 130, "cp:naji": 110, "cp:fire": 110, "cp:air": 110, "cp:earth": 110,
+      "pas:air": 8, "pas:earth": 4},
+     {"naji": 2, "fire": 1, "air": 0, "earth": 7}, {"fire": (1, 10.0)},
+     {"fire+air": (1, 10.0, 10.0, 10.0)}),
+]
+POWER = []
+for F, nodes, rbs, eternal, upg, base, evo, fus in POWER_SCENARIOS:
+    pr = S.Profile()
+    pr.nodes = dict(nodes)
+    pr.rb = set(rbs)
+    pr.eternal = eternal
+    run = S.RunState(F)
+    run.upg = dict(upg)
+    for c, n in base.items():
+        run.base[c] = n
+        run.purchased[c] = n
+    for c, (stars, units) in evo.items():
+        run.evo_stars[c] = stars
+        run.evo_units[c] = units
+    for fid, (stars, un, ua, ub) in fus.items():
+        a, b = fid.split("+")
+        run.fusions[(a, b)] = dict(stars=stars, units_naji=un, units_e1=ua, units_e2=ub)
+    st = S.build_stats(pr, run)
+    pw = S.compute_power(pr, run, st, F)
+    pwb = S.compute_power(pr, run, st, F, vs_boss=True)
+    power = {k: pw[k] for k in ("mouse_st", "maj_st", "mark", "shred", "execute", "cc_factor", "max_hp", "regen", "dr")}
+    power["maj_aoe_sum"] = sum(pw["maj_aoe"])
+    power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
+    power["maj_st_boss"] = pwb["maj_st"]
+    POWER.append(dict(floor=F, nodes=nodes, rb=rbs, eternal=eternal, upg=upg, base=base,
+                      evo={c: [s_, u] for c, (s_, u) in evo.items()},
+                      fusions={k: list(v) for k, v in fus.items()}, power=power))
+if ERR:
+    for e in ERR:
+        print("HATA:", e)
+    sys.exit(1)
 dump("test_vectors.json", dict(version=SCHEMA_VERSION, tolerance_rel=1e-9,
                                note="abs(a-b) <= 1e-9 * max(1, |b|). Uretici: tools/export_json.py (sim.py fonksiyonlari).",
-                               vectors=TV))
+                               vectors=TV, combat=COMBAT, power=POWER))
 
 # ---------------------------------------------------------------------------
 # 4) i18n/strings.csv (keys,en) — OYUN YALNIZCA INGILIZCE (GDD §0.2, §14.6)
@@ -343,3 +483,30 @@ open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(readme)
 for nm, sz in WRITTEN:
     print("  %-22s %8d bayt" % (nm, sz))
 print("yazildi: %s (%d dosya, %d test vektoru, %d metin satiri)" % (OUT, len(WRITTEN), len(TV), len(rows)))
+
+# ---------------------------------------------------------------------------
+# 6) game/ kopyasi (Godot projesi = res://; TECHNICAL §6). game/ yoksa atlanir.
+# ---------------------------------------------------------------------------
+GAME = os.path.join(os.path.dirname(HERE), "game")
+
+
+def sync_to_game():
+    """godot_data ciktisini game/data, game/i18n ve game/tests altina kopyalar."""
+    import shutil
+    if not os.path.isfile(os.path.join(GAME, "project.godot")):
+        print("game/ yok: kopyalama atlandi")
+        return
+    n = 0
+    for sub in ("data", "i18n", "tests"):
+        os.makedirs(os.path.join(GAME, sub), exist_ok=True)
+    for nm in sorted(os.listdir(OUT)):
+        if not nm.endswith(".json"):
+            continue
+        dst = "tests" if nm == "test_vectors.json" else "data"
+        shutil.copyfile(os.path.join(OUT, nm), os.path.join(GAME, dst, nm))
+        n += 1
+    shutil.copyfile(os.path.join(OUT, "i18n", "strings.csv"), os.path.join(GAME, "i18n", "strings.csv"))
+    print("kopyalandi: game/ (%d json + strings.csv)" % n)
+
+
+sync_to_game()

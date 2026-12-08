@@ -5,6 +5,355 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-08 — Adım 9: Başarımlar, Steam köprüsü, geliştirici menüsü, performans
+
+**Neden:** kullanıcı isteği ("9. adıma geçebilirsin"); GDD §15.7 kodlama sırasının 9. adımı (GDD §12.5, §14.5, §14.6, §21.6).
+
+**Ne değişti**
+- **Başarımlar:** `AchievementSystem` (`game/scripts/systems/achievement_system.gd`, yeni) `achievements.json`'daki 31 koşulu (`flag:`, `node:`, `boss:`, sayaç `>=`/`<=`) profil ve canlı run'dan okur; açılan her başarım bir kez kaydedilir ve `EventBus.achievement_unlocked` ile duyurulur. Profile `evolved_classes` (kalıcı) eklendi.
+- **Steam:** `SteamBridge` autoload'ı (`game/autoload/steam_bridge.gd`, yeni; autoload sırası 8). GodotSteam varsa başlatır, başarımları bildirir, profil yüklenince hepsini yeniden gönderir; yoksa sessizce kapalı. Başarım denetimini olaylardan sonra karede bir kez çalıştırır. `SaveManager.load_slot` artık `profile_loaded` yayar.
+- **Arayüz:** başarım bildirimi (`game/scenes/ui/achievement_toast.gd`, yeni; her ekranın üstünde, kuyruklu), ana menü profil kartında "Achievements N/31" (canlı), yeni simge `trophy`. Metinler `ui.achievement.unlocked`, `ui.menu.achievements` (`tools/content.py`).
+- **Geliştirici menüsü:** F12, yalnızca debug sürüm (`game/scenes/ui/dev_menu.gd`, yeni): test profilleri, coin ekleme, sıradaki Boss'a atlama, başarım denetimi.
+- **Testler:** `_run_achievements` ve `_run_perf` (F420'de 147 düşman + tam Endless ordusu: savaş adımı ~0.74 ms, sınır 4 ms).
+- **GDD:** §14.1 test profilleri satırı, §18.2 üç uygulama kararı (başarım sayaçlarının anlamı, Steam'siz denetim, geliştirici menüsü).
+
+**Dosyalar:** `tools/content.py`, `tools/gdd_src/{14_teknik,18_kararlar}.md`, `game/project.godot`, `game/autoload/{event_bus,profile,save_manager,steam_bridge}.gd`, `game/scripts/systems/achievement_system.gd`, `game/scenes/main.gd`, `game/scenes/ui/{achievement_toast,dev_menu,main_menu}.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md`.
+
+**Doğrulama:** Godot testleri geçti; üretim hattı (sim_report hariç: yalnızca metin değişti) ve `crosscheck.py` geçti; bildirim, geliştirici menüsü ve ana menü sayacı ekran görüntüsüyle kontrol edildi.
+
+**Açık (kullanıcıda):** GodotSteam eklentisi ve Steamworks App ID, Steamworks'te başarım tanımları ve Auto-Cloud kuralı, dışa aktarma şablonları/ön ayarları, sanat ve ses (TECHNICAL §11).
+
+---
+
+## 2026-12-08 — Adım 8: Endless, Eternal Ascension ve F999
+
+**Neden:** kullanıcı isteği ("8. adıma başlayabilirsin"); GDD §15.7 kodlama sırasının 8. adımı (GDD §8, §12.1, §12.5).
+
+**Ne değişti**
+- **Sim (`tools/sim.py`, değerler aynı):** satır içi Endless kuralları fonksiyona ayrıldı: `endless_rc_gain` (RC eşiği, `endless_rc_per_threshold` artık kullanılıyor; değeri 1), `asc_charge` (Ascension bandı), `endless_cap_bonus` (Upgrade tavanının esnemesi); `200` sabitleri `act2_last_floor` oldu. Test vektörleri eklendi (`tools/export_json.py`).
+- **Oyun kuralları (Godot):** Ascension düşman katını kaydırır (dalga, Boss, çağrılar), Boss kesimi ve Boss Pass Ascension yükü verir, yük run sonunda profile eklenir; Endless RC eşikleri bir kez ödenir; F999 Final Boss Eternity'yi tamamlar; Endless'ta Upgrade tavanı +1/kat, Armor ve Regen tavanları esner. **Hata düzeltmesi:** `RunManager.damage_reduction` ve `regen_per_s` tavanlı `StatSystem.add` kullandığı için Endless tavanı hiç devreye girmiyordu; artık sim gibi tavansız toplam + kendi tavanı.
+- **Profil ve kayıt:** `asc`, `endless_record`, `endless_rewarded`, `eternity_complete` (`endless` anahtarı); run'da `asc_charges`, `record_at_start` (kat anlık görüntüsü) ve `rc_earned` (canlı alan).
+- **Ekranlar:** Ascension ekranı (`game/scenes/ui/ascension_screen.gd`, yeni), Node ekranında Endless düğmesi, F999 → Eternity ara sahnesi → Ascension, Özet'te Endless RC ve Ascension satırları, Endless bölgelerinde Eternal paleti (`Visuals.region_color`), yeni simgeler `down`, `infinity`.
+- **Test profilleri (GDD §12.5):** `DevSaves` (`game/scripts/systems/dev_saves.gd`, yeni) R1 başı, R5/F150, Crown/F201 profillerini veriden kurar; `--test-save=r1|r5|crown`, `--dev-endless`, `--screen=ascension` bayrakları.
+- **GDD:** §12.1 Ascension Paneli tanımı, §12.5 test profillerinin veriden kurulması, §18.2 iki uygulama kararı (F999 → Ascension, Eternal paleti).
+
+**Dosyalar:** `tools/sim.py`, `tools/content.py`, `tools/export_json.py`, `tools/gdd_src/{12_ui,18_kararlar}.md`, `game/autoload/{profile,run_manager}.gd`, `game/scripts/systems/{formulas,run_state,spending,visuals,dev_saves}.gd`, `game/scenes/main.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/{ascension_screen,node_tree_screen,summary,hud}.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md`.
+
+**Doğrulama:** Godot testleri (yeni `_run_endless` = GDD §15.6-B test 6 dahil) geçti; tam üretim hattı ve `crosscheck.py` geçti; Ascension ekranı, Node ekranı (Endless düğmesi) ve F250 Realm (Eternal paleti) ekran görüntüsüyle kontrol edildi.
+
+---
+
+## 2026-12-08 — Adım 7: Rebirth, Fusion ve Rebirth ağacı (Act 2)
+
+**Neden:** kullanıcı isteği ("7. Adıma başla"); GDD §15.7 kodlama sırasının 7. adımı (GDD §4.5, §5.4, §7, §12).
+
+**Ne değişti**
+- **Veri (`tools/content.py`, `tools/sim.py`):** sim'deki sabit Fusion/Rebirth değerleri parametreye taşındı (değerler aynı): `fusion_overdrive_transfer`, `fusion_crit_bonus`, `fusion_skill_mult`, `fusion_extra_targets`, `fusion_extra_skill_targets`, `fusion_reserve_max`, `boss_mutatecoin`, `mutate_abundance_rebirth_mc`, `remembered_path_below_gate`. Yeni sim fonksiyonları `fusion_fee`, `remembered_path_floor`, `boss_mutatecoin`. Swift Return açıklaması düzeltildi ("5 kat" değil `swift_return_reach` = 2 kat, en az `blitz_min_cruise` kat). Rebirth ekranı, Fusion sekmesi, ara sahne ve şablon metinleri `UI_STRINGS`'e eklendi.
+- **Test vektörleri (`tools/export_json.py`):** `fusion_fee`, `remembered_path_floor` vektörleri ve Fusion'lı iki ordu için `power` vektörleri (`POWER_SCENARIOS`, F150 / F125).
+- **Fusion (Godot):** `FusionTable` (`game/scripts/systems/fusion_table.gd`, yeni): tarif, ücret, eksik malzeme, birleştirme, otomatik seçim sırası (sim `fuse_all` ile aynı). `RunState.fusions`, `fusion_bank`, `weighted_stars`, `fusion_types`; Fusion formları `Army`'de iki elementle vurur (element başına dot/kontrol), güç sim `compute_power` ile 1e-9 aynı. Pasif katlaması, Sovereign's Decree ve kart teklif koşulları Fusion türünü sayar.
+- **Fusion Reserve / Excluded Classes / Auto-Fusion Favorite:** gelir payı kumbarası (`RunManager._pay`, `Spending.spendable`), hariç sınıflar otomatik alımda atlanır, Auto-Fusion yalnızca favorileri üretir.
+- **Rebirth (Godot):** `Profile.do_rebirth` (sıfırlananlar, Keep Merge, Mutate Abundance, Remembered Path MC'si, +RC), RC ağacı kuralları (`can_buy_rb`, `buy_rb`, Crown yalnızca Relic ile, Eternal Power ağaç bitince tekrarlanır), `take_relic`, Node Overflow NC büyümesi, Swift Return, Auto-Node Architect (`fill_template`).
+- **Ekranlar:** Fusion sekmesi (`game/scenes/ui/fusion_page.gd`, yeni: Fusion Table / Collection / Favorites, Reserve kaydırıcısı, Excluded çipleri), Rebirth ekranı (`game/scenes/ui/rebirth_screen.gd`, yeni: teklif kartı + RC ağacı), Node ekranında Rebirth / Rebirth Tree düğmesi ve kalıcı şablon yuvası, kapı → (ilk kez Act 1 ara sahnesi) → Rebirth ekranı, F200 → final ara sahnesi (`game/scenes/main.gd`), HUD'da Rebirth Coin hapı ve `ui.hint.fusion` ipucu. Fusion formları dünyada iki renkli gövde + ★ rozetiyle çizilir (`Visuals.draw_fusion`). Yeni simgeler `rebirthcoin`, `fusion`.
+- **Geliştirici bayrakları:** `--dev-act2`, `--dev-gate`, `--tab=3`, `--fusion-pick=a+b`, `--fusion-sub=N`, `--screen=rebirth`.
+- **GDD:** §5.4 Fusion Reserve kumbarası, §7.3 Swift Return parametreli, §12.1 Rebirth ekranı akışı, §15 END akışı, §18.2 üç uygulama kararı (Reserve, Auto-Fusion Favorite ↔ sim, şablon yuvası).
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/export_json.py`, `tools/build_gdd.py`, `tools/gdd_src/{05_ekonomi,07_rebirth,12_ui,15_godot,18_kararlar}.md`, `game/autoload/{game_data,event_bus,profile,stat_system,run_manager}.gd`, `game/scripts/systems/{run_state,formulas,fusion_table,spending,card_offer,visuals}.gd`, `game/scripts/combat/army.gd`, `game/scenes/main.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/{right_panel,fusion_page,rebirth_screen,node_tree_screen,hud}.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md`.
+
+**Doğrulama:** Godot testleri (`_run_power`, `_run_fusion`, `_run_rebirth` yeni takımlar dahil) geçti; tam üretim hattı ve `crosscheck.py` geçti; Fusion sekmesi (üç alt sekme), Rebirth ekranı (teklif ve ağaç görünümü) ve Node ekranı ekran görüntüsüyle kontrol edildi.
+
+**Açık:** sim'de Sovereign's Decree çift sayılıyor (TECHNICAL §11); denge değişikliği olduğu için kullanıcı onayı bekleniyor.
+
+---
+
+## 2026-12-08 — Ayarlar ekranı ve Pause katmanı
+
+**Neden:** kullanıcı isteği ("Ayarlar ekranını yap"); GDD §12.3 ve UI referansındaki Settings ve Pause sayfaları.
+
+**Ne değişti**
+- **Ayarlar ekranı** (`settings_screen.gd`), referanstaki üç sütunla:
+  - **Display:** Window Mode, Damage Numbers, VFX Intensity, Number Format ve Auto-skip Seen Cutscenes anahtarı.
+  - **Audio:** Master, Music ve Sound Effects kaydırıcıları.
+  - **Controls:** satıra tıklayınca "Press a key…" çıkar ve basılan tuş atanır. Aynı tuş başka eylemdeyse oradan kaldırılır. Esc sabittir. Reset to Default var.
+  - Her değişiklik anında kaydedilir.
+  - Ana Menü'deki Settings düğmesi açıldı. Esc her ekranda Ayarlar'ı açar ve kapatır.
+- **`GameSettings`:** ayarları uygular.
+  - Pencere modu; geliştirici argümanı varken uygulanmaz.
+  - Master / Music / SFX ses kanalları.
+  - InputMap eylemleri. Realm, sağ panel, Özet ve Card Pick'teki sabit tuşlar (`KEY_SPACE`, `KEY_K`, `KEY_1` …) eylemlere taşındı.
+  - Sayı biçimi (`NumberFormat.scientific`).
+  - Hasar sayıları ve VFX düzeyi dünya çiziminde uygulanıyor. Minimal: tek mermi, iz yok, kart halkası yok.
+  - Görülmüş ara sahne, ayar açıksa atlanıyor.
+- **Pause katmanı** (`pause_menu.gd`): Resume, Settings, Retreat ve Quit.
+  - Quit kaydeder, run'ı durdurur ve Ana Menü'ye döner; Continue run'ı katın başından sürdürür.
+  - Esc run sırasında oyunu duraklatıp Ayarlar'ı açar.
+  - HUD'daki eski "Paused" yazısı kaldırıldı.
+- **Kayıt:** iç içe ayarlar (ses, tuşlar) alan alan birleşiyor; yeni bir tuş eylemi eski kayıtta varsayılanını alır.
+- **Yeni metinler:** `ui.pause.resume`, `ui.pause.retreat_note`, `ui.pause.quit_note`. GDD §12.3'e Pause katmanı notu eklendi.
+
+**Dosyalar:** `game/scripts/systems/game_settings.gd` (yeni), `game/scenes/ui/settings_screen.gd` (yeni), `game/scenes/ui/pause_menu.gd` (yeni), `game/scenes/main.gd`, `game/scenes/realm/realm.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/main_menu.gd`, `game/scenes/ui/hud.gd`, `game/scenes/ui/right_panel.gd`, `game/scenes/ui/summary.gd`, `game/scenes/ui/card_picker.gd`, `game/scenes/ui/cutscene.gd`, `game/scripts/systems/number_format.gd`, `game/autoload/profile.gd`, `game/autoload/run_manager.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`, `tools/content.py`, `tools/gdd_src/12_ui.md`, `docs/TECHNICAL.md`.
+
+**Doğrulama:** Godot testleri 1001/1001 (yeni `_run_settings`). Ayarlar ve Pause ekran görüntüleri referansla karşılaştırıldı.
+
+---
+
+## 2026-12-08 — Adım 6: Kayıt sistemi, kat başından devam, FTUE ipuçları
+
+**Neden:** GDD §15.7 kodlama sırasının 6. adımı (kayıt + Prolog/FTUE) ve adım 5'ten kalan "teklifin kaydı" işi.
+
+**Ne değişti**
+- **Kayıt:** yeni `SaveManager` autoload'u (#6, RunManager'dan önce).
+  - Atomik yazma: `.tmp` → eski `.json` `.bak` olur → `.tmp` `.json` olur. Bozuk dosyada `.bak` okunur.
+  - Tam hassasiyetli float; `save_version` ve `migrate`.
+  - 3 profil yuvası ve son yuva (`meta.json`).
+  - Aynı karedeki tetikler tek yazıma toplanır; pencere kapanırken ve Quit'te hemen yazılır.
+- **Profil:** `Profile.to_dict` / `from_dict` (GDD §14.3 şeması).
+  - Yeni alanlar: `hero_name`, `profile_seed`, `boss_killed_ever`, 5 Node şablonu, ömür boyu sayaçlar (`stats`), ayarlar (GDD §12.3 varsayılanları), başarımlar.
+  - Run tohumu artık profil tohumundan türetiliyor (`run_seed`); önce sistem saatinden geliyordu.
+- **Kat başından devam:** `_begin_floor` her kat başında `floor_snapshot` alır.
+  - Snapshot: kat, MonCoin, ordu ve formlar, Upgrade'ler, can, Second Wind, `combat_rng`.
+  - Kartlar, haklar, açık teklif, `card_rng`/`twin_rng` ve katın ödenmiş NC'si `live` kısmında anında kaydedilir.
+  - `RunManager.resume` katı 1. dalgadan yeniden başlatır.
+  - NC iki kez verilmez: `_pay` yalnızca ödenmişi aşan kısmı yazar.
+  - Tekrar oynanan kart katı ikinci hak vermez (`last_card_floor`).
+  - Run'ın özet NC sayacı yalnızca gerçekten verilen NC'yi sayar.
+- **Ana Menü:** kayıtta run varsa altın buton **Continue** olur (altında "Floor N resumes from its first wave"). Profile düğmesi 3 yuvalı seçiciyi ve kahraman adı alanını açar. Kart artık kahraman adını gösterir.
+- **Node ekranı:** 5 Node Template yuvası. Save Template; Load Template = ücretsiz respec + şablondaki seviyeleri en ucuzdan bakiye yettiğince alma (GDD §6.1).
+- **FTUE (GDD §12.4):** yeni `HintBubble`; her ipucu profil başına bir kez gösterilir (`Profile.hint_once`, kayda yazılır).
+  - Prolog'da `click`, Node ekranında `awakening`.
+  - İlk gerçek run'da NajiMon alınabilir olunca `buy_majimon`, sonra `upgrades`.
+  - İlk Boss kesiminde `mutatecoin`; ilk Boss Pass'te `boss_pass`; ilk Blitz katında `blitz`.
+  - İlk Evolve hazır olunca `evolve`; `card_ready` yeni sisteme taşındı.
+  - `fusion` ipucu adım 7'de bağlanacak.
+- **Yeni metinler:** `ui.menu.continue`, `continue_floor`, `hint_continue`, `choose_profile`, `slot`, `slot_empty`, `slot_info`, `slot_in_run`, `slot_active`.
+- **Test 7'nin güvenilirliği:** senaryolar artık temiz başlıyor (`_reset_run_side`) ve 4 tohumun ortalamasını alıyor.
+  - Sebep: sim beklenen değer akışı; tek tohumlu 20 dalgalık Godot hasar ortalaması tohuma göre −%6…+%43 oynuyor.
+  - Adım 5'teki geçiş, önceki testlerden kalan duruma bağlı şanslı bir örnekti.
+  - GDD §15.6-B test 7 metni buna göre güncellendi.
+- **Geliştirici:** `--save-dir=klasör` (kayıt geçici klasöre gider) ve `--menu-profiles`. Diğer geliştirici argümanları gerçek kaydı okumaz ve yazmaz.
+
+**Kalan işlerin durumu**
+- Teklif ve `card_rng` kaydı: yapıldı (test 9).
+- Fusion'a bağlı iki Mythic kart: adım 7'de (`CardOffer.fusion_types`).
+- Act 1 süresi: `unit_cost_accel` 1.03–1.038 ve `unit_cost_growth` 1.19 denendi.
+  - 1.035 ve altı Act 1'i 3.68–3.97 saate indiriyor ama F40 Boss'unu 4 run'a çıkarıyor (≤ 3 run kuralı bozuluyor).
+  - 1.037 ve 1.038 üst sınırı düşürmüyor.
+  - Denge değiştirilmedi; ortalama 3.95 saat hedef aralığında.
+
+**Dosyalar:** `game/autoload/save_manager.gd` (yeni), `game/scenes/ui/hint_bubble.gd` (yeni), `game/project.godot`, `game/autoload/profile.gd`, `game/autoload/run_manager.gd`, `game/scripts/systems/run_state.gd`, `game/scenes/main.gd`, `game/scenes/ui/main_menu.gd`, `game/scenes/ui/hud.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/scenes/ui/right_panel.gd`, `game/tests/run_tests.gd`, `tools/content.py`, `tools/gdd_src/14_teknik.md`, `tools/gdd_src/15_godot.md`, `docs/TECHNICAL.md`.
+
+**Doğrulama**
+- Godot testleri 990/990: kayıt gidiş-dönüşü, `.bak`, göç, şablon, ipucu, test 9 ve 4 tohumlu test 7.
+- `crosscheck` 48/48; `build_map --check` temiz.
+- Ekran görüntüleri: menüde Continue · Floor 21, profil seçici, HUD'da Boss Pass ve kart ipuçları. Geçici kayıt klasöründe autoplay ile oluşturulan run kaydı menüden sürdürüldü.
+
+---
+
+## 2026-12-08 — Adım 5: Region Boss kiti ve kartlar
+
+**Neden:** GDD §15.7 kodlama sırasının 5. adımı (Boss + kartlar).
+
+**Ne değişti**
+- **Boss kiti (Godot):** yeni `BossAI` (`scripts/combat/boss_ai.gd`). Bölgenin `boss_kit` yetenekleri hasar bütçesiyle çalışır: kullanım, sonraki normal vuruşları geciktirir ve ortalama DPS değişmez. Yetenek yalnızca Boss menzildeyken, sersemlemiş değilken ve başka yetenek oynamıyorken başlar.
+  - Heavy Strike uyarı halkası, Multi Strike, Projectile Volley (mermiler Mouse ile vurulup düşürülebilir), Flame Breath konisi, Wave Blast (ön kolonun skill'lerini geciktirir), Laser Rain.
+  - Armor Stance direnci, Royal Summons (Tank çağrıları; coin vermez, Boss ölünce gider), Regen (Mark ya da Poison altında durur), Milestone Phase 2.
+  - HUD'da kırmızı uyarı karosu çıkar; dünyada efektler çizilir.
+- **Sim:** `sim.fight(kit=…)` Armor Stance, Phase 2, çağrılar ve Regen kuralını modelliyor. Pacing değişmedi: normal Boss en fazla 3 run, Milestone en fazla 5 run, yeniden tırmanış medyanı 2.4 dk.
+- **Veri:** `BOSS_ABILITIES` sözlüğüne kullanım alanları eklendi (`warn_s`, `gap_s`, `proj_*`, `tick_s`, `skill_delay_s`, `add_hp_pct`, `add_role`, `speed_add`, `cd_cut`). Regen açıklaması "Mark ya da Poison altında durur" olarak düzeltildi. Yeni metin: `ui.hud.boss_phase`.
+- **Kart teklifi:** yeni `CardOffer` (`scripts/systems/card_offer.gd`), `sim.make_offer` ile birebir aynı:
+  - Card Luck ve Mythic Awakening ağırlıkları;
+  - sahnedeki formlara göre uygunluk;
+  - nadirlik başına ağırlıklı çekiliş, kopya yok, tüm çekilişler `card_rng` ile;
+  - Auto-Pick kuralı.
+- **Kart akışı:** `RunState.card_floors`, `offer`, `rerolls_left` ve `double_left` alanları eklendi. RunManager'a `card_offer`, `pick_card`, `reroll_cards` ve `auto_pick_cards` eklendi.
+  - `card_open` açıkken savaş adımları durur.
+  - Teklif ilk bakışta üretilir ve seçime kadar korunur.
+  - Double Card, teklifin kalanından ikinci bir seçim yaptırır.
+  - Auto strip'teki Cards anahtarı açılınca bekleyen haklar hemen seçilir.
+- **Arayüz:** UI referansı 07'ye göre yeni `card_picker.gd` katmanı (CanvasLayer 5):
+  - başlıkta kat ve "game paused", bekleyen hak çipleri;
+  - nadirlik renkli kartlar, yığın çubuğu ve tuş ipucu;
+  - Reroll ve Later butonları; 1–4 tuşları kart seçer, K ya da Esc katmanı kapatır.
+- **HUD:** sayı rozetli Select Card karosu (yeni hakta zıplar), 2 sn'lik "Auto-picked" bildirimi ve ilk hakta `ui.hint.card_ready` ipucu (`Profile.hints_seen`) eklendi. `realm.gd` katmanı Select Card ya da `K` ile açar.
+- **Kart mekanikleri:** stat kartları zaten `StatSystem` üzerinden işleniyordu. Mekanik kartlar artık gerçek etkiyi uyguluyor (TECHNICAL §4.3):
+  - koşullu hasar çarpanları (`CombatSim.cond_mult`);
+  - Chilling Field, Permafrost, Magma Tempest, Tremor Echo, Wildfire;
+  - Chain Strike, Backline Hunter, Golden Crit, Vampiric Harvest;
+  - Soul Siphon, Circle of Rebirth;
+  - Skill Echo, Kinetic Burst, Eternal Fire, Solar Eclipse, Astral Storm, Convergence nova;
+  - yük hızları (Tremor, Abyssal) ve Soak, Root, Pull büyüklükleri.
+
+  Yeni sayılar `PARAMS`'a eklendi (`chain_strike_*`, `chill_*`, `vampiric_kills`, `low_hp_threshold`, `skill_echo_power`, `kinetic_radius_px`, `poison_wave_radius_px`, `frenzy_duration_s`, `permafrost_*`, `overheal_window_s`, `boss_pct_hp_div`, `convergence_nova_mult`). Görsel geri bildirim `EventBus.card_effect` ile world_view'da halka olarak çizilir.
+- **Yeni metinler:** `ui.card.paused`, `ui.card.waiting_list`, `ui.card.floor`, `ui.card.key`, `ui.card.later_hint`, `ui.card.empty`.
+- **Yeni sinyaller:** `card_picked`, `card_effect`, `boss_ability`, `boss_phase`, `projectile_destroyed`. `card_offered` artık yayılıyor.
+- **GDD §15:** kart katmanı satırı uygulamaya göre düzeltildi (`get_tree().paused` yerine `RunManager.card_open`).
+
+**Dosyalar:**
+- `tools/content.py`, `tools/sim.py`, `tools/gdd_src/15_godot.md`;
+- `game/scripts/combat/boss_ai.gd` (yeni), `game/scripts/systems/card_offer.gd` (yeni), `game/scenes/ui/card_picker.gd` (yeni);
+- `army.gd`, `combat_sim.gd`, `run_state.gd`, `run_manager.gd`, `event_bus.gd`, `profile.gd`, `hud.gd`, `realm.gd`, `world_view.gd`, `visuals.gd`, `right_panel.gd`, `main.gd` (`--boss=F`, `--cards=N`, `--open-cards`);
+- `game/tests/run_tests.gd`, `docs/TECHNICAL.md`.
+
+**Doğrulama:**
+- Godot testleri 968/968 geçti. Yeni testler:
+  - Boss kiti (bütçe F10/30/90 ±%5, Phase 2, Regen + Mark, Armor Stance, çağrılar, mermi);
+  - test 8 (10 000 teklif, nadirlik frekansı ±%1, kopya ve uygunsuz kart yok);
+  - kart akışı ve kart mekanikleri.
+- Test 7 sapmaları: F30 −%8 / +%13, F60 −%4 / +%11, F100 −%7 / +%9.
+- Tam hat çalıştı; crosscheck 48/48 geçti.
+
+---
+
+## 2026-12-08 — Focus / Spread yaylım anahtarı
+
+**Neden:** Kullanıcı: "Majimon'lar biriktikçe aynı yaratığa vurması sorun olabilir; x3'ten sonra oyuncu focus modunu açıp tek yaratığa ya da kapatıp farklı yaratıklara vurabilsin."
+
+**Ne değişti**
+- `content.py` PARAMS: `volley_bolts` 3, `volley_focus_default` 1; metinler `ui.majimon.focus/spread/target_tip`.
+- `army.gd`: form kayıtlarında `volley` (x3+ ya da Evolved); `_attack` birincil payı `volley_shares` ile böler (Focus: tek hedef; Spread: parçalar sırayla en yakın düşmanlara). Toplam hasar aynı; kontrol şansı `cc × pay` (`_on_hit` `share`). Ek hedefler ve skill bölünmez.
+- `Profile.focus`, `focus_on`, `toggle_focus` (sınıf başına, run'lar arasında kalır). `EventBus.majimon_attacked` `bolts` parametresi aldı; `world_view.gd` hedef başına o kadar parça çizer.
+- `right_panel.gd`: sınıf kartında yaylım başlayınca Focus (altın) / Spread (element rengi) anahtarı, ipucu metniyle.
+- GDD §3.1, §4.2, §12, §18.1. Sim değişmedi: Focus varsayar (toplam hasar aynı).
+
+**Doğrulama:** Godot 932/932 (yeni `_run_volley`: paylar 1'e eşit, Focus 1 / Spread 3 düşman, toplam hasar eşit). Test 7 Focus ile değişmedi; Spread'de süre −%4…−%8, hasar +%0…+%15 (sınırda) → varsayılan Focus. Tam hat, crosscheck.
+
+---
+
+## 2026-12-08 — Kullanıcı kararı: ordu sınırı kaldırıldı, xN eşikleri
+
+**Neden:** Kullanıcı: "Ordunun bir sınırı olmamalı… görsel olarak 1 adet gösterilecek, yanında rakam; x3, x6 ve x10'da farklı özellik; x20–x30'a kadar gidebilmeli, ordu dolması olmamalı." Adım 4 raporundaki diğer sorular: kontrol etkileri `cc` olasılığıyla (önerilen) kalır, rol dengesi kalır, EajiMon stun 0.5 sn onaylandı, Backline seçimi sonra.
+
+**Ne değişti**
+- **Sınır kaldırıldı:** `army_cap_base` parametresi, `army_cap` stat'ı, `sim.army_cap`, `Formulas.army_cap`, `Spending.army_cap`, `ui.majimon.capped` silindi. `ui.majimon.owned` artık "Owned: {count}".
+- **Doğal fren:** `UnitCost(k) = taban × unit_cost_growth^k × unit_cost_accel^(k²)` (yeni `unit_cost_accel` 1.04; `unit_cost_growth` 1.22 → 1.20). Sınırsız ve eski eğriyle sim oyuncusu sınıf başına 100–300 birim alıyordu (Act 1 2.2 sa, F200 11 sa). Yeni eğriyle sınıf başına alınan birim Act 1–2 boyunca ~20–40.
+- **Army Cap I/II/III → Recruiter I/II/III** (`recruit_1..3`, aynı yer ve fiyat): birim fiyatı (Evolve ücreti dahil) −%3/−%4/−%5 seviye başına; yeni stat `unit_cost_pct`.
+- **xN eşikleri** (GDD §4.2, veri: `stack_tier_volley` 3, `stack_tier_trail` 6): x3 üçlü atış, x6 büyük atış + uzun iz + hale, Evolve hazır (x10) altın halka. Eşikler görseldir; güç her birimle doğrusal (sim = oyun). Sayaç sprite'ın altında rozet olarak.
+- GDD §4.2, §5.3, §5.4, §6.1, §8.1 (tavan tablosu satırı), §15, §18.1 (yeni kullanıcı kararı); `build_gdd.T_unit_cost` k değerleri.
+- Godot: `formulas.gd::unit_cost`, `spending.gd::unit_price/can_recruit`, `right_panel.gd` (cap dalı kalktı), `world_view.gd::_draw_bolt`, `visuals.gd::stack_tier`, `game_data.gd` INT_PARAMS, testler.
+
+**Doğrulama:** tam hat; `crosscheck.py` 48/48; Godot 927/927 (yeni: "no army cap (x40 still buys)"). Pacing (6 seed): Act 1 3.91–4.07 sa (ort. 3.97), F200 16.9–17.6 sa, Boss başına ort. 1.35 run, 3'ü aşan normal Boss yok, yeniden tırmanış 2.4 dk, Endless F999 12.7 sa. Ekran görüntüsü.
+
+---
+
+## 2026-12-08 — Adım 4: Ordu (NajiMon, sınıf kilitleri, Evolve, pasifler, harcama algoritması)
+
+**Neden:** GDD §15.7 kodlama sırasının 4. adımı.
+
+**Ne değişti — veri ve sim**
+- `content.py` PARAMS: durum etkisi süreleri ve büyüklükleri GDD §3.8 metninden veriye taşındı (`burn_duration_s`, `poison_*`, `earth_skill_stun_s`, `soak_*`, `deep_soak_*`, `root_duration_s`, `verdant_root_duration_s`, `pull_radius_px`, `hurricane_pull_radius_px`, `mark_duration_s`, `shred_duration_s`, `knockback_px`, `visible_army_max`); sim'de gömülü sabitler parametre oldu (`life_skill_heal`, `verdant_skill_heal`, `evolved_passive_mult`, `passive_mastery_k`, `star_resonance_per_star`, `decree_per_star`, `fusion_star_weight`, `twin_evolution_chance`, `sim_mouse_aoe_per_area`, `sim_mouse_aoe_max`, `sim_cc_cap`). Sonuç sayıları aynı. GDD §3.8 tablosu ve §13.2 bunlara `{{P:…}}` ile bağlandı.
+- `earth_skill_stun_s` = 0.5: GDD'de süre yazmıyordu; QuajiMon'un zehir stun'u ile aynı seçildi.
+- **Ön sıra kuralı sim'e eklendi** (GDD §3.1): `sim.fight`'ta Majimon hasarı ön sıra ayaktayken yalnızca Ön/Tank/Sürü'ye gider; Mouse her yere vurur (oyuncu gibi önce Arka Sıra'ya). Kural eskiden yalnızca metinde vardı; Godot uygulayınca sapma testi bunu yakaladı.
+- Kural pacing'i bozduğu için (F40 Boss 4 run) denge: `ENEMY_ROLES.back.dmg` 0.9 → 0.5, `ENEMY_ROLES.tank.hp` 3.0 → 2.5. 10 seed'de 3 run'ı aşan normal Boss yok; tam rapor: Act 1 3.3–3.8 sa, F200 16.9–17.8 sa, Boss başına ort. 1.39 run (en çok 3), yeniden tırmanış medyanı 2.2 dk.
+- **Kontrol etkileri `cc` ile tetiklenir:** vuruştaki Knockback, Soak ve Root, formun `cc` değeri olasılığıyla uygulanır (GDD §3.8 tablosu güncellendi). Her vuruşta uygulanınca yakın dövüşçüler Hero'ya hiç ulaşamıyordu (hasar −%84), oysa `cc` bu etkinin büyüklüğüdür (GDD §4.1). Geri itilen düşmanın saldırı hazırlığı sürer.
+- `export_json.py`: `test_vectors.json` → `combat`: GDD §15.6-B test 7 için F30/F60/F100 sabit ordu senaryoları (`sim.compute_power` çıktısı + 20 dalga ortalama süre/hasar).
+
+**Ne değişti — Godot**
+- Yeni `scripts/combat/army.gd` (`Army`): form başına atıcı, ayrık saldırı ve skill, kritik (`combat_rng`), ek hedefler, ön sıra kuralı, Backline Focus, element etkileri, Life iyileştirmesi; `expected` = `sim.compute_power` aynası (Blitz Overrun artık orduyu da sayar).
+- `combat_sim.gd`: durum etkileri (`STATUS`, `control`, `status_tick`: DoT, Mark, Shred, slow, root, stun, Boss Stagger, Execute), düşman saldırı sayacı rastgele fazda başlar, "engaged" kuralı.
+- `RunState`: `base`, `purchased`, `evo_stars`, `evo_units`, `present`, `present_classes`, `army_size`. `Profile`: `class_unlocked`, `evolve_unlocked`, `passive_active`, `backline_classes`, `has_rb`, `rb`, `backline`. `StatSystem`: pasifler (`_add_passives`), `raw`.
+- `Spending`: `buy_unit`, `evolve` (Twin Evolution `twin_rng`), Class Power / Passive satırları (`class_lines`, `line_data`), `auto_spend` GDD §5.4 sırasıyla; Act 1'de Auto-Upgrade yalnızca Upgrade alır, birim ve Evolve otomasyonu Rebirth Node'larını bekler.
+- `RunManager`: ordu savaş adımına girdi (Mouse → Majimon → durum etkileri → ölümler), ordu dalga arasında yeniden dolar, `mark_dirty`. EventBus: `majimon_attacked`, `army_changed`, `class_evolved`.
+- UI: sağ panel sekmeleri tıklanır ve 1/2 tuşları çalışır; Upgrade sekmesinde "Majimon Power" ve "Passives" bölümleri; MajiMon sekmesinde sınıf kartları (Buy, Evolve, ilerleme şeridi, "Evolve ready!"). Dünyada ordu dizilimi (form başına bir sprite, xN/★, "+N" rozeti) ve atış/skill çizimi; HUD'da Evolve bildirimi. `Visuals.draw_majimon`.
+- Yeni metinler: `ui.majimon.army/only_unlocked/buy/evolve_progress/evolve_cost/on_field/capped/evolved`, `ui.upgrade.power/passives`, `ui.buy.detail_passive`.
+- Testler: ordu (fiyat, tavan, Evolve, pasif, otomasyon kapısı), arka sıra, test 7.
+
+**Doğrulama:** tam hat; `crosscheck.py` 48/48; Godot testleri 931/931. Test 7: süre −%4…−%8, hasar +%9…+%13 (sınır ±%15). Upgrade/MajiMon sekmesi ve savaş ekran görüntüleri.
+
+---
+
+## 2026-12-08 — Kullanıcı kararları: arşiv, Prolog metni, dünya ölçeği, UI referansı, oyun adı
+
+**Neden:** Adım 3 raporundaki dört soruya kullanıcı yanıtı.
+
+**Ne değişti**
+- **Eski arşiv dosyaları** (v1 GDD docx, inceleme PDF'i, eski denge Excel'i) kullanıcı tarafından silindi. `gdd_src` içindeki 27 `{{V1:…}}` yer tutucusunun metni, git'teki docx'ten bir kez çıkarılıp kalıcı olarak `gdd_src/*.md`'ye yazıldı (çıktı GDD birebir aynı). `build_gdd.py`'den v1 kodu (`v1_extract`, `V1_REPLACE`) kaldırıldı. Hat artık v1 docx'e bağlı değil.
+- **Prolog metni veriye bağlandı:** `06_node.md` ve `15_godot.md` "30 sn / 2 kesim" yerine `{{P:prologue_seconds}}` / `{{P:prologue_kills}}`.
+- **Oyun adı:** `ui.menu.title` = "Majimon" (GDD §18).
+- **Dünya ölçeği:** dünya Realm alanının tamamını doldurur (640×512 görünüm, ×1.40625); tek ayar `Visuals.WORLD_SCALE`, savaş şeridi dikeyde ortalanır (`Visuals.world_view_size`, `Visuals.world_origin`). GDD §13 ve §18 güncellendi.
+- **UI referansı uygulandı** (`Majimon UI UX Referans Tasarımları.html`): `UiTheme` yeniden yazıldı (Fredoka + Nunito, `card`, `pill`, `label`, `title_label`, `backdrop`, `make_icon_button`), yeni `game/ui/ui_icon.gd` (kodla çizilen simgeler), fontlar `game/ui/fonts/` + `OFL.txt`. Ana Menü, Realm HUD, sağ panel, Run Summary, Node Tree ve Cutscene referans yerleşimine göre yeniden kuruldu.
+- Yeni metin anahtarları (`content.py` §11): `ui.menu.subtitle/best_floor/record_boss/rebirth/hint`, `ui.buy.detail_dmg/detail_hp`, `ui.climb.blitz_progress`, `ui.summary.affordable`, `ui.nodes.buy/next/then/maxed/hint/legend_*/branch.*`, `ui.cutscene.prologue/next`.
+- Oyun kodu: `Profile.best_floor`; `RunManager.regen_per_s`, `RunManager.damage_reduction` (eski `_dr`); `NumberFormat.grouped`; Özet'te `R` kısayolu, Ana Menü'de `Enter`; geliştirici argümanları `--screen=summary`, `--screen=cutscene`.
+- Ortam: `tools/` için npm `docx` (`node_modules/`, git dışı) ve Python `formulas` kuruldu; Excel önbellek değerleri yeniden yazıldı. `.gitignore`: `node_modules/`, `__pycache__/`.
+- Belgeler: TECHNICAL §2 (build_gdd), §4.10, §4.11, §7.3, §11; CLAUDE.md GDD özeti (UI satırı).
+
+**Doğrulama:** tam hat çalıştı; `crosscheck.py` 48/48; Godot testleri 905/905; Ana Menü, Realm (Blitz), Özet, Node Tree ve Cutscene ekran görüntüleri referansla karşılaştırıldı.
+
+---
+
+## 2026-12-08 — Adım 3: Ölüm → Özet → Node ağacı → Revive ve Momentum Climb
+
+**Neden:** GDD §15.7 kodlama sırası 3. adım.
+
+**Ne değişti**
+- `run_manager.gd`: `PROLOGUE` (ilk run; `prologue_kills` hasarsız düşman ya da `prologue_seconds`; en az Root fiyatı kadar NC), `BLITZ` (10 dalga birlikte, ×`blitz_enemy_speed_mult`, hasarsız; Overrun; `blitz_guard_s` sonunda kalanlar hasarlı dalgalar), Cruise (`trail_waves`, `trail_coin_scale`, kısa dalga arası ve kat geçişi), Boss Pass (coin + tam iyileşme, MC yok), bölgeye göre kat geçişi süresi, `_pay` ile tek coin yolu, `dev_bonus` test kancası.
+- Yeni ekranlar: `scenes/ui/summary.gd` (GDD §2.5 alanları; Upgrade / Revive), `node_tree_screen.gd` (ızgara 96 px, sürükle/tekerlek ile kaydır/yakınlaştır, tıkla-al, ipucu: ad, açıklama, seviye, fiyat ya da "Requires", mühürlü Node "Sealed", ücretsiz Respec onayı, Revive), `cutscene.gd` (Prolog "Realm Collapse", Skip).
+- `hud.gd`: BLITZ / CRUISE / New Ground etiketi, "Record Boss: Floor N", Boss Pass ve Blitz koruması bildirimleri.
+- `main.gd`: ekran akışı; geliştirici argümanları `--dev-profile`, `--screen=nodes`.
+- `EventBus.blitz_ended`; `RunState.cards_unpicked`.
+- Testler: senaryo #1 ve #3 (TECHNICAL §9.2). 905/905 geçti.
+- Belgeler: TECHNICAL §4.4, §9.2, §11 (üç açık iş: Prolog süresi metni 30 sn ↔ veri 60 sn, dünya ölçeği, oyun adı anahtarı).
+
+**Doğrulama:** Godot testleri 905/905; `crosscheck.py`; Node Tree, Blitz ve Prolog ekran görüntüleri alındı.
+
+---
+
+## 2026-12-08 — Adım 2: Realm (yer tutucu şekiller)
+
+**Neden:** GDD §15.7 kodlama sırası 2. adım; kullanıcı isteği: görseller şimdilik basit şekil.
+
+**Ne değişti**
+- Autoload: `profile.gd` (Node seviyeleri, NC/MC, Rekor Boss, Node alımı/respec), `stat_system.gd` (GDD §15.3), `run_manager.gd` (WAVE → WAVE_GAP → BOSS → FLOOR_TRANSITION → END; 60 Hz sabit adım, GDD §15.4 sırası; Mouse manuel tık + Auto-Strike; Hero regen/armor/Second Wind; dalga ve Boss öfkesi; coin: MonCoin run'a, NodeCoin anında profile; Boss ödül sırası; kapı Boss'u run'ı bitirir; her `card_every_floors` katta kart hakkı).
+- `scripts/combat/combat_sim.gd`: sahneden bağımsız savaş mantığı. `scripts/systems/run_state.gd`, `spending.gd` (x1/x10/Max, tavan, en ucuz önce otomatik alım; bu adımda Mouse Attack + Hero Vitality), `visuals.gd` (rol = şekil, element = renk; `res://art/<tür>/<id>.png` varsa o kullanılır).
+- Sahneler: `scenes/main.tscn` (+ `main.gd`), `scenes/ui/main_menu.gd` (Revive, Quit), `scenes/realm/realm.gd` + `world_view.gd`, `scenes/ui/hud.gd` (Floor/Wave, coin, öfke, HP, Retreat), `scenes/ui/right_panel.gd` (sekmeler, x1/x10/Max, Upgrade satırları, Auto şeridi; kilitli anahtarda "Unlock: {node}"). `ui/theme/ui_theme.gd` (TECHNICAL §4.11 renkleri). Tüm metinler `tr()` ile.
+- Kısayollar: Space duraklat, C Continuous Wave; F5 hız ×1/×2/×4 (geliştirici).
+- Test: `run_tests.gd` başsız run döngüsü (F1'den ölüme; otomatik vuruş ve alım): F19, 510 kesim, ~16 dk.
+- Açık soru: alan 900 px olduğu için dünya ×1.40625 ölçeklenir (TECHNICAL §4.10). Ana menüde oyun adı yok (`content.py`'de başlık anahtarı yok); yerine altın elmas logo şekli.
+- Belgeler: TECHNICAL §4.1, §4.10, §7.3.
+
+**Doğrulama:** Godot testleri 890/890; `crosscheck.py` 48/48; ekran görüntüleri alındı.
+
+---
+
+## 2026-12-08 — Adım 1: GameData, Formulas, NumberFormat ve testler
+
+**Neden:** GDD §15.7 kodlama sırası 1. adım; formüller vektörlerle birebir doğrulanmadan oyuna geçilmez.
+
+**Ne değişti**
+- `game/autoload/event_bus.gd`, `game_data.gd` (JSON okuma, int çevrimleri, indeksler, sürüm kontrolü), `rng.gd` (üç RNG). Autoload olarak kaydedildi.
+- `game/scripts/systems/formulas.gd`: TECHNICAL §5'teki tüm fonksiyonlar + `boss_hp`, `boss_coin_mult`, `passive_mult`, `crit_factor`, `army_cap`, `upgrade_cap`, `evolve_req`, `gate_floor`, `max_floor`, yardımcı `wave_role`, `upgrade_max_affordable`. `region_index` sabit yerine `boss_every` ve bölge sayısını kullanır.
+- `game/scripts/systems/number_format.gd`: GDD §14.4 örnekleri ("1.00Dc" gibi, 3 anlamlı basamak, sondaki sıfırlar korunur). Not: `tools/build_gdd.py::num` "1Dc" yazar (yalnızca belge gösterimi; oyun GDD örneğini izler).
+- `tools/export_json.py` §3: yukarıdaki 9 fonksiyon için 72 yeni vektör (sim.py'den). Toplam 876 vektör. TECHNICAL §11'deki iki açık iş kapandı.
+- `game/tests/run_tests.gd` + `.tscn`: eklentisiz test koşucusu (kullanıcı kararı). `-s` modu autoload'ları derlemede tanımadığı için sahne olarak çalışır.
+- Belgeler: CLAUDE.md komutlar; TECHNICAL §2.3, §4.1, §4.9, §5, §9.2, §11.
+
+**Doğrulama:** `Godot --headless --path game res://tests/run_tests.tscn` → 885 geçti, 0 kaldı; `crosscheck.py` 48/48.
+
+---
+
+## 2026-12-08 — Adım 0: GDD özeti, hook, `game/` projesi, veri kopyası
+
+**Neden:** kullanıcı isteği: GDD özeti CLAUDE.md'de dursun ve kurallar oradan izlensin; Godot kodlamasına (GDD §15.7) başlanacak.
+
+**Ne değişti**
+- `CLAUDE.md`: "GDD özeti" bölümü (sayısız; `params` anahtarlarıyla). Ortam notu: Godot 4.7 CLI yolu, `python3`.
+- `.claude/settings.json`: Edit/Write sonrası `build_map.py --quiet` hook'u yeniden kuruldu (depoda yoktu).
+- `majimon/` → `game/`. `game/project.godot`: 1280×720 `canvas_items`/`keep`, 60 Hz fizik, yalnızca `strings.en.translation` + fallback `en`, `untyped_declaration` uyarısı, piksel yakalama; Jolt/d3d12 satırları kaldırıldı.
+- `tools/export_json.py`: §6 `sync_to_game()`: `godot_data` → `game/data`, `game/i18n`, `game/tests` (TECHNICAL §11 açık işi kapandı).
+- `.gitignore`: `.DS_Store`.
+- `docs/TECHNICAL.md` §0, §1, §2.2, §6, §11 güncellendi.
+
+**Doğrulama:** `export_json.py` (804 vektör, kopya yazıldı), `crosscheck.py`.
+
+---
+
+## 2026-12-08 — CLAUDE.md: komut özeti
+
+**Neden:** `/init` incelemesi. Sık kullanılan komutlar yalnızca TECHNICAL §2.2'deydi; her oturumda okunan dosyada kısa bir özet bulunsun.
+
+**Ne değişti**
+- `CLAUDE.md`: Claude Code başlık satırı ve "Komutlar" bölümü (tam hat, kısmi hatlar, crosscheck, `build_map.py --check`, `analyze.py`) eklendi. Kural değişmedi.
+
+---
+
 ## 2026-12-07 — Auto-Pick Cards Node'u, Realm Auto şeridi, sade Ayarlar
 
 **Neden:** kullanıcı kararı. Otomasyon anahtarları oyuncunun oynarken anında açıp kapatabilmesi için Ayarlar'dan Realm ekranına taşındı. Kart seçimini otomatikleştirmek bir Node ile açılan bir ilerleme ödülü oldu. Ayarlar yalnızca oyunu etkilemeyen seçenekleri tutar.

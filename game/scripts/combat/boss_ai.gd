@@ -1,0 +1,219 @@
+## Region Boss kit (GDD 3.4, 10.2): ability timers with the damage budget, Milestone Phase 2, projectiles, summons, regen.
+## Damaging abilities make the Boss skip as many normal hits as their total multiplier, so its average DPS is unchanged.
+class_name BossAI
+extends RefCounted
+
+## The boss record inside CombatSim.enemies.
+var boss: Dictionary
+## Ability ids of the region kit (boss_abilities.json keys).
+var kit: Array[String] = []
+## Floor and Ascension used for summoned adds.
+var floor_num := 1
+var asc := 0
+## Seconds since each timed ability was last used.
+var timers := {}
+## Cooldown multiplier (Milestone Phase 2 shortens it).
+var cd_mult := 1.0
+var phase2 := false
+## Seconds left of Armor Stance.
+var stance_left := 0.0
+## Pending hits in normal-damage multiples: {"t": delay, "mult": m, "id": ability}.
+var queue: Array[Dictionary] = []
+## Heavy Strike wind-up: seconds left (<= 0: none) and its length (for the warning ring).
+var warn_left := 0.0
+var warn_total := 1.0
+var warn_mult := 0.0
+## Flame Breath: seconds left, pulse timer and damage per pulse.
+var breath_left := 0.0
+var breath_pulse := 0.0
+var breath_mult := 0.0
+## Projectiles in flight: {"pos": Vector2, "hp": float, "max_hp": float, "mult": float}.
+var projectiles: Array[Dictionary] = []
+## Spawn delays of projectiles not yet fired (seconds).
+var volley_spawns: Array[float] = []
+var volley_mult := 0.0
+
+
+## Sets up the kit of the boss on floor F.
+func _init(e: Dictionary, F: int, ascension: int) -> void:
+	boss = e
+	floor_num = F
+	asc = ascension
+	for id in GameData.region_for_floor(F)["boss_kit"]:
+		kit.append(str(id))
+		timers[str(id)] = 0.0
+	boss["base_resist"] = float(boss["resist"])
+
+
+## Ability data row.
+static func ab(id: String) -> Dictionary:
+	return GameData.boss_abilities[id]
+
+
+## True while a damaging ability is still playing out (no overlap).
+func busy() -> bool:
+	return warn_left > 0.0 or breath_left > 0.0 or not queue.is_empty() or not volley_spawns.is_empty()
+
+
+## One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "skill_delay": seconds}.
+func tick(dt: float, cs: CombatSim) -> Dictionary:
+	var out := {"hits": [], "skill_delay": 0.0}
+	if float(boss["hp"]) <= 0.0:
+		return out
+	_phase_check()
+	_regen(dt)
+	stance_left = maxf(0.0, stance_left - dt)
+	_play(dt, out)
+	_move_projectiles(dt, out)
+	var stunned := float(boss["stun_t"]) > 0.0
+	for id: String in kit:
+		var cd := float(ab(id)["cd"])
+		if cd <= 0.0:
+			continue   # passive kit parts (regen, milestone_phase)
+		timers[id] = float(timers[id]) + (0.0 if stunned else dt)
+		if float(timers[id]) < cd * cd_mult:
+			continue
+		if _damaging(id) and (busy() or not bool(boss["engaged"]) or stunned):
+			timers[id] = cd * cd_mult   # ready, waits for its moment
+			continue
+		timers[id] = 0.0
+		_use(id, cs, out)
+	boss["resist"] = float(boss["base_resist"]) + (float(ab("armor_stance")["resist_add"]) if stance_left > 0.0 else 0.0)
+	return out
+
+
+## Abilities that hit the hero (the damage budget applies to them).
+static func _damaging(id: String) -> bool:
+	return id in ["heavy_strike", "multi_strike", "projectile_volley", "breath_cone", "wave_blast", "laser_rain"]
+
+
+## Total damage of an ability in normal-hit multiples (its budget).
+static func budget(id: String) -> float:
+	var a := ab(id)
+	match id:
+		"breath_cone":
+			return float(a["dmg_mult"]) * float(a["duration"])
+		"multi_strike", "projectile_volley", "laser_rain":
+			return float(a["dmg_mult"]) * float(a["hits"])
+	return float(a.get("dmg_mult", 0.0))
+
+
+## Starts an ability; damaging ones push the next normal hits back by their budget.
+func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
+	var a := ab(id)
+	if _damaging(id):
+		boss["atk"] = float(boss["atk"]) - budget(id) * float(boss["interval"])
+	match id:
+		"heavy_strike":
+			warn_total = float(a["warn_s"])
+			warn_left = warn_total
+			warn_mult = float(a["dmg_mult"])
+		"multi_strike", "laser_rain":
+			for i in int(a["hits"]):
+				queue.append({"t": i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
+		"projectile_volley":
+			volley_mult = float(a["dmg_mult"])
+			for i in int(a["hits"]):
+				volley_spawns.append(i * float(a["gap_s"]))
+		"breath_cone":
+			breath_left = float(a["duration"])
+			breath_pulse = 0.0
+			breath_mult = float(a["dmg_mult"]) * float(a["tick_s"])
+		"wave_blast":
+			out["hits"].append(float(a["dmg_mult"]))
+			out["skill_delay"] = float(a["skill_delay_s"])
+		"armor_stance":
+			stance_left = float(a["duration"])
+		"summon_adds":
+			cs.add_summons(boss, int(a["adds"]), float(a["add_hp_pct"]) * float(boss["max_hp"]), str(a["add_role"]),
+				floor_num, asc)
+	EventBus.boss_ability.emit(id)
+
+
+## Advances wind-ups, queued hits, breath pulses and projectile spawns.
+func _play(dt: float, out: Dictionary) -> void:
+	if warn_left > 0.0:
+		warn_left -= dt
+		if warn_left <= 0.0:
+			out["hits"].append(warn_mult)
+	for q in queue:
+		q["t"] = float(q["t"]) - dt
+	while not queue.is_empty() and float(queue[0]["t"]) <= 0.0:
+		out["hits"].append(float(queue.pop_front()["mult"]))
+	if breath_left > 0.0:
+		breath_left -= dt
+		breath_pulse += dt
+		var step := float(ab("breath_cone")["tick_s"])
+		while breath_pulse >= step:
+			breath_pulse -= step
+			out["hits"].append(breath_mult)
+	for i in volley_spawns.size():
+		volley_spawns[i] -= dt
+	while not volley_spawns.is_empty() and volley_spawns[0] <= 0.0:
+		volley_spawns.pop_front()
+		var hp := float(ab("projectile_volley")["proj_hp_pct"]) * float(boss["max_hp"])
+		projectiles.append({"pos": CombatSim.pos_of(boss), "hp": hp, "max_hp": hp, "mult": volley_mult})
+
+
+## Projectiles fly to the hero and hit on arrival.
+func _move_projectiles(dt: float, out: Dictionary) -> void:
+	var speed := float(ab("projectile_volley")["proj_speed_px"])
+	var keep: Array[Dictionary] = []
+	for p in projectiles:
+		var pos: Vector2 = p["pos"]
+		var to := CombatSim.HERO_POS - pos
+		if to.length() <= speed * dt:
+			out["hits"].append(float(p["mult"]))
+			continue
+		p["pos"] = pos + to.normalized() * speed * dt
+		keep.append(p)
+	projectiles = keep
+
+
+## A Mouse strike shoots down projectiles inside its circle (GDD 3.4); returns the positions of those destroyed.
+func mouse_hit(center: Vector2, radius: float, dmg: float) -> Array[Vector2]:
+	var gone: Array[Vector2] = []
+	var keep: Array[Dictionary] = []
+	for p in projectiles:
+		if (p["pos"] as Vector2).distance_to(center) <= radius + PROJECTILE_RADIUS:
+			p["hp"] = float(p["hp"]) - dmg
+			if float(p["hp"]) <= 0.0:
+				gone.append(p["pos"])
+				continue
+		keep.append(p)
+	projectiles = keep
+	return gone
+
+
+## Projectile body radius for Mouse hits and drawing.
+const PROJECTILE_RADIUS := 5.0
+
+
+## Milestone Phase 2 at phase_hp: faster attacks and shorter cooldowns (GDD 3.4).
+func _phase_check() -> void:
+	if phase2 or not kit.has("milestone_phase"):
+		return
+	var a := ab("milestone_phase")
+	if float(boss["hp"]) > float(a["phase_hp"]) * float(boss["max_hp"]):
+		return
+	phase2 = true
+	cd_mult = 1.0 - float(a["cd_cut"])
+	boss["interval"] = float(boss["interval"]) / (1.0 + float(a["speed_add"]))
+	EventBus.boss_phase.emit()
+
+
+## Regeneration kit: heals regen_pct of Max HP per second unless Marked or Poisoned (GDD 3.4).
+func _regen(dt: float) -> void:
+	if not kit.has("regen"):
+		return
+	if float(boss["mark_t"]) > 0.0 or poisoned(boss):
+		return
+	boss["hp"] = minf(float(boss["max_hp"]), float(boss["hp"]) + float(ab("regen")["regen_pct"]) * float(boss["max_hp"]) * dt)
+
+
+## True when an Earth form's Poison is on the enemy.
+static func poisoned(e: Dictionary) -> bool:
+	for k: String in (e["dots"] as Dictionary):
+		if k.begins_with("earth"):
+			return true
+	return false

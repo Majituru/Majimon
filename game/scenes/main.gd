@@ -1,0 +1,330 @@
+## Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth; Settings opens over any
+## screen (Esc, GDD 12.3).
+extends Control
+
+var _screen: Control = null
+var _settings: Control = null    # Settings layer while open
+var _saved_run: Variant = null   # run in progress read from the save (Continue resumes it; GDD 14.3)
+var _after_cutscene := Callable()  # where a cutscene's "finished" leads (Node Tree when empty)
+
+
+## Sets locale and theme, loads the last profile slot (developer flags use a throwaway profile) and opens the menu.
+func _ready() -> void:
+	TranslationServer.set_locale("en")
+	theme = UiTheme.get_theme()
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	EventBus.run_ended.connect(_on_run_ended)
+	add_child(load("res://scenes/ui/achievement_toast.gd").new())   # achievement toasts over every screen
+	var args := OS.get_cmdline_user_args()
+	for a: String in args:
+		if a.begins_with("--save-dir="):  # developer: saves go to a scratch folder (developer runs then save too)
+			SaveManager.dir = a.trim_prefix("--save-dir=").trim_suffix("/") + "/"
+	if _dev_args(args) and SaveManager.dir == "user://":
+		SaveManager.autosave = false
+	else:
+		_saved_run = SaveManager.load_slot(SaveManager.last_slot())
+	GameSettings.window_enabled = args.is_empty()   # any developer argument keeps the command-line window
+	GameSettings.apply_all()
+	show_menu()
+	if args.has("--menu-profiles"):  # developer: open the profile slot picker
+		_screen.call("show_slots")
+	if args.has("--settings"):  # developer: open the Settings layer
+		open_settings()
+	if args.has("--dev-profile"):  # developer: Root owned, Record Boss F50, some NodeCoin
+		Profile.runs = 5
+		Profile.best_floor = 57
+		Profile.prologue_done = true
+		Profile.nodes = {"awakening": 1, "vitality_1": 2, "sharp_click_1": 3, "coin_gain_1": 1}
+		Profile.boss_killed_cycle = [10, 20, 30, 40, 50]
+		Profile.nodecoin = 25000.0
+		Profile.mutatecoin = 2
+		show_menu()
+	if args.has("--dev-act2"):  # developer: R1 with Fusion open, an army of Evolved forms and two Fusions found
+		Profile.runs = 40
+		Profile.prologue_done = true
+		Profile.rebirths = 1
+		Profile.best_floor = 100
+		Profile.rebirthcoin = 2
+		Profile.rb = {"rb_elemental_fusion": true, "rb_star_resonance": true}
+		Profile.nodes = {"awakening": 1, "auto_upgrade": 1, "novaji_evolve": 1}
+		for c: String in ["fire", "water", "light", "earth"]:
+			Profile.nodes["unlock_" + c] = 1
+			Profile.nodes["evolve_" + c] = 1
+		Profile.fusion_collection.assign(["fire+water", "fire+light"])
+		Profile.fusion_favorites.assign(["fire+water"])
+		Profile.automation["exclude"] = ["earth"]
+		Profile.automation["fusion_reserve"] = 0.2
+		Profile.boss_killed_cycle.assign(range(10, 51, 10))
+		show_menu()
+	if args.has("--dev-gate"):  # developer: the F100 gate boss is down (Rebirth waits)
+		Profile.runs = 30
+		Profile.prologue_done = true
+		Profile.best_floor = 100
+		Profile.nodes = {"awakening": 1}
+		Profile.boss_killed_cycle.assign(range(10, 101, 10))
+	for a: String in args:
+		if a.begins_with("--test-save="):   # developer: late-game test profile (GDD 12.5): r1, r5, crown
+			DevSaves.apply(a.get_slice("=", 1))
+			show_menu()
+	if args.has("--dev-endless"):  # developer: Crown profile deep in Endless (Ascension screen, Eternal palette)
+		DevSaves.apply("crown")
+		Profile.asc = 12
+		Profile.endless_record = 340
+		Profile.endless_rewarded = 340
+		Profile.eternal_power = 5
+		Profile.rebirthcoin = 3
+		Profile.best_floor = 340
+		for f in range(210, 341, 10):
+			Profile.boss_killed_cycle.append(f)
+	if args.has("--screen=nodes"):
+		show_nodes()
+	if args.has("--screen=ascension"):
+		show_ascension()
+	if args.has("--dev-menu"):   # developer: open the F12 menu (screenshots)
+		toggle_dev_menu()
+	for a: String in args:
+		if a.begins_with("--toast="):   # developer: show an achievement toast (screenshots)
+			EventBus.achievement_unlocked.emit.call_deferred(a.get_slice("=", 1))
+	if args.has("--screen=rebirth"):
+		show_rebirth()
+	if args.has("--screen=cutscene"):
+		_set_screen(load("res://scenes/ui/cutscene.gd").new())
+	if args.has("--screen=summary"):  # developer: summary of a sample run
+		var r := RunState.new()
+		r.death_floor = 29
+		r.floor_num = 29
+		r.kills = 1482
+		r.time = 822.0
+		r.nc_earned = 18400.0
+		r.mc_earned = 1
+		r.cards_unpicked = 1
+		r.death_reason = &"death"
+		RunManager.run = r
+		_set_screen(load("res://scenes/ui/summary.gd").new())
+	if args.has("--dev-army"):  # developer: a few classes unlocked with Evolve and passives
+		for id: String in ["unlock_fire", "unlock_water", "novaji_evolve", "evolve_fire", "fire_passive", "water_passive", "auto_upgrade"]:
+			Profile.nodes[id] = 1
+		Profile.focus["fire"] = false  # show both volley modes
+	if OS.get_cmdline_user_args().has("--autoplay"):  # developer: start a run with auto strike
+		RunManager.force_auto_strike = not OS.get_cmdline_user_args().has("--nostrike")
+		revive()
+		if args.has("--dev-army"):
+			var r := RunManager.run
+			r.moncoin = 4000.0
+			for c: String in ["naji", "fire", "water"]:
+				for i in {"naji": 13, "fire": 9, "water": 5}[c]:
+					r.moncoin += Spending.unit_price(r, c)
+					Spending.buy_unit(r, c)
+			Spending.evolve(r, "fire")
+		if args.has("--dev-act2"):   # Evolved stars ready for the Fusion Table, one Fusion on the field
+			var r := RunManager.run
+			r.moncoin = 1.0e6
+			for c: String in ["naji", "fire", "water", "light"]:
+				r.evo_stars[c] = 2
+				r.evo_units[c] = 20.0
+			r.fusions["fire+light"] = {"stars": 1, "units_naji": 10.0, "units_a": 10.0, "units_b": 10.0}
+			r.base["water"] = 4
+			r.purchased["water"] = 4
+			RunManager.mark_dirty()
+		for a: String in args:
+			if a.begins_with("--boss="):  # developer: straight to the boss of that floor
+				RunManager.dev_boss(int(a.get_slice("=", 1)))
+			if a.begins_with("--cards="):  # developer: card rights waiting (F10, F20, ...)
+				for i in int(a.get_slice("=", 1)):
+					RunManager.run.card_floors.append((i + 1) * int(GameData.P["card_every_floors"]))
+		if args.has("--open-cards"):  # developer: open the Card Pick layer
+			_screen.call_deferred("open_cards")
+		if args.has("--pause"):  # developer: open the Pause overlay
+			RunManager.paused = true
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--shot="):  # developer: save a screenshot after a delay, then quit
+			_shot_later(a.trim_prefix("--shot="))
+
+
+## True when the command line asks for a developer run (it must not touch the player's save).
+func _dev_args(args: PackedStringArray) -> bool:
+	for a: String in args:
+		if a.begins_with("--dev") or a.begins_with("--screen=") or a == "--autoplay":
+			return true
+	return false
+
+
+## Opens the main menu (Continue when a saved run waits).
+func show_menu() -> void:
+	var m: Control = load("res://scenes/ui/main_menu.gd").new()
+	if _saved_run is Dictionary:
+		m.set("saved_floor", int(_saved_run["snapshot"]["run"]["floor_num"]))
+	_set_screen(m)
+
+
+## Revive: starts a run from F1 and opens the Realm; a saved run continues from the start of its floor instead.
+func revive() -> void:
+	_set_screen(load("res://scenes/realm/realm.gd").new())
+	if _saved_run is Dictionary:
+		var saved: Dictionary = _saved_run
+		_saved_run = null
+		RunManager.resume(saved)
+		return
+	RNG.seed_run(Profile.run_seed())
+	RunManager.start_run()
+
+
+## Switches the active profile slot: the current one is saved, the chosen one loaded.
+func _select_profile(slot: int) -> void:
+	SaveManager.save_now()
+	_saved_run = SaveManager.load_slot(slot)
+	GameSettings.apply_all()
+	show_menu()
+
+
+## Opens Settings over the current screen; in a run the game pauses first (the Pause overlay waits under it).
+func open_settings() -> void:
+	if _settings != null:
+		return
+	var st := RunManager.state
+	if RunManager.run != null and st != RunManager.State.END and st != RunManager.State.IDLE:
+		RunManager.paused = true
+	var layer := CanvasLayer.new()
+	layer.layer = 7   # over Card Pick (5) and Pause (6)
+	add_child(layer)
+	_settings = load("res://scenes/ui/settings_screen.gd").new()
+	_settings.theme = theme
+	_settings.connect("closed", close_settings)
+	layer.add_child(_settings)
+
+
+## Closes the Settings layer.
+func close_settings() -> void:
+	if _settings == null:
+		return
+	_settings.get_parent().queue_free()
+	_settings = null
+
+
+## Pause → Quit: saves, stops the run and opens the menu, where Continue resumes from the start of the floor.
+func quit_to_menu() -> void:
+	var saved: Variant = RunManager.save_dict()
+	SaveManager.save_now()
+	_saved_run = null if saved == null else JSON.parse_string(JSON.stringify(saved, "", true, true))
+	RunManager.suspend()
+	show_menu()
+
+
+## Esc always opens Settings (and closes it again); it cannot be rebound. F12 opens the developer menu (debug builds).
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k != null and k.pressed and not k.echo and k.keycode == KEY_F12 and OS.is_debug_build():
+		toggle_dev_menu()
+		get_viewport().set_input_as_handled()
+		return
+	if k == null or not k.pressed or k.echo or k.keycode != KEY_ESCAPE:
+		return
+	if _settings != null:
+		close_settings()
+	else:
+		open_settings()
+	get_viewport().set_input_as_handled()
+
+
+## Developer menu (F12, debug builds only; GDD 12.5): opens or closes it; a test profile rebuilds the main menu.
+func toggle_dev_menu() -> void:
+	var cur := get_node_or_null("DevMenu")
+	if cur != null:
+		cur.queue_free()
+		return
+	var m: CanvasLayer = load("res://scenes/ui/dev_menu.gd").new()
+	m.name = "DevMenu"
+	m.connect("profile_changed", show_menu)
+	add_child(m)
+
+
+## After a run ends: the Prologue plays its cutscene, then the Node Tree; the gate boss opens the Rebirth screen (the
+## first time after the Act 1 ending); the F200 boss plays the finale (Crown, GDD 7.4); other runs show the Summary.
+func _on_run_ended(reason: StringName, _floor_num: int) -> void:
+	match reason:
+		&"prologue":
+			_play_cutscene([], "", "", Callable())
+		&"gate":
+			if Profile.rebirths == 0:
+				_play_cutscene(["story.act1_end.line1", "story.act1_end.line2"], "story.act1_end.title",
+					"ui.cutscene.act1", show_rebirth)
+			else:
+				show_rebirth()
+		&"crown":
+			_play_cutscene(["story.finale.line", "story.finale.relic"], "story.finale.title", "ui.cutscene.finale",
+				Callable())
+		&"f999":   # the Final Boss fell: Eternity Complete (GDD 8.1), then the Ascension screen
+			_play_cutscene(["story.eternity.line"], "story.eternity.title", "ui.cutscene.eternity", show_ascension)
+		_:
+			_set_screen(load("res://scenes/ui/summary.gd").new())
+
+
+## Plays a panel cutscene (empty keys = the Prologue's own), then `after` (Node Tree when not valid).
+func _play_cutscene(keys: Array, title_key: String, label_key: String, after: Callable) -> void:
+	var c: Control = load("res://scenes/ui/cutscene.gd").new()
+	if not keys.is_empty():
+		c.set("keys", keys)
+		c.set("title_key", title_key)
+		c.set("label_key", label_key)
+	_after_cutscene = after
+	_set_screen(c)
+
+
+## Opens the Eternal Ascension screen (Endless; from the Node Tree or after the F999 Final Boss).
+func show_ascension() -> void:
+	_set_screen(load("res://scenes/ui/ascension_screen.gd").new())
+
+
+## Opens the Rebirth screen (offer after the gate boss, or the Rebirth Tree from the Node Tree).
+func show_rebirth() -> void:
+	_set_screen(load("res://scenes/ui/rebirth_screen.gd").new())
+
+
+## A screen's "finished": a cutscene goes where it was told, every other screen to the Node Tree.
+func _on_screen_finished() -> void:
+	var next := _after_cutscene
+	_after_cutscene = Callable()
+	if next.is_valid():
+		next.call()
+	else:
+		show_nodes()
+
+
+## Opens the Node Tree.
+func show_nodes() -> void:
+	_set_screen(load("res://scenes/ui/node_tree_screen.gd").new())
+
+
+## Replaces the current screen.
+func _set_screen(c: Control) -> void:
+	if _screen != null:
+		_screen.queue_free()
+	_screen = c
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(c)
+	if c.has_signal("revive_pressed"):
+		c.connect("revive_pressed", revive)
+	if c.has_signal("profile_selected"):
+		c.connect("profile_selected", _select_profile)
+	if c.has_signal("settings_requested"):
+		c.connect("settings_requested", open_settings)
+	if c.has_signal("quit_requested"):
+		c.connect("quit_requested", quit_to_menu)
+	if c.has_signal("upgrade_pressed"):
+		c.connect("upgrade_pressed", show_nodes)
+	if c.has_signal("finished"):
+		c.connect("finished", _on_screen_finished)
+	if c.has_signal("rebirth_pressed"):
+		c.connect("rebirth_pressed", show_rebirth)
+	if c.has_signal("ascension_pressed"):
+		c.connect("ascension_pressed", show_ascension)
+
+
+## Developer screenshot: waits (optional "path:seconds"), saves the viewport as PNG and quits.
+func _shot_later(arg: String) -> void:
+	var parts := arg.split(":")
+	var secs := 6.0 if parts.size() < 2 else float(parts[1])
+	await get_tree().create_timer(secs).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(parts[0])
+	get_tree().quit()

@@ -1,0 +1,686 @@
+[
+ {
+  "idx": 1,
+  "act": 1,
+  "name": "Hearthwood Village",
+  "theme": "Village (Neutral)",
+  "element": "neutral",
+  "advantage": "naji",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Tusker Cub"
+   },
+   {
+    "role": "tank",
+    "name": "Mossback Brute"
+   },
+   {
+    "role": "back",
+    "name": "Pebble Gremlin"
+   },
+   {
+    "role": "swarm",
+    "name": "Timber Wolf"
+   },
+   {
+    "role": "boss",
+    "name": "Bramblefang Alpha"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 2,
+  "act": 1,
+  "name": "Brambledeep Wilds",
+  "theme": "Earth / Grass",
+  "element": "earth",
+  "advantage": "fire",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Thorn Lasher"
+   },
+   {
+    "role": "tank",
+    "name": "Granite Tortoise"
+   },
+   {
+    "role": "back",
+    "name": "Spore Pod"
+   },
+   {
+    "role": "swarm",
+    "name": "Briar Viper"
+   },
+   {
+    "role": "boss",
+    "name": "Ironbark Colossus"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "armor_stance"
+  ]
+ },
+ {
+  "idx": 3,
+  "act": 1,
+  "name": "Tidebreak Coast",
+  "theme": "Water",
+  "element": "water",
+  "advantage": "air",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Reef Ripper"
+   },
+   {
+    "role": "tank",
+    "name": "Coral Hulk"
+   },
+   {
+    "role": "back",
+    "name": "Brine Spitter"
+   },
+   {
+    "role": "swarm",
+    "name": "Skim Fin"
+   },
+   {
+    "role": "boss",
+    "name": "Tidebreaker Kraken"
+   }
+  ],
+  "boss_kit": [
+   "multi_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 4,
+  "act": 1,
+  "name": "Windspire Ridge",
+  "theme": "Air",
+  "element": "air",
+  "advantage": "earth",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Talon Harpy"
+   },
+   {
+    "role": "tank",
+    "name": "Cumulus Ram"
+   },
+   {
+    "role": "back",
+    "name": "Gale Hawk"
+   },
+   {
+    "role": "swarm",
+    "name": "Zephyr Wisp"
+   },
+   {
+    "role": "boss",
+    "name": "Tempest Roc"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 5,
+  "act": 1,
+  "name": "Cinderfall Caldera",
+  "theme": "Fire",
+  "element": "fire",
+  "advantage": "water",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Magma Jackal"
+   },
+   {
+    "role": "tank",
+    "name": "Basalt Shell"
+   },
+   {
+    "role": "back",
+    "name": "Cinder Salamander"
+   },
+   {
+    "role": "swarm",
+    "name": "Ember Beetle"
+   },
+   {
+    "role": "boss",
+    "name": "Vulcan Wyrm"
+   }
+  ],
+  "boss_kit": [
+   "breath_cone",
+   "projectile_volley",
+   "milestone_phase"
+  ]
+ },
+ {
+  "idx": 6,
+  "act": 1,
+  "name": "Elderbloom Canopy",
+  "theme": "Life",
+  "element": "life",
+  "advantage": "death",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Sap Mantis"
+   },
+   {
+    "role": "tank",
+    "name": "Heartwood Bull"
+   },
+   {
+    "role": "back",
+    "name": "Nectar Moth"
+   },
+   {
+    "role": "swarm",
+    "name": "Canopy Hopper"
+   },
+   {
+    "role": "boss",
+    "name": "Verdant Stag"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "regen"
+  ]
+ },
+ {
+  "idx": 7,
+  "act": 1,
+  "name": "Ashen Hollow",
+  "theme": "Death",
+  "element": "death",
+  "advantage": "life",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Marrow Ripper"
+   },
+   {
+    "role": "tank",
+    "name": "Ossuary Hulk"
+   },
+   {
+    "role": "back",
+    "name": "Wail Specter"
+   },
+   {
+    "role": "swarm",
+    "name": "Dusk Bat"
+   },
+   {
+    "role": "boss",
+    "name": "Dread Revenant"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 8,
+  "act": 1,
+  "name": "Sunspire Sanctum",
+  "theme": "Light",
+  "element": "light",
+  "advantage": "void",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Sunmane Lion"
+   },
+   {
+    "role": "tank",
+    "name": "Alabaster Rhino"
+   },
+   {
+    "role": "back",
+    "name": "Prism Owl"
+   },
+   {
+    "role": "swarm",
+    "name": "Halo Firefly"
+   },
+   {
+    "role": "boss",
+    "name": "Solar Griffin"
+   }
+  ],
+  "boss_kit": [
+   "armor_stance",
+   "wave_blast"
+  ]
+ },
+ {
+  "idx": 9,
+  "act": 1,
+  "name": "Nullveil Expanse",
+  "theme": "Void",
+  "element": "void",
+  "advantage": "light",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Rift Panther"
+   },
+   {
+    "role": "tank",
+    "name": "Nebula Crab"
+   },
+   {
+    "role": "back",
+    "name": "Star Beholder"
+   },
+   {
+    "role": "swarm",
+    "name": "Void Leech"
+   },
+   {
+    "role": "boss",
+    "name": "Astral Leviathan"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "laser_rain"
+  ]
+ },
+ {
+  "idx": 10,
+  "act": 1,
+  "name": "Shattered Hearthwood",
+  "theme": "Ruined Village (Neutral)",
+  "element": "neutral",
+  "advantage": "naji",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Blight Ravager"
+   },
+   {
+    "role": "tank",
+    "name": "Ash Juggernaut"
+   },
+   {
+    "role": "back",
+    "name": "Hex Crow"
+   },
+   {
+    "role": "swarm",
+    "name": "Cinder Wolf"
+   },
+   {
+    "role": "boss",
+    "name": "Ruinbringer Beast"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "projectile_volley",
+   "milestone_phase"
+  ]
+ },
+ {
+  "idx": 11,
+  "act": 2,
+  "name": "Ironwall Bastion",
+  "theme": "Border Fortress (Neutral)",
+  "element": "neutral",
+  "advantage": "naji",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Ironjaw Hound"
+   },
+   {
+    "role": "tank",
+    "name": "Siege Tusker"
+   },
+   {
+    "role": "back",
+    "name": "Sling Kobold"
+   },
+   {
+    "role": "swarm",
+    "name": "Barricade Rat"
+   },
+   {
+    "role": "boss",
+    "name": "Wallbreaker Direbear"
+   }
+  ],
+  "boss_kit": [
+   "multi_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 12,
+  "act": 2,
+  "name": "Stonebloom Keep",
+  "theme": "Earth / Grass",
+  "element": "earth",
+  "advantage": "fire",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Crag Creeper"
+   },
+   {
+    "role": "tank",
+    "name": "Keep Tortoise"
+   },
+   {
+    "role": "back",
+    "name": "Bramble Spitter"
+   },
+   {
+    "role": "swarm",
+    "name": "Cobble Scarab"
+   },
+   {
+    "role": "boss",
+    "name": "Bastion Treant"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "armor_stance"
+  ]
+ },
+ {
+  "idx": 13,
+  "act": 2,
+  "name": "Port Maris",
+  "theme": "Water",
+  "element": "water",
+  "advantage": "air",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Hull Ripper"
+   },
+   {
+    "role": "tank",
+    "name": "Anchor Troll"
+   },
+   {
+    "role": "back",
+    "name": "Barnacle Eel"
+   },
+   {
+    "role": "swarm",
+    "name": "Pier Piranha"
+   },
+   {
+    "role": "boss",
+    "name": "Dread Megalodon"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 14,
+  "act": 2,
+  "name": "Cloudcrest Spire",
+  "theme": "Air",
+  "element": "air",
+  "advantage": "earth",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Storm Wyvern"
+   },
+   {
+    "role": "tank",
+    "name": "Nimbus Ox"
+   },
+   {
+    "role": "back",
+    "name": "Thunder Shrike"
+   },
+   {
+    "role": "swarm",
+    "name": "Squall Mote"
+   },
+   {
+    "role": "boss",
+    "name": "Skyrend Chimera"
+   }
+  ],
+  "boss_kit": [
+   "multi_strike",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 15,
+  "act": 2,
+  "name": "Pyreforge Foundry",
+  "theme": "Fire",
+  "element": "fire",
+  "advantage": "water",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Slag Hound"
+   },
+   {
+    "role": "tank",
+    "name": "Crucible Brute"
+   },
+   {
+    "role": "back",
+    "name": "Furnace Drake"
+   },
+   {
+    "role": "swarm",
+    "name": "Spark Mite"
+   },
+   {
+    "role": "boss",
+    "name": "Molten Behemoth"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "laser_rain",
+   "milestone_phase"
+  ]
+ },
+ {
+  "idx": 16,
+  "act": 2,
+  "name": "Sylvanhold Haven",
+  "theme": "Life",
+  "element": "life",
+  "advantage": "death",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Blight Mantis"
+   },
+   {
+    "role": "tank",
+    "name": "Overgrown Mammoth"
+   },
+   {
+    "role": "back",
+    "name": "Rot Blossom"
+   },
+   {
+    "role": "swarm",
+    "name": "Thorn Hornet"
+   },
+   {
+    "role": "boss",
+    "name": "Bramble Sovereign"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "regen"
+  ]
+ },
+ {
+  "idx": 17,
+  "act": 2,
+  "name": "Gloomspire Ward",
+  "theme": "Death",
+  "element": "death",
+  "advantage": "life",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Crypt Stalker"
+   },
+   {
+    "role": "tank",
+    "name": "Gargoyle Fiend"
+   },
+   {
+    "role": "back",
+    "name": "Lantern Wraith"
+   },
+   {
+    "role": "swarm",
+    "name": "Shade Jackal"
+   },
+   {
+    "role": "boss",
+    "name": "Gloomfang Lord"
+   }
+  ],
+  "boss_kit": [
+   "wave_blast",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 18,
+  "act": 2,
+  "name": "Dawncrest Basilica",
+  "theme": "Light",
+  "element": "light",
+  "advantage": "void",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Glare Panther"
+   },
+   {
+    "role": "tank",
+    "name": "Basilica Golem"
+   },
+   {
+    "role": "back",
+    "name": "Sunbeam Moth"
+   },
+   {
+    "role": "swarm",
+    "name": "Prism Wasp"
+   },
+   {
+    "role": "boss",
+    "name": "Radiant Seraphim"
+   }
+  ],
+  "boss_kit": [
+   "armor_stance",
+   "projectile_volley"
+  ]
+ },
+ {
+  "idx": 19,
+  "act": 2,
+  "name": "Riftwatch Outpost",
+  "theme": "Void",
+  "element": "void",
+  "advantage": "light",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Warp Prowler"
+   },
+   {
+    "role": "tank",
+    "name": "Void Monolith"
+   },
+   {
+    "role": "back",
+    "name": "Singularity Eye"
+   },
+   {
+    "role": "swarm",
+    "name": "Rift Swarm"
+   },
+   {
+    "role": "boss",
+    "name": "Riftborn Devourer"
+   }
+  ],
+  "boss_kit": [
+   "heavy_strike",
+   "laser_rain"
+  ]
+ },
+ {
+  "idx": 20,
+  "act": 2,
+  "name": "Aurelia Capital",
+  "theme": "Capital (Neutral)",
+  "element": "neutral",
+  "advantage": "naji",
+  "monsters": [
+   {
+    "role": "front",
+    "name": "Royal Mane"
+   },
+   {
+    "role": "tank",
+    "name": "Crowned Mammoth"
+   },
+   {
+    "role": "back",
+    "name": "Imperial Phoenix"
+   },
+   {
+    "role": "swarm",
+    "name": "Aurelian Hound"
+   },
+   {
+    "role": "boss",
+    "name": "Grand Chancellor & Royal Beasts"
+   }
+  ],
+  "boss_kit": [
+   "summon_adds",
+   "projectile_volley",
+   "milestone_phase"
+  ]
+ }
+]

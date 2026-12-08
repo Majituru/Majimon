@@ -29,7 +29,7 @@
 
 ### 5.3. Birim, Evolve ve Fusion Fiyatları
 
-- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k` (her sınıf kendi `k` sayacını tutar, run başında 0).
+- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)` × Recruiter indirimi (her sınıf kendi `k` sayacını tutar, run başında 0). Ordu sınırı yoktur; `k²` terimi doğal frendir.
 - **Evolve ücreti:** o sınıfın sıradaki birim fiyatı × {{P:evolve_fee_units}} (§4.3).
 - **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
 
@@ -42,7 +42,7 @@ Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **ayn
 1. **Evolve önce:** Evolve Node'u açık ve stoğu `gerekli` sayıya ulaşmış her sınıf için, ücret karşılanıyorsa Evolve yapılır. Döngü başa döner.
 2. **En ucuz aday:** açık adaylar şunlardır:
    - Mouse Attack ve Hero Vitality.
-   - Her açık sınıf için birim (ordu limitine kadar).
+   - Her açık sınıf için birim (sınırsız).
    - Sahnedeki her sınıfın Gücü ve aktif Pasifi.
 
    En ucuz aday alınır. Yetmiyorsa döngü biter.
@@ -56,7 +56,7 @@ Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **ayn
   - **Cards** (`ui.auto.cards`): Auto-Pick Cards Node'u (§9.1).
   - Kilitli anahtar soluk ve kilit simgeli görünür; üstüne gelince onu açan Node'u söyler (`ui.auto.locked`). Bir otomasyon ilk kez alındığında anahtarı açık gelir.
 - **Fusion sekmesinin altı** (Act 2; Act 1'de Fusion sekmesi gizlidir ve Auto-Recruit henüz yoktur):
-  - **Fusion Reserve** (%0–50, `ui.fusion.reserve`): otomatik harcama MonCoin'in bu kadarını Fusion ücreti için ayırır.
+  - **Fusion Reserve** (%0–{{X:fusion_reserve_max_pct}}, `ui.fusion.reserve`): her MonCoin gelirinin bu payı Fusion için ayrılan bir birikime (kumbara) eklenir. Otomatik harcama yalnızca kalan MonCoin'i kullanır. Fusion ücreti önce kumbaradan ödenir. Kumbara MonCoin bakiyesini aşamaz; manuel alımlar kumbarayı yok sayar.
   - **Excluded Classes** (`ui.fusion.exclude`): otomatik harcama bu sınıfların birimlerini almaz ve onları Evolve etmez. Manuel alım serbesttir.
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
