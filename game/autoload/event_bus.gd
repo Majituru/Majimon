@@ -25,6 +25,8 @@ signal rebirth_done(rebirths: int)
 signal card_earned(pending: int)
 ## Hero health changed.
 signal hero_hp_changed(hp: float, max_hp: float)
+## Stamina changed (run clock, GDD 2.6).
+signal stamina_changed(stamina: float, max_stamina: float)
 ## A Normal Node level was bought or refunded.
 signal nodes_changed()
 ## A mouse strike landed (world position, radius) for the strike ring effect.

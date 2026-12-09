@@ -27,6 +27,11 @@ var _armor: Label
 var _shield: Control
 var _hp_fill: Panel
 var _hp_back: Panel
+var _st_text: Label
+var _st_drain: Label
+var _st_fill: Panel
+var _st_back: Panel
+var _st_warned := false              # the low-Stamina notice fired for this stretch
 var _select: Button
 var _badge: Label
 var _bounce := 0.0
@@ -49,9 +54,10 @@ func _ready() -> void:
 	_build_notice()
 	_build_hp_card()
 	_build_select_card()
-	_tip = HintBubble.make(Vector2(Visuals.FIELD_SIZE.x * 0.5 - 170, 236), 340)   # under the notice card
+	# hints sit in the empty strip above the bottom card, never over the enemy lane (GDD 12.4)
+	_tip = HintBubble.make(Vector2(16, 512), 340)
 	add_child(_tip)
-	_panel_tip = HintBubble.make(Vector2(Visuals.FIELD_SIZE.x - 16 - 260, 300), 260)
+	_panel_tip = HintBubble.make(Vector2(Visuals.FIELD_SIZE.x - 16 - 260, 512), 260)
 	add_child(_panel_tip)
 	EventBus.boss_killed.connect(func(_f: int, first: bool) -> void:
 		if first:
@@ -185,7 +191,7 @@ func _build_coins() -> void:
 
 ## Toast card for Boss Pass and Blitz guard notices.
 func _build_notice() -> void:
-	_notice = _card(Vector2(190, 150), Vector2(320, 64))
+	_notice = _card(Vector2(16, 96), Vector2(320, 56))   # just under the top cards, clear of the enemy lane
 	_notice.add_theme_stylebox_override("panel", UiTheme.card(16, Color("#1E3A47")))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
@@ -285,12 +291,32 @@ func _on_card_picked(id: String, auto: bool) -> void:
 	_auto_t = 2.0
 
 
-## Bottom HP card: heart, HP text, regen, armor and the HP bar.
+## Bottom card: Stamina row (run clock, GDD 2.6) and HP row (heart, HP text, regen, armor), each with its bar.
 func _build_hp_card() -> void:
-	var pc := _card(Vector2(16, 620), Vector2(868, 84))
+	var pc := _card(Vector2(16, 584), Vector2(868, 120))
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
+	v.add_theme_constant_override("separation", 6)
 	pc.add_child(v)
+	var sh := HBoxContainer.new()
+	sh.add_theme_constant_override("separation", 10)
+	v.add_child(sh)
+	var bolt := UiIcon.make("bolt", UiTheme.GOLD, 18)
+	bolt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sh.add_child(bolt)
+	_st_text = UiTheme.label("", 17, UiTheme.TEXT, "button")
+	sh.add_child(_st_text)
+	_st_drain = UiTheme.label("", 14, UiTheme.GOLD, "body_heavy")
+	_st_drain.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sh.add_child(_st_drain)
+	_st_back = Panel.new()
+	_st_back.custom_minimum_size = Vector2(0, 12)
+	_st_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_st_back.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.INSET, 6))
+	v.add_child(_st_back)
+	_st_fill = Panel.new()
+	_st_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_st_fill.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.GOLD, 6))
+	_st_back.add_child(_st_fill)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	v.add_child(h)
@@ -359,6 +385,7 @@ func _process(delta: float) -> void:
 	var f := clampf(run.hero_hp / maxf(1.0, run.max_hp), 0.0, 1.0)
 	_hp_fill.size = Vector2(_hp_back.size.x * f, _hp_back.size.y)
 	_hp_fill.visible = f > 0.02
+	_update_stamina(run)
 	_notice_t -= delta
 	_notice.visible = _notice_t > 0.0
 	var waiting := run.pending_cards()
@@ -374,12 +401,39 @@ func _process(delta: float) -> void:
 	_ftue(run, st)
 
 
+## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz and Boss fights), the bar,
+## and one warning when it drops under 25%.
+func _update_stamina(run: RunState) -> void:
+	_st_text.text = tr("ui.hud.stamina").format({"stamina": NumberFormat.fmt(ceilf(run.stamina)),
+		"max_stamina": NumberFormat.fmt(run.max_stamina)})
+	var draining := RunManager.stamina_draining()
+	_st_drain.text = tr("ui.hud.stamina_drain").format({"value": NumberFormat.fmt(RunManager.stamina_drain_per_s())}) \
+		if draining else tr("ui.hud.stamina_free")
+	_st_drain.add_theme_color_override("font_color", UiTheme.GOLD if draining else UiTheme.READY)
+	var f := clampf(run.stamina / maxf(1.0, run.max_stamina), 0.0, 1.0)
+	_st_fill.size = Vector2(_st_back.size.x * f, _st_back.size.y)
+	_st_fill.visible = f > 0.01
+	_st_fill.modulate = Color("#FF8A5C") if f < 0.25 else Color.WHITE
+	if f >= 0.25:
+		_st_warned = false
+	elif not _st_warned and RunManager.state != RunManager.State.END and run.time > 12.0:
+		_st_warned = true
+		_notify(tr("ui.hud.stamina_low"), true)
+
+
 ## FTUE hints that wait for a moment in play (GDD 12.4); each shows once per profile, one at a time.
 func _ftue(run: RunState, st: int) -> void:
-	if st == RunManager.State.PROLOGUE:
+	if st == RunManager.State.END or _tip.showing() or _panel_tip.showing():
+		return
+	if not Profile.hints_seen.has("click"):
 		_tip.show_once("click")
 		return
-	if st == RunManager.State.END or _tip.showing() or _panel_tip.showing():
+	if not Profile.hints_seen.has("stamina") and run.time > 9.0:
+		_tip.show_once("stamina")
+		return
+	if not Profile.hints_seen.has("stamina_region") and Formulas.region_number(run.floor_num) >= 2 \
+			and RunManager.zone == RunManager.Zone.NEW_GROUND:
+		_tip.show_once("stamina_region")
 		return
 	if RunManager.zone == RunManager.Zone.BLITZ and st == RunManager.State.BLITZ:
 		_tip.show_once("blitz")
@@ -407,7 +461,7 @@ func _blitz_to() -> int:
 
 ## Zone badge: BLITZ / CRUISE / New Ground, only once a Record Boss exists.
 func _update_zone() -> void:
-	var show := RunManager.run.record_boss > 0 and RunManager.state != RunManager.State.PROLOGUE
+	var show := RunManager.run.record_boss > 0
 	_zone.visible = show
 	if not show:
 		return

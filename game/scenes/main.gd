@@ -35,6 +35,7 @@ func _ready() -> void:
 		Profile.best_floor = 57
 		Profile.prologue_done = true
 		Profile.nodes = {"awakening": 1, "vitality_1": 2, "sharp_click_1": 3, "coin_gain_1": 1}
+		_dev_endurance(6)
 		Profile.boss_killed_cycle = [10, 20, 30, 40, 50]
 		Profile.nodecoin = 25000.0
 		Profile.mutatecoin = 2
@@ -50,6 +51,7 @@ func _ready() -> void:
 		for c: String in ["fire", "water", "light", "earth"]:
 			Profile.nodes["unlock_" + c] = 1
 			Profile.nodes["evolve_" + c] = 1
+		_dev_endurance(6)
 		Profile.fusion_collection.assign(["fire+water", "fire+light"])
 		Profile.fusion_favorites.assign(["fire+water"])
 		Profile.automation["exclude"] = ["earth"]
@@ -61,6 +63,7 @@ func _ready() -> void:
 		Profile.prologue_done = true
 		Profile.best_floor = 100
 		Profile.nodes = {"awakening": 1}
+		_dev_endurance(11)
 		Profile.boss_killed_cycle.assign(range(10, 101, 10))
 	for a: String in args:
 		if a.begins_with("--test-save="):   # developer: late-game test profile (GDD 12.5): r1, r5, crown
@@ -107,7 +110,14 @@ func _ready() -> void:
 		Profile.focus["fire"] = false  # show both volley modes
 	if OS.get_cmdline_user_args().has("--autoplay"):  # developer: start a run with auto strike
 		RunManager.force_auto_strike = not OS.get_cmdline_user_args().has("--nostrike")
+		if args.has("--skip-story"):  # developer: a fresh profile goes straight to its first run
+			Profile.prologue_done = true
 		revive()
+		if RunManager.run == null:   # the Prologue story is playing; the run starts after it
+			for a: String in OS.get_cmdline_user_args():
+				if a.begins_with("--shot="):
+					_shot_later(a.trim_prefix("--shot="))
+			return
 		if args.has("--dev-army"):
 			var r := RunManager.run
 			r.moncoin = 4000.0
@@ -129,6 +139,8 @@ func _ready() -> void:
 		for a: String in args:
 			if a.begins_with("--boss="):  # developer: straight to the boss of that floor
 				RunManager.dev_boss(int(a.get_slice("=", 1)))
+			if a.begins_with("--tab="):  # developer: open a right-panel tab (0 Upgrade, 1 MajiMon, 2 Fusion)
+				(_screen.get("panel") as Node).call_deferred("_select_tab", int(a.get_slice("=", 1)))
 			if a.begins_with("--cards="):  # developer: card rights waiting (F10, F20, ...)
 				for i in int(a.get_slice("=", 1)):
 					RunManager.run.card_floors.append((i + 1) * int(GameData.P["card_every_floors"]))
@@ -139,6 +151,12 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):  # developer: save a screenshot after a delay, then quit
 			_shot_later(a.trim_prefix("--shot="))
+
+
+## Developer profiles: the first n Endurance Nodes at full level, so the Stamina matches the profile's Record Boss.
+func _dev_endurance(n: int) -> void:
+	for i in range(1, n + 1):
+		Profile.nodes["endurance_%d" % i] = int(GameData.node_by_id["endurance_%d" % i]["max_lv"])
 
 
 ## True when the command line asks for a developer run (it must not touch the player's save).
@@ -158,7 +176,13 @@ func show_menu() -> void:
 
 
 ## Revive: starts a run from F1 and opens the Realm; a saved run continues from the start of its floor instead.
+## The very first Revive plays the Prologue story first, then the first monsters come (GDD 6.2).
 func revive() -> void:
+	if not Profile.prologue_done and not (_saved_run is Dictionary):
+		Profile.prologue_done = true
+		SaveManager.request_save()
+		_play_cutscene([], "", "", revive)
+		return
 	_set_screen(load("res://scenes/realm/realm.gd").new())
 	if _saved_run is Dictionary:
 		var saved: Dictionary = _saved_run
@@ -238,12 +262,10 @@ func toggle_dev_menu() -> void:
 	add_child(m)
 
 
-## After a run ends: the Prologue plays its cutscene, then the Node Tree; the gate boss opens the Rebirth screen (the
-## first time after the Act 1 ending); the F200 boss plays the finale (Crown, GDD 7.4); other runs show the Summary.
+## After a run ends: the gate boss opens the Rebirth screen (the first time after the Act 1 ending); the F200 boss
+## plays the finale (Crown, GDD 7.4); every other run (death, exhaustion, retreat) shows the Summary, then the Node Tree.
 func _on_run_ended(reason: StringName, _floor_num: int) -> void:
 	match reason:
-		&"prologue":
-			_play_cutscene([], "", "", Callable())
 		&"gate":
 			if Profile.rebirths == 0:
 				_play_cutscene(["story.act1_end.line1", "story.act1_end.line2"], "story.act1_end.title",

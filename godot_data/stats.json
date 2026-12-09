@@ -3,6 +3,10 @@
   "kind": "pct",
   "cap": null
  },
+ "mouse_dmg_add": {
+  "kind": "add",
+  "cap": null
+ },
  "majimon_dmg_pct": {
   "kind": "pct",
   "cap": null
@@ -48,6 +52,22 @@
   "cap": null
  },
  "hero_hp_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "hero_hp_add": {
+  "kind": "add",
+  "cap": null
+ },
+ "stamina_add": {
+  "kind": "add",
+  "cap": null
+ },
+ "stamina_pct": {
+  "kind": "pct",
+  "cap": null
+ },
+ "stamina_drain_pct": {
   "kind": "pct",
   "cap": null
  },

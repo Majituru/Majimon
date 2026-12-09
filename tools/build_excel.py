@@ -121,6 +121,11 @@ def roundp(x):
     return "IF({x}<100,MAX(1,ROUND({x},0)),ROUND({x},1-INT(LOG10({x}))))".format(x=x)
 
 
+def roundc(x):
+    """sim.round_coin'in Excel karşılığı: p_coin_round_below altında en yakın tam sayı (en az 1), üstünde değişmez."""
+    return "IF({x}<p_coin_round_below,MAX(1,FLOOR({x}+0.5,1)),{x})".format(x=x)
+
+
 def fx_str(v):
     if v is None:
         return ""
@@ -163,10 +168,11 @@ SHEETS_DOC = [
     ("Kat_Tablosu", "F1–F200 ve Endless örnek katları: düşman HP/hasar, Boss HP, taban ve oyuncu (Rebirth çarpanlı) düşümleri, Stipend, Fusion ücreti."),
     ("Upgrade", "Realm Upgrade satırları, seviye fiyatları ve M(L)/V(L)/P(L) güç eğrileri."),
     ("Birimler", "Majimon birim fiyatı (sınıf başına k. birim) ve kümülatif maliyet."),
+    ("Stamina", "Stamina (run saati): bölge başına saniyelik tüketim, element avantajı ve Rebirth başına taban Max Stamina."),
     ("Siniflar", "9 sınıfın temel/evolved statları, temel DPS ve 8 pasif."),
     ("Fusion", "28 Fusion tarifi; malzeme Evolved adları formülle bulunur."),
-    ("Nodelar", "79 Node: dal, konum, efekt, açıklama ve toplam fiyat."),
-    ("Node_Seviyeleri", "Her Node seviyesinin fiyatı: hedef kat → dayanak enterpolasyonu → yuvarlama → seviye içi ≥×1.10 kuralı."),
+    ("Nodelar", "92 Node: dal, konum, efekt, açıklama ve toplam fiyat."),
+    ("Node_Seviyeleri", "Her Node seviyesinin fiyatı: hedef kat → dayanak enterpolasyonu → yuvarlama → seviye içi ≥×1.10 ve en az +1 kuralı."),
     ("Rebirth", "Rebirth kapıları ve çarpanları, 16 RC Node + Crown + Eternal Power."),
     ("Kartlar", "Nadirlik ağırlıkları (Card Luck/Mythic Awakening girdili) ve 42 kart."),
     ("Bolgeler", "20 bölge, canavarlar, Boss yetenek setleri ve yetenek şablonları."),
@@ -455,7 +461,7 @@ ws.cell(row=r + 2, column=1, value="Blitz son katı = max(0, Rekor Boss − blit
 # 6) Upgrade
 # ===========================================================================
 ws = sheet("Upgrade", [8, 14, 14, 14, 14, 14, 12, 12, 12, 12])
-title(ws, "Realm Upgrade (MonCoin)", "fiyat(L) = taban × p_upgrade_cost_growth^L (L = mevcut seviye). Güç: M(L) = (1+0.10L)·2^(L/10).")
+title(ws, "Realm Upgrade (MonCoin)", "fiyat(L) = round_coin(taban × p_upgrade_cost_growth^L) (L = mevcut seviye; p_coin_round_below altında tam sayı). Güç: M(L) = (1+0.10L)·2^(L/10). Yumuşak tavan: tavanın üstündeki n. seviyenin fiyatı ayrıca × p_upgrade_overcap_growth^n (alım durmaz, pahalanır).")
 hdr(ws, 4, ["", "Satır (id)", "Ad", "Taban fiyat", "Tür"])
 r = 4
 UPG = {}
@@ -475,7 +481,7 @@ for L in range(0, 251):
     put(ws, r, 1, L, "in")
     put(ws, r, 2, "=p_upgrade_cost_growth^A%d" % r, "calc", FMT_BIG)
     for j, k in enumerate(["mouse_attack", "hero_vitality", "class_power", "passive"], start=3):
-        put(ws, r, j, "=%s*B%d" % (UPG[k], r), "calc", FMT_BIG)
+        put(ws, r, j, "=" + roundc("%s*B%d" % (UPG[k], r)), "calc", FMT_BIG)
     put(ws, r, 7, "=(1+p_upg_dmg_linear*A%d)*p_upg_dmg_step^(A%d/10)" % (r, r), "calc", FMT_BIG)
     put(ws, r, 8, "=(1+p_upg_hp_linear*A%d)*p_upg_hp_step^(A%d/10)" % (r, r), "calc", FMT_BIG)
     put(ws, r, 9, "=1+p_upg_passive_linear*A%d" % r, "calc", FMT_RATIO)
@@ -487,15 +493,37 @@ ws.freeze_panes = ws.cell(row=HR + 1, column=2)
 # 7) Birimler
 # ===========================================================================
 ws = sheet("Birimler", [10, 16, 18, 16])
-title(ws, "Majimon Birim Fiyatı", "k. birim (0'dan) = p_unit_cost_base × p_unit_cost_growth^k. Evolve ücreti = sıradaki birim fiyatı × p_evolve_fee_units.")
+title(ws, "Majimon Birim Fiyatı", "k. birim (0'dan) = round_coin(p_unit_cost_base × p_unit_cost_growth^k × p_unit_cost_accel^(k²)). Evolve ücreti = round_coin(ham fiyat × p_evolve_fee_units).")
 hdr(ws, 4, ["k (sahip olunan)", "Sıradaki birim fiyatı", "Kümülatif (k+1 birim)", "Evolve ücreti (bu noktada)"])
 r = 4
 for k in range(0, 61):
     r += 1
     put(ws, r, 1, k, "in")
-    put(ws, r, 2, "=p_unit_cost_base*p_unit_cost_growth^A%d" % r, "calc", FMT_BIG)
+    raw = "p_unit_cost_base*p_unit_cost_growth^A%d*p_unit_cost_accel^(A%d*A%d)" % (r, r, r)
+    put(ws, r, 2, "=" + roundc(raw), "calc", FMT_BIG)
     put(ws, r, 3, "=B%d" % r if k == 0 else "=C%d+B%d" % (r - 1, r), "calc", FMT_BIG)
-    put(ws, r, 4, "=B%d*p_evolve_fee_units" % r, "calc", FMT_BIG)
+    put(ws, r, 4, "=" + roundc(raw + "*p_evolve_fee_units"), "calc", FMT_BIG)
+ws.freeze_panes = "A5"
+
+# ===========================================================================
+# 7b) Stamina
+# ===========================================================================
+ws = sheet("Stamina", [10, 14, 16, 18, 4, 12, 20, 22])
+title(ws, "Stamina (run saati)", "Max Stamina = round((p_stamina_base + düz eklemeler) × yüzde çarpanı × p_stamina_step_mult^basamak). Basamak: Rekor Boss F100 ve üstüyse (Rekor Boss − p_stamina_step_from_boss)/10 + 1, en çok p_stamina_step_max (Act 1'de 0). "
+      "Tüketim dalgada, dalga arasında ve kat geçişinde işler; Blitz katlarında ve Boss savaşında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurur.")
+hdr(ws, 4, ["Bölge", "Katlar", "Tüketim (/sn)", "Element avantajı", "", "Basamak (Rekor Boss)", "Taban Max Stamina", "Node'suz süre, bölge 1 (sn)"])
+r = 4
+for g in range(1, 21):
+    r += 1
+    put(ws, r, 1, g, "in")
+    put(ws, r, 2, "F%d–F%d" % ((g - 1) * 10 + 1, g * 10))
+    put(ws, r, 3, "=IF(A{0}=1,p_stamina_drain_base,p_stamina_drain_r2*p_stamina_drain_growth^(A{0}-2))".format(r), "calc", FMT_BIG)
+    put(ws, r, 4, "=p_region_advantage_bonus+p_region_advantage_step*INT((A%d-1)/p_region_advantage_tier)" % r, "calc", "0%")
+    if g <= 11:
+        put(ws, r, 6, g - 1, "in")
+        put(ws, r, 7, "=MAX(1,FLOOR(p_stamina_base*p_stamina_step_mult^F%d+0.5,1))" % r, "calc", FMT_BIG)
+        put(ws, r, 8, "=G%d/p_stamina_drain_base" % r, "calc", FMT_BIG)
+put(ws, r + 2, 1, "Endless katları F191–200 bölgesinin tüketimini kullanır. Node tüketim çarpanı en az p_stamina_drain_min_mult olabilir.", "note")
 ws.freeze_panes = "A5"
 
 # ===========================================================================
@@ -561,7 +589,7 @@ ws.freeze_panes = "A5"
 # ===========================================================================
 wsN = sheet("Nodelar", [18, 24, 9, 6, 18, 7, 7, 6, 7, 6, 6, 7, 7, 8, 40, 16, 14, 14, 60, 60])
 wsL = sheet("Node_Seviyeleri", [18, 8, 7, 12, 10, 14, 14, 14, 14, 10])
-title(wsN, "Node Ağacı (79 Node)", "effects: aynı Node'un seviyeleri TOPLANIR, farklı Node'lar ÇARPILIR. Izgara: 1 birim = 96 px önerilir.")
+title(wsN, "Node Ağacı (92 Node)", "effects: aynı Node'un seviyeleri TOPLANIR, farklı Node'lar ÇARPILIR. Izgara: 1 birim = 96 px önerilir.")
 title(wsL, "Node Seviye Fiyatları",
       "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Her seviye ≥ önceki × p_node_level_min_ratio.")
 hdr(wsN, 4, ["id", "Ad", "Dal", "Tier", "Üst Node", "Maks. sv", "Para", "r", "tf (L1)", "d", "l", "Izgara x", "Izgara y",
@@ -615,7 +643,8 @@ for n in C.NODES:
                 put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
             else:
                 prev = "H%d*p_node_level_min_ratio" % (rL - 1)
-                put(wsL, rL, 8, "=IF(G%d<%s,%s,G%d)" % (rL, prev, roundp(prev), rL), "calc", FMT_INT)
+                put(wsL, rL, 8, "=IF(G%d<MAX(%s,H%d+1),MAX(%s,H%d+1),G%d)" % (rL, prev, rL - 1, roundp(prev), rL - 1, rL),
+                    "calc", FMT_INT)
         put(wsL, rL, 9, n["costs"][L - 1], "note", FMT_INT)
         put(wsL, rL, 10, '=IF(ABS(H%d-I%d)<=1E-9*MAX(1,ABS(I%d)),"✔","✘")' % (rL, rL, rL), "calc")
     last_row = rL
@@ -750,16 +779,18 @@ ws.freeze_panes = "A8"
 # ===========================================================================
 # 13) Simulasyon
 # ===========================================================================
-ws = sheet("Simulasyon", [16, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11])
+ws = sheet("Simulasyon", [16] + [11] * 17)
 title(ws, "Simülasyon Sonuçları (tools/sim_report.py, varsayılan parametreler, 6 tohum)",
       "Bu sayfadaki ham değerler simülasyon çıktısıdır (veri). Min/ort./maks. satırları formüldür. Gerçek oyuncu tahmini: süreler ×1.3–1.5.")
 sub(ws, 4, "A) Tohum başına özet")
 cols = [("act1_h", "Act 1 (sa)", FMT_H), ("f200_h", "F200 (sa)", FMT_H), ("runs", "Run (F200'e)", "0"),
         ("zero_node_pct", "Node'suz ölüm %", "0.0"), ("run_len_min_median", "Run süresi medyan (dk)", "0.0"),
         ("floors_per_run_median", "Run başına kat (medyan)", "0"), ("normal_boss_runs_mean", "Normal Boss run (ort.)", "0.00"),
-        ("normal_boss_runs_max", "Normal Boss run (maks.)", "0"), ("normal_boss_over3", "3 run'ı aşan Boss", "0"),
+        ("normal_boss_runs_max", "Normal Boss run (maks.)", "0"), ("act1_normal_boss_runs_mean", "Act 1 normal Boss run (ort.)", "0.00"),
+        ("first_run_s", "İlk run (sn)", "0"), ("first_boss_min", "İlk Boss (dk)", "0.0"), ("exhausted_pct", "Stamina ile biten run %", "0.0"),
         ("ms_max", "Milestone run (maks.)", "0"), ("ms_mean", "Milestone run (ort.)", "0.00"),
-        ("reclimb_min_median", "Tırmanış medyan (dk)", "0.0")]
+        ("reclimb_min_median", "Tırmanış medyan (dk)", "0.0"), ("run_len_min_max", "En uzun run (dk)", "0.0"),
+        ("idle_max_s", "En uzun alımsız süre (sn)", "0")]
 hdr(ws, 5, ["Tohum"] + [c_[1] for c_ in cols])
 r = 5
 for seed, s in SIM["per_seed"].items():
@@ -880,20 +911,28 @@ checks = [
      "Sim oyuncusu; gerçek oyuncu ≈ ×1.3–1.5"),
     ("F200 (Crown) süresi, ort. (sa)", T["f200_hours"][0], T["f200_hours"][1], "=Simulasyon!%s%d" % (SIMCOL["f200_h"], mean), FMT_H,
      "Sim oyuncusu; gerçek oyuncu ≈ ×1.3–1.5"),
-    ("Node alamadan biten ölüm %, en kötü tohum", 0, 10, "=Simulasyon!%s%d" % (SIMCOL["zero_node_pct"], mx), "0.0",
-     "Kullanıcı kuralı: neredeyse her ölümde 1–2 Node"),
-    ("Normal Boss başına run, en kötü", 1, 3, "=Simulasyon!%s%d" % (SIMCOL["normal_boss_runs_max"], mx), "0",
-     "Kullanıcı kuralı: 3–4 run farm gerektiren Boss olmayacak"),
-    ("3 run'ı aşan normal Boss sayısı", 0, 0, "=Simulasyon!%s%d" % (SIMCOL["normal_boss_over3"], mx), "0", ""),
-    ("Normal Boss run (ham veri maks.)", 1, 3, '=_xlfn.MAXIFS(sim_br_runs,sim_br_type,"Normal")', "0", "Simulasyon C) tablosundan"),
+    ("Node alamadan biten run %, en kötü tohum", 0, 10, "=Simulasyon!%s%d" % (SIMCOL["zero_node_pct"], mx), "0.0",
+     "Kullanıcı kuralı: neredeyse her run sonunda en az 1 Node (alınacak Node varken)"),
+    ("İlk run süresi (sn)", T["first_run_seconds"][0], T["first_run_seconds"][1], "=Simulasyon!%s%d" % (SIMCOL["first_run_s"], mean), "0",
+     "Kullanıcı kararı: ilk run Stamina ile ~20 sn'de biter"),
+    ("İlk Boss (F10) kesimi, ort. (dk)", T["first_boss_minutes"][0], T["first_boss_minutes"][1],
+     "=Simulasyon!%s%d" % (SIMCOL["first_boss_min"], mean), FMT_H, "Denge v3: oyun başı zorlar"),
+    ("Normal Boss başına run, en kötü", T["runs_per_normal_boss"][0], T["runs_per_normal_boss"][1],
+     "=Simulasyon!%s%d" % (SIMCOL["normal_boss_runs_max"], mx), "0", "Denge v3: Stamina dalı ve build gerektirir"),
+    ("Normal Boss run (ham veri maks.)", T["runs_per_normal_boss"][0], T["runs_per_normal_boss"][1],
+     '=_xlfn.MAXIFS(sim_br_runs,sim_br_type,"Normal")', "0", "Simulasyon C) tablosundan"),
     ("Milestone Boss başına run, en kötü", 1, T["runs_per_milestone_boss"][1], "=Simulasyon!%s%d" % (SIMCOL["ms_max"], mx), "0",
      "Kullanıcı izni: her 50 katta bir Boss biraz daha zor olabilir"),
+    ("Run içinde en uzun alımsız süre (sn), en kötü tohum", 0, T["idle_seconds_max"], "=Simulasyon!%s%d" % (SIMCOL["idle_max_s"], mx), "0",
+     "Kullanıcı kuralı: oyuncu 2–3 dk boyunca hiçbir şey satın almadan kalmamalı (yumuşak Upgrade tavanı)"),
+    ("En uzun run (dk), en kötü tohum", 0, T["run_minutes_max"], "=Simulasyon!%s%d" % (SIMCOL["run_len_min_max"], mx), "0.0",
+     "Stamina her bölgede run saatidir (Rekor Boss basamağı)"),
     ("Endless: Crown → F999 (sa)", T["endless_hours"][0], T["endless_hours"][1], "=" + END_H, FMT_H, ""),
     ("Endless: F999 Final Boss kesildi (1 = evet)", 1, 1, "=" + END_F, "0", ""),
     ("Momentum Climb: Rekor Boss'a yeniden tırmanış, medyan (dk), en kötü tohum", T["reclimb_minutes"][0], T["reclimb_minutes"][1],
      "=Simulasyon!%s%d" % (SIMCOL["reclimb_min_median"], mx), FMT_H,
      "Kullanıcı kuralı: her run F1'den; geçilmiş katlar hızlı ve zorlanmadan geçilir (GDD §2.4)"),
-    ("Node sayısı", 79, 79, "=COUNTA(Nodelar!$A$%d:$A$%d)" % (N0, N1), "0", ""),
+    ("Node sayısı", 92, 92, "=COUNTA(Nodelar!$A$%d:$A$%d)" % (N0, N1), "0", ""),
     ("Node fiyatı content.py ile farklı olan seviye", 0, 0, '=COUNTIF(Node_Seviyeleri!$J$%d:$J$%d,"✘")' % (NL0, NL1), "0",
      "Yalnızca varsayılan parametrelerde 0 olmalı"),
     ("RC ağacı toplam bedeli", 25, 25, "=" + RC_TOTAL, "0", "16 RC Node"),
@@ -954,7 +993,7 @@ for _k, _en, _cat in GS:
 ws.freeze_panes = "A%d" % GS0
 
 # sayfa sirasi
-order = ["Okuma", "Akis_Kontrol", "Parametreler", "Kat_Tablosu", "Dusmanlar", "Upgrade", "Birimler", "Siniflar", "Fusion",
+order = ["Okuma", "Akis_Kontrol", "Parametreler", "Kat_Tablosu", "Dusmanlar", "Upgrade", "Birimler", "Stamina", "Siniflar", "Fusion",
          "Nodelar", "Node_Seviyeleri", "Rebirth", "Kartlar", "Bolgeler", "Simulasyon", "Oyun_Metinleri"]
 wb._sheets = [wb[n] for n in order]
 wb.calculation.fullCalcOnLoad = True

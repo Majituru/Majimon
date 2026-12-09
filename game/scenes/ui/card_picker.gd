@@ -7,6 +7,13 @@ signal closed
 
 const CARD_GAP := 28.0
 const ART_H := 168.0
+## Card pictures (res://art/cards/<id>.png): frame, art and rarity word are in the picture; the name and the
+## description are written by the game into its two empty boxes, given here as fractions of the picture.
+const PIC_H := 384.0
+const PIC_H_WIDE := 364.0
+const PIC_BOXES := {"rarity": [0.3, 0.06, 0.4, 0.05], "name": [0.15, 0.5, 0.7, 0.1], "desc": [0.12, 0.66, 0.76, 0.21]}
+const PIC_DESC_SIZES := [14, 13, 12, 11]
+const PIC_FOOT_H := 36.0
 
 var _cards: HBoxContainer
 var _sub: Label
@@ -30,7 +37,7 @@ func _ready() -> void:
 	col.position = Vector2(64, 36)
 	col.size = Vector2(1280 - 128, 720 - 68)
 	col.alignment = BoxContainer.ALIGNMENT_BEGIN
-	col.add_theme_constant_override("separation", 26)
+	col.add_theme_constant_override("separation", 20)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(col)
 	var head := VBoxContainer.new()
@@ -50,7 +57,7 @@ func _ready() -> void:
 	_cards.alignment = BoxContainer.ALIGNMENT_CENTER
 	_cards.add_theme_constant_override("separation", int(CARD_GAP))
 	_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cards.custom_minimum_size = Vector2(0, 380)
+	_cards.custom_minimum_size = Vector2(0, PIC_H + PIC_FOOT_H)
 	col.add_child(_cards)
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -130,14 +137,122 @@ func _show() -> void:
 		_cards.add_child(UiTheme.label(tr("ui.card.empty"), 20, UiTheme.TEXT_DIM, "body_heavy"))
 	var w := 314.0 if _offer.size() <= 3 else 266.0
 	for i in _offer.size():
-		_cards.add_child(_card(_offer[i], i, w))
+		if Visuals.texture("cards", _offer[i]) != null:
+			_cards.add_child(_picture_card(_offer[i], i, PIC_H if _offer.size() <= 3 else PIC_H_WIDE))
+		else:
+			_cards.add_child(_card(_offer[i], i, w))
 	var rr := int(StatSystem.add("card_rerolls"))
 	_reroll.visible = rr > 0
 	_reroll.text = tr("ui.card.reroll").format({"count": run.rerolls_left})
 	_reroll.disabled = run.rerolls_left <= 0 or run.double_left
 
 
-## One card button: rarity art with pill, name, description, stack text, key hint and stack bar.
+## One card button made of its picture: the name and the description are written into the picture's boxes; the class
+## requirement, stack text, key hint and stack bar sit under it.
+func _picture_card(id: String, idx: int, h: float) -> Button:
+	var run := RunManager.run
+	var c: Dictionary = GameData.card_by_id[id]
+	var tex := Visuals.texture("cards", id)
+	var w := roundf(h * tex.get_width() / tex.get_height())
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(w, h + PIC_FOOT_H)
+	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	b.focus_mode = Control.FOCUS_NONE
+	for st_name: String in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(st_name, StyleBoxEmpty.new())
+	b.pressed.connect(func() -> void: _pick(id))
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_SCALE
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	pic.size = Vector2(w, h)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(pic)
+	b.mouse_entered.connect(func() -> void:
+		pic.position.y = -8.0
+		pic.modulate = Color(1.14, 1.14, 1.14))
+	b.mouse_exited.connect(func() -> void:
+		pic.position.y = 0.0
+		pic.modulate = Color.WHITE)
+	var rar := str(c["rarity"])
+	var rarity_l := _centered(UiTheme.label(tr("rarity.%s.name" % rar).to_upper(), 11, Color("#F6E7BE"), "title"))
+	rarity_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_place(rarity_l, _pic_box(id, "rarity", 0.0), w, h)
+	pic.add_child(rarity_l)
+	var name_l := _centered(UiTheme.label(tr("card.%s.name" % id), 20 if h >= PIC_H else 18, Color("#FFF3D6"), "title"))
+	name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_l.clip_text = true
+	name_l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	name_l.add_theme_constant_override("outline_size", 4)
+	_place(name_l, _pic_box(id, "name", 0.07), w, h)
+	pic.add_child(name_l)
+	var desc_box := _pic_box(id, "desc", 0.04)
+	var desc_text := tr("card.%s.desc" % id)
+	var desc_size: int = PIC_DESC_SIZES[-1]
+	for fs: int in PIC_DESC_SIZES:   # the largest size whose wrapped text fits the box
+		var need := UiTheme.font("body_heavy").get_multiline_string_size(desc_text, HORIZONTAL_ALIGNMENT_CENTER,
+			desc_box.size.x * w, fs).y
+		if need <= desc_box.size.y * h:
+			desc_size = fs
+			break
+	var desc := _centered(UiTheme.label(desc_text, desc_size, Color("#DCE5FA"), "body_heavy"))
+	desc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.clip_text = true
+	_place(desc, desc_box, w, h)
+	pic.add_child(desc)
+	var have := int(run.cards.get(id, 0))
+	var mx := int(c["max_stack"])
+	var foot := VBoxContainer.new()
+	foot.position = Vector2(w * 0.08, h + 4)
+	foot.size = Vector2(w * 0.84, PIC_FOOT_H - 4)
+	foot.add_theme_constant_override("separation", 3)
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(foot)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_child(row)
+	var stack_text := tr("ui.card.max_stack").format({"stack": have, "max": mx})
+	var classes := _req_classes(c)
+	if not classes.is_empty():
+		var cn: Array[String] = []
+		for cid in classes:
+			cn.append(tr("class.%s.base" % cid))
+		stack_text += " · " + " + ".join(cn)
+	var st := UiTheme.label(stack_text, 13, UiTheme.TEXT_DIM, "body_heavy")
+	st.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	st.clip_text = true
+	row.add_child(st)
+	row.add_child(UiTheme.label(tr("ui.card.key").format({"n": idx + 1}), 13, UiTheme.TEXT_DIM, "body_heavy"))
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 4)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_child(bar)
+	for i in mx:
+		var seg := Panel.new()
+		seg.custom_minimum_size = Vector2(0, 7)
+		seg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		seg.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PROGRESS if i < have else UiTheme.INSET, 4))
+		bar.add_child(seg)
+	return b
+
+
+## A text box of a card picture as fractions of it, shrunk by pad on each side (from layout.json, else PIC_BOXES).
+func _pic_box(id: String, part: String, pad: float) -> Rect2:
+	var v: Array = Visuals.card_layout(id).get(part, PIC_BOXES[part])
+	var r := Rect2(float(v[0]), float(v[1]), float(v[2]), float(v[3]))
+	return r.grow_individual(-r.size.x * pad, -r.size.y * pad * 0.5, -r.size.x * pad, -r.size.y * pad * 0.5)
+
+
+## Puts a label on a card picture of size w x h at a fractional box.
+func _place(l: Label, box: Rect2, w: float, h: float) -> void:
+	l.position = Vector2(box.position.x * w, box.position.y * h)
+	l.size = Vector2(box.size.x * w, box.size.y * h)
+
+
+## One card button without a picture: rarity art with pill, name, description, stack text, key hint and stack bar.
 func _card(id: String, idx: int, w: float) -> Button:
 	var run := RunManager.run
 	var c: Dictionary = GameData.card_by_id[id]

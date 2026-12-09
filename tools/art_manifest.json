@@ -1,0 +1,3886 @@
+{
+ "base_air": {
+  "face": "right",
+  "group": "1_core",
+  "job": "fd0df6a6-4e49-4413-8176-d7942e2be82e",
+  "kind": "sprite",
+  "out": "majimon/air.png",
+  "raw": "tools/art_raw/base_air.png",
+  "raw_size": [
+   160,
+   152
+  ],
+  "size": [
+   146,
+   135
+  ],
+  "src": "Temel Majimon/Aajimon.png",
+  "upload": "upload:e14a675e-5d58-4276-97d4-ad37c875488c"
+ },
+ "base_death": {
+  "face": "right",
+  "group": "1_core",
+  "job": "efe66c2c-27a5-4b65-800a-d790663dd239",
+  "kind": "sprite",
+  "out": "majimon/death.png",
+  "raw": "tools/art_raw/base_death.png",
+  "raw_size": [
+   124,
+   125
+  ],
+  "size": [
+   102,
+   116
+  ],
+  "src": "Temel Majimon/Dajimon.png",
+  "upload": "upload:b1971aa5-2fd7-482c-a70b-aab029f5357a"
+ },
+ "base_earth": {
+  "face": "right",
+  "group": "1_core",
+  "job": "2ddbdcc4-d969-4fff-b6d8-4eb63551ca0a",
+  "kind": "sprite",
+  "out": "majimon/earth.png",
+  "raw": "tools/art_raw/base_earth.png",
+  "raw_size": [
+   102,
+   102
+  ],
+  "size": [
+   89,
+   86
+  ],
+  "src": "Temel Majimon/Eajimon.png",
+  "upload": "upload:3dd16463-33b7-4dde-b07d-3d50b75020a2"
+ },
+ "base_fire": {
+  "face": "right",
+  "group": "1_core",
+  "job": "0d92bf96-8181-471b-92ab-0a7e285b278c",
+  "kind": "sprite",
+  "out": "majimon/fire.png",
+  "raw": "tools/art_raw/base_fire.png",
+  "raw_size": [
+   114,
+   113
+  ],
+  "size": [
+   91,
+   102
+  ],
+  "src": "Temel Majimon/Fajimon.png"
+ },
+ "base_life": {
+  "face": "right",
+  "group": "1_core",
+  "job": "95a88251-43d8-4dc5-bba6-c3b3374a0d6b",
+  "kind": "sprite",
+  "out": "majimon/life.png",
+  "raw": "tools/art_raw/base_life.png",
+  "raw_size": [
+   308,
+   314
+  ],
+  "size": [
+   250,
+   292
+  ],
+  "src": "Temel Majimon/Liajimon.png",
+  "upload": "upload:3d38956a-8804-4986-beed-93d6999666ca"
+ },
+ "base_light": {
+  "face": "right",
+  "group": "1_core",
+  "job": "9e29597b-61b8-4972-adf8-cc8a7c353202",
+  "kind": "sprite",
+  "out": "majimon/light.png",
+  "raw": "tools/art_raw/base_light.png",
+  "raw_size": [
+   311,
+   310
+  ],
+  "size": [
+   171,
+   289
+  ],
+  "src": "Temel Majimon/Lajimon.png",
+  "upload": "upload:88fdfb66-e9d1-4137-bf9c-5bcc9551e57d"
+ },
+ "base_naji": {
+  "face": "right",
+  "group": "1_core",
+  "job": "eb38700a-99c6-4226-9c23-02ec05b7fac8",
+  "kind": "sprite",
+  "out": "majimon/naji.png",
+  "raw": "tools/art_raw/base_naji.png",
+  "raw_size": [
+   133,
+   134
+  ],
+  "size": [
+   122,
+   128
+  ],
+  "src": "Temel Majimon/Najimon.png",
+  "upload": "upload:ae833568-a9f1-4f77-8ba0-9c6ab89859b3"
+ },
+ "base_void": {
+  "face": "right",
+  "group": "1_core",
+  "job": "b9c5a226-d99f-42c9-a4ba-3eaa9eabeb1e",
+  "kind": "sprite",
+  "out": "majimon/void.png",
+  "raw": "tools/art_raw/base_void.png",
+  "raw_size": [
+   112,
+   118
+  ],
+  "size": [
+   77,
+   104
+  ],
+  "src": "Temel Majimon/Vajimon.png",
+  "upload": "upload:00077928-f03c-431c-83fc-238b3239c40a"
+ },
+ "base_water": {
+  "face": "right",
+  "group": "1_core",
+  "job": "b80c5319-de4e-4e6e-bd3b-8ac79e88223a",
+  "kind": "sprite",
+  "out": "majimon/water.png",
+  "raw": "tools/art_raw/base_water.png",
+  "raw_size": [
+   253,
+   256
+  ],
+  "size": [
+   232,
+   205
+  ],
+  "src": "Temel Majimon/Wajimon.png",
+  "upload": "upload:6a30626e-66a2-483a-a156-50138abe8925"
+ },
+ "card_abyssal_fracture": {
+  "face": "",
+  "group": "4_cards",
+  "job": "73c2b13e-4126-4b0d-b2ad-5dbe977c115a",
+  "kind": "card",
+  "out": "cards/abyssal_fracture.png",
+  "raw": "tools/art_raw/card_abyssal_fracture.png",
+  "raw_size": [
+   274,
+   368
+  ],
+  "size": [
+   684,
+   963
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/30_Abyssal_Fracture.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b95d03d2-3ad9-4bc0-893d-4e691f8a722a"
+ },
+ "card_arcane_tempo": {
+  "face": "",
+  "group": "4_cards",
+  "job": "693cc772-e448-4f6d-afa6-9b25320aa01d",
+  "kind": "card",
+  "out": "cards/arcane_tempo.png",
+  "raw": "tools/art_raw/card_arcane_tempo.png",
+  "raw_size": [
+   179,
+   240
+  ],
+  "size": [
+   735,
+   980
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/11_Arcane_Tempo.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a074f6a1-e615-4641-84bf-49cffa42d863"
+ },
+ "card_astral_storm": {
+  "face": "",
+  "group": "4_cards",
+  "job": "698f768c-9cd2-4bd7-8ebb-216c87751c10",
+  "kind": "card",
+  "out": "cards/astral_storm.png",
+  "raw": "tools/art_raw/card_astral_storm.png",
+  "raw_size": [
+   218,
+   293
+  ],
+  "size": [
+   720,
+   1044
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/38_Astral_Storm.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b90347d8-e789-4b6a-ba3c-4526324adfef"
+ },
+ "card_backline_hunter": {
+  "face": "",
+  "group": "4_cards",
+  "job": "f3ae89ea-7c63-41c7-96a7-2cf748f44988",
+  "kind": "card",
+  "out": "cards/backline_hunter.png",
+  "raw": "tools/art_raw/card_backline_hunter.png",
+  "raw_size": [
+   276,
+   374
+  ],
+  "size": [
+   690,
+   957
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/20_Backline_Hunter.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a6517295-76e6-4830-9e0e-663708cc64e3"
+ },
+ "card_blinding_radiance": {
+  "face": "",
+  "group": "4_cards",
+  "job": "54ae4f87-431d-45c9-a676-30dc6fe748ed",
+  "kind": "card",
+  "out": "cards/blinding_radiance.png",
+  "raw": "tools/art_raw/card_blinding_radiance.png",
+  "raw_size": [
+   181,
+   236
+  ],
+  "size": [
+   596,
+   820
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/29_Blinding_Radiance.png",
+  "tool": "unzoom_image",
+  "upload": "upload:5a601e11-eda0-4d03-84db-c4f9fc4e0811"
+ },
+ "card_brutal_impact": {
+  "face": "",
+  "group": "4_cards",
+  "job": "b889594f-5628-430f-884f-a1ad998eab5e",
+  "kind": "card",
+  "out": "cards/brutal_impact.png",
+  "raw": "tools/art_raw/card_brutal_impact.png",
+  "raw_size": [
+   148,
+   205
+  ],
+  "size": [
+   610,
+   835
+  ],
+  "src": "Cards/Nameless Card Designs/Common/06_Brutal_Impact.png",
+  "tool": "unzoom_image",
+  "upload": "upload:3b1d0c74-3ca7-4087-87d2-fa7024fe54e6"
+ },
+ "card_cataclysmic_convergence": {
+  "face": "",
+  "group": "4_cards",
+  "job": "d60106e9-646b-4bd9-a2f5-60494317bfe7",
+  "kind": "card",
+  "out": "cards/cataclysmic_convergence.png",
+  "raw": "tools/art_raw/card_cataclysmic_convergence.png",
+  "raw_size": [
+   221,
+   291
+  ],
+  "size": [
+   732,
+   1040
+  ],
+  "src": "Cards/Nameless Card Designs/Mythic/42_Cataclysmic_Convergence.png",
+  "tool": "unzoom_image",
+  "upload": "upload:23519b66-90c6-43b9-bc16-c207bcb78d1d"
+ },
+ "card_chain_strike": {
+  "face": "",
+  "group": "4_cards",
+  "job": "ec778d8b-9ce8-464f-a320-07f890209e12",
+  "kind": "card",
+  "out": "cards/chain_strike.png",
+  "raw": "tools/art_raw/card_chain_strike.png",
+  "raw_size": [
+   272,
+   368
+  ],
+  "size": [
+   678,
+   939
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/17_Chain_Strike.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4c13b336-c8b3-4c96-a45e-39c7fe2d147e"
+ },
+ "card_chilling_field": {
+  "face": "",
+  "group": "4_cards",
+  "job": "a802f336-f166-44dd-84c1-35a5795e71ac",
+  "kind": "card",
+  "out": "cards/chilling_field.png",
+  "raw": "tools/art_raw/card_chilling_field.png",
+  "raw_size": [
+   215,
+   282
+  ],
+  "size": [
+   712,
+   952
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/18_Chilling_Field.png",
+  "tool": "unzoom_image",
+  "upload": "upload:02cbc362-ab9f-41e3-b42e-f1a6bdab62d6"
+ },
+ "card_chrono_overdrive": {
+  "face": "",
+  "group": "4_cards",
+  "job": "1dfe3c4a-982d-46a2-84a1-9b48bc8a5070",
+  "kind": "card",
+  "out": "cards/chrono_overdrive.png",
+  "raw": "tools/art_raw/card_chrono_overdrive.png",
+  "raw_size": [
+   275,
+   368
+  ],
+  "size": [
+   684,
+   990
+  ],
+  "src": "Cards/Nameless Card Designs/Mythic/40_Chrono_Overdrive.png",
+  "tool": "unzoom_image",
+  "upload": "upload:28231508-0130-4cab-8050-b4fa82e96b38"
+ },
+ "card_circle_of_rebirth": {
+  "face": "",
+  "group": "4_cards",
+  "job": "4ea5aeb1-5c7e-42c4-8377-c607a9fcbe3c",
+  "kind": "card",
+  "out": "cards/circle_of_rebirth.png",
+  "raw": "tools/art_raw/card_circle_of_rebirth.png",
+  "raw_size": [
+   273,
+   374
+  ],
+  "size": [
+   681,
+   999
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/36_Circle_of_Rebirth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:55de8233-7314-4d67-bdd1-aca0cee5f53e"
+ },
+ "card_commanders_banner": {
+  "face": "",
+  "group": "4_cards",
+  "job": "f53d0d28-bec9-448f-b825-1290a8b659d1",
+  "kind": "card",
+  "out": "cards/commanders_banner.png",
+  "raw": "tools/art_raw/card_commanders_banner.png",
+  "raw_size": [
+   181,
+   239
+  ],
+  "size": [
+   745,
+   975
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/09_Commanders_Banner.png",
+  "tool": "unzoom_image",
+  "upload": "upload:981e9bda-47ea-4dbe-9dc5-2046d1e84aa4"
+ },
+ "card_copper_rush": {
+  "face": "",
+  "group": "4_cards",
+  "job": "84edf343-12c4-42aa-855b-4c3d1ea8522d",
+  "kind": "card",
+  "out": "cards/copper_rush.png",
+  "raw": "tools/art_raw/card_copper_rush.png",
+  "raw_size": [
+   180,
+   234
+  ],
+  "size": [
+   740,
+   950
+  ],
+  "src": "Cards/Nameless Card Designs/Common/08_Copper_Rush.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6e163882-fdd3-48d8-8b10-57d9340d3fa5"
+ },
+ "card_eternal_fire": {
+  "face": "",
+  "group": "4_cards",
+  "job": "edbc027a-184c-4546-bf4b-e323986d3436",
+  "kind": "card",
+  "out": "cards/eternal_fire.png",
+  "raw": "tools/art_raw/card_eternal_fire.png",
+  "raw_size": [
+   275,
+   366
+  ],
+  "size": [
+   687,
+   975
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/33_Eternal_Fire.png",
+  "tool": "unzoom_image",
+  "upload": "upload:148f9c47-2904-40c5-9e45-a8cbb3b39856"
+ },
+ "card_executioners_mark": {
+  "face": "",
+  "group": "4_cards",
+  "job": "b0834ddb-2e31-4f83-bfab-fbb8cd821a49",
+  "kind": "card",
+  "out": "cards/executioners_mark.png",
+  "raw": "tools/art_raw/card_executioners_mark.png",
+  "raw_size": [
+   273,
+   370
+  ],
+  "size": [
+   681,
+   945
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/21_Executioners_Mark.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6d779c36-f8a5-4da1-9b4d-da7a52b00fcb"
+ },
+ "card_fortified_line": {
+  "face": "",
+  "group": "4_cards",
+  "job": "5bf96c47-cbe6-4c32-8afb-2a1667ea5bd7",
+  "kind": "card",
+  "out": "cards/fortified_line.png",
+  "raw": "tools/art_raw/card_fortified_line.png",
+  "raw_size": [
+   278,
+   374
+  ],
+  "size": [
+   690,
+   921
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/16_Fortified_Line.png",
+  "tool": "unzoom_image",
+  "upload": "upload:95db6b44-1b99-47e2-8e4f-dbddc85cae30"
+ },
+ "card_giant_slayer": {
+  "face": "",
+  "group": "4_cards",
+  "job": "0ddc2363-24a8-4727-8cc2-efebd7e3c4fb",
+  "kind": "card",
+  "out": "cards/giant_slayer.png",
+  "raw": "tools/art_raw/card_giant_slayer.png",
+  "raw_size": [
+   180,
+   242
+  ],
+  "size": [
+   740,
+   990
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/13_Giant_Slayer.png",
+  "tool": "unzoom_image",
+  "upload": "upload:978c6fdc-235f-41a9-8043-64edc62ce60a"
+ },
+ "card_golden_crit": {
+  "face": "",
+  "group": "4_cards",
+  "job": "61f55b8f-a133-49fe-9f5a-431745dd45dc",
+  "kind": "card",
+  "out": "cards/golden_crit.png",
+  "raw": "tools/art_raw/card_golden_crit.png",
+  "raw_size": [
+   176,
+   238
+  ],
+  "size": [
+   576,
+   804
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/23_Golden_Crit.png",
+  "tool": "unzoom_image",
+  "upload": "upload:67c0e165-13be-43da-83a4-b83558840b48"
+ },
+ "card_iron_will": {
+  "face": "",
+  "group": "4_cards",
+  "job": "847614cd-8571-4264-9122-381a2ec789f3",
+  "kind": "card",
+  "out": "cards/iron_will.png",
+  "raw": "tools/art_raw/card_iron_will.png",
+  "raw_size": [
+   178,
+   236
+  ],
+  "size": [
+   730,
+   960
+  ],
+  "src": "Cards/Nameless Card Designs/Common/02_Iron_Will.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2ab5fd96-15bf-4e0b-9dd0-0eb0c9c3b55e"
+ },
+ "card_keen_eye": {
+  "face": "",
+  "group": "4_cards",
+  "job": "56154597-2782-475b-b0e1-c408d9df1295",
+  "kind": "card",
+  "out": "cards/keen_eye.png",
+  "raw": "tools/art_raw/card_keen_eye.png",
+  "raw_size": [
+   176,
+   233
+  ],
+  "size": [
+   720,
+   945
+  ],
+  "src": "Cards/Nameless Card Designs/Common/05_Keen_Eye.png",
+  "tool": "unzoom_image",
+  "upload": "upload:fa2ffe05-c6f7-4c87-9c80-82b7826e1d03"
+ },
+ "card_kinetic_burst": {
+  "face": "",
+  "group": "4_cards",
+  "job": "f0303929-8075-44bc-bda4-11a66ee57604",
+  "kind": "card",
+  "out": "cards/kinetic_burst.png",
+  "raw": "tools/art_raw/card_kinetic_burst.png",
+  "raw_size": [
+   272,
+   373
+  ],
+  "size": [
+   678,
+   954
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/24_Kinetic_Burst.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2d9aaeb9-1bda-4444-8c37-1a28bf6d07e8"
+ },
+ "card_lethal_precision": {
+  "face": "",
+  "group": "4_cards",
+  "job": "fffec496-4d1a-403e-8964-f7694de83aa8",
+  "kind": "card",
+  "out": "cards/lethal_precision.png",
+  "raw": "tools/art_raw/card_lethal_precision.png",
+  "raw_size": [
+   276,
+   380
+  ],
+  "size": [
+   684,
+   939
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/12_Lethal_Precision.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2a9ca34b-e339-4d36-bfd8-e7aef44e7aad"
+ },
+ "card_magma_tempest": {
+  "face": "",
+  "group": "4_cards",
+  "job": "e05a2a12-aa81-40ca-a875-7f1f6b2004de",
+  "kind": "card",
+  "out": "cards/magma_tempest.png",
+  "raw": "tools/art_raw/card_magma_tempest.png",
+  "raw_size": [
+   273,
+   362
+  ],
+  "size": [
+   681,
+   963
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/37_Magma_Tempest.png",
+  "tool": "unzoom_image",
+  "upload": "upload:074fcb60-ee03-4fe5-a82e-aa862d1db145"
+ },
+ "card_natures_ward": {
+  "face": "",
+  "group": "4_cards",
+  "job": "3afc4a40-37f8-45b2-9296-29a5ed7fd921",
+  "kind": "card",
+  "out": "cards/natures_ward.png",
+  "raw": "tools/art_raw/card_natures_ward.png",
+  "raw_size": [
+   272,
+   364
+  ],
+  "size": [
+   678,
+   951
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/31_Natures_Ward.png",
+  "tool": "unzoom_image",
+  "upload": "upload:f790ae97-600e-4c38-8380-c08f725c33ec"
+ },
+ "card_node_magnet": {
+  "face": "",
+  "group": "4_cards",
+  "job": "c11cf483-9966-4378-8054-e2b9c8ba99c5",
+  "kind": "card",
+  "out": "cards/node_magnet.png",
+  "raw": "tools/art_raw/card_node_magnet.png",
+  "raw_size": [
+   176,
+   240
+  ],
+  "size": [
+   720,
+   980
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/15_Node_Magnet.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9a8d2e35-a739-4cab-9401-1f55c03fe1b8"
+ },
+ "card_permafrost_mire": {
+  "face": "",
+  "group": "4_cards",
+  "job": "fd587288-9936-48ac-ab09-f32f29e92ff5",
+  "kind": "card",
+  "out": "cards/permafrost_mire.png",
+  "raw": "tools/art_raw/card_permafrost_mire.png",
+  "raw_size": [
+   215,
+   292
+  ],
+  "size": [
+   708,
+   1040
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/34_Permafrost_Mire.png",
+  "tool": "unzoom_image",
+  "upload": "upload:49bd24db-c53b-4d18-9069-6a9a3b865133"
+ },
+ "card_prismatic_resonance": {
+  "face": "",
+  "group": "4_cards",
+  "job": "91509661-9537-41d2-96a2-67947305fcdd",
+  "kind": "card",
+  "out": "cards/prismatic_resonance.png",
+  "raw": "tools/art_raw/card_prismatic_resonance.png",
+  "raw_size": [
+   275,
+   365
+  ],
+  "size": [
+   684,
+   981
+  ],
+  "src": "Cards/Nameless Card Designs/Mythic/39_Prismatic_Resonance.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d6308176-173e-4005-8de5-2fe38c80f594"
+ },
+ "card_quick_hands": {
+  "face": "",
+  "group": "4_cards",
+  "job": "4aeb3961-d308-4c3f-ab0c-88c09d5edb4c",
+  "kind": "card",
+  "out": "cards/quick_hands.png",
+  "raw": "tools/art_raw/card_quick_hands.png",
+  "raw_size": [
+   176,
+   236
+  ],
+  "size": [
+   720,
+   960
+  ],
+  "src": "Cards/Nameless Card Designs/Common/04_Quick_Hands.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0aa6c4a4-efd9-4469-a10c-02604ddac987"
+ },
+ "card_riptide_surge": {
+  "face": "",
+  "group": "4_cards",
+  "job": "521583c8-5fe8-4656-87f3-f5232d825259",
+  "kind": "card",
+  "out": "cards/riptide_surge.png",
+  "raw": "tools/art_raw/card_riptide_surge.png",
+  "raw_size": [
+   218,
+   284
+  ],
+  "size": [
+   720,
+   992
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/26_Riptide_Surge.png",
+  "tool": "unzoom_image",
+  "upload": "upload:aec4f1e6-c85b-4bd2-b441-a6f1ac830c5c"
+ },
+ "card_sharpened_focus": {
+  "face": "",
+  "group": "4_cards",
+  "job": "3f2cd8da-bf0f-441e-a088-88f385823c4e",
+  "kind": "card",
+  "out": "cards/sharpened_focus.png",
+  "raw": "tools/art_raw/card_sharpened_focus.png",
+  "raw_size": [
+   152,
+   204
+  ],
+  "size": [
+   630,
+   830
+  ],
+  "src": "Cards/Nameless Card Designs/Common/01_Sharpened_Focus.png",
+  "tool": "unzoom_image",
+  "upload": "upload:46512fa9-4b26-4757-8940-8c162a64156d"
+ },
+ "card_shockwave_click": {
+  "face": "",
+  "group": "4_cards",
+  "job": "f7472ab2-27d2-45da-b9e9-2b6c2d386760",
+  "kind": "card",
+  "out": "cards/shockwave_click.png",
+  "raw": "tools/art_raw/card_shockwave_click.png",
+  "raw_size": [
+   279,
+   379
+  ],
+  "size": [
+   693,
+   936
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/14_Shockwave_Click.png",
+  "tool": "unzoom_image",
+  "upload": "upload:7f360c40-b15b-4df6-9501-5b73a161b783"
+ },
+ "card_skill_echo": {
+  "face": "",
+  "group": "4_cards",
+  "job": "bcc73fab-e06b-4317-a4ec-b7228bde0df1",
+  "kind": "card",
+  "out": "cards/skill_echo.png",
+  "raw": "tools/art_raw/card_skill_echo.png",
+  "raw_size": [
+   272,
+   373
+  ],
+  "size": [
+   678,
+   954
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/22_Skill_Echo.png",
+  "tool": "unzoom_image",
+  "upload": "upload:23148058-6def-4d11-a2cc-62da3f59e809"
+ },
+ "card_solar_eclipse": {
+  "face": "",
+  "group": "4_cards",
+  "job": "fdae2522-30a9-4b14-9682-358a49f1aaa7",
+  "kind": "card",
+  "out": "cards/solar_eclipse.png",
+  "raw": "tools/art_raw/card_solar_eclipse.png",
+  "raw_size": [
+   216,
+   289
+  ],
+  "size": [
+   712,
+   1028
+  ],
+  "src": "Cards/Nameless Card Designs/Legendary/35_Solar_Eclipse.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e837ded3-da9b-4f57-89b1-a412b8eb3888"
+ },
+ "card_soul_siphon": {
+  "face": "",
+  "group": "4_cards",
+  "job": "609095cc-4b6e-4149-bee4-388f81e03451",
+  "kind": "card",
+  "out": "cards/soul_siphon.png",
+  "raw": "tools/art_raw/card_soul_siphon.png",
+  "raw_size": [
+   272,
+   361
+  ],
+  "size": [
+   678,
+   942
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/32_Soul_Siphon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:239d417b-f9cb-4d83-b1f5-4545c8a9ff0d"
+ },
+ "card_sovereigns_decree": {
+  "face": "",
+  "group": "4_cards",
+  "job": "ad256df6-f38c-4c03-a3e1-20e7de7ffa2f",
+  "kind": "card",
+  "out": "cards/sovereigns_decree.png",
+  "raw": "tools/art_raw/card_sovereigns_decree.png",
+  "raw_size": [
+   215,
+   286
+  ],
+  "size": [
+   708,
+   1020
+  ],
+  "src": "Cards/Nameless Card Designs/Mythic/41_Sovereigns_Decree.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b9097e0c-2e67-4148-94d4-ef93f6052bca"
+ },
+ "card_stone_skin": {
+  "face": "",
+  "group": "4_cards",
+  "job": "32e27f53-586f-48eb-a5cf-00561f274fda",
+  "kind": "card",
+  "out": "cards/stone_skin.png",
+  "raw": "tools/art_raw/card_stone_skin.png",
+  "raw_size": [
+   179,
+   234
+  ],
+  "size": [
+   735,
+   950
+  ],
+  "src": "Cards/Nameless Card Designs/Common/03_Stone_Skin.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ad9e09f1-aae6-4555-b5bd-fed891d2a60d"
+ },
+ "card_tailwind_barrage": {
+  "face": "",
+  "group": "4_cards",
+  "job": "76c62f57-72ef-4990-9fb4-da44262756e6",
+  "kind": "card",
+  "out": "cards/tailwind_barrage.png",
+  "raw": "tools/art_raw/card_tailwind_barrage.png",
+  "raw_size": [
+   271,
+   360
+  ],
+  "size": [
+   675,
+   939
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/28_Tailwind_Barrage.png",
+  "tool": "unzoom_image",
+  "upload": "upload:52f7ba96-1813-4ea2-b5f6-b97f6a824152"
+ },
+ "card_tremor_echo": {
+  "face": "",
+  "group": "4_cards",
+  "job": "b49d460a-a00c-4913-b7b4-0d37221d200f",
+  "kind": "card",
+  "out": "cards/tremor_echo.png",
+  "raw": "tools/art_raw/card_tremor_echo.png",
+  "raw_size": [
+   273,
+   368
+  ],
+  "size": [
+   681,
+   963
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/27_Tremor_Echo.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ad44c444-e762-4720-83ef-b8d15dced352"
+ },
+ "card_vampiric_harvest": {
+  "face": "",
+  "group": "4_cards",
+  "job": "69c0c2ba-14c5-4fb9-9df9-677cce1bb499",
+  "kind": "card",
+  "out": "cards/vampiric_harvest.png",
+  "raw": "tools/art_raw/card_vampiric_harvest.png",
+  "raw_size": [
+   274,
+   374
+  ],
+  "size": [
+   684,
+   957
+  ],
+  "src": "Cards/Nameless Card Designs/Rare/19_Vampiric_Harvest.png",
+  "tool": "unzoom_image",
+  "upload": "upload:aa61d205-aa50-44a3-a9f4-d9de34d698fc"
+ },
+ "card_vital_surge": {
+  "face": "",
+  "group": "4_cards",
+  "job": "53b40891-339b-4d1e-94a8-a666d4c4acf3",
+  "kind": "card",
+  "out": "cards/vital_surge.png",
+  "raw": "tools/art_raw/card_vital_surge.png",
+  "raw_size": [
+   175,
+   235
+  ],
+  "size": [
+   715,
+   955
+  ],
+  "src": "Cards/Nameless Card Designs/Uncommon/10_Vital_Surge.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ca0ed62b-d87c-4e72-bbac-b8b7652e4b57"
+ },
+ "card_wide_sweep": {
+  "face": "",
+  "group": "4_cards",
+  "job": "7fa1aa3f-14c3-4970-9a72-b979594ddec6",
+  "kind": "card",
+  "out": "cards/wide_sweep.png",
+  "raw": "tools/art_raw/card_wide_sweep.png",
+  "raw_size": [
+   179,
+   235
+  ],
+  "size": [
+   735,
+   955
+  ],
+  "src": "Cards/Nameless Card Designs/Common/07_Wide_Sweep.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a2467385-c9e1-4099-9060-946fd1095148"
+ },
+ "card_wildfire_spread": {
+  "face": "",
+  "group": "4_cards",
+  "job": "ef73c891-b82a-4ad0-ae1e-952ff396eb14",
+  "kind": "card",
+  "out": "cards/wildfire_spread.png",
+  "raw": "tools/art_raw/card_wildfire_spread.png",
+  "raw_size": [
+   277,
+   371
+  ],
+  "size": [
+   693,
+   972
+  ],
+  "src": "Cards/Nameless Card Designs/Epic/25_Wildfire_Spread.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8e91390a-1a5c-42c4-815b-6acc961160c9"
+ },
+ "enemy_alabaster_rhino": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "f92d89e4-fbce-4373-8e05-eb754bb1cf6f",
+  "kind": "sprite",
+  "out": "enemy/alabaster_rhino.png",
+  "raw": "tools/art_raw/enemy_alabaster_rhino.png",
+  "raw_size": [
+   203,
+   206
+  ],
+  "size": [
+   197,
+   175
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 8 - Monsters/Alabaster Rhino.png",
+  "tool": "unzoom_image",
+  "upload": "upload:37cb3258-a879-4217-99ab-1bdf1e3f8bc9"
+ },
+ "enemy_anchor_troll": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "07ef5587-b2c1-4847-b75c-8675ad6bd4f7",
+  "kind": "sprite",
+  "out": "enemy/anchor_troll.png",
+  "raw": "tools/art_raw/enemy_anchor_troll.png",
+  "raw_size": [
+   202,
+   207
+  ],
+  "size": [
+   189,
+   199
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 13 - Monsters/Anchor Troll.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4086e2d7-b2c0-4730-b51f-053753cbd969"
+ },
+ "enemy_ash_juggernaut": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "19f1e3be-9c08-4ff9-a5bc-5f2131cedc38",
+  "kind": "sprite",
+  "out": "enemy/ash_juggernaut.png",
+  "raw": "tools/art_raw/enemy_ash_juggernaut.png",
+  "raw_size": [
+   207,
+   211
+  ],
+  "size": [
+   193,
+   201
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 10 - Monsters/Ash Juggernaut.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2d891e67-67e9-493f-90f0-9f99e6df20c7"
+ },
+ "enemy_astral_leviathan": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "1b37f668-d586-43d5-be75-ddc99d95aca0",
+  "kind": "sprite",
+  "out": "enemy/astral_leviathan.png",
+  "raw": "tools/art_raw/enemy_astral_leviathan.png",
+  "raw_size": [
+   208,
+   215
+  ],
+  "size": [
+   197,
+   206
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 9 - Monsters/Astral Leviathan.png",
+  "tool": "unzoom_image",
+  "upload": "upload:adf4f4c2-87ad-4c0a-9df4-18883a2d1262"
+ },
+ "enemy_aurelian_hound": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "b3e56b57-9b46-4169-acbc-8b90ee279c0d",
+  "kind": "sprite",
+  "out": "enemy/aurelian_hound.png",
+  "raw": "tools/art_raw/enemy_aurelian_hound.png",
+  "raw_size": [
+   175,
+   172
+  ],
+  "size": [
+   164,
+   159
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 20 - Monsters/Aurelian Hound.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0ca6eecd-4c94-44de-a6d8-282734fe63ff"
+ },
+ "enemy_barnacle_eel": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "0325ec23-05ae-4642-93a8-d111e2ae5d76",
+  "kind": "sprite",
+  "out": "enemy/barnacle_eel.png",
+  "raw": "tools/art_raw/enemy_barnacle_eel.png",
+  "raw_size": [
+   213,
+   215
+  ],
+  "size": [
+   190,
+   203
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 13 - Monsters/Barnacle Eel.png",
+  "tool": "unzoom_image",
+  "upload": "upload:db2307f4-f3bd-42a4-8767-83933dde3f98"
+ },
+ "enemy_barricade_rat": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "d35f7180-6802-45cf-980e-8fd515bcdf9f",
+  "kind": "sprite",
+  "out": "enemy/barricade_rat.png",
+  "raw": "tools/art_raw/enemy_barricade_rat.png",
+  "raw_size": [
+   209,
+   209
+  ],
+  "size": [
+   205,
+   151
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 11 - Monsters/Barricade Rat.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bea709c1-aad7-47b4-9cb7-e756e9967eb7"
+ },
+ "enemy_basalt_shell": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "b9121146-4efa-42a9-b2f6-ef8f8b7284af",
+  "kind": "sprite",
+  "out": "enemy/basalt_shell.png",
+  "raw": "tools/art_raw/enemy_basalt_shell.png",
+  "raw_size": [
+   212,
+   213
+  ],
+  "size": [
+   200,
+   201
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 5 - Monsters/Basalt Shell.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bbc51ac4-b335-4493-bf05-1b1dc052f1ca"
+ },
+ "enemy_basilica_golem": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "195dc34e-6032-4be0-ad42-bf670d432dee",
+  "kind": "sprite",
+  "out": "enemy/basilica_golem.png",
+  "raw": "tools/art_raw/enemy_basilica_golem.png",
+  "raw_size": [
+   206,
+   210
+  ],
+  "size": [
+   181,
+   203
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 18 - Monsters/Basilica Golem.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e91af49b-51fa-486d-9adf-5c86dc785e0e"
+ },
+ "enemy_bastion_treant": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "8742c9cd-e7f0-476b-b3c0-ad419c512659",
+  "kind": "sprite",
+  "out": "enemy/bastion_treant.png",
+  "raw": "tools/art_raw/enemy_bastion_treant.png",
+  "raw_size": [
+   255,
+   252
+  ],
+  "size": [
+   242,
+   246
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 12 - Monsters/Bastion Treant.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4ce80288-7c8f-4035-8184-11b7eddd75ff"
+ },
+ "enemy_blight_mantis": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "a3603359-68c6-48aa-9ce5-9020ed5b4cfb",
+  "kind": "sprite",
+  "out": "enemy/blight_mantis.png",
+  "raw": "tools/art_raw/enemy_blight_mantis.png",
+  "raw_size": [
+   209,
+   211
+  ],
+  "size": [
+   193,
+   186
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 16 - Monsters/Blight Mantis.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b1a1bc46-93e1-46b9-bcb1-c3294007c5ca"
+ },
+ "enemy_blight_ravager": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "d139d3a2-4beb-431e-bf05-a987c2fcfed0",
+  "kind": "sprite",
+  "out": "enemy/blight_ravager.png",
+  "raw": "tools/art_raw/enemy_blight_ravager.png",
+  "raw_size": [
+   204,
+   208
+  ],
+  "size": [
+   196,
+   194
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 10 - Monsters/Blight Ravager.png",
+  "tool": "unzoom_image",
+  "upload": "upload:324dd3d2-6890-4e04-816f-47c433dfe706"
+ },
+ "enemy_bramble_sovereign": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "fb4b77b8-5221-4a51-a0ce-8b6f970eca11",
+  "kind": "sprite",
+  "out": "enemy/bramble_sovereign.png",
+  "raw": "tools/art_raw/enemy_bramble_sovereign.png",
+  "raw_size": [
+   206,
+   208
+  ],
+  "size": [
+   199,
+   202
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 16 - Monsters/Bramble Sovereign.png",
+  "tool": "unzoom_image",
+  "upload": "upload:7eff5dd3-f7e7-46d1-83e0-473499a6d2ed"
+ },
+ "enemy_bramble_spitter": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "3ae86ecb-977d-4a38-98b5-f97f7252eb7a",
+  "kind": "sprite",
+  "out": "enemy/bramble_spitter.png",
+  "raw": "tools/art_raw/enemy_bramble_spitter.png",
+  "raw_size": [
+   214,
+   220
+  ],
+  "size": [
+   187,
+   211
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 12 - Monsters/Bramble Spitter.png",
+  "tool": "unzoom_image",
+  "upload": "upload:de9c3a60-757f-4a35-9b48-9652576802dc"
+ },
+ "enemy_bramblefang_alpha": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "97ad1e89-cae9-4ef3-9031-56323dba368b",
+  "kind": "sprite",
+  "out": "enemy/bramblefang_alpha.png",
+  "raw": "tools/art_raw/enemy_bramblefang_alpha.png",
+  "raw_size": [
+   206,
+   207
+  ],
+  "size": [
+   196,
+   195
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 1 - Monsters/Bramblefang Alpha.png",
+  "tool": "unzoom_image",
+  "upload": "upload:010e0d84-14f6-4443-8de6-0d9b55a9c37e"
+ },
+ "enemy_briar_viper": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "38cbabc2-9928-4670-b6c2-0876d8924766",
+  "kind": "sprite",
+  "out": "enemy/briar_viper.png",
+  "raw": "tools/art_raw/enemy_briar_viper.png",
+  "raw_size": [
+   181,
+   182
+  ],
+  "size": [
+   151,
+   161
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 2 - Monsters/Briar Viper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:26c1e0a1-09b9-428d-a4b9-a9d5ed9609a7"
+ },
+ "enemy_brine_spitter": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "2f82518a-bfbd-4265-b967-ebe24eff51d7",
+  "kind": "sprite",
+  "out": "enemy/brine_spitter.png",
+  "raw": "tools/art_raw/enemy_brine_spitter.png",
+  "raw_size": [
+   173,
+   174
+  ],
+  "size": [
+   160,
+   160
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 3 - Monsters/Brine Spitter.png",
+  "tool": "unzoom_image",
+  "upload": "upload:63a8ca02-9589-4eca-aa4e-093d03db676f"
+ },
+ "enemy_canopy_hopper": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "b976cfb0-0729-4610-a271-e7dadf6d61ca",
+  "kind": "sprite",
+  "out": "enemy/canopy_hopper.png",
+  "raw": "tools/art_raw/enemy_canopy_hopper.png",
+  "raw_size": [
+   207,
+   213
+  ],
+  "size": [
+   194,
+   152
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 6 - Monsters/Canopy Hopper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:85fa33a4-b172-4051-a584-303b21c096b3"
+ },
+ "enemy_cinder_salamander": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "c8438b26-89ee-4c4b-9cfd-a7510e511299",
+  "kind": "sprite",
+  "out": "enemy/cinder_salamander.png",
+  "raw": "tools/art_raw/enemy_cinder_salamander.png",
+  "raw_size": [
+   158,
+   153
+  ],
+  "size": [
+   149,
+   135
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 5 - Monsters/Cinder Salamander.png",
+  "tool": "unzoom_image",
+  "upload": "upload:11db6698-1ef7-40cf-92dc-b153f490103b"
+ },
+ "enemy_cinder_wolf": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "953e5ca1-cce6-46ae-a355-fc5ca6d3479c",
+  "kind": "sprite",
+  "out": "enemy/cinder_wolf.png",
+  "raw": "tools/art_raw/enemy_cinder_wolf.png",
+  "raw_size": [
+   217,
+   216
+  ],
+  "size": [
+   209,
+   178
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 10 - Monsters/Cinder Wolf.png",
+  "tool": "unzoom_image",
+  "upload": "upload:13b52a13-98a2-47d1-8c34-9b2865a9aac1"
+ },
+ "enemy_cobble_scarab": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "bd3f2474-d536-48b7-bd1e-9349c9857fc2",
+  "kind": "sprite",
+  "out": "enemy/cobble_scarab.png",
+  "raw": "tools/art_raw/enemy_cobble_scarab.png",
+  "raw_size": [
+   181,
+   178
+  ],
+  "size": [
+   172,
+   145
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 12 - Monsters/Cobble Scarab.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b98614e3-0383-49a0-99ea-47263b68d8d4"
+ },
+ "enemy_coral_hulk": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "528b87fa-260e-4132-836f-b786cd45cb81",
+  "kind": "sprite",
+  "out": "enemy/coral_hulk.png",
+  "raw": "tools/art_raw/enemy_coral_hulk.png",
+  "raw_size": [
+   213,
+   212
+  ],
+  "size": [
+   192,
+   198
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 3 - Monsters/Coral Hulk.png",
+  "tool": "unzoom_image",
+  "upload": "upload:988f54c8-8246-4821-ad01-e643f6460eea"
+ },
+ "enemy_crag_creeper": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "46213ebf-c46a-43cb-9adf-ed2e31f88f1d",
+  "kind": "sprite",
+  "out": "enemy/crag_creeper.png",
+  "raw": "tools/art_raw/enemy_crag_creeper.png",
+  "raw_size": [
+   210,
+   210
+  ],
+  "size": [
+   192,
+   200
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 12 - Monsters/Crag Creeper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:51acd58d-16be-43be-9190-084ae884a380"
+ },
+ "enemy_crowned_mammoth": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "fd209751-daaf-4a51-93f9-54162d99264b",
+  "kind": "sprite",
+  "out": "enemy/crowned_mammoth.png",
+  "raw": "tools/art_raw/enemy_crowned_mammoth.png",
+  "raw_size": [
+   206,
+   209
+  ],
+  "size": [
+   202,
+   189
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 20 - Monsters/Crowned Mammoth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e67daea0-ddc5-437c-abc7-1f19d15b4926"
+ },
+ "enemy_crucible_brute": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "23168013-7086-4ae4-bad3-7fe9fe7b6c35",
+  "kind": "sprite",
+  "out": "enemy/crucible_brute.png",
+  "raw": "tools/art_raw/enemy_crucible_brute.png",
+  "raw_size": [
+   247,
+   235
+  ],
+  "size": [
+   235,
+   226
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 15 - Monsters/Crucible Brute.png",
+  "tool": "unzoom_image",
+  "upload": "upload:fd1dcbeb-c39f-482c-95bd-1a333f5a36ac"
+ },
+ "enemy_crypt_stalker": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "564571a2-25f9-4fc3-afb8-d423b0a899c3",
+  "kind": "sprite",
+  "out": "enemy/crypt_stalker.png",
+  "raw": "tools/art_raw/enemy_crypt_stalker.png",
+  "raw_size": [
+   212,
+   214
+  ],
+  "size": [
+   200,
+   203
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 17 - Monsters/Crypt Stalker.png",
+  "tool": "unzoom_image",
+  "upload": "upload:38a7a67e-6587-4872-8db7-e67b98b74df7"
+ },
+ "enemy_cumulus_ram": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "2fdeabf0-9037-4386-961f-8bb19bc5a05a",
+  "kind": "sprite",
+  "out": "enemy/cumulus_ram.png",
+  "raw": "tools/art_raw/enemy_cumulus_ram.png",
+  "raw_size": [
+   212,
+   215
+  ],
+  "size": [
+   195,
+   196
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 4 - Monsters/Cumulus Ram.png",
+  "tool": "unzoom_image",
+  "upload": "upload:995ca7a7-57f4-4d21-adb1-47427fd87fca"
+ },
+ "enemy_dread_megalodon": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "89d432e6-0e2b-4a4e-b91d-a84e25b8c346",
+  "kind": "sprite",
+  "out": "enemy/dread_megalodon.png",
+  "raw": "tools/art_raw/enemy_dread_megalodon.png",
+  "raw_size": [
+   319,
+   317
+  ],
+  "size": [
+   314,
+   254
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 13 - Monsters/Dread Megalodon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:12c32060-c7b1-464e-9028-8164f9d24ae1"
+ },
+ "enemy_dread_revenant": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "dca0a1a1-b4ce-4528-8b90-e4be2f2f6c55",
+  "kind": "sprite",
+  "out": "enemy/dread_revenant.png",
+  "raw": "tools/art_raw/enemy_dread_revenant.png",
+  "raw_size": [
+   170,
+   168
+  ],
+  "size": [
+   164,
+   162
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 7 - Monsters/Dread Revenant.png",
+  "tool": "unzoom_image",
+  "upload": "upload:45503e7b-ba9a-433b-b895-d11aeb2d7317"
+ },
+ "enemy_dusk_bat": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "af8525eb-ffe2-4e2b-96e5-2e923484c331",
+  "kind": "sprite",
+  "out": "enemy/dusk_bat.png",
+  "raw": "tools/art_raw/enemy_dusk_bat.png",
+  "raw_size": [
+   206,
+   212
+  ],
+  "size": [
+   203,
+   150
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 7 - Monsters/Dusk Bat.png",
+  "tool": "unzoom_image",
+  "upload": "upload:345cff8c-f67b-42b7-94c7-e641610c4170"
+ },
+ "enemy_ember_beetle": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "8e773309-5bee-4bfc-83cc-c9a25b53d7b6",
+  "kind": "sprite",
+  "out": "enemy/ember_beetle.png",
+  "raw": "tools/art_raw/enemy_ember_beetle.png",
+  "raw_size": [
+   100,
+   102
+  ],
+  "size": [
+   86,
+   73
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 5 - Monsters/Ember Beetle.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e04ccdc0-3ed8-4e7f-a646-501a2259ed43"
+ },
+ "enemy_furnace_drake": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "e2868a50-3f62-415b-a590-daff6d4f2f18",
+  "kind": "sprite",
+  "out": "enemy/furnace_drake.png",
+  "raw": "tools/art_raw/enemy_furnace_drake.png",
+  "raw_size": [
+   160,
+   159
+  ],
+  "size": [
+   156,
+   96
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 15 - Monsters/Furnace Drake.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0577d197-550b-4325-b2b7-33168593a01f"
+ },
+ "enemy_gale_hawk": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "9934ef41-d740-4c7d-a385-826064fd4da9",
+  "kind": "sprite",
+  "out": "enemy/gale_hawk.png",
+  "raw": "tools/art_raw/enemy_gale_hawk.png",
+  "raw_size": [
+   211,
+   214
+  ],
+  "size": [
+   206,
+   191
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 4 - Monsters/Gale Hawk.png",
+  "tool": "unzoom_image",
+  "upload": "upload:711ccf6c-7db5-4279-ace9-51b348606504"
+ },
+ "enemy_gargoyle_fiend": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "13322521-e25c-420b-ba2e-d472763b7f16",
+  "kind": "sprite",
+  "out": "enemy/gargoyle_fiend.png",
+  "raw": "tools/art_raw/enemy_gargoyle_fiend.png",
+  "raw_size": [
+   210,
+   212
+  ],
+  "size": [
+   204,
+   207
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 17 - Monsters/Gargoyle Fiend.png",
+  "tool": "unzoom_image",
+  "upload": "upload:c34c89e4-cee2-48bd-9a1e-333d147e384c"
+ },
+ "enemy_glare_panther": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "3ba89649-9473-47e2-81e3-063c67ad8a71",
+  "kind": "sprite",
+  "out": "enemy/glare_panther.png",
+  "raw": "tools/art_raw/enemy_glare_panther.png",
+  "raw_size": [
+   208,
+   206
+  ],
+  "size": [
+   195,
+   165
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 18 - Monsters/Glare Panther.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bb25e73d-3fea-41ff-bf5c-a9e24c920d72"
+ },
+ "enemy_gloomfang_lord": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "44af5f6d-e64c-4327-a8f6-a86d957d3752",
+  "kind": "sprite",
+  "out": "enemy/gloomfang_lord.png",
+  "raw": "tools/art_raw/enemy_gloomfang_lord.png",
+  "raw_size": [
+   207,
+   212
+  ],
+  "size": [
+   202,
+   201
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 17 - Monsters/Gloomfang Lord.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d8503673-831f-4a63-9650-e9da45e97357"
+ },
+ "enemy_grand_chancellor_royal_beasts": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "574bba56-c7b5-4c55-b3b6-e50b2a6ad489",
+  "kind": "sprite",
+  "out": "enemy/grand_chancellor_royal_beasts.png",
+  "raw": "tools/art_raw/enemy_grand_chancellor_royal_beasts.png",
+  "raw_size": [
+   208,
+   215
+  ],
+  "size": [
+   205,
+   143
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 20 - Monsters/Grand Chancellor & Royal Beasts.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4d7ad829-2832-49f5-8d40-38626118fe8b"
+ },
+ "enemy_granite_tortoise": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "ab878e64-20c8-4368-be61-798608d75dba",
+  "kind": "sprite",
+  "out": "enemy/granite_tortoise.png",
+  "raw": "tools/art_raw/enemy_granite_tortoise.png",
+  "raw_size": [
+   205,
+   205
+  ],
+  "size": [
+   192,
+   177
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 2 - Monsters/Granite Tortoise.png",
+  "tool": "unzoom_image",
+  "upload": "upload:aeaa17cc-5cc5-4a5d-8a43-248ce5b686e7"
+ },
+ "enemy_halo_firefly": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "a0814eb6-9553-4bdb-b6d1-4c683f3d1b30",
+  "kind": "sprite",
+  "out": "enemy/halo_firefly.png",
+  "raw": "tools/art_raw/enemy_halo_firefly.png",
+  "raw_size": [
+   130,
+   127
+  ],
+  "size": [
+   99,
+   79
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 8 - Monsters/Halo Firefly.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b099bd9d-61c7-493c-b203-1cad52aeed27"
+ },
+ "enemy_heartwood_bull": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "73bf1c11-9460-4f17-8122-99030c946c31",
+  "kind": "sprite",
+  "out": "enemy/heartwood_bull.png",
+  "raw": "tools/art_raw/enemy_heartwood_bull.png",
+  "raw_size": [
+   205,
+   207
+  ],
+  "size": [
+   197,
+   193
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 6 - Monsters/Heartwood Bull.png",
+  "tool": "unzoom_image",
+  "upload": "upload:55afac27-5a50-4382-886f-63bf3974037f"
+ },
+ "enemy_hex_crow": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "2d72cf6a-08e0-4165-b81d-1b1a983edf32",
+  "kind": "sprite",
+  "out": "enemy/hex_crow.png",
+  "raw": "tools/art_raw/enemy_hex_crow.png",
+  "raw_size": [
+   205,
+   214
+  ],
+  "size": [
+   198,
+   209
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 10 - Monsters/Hex Crow.png",
+  "tool": "unzoom_image",
+  "upload": "upload:745bc45b-0141-4859-b2f5-bcd54fa39486"
+ },
+ "enemy_hull_ripper": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "f4163f24-fbff-4bcd-b16e-2af76625b94e",
+  "kind": "sprite",
+  "out": "enemy/hull_ripper.png",
+  "raw": "tools/art_raw/enemy_hull_ripper.png",
+  "raw_size": [
+   301,
+   299
+  ],
+  "size": [
+   294,
+   254
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 13 - Monsters/Hull Ripper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d78853d6-2aa3-4f56-9a29-3df5fa38db3e"
+ },
+ "enemy_imperial_phoenix": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "abe9a283-9982-41af-bf9a-5bedeb563c51",
+  "kind": "sprite",
+  "out": "enemy/imperial_phoenix.png",
+  "raw": "tools/art_raw/enemy_imperial_phoenix.png",
+  "raw_size": [
+   210,
+   208
+  ],
+  "size": [
+   206,
+   204
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 20 - Monsters/Imperial Phoenix.png",
+  "tool": "unzoom_image",
+  "upload": "upload:3cc64ec7-e14a-49b8-80fb-9cb9c3532a49"
+ },
+ "enemy_ironbark_colossus": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "882de238-4bba-405c-8368-d7de92410947",
+  "kind": "sprite",
+  "out": "enemy/ironbark_colossus.png",
+  "raw": "tools/art_raw/enemy_ironbark_colossus.png",
+  "raw_size": [
+   206,
+   203
+  ],
+  "size": [
+   196,
+   191
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 2 - Monsters/Ironbark Colossus.png",
+  "tool": "unzoom_image",
+  "upload": "upload:13dda797-1154-4ad4-bbe9-26f4813f8139"
+ },
+ "enemy_ironjaw_hound": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "973cb11d-bc85-4ae2-8e4b-715b3fa5a5ec",
+  "kind": "sprite",
+  "out": "enemy/ironjaw_hound.png",
+  "raw": "tools/art_raw/enemy_ironjaw_hound.png",
+  "raw_size": [
+   196,
+   203
+  ],
+  "size": [
+   192,
+   172
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 11 - Monsters/Ironjaw Hound.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bcf08f9a-555c-45d1-8142-e02989705659"
+ },
+ "enemy_keep_tortoise": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "40952ba2-a5d6-420c-bd43-3d401dd27767",
+  "kind": "sprite",
+  "out": "enemy/keep_tortoise.png",
+  "raw": "tools/art_raw/enemy_keep_tortoise.png",
+  "raw_size": [
+   206,
+   207
+  ],
+  "size": [
+   193,
+   192
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 12 - Monsters/Keep Tortoise.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8f4b9314-592d-482d-843c-2cd8ab8f657c"
+ },
+ "enemy_lantern_wraith": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "751e160a-388c-4fd2-81e4-b2615d68fe23",
+  "kind": "sprite",
+  "out": "enemy/lantern_wraith.png",
+  "raw": "tools/art_raw/enemy_lantern_wraith.png",
+  "raw_size": [
+   207,
+   207
+  ],
+  "size": [
+   193,
+   174
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 17 - Monsters/Lantern Wraith.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e3cf7483-7fbd-4fc5-9d29-5fba7c2630c6"
+ },
+ "enemy_magma_jackal": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "b72bfb3b-3346-40b5-81a6-1324c1ef5fee",
+  "kind": "sprite",
+  "out": "enemy/magma_jackal.png",
+  "raw": "tools/art_raw/enemy_magma_jackal.png",
+  "raw_size": [
+   202,
+   207
+  ],
+  "size": [
+   176,
+   172
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 5 - Monsters/Magma Jackal.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d02b2596-8a17-4f89-93fe-e6ad399bb11b"
+ },
+ "enemy_marrow_ripper": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "a779ad39-6c20-4b6b-9d46-069fe36fb31a",
+  "kind": "sprite",
+  "out": "enemy/marrow_ripper.png",
+  "raw": "tools/art_raw/enemy_marrow_ripper.png",
+  "raw_size": [
+   140,
+   142
+  ],
+  "size": [
+   135,
+   131
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 7 - Monsters/Marrow Ripper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:207c228f-f128-481c-a556-ef7a1847189e"
+ },
+ "enemy_molten_behemoth": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "8b0ea9bb-a6e6-4254-bafe-23d14e7b54fd",
+  "kind": "sprite",
+  "out": "enemy/molten_behemoth.png",
+  "raw": "tools/art_raw/enemy_molten_behemoth.png",
+  "raw_size": [
+   213,
+   218
+  ],
+  "size": [
+   209,
+   197
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 15 - Monsters/Molten Behemoth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:78199145-8187-480f-8d28-934cd3c3b9d0"
+ },
+ "enemy_mossback_brute": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "43801a83-3998-4610-b57a-7bd427947b98",
+  "kind": "sprite",
+  "out": "enemy/mossback_brute.png",
+  "raw": "tools/art_raw/enemy_mossback_brute.png",
+  "raw_size": [
+   209,
+   215
+  ],
+  "size": [
+   189,
+   193
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 1 - Monsters/Mossback Brute.png",
+  "tool": "unzoom_image",
+  "upload": "upload:7b088dfd-ed10-435b-b5d0-c17fcc1d141c"
+ },
+ "enemy_nebula_crab": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "ec587910-3ed7-4f96-a1aa-47ee2a6ec00f",
+  "kind": "sprite",
+  "out": "enemy/nebula_crab.png",
+  "raw": "tools/art_raw/enemy_nebula_crab.png",
+  "raw_size": [
+   207,
+   209
+  ],
+  "size": [
+   203,
+   181
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 9 - Monsters/Nebula Crab.png",
+  "tool": "unzoom_image",
+  "upload": "upload:93c069e5-337d-40ca-95ea-948be00ab3e3"
+ },
+ "enemy_nectar_moth": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "60de454d-aa00-4827-b5a8-ff86de683bf2",
+  "kind": "sprite",
+  "out": "enemy/nectar_moth.png",
+  "raw": "tools/art_raw/enemy_nectar_moth.png",
+  "raw_size": [
+   203,
+   206
+  ],
+  "size": [
+   197,
+   190
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 6 - Monsters/Nectar Moth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:c0a4ec35-e4cf-496e-9aa1-1d6f0df350f3"
+ },
+ "enemy_nimbus_ox": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "9bedd714-4c85-4a2c-b1bb-7a63059e7358",
+  "kind": "sprite",
+  "out": "enemy/nimbus_ox.png",
+  "raw": "tools/art_raw/enemy_nimbus_ox.png",
+  "raw_size": [
+   180,
+   185
+  ],
+  "size": [
+   178,
+   173
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 14 - Monsters/Nimbus Ox.png",
+  "tool": "unzoom_image",
+  "upload": "upload:1184d6a9-27be-4608-904d-e2353602cf4e"
+ },
+ "enemy_ossuary_hulk": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "f5d96dca-7ebf-4023-8601-6d8a805a1b53",
+  "kind": "sprite",
+  "out": "enemy/ossuary_hulk.png",
+  "raw": "tools/art_raw/enemy_ossuary_hulk.png",
+  "raw_size": [
+   209,
+   212
+  ],
+  "size": [
+   195,
+   203
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 7 - Monsters/Ossuary Hulk.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6fdf6f80-f71f-427c-974a-db232dbf8582"
+ },
+ "enemy_overgrown_mammoth": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "a5ab103c-fbca-4dee-b312-94f84adaed08",
+  "kind": "sprite",
+  "out": "enemy/overgrown_mammoth.png",
+  "raw": "tools/art_raw/enemy_overgrown_mammoth.png",
+  "raw_size": [
+   205,
+   214
+  ],
+  "size": [
+   195,
+   179
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 16 - Monsters/Overgrown Mammoth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4743f6e1-3dcf-4813-a1bc-db3e86dd7f81"
+ },
+ "enemy_pebble_gremlin": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "ab43284c-cfe0-41d5-aa0f-ef29d0f6650a",
+  "kind": "sprite",
+  "out": "enemy/pebble_gremlin.png",
+  "raw": "tools/art_raw/enemy_pebble_gremlin.png",
+  "raw_size": [
+   207,
+   214
+  ],
+  "size": [
+   173,
+   204
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 1 - Monsters/Pebble Gremlin.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6c999158-2130-434b-8def-430e2e32a57f"
+ },
+ "enemy_pier_piranha": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "465a2d8b-9c73-4a9c-b42b-103690557b8b",
+  "kind": "sprite",
+  "out": "enemy/pier_piranha.png",
+  "raw": "tools/art_raw/enemy_pier_piranha.png",
+  "raw_size": [
+   169,
+   175
+  ],
+  "size": [
+   155,
+   135
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 13 - Monsters/Pier Piranha.png",
+  "tool": "unzoom_image",
+  "upload": "upload:09b52281-641b-4ce8-bee4-735bdf2decb9"
+ },
+ "enemy_prism_owl": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "c5986399-0206-44ec-b915-4d3c435e6238",
+  "kind": "sprite",
+  "out": "enemy/prism_owl.png",
+  "raw": "tools/art_raw/enemy_prism_owl.png",
+  "raw_size": [
+   256,
+   260
+  ],
+  "size": [
+   243,
+   223
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 8 - Monsters/Prism Owl.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bd5a08ea-e397-4cb0-b702-6c649f4c605e"
+ },
+ "enemy_prism_wasp": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "2085b811-79e6-4bba-a55a-6c866b27f57b",
+  "kind": "sprite",
+  "out": "enemy/prism_wasp.png",
+  "raw": "tools/art_raw/enemy_prism_wasp.png",
+  "raw_size": [
+   208,
+   212
+  ],
+  "size": [
+   196,
+   198
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 18 - Monsters/Prism Wasp.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2c55cc76-5e79-45c9-89c5-8a8aea1cb7f5"
+ },
+ "enemy_radiant_seraphim": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "71a25a85-6a4b-4a77-9037-d07c7b0c3f2c",
+  "kind": "sprite",
+  "out": "enemy/radiant_seraphim.png",
+  "raw": "tools/art_raw/enemy_radiant_seraphim.png",
+  "raw_size": [
+   207,
+   210
+  ],
+  "size": [
+   204,
+   206
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 18 - Monsters/Radiant Seraphim.png",
+  "tool": "unzoom_image",
+  "upload": "upload:3e74d08d-479e-4439-aeea-cc2f30375ac2"
+ },
+ "enemy_reef_ripper": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "4b6df36a-623e-4ae2-a5d7-e85290e3b666",
+  "kind": "sprite",
+  "out": "enemy/reef_ripper.png",
+  "raw": "tools/art_raw/enemy_reef_ripper.png",
+  "raw_size": [
+   208,
+   209
+  ],
+  "size": [
+   202,
+   175
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 3 - Monsters/Reef Ripper.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a40170cc-c13c-4a2c-a65c-c8b19976eb55"
+ },
+ "enemy_rift_panther": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "fcb13f3f-d186-4364-bf27-57d7615dc845",
+  "kind": "sprite",
+  "out": "enemy/rift_panther.png",
+  "raw": "tools/art_raw/enemy_rift_panther.png",
+  "raw_size": [
+   176,
+   178
+  ],
+  "size": [
+   164,
+   154
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 9 - Monsters/Rift Panther.png",
+  "tool": "unzoom_image",
+  "upload": "upload:83cea7e0-97f3-431a-9cd6-c0cb9551d425"
+ },
+ "enemy_rift_swarm": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "2f21a610-3ac0-4ff0-a249-2ba86d802a2b",
+  "kind": "sprite",
+  "out": "enemy/rift_swarm.png",
+  "raw": "tools/art_raw/enemy_rift_swarm.png",
+  "raw_size": [
+   153,
+   150
+  ],
+  "size": [
+   120,
+   115
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 19 - Monsters/Rift Swarm.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e5435eda-e56e-484e-b498-21eda671d208"
+ },
+ "enemy_riftborn_devourer": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "7d8bc898-bee8-43b0-b11a-79a5b14763d8",
+  "kind": "sprite",
+  "out": "enemy/riftborn_devourer.png",
+  "raw": "tools/art_raw/enemy_riftborn_devourer.png",
+  "raw_size": [
+   244,
+   233
+  ],
+  "size": [
+   240,
+   199
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 19 - Monsters/Riftborn Devourer.png",
+  "tool": "unzoom_image",
+  "upload": "upload:baecabff-5eec-4339-8927-5543aa4949bf"
+ },
+ "enemy_rot_blossom": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "f1484b6b-5d68-407e-967f-702069b04754",
+  "kind": "sprite",
+  "out": "enemy/rot_blossom.png",
+  "raw": "tools/art_raw/enemy_rot_blossom.png",
+  "raw_size": [
+   208,
+   211
+  ],
+  "size": [
+   202,
+   200
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 16 - Monsters/Rot Blossom.png",
+  "tool": "unzoom_image",
+  "upload": "upload:74c4e806-4437-489c-975e-4045c66d536b"
+ },
+ "enemy_royal_mane": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "f0d22a15-de3f-4b6f-98c0-f1382b4ce8d0",
+  "kind": "sprite",
+  "out": "enemy/royal_mane.png",
+  "raw": "tools/art_raw/enemy_royal_mane.png",
+  "raw_size": [
+   204,
+   206
+  ],
+  "size": [
+   191,
+   172
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 20 - Monsters/Royal Mane.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9c7f8b89-24ed-41b8-84ed-df94a7ace862"
+ },
+ "enemy_ruinbringer_beast": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "1a37a61f-e4ff-4126-bf8b-39177fe4bf58",
+  "kind": "sprite",
+  "out": "enemy/ruinbringer_beast.png",
+  "raw": "tools/art_raw/enemy_ruinbringer_beast.png",
+  "raw_size": [
+   205,
+   207
+  ],
+  "size": [
+   202,
+   193
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 10 - Monsters/Ruinbringer Beast.png",
+  "tool": "unzoom_image",
+  "upload": "upload:f39cc324-3b20-44f2-82d5-03a0ad4bf6a0"
+ },
+ "enemy_sap_mantis": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "595dd6a8-98ee-41f9-9ecf-9627a21002ad",
+  "kind": "sprite",
+  "out": "enemy/sap_mantis.png",
+  "raw": "tools/art_raw/enemy_sap_mantis.png",
+  "raw_size": [
+   204,
+   214
+  ],
+  "size": [
+   191,
+   201
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 6 - Monsters/Sap Mantis.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ac9245ea-4cac-4a6b-b524-972fe8354b7e"
+ },
+ "enemy_shade_jackal": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "13199512-74a5-4358-8a36-a516d9a05387",
+  "kind": "sprite",
+  "out": "enemy/shade_jackal.png",
+  "raw": "tools/art_raw/enemy_shade_jackal.png",
+  "raw_size": [
+   136,
+   137
+  ],
+  "size": [
+   127,
+   101
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 17 - Monsters/Shade Jackal.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a823e417-08d9-49aa-9ea9-0f866addc372"
+ },
+ "enemy_siege_tusker": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "3d6817c1-e9e9-4714-bf91-991b5510fbd3",
+  "kind": "sprite",
+  "out": "enemy/siege_tusker.png",
+  "raw": "tools/art_raw/enemy_siege_tusker.png",
+  "raw_size": [
+   208,
+   209
+  ],
+  "size": [
+   203,
+   191
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 11 - Monsters/Siege Tusker.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0b06cc68-b16f-448c-a986-c3f073559358"
+ },
+ "enemy_singularity_eye": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "77472e26-f4e6-4a8e-a0f8-5c61161ef224",
+  "kind": "sprite",
+  "out": "enemy/singularity_eye.png",
+  "raw": "tools/art_raw/enemy_singularity_eye.png",
+  "raw_size": [
+   211,
+   218
+  ],
+  "size": [
+   186,
+   212
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 19 - Monsters/Singularity Eye.png",
+  "tool": "unzoom_image",
+  "upload": "upload:5bd6fb62-5c10-413a-98aa-05b6346c68fa"
+ },
+ "enemy_skim_fin": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "0b9a34cb-b3b8-46c8-90e7-c07a03accca1",
+  "kind": "sprite",
+  "out": "enemy/skim_fin.png",
+  "raw": "tools/art_raw/enemy_skim_fin.png",
+  "raw_size": [
+   204,
+   205
+  ],
+  "size": [
+   194,
+   164
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 3 - Monsters/Skim Fin.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8d619ea8-09cf-4d8c-ad51-615c0966a007"
+ },
+ "enemy_skyrend_chimera": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "ac9ce353-feb4-4c3e-beca-26dee9ab4d2f",
+  "kind": "sprite",
+  "out": "enemy/skyrend_chimera.png",
+  "raw": "tools/art_raw/enemy_skyrend_chimera.png",
+  "raw_size": [
+   206,
+   210
+  ],
+  "size": [
+   206,
+   174
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 14 - Monsters/Skyrend Chimera.png",
+  "tool": "unzoom_image",
+  "upload": "upload:1f5c41bc-bcff-4d28-8e29-4be37bb7cd28"
+ },
+ "enemy_slag_hound": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "629a0f60-cdc3-47c1-93d9-3de7dc1577d6",
+  "kind": "sprite",
+  "out": "enemy/slag_hound.png",
+  "raw": "tools/art_raw/enemy_slag_hound.png",
+  "raw_size": [
+   203,
+   200
+  ],
+  "size": [
+   189,
+   154
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 15 - Monsters/Slag Hound.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b7f9696f-91b8-4f9c-91dc-da98a5fefd39"
+ },
+ "enemy_sling_kobold": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "0ec1ba62-cf07-4b65-bd99-5cc9e2170fa6",
+  "kind": "sprite",
+  "out": "enemy/sling_kobold.png",
+  "raw": "tools/art_raw/enemy_sling_kobold.png",
+  "raw_size": [
+   199,
+   204
+  ],
+  "size": [
+   179,
+   172
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 11 - Monsters/Sling Kobold.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ffe239ef-6ed8-48c3-a36f-2f94bb38ad58"
+ },
+ "enemy_solar_griffin": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "f2678a7e-8470-4048-8174-c1a15cbb4ad4",
+  "kind": "sprite",
+  "out": "enemy/solar_griffin.png",
+  "raw": "tools/art_raw/enemy_solar_griffin.png",
+  "raw_size": [
+   203,
+   216
+  ],
+  "size": [
+   202,
+   209
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 8 - Monsters/Solar Griffin.png",
+  "tool": "unzoom_image",
+  "upload": "upload:3909ef71-3ff2-4404-be0f-bbfeb000306c"
+ },
+ "enemy_spark_mite": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "edbded10-12c5-4907-acf7-e1c7848fc623",
+  "kind": "sprite",
+  "out": "enemy/spark_mite.png",
+  "raw": "tools/art_raw/enemy_spark_mite.png",
+  "raw_size": [
+   119,
+   115
+  ],
+  "size": [
+   102,
+   84
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 15 - Monsters/Spark Mite.png",
+  "tool": "unzoom_image",
+  "upload": "upload:3417cc27-4c39-484a-9fe1-0db56ed246e5"
+ },
+ "enemy_spore_pod": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "89fb7f83-32b1-4523-af18-489b7117d2a1",
+  "kind": "sprite",
+  "out": "enemy/spore_pod.png",
+  "raw": "tools/art_raw/enemy_spore_pod.png",
+  "raw_size": [
+   204,
+   216
+  ],
+  "size": [
+   181,
+   200
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 2 - Monsters/Spore Pod.png",
+  "tool": "unzoom_image",
+  "upload": "upload:709d7321-a34a-4f38-875b-1106b619148a"
+ },
+ "enemy_squall_mote": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "0c265838-46e9-4859-a78b-dfea61db9845",
+  "kind": "sprite",
+  "out": "enemy/squall_mote.png",
+  "raw": "tools/art_raw/enemy_squall_mote.png",
+  "raw_size": [
+   197,
+   206
+  ],
+  "size": [
+   160,
+   195
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 14 - Monsters/Squall Mote.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d2adb46b-4dc8-4968-9f44-c80cdd9bcdd3"
+ },
+ "enemy_star_beholder": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "24c8820d-5282-443e-9715-b4b40548127c",
+  "kind": "sprite",
+  "out": "enemy/star_beholder.png",
+  "raw": "tools/art_raw/enemy_star_beholder.png",
+  "raw_size": [
+   212,
+   218
+  ],
+  "size": [
+   194,
+   204
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 9 - Monsters/Star Beholder.png",
+  "tool": "unzoom_image",
+  "upload": "upload:adc4c38e-f88d-4b23-b589-a6caece9e7aa"
+ },
+ "enemy_storm_wyvern": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "1e2afc70-c32a-47dc-a1b9-a4b5d881392f",
+  "kind": "sprite",
+  "out": "enemy/storm_wyvern.png",
+  "raw": "tools/art_raw/enemy_storm_wyvern.png",
+  "raw_size": [
+   204,
+   203
+  ],
+  "size": [
+   196,
+   192
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 14 - Monsters/Storm Wyvern.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b09fb93b-1b32-48ba-a60c-d4f6bf5b6fe5"
+ },
+ "enemy_sunbeam_moth": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "386b5d3c-445f-4090-9d58-08834a896663",
+  "kind": "sprite",
+  "out": "enemy/sunbeam_moth.png",
+  "raw": "tools/art_raw/enemy_sunbeam_moth.png",
+  "raw_size": [
+   209,
+   211
+  ],
+  "size": [
+   203,
+   193
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 18 - Monsters/Sunbeam Moth.png",
+  "tool": "unzoom_image",
+  "upload": "upload:1169fbcc-6b74-4660-adca-4dc1499eb3fb"
+ },
+ "enemy_sunmane_lion": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "542a2523-c598-421d-bed7-c49730479cf1",
+  "kind": "sprite",
+  "out": "enemy/sunmane_lion.png",
+  "raw": "tools/art_raw/enemy_sunmane_lion.png",
+  "raw_size": [
+   209,
+   213
+  ],
+  "size": [
+   185,
+   198
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 8 - Monsters/Sunmane Lion.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8fd713f7-2101-420e-9115-71be9ef2c746"
+ },
+ "enemy_talon_harpy": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "cb1f3b60-0739-4815-b000-8f9e0fb54472",
+  "kind": "sprite",
+  "out": "enemy/talon_harpy.png",
+  "raw": "tools/art_raw/enemy_talon_harpy.png",
+  "raw_size": [
+   206,
+   212
+  ],
+  "size": [
+   181,
+   206
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 4 - Monsters/Talon Harpy.png",
+  "tool": "unzoom_image",
+  "upload": "upload:73af7ad9-cfc0-4f2c-88b1-a0bfb817f929"
+ },
+ "enemy_tempest_roc": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "8f885c54-e9b4-4b6f-ae0a-6864e8a842a1",
+  "kind": "sprite",
+  "out": "enemy/tempest_roc.png",
+  "raw": "tools/art_raw/enemy_tempest_roc.png",
+  "raw_size": [
+   208,
+   213
+  ],
+  "size": [
+   206,
+   193
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 4 - Monsters/Tempest Roc.png",
+  "tool": "unzoom_image",
+  "upload": "upload:930544f9-0f28-40a4-b68d-f9db436873be"
+ },
+ "enemy_thorn_hornet": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "b1c97b42-3b2d-4167-a4ca-8303b879e793",
+  "kind": "sprite",
+  "out": "enemy/thorn_hornet.png",
+  "raw": "tools/art_raw/enemy_thorn_hornet.png",
+  "raw_size": [
+   251,
+   246
+  ],
+  "size": [
+   227,
+   219
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 16 - Monsters/Thorn Hornet.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0cec83c3-3e82-4362-96a2-3a85f0cbd255"
+ },
+ "enemy_thorn_lasher": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "c1e90a58-924c-4063-ab2a-e7690ddb4d5e",
+  "kind": "sprite",
+  "out": "enemy/thorn_lasher.png",
+  "raw": "tools/art_raw/enemy_thorn_lasher.png",
+  "raw_size": [
+   205,
+   211
+  ],
+  "size": [
+   191,
+   185
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 2 - Monsters/Thorn Lasher.png",
+  "tool": "unzoom_image",
+  "upload": "upload:c1bb5e6f-7b67-40cd-bded-043eafe39ff2"
+ },
+ "enemy_thunder_shrike": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "07d91dc8-38f5-446d-8c0c-c8d3fc2af734",
+  "kind": "sprite",
+  "out": "enemy/thunder_shrike.png",
+  "raw": "tools/art_raw/enemy_thunder_shrike.png",
+  "raw_size": [
+   206,
+   212
+  ],
+  "size": [
+   202,
+   196
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 14 - Monsters/Thunder Shrike.png",
+  "tool": "unzoom_image",
+  "upload": "upload:10380c4a-dd39-4ae3-a5dd-e73d43de1768"
+ },
+ "enemy_tidebreaker_kraken": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "d688fa1f-34d7-4161-a80d-89332dd5808d",
+  "kind": "sprite",
+  "out": "enemy/tidebreaker_kraken.png",
+  "raw": "tools/art_raw/enemy_tidebreaker_kraken.png",
+  "raw_size": [
+   200,
+   208
+  ],
+  "size": [
+   196,
+   194
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 3 - Monsters/Tidebreaker Kraken.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e5667aed-7647-44ac-a32e-430e2672acf4"
+ },
+ "enemy_timber_wolf": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "8a3f2180-0c80-40c9-b49d-73cda14f63f9",
+  "kind": "sprite",
+  "out": "enemy/timber_wolf.png",
+  "raw": "tools/art_raw/enemy_timber_wolf.png",
+  "raw_size": [
+   198,
+   203
+  ],
+  "size": [
+   168,
+   162
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 1 - Monsters/Timber Wolf.png"
+ },
+ "enemy_tusker_cub": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "7f7341da-8162-4f6e-b835-b9e425c89934",
+  "kind": "sprite",
+  "out": "enemy/tusker_cub.png",
+  "raw": "tools/art_raw/enemy_tusker_cub.png",
+  "raw_size": [
+   172,
+   176
+  ],
+  "size": [
+   135,
+   137
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 1 - Monsters/Tusker Cub.png",
+  "tool": "unzoom_image",
+  "upload": "upload:65518c17-a805-4257-941f-13ff17fb9d28"
+ },
+ "enemy_verdant_stag": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "57414bf9-61e7-4322-9673-b70b2d37c89d",
+  "kind": "sprite",
+  "out": "enemy/verdant_stag.png",
+  "raw": "tools/art_raw/enemy_verdant_stag.png",
+  "raw_size": [
+   206,
+   206
+  ],
+  "size": [
+   179,
+   199
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 6 - Monsters/Verdant Stag.png",
+  "tool": "unzoom_image",
+  "upload": "upload:a684beb6-e4bc-4fec-96ba-18fc4f61d283"
+ },
+ "enemy_void_leech": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "4a7ccc60-cbb5-4fa4-9cfe-d470399c1030",
+  "kind": "sprite",
+  "out": "enemy/void_leech.png",
+  "raw": "tools/art_raw/enemy_void_leech.png",
+  "raw_size": [
+   208,
+   214
+  ],
+  "size": [
+   118,
+   196
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 9 - Monsters/Void Leech.png",
+  "tool": "unzoom_image",
+  "upload": "upload:eb2b829a-8507-4468-9d8c-d8dd8884bc8b"
+ },
+ "enemy_void_monolith": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "4e220bd2-8109-4098-bf4c-d7a8f0894f32",
+  "kind": "sprite",
+  "out": "enemy/void_monolith.png",
+  "raw": "tools/art_raw/enemy_void_monolith.png",
+  "raw_size": [
+   312,
+   314
+  ],
+  "size": [
+   270,
+   306
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 19 - Monsters/Void Monolith.png",
+  "tool": "unzoom_image",
+  "upload": "upload:88f817f9-830e-4cc1-8b2a-11fa5de7bc6d"
+ },
+ "enemy_vulcan_wyrm": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "8c4e3856-7265-4ff9-a257-716c088c366f",
+  "kind": "sprite",
+  "out": "enemy/vulcan_wyrm.png",
+  "raw": "tools/art_raw/enemy_vulcan_wyrm.png",
+  "raw_size": [
+   204,
+   208
+  ],
+  "size": [
+   199,
+   200
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 5 - Monsters/Vulcan Wyrm.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e2f1bade-50ba-4d03-876c-7a7f21bc0c90"
+ },
+ "enemy_wail_specter": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "08be4f71-718a-4ea6-aa52-c38217c4f04b",
+  "kind": "sprite",
+  "out": "enemy/wail_specter.png",
+  "raw": "tools/art_raw/enemy_wail_specter.png",
+  "raw_size": [
+   204,
+   203
+  ],
+  "size": [
+   176,
+   195
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 7 - Monsters/Wail Specter.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e156d943-d7b9-4654-bfab-05b1afec0452"
+ },
+ "enemy_wallbreaker_direbear": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "51925fef-8d72-452b-9be3-99dbbc968d1b",
+  "kind": "sprite",
+  "out": "enemy/wallbreaker_direbear.png",
+  "raw": "tools/art_raw/enemy_wallbreaker_direbear.png",
+  "raw_size": [
+   208,
+   207
+  ],
+  "size": [
+   201,
+   192
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 11 - Monsters/Wallbreaker Direbear.png",
+  "tool": "unzoom_image",
+  "upload": "upload:aa54357c-81dd-4a5c-b378-1038e17af14c"
+ },
+ "enemy_warp_prowler": {
+  "face": "left",
+  "group": "6_act2_monsters",
+  "job": "812e7925-9cf0-4bcb-b093-421ca647791c",
+  "kind": "sprite",
+  "out": "enemy/warp_prowler.png",
+  "raw": "tools/art_raw/enemy_warp_prowler.png",
+  "raw_size": [
+   204,
+   208
+  ],
+  "size": [
+   190,
+   177
+  ],
+  "src": "Act 2 Monster/Act 2 - Region 19 - Monsters/Warp Prowler.png",
+  "tool": "unzoom_image",
+  "upload": "upload:5ff2eac8-c0fa-4865-b468-23e62a8998d7"
+ },
+ "enemy_zephyr_wisp": {
+  "face": "left",
+  "group": "3_act1_monsters",
+  "job": "f413ee56-0d71-467b-b62c-db722413a1da",
+  "kind": "sprite",
+  "out": "enemy/zephyr_wisp.png",
+  "raw": "tools/art_raw/enemy_zephyr_wisp.png",
+  "raw_size": [
+   203,
+   198
+  ],
+  "size": [
+   125,
+   173
+  ],
+  "src": "Act 1 Monster/Act 1 - Region 4 - Monsters/Zephyr Wisp.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9944f072-c2de-4f82-be4d-a236178bd3ea"
+ },
+ "evo_air": {
+  "face": "right",
+  "group": "1_core",
+  "job": "c583c3f7-7999-4046-b928-e80cd65411fe",
+  "kind": "sprite",
+  "out": "majimon/air_evo.png",
+  "raw": "tools/art_raw/evo_air.png",
+  "raw_size": [
+   205,
+   213
+  ],
+  "size": [
+   198,
+   203
+  ],
+  "src": "Evolved Majimon/HurjiMon.png",
+  "upload": "upload:fecb1139-a3a6-4207-be79-5b92fe7cc6d0"
+ },
+ "evo_death": {
+  "face": "right",
+  "group": "1_core",
+  "job": "d1f4fc69-5c8b-4067-9d3a-befe73a1380d",
+  "kind": "sprite",
+  "out": "majimon/death_evo.png",
+  "raw": "tools/art_raw/evo_death.png",
+  "raw_size": [
+   211,
+   215
+  ],
+  "size": [
+   181,
+   211
+  ],
+  "src": "Evolved Majimon/ReajiMon.png",
+  "upload": "upload:5d3cfb6c-c860-40e0-80f7-5da534b1d6a8"
+ },
+ "evo_earth": {
+  "face": "right",
+  "group": "1_core",
+  "job": "d588a767-731e-4e7c-8de8-3f92ea63be61",
+  "kind": "sprite",
+  "out": "majimon/earth_evo.png",
+  "raw": "tools/art_raw/evo_earth.png",
+  "raw_size": [
+   313,
+   323
+  ],
+  "size": [
+   309,
+   254
+  ],
+  "src": "Evolved Majimon/QuajiMon.png",
+  "upload": "upload:24551dc9-e5da-437f-9610-da8586672b7e"
+ },
+ "evo_fire": {
+  "face": "right",
+  "group": "1_core",
+  "job": "32b9f6d5-720f-4185-8c59-77a57feeac66",
+  "kind": "sprite",
+  "out": "majimon/fire_evo.png",
+  "raw": "tools/art_raw/evo_fire.png",
+  "raw_size": [
+   204,
+   212
+  ],
+  "size": [
+   193,
+   204
+  ],
+  "src": "Evolved Majimon/InfajiMon.png"
+ },
+ "evo_life": {
+  "face": "right",
+  "group": "1_core",
+  "job": "9e4c1993-fe94-461d-b96b-aaf5ad4da269",
+  "kind": "sprite",
+  "out": "majimon/life_evo.png",
+  "raw": "tools/art_raw/evo_life.png",
+  "raw_size": [
+   210,
+   213
+  ],
+  "size": [
+   165,
+   210
+  ],
+  "src": "Evolved Majimon/VerjiMon.png",
+  "upload": "upload:c1d3600e-2c9a-42e1-90d5-4bd245ac1e4a"
+ },
+ "evo_light": {
+  "face": "right",
+  "group": "1_core",
+  "job": "87f656d5-2639-4e43-9157-977f6967a712",
+  "kind": "sprite",
+  "out": "majimon/light_evo.png",
+  "raw": "tools/art_raw/evo_light.png",
+  "raw_size": [
+   253,
+   251
+  ],
+  "size": [
+   149,
+   241
+  ],
+  "src": "Evolved Majimon/RadjiMon.png",
+  "upload": "upload:ff1b53f8-cb2e-4cfa-8f35-d84e6054f547"
+ },
+ "evo_naji": {
+  "face": "right",
+  "group": "1_core",
+  "job": "ebe499b2-1739-47d8-a7a9-20494f825968",
+  "kind": "sprite",
+  "out": "majimon/naji_evo.png",
+  "raw": "tools/art_raw/evo_naji.png",
+  "raw_size": [
+   169,
+   173
+  ],
+  "size": [
+   156,
+   166
+  ],
+  "src": "Evolved Majimon/NovajiMon.png",
+  "upload": "upload:4d331d06-b031-4de1-93d3-b0bf40963f89"
+ },
+ "evo_void": {
+  "face": "right",
+  "group": "1_core",
+  "job": "fdb6aa90-4826-4a26-b33a-80c91ac1167f",
+  "kind": "sprite",
+  "out": "majimon/void_evo.png",
+  "raw": "tools/art_raw/evo_void.png",
+  "raw_size": [
+   211,
+   210
+  ],
+  "size": [
+   169,
+   203
+  ],
+  "src": "Evolved Majimon/SinjiMon.png",
+  "upload": "upload:8dce07cb-4ce8-4a65-b97c-276d2a715a44"
+ },
+ "evo_water": {
+  "face": "right",
+  "group": "1_core",
+  "job": "d63efa8f-93cf-4536-994e-2ba981dae285",
+  "kind": "sprite",
+  "out": "majimon/water_evo.png",
+  "raw": "tools/art_raw/evo_water.png",
+  "raw_size": [
+   193,
+   205
+  ],
+  "size": [
+   181,
+   180
+  ],
+  "src": "Evolved Majimon/TsujiMon.png",
+  "upload": "upload:2edc1c8c-0470-495e-9148-09762587b1e0"
+ },
+ "fusion_air_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "9cc40257-988d-41fc-ac35-063438e631a7",
+  "kind": "sprite",
+  "out": "fusion/air_death.png",
+  "raw": "tools/art_raw/fusion_air_death.png",
+  "raw_size": [
+   211,
+   215
+  ],
+  "size": [
+   205,
+   209
+  ],
+  "src": "Fusion Majimon/WrajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e241b31e-905e-4047-9c47-0b6bfa8fc52e"
+ },
+ "fusion_air_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "f6d692a5-adf4-48dd-96de-f4802a5f8888",
+  "kind": "sprite",
+  "out": "fusion/air_life.png",
+  "raw": "tools/art_raw/fusion_air_life.png",
+  "raw_size": [
+   249,
+   245
+  ],
+  "size": [
+   232,
+   233
+  ],
+  "src": "Fusion Majimon/SpojiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:24371a56-ea36-42a3-be9f-8d086d6cd583"
+ },
+ "fusion_air_light": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "e2defeea-886e-4a66-8b02-958a3bb646c4",
+  "kind": "sprite",
+  "out": "fusion/air_light.png",
+  "raw": "tools/art_raw/fusion_air_light.png",
+  "raw_size": [
+   316,
+   313
+  ],
+  "size": [
+   298,
+   303
+  ],
+  "src": "Fusion Majimon/AurojiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4dd72f0e-b930-4450-b2fb-f93f582565e4"
+ },
+ "fusion_air_void": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "032bc89d-b9fe-4383-ac3f-72c88344c6f9",
+  "kind": "sprite",
+  "out": "fusion/air_void.png",
+  "raw": "tools/art_raw/fusion_air_void.png",
+  "raw_size": [
+   138,
+   137
+  ],
+  "size": [
+   132,
+   129
+  ],
+  "src": "Fusion Majimon/RifjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4f21310f-43a6-4d5c-af03-db7e93370fcd"
+ },
+ "fusion_earth_air": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "6684da21-7149-40e4-a52c-f3a9c8d50194",
+  "kind": "sprite",
+  "out": "fusion/earth_air.png",
+  "raw": "tools/art_raw/fusion_earth_air.png",
+  "raw_size": [
+   138,
+   140
+  ],
+  "size": [
+   134,
+   131
+  ],
+  "src": "Fusion Majimon/SanjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bf9bb3d8-60f1-463d-ad98-3d76ed300cd8"
+ },
+ "fusion_earth_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "a7988b2a-0978-4a91-a271-1358c6ebdb76",
+  "kind": "sprite",
+  "out": "fusion/earth_death.png",
+  "raw": "tools/art_raw/fusion_earth_death.png",
+  "raw_size": [
+   127,
+   120
+  ],
+  "size": [
+   123,
+   102
+  ],
+  "src": "Fusion Majimon/GrajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:99245a2d-3280-45be-94ed-6123f135d70e"
+ },
+ "fusion_earth_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "5527ec98-27ad-4e66-b0dc-a6fa7e975a46",
+  "kind": "sprite",
+  "out": "fusion/earth_life.png",
+  "raw": "tools/art_raw/fusion_earth_life.png",
+  "raw_size": [
+   249,
+   244
+  ],
+  "size": [
+   242,
+   227
+  ],
+  "src": "Fusion Majimon/BriajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:282be1c9-db02-4783-8b59-3781a304cfa9"
+ },
+ "fusion_earth_light": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "18ee7766-7155-48c9-a6e8-4acaff31135e",
+  "kind": "sprite",
+  "out": "fusion/earth_light.png",
+  "raw": "tools/art_raw/fusion_earth_light.png",
+  "raw_size": [
+   245,
+   241
+  ],
+  "size": [
+   230,
+   200
+  ],
+  "src": "Fusion Majimon/CryjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:26ffa284-072d-4a53-a69e-d81b7c495066"
+ },
+ "fusion_earth_void": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "b7140e61-9ff5-4a2e-b2c3-20efcdfc6807",
+  "kind": "sprite",
+  "out": "fusion/earth_void.png",
+  "raw": "tools/art_raw/fusion_earth_void.png",
+  "raw_size": [
+   250,
+   255
+  ],
+  "size": [
+   244,
+   224
+  ],
+  "src": "Fusion Majimon/ObjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0551f540-2dfd-453b-b6b1-63027bd264b3"
+ },
+ "fusion_fire_air": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "8378d70e-8900-4941-b233-aa0fc0ef21ff",
+  "kind": "sprite",
+  "out": "fusion/fire_air.png",
+  "raw": "tools/art_raw/fusion_fire_air.png",
+  "raw_size": [
+   209,
+   210
+  ],
+  "size": [
+   204,
+   205
+  ],
+  "src": "Fusion Majimon/PlajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:adbaf6c7-91b8-4ab0-81bc-ad77f159bf45"
+ },
+ "fusion_fire_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "3b6d1ca3-030a-4a58-b385-8745cd123898",
+  "kind": "sprite",
+  "out": "fusion/fire_death.png",
+  "raw": "tools/art_raw/fusion_fire_death.png",
+  "raw_size": [
+   137,
+   138
+  ],
+  "size": [
+   135,
+   137
+  ],
+  "src": "Fusion Majimon/HelajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:524d678f-17d3-4e07-932d-33a97acaf910"
+ },
+ "fusion_fire_earth": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "8f6c1706-e61d-4cf4-a7de-872cb6a4e7c6",
+  "kind": "sprite",
+  "out": "fusion/fire_earth.png",
+  "raw": "tools/art_raw/fusion_fire_earth.png",
+  "raw_size": [
+   207,
+   212
+  ],
+  "size": [
+   203,
+   193
+  ],
+  "src": "Fusion Majimon/MagjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:c43549ff-47f9-4a0e-ba8c-950d784a2f09"
+ },
+ "fusion_fire_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "cf15b681-ef13-4766-b5fa-dc4c42c9f18d",
+  "kind": "sprite",
+  "out": "fusion/fire_life.png",
+  "raw": "tools/art_raw/fusion_fire_life.png",
+  "raw_size": [
+   207,
+   207
+  ],
+  "size": [
+   202,
+   205
+  ],
+  "src": "Fusion Majimon/PhojiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9711eb03-d196-4b0e-8eaf-27b2cc1e0816"
+ },
+ "fusion_fire_light": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "f4288996-e2d9-4280-8fc7-d17396832bd9",
+  "kind": "sprite",
+  "out": "fusion/fire_light.png",
+  "raw": "tools/art_raw/fusion_fire_light.png",
+  "raw_size": [
+   212,
+   215
+  ],
+  "size": [
+   196,
+   213
+  ],
+  "src": "Fusion Majimon/SolajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:01e20209-1db8-4ca7-b403-6bf16e08a381"
+ },
+ "fusion_fire_void": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "983f9a5f-4669-48df-a1fe-c3cb5282ccbc",
+  "kind": "sprite",
+  "out": "fusion/fire_void.png",
+  "raw": "tools/art_raw/fusion_fire_void.png",
+  "raw_size": [
+   211,
+   219
+  ],
+  "size": [
+   205,
+   216
+  ],
+  "src": "Fusion Majimon/NethajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9612b781-aac8-4bba-affc-916d44bc428f"
+ },
+ "fusion_fire_water": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "34418bbb-22fe-4d44-954e-1c9be125b58a",
+  "kind": "sprite",
+  "out": "fusion/fire_water.png",
+  "raw": "tools/art_raw/fusion_fire_water.png",
+  "raw_size": [
+   205,
+   215
+  ],
+  "size": [
+   200,
+   211
+  ],
+  "src": "Fusion Majimon/StajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:4496c5b6-f55c-4236-9636-8bbe41d02114"
+ },
+ "fusion_life_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "98445037-14a0-44c6-b39c-0901fdf7edce",
+  "kind": "sprite",
+  "out": "fusion/life_death.png",
+  "raw": "tools/art_raw/fusion_life_death.png",
+  "raw_size": [
+   247,
+   241
+  ],
+  "size": [
+   227,
+   225
+  ],
+  "src": "Fusion Majimon/CycjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b09b271e-56b9-4bd3-b32b-97cff6468d18"
+ },
+ "fusion_light_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "25346f4f-5fac-4f53-9a00-47a2c9b161be",
+  "kind": "sprite",
+  "out": "fusion/light_death.png",
+  "raw": "tools/art_raw/fusion_light_death.png",
+  "raw_size": [
+   174,
+   179
+  ],
+  "size": [
+   155,
+   174
+  ],
+  "src": "Fusion Majimon/JudjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:7c1ad7b3-bc25-4076-8889-adeb9c69585b"
+ },
+ "fusion_light_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "3485bd73-96e3-47ad-a665-1c8b14a24dad",
+  "kind": "sprite",
+  "out": "fusion/light_life.png",
+  "raw": "tools/art_raw/fusion_light_life.png",
+  "raw_size": [
+   316,
+   317
+  ],
+  "size": [
+   261,
+   305
+  ],
+  "src": "Fusion Majimon/BlojiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:49cec580-d705-4a74-8a30-110755f3d661"
+ },
+ "fusion_light_void": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "fa616d12-7cec-498c-bd6c-4c85271239b0",
+  "kind": "sprite",
+  "out": "fusion/light_void.png",
+  "raw": "tools/art_raw/fusion_light_void.png",
+  "raw_size": [
+   313,
+   310
+  ],
+  "size": [
+   228,
+   307
+  ],
+  "src": "Fusion Majimon/EclijiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9211a3be-c568-48df-8992-976e654f6f48"
+ },
+ "fusion_void_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "d42f80e8-c7f8-4617-ba2a-a1e740d95c08",
+  "kind": "sprite",
+  "out": "fusion/void_death.png",
+  "raw": "tools/art_raw/fusion_void_death.png",
+  "raw_size": [
+   212,
+   213
+  ],
+  "size": [
+   196,
+   205
+  ],
+  "src": "Fusion Majimon/OblijiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b805bbc2-e9d7-4c9b-b008-e676f67269be"
+ },
+ "fusion_void_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "2d88b9c3-4c11-4499-aae4-9b08889dd733",
+  "kind": "sprite",
+  "out": "fusion/void_life.png",
+  "raw": "tools/art_raw/fusion_void_life.png",
+  "raw_size": [
+   207,
+   210
+  ],
+  "size": [
+   199,
+   203
+  ],
+  "src": "Fusion Majimon/ParajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:f3afdc7b-edf9-4123-9b90-2df1aa141a05"
+ },
+ "fusion_water_air": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "6c9aed37-37c8-43be-af76-086c4e0518f7",
+  "kind": "sprite",
+  "out": "fusion/water_air.png",
+  "raw": "tools/art_raw/fusion_water_air.png",
+  "raw_size": [
+   208,
+   217
+  ],
+  "size": [
+   200,
+   193
+  ],
+  "src": "Fusion Majimon/BliajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:7c1b2b03-4d4e-4e40-80da-37d2aeab9553"
+ },
+ "fusion_water_death": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "13a3299a-dd3a-4be2-82f3-0d9d121bf0b9",
+  "kind": "sprite",
+  "out": "fusion/water_death.png",
+  "raw": "tools/art_raw/fusion_water_death.png",
+  "raw_size": [
+   209,
+   208
+  ],
+  "size": [
+   201,
+   194
+  ],
+  "src": "Fusion Majimon/StyjiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d063583d-6017-426b-b4ef-0db466148f9b"
+ },
+ "fusion_water_earth": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "e87eec8b-7dc3-4896-85f3-af6c8a265d51",
+  "kind": "sprite",
+  "out": "fusion/water_earth.png",
+  "raw": "tools/art_raw/fusion_water_earth.png",
+  "raw_size": [
+   207,
+   207
+  ],
+  "size": [
+   203,
+   168
+  ],
+  "src": "Fusion Majimon/SwajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8aa58433-8a1a-4082-9bd3-4c1fd876465f"
+ },
+ "fusion_water_life": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "128d21fe-a710-438b-a2a8-c558237b2565",
+  "kind": "sprite",
+  "out": "fusion/water_life.png",
+  "raw": "tools/art_raw/fusion_water_life.png",
+  "raw_size": [
+   250,
+   246
+  ],
+  "size": [
+   235,
+   228
+  ],
+  "src": "Fusion Majimon/OajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:b98a8555-ad26-4845-b460-241a6f7c8bf6"
+ },
+ "fusion_water_light": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "270dac24-be35-4363-8697-e898e5e24898",
+  "kind": "sprite",
+  "out": "fusion/water_light.png",
+  "raw": "tools/art_raw/fusion_water_light.png",
+  "raw_size": [
+   208,
+   215
+  ],
+  "size": [
+   193,
+   204
+  ],
+  "src": "Fusion Majimon/PrijiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6042716f-9b65-40b5-ab19-62adbd0c948b"
+ },
+ "fusion_water_void": {
+  "face": "right",
+  "group": "5_fusion",
+  "job": "9c0f13e9-37a6-4034-9492-713096840bdf",
+  "kind": "sprite",
+  "out": "fusion/water_void.png",
+  "raw": "tools/art_raw/fusion_water_void.png",
+  "raw_size": [
+   207,
+   211
+  ],
+  "size": [
+   203,
+   202
+  ],
+  "src": "Fusion Majimon/AbajiMon.png",
+  "tool": "unzoom_image",
+  "upload": "upload:584dcad0-c0fc-442d-852b-4c3df41309b8"
+ },
+ "hero": {
+  "face": "right",
+  "group": "1_core",
+  "job": "da61fcd9-0d87-4255-ab82-ec22fbcd2535",
+  "kind": "sprite",
+  "out": "hero/hero.png",
+  "raw": "tools/art_raw/hero.png",
+  "raw_size": [
+   194,
+   222
+  ],
+  "size": [
+   132,
+   218
+  ],
+  "src": "Main Character & Lunamon/Main-Character.png"
+ },
+ "lunamon": {
+  "face": "right",
+  "group": "1_core",
+  "job": "68ceeefc-7457-48de-b854-f58d32c53092",
+  "kind": "sprite",
+  "out": "companion/lunamon.png",
+  "raw": "tools/art_raw/lunamon.png",
+  "raw_size": [
+   125,
+   128
+  ],
+  "size": [
+   101,
+   120
+  ],
+  "src": "Main Character & Lunamon/LunaMon.png"
+ },
+ "region_01": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "a363b6fe-3881-414c-88c9-4ae0e439a046",
+  "kind": "map",
+  "out": "regions/r01",
+  "raw": "tools/art_raw/region_01.png",
+  "raw_size": [
+   421,
+   236
+  ],
+  "src": "Act 1 Regions/01_Hearthwood_Village_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6655ac7d-5544-4ef4-ae4c-f736ba58cf51"
+ },
+ "region_02": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "9312a487-c7d3-476d-b53e-b4cee1e23c49",
+  "kind": "map",
+  "out": "regions/r02",
+  "raw": "tools/art_raw/region_02.png",
+  "raw_size": [
+   422,
+   245
+  ],
+  "src": "Act 1 Regions/02_Brambledeep_Wilds_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d147b6c0-d030-4235-9a12-10a5fb74261f"
+ },
+ "region_03": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "06dff516-b31a-4c20-8598-91197a54b6f9",
+  "kind": "map",
+  "out": "regions/r03",
+  "raw": "tools/art_raw/region_03.png",
+  "raw_size": [
+   416,
+   236
+  ],
+  "src": "Act 1 Regions/03_Tidebreak_Coast_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e3793aca-4d16-40e7-8843-d1bb6ce6167f"
+ },
+ "region_04": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "0c13d7b9-abed-4fee-9bff-82071d77632d",
+  "kind": "map",
+  "out": "regions/r04",
+  "raw": "tools/art_raw/region_04.png",
+  "raw_size": [
+   422,
+   241
+  ],
+  "src": "Act 1 Regions/04_Windspire_Ridge_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:2afa4b4b-be00-445c-9fcc-b0f46b630bc5"
+ },
+ "region_05": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "2a65384d-592a-4431-938e-69263bbd0c53",
+  "kind": "map",
+  "out": "regions/r05",
+  "raw": "tools/art_raw/region_05.png",
+  "raw_size": [
+   423,
+   237
+  ],
+  "src": "Act 1 Regions/05_Cinderfall_Caldera_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:05e24dc4-fa24-49f4-8883-3c3f783fa44b"
+ },
+ "region_06": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "e33223f0-1994-4c2a-bc4c-b248c1a5de7e",
+  "kind": "map",
+  "out": "regions/r06",
+  "raw": "tools/art_raw/region_06.png",
+  "raw_size": [
+   417,
+   240
+  ],
+  "src": "Act 1 Regions/06_Elderbloom_Canopy_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:5613801c-10b8-47ed-94b0-db58e36fd198"
+ },
+ "region_07": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "99615495-bfbc-4214-9b10-850833d23c83",
+  "kind": "map",
+  "out": "regions/r07",
+  "raw": "tools/art_raw/region_07.png",
+  "raw_size": [
+   419,
+   235
+  ],
+  "src": "Act 1 Regions/07_Ashen_Hollow_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:69bea633-08ca-4ae5-adcb-df50a38586ba"
+ },
+ "region_08": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "a5a01905-42b0-4fe5-acdf-041442acc4a0",
+  "kind": "map",
+  "out": "regions/r08",
+  "raw": "tools/art_raw/region_08.png",
+  "raw_size": [
+   420,
+   234
+  ],
+  "src": "Act 1 Regions/08_Sunspire_Sanctum_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:18863f5e-c078-468b-b0ea-d93079e2d8ab"
+ },
+ "region_09": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "c3d946d4-a061-4120-ad8c-0ea0eed1b6c9",
+  "kind": "map",
+  "out": "regions/r09",
+  "raw": "tools/art_raw/region_09.png",
+  "raw_size": [
+   420,
+   237
+  ],
+  "src": "Act 1 Regions/09_Nullveil_Expanse_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:bb14e5b0-efbc-4076-8ac2-4ce746bff399"
+ },
+ "region_10": {
+  "face": "",
+  "group": "2_act1_maps",
+  "job": "2d63a2a3-aff0-4d54-b293-a87431116cab",
+  "kind": "map",
+  "out": "regions/r10",
+  "raw": "tools/art_raw/region_10.png",
+  "raw_size": [
+   421,
+   236
+  ],
+  "src": "Act 1 Regions/10_Shattered_Hearthwood_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:6806de2d-3b5e-491c-8935-b8f886cae879"
+ },
+ "region_11": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "d548d0c2-0a87-4566-bcaf-16db2c142b9e",
+  "kind": "map",
+  "out": "regions/r11",
+  "raw": "tools/art_raw/region_11.png",
+  "raw_size": [
+   417,
+   238
+  ],
+  "src": "Act 2 Regions/11_Ironwall_Bastion_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:ffc90181-ffe4-4cbc-a822-38c93aa1f6f8"
+ },
+ "region_12": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "26d70ea8-fbcb-4451-8c0c-da351b3e3034",
+  "kind": "map",
+  "out": "regions/r12",
+  "raw": "tools/art_raw/region_12.png",
+  "raw_size": [
+   426,
+   237
+  ],
+  "src": "Act 2 Regions/12_Stonebloom_Keep_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:8d0d1047-3f24-4db7-b328-64250a0f5c9a"
+ },
+ "region_13": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "4225c103-2422-4464-9035-86ac5ecffed9",
+  "kind": "map",
+  "out": "regions/r13",
+  "raw": "tools/art_raw/region_13.png",
+  "raw_size": [
+   418,
+   234
+  ],
+  "src": "Act 2 Regions/13_Port_Maris_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:0073f894-9f67-4ec3-a639-6a0e82a67492"
+ },
+ "region_14": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "2b83c225-18f3-4c04-aee7-47a5b544a578",
+  "kind": "map",
+  "out": "regions/r14",
+  "raw": "tools/art_raw/region_14.png",
+  "raw_size": [
+   428,
+   236
+  ],
+  "src": "Act 2 Regions/14_Cloudcrest_Spire_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:d17d7516-d03a-41c2-8710-3b48a118815e"
+ },
+ "region_15": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "e352f337-73b1-4f2e-aa0a-b75240484a68",
+  "kind": "map",
+  "out": "regions/r15",
+  "raw": "tools/art_raw/region_15.png",
+  "raw_size": [
+   422,
+   237
+  ],
+  "src": "Act 2 Regions/15_Pyreforge_Foundry_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:72ea5f09-ce42-4e7b-8c6e-e57832c246c2"
+ },
+ "region_16": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "2df88d9c-55e2-4109-88d4-a569fcb3282b",
+  "kind": "map",
+  "out": "regions/r16",
+  "raw": "tools/art_raw/region_16.png",
+  "raw_size": [
+   421,
+   237
+  ],
+  "src": "Act 2 Regions/16_Sylvanhold_Haven_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:874b3573-f482-4190-9b4e-7f49b804bfe4"
+ },
+ "region_17": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "b01321da-fa4a-496c-9d58-7c7e4927df66",
+  "kind": "map",
+  "out": "regions/r17",
+  "raw": "tools/art_raw/region_17.png",
+  "raw_size": [
+   417,
+   234
+  ],
+  "src": "Act 2 Regions/17_Gloomspire_Ward_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:e13554a8-b123-490b-982e-40c0e196134e"
+ },
+ "region_18": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "15cfdaa1-b599-411c-9615-adbdf99fe5e6",
+  "kind": "map",
+  "out": "regions/r18",
+  "raw": "tools/art_raw/region_18.png",
+  "raw_size": [
+   415,
+   235
+  ],
+  "src": "Act 2 Regions/18_Dawncrest_Basilica_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:9854d923-9f7d-49be-9bdf-769fae149bf4"
+ },
+ "region_19": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "c90a80cd-2f3b-4f23-9663-b2496d55d6d8",
+  "kind": "map",
+  "out": "regions/r19",
+  "raw": "tools/art_raw/region_19.png",
+  "raw_size": [
+   422,
+   238
+  ],
+  "src": "Act 2 Regions/19_Riftwatch_Outpost_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:86e73be1-3284-4e89-a635-4c40bab523c4"
+ },
+ "region_20": {
+  "face": "",
+  "group": "7_act2_maps",
+  "job": "9782f76c-a83a-43fd-9713-9280e6852465",
+  "kind": "map",
+  "out": "regions/r20",
+  "raw": "tools/art_raw/region_20.png",
+  "raw_size": [
+   422,
+   237
+  ],
+  "src": "Act 2 Regions/20_Aurelia_Capital_Concept.png",
+  "tool": "unzoom_image",
+  "upload": "upload:5b179f13-a379-4533-acae-efe358a2feaf"
+ }
+}

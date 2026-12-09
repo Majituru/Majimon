@@ -34,15 +34,16 @@
 
 | Değer | Formül (F ≤ 200) | Endless (F > 200) |
 |---|---|---|
-| Ön Sıra HP | `HP(F) = {{P:hp_base}} × {{P:hp_growth}}^(Fe − 1)` | aynı formül, `Fe = max(201, F − {{P:endless_asc_floors}} × Ascension)` |
-| Ön Sıra hasarı (vuruş başı) | `DMG(F) = {{P:dmg_base}} × {{P:dmg_growth}}^(F − 1)` | `DMG(200) × {{P:endless_dmg_growth}}^(Fe − 200)` |
+| Ön Sıra HP | `HP(F) = {{P:hp_base}} × {{P:hp_growth}}^(Fe − 1)`; düşmanın canı `round(HP(F) × rol.hp)` (tam sayı, en az 1) | aynı formül, `Fe = max({{P:endless_enemy_floor_min}}, F − {{P:endless_asc_floors}} × Ascension)` (F > {{P:endless_enemy_floor_min}} için; Crown'dan sonra Act 2'nin son katları da geri çekilir, §8.2) |
+| Ön Sıra hasarı (vuruş başı) | `DMG(F) = {{P:dmg_base}} × {{P:dmg_growth}}^(F − 1)` | Fe > 200 ise `DMG(200) × {{P:endless_dmg_growth}}^(Fe − 200)`, değilse Act formülü Fe ile |
 | MonCoin düşümü (Ön Sıra) | `{{P:moncoin_base}} × {{P:moncoin_growth}}^(F − 1)` | aynı (gerçek kat F) |
 | NodeCoin düşümü (Ön Sıra) | `{{P:nodecoin_base}} × {{P:nodecoin_growth}}^(F − 1)` (Node Overflow ile {{P:nodecoin_growth_overflow}}) | aynı (gerçek kat F) |
 
 - **Fe (düşman katı):** F ≤ 200 için `Fe = F`. Endless'ta Eternal Ascension düşmanları aşağı çeker; coin'ler her zaman gerçek kattan hesaplanır.
 - **Gerçek düşüm:** `düşüm = temel × rol.coin × Π(1+moncoin_pct veya nodecoin_pct) × Rebirth çarpanı`. Lucky Drop tetiklenirse x2, Golden Crit varsa kritik öldürmede +%.
 - **Rebirth çarpanı:** MonCoin için `10^R`, NodeCoin için `3^R`.
-- **Yuvarlama yok:** düşümler float'tır. Arayüz kısaltılmış biçimde gösterir (§14.4).
+- **Tam sayı:** her düşüm Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9). Arayüz kısaltılmış biçimde gösterir (§14.4).
+- **Oyun başı ölçeği:** F1'de Ön Sıra {{X:f1_enemy_hp}} can ve vuruş başı {{X:f1_enemy_dmg}} hasar; Mouse tabanı {{P:mouse_base_damage}} hasardır. İlk Node'lar düz (+1 hasar, +5 can, +8 Stamina) verir; yüzde çarpanları sonradan gelir.
 
 **Örnek katlar** (çarpansız temel değerler; tam F1–F200 tablosu Excel "Kat_Tablosu" sayfasındadır):
 
@@ -53,7 +54,7 @@
 | Kural | Değer |
 |---|---|
 | Boss HP | `HP(F) × {{P:boss_hp_mult}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) |
-| Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}`, {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız 50 px/sn, durma 50 px |
+| Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}`, {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
 | Boss Öfkesi | Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` |
 | Dalga Öfkesi | Normal bir dalga {{P:wave_rage_start_s}} sn'de temizlenmezse tüm düşman hasarı `x{{P:wave_rage_mult}}^(1 + ⌊(t − {{P:wave_rage_start_s}}) / {{P:wave_rage_step_s}}⌋)`. Ekranda kırmızı kenar uyarısı gösterilir. |
 | Yetenek hasar bütçesi | Bir Boss yeteneği kullanıldığında Boss, yeteneğin toplam hasar çarpanı kadar normal vuruşu atlar. Örnek: Heavy Strike 2.5x → sonraki normal vuruş 2.5 × aralık sonra gelir. Böylece yetenekler ortalama Boss DPS'ini değiştirmez, yalnızca ritim ve uyarı verir. |
@@ -72,12 +73,13 @@
 
 | Değer | Formül / Kural |
 |---|---|
-| Max HP | `{{P:hero_base_hp}} × V(L_vitality) × Π(1 + hero_hp_pct)`, `V(L) = (1 + {{P:upg_hp_linear}}·L) × {{P:upg_hp_step}}^(L/10)` |
+| Max HP | `round(({{P:hero_base_hp}} + Σhero_hp_add) × V(L_vitality) × Π(1 + hero_hp_pct))`, `V(L) = (1 + {{P:upg_hp_linear}}·L) × {{P:upg_hp_step}}^(L/10)` |
 | Can yenileme / sn | `min(tavan, Σregen_pct × Π(1+regen_mult_pct)) × MaxHP`. Tavan {{P:regen_cap}} (Endless {{P:regen_cap_endless}}). LiajiMon/VerjiMon skill iyileşmesi (%3 / %6 Max HP) ayrıca eklenir ve tavana tabi değildir. |
 | Armor | `DR = min(tavan, Σarmor_pts)`. 1 puan = 0.01 = %1 hasar azaltma (toplamsal). Tavan {{P:armor_cap}} (Endless {{P:armor_cap_endless}}). |
 | Alınan vuruş hasarı | `max({{P:min_damage_per_hit}}, düşman_hasarı × (1 − DR) × Öfke × [menzilli ise Π(1+ranged_dmg_taken_pct)])` |
 | Second Wind | Run başına 1 kez: can ≤ 0 olacağı an %{{X:second_wind_pct}} Max HP ile kalır |
-| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir |
+| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir; Stamina tamamen dolar (§2.6) |
+| Stamina | Run saati: 0 olunca run biter (§2.6). Savaş gücünü etkilemez. |
 | Vitality yükseltmesi | Run içinde Hero Vitality seviyesi artınca Max HP artışı kadar mevcut can da artar |
 
 ### 3.6. Stat Birleştirme Kuralı (StatSystem)
@@ -85,7 +87,7 @@
 - **"pct" statlar:**
   - **Aynı kaynak** içindeki değerler **toplanır**. Aynı kaynak şunlardır: bir Node'un tüm seviyeleri, bir kartın tüm yığınları, bir pasif, Eternal Power.
   - **Farklı kaynaklar çarpılır:** `çarpan = Π_kaynak (1 + Σ değer_kaynak)`.
-  - **Örnek:** Sharp Click I (5 sv = +1.25) ve Sharp Click II (5 sv = +2.00), iki Sharpened Focus kartıyla (+0.40) birlikte Mouse hasarını `2.25 × 3.00 × 1.40 = 9.45` ile çarpar.
+  - **Örnek:** Sharp Click II (5 sv = +2.00) ve iki Sharpened Focus kartı (+0.40) birlikte Mouse hasarını `3.00 × 1.40 = 4.20` ile çarpar. Sharp Click I ise düz ekler: 5 sv = taban hasara +5 (`mouse_dmg_add`).
 - **"add" statlar** düz toplanır; tavan en sonda uygulanır.
 - **"flag"** = toplam ≥ 1 ise açık. **"count"** = tam sayı toplam.
 - **Sınıfa özel statlar** `class_dmg_pct:fire` biçimindedir. İki sınıfa birden etki eden kartlarda `class_dmg_pct:fire+air` yazılır ve iki ayrı stat gibi uygulanır.
@@ -99,17 +101,21 @@
 
 **Mouse Attack**
 
-- **Vuruş hasarı:** `{{P:mouse_base_damage}} × M(L_mouse) × Π(1+mouse_dmg_pct) × Π(1+dmg_all_pct) × [Boss ise Π(1+boss_dmg_pct)]`
+- **Vuruş hasarı:** `({{P:mouse_base_damage}} + Σmouse_dmg_add) × M(L_mouse) × Π(1+mouse_dmg_pct) × Π(1+dmg_all_pct) × [Boss ise Π(1+boss_dmg_pct)]`
 - **Hız:**
   - Taban {{P:mouse_strike_rate}} vuruş/sn × Π(1+speed_all_pct).
-  - Manuel modda her tıklama, bekleme süresi (1/hız) dolmuşsa bir vuruştur.
+  - Manuel modda her tıklama, bekleme süresi (1/hız) dolmuşsa bir vuruştur. Bekleme bitmeden yapılan tıklama en çok {{P:mouse_click_buffer_s}} sn saklanır ve bekleme bu sürede biterse **tıklanan noktaya** vurur; bitmezse yok sayılır (geç gelen "hayalet" vuruş olmaz). İmlecin yanındaki halka beklemeyi gösterir.
   - Auto-Strike açıkken imleç altına bu hızla otomatik vurulur.
-- **Alan:** {{P:mouse_base_radius_px}} px × Π(1+mouse_area_pct) yarıçapındaki **tüm** düşmanlar tam hasar alır.
+- **Büyü:** vuruş, ana karakterin elinden çıkan bir büyüdür. Büyü hedefe {{P:mouse_bolt_s}} sn'de uçar; yolu her atışta rastgele yukarıdan ya da aşağıdan kavis çizer. Hasar büyü **varınca** işlenir. Bekleme süresi atış anında başlar.
+- **Hedef (kullanıcı kararı, §18):**
+  - **Tek hedef (başlangıç):** hiç `mouse_area_pct` bonusu yokken vuruş yalnızca imlecin altındaki düşmana işler (birkaç düşman üst üsteyse merkezi imlece en yakın olan). Büyü o düşmanı izler. İmlecin altında düşman yoksa vuruş boşa gider.
+  - **Alan:** ilk alan bonusuyla (Blast Radius, Wide Sweep, Void pasifi…) vuruş alana döner: {{P:mouse_base_radius_px}} px × Π(1+mouse_area_pct) yarıçapındaki **tüm** düşmanlar tam hasar alır. İmleçteki halka bu yarıçapı gösterir.
+  - **İsabet ölçüsü:** düşmanın isabet yarıçapı sprite yüksekliğinin yarısıdır (`Visuals.SPRITE_H`, role göre sabit; görsel dosyasına bağlı değildir). Sprite'ın görünen her yerine tıklamak isabet sayılır.
 - **Kritik:** şans `{{P:mouse_crit_base}} + Σcrit_chance_add`, hasar `{{P:crit_damage_base}} + Σcrit_damage_add`.
 
 **Majimon (sınıf c, form f)**
 
-- **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + {{P:region_advantage_bonus}} bölge avantajıysa)`
+- **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + Adv(F) bölge avantajıysa)`. `Adv(F) = {{P:region_advantage_bonus}} + {{P:region_advantage_step}} × ⌊(bölge − 1) / {{P:region_advantage_tier}}⌋` (§10.1): ilerledikçe doğru elementle gelmek daha çok şey değiştirir.
 - **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + 0.35 × ağırlıklı_yıldız`; yalnızca Sovereign's Decree kartı varken uygulanır.
 - **Saldırı hızı:** `rate(c) × Π(1+class_speed_pct:c) × Π(1+speed_all_pct)`
 - **Formun vuruş başı hasarı:** formun gücü (`n` birim × sınıf `dmg`; Evolve ve Fusion için §4) `× CM × ORT`. Bu değer stack'in **tamamını** temsil eder, çünkü sahnede tek sprite vardır.
@@ -124,7 +130,7 @@
 2. Direnç uygulanır: `× (1 − max(0, resist − Shred))`.
 3. Mark uygulanır: birincil hedefe `× (1 + Mark)`, ek hedeflere `× (1 + Mark/2)`.
 4. Koşullu kart çarpanları uygulanır (düşük can, yavaşlamış, sabitlenmiş vb.).
-5. Düşman canından düşülür. Canı ≤ 0 olursa ölür; normal düşman Execute eşiğinin altına inerse infaz edilir.
+5. Sonuç Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9) ve düşman canından düşülür. Canı ≤ 0 olursa ölür; normal düşman Execute eşiğinin altına inerse infaz edilir.
 
 **Upgrade hasar eğrisi:** `M(L) = (1 + {{P:upg_dmg_linear}}·L) × {{P:upg_dmg_step}}^(L/10)`. Üs **sürekli**dir; Godot'ta `pow(2.0, L / 10.0)` kullanılır.
 
@@ -144,3 +150,14 @@
 | Knockback | NajiMon / NovajiMon | Vuruş, formun `cc` değeri olasılığıyla hedefi {{P:knockback_px}} px geri iter; geri itilen düşmanın saldırı hazırlığı sürer, menzile dönünce vurur (Boss'a etkisiz) |
 
 **Kontrolün hasar azaltmaya katkısı (simülasyon yaklaşımı).** Simülatör, kontrol etkilerinin alınan hasarı ne kadar azalttığını sınıf `cc` değerleriyle yaklaşık hesaplar: `x (1 − min({{P:sim_cc_cap}}, Σcc))`, Boss'ta bu azalmanın %25'i. Godot'ta etkiler gerçek süreleriyle uygulanır. Bu sapma prototipte ölçülecek (§15.6).
+
+### 3.9. Tam Sayı Kuralı
+
+**Karar (§18, 8 Aralık 2026):** oyuncu hiçbir zaman kesirli bir vuruş, can ya da düşüm görmez ("4.2 değil, ya 4 ya 5").
+
+- **Havuzlar:** düşman canı, ana karakterin Max HP'si ve Max Stamina en yakın tam sayıya yuvarlanır (en az 1).
+- **Vuruşlar ve düşümler (ağırlıklı yuvarlama):** verilen ve alınan her vuruş ile her MonCoin / NodeCoin düşümü `roll_int(x)` ile tam sayıya çevrilir: `⌊x⌋`, kesir kısmı olasılığıyla `+1`; `x > 0` ise en az 1. Örnek: 5.4 hasar %60 olasılıkla 5, %40 olasılıkla 6 vurur. Beklenen değer korunduğu için denge formülleri değişmez.
+- **Sürekli etkiler:** DoT, can yenileme, iyileşmeler ve Boss yenilenmesi kesirli olarak birikir ve tam puanlar hâlinde uygulanır.
+- **Fiyatlar:** {{P:coin_round_below}} altındaki Upgrade, birim, Evolve ve Fusion fiyatları en yakın tam sayıya yuvarlanır (en az 1). Node fiyatları zaten tam sayıdır.
+- **Büyük sayılar:** 10⁶ ve üstündeki vuruşlar yuvarlanmaz; arayüz zaten kısaltılmış gösterir (§14.4).
+- **Rastgelelik:** ağırlıklı yuvarlama `RNG.combat_rng` kullanır (§14).

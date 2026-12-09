@@ -8,12 +8,12 @@ static func _p() -> Dictionary:
 	return GameData.P
 
 
-## Enemy floor after Eternal Ascension shift (never below the first Endless floor).
+## Enemy floor after the Eternal Ascension shift: never pulled below endless_enemy_floor_min; lower floors are unchanged.
 static func enemy_floor(F: int, asc: int) -> int:
 	var P := _p()
-	var a2: int = P["act2_last_floor"]
-	if F > a2:
-		return maxi(a2 + 1, F - int(P["endless_asc_floors"]) * asc)
+	var m: int = P["endless_enemy_floor_min"]
+	if F > m:
+		return maxi(m, F - int(P["endless_asc_floors"]) * asc)
 	return F
 
 
@@ -23,14 +23,87 @@ static func hp(F: int, asc: int = 0) -> float:
 	return float(P["hp_base"]) * pow(float(P["hp_growth"]), enemy_floor(F, asc) - 1)
 
 
+## Price rounding (integer rule): nearest whole number below coin_round_below (half up, at least 1).
+static func round_coin(x: float) -> float:
+	if x < float(_p()["coin_round_below"]):
+		return maxf(1.0, floorf(x + 0.5))
+	return x
+
+
+## Pools such as HP and Stamina are whole numbers: nearest integer (half up, at least 1).
+static func round_stat(x: float) -> float:
+	return maxf(1.0, floorf(x + 0.5))
+
+
+## Weighted rounding for hits and coin drops: floor(x), plus 1 with the fractional part as chance (roll in [0,1)).
+static func roll_int(x: float, roll: float) -> int:
+	if x <= 0.0:
+		return 0
+	var base := floorf(x)
+	var n := base + (1.0 if roll < x - base else 0.0)
+	return int(maxf(1.0, n))
+
+
+## Whole-number HP of one enemy: round(HP(F) x role multiplier).
+static func enemy_hp(F: int, asc: int, role_mult: float) -> float:
+	return round_stat(hp(F, asc) * role_mult)
+
+
+## Hero Max HP = round((hero_base_hp + flat adds) x V(L) x percent multiplier).
+static func hero_max_hp(hp_add: float, vitality_level: int, hp_mult: float) -> float:
+	return round_stat((float(_p()["hero_base_hp"]) + hp_add) * V(vitality_level) * hp_mult)
+
+
+## Non-cycling region number 1..20 (Endless stays at 20); drives Stamina drain and the element advantage.
+static func region_number(F: int) -> int:
+	var P := _p()
+	var per: int = P["boss_every"]
+	@warning_ignore("integer_division")
+	return mini((F - 1) / per + 1, int(P["act2_last_floor"]) / per)
+
+
+## Base Stamina drain per second on floor F (region 1: base; region r: round(r2 x growth^(r-2))).
+static func stamina_drain(F: int) -> float:
+	var P := _p()
+	var r := region_number(F)
+	if r <= 1:
+		return float(P["stamina_drain_base"])
+	return floorf(float(P["stamina_drain_r2"]) * pow(float(P["stamina_drain_growth"]), r - 2) + 0.5)
+
+
+## Max Stamina steps: one per Region Boss from stamina_step_from_boss up to the Record Boss (0 in Act 1, capped).
+static func stamina_steps(record_boss: int) -> int:
+	var P := _p()
+	var n := floori(float(record_boss - int(P["stamina_step_from_boss"])) / float(int(P["boss_every"]))) + 1
+	return clampi(n, 0, int(P["stamina_step_max"]))
+
+
+## Max Stamina = round((stamina_base + flat adds) x percent multiplier x stamina_step_mult^steps).
+static func max_stamina(stamina_add: float, stamina_mult: float, steps: int) -> float:
+	var P := _p()
+	return round_stat((float(P["stamina_base"]) + stamina_add) * stamina_mult * pow(float(P["stamina_step_mult"]), steps))
+
+
+## Stamina drain multiplier from Nodes, never below stamina_drain_min_mult.
+static func stamina_drain_mult(pct_mult: float) -> float:
+	return maxf(float(_p()["stamina_drain_min_mult"]), pct_mult)
+
+
+## Region element advantage: bonus + step x ((region - 1) / tier).
+static func region_advantage(F: int) -> float:
+	var P := _p()
+	@warning_ignore("integer_division")
+	return float(P["region_advantage_bonus"]) + float(P["region_advantage_step"]) * float((region_number(F) - 1) / int(P["region_advantage_tier"]))
+
+
 ## Front-row enemy damage per hit on floor F.
 static func dmg(F: int, asc: int = 0) -> float:
 	var P := _p()
 	var a2: int = P["act2_last_floor"]
-	if F > a2:
-		return float(P["dmg_base"]) * pow(float(P["dmg_growth"]), a2 - 1) \
-			* pow(float(P["endless_dmg_growth"]), enemy_floor(F, asc) - a2)
-	return float(P["dmg_base"]) * pow(float(P["dmg_growth"]), F - 1)
+	var ef := enemy_floor(F, asc)
+	if ef > a2:
+		return float(P["dmg_base"]) * pow(float(P["dmg_growth"]), a2 - 1) * pow(float(P["endless_dmg_growth"]), ef - a2)
+	return float(P["dmg_base"]) * pow(float(P["dmg_growth"]), ef - 1)
 
 
 ## Unmultiplied front-row MonCoin drop on the real floor F.
@@ -70,7 +143,7 @@ static func region_index(F: int) -> int:
 static func boss_hp(F: int, asc: int = 0) -> float:
 	var P := _p()
 	var m: float = float(P["boss_hp_mult"]) * (float(P["milestone_boss_hp_mult"]) if is_milestone_floor(F) else 1.0)
-	return hp(F, asc) * m
+	return round_stat(hp(F, asc) * m)
 
 
 ## Boss coin multiplier on floor F.
@@ -96,26 +169,40 @@ static func passive_mult(L: int) -> float:
 	return 1.0 + float(_p()["upg_passive_linear"]) * L
 
 
-## Price of the next Realm Upgrade level (L = current level).
-static func upgrade_cost(base_cost: float, L: int) -> float:
-	return base_cost * pow(float(_p()["upgrade_cost_growth"]), L)
+## Price of the next Realm Upgrade level (L = current level). The cap is soft: with cap >= 0 every level above it
+## multiplies the price by upgrade_overcap_growth once more (cap < 0 = no cap).
+static func upgrade_cost(base_cost: float, L: int, cap: int = -1) -> float:
+	var P := _p()
+	var over := 0 if cap < 0 else maxi(0, L - cap + 1)
+	return round_coin(base_cost * pow(float(P["upgrade_cost_growth"]), L) * pow(float(P["upgrade_overcap_growth"]), over))
 
 
-## Closed-form price of n consecutive Realm Upgrade levels starting at L.
-static func upgrade_cost_bulk(base_cost: float, L: int, n: int) -> float:
-	var g: float = _p()["upgrade_cost_growth"]
-	return base_cost * pow(g, L) * (pow(g, n) - 1.0) / (g - 1.0)
+## Price of n consecutive Realm Upgrade levels starting at L (sum of the rounded level prices).
+static func upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1) -> float:
+	var total := 0.0
+	for i in n:
+		total += upgrade_cost(base_cost, L + i, cap)
+	return total
 
 
 ## Largest n such that n levels from L are affordable (capped by max_n).
-static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int) -> int:
+static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1) -> int:
 	var n := 0
-	while n < max_n and can_afford(balance, upgrade_cost_bulk(base_cost, L, n + 1)):
+	var total := 0.0
+	while n < max_n:
+		total += upgrade_cost(base_cost, L + n, cap)
+		if not can_afford(balance, total):
+			break
 		n += 1
 	return n
 
 
-## MonCoin price of the k-th unit of a class in this run (the k^2 term is the army's natural brake).
+## Paid price of the k-th unit: round_coin(unit_cost(k) x Recruiter multiplier).
+static func unit_price(k: int, cost_mult: float = 1.0) -> float:
+	return round_coin(unit_cost(k) * cost_mult)
+
+
+## Unrounded MonCoin price curve of the k-th unit of a class in this run (the k^2 term is the army's natural brake).
 static func unit_cost(k: int) -> float:
 	var P := _p()
 	return float(P["unit_cost_base"]) * pow(float(P["unit_cost_growth"]), k) \
@@ -180,7 +267,7 @@ static func crit_factor(chance: float, cdmg: float) -> float:
 	return 1.0 + c * (cdmg - 1.0)
 
 
-## Realm Upgrade level cap from the upgrade_cap stat bonus and rebirth count.
+## Realm Upgrade soft cap (levels above it cost more) from the upgrade_cap stat bonus and rebirth count.
 static func upgrade_cap(upgrade_cap_add: float, rebirths: int) -> int:
 	var P := _p()
 	return int(float(P["upgrade_cap_base"]) + upgrade_cap_add + int(P["upgrade_cap_per_rebirth"]) * rebirths)
@@ -194,7 +281,7 @@ static func evolve_req(evolve_req_add: float) -> int:
 
 ## Fusion fee (GDD 4.5): fusion_fee_front_drops x the floor's base Front-row MonCoin drop (no Rebirth or Coin Gain).
 static func fusion_fee(F: int) -> float:
-	return float(_p()["fusion_fee_front_drops"]) * moncoin(F)
+	return round_coin(float(_p()["fusion_fee_front_drops"]) * moncoin(F))
 
 
 ## Remembered Path (GDD 7.3): highest boss floor counted as killed after Rebirth number `rebirths`

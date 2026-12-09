@@ -1,4 +1,4 @@
-## Placeholder visuals (GDD 13): sprite path from data if present, else a coloured shape; sizes do not affect gameplay.
+## World visuals (GDD 13): the sprite from res://art if the file exists, else a coloured placeholder shape; sizes do not affect gameplay.
 class_name Visuals
 extends RefCounted
 
@@ -40,6 +40,21 @@ const FIELD_SIZE := Vector2(900, 720)
 const WORLD_SCALE := 900.0 / 640.0
 ## Height of the combat lane band in world px (CombatSim coordinates); centred vertically in the world view.
 const COMBAT_BAND_H := 360.0
+## Supersampling of the world SubViewport: it renders RENDER_SCALE pixels per world px so the detailed sprites stay
+## sharp when the window is larger than 1280x720 (GDD 13.1). World coordinates do not change.
+const RENDER_SCALE := 2.0
+## Drawn height of a sprite in world px by kind (GDD 13.1); the art itself is larger and is scaled down.
+const SPRITE_H := {
+	"hero": 70.0, "lunamon": 30.0, "base": 44.0, "evo": 54.0, "fusion": 62.0,
+	"front": 48.0, "back": 48.0, "swarm": 34.0, "tank": 68.0, "boss": 124.0,
+}
+## A sprite may be this much wider than its height before it is scaled by width instead.
+const SPRITE_MAX_ASPECT := 1.35
+## World px per art px of the region layers (ground, top strip, front strip); with RENDER_SCALE it gives whole pixels.
+const MAP_SCALE := 2.0
+## World-view y of the front strip's top row: just under the lowest army row, so the strip never covers a sprite
+## (tools/art_maps.py FRONT_TOP is the same value in art px; the strip may run past the bottom edge).
+const MAP_FRONT_TOP := 384.0
 
 
 ## World SubViewport size in world pixels for the current scale.
@@ -62,6 +77,86 @@ static func texture(kind: String, id: String) -> Texture2D:
 	return _tex_cache[path]
 
 
+## File name of a display name: "Timber Wolf" -> "timber_wolf" (tools/art_import.py uses the same rule).
+static func slug(display_name: String) -> String:
+	var out := ""
+	var gap := false
+	for ch in display_name.to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			if gap and out != "":
+				out += "_"
+			out += ch
+			gap = false
+		else:
+			gap = true
+	return out
+
+
+static var _enemy_cache: Dictionary = {}
+
+
+## Sprite of the monster that plays a role in the region of floor F (regions.json monsters), or null.
+static func enemy_texture(F: int, role: String) -> Texture2D:
+	var key := "%d:%s" % [Formulas.region_index(F), role]
+	if not _enemy_cache.has(key):
+		var tex: Texture2D = null
+		for m: Dictionary in GameData.region_for_floor(F)["monsters"]:
+			if str(m["role"]) == role:
+				tex = texture("enemy", slug(str(m["name"])))
+		_enemy_cache[key] = tex
+	return _enemy_cache[key]
+
+
+## Sprite of an army form: base class, Evolved form or Fusion recipe ("a+b"), or null.
+static func form_texture(cid: String, evo: bool, fusion := false) -> Texture2D:
+	if fusion:
+		return texture("fusion", cid.replace("+", "_"))
+	return texture("majimon", cid + ("_evo" if evo else ""))
+
+
+## The three layers of a region (GDD 13.1): "ground" (tiles both ways), "top" (scenery strip) and "front" (foreground
+## strip); a missing file gives null and the placeholder ground is drawn instead.
+static func region_layer(F: int, layer: String) -> Texture2D:
+	return texture("regions", "r%02d_%s" % [Formulas.region_index(F), layer])
+
+
+static var _card_layout: Dictionary = {}
+
+
+## Text boxes of a card picture as fractions of it: {"rarity", "name", "desc"} -> [x, y, w, h] (res://art/cards/
+## layout.json, written by tools/art_cards.py); empty when the card has no picture.
+static func card_layout(card_id: String) -> Dictionary:
+	if _card_layout.is_empty():
+		var txt := FileAccess.get_file_as_string("res://art/cards/layout.json")
+		var data: Variant = JSON.parse_string(txt) if not txt.is_empty() else null
+		_card_layout = data if data is Dictionary else {"_": {}}
+	return _card_layout.get(card_id, {})
+
+
+## Draws the sprite res://art/<kind>/<id>.png centred at p with height h and returns true, or returns false when it
+## does not exist (the caller then draws its placeholder).
+static func draw_art(ci: CanvasItem, kind: String, id: String, p: Vector2, h: float) -> bool:
+	var tex := texture(kind, id)
+	if tex == null:
+		return false
+	draw_sprite(ci, tex, p, h)
+	return true
+
+
+## Draws a sprite centred at p with the given height in the caller's units (width capped by SPRITE_MAX_ASPECT);
+## returns the drawn size.
+static func draw_sprite(ci: CanvasItem, tex: Texture2D, p: Vector2, h: float, tint := Color.WHITE) -> Vector2:
+	if ci.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:   # sprites are drawn smaller than their art
+		ci.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var ts := tex.get_size()
+	var k := h / ts.y
+	if ts.x * k > h * SPRITE_MAX_ASPECT:
+		k = h * SPRITE_MAX_ASPECT / ts.x
+	var sz := ts * k
+	ci.draw_texture_rect(tex, Rect2(p - sz * 0.5, sz), false, tint)
+	return sz
+
+
 ## Placeholder body radius of a role (also used for mouse hit tolerance).
 static func body_radius(role: String) -> float:
 	return float(ROLE_SHAPES.get(role, ["square", 8.0])[1])
@@ -82,6 +177,29 @@ static func region_color(F: int) -> Color:
 	if F > int(GameData.P["act2_last_floor"]):
 		col = col.lerp(ETERNAL_TINT, 0.45)
 	return col
+
+
+## LunaMon's warm light (GDD 13.2).
+const LUNAMON_COLOR := Color("#FFE9A8")
+## LunaMon floats at the hero's shoulder (world px offset from the hero).
+const LUNAMON_OFFSET := Vector2(13, -25)
+## With its sprite LunaMon stands at the hero's heel instead (world px offset from the hero).
+const LUNAMON_HEEL := Vector2(20, 30)
+
+
+## Draws LunaMon, the hero's non-combat companion (GDD 3.1, 13.2): its sprite if the file exists, else a small
+## glowing orb with two eyes that bobs gently. It is at the hero's side from the first second of the game.
+static func draw_lunamon(ci: CanvasItem, hero: Vector2, clock: float) -> void:
+	var tex := texture("companion", "lunamon")
+	if tex != null:   # the art is a small fox at the hero's heel; it breathes instead of floating
+		draw_sprite(ci, tex, hero + LUNAMON_HEEL + Vector2(0, sin(clock * 2.4) * 0.8), float(SPRITE_H["lunamon"]))
+		return
+	var p := hero + LUNAMON_OFFSET + Vector2(0, sin(clock * 2.4) * 2.5)
+	ci.draw_circle(p, 11.0, Color(LUNAMON_COLOR, 0.10))
+	ci.draw_circle(p, 8.0, Color(LUNAMON_COLOR, 0.18))
+	ci.draw_circle(p, 5.0, LUNAMON_COLOR)
+	ci.draw_circle(p + Vector2(-1.8, -0.6), 0.9, Color("#5A4416"))
+	ci.draw_circle(p + Vector2(1.8, -0.6), 0.9, Color("#5A4416"))
 
 
 ## Draws one role shape centred at p on a CanvasItem.
@@ -115,11 +233,16 @@ static func stack_tier(n: int) -> int:
 	return 1 if n >= int(GameData.P["stack_tier_volley"]) else 0
 
 
-## Draws a placeholder Majimon (GDD 13: colour = element): a rounded body with eyes; Evolved forms are larger with a gold rim.
+## Draws a Majimon icon centred at p: its sprite, or the placeholder (colour = element, a rounded body with eyes;
+## Evolved forms larger with a gold rim).
 static func draw_majimon(ci: CanvasItem, cid: String, evo: bool, p: Vector2, scale := 1.0) -> void:
 	var c: Dictionary = GameData.class_by_id[cid]
 	var col := element_color(str(c["element"]))
 	var s := (10.0 if evo else 8.0) * scale
+	var tex := form_texture(cid, evo)
+	if tex != null:
+		draw_sprite(ci, tex, p, s * 2.6)
+		return
 	var body := Rect2(p - Vector2(s, s * 0.9), Vector2(s * 2.0, s * 1.8))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col
@@ -137,13 +260,17 @@ static func class_color(cid: String) -> Color:
 	return element_color(str(GameData.class_by_id[cid]["element"]))
 
 
-## Draws a placeholder Fusion (GDD 4.5: a big ★ form): a larger body split into its two element colours, gold rim,
-## NajiMon-gold crest on top.
+## Draws a Fusion icon centred at p: its sprite, or the placeholder (GDD 4.5: a larger body split into its two
+## element colours, gold rim, NajiMon-gold crest on top).
 static func draw_fusion(ci: CanvasItem, fid: String, p: Vector2, scale := 1.0) -> void:
 	var ab := fid.split("+")
 	var ca := class_color(ab[0])
 	var cb := class_color(ab[1])
 	var s := 12.0 * scale
+	var tex := form_texture(fid, false, true)
+	if tex != null:
+		draw_sprite(ci, tex, p - Vector2(0, s * 0.2), s * 2.6)
+		return
 	var body := Rect2(p - Vector2(s, s * 0.9), Vector2(s * 2.0, s * 1.8))
 	var r := int(s * 0.7)
 	var left := StyleBoxFlat.new()

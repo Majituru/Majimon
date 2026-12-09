@@ -515,6 +515,7 @@ func buy_rb(id: String) -> bool:
 func take_relic() -> void:
 	relic = true
 	crown = true
+	asc += int(GameData.P["crown_ascension"])   # Crown reward: Endless starts with Eternal Ascension levels (GDD 8.2)
 	rb["rb_crown_of_eternity"] = true
 	EventBus.nodes_changed.emit()
 	SaveManager.request_save()

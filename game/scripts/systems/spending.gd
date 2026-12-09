@@ -6,7 +6,7 @@ extends RefCounted
 const ALWAYS_LINES := ["mouse_attack", "hero_vitality"]
 
 
-## Level cap of every Realm Upgrade line on the run's current floor (Endless stretches it, GDD 8.1).
+## Soft cap of every Realm Upgrade line on the run's current floor (Endless stretches it, GDD 8.1); levels above it cost more.
 static func level_cap(run: RunState) -> int:
 	return Formulas.upgrade_cap(StatSystem.add("upgrade_cap"), Profile.rebirths) + Formulas.endless_cap_bonus(run.floor_num)
 
@@ -38,17 +38,23 @@ static func class_lines(run: RunState) -> Array[String]:
 
 ## Price of buying n levels of a line now (n <= 0 means none affordable).
 static func price(run: RunState, line: String, n: int) -> float:
-	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n)
+	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n, level_cap(run))
 
 
-## How many levels a buy mode gives: 1, 10 or -1 (Max), clamped by cap and (for Max) by balance.
+## Most levels one Max purchase may buy.
+const MAX_BULK := 500
+
+
+## How many levels a buy mode gives: 1, 10 or -1 (Max = as many as the balance allows, at least 1).
 static func amount(run: RunState, line: String, mode: int) -> int:
-	var room := level_cap(run) - run.level(line)
-	if room <= 0:
-		return 0
 	if mode < 0:
-		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, room))
-	return mini(mode, room)
+		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, MAX_BULK, level_cap(run)))
+	return mode
+
+
+## The next level of a line is above the soft cap (it costs upgrade_overcap_growth more per level above).
+static func over_cap(run: RunState, line: String) -> bool:
+	return run.level(line) >= level_cap(run)
 
 
 ## Buys n levels of a line if affordable; returns true on success.
@@ -72,7 +78,7 @@ static func buy_upgrade(run: RunState, line: String, n: int) -> bool:
 
 ## Price of the next unit of a class (counts units spent on Evolve too; Recruiter discount).
 static func unit_price(run: RunState, cid: String) -> float:
-	return Formulas.unit_cost(int(run.purchased[cid])) * StatSystem.mult("unit_cost_pct")
+	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct"))
 
 
 ## The class is unlocked (the army has no cap; GDD 4.2, 18).
@@ -102,7 +108,7 @@ static func evolve_req() -> int:
 
 ## Evolve fee: the next unit's price x evolve_fee_units (GDD 4.3).
 static func evolve_fee(run: RunState, cid: String) -> float:
-	return unit_price(run, cid) * float(GameData.P["evolve_fee_units"])
+	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct") * float(GameData.P["evolve_fee_units"]))
 
 
 ## Evolve node owned and enough base units (the fee is checked separately).
@@ -177,8 +183,6 @@ static func _buy_loop(run: RunState, force: bool, upgrades: bool, recruit: bool,
 			lines.assign(ALWAYS_LINES)
 			lines.append_array(class_lines(run))
 			for line in lines:
-				if run.level(line) >= level_cap(run):
-					continue
 				var c := price(run, line, 1)
 				if c < best_cost:
 					best_cost = c

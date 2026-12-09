@@ -16,16 +16,17 @@
 ### 1.4. Tasarım Sütunları
 
 1. **Kesintisiz Gelişim Hissi (kabul ölçütü).** Bu sütun, simülasyonla doğrulanmış sayısal kurallarla tanımlanır:
-   - Oyuncu neredeyse her ölümde en az 1 Node seviyesi alır. Simülasyonda NodeCoin'i yetmediği için hiç Node alamadan biten run oranı %0'dır.
-   - Normal bir Region Boss'u (F10, F20, … F50/F100/F150/F200 hariç) kesmek, o bölgeye ilk girişten itibaren **en fazla 3 run** sürer.
-   - Milestone Boss'ları (her 50 katta bir) biraz daha zorlu olabilir: 1–5 run.
+   - Oyuncu neredeyse her run sonunda en az 1 Node seviyesi alır. Simülasyonda, alınacak Node varken NodeCoin'i yetmediği için hiç Node alamadan biten run oranı %0'dır.
+   - **Run'lar kısadır:** ilk run ~{{X:first_run_s}} sn, Act 1 run medyanı ~{{X:act1_run_len}} dk. Run'ı Stamina (§2.6) ya da can bitirir.
+   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~{{X:first_boss_min}} dakikada, ~{{X:first_boss_run}}. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~{{X:act1_boss_runs}} run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
+   - Milestone Boss'ları (her 50 katta bir) daha zorludur.
    - Her run F1'den başlar, ama geçilmiş katlar Momentum Climb ile hızla geçilir: kesilmiş Boss'lar tekrar çıkmaz (Boss Pass), alt katlar tek seferde düşer (Blitz). Rekor Boss'un üstüne çıkış birkaç dakika sürer (§2.4).
 2. **Temiz Sahne, Görkemli Etki.** Her benzersiz Majimon formundan sahnede en fazla 1 büyük sprite bulunur. Güç artışı kopya yerine Öz Birikimi (xN), Yıldız (★) ve büyüyen efektlerle gösterilir (§4.2).
 3. **Esnek Build Özgürlüğü.** Act 1'de 10 Boss 10 MutateCoin verir. Oysa tüm sınıflar ve evrimler için 17 MC gerekir. Bu yüzden oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar. Respec run'lar arasında ücretsizdir ve 5 Node Template bulunur.
 4. **Sürtünmesiz Otomasyon.** Tekrar eden işler, sıkıcılık eşiğinden önce Node ve Rebirth ağaçlarıyla otomatikleşir:
-   - **Tıklama:** Auto-Strike, ~F22.
-   - **Upgrade:** Auto-Upgrade, ~F29.
-   - **Kart seçimi:** Auto-Pick Cards, ~F60 (en yüksek nadirliği seçer; Realm'de aç/kapa).
+   - **Tıklama:** Auto-Strike, ~F{{X:tf_auto_strike}}.
+   - **Upgrade:** Auto-Upgrade, ~F{{X:tf_auto_upgrade}}.
+   - **Kart seçimi:** Auto-Pick Cards, ~F{{X:tf_auto_pick}} (en yüksek nadirliği seçer; Realm'de aç/kapa).
    - **Birim alma:** Auto-Recruit, R1–R2.
    - **Evolve:** Auto-Evolve.
    - **Fusion:** Auto-Fusion.

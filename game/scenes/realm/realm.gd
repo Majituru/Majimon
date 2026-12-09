@@ -23,20 +23,21 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	var view := Visuals.world_view_size()
+	var rs := Visuals.RENDER_SCALE   # the world is rendered at RENDER_SCALE px per world px and shown scaled down
 	world_container = SubViewportContainer.new()
-	world_container.stretch = true
-	world_container.size = Vector2(view)
-	world_container.scale = Vector2(Visuals.WORLD_SCALE, Visuals.WORLD_SCALE)
+	world_container.stretch = false
+	world_container.size = Vector2(view) * rs
+	world_container.scale = Vector2.ONE * (Visuals.WORLD_SCALE / rs)
 	world_container.position = ((Visuals.FIELD_SIZE - Vector2(view) * Visuals.WORLD_SCALE) * 0.5).floor()
-	world_container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	world_container.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	world_container.clip_contents = true
 	add_child(world_container)
 	var vp := SubViewport.new()
-	vp.size = view
+	vp.size = Vector2i(Vector2(view) * rs)
 	vp.handle_input_locally = true
-	vp.snap_2d_transforms_to_pixel = true
-	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	world_container.add_child(vp)
+	vp.canvas_transform = Transform2D.IDENTITY.scaled(Vector2(rs, rs))
 	var wv := Node2D.new()
 	wv.set_script(load("res://scenes/realm/world_view.gd"))
 	vp.add_child(wv)

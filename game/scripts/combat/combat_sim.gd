@@ -6,14 +6,34 @@ extends RefCounted
 const HERO_POS := Vector2(160, 190)
 ## Vertical spread of enemy lanes around the hero line (world px).
 const LANE_SPREAD := 34.0
-## Swarm members are offset by this much inside their group (world px).
+## Lanes on each side of the hero line that fit the view without pulling the camera back (GDD 13.1).
+const LANE_BASE_SIDE := 3
+## Most lanes on each side of the hero line; a larger crowd shares lanes.
+const LANE_MAX_SIDE := 5
+## Swarm members stop this much apart inside their group (world px).
 const SWARM_OFFSET := 10.0
+## Members of one Swarm slot start this far apart along the approach (world px); each also takes its own lane, so
+## one strike never catches the whole group (GDD 2.3).
+const SWARM_GAP := 34.0
+## Up to this distance from the hero positions are drawn true to scale; beyond it the approach is stretched by
+## far_stretch (the melee zone, knockback and Chilling Field stay true).
+const NEAR_DIST := 120.0
+## Slack around a body for the single-target Mouse pick, as a share of its hit radius.
+const PICK_SLACK := 1.15
+## Share of a body's hit radius that an area strike may reach beyond its own circle.
+const AREA_BODY := 0.6
+## Display stretch of the approach beyond NEAR_DIST. The camera sets it when it pulls back, so enemies still enter at
+## the right edge of a wider view; distances and timing in the simulation do not change (GDD 13.1).
+static var far_stretch := 1.0
 ## Status fields every enemy record carries (GDD 3.8); timers count down in seconds.
 ## "dots": form key -> [damage per second per stack, stacks, seconds left] (Burn = 1 stack, Poison up to poison_max_stacks).
 const STATUS := {
 	"dots": {}, "thorn_dps": 0.0, "mark": 0.0, "mark_t": 0.0, "shred": 0.0, "shred_t": 0.0, "slow": 0.0, "atk_slow": 0.0, "slow_t": 0.0,
 	"root_t": 0.0, "stun_t": 0.0, "cc_immune_t": 0.0, "engaged": false, "crit_hit": false, "frozen": false,
+	"dot_acc": 0.0,
 }
+## Above this size a value is left as it is (the display shortens it; the integer rule matters for small numbers).
+const WHOLE_LIMIT := 1.0e6
 
 var enemies: Array[Dictionary] = []
 var t := 0.0
@@ -44,19 +64,26 @@ func clear() -> void:
 func add_wave(F: int, w: int, density: int, speed_mult: float, spawn_at: float, harmless: bool, asc: int = 0) -> void:
 	var P := GameData.P
 	var slots: int = int(P["wave_base_slots"]) + density
+	var bodies := 0
+	for i in slots:
+		bodies += int(P["swarm_group_size"]) if Formulas.wave_role(w, i, F) == "swarm" else 1
+	var first := enemies.size()   # enemies still on the field keep their lanes; this wave takes the next ones
+	var lanes := lane_count(first + bodies)
+	var body := 0
 	for i in slots:
 		var role := Formulas.wave_role(w, i, F)
 		var r: Dictionary = GameData.roles[role]
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		for k in cnt:
-			var hp := Formulas.hp(F, asc) * float(r["hp"])
-			var lane := _lane_y(i, slots) + (k - (cnt - 1) * 0.5) * SWARM_OFFSET
+			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]))
+			var lane := lane_y(first + body, lanes)
+			body += 1
 			var e := {
 				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]),
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult,
 				"stop": float(r["stop"]) + k * SWARM_OFFSET * 0.5, "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
-				"dist": float(P["spawn_distance_px"]), "y": lane,
+				"dist": float(P["spawn_distance_px"]) + k * SWARM_GAP, "y": lane,
 				"spawn": spawn_at + i * float(P["slot_stagger_s"]), "atk": RNG.combat_rng.randf() * float(r["interval"]),
 				"wave": w, "harmless": harmless, "boss": false, "flash": 0.0,
 			}
@@ -83,6 +110,7 @@ func add_boss(F: int, speed_mult: float, asc: int = 0) -> void:
 ## Royal Summons: role-r adds at the boss with hp each; they drop no coins and leave when the boss falls (GDD 3.4).
 func add_summons(boss: Dictionary, count: int, hp: float, role: String, F: int, asc: int) -> void:
 	var r: Dictionary = GameData.roles[role]
+	hp = Formulas.round_stat(hp)
 	for k in count:
 		var e := {
 			"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]),
@@ -101,9 +129,48 @@ func dismiss_adds() -> void:
 	enemies = enemies.filter(func(e: Dictionary) -> bool: return not bool(e.get("add", false)))
 
 
-## World position of an enemy record.
+## World position of an enemy record (the approach beyond NEAR_DIST is stretched by far_stretch).
 static func pos_of(e: Dictionary) -> Vector2:
-	return Vector2(HERO_POS.x + float(e["dist"]), float(e["y"]))
+	var d := float(e["dist"])
+	if d > NEAR_DIST:
+		d = NEAR_DIST + (d - NEAR_DIST) * far_stretch
+	return Vector2(HERO_POS.x + d, float(e["y"]))
+
+
+## Mouse hit radius of an enemy in world px: half its sprite height, fixed per role (it does not depend on the art file).
+static func hit_radius(e: Dictionary) -> float:
+	return float(Visuals.SPRITE_H["boss" if bool(e["boss"]) else str(e["role"])]) * 0.5
+
+
+## True while this enemy record is still on the field.
+func holds(e: Dictionary) -> bool:
+	for x in enemies:
+		if is_same(x, e):
+			return true
+	return false
+
+
+## The enemy under a point (single-target Mouse strike, GDD 3.7): among the bodies that contain the point, the one
+## whose centre is nearest relative to its size; an empty record when nothing is there.
+func pick(point: Vector2) -> Dictionary:
+	var best: Dictionary = {}
+	var best_k := PICK_SLACK
+	for e in active():
+		if float(e["hp"]) <= 0.0:
+			continue
+		var k := pos_of(e).distance_to(point) / hit_radius(e)
+		if k <= best_k:
+			best = e
+			best_k = k
+	return best
+
+
+## Largest lane offset (in lanes) of the enemies on the field or waiting to spawn; the camera frames this (GDD 13.1).
+func lane_extent() -> float:
+	var m := 0.0
+	for e in enemies:
+		m = maxf(m, absf(float(e["y"]) - HERO_POS.y) / LANE_SPREAD)
+	return m
 
 
 ## Advances time: fast-spawn rule, then movement toward the stop distance (slow, root and stun apply).
@@ -143,10 +210,29 @@ func hit(e: Dictionary, raw: float, primary: bool = true, majimon := false, crit
 	var d := raw * (1.0 - effective_resist(e)) * cond_mult(e, majimon)
 	if float(e["mark_t"]) > 0.0:
 		d *= 1.0 + float(e["mark"]) * (1.0 + float(mods["mark_bonus"])) * (1.0 if primary else 0.5)
+	d = whole(d)
 	e["hp"] = float(e["hp"]) - d
 	e["flash"] = 0.12
 	e["crit_hit"] = crit
 	return d
+
+
+## Whole-number hit or coin drop (integer rule, GDD 3.9): weighted rounding keeps the expected value, so 5.4 is
+## 5 or 6 and no percent bonus is lost; any hit above zero is at least 1.
+static func whole(x: float) -> float:
+	if x >= WHOLE_LIMIT:
+		return x
+	return float(Formulas.roll_int(x, RNG.combat_rng.randf()))
+
+
+## Takes whole points of damage-over-time from an enemy; the fraction waits in its accumulator.
+func _dot_damage(e: Dictionary, d: float) -> void:
+	var acc := float(e["dot_acc"]) + d
+	var pts := floorf(acc)
+	e["dot_acc"] = acc - pts
+	if pts > 0.0:
+		e["hp"] = float(e["hp"]) - pts
+		dot_done += pts
 
 
 ## Resistance after Armor Shred (never below 0).
@@ -169,11 +255,11 @@ func cond_mult(e: Dictionary, majimon: bool) -> float:
 	return m
 
 
-## Active enemies whose body is inside a circle (mouse strike).
+## Active enemies whose body reaches into a circle (area Mouse strike).
 func in_radius(center: Vector2, radius: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for e in active():
-		if pos_of(e).distance_to(center) <= radius + Visuals.body_radius(str(e["role"])):
+		if pos_of(e).distance_to(center) <= radius + hit_radius(e) * AREA_BODY:
 			out.append(e)
 	return out
 
@@ -227,13 +313,11 @@ func status_tick(dt: float) -> void:
 			var d := dot * dt * (1.0 - effective_resist(e)) * cond_mult(e, true)
 			if float(e["mark_t"]) > 0.0:
 				d *= 1.0 + float(e["mark"]) * (1.0 + float(mods["mark_bonus"]))
-			e["hp"] = float(e["hp"]) - d
-			dot_done += d
+			_dot_damage(e, d)
 		if float(mods["magma"]) > 0.0 and burning and float(e["stun_t"]) > 0.0:
 			var share := float(mods["magma"]) / (float(P["boss_pct_hp_div"]) if bool(e["boss"]) else 1.0)
 			var md := share * float(e["max_hp"]) * dt
-			e["hp"] = float(e["hp"]) - md
-			dot_done += md
+			_dot_damage(e, md)
 		if bool(mods["permafrost"]) and soaked and poisoned and not bool(e["frozen"]):
 			e["frozen"] = true
 			control(e, "stun", float(P["permafrost_freeze_s"]))
@@ -318,7 +402,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 		var per := float(e["dmg"]) * (1.0 - dr) * rage
 		if bool(e["ranged"]):
 			per *= ranged_mult
-		total += maxf(float(P["min_damage_per_hit"]), per)
+		total += whole(maxf(float(P["min_damage_per_hit"]), per))
 	return total
 
 
@@ -330,9 +414,13 @@ func total_hp() -> float:
 	return s
 
 
-## Lane y for slot i of n, centred on the hero line.
-func _lane_y(i: int, n: int) -> float:
-	if n <= 1:
-		return HERO_POS.y
-	var order := [0, -1, 1, -2, 2, -3, 3]
-	return HERO_POS.y + float(order[i % order.size()]) * LANE_SPREAD
+## Lanes in use for n bodies on the field: one each, up to LANE_MAX_SIDE on both sides of the hero line.
+static func lane_count(n: int) -> int:
+	return clampi(n, 1, 2 * LANE_MAX_SIDE + 1)
+
+
+## Lane y of body j when `lanes` lanes are in use: the hero line first, then alternating up and down (0, -1, 1, -2, ...).
+static func lane_y(j: int, lanes: int) -> float:
+	var q := j % maxi(1, lanes)
+	var side := (q + 1) / 2
+	return HERO_POS.y + float(-side if q % 2 == 1 else side) * LANE_SPREAD

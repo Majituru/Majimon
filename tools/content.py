@@ -27,7 +27,7 @@ PARAMS = {
     "endless_last_floor": 999,        # Endless tavani (final boss F999)
 
     # --- Dusman egrileri: deger(F) = base * growth^(F-1) ---
-    "hp_base": 10.0,
+    "hp_base": 15.0,
     "hp_growth": 1.23,
     "dmg_base": 2.0,
     "dmg_growth": 1.14,
@@ -42,11 +42,13 @@ PARAMS = {
     "endless_upgrade_cap_per_floor": 1, # Endless'ta Upgrade tavani = normal tavan + 1 x (F - 200)  ("tavanlar esner")
     "endless_asc_floors": 4,            # Eternal Ascension: her seviye Endless dusmanlarini 4 kat ASAGIDAKI degerlerle hesaplatir
                                         #   dusman_kati(F) = F - 4*L  (sadece F>200; coin'ler GERCEK kattan)
+    "endless_enemy_floor_min": 186,     # Ascension, Endless dusmanini en fazla bu katin statlarina kadar geri ceker
+    "crown_ascension": 5,               # Crown odulu: Endless'a bu kadar Eternal Ascension seviyesiyle girilir (ilk Endless Boss duvar olmasin)
     "endless_asc_band": 10,             # Ascension seviyesi kazanimi: run baslangicindaki Endless rekorunun en fazla 10 kat
                                         #   altindaki (veya ustundeki) her Endless Boss kesimi = +1 seviye (run sonunda uygulanir)
 
     # --- Boss ---
-    "boss_hp_mult": 10.0,
+    "boss_hp_mult": 25.0,
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan
     "boss_dmg_mult": 3.0,
     "boss_coin_mult": 10.0,            # Boss MonCoin & NodeCoin = 10x normal (Front) dusum
@@ -92,7 +94,7 @@ PARAMS = {
     "visible_army_max": 12,            # sahnede en fazla 12 sprite, fazlasi "+N" rozeti (GDD §13.2)
 
     # --- Ana karakter ---
-    "hero_base_hp": 20.0,
+    "hero_base_hp": 20.0,              # + hero_hp_add (Vitality I: duz +can) ; sonra V(L) ve yuzde carpanlari
     "min_damage_per_hit": 1.0,
     "armor_cap": 0.80,                 # hasar azaltma tavani
     "armor_cap_endless": 0.85,
@@ -106,15 +108,18 @@ PARAMS = {
     "second_wind_hp": 0.30,
 
     # --- Mouse ---
-    "mouse_base_damage": 5.0,
+    "mouse_base_damage": 3.0,          # + mouse_dmg_add (Sharp Click I: duz +hasar); sonra M(L) ve yuzde carpanlari
     "mouse_strike_rate": 2.0,          # vurus/sn (Attack Speed ile carpilir)
     "manual_click_efficiency": 0.75,   # sim: Auto-Strike oncesi oyuncunun tutturdugu oran
-    "mouse_base_radius_px": 18,
+    "mouse_base_radius_px": 18,        # alan vurusunun taban yaricapi; mouse_area_pct yokken vurus TEK hedeflidir (imlecin altindaki dusman)
+    "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
+    "mouse_click_buffer_s": 0.15,      # bekleme suresi bitmeden yapilan tiklama en cok bu kadar saklanir (sonra yok sayilir)
     "mouse_crit_base": 0.05,
 
     # --- Realm Upgrade menusu (MonCoin) ---
     "upgrade_cap_base": 20,            # Upgrade Cap I/II ile 20 -> 100 -> 250; Endless'ta +1/kat esner
     "upgrade_cap_per_rebirth": 0,
+    "upgrade_overcap_growth": 1.5,     # YUMUSAK TAVAN: tavanin ustundeki n. seviye fiyati ayrica x1.5^n (alim hic durmaz, ama pahalanir)
     "upgrade_cost_growth": 1.25,       # fiyat(L) = taban * 1.25^L  (MonCoin 1.24/kat -> kat basina ~1 seviye)
     "upg_dmg_linear": 0.10,            # M(L) = (1+0.10L) * 2^(L/10)   (surekli us; Godot: pow(2.0, L/10.0))
     "upg_dmg_step": 2.0,
@@ -123,7 +128,7 @@ PARAMS = {
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
 
     # --- Majimon satin alma ---
-    "unit_cost_base": 8.0,
+    "unit_cost_base": 20.0,
     "unit_cost_growth": 1.20,
     "unit_cost_accel": 1.04,           # UnitCost(k) = taban x 1.20^k x 1.04^(k^2): ordu sinirsiz, egri dogal olarak ~x20-x40'ta durur
     "stack_tier_volley": 3,            # xN esikleri (GDD 4.2): x3 coklu atis gorseli
@@ -145,23 +150,41 @@ PARAMS = {
     "fusion_reserve_max": 0.50,        # Fusion Reserve kaydiricisi: MonCoin gelirinin en fazla %50'si Fusion ucretine ayrilir
     "fusion_fee_front_drops": 20.0,    # Fusion ucreti = 20 x MonCoinBase(F) (carpansiz taban On Sira dusumu; Rebirth/Coin Gain UYGULANMAZ -> Act 2/Endless'ta kucuk bir coin cukuru; asil bedel yildizlar)
 
-    # --- FTUE Prolog (ilk run, senaryolu) ---
-    "prologue_kills": 2,               # ilk run: 2 On Sira kesilir, ardindan "Realm Cokusu" ile run biter -> 2 NC -> MajiMon Awakening (1 NC)
-    "prologue_seconds": 60.0,
+    # --- Stamina (run saati; kullanici karari 2026-12-08) ---
+    #   Max Stamina = (stamina_base + stamina_add) x PROD(1+stamina_pct) x stamina_step_mult^basamak
+    #   basamak = Rekor Boss F100 ve ustu ise (RekorBoss - 100)/10 + 1 (en cok stamina_step_max); Act 1'de 0
+    #   Tuketim/sn = StaminaDrain(F) x PROD(1+stamina_drain_pct) (carpan en az stamina_drain_min_mult)
+    #   StaminaDrain: 1. bolge (F1-10) = stamina_drain_base; r. bolge (r>=2) = round(stamina_drain_r2 x growth^(r-2)); r en fazla 20
+    #   Blitz katlarinda ve Boss savasinda tukenmez. Boss kesimi ve Boss Pass Stamina'yi %100 doldurur. 0 = run biter ("Exhausted").
+    "stamina_base": 20.0,
+    "stamina_drain_base": 1.0,
+    "stamina_drain_r2": 5.0,
+    "stamina_drain_growth": 3.0,
+    "stamina_drain_min_mult": 0.4,
+    "boss_kill_stamina_pct": 1.0,
+    "stamina_step_mult": 3.0,          # Rekor Boss basamagi: F100'den itibaren kesilen her Region Boss Max Stamina'yi x3 yapar
+                                       #   (= stamina_drain_growth: siradaki bolgenin tuketim artisini tam karsilar; Rebirth carpani YOK)
+    "stamina_step_from_boss": 100,     #   ilk basamak F100 Boss'u (Act 1'de carpan yok: yalnizca Node'lar)
+    "stamina_step_max": 10,            #   en cok 10 basamak (F190 Boss'u); Endless tuketimi F191-200 oraninda sabit oldugu icin butce de sabit kalir
+
+    # --- Tam sayi kurali (kullanici karari 2026-12-08) ---
+    #   Vurus, alinan hasar, dusman cani ve coin dusumu tam sayidir: kesirli beklenen deger agirlikli yuvarlanir
+    #   (5.4 -> %60 ihtimalle 5, %40 ihtimalle 6); boylece hicbir yuzde bonus kaybolmaz. Fiyatlar round_coin ile yuvarlanir.
+    "coin_round_below": 1000.0,        # bu degerin altindaki fiyatlar en yakin tam sayiya yuvarlanir (en az 1)
 
     # --- Momentum Climb (Revive): her run F1'den, 0 Majimon / 0 MonCoin ile baslar ---
     #   Rekor Boss (B) = bu dongude kesilen en yuksek Boss. Boss Pass: kesilmis Boss'lar tekrar cikmaz, odulleri verilir.
     #   Blitz: F1..B-cruise katlarinda katin tum dalgalari tek seferde gelir (Blitz Path Node seviyesi).
     #   Trail Memory: Blitz disindaki gecilmis katlarda (F<=B) daha az dalga; katin toplam coin'i korunur.
-    "blitz_cruise_floors": [20, 16, 12, 9, 7, 5],  # Blitz Path seviyesi 0..5 -> Blitz, Rekor Boss'un bu kadar kat altinda biter
-    "blitz_min_cruise": 3,              # Swift Return ile Cruise bolgesi en az 3 kat kalir
-    "cruise_wave_gap_s": 0.5,           # Cruise (gecilmis kat): dalga arasi bekleme 2.0 -> 0.5 sn
-    "cruise_floor_transition_s": 1.0,   # Cruise: kat gecisi 4.0 -> 1.0 sn
+    "blitz_cruise_floors": [6, 5, 4, 3, 2, 2],  # Blitz Path seviyesi 0..5 -> Blitz, Rekor Boss'un bu kadar kat altinda biter
+    "blitz_min_cruise": 2,              # Swift Return ile Cruise bolgesi en az 2 kat kalir
+    "cruise_wave_gap_s": 0.4,           # Cruise (gecilmis kat): dalga arasi bekleme 1.0 -> 0.4 sn
+    "cruise_floor_transition_s": 1.0,   # Cruise: kat gecisi 2.0 -> 1.0 sn
     "blitz_wave_stagger_s": 0.15,       # Blitz: ardisik dalgalarin dogma araligi (normalde dalga bitimi + 2.0 sn)
     "blitz_enemy_speed_mult": 2.5,      # Blitz: dusman yurume hizi carpani
-    "blitz_floor_transition_s": 0.3,    # Blitz: kat gecisi 4.0 sn -> 0.3 sn
+    "blitz_floor_transition_s": 0.2,    # Blitz: kat gecisi 2.0 sn -> 0.2 sn
     "blitz_overrun_s": 1.0,             # Ezici guc: ordunun toplam DPS'i katin toplam canini bu surede eritiyorsa
-    "blitz_overrun_floor_s": 0.25,      #   kat aninda duser (bu kadar surer; gorselde dusmanlar dogar dogmaz patlar)
+    "blitz_overrun_floor_s": 0.15,      #   kat aninda duser (bu kadar surer; gorselde dusmanlar dogar dogmaz patlar)
     "blitz_guard_s": 8.0,               # Blitz dusmanlari hasar vermez (gecilmis katin "yanki"lari). Bir Blitz kati 8 sn'de
                                         #   temizlenemezse Blitz o run icin biter: katin kalan dusmanlari normal dalgalar olarak gelir.
     "trail_thin_cap": 0.30,             # Trail Memory dalga azaltma tavani (10 dalga -> 7)
@@ -169,7 +192,11 @@ PARAMS = {
     "swift_return_speed_mult": 1.5,     # RC Swift Return: Blitz dusmanlari ek x1.5 hizli gelir
 
     # --- Bolge element avantaji ---
-    "region_advantage_bonus": 0.20,
+    #   Avantaj(F) = region_advantage_bonus + region_advantage_step x ((bolge-1) // region_advantage_tier), bolge en fazla 20
+    #   (bolge 1-5: +%25, 6-10: +%50, 11-15: +%75, 16-20 ve Endless: +%100) -> ileride dogru element secimi sart olur
+    "region_advantage_bonus": 0.25,
+    "region_advantage_step": 0.25,
+    "region_advantage_tier": 5,
 
     # --- Kart ---
     "card_every_floors": 10,           # Kart Kilometre Tasi: run'da her 10 kat temizlenince 1 kart hakki birikir (Boss'tan bagimsiz;
@@ -205,22 +232,24 @@ PARAMS = {
 
     # --- Zaman / sahne (sim ve oyun) ---
     "spawn_distance_px": 440,
-    "wave_gap_s": 2.0,
-    "slot_stagger_s": 0.6,
-    "floor_transition_s": 4.0,
-    "continuous_wave_gap_s": 0.5,      # Continuous Wave Node'u: dalga arasi bekleme 2.0 -> 0.5 sn
+    "wave_gap_s": 1.0,
+    "slot_stagger_s": 0.5,
+    "floor_transition_s": 2.0,
+    "continuous_wave_gap_s": 0.4,      # Continuous Wave Node'u: dalga arasi bekleme 1.0 -> 0.4 sn
     "swarm_group_size": 3,
     "wave_base_slots": 2,              # dalga basina temel dusman yuvasi (Wave Density ile +1/seviye)
     "boss_kill_heal_pct": 1.0,         # Region Boss kesilince ana karakter Max HP'nin %100'une iyilesir
 
     # --- Node fiyat uretici (tf = hedef efektif kat) ---
     # Node seviye fiyati = 10^C(tf); C, asagidaki (tf, log10 fiyat) dayanak noktalari arasinda DOGRUSAL enterpolasyondur.
-    # Dayanaklar simulasyonda olculen "o kata kadar ulasan bir run'in NodeCoin geliri"nin ~%50'sidir.
+    # Dayanaklar "o katta biten bir run'in beklenen NodeCoin geliri"nin ~%14'udur (calibrate.py --fit hesaplar):
+    # ilk seviyeler 1-2 NodeCoin, her run birkac seviye aldirir, fiyat katla birlikte ustel buyur.
     # tf 100'den sonra kat basina +0.095 (x1.245) devam eder (Act 2 Node'lari; efektif kat = kat + 6.64 x Rebirth, cunku x3 NodeCoin = 1.18^6.64).
-    "node_cost_anchors": [[1, 1.70], [17, 3.00], [30, 3.95], [40, 4.60], [50, 5.35], [60, 6.20], [70, 7.15],
-                          [80, 8.10], [90, 9.05], [100, 10.05]],
+    "node_cost_anchors": [[1, 0.0], [2, 0.583], [3, 0.872], [4, 1.071], [5, 1.231], [6, 1.369], [8, 1.61], [10, 1.813],
+                          [12, 2.02], [14, 2.181], [17, 2.413], [20, 2.638], [25, 3.019], [30, 3.548], [35, 4.038], [40, 4.635],
+                          [50, 5.475], [60, 6.473], [70, 7.191], [80, 8.349], [90, 9.068], [100, 9.786]],
     "node_cost_slope_after": 0.095,
-    "node_cost_scale": 0.3,            # log10 kaydirma (kalibrasyon dugmesi): +0.1 = tum Node'lar %26 pahali
+    "node_cost_scale": 0.0,            # log10 kaydirma (kalibrasyon dugmesi): +0.1 = tum Node'lar %26 pahali
 }
 
 # ---------------------------------------------------------------------------
@@ -228,11 +257,11 @@ PARAMS = {
 # ---------------------------------------------------------------------------
 ENEMY_ROLES = {
     #        hp_mult dmg_mult atk_int  speed  stop_px resist coin_mult  ranged
-    "front": dict(hp=1.0, dmg=1.0, interval=1.0, speed=80, stop=30, resist=0.00, coin=1.0, ranged=False, name_tr="Ön Sıra"),
-    "tank":  dict(hp=2.5, dmg=1.3, interval=1.6, speed=50, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
-    "back":  dict(hp=0.7, dmg=0.5, interval=1.8, speed=70, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
-    "swarm": dict(hp=0.3, dmg=0.35, interval=0.7, speed=120, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
-    "boss":  dict(hp=None, dmg=None, interval=1.5, speed=50, stop=50, resist=0.25, coin=None, ranged=False, name_tr="Region Boss"),
+    "front": dict(hp=1.0, dmg=1.0, interval=1.0, speed=100, stop=30, resist=0.00, coin=1.0, ranged=False, name_tr="Ön Sıra"),
+    "tank":  dict(hp=2.5, dmg=1.3, interval=1.6, speed=60, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
+    "back":  dict(hp=0.7, dmg=0.5, interval=1.8, speed=90, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
+    "swarm": dict(hp=0.3, dmg=0.35, interval=0.7, speed=150, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
+    "boss":  dict(hp=None, dmg=None, interval=1.5, speed=60, stop=50, resist=0.25, coin=None, ranged=False, name_tr="Region Boss"),
 }
 
 # Dalga deseni: wave w (0..9), slot i -> role = WAVE_PATTERN[(w + 3*i) % 10]
@@ -320,6 +349,11 @@ CLASSES = [
          basic="Soul Scythe", basic_fx="Execute", skill="Reaper's Harvest",
          evo_basic="Phantom Cleaver", evo_fx="Grim Execute", evo_skill="Soul Apocalypse"),
 ]
+# Dusuk sayili baslangic (kullanici karari 2026-12-08): sinif vurus hasarlari x0.25 olceklenir (NajiMon 2.5, FajiMon 4 ...).
+# Oranlar korunur; vuruslar oyunda agirlikli yuvarlamayla tam sayi gorunur.
+UNIT_DMG_SCALE = 0.25
+for _c in CLASSES:
+    _c["dmg"] = round(_c["dmg"] * UNIT_DMG_SCALE, 2)
 CLASS_BY_ID = {c["id"]: c for c in CLASSES}
 ELEMENTS = ["fire", "water", "earth", "air", "light", "void", "life", "death"]
 
@@ -338,16 +372,17 @@ PASSIVES = {
 
 # Realm Upgrade menusu satirlari (MonCoin) — taban fiyat; fiyat(L) = taban * 1.25^L (L = mevcut seviye)
 UPGRADE_LINES = {
-    "mouse_attack":  dict(base_cost=3.0,  kind="dmg",     name_tr="Mouse Attack", name_en="Mouse Attack"),
-    "hero_vitality": dict(base_cost=4.0,  kind="hp",      name_tr="Hero Vitality", name_en="Hero Vitality"),
-    "class_power":   dict(base_cost=6.0,  kind="dmg",     name_tr="{class} Gücü", name_en="{class} Power"),
-    "passive":       dict(base_cost=25.0, kind="passive", name_tr="{class} Pasifi", name_en="{class} Passive"),
+    "mouse_attack":  dict(base_cost=4.0,  kind="dmg",     name_tr="Mouse Attack", name_en="Mouse Attack"),
+    "hero_vitality": dict(base_cost=5.0,  kind="hp",      name_tr="Hero Vitality", name_en="Hero Vitality"),
+    "class_power":   dict(base_cost=12.0, kind="dmg",     name_tr="{class} Gücü", name_en="{class} Power"),
+    "passive":       dict(base_cost=50.0, kind="passive", name_tr="{class} Pasifi", name_en="{class} Passive"),
 }
 
 # ---------------------------------------------------------------------------
-# 4) NORMAL NODE AGACI (79 Node)
+# 4) NORMAL NODE AGACI (92 Node)
 # ---------------------------------------------------------------------------
-# Konum: dal-yerel (derinlik d, serit l). Donusum: N:(l,-d) E:(d,l) W:(-d,l) S:(l,d) ; root (0,0); naji: diyagonal
+# Konum: dal-yerel (derinlik d, serit l). Donusum: N:(l,-d) E:(d,l) W:(-d,l) S:(l,d) ; root (0,0); naji: KD diyagonal;
+# stamina: KB diyagonal (-d-l, -d+l)
 # currency: "nc" (NodeCoin) | "mc" (MutateCoin)
 # cost: 1. seviye fiyati; r: seviye fiyat carpani (fiyat(L)=round(cost*r^(L-1)), L=1..max)
 # effects: [(stat, deger_seviye_basi)]  -> ayni Node'un seviyeleri TOPLANIR; farkli Node'lar CARPILIR.
@@ -363,7 +398,7 @@ R_STD, R_ECO = 1.35, 1.50
 NODES = [
     # ---------------- ROOT & NajiMon govdesi ----------------
     N("awakening", "root", 0, 0, 0, None, 1, 1, 1.0, [], "MajiMon Awakening",
-      "NajiMon satın almayı açar; 4 ana dalı görünür kılar.", "Unlocks NajiMon; reveals the 4 main branches.",
+      "NajiMon satın almayı açar; ağacın dallarını görünür kılar.", "Unlocks NajiMon; reveals the branches of the tree.",
       unlocks=["class:naji"], sim_w=99),
     N("naji_mastery_1", "naji", 1, 1, 0, "awakening", 5, 25, R_STD, [("class_dmg_pct:naji", 0.20), ("class_speed_pct:naji", 0.05)],
       "NajiMon Mastery I", "NajiMon/NovajiMon hasarı +%20, saldırı hızı +%5 (seviye başına).",
@@ -374,9 +409,39 @@ NODES = [
     N("novaji_evolve", "naji", 2, 3, 0, "naji_mastery_2", 1, 1, 1.0, [], "NovajiMon Evolve",
       "NajiMon → NovajiMon Evolve'unu açar.", "Unlocks NajiMon → NovajiMon evolution.", currency="mc", unlocks=["evolve:naji"]),
 
+    # ---------------- STAMINA (Kuzey-Bati diyagonali; run saati) ----------------
+    # Endurance I-II: 1. bolge (duz ek). Endurance III: 2. bolge (x5). Endurance IV-XI: 3.-10. bolgeler (her biri x3).
+    # Her bolgenin tuketimi bir oncekinin kati oldugu icin o bolgenin Endurance Node'u alinmadan Boss'a yurunemez.
+    N("endurance_1", "stamina", 1, 1, 0, "awakening", 5, 1, R_STD, [("stamina_add", 8)], "Endurance I",
+      "Max Stamina +8 (seviye başına).", "Max Stamina +8 per level.", sim_w=2),
+    N("endurance_2", "stamina", 1, 2, 0, "endurance_1", 5, 1, R_STD, [("stamina_add", 36)], "Endurance II",
+      "Max Stamina +36 (seviye başına).", "Max Stamina +36 per level.", sim_w=2),
+    N("endurance_3", "stamina", 1, 3, 0, "endurance_2", 5, 1, R_STD, [("stamina_pct", 0.8)], "Endurance III",
+      "Max Stamina +%80 (seviye başına).", "Max Stamina +80% per level.", sim_w=2),
+    N("endurance_4", "stamina", 2, 4, 0, "endurance_3", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance IV",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_5", "stamina", 2, 5, 0, "endurance_4", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance V",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_6", "stamina", 2, 6, 0, "endurance_5", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance VI",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_7", "stamina", 3, 7, 0, "endurance_6", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance VII",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_8", "stamina", 3, 7, 1, "endurance_7", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance VIII",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_9", "stamina", 3, 6, 1, "endurance_8", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance IX",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_10", "stamina", 4, 5, 1, "endurance_9", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance X",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("endurance_11", "stamina", 4, 4, 1, "endurance_10", 5, 1, R_STD, [("stamina_pct", 0.4)], "Endurance XI",
+      "Max Stamina +%40 (seviye başına).", "Max Stamina +40% per level.", sim_w=2),
+    N("steady_pace", "stamina", 2, 3, -1, "endurance_3", 5, 1, R_STD, [("stamina_drain_pct", -0.04)], "Steady Pace",
+      "Stamina tüketimi -%4 (seviye başına).", "Stamina drain -4% per level.", sim_w=2),
+    N("deep_breath", "stamina", 3, 5, -1, "endurance_5", 5, 1, R_STD, [("stamina_drain_pct", -0.05)], "Deep Breath",
+      "Stamina tüketimi -%5 (seviye başına).", "Stamina drain -5% per level.", sim_w=2),
+
     # ---------------- HEALTH (Kuzey) ----------------
-    N("vitality_1", "health", 1, 1, 0, "awakening", 5, 5, R_STD, [("hero_hp_pct", 0.20)], "Vitality I",
-      "Ana karakter Max HP +%20 (seviye başına).", "Hero Max HP +20% per level."),
+    N("vitality_1", "health", 1, 1, 0, "awakening", 5, 5, R_STD, [("hero_hp_add", 5)], "Vitality I",
+      "Ana karakter Max HP +5 (seviye başına).", "Hero Max HP +5 per level."),
     N("regen_1", "health", 1, 2, -1, "vitality_1", 5, 15, R_STD, [("regen_pct", 0.004)], "Regeneration I",
       "Saniyede Max HP'nin %0.4'ü kadar can yenileme (seviye başına; tavan %10/sn).", "Regenerate 0.4% Max HP/s per level (cap 10%/s)."),
     N("recruit_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("unit_cost_pct", -0.03)], "Recruiter I",
@@ -410,8 +475,8 @@ NODES = [
       "Majimon birim fiyatı -%5 (seviye başına).", "Majimon unit price -5% per level."),
 
     # ---------------- ATTACK (Dogu) ----------------
-    N("sharp_click_1", "attack", 1, 1, 0, "awakening", 5, 5, R_STD, [("mouse_dmg_pct", 0.25)], "Sharp Click I",
-      "Mouse Attack hasarı +%25 (seviye başına).", "Mouse Attack damage +25% per level."),
+    N("sharp_click_1", "attack", 1, 1, 0, "awakening", 5, 5, R_STD, [("mouse_dmg_add", 1)], "Sharp Click I",
+      "Mouse Attack hasarı +1 (seviye başına).", "Mouse Attack damage +1 per level."),
     N("auto_strike", "attack", 1, 2, -1, "sharp_click_1", 1, 20, 1.0, [("auto_strike", 1)], "Auto-Strike",
       "İmlecin altındaki alana otomatik vurur; tıklama zorunluluğu kalkar.", "Automatically strikes under the cursor; no clicking needed.", sim_w=5),
     N("swift_strike_1", "attack", 1, 2, 0, "sharp_click_1", 5, 35, R_STD, [("speed_all_pct", 0.10)], "Swift Strike I",
@@ -454,7 +519,7 @@ NODES = [
     N("wave_density_1", "utility", 1, 2, 0, "coin_gain_1", 5, 60, R_ECO, [("wave_density", 1)], "Wave Density I",
       "Dalga başına gelen düşman yuvası +1 (seviye başına).", "Enemy slots per wave +1 per level."),
     N("blast_radius_1", "utility", 1, 2, 1, "coin_gain_1", 5, 30, R_STD, [("mouse_area_pct", 0.15)], "Blast Radius I",
-      "Mouse Attack alanı +%15 (seviye başına).", "Mouse Attack area +15% per level."),
+      "Mouse Attack tek hedef yerine alana vurur. Alan +%15 (seviye başına).", "Mouse Attack strikes an area instead of one target. Area +15% per level."),
     N("auto_upgrade", "utility", 1, 3, -1, "armor_1", 1, 150, 1.0, [("auto_upgrade", 1)], "Auto-Upgrade",
       "Realm Upgrade menüsünü MonCoin oldukça en ucuzdan başlayarak otomatik alır (aç/kapa).",
       "Automatically buys Realm Upgrades cheapest-first while MonCoin allows (toggle).", sim_w=3),
@@ -463,16 +528,16 @@ NODES = [
     N("unlock_earth", "utility", 1, 3, 1, "blast_radius_1", 1, 1, 1.0, [], "Unlock: EajiMon",
       "EajiMon sınıfını açar.", "Unlocks the EajiMon class.", currency="mc", unlocks=["class:earth"]),
     N("upgrade_cap_1", "utility", 1, 4, -1, "auto_upgrade", 5, 300, 8.0, [("upgrade_cap", 16)], "Upgrade Cap I",
-      "Realm Upgrade maks. seviye sınırı +16 (seviye başına; 20 → 100).", "Realm Upgrade max level +16 per level (20 → 100).", sim_w=3),
+      "Realm Upgrade yumuşak tavanı +16 (seviye başına; 20 → 100). Tavanın üstündeki seviyeler çok daha pahalıdır.", "Realm Upgrade cap +16 per level (20 → 100). Levels above the cap cost far more.", sim_w=3),
     N("node_harvester_1", "utility", 2, 4, 0, "coin_gain_2", 5, 2500, R_ECO, [("nodecoin_pct", 0.20)], "Node Harvester I",
       "NodeCoin kazanımı +%20 (seviye başına).", "NodeCoin gain +20% per level.", sim_w=1.2),
     N("earth_passive", "utility", 1, 4, 1, "unlock_earth", 1, 200, 1.0, [], "EajiMon Passive",
       "EajiMon Armor pasifini açar.", "Activates the EajiMon Armor passive.", unlocks=["passive:earth"]),
     N("blitz_path_1", "utility", 2, 5, -1, "upgrade_cap_1", 3, 4000, R_ECO, [("blitz_level", 1)], "Blitz Path I",
-      "Blitz: Rekor Boss'un 40 / 30 / 20 kat altına kadar katlar tek seferde gelir (Boss yok, hızlı geçiş).",
-      "Blitz: floors up to 40 / 30 / 20 below your Record Boss arrive all at once (no Boss, fast transitions).", sim_w=1.2),
+      "Blitz, Rekor Boss'un 5 / 4 / 3 kat altına kadar uzanır (Blitz katları Stamina tüketmez).",
+      "Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors cost no Stamina).", sim_w=1.2),
     N("continuous_wave", "utility", 3, 5, 0, "node_harvester_1", 1, 80000, 1.0, [("continuous_wave", 1)], "Continuous Wave",
-      "Dalgalar arası bekleme 2.0 sn → 0.5 sn olur (Realm ekranında aç/kapa).", "Wave gap 2.0 s → 0.5 s (toggle in Realm).", sim_w=0.8),
+      "Dalgalar arası bekleme 1.0 sn → 0.4 sn olur (Realm ekranında aç/kapa).", "Wave gap 1.0 s → 0.4 s (toggle in Realm).", sim_w=0.8),
     N("evolve_earth", "utility", 2, 5, 1, "earth_passive", 1, 1, 1.0, [], "Evolve: QuajiMon",
       "EajiMon → QuajiMon Evolve'unu açar.", "Unlocks EajiMon → QuajiMon evolution.", currency="mc", unlocks=["evolve:earth"]),
     N("unlock_void", "utility", 2, 5, 2, "earth_passive", 1, 1, 1.0, [], "Unlock: VajiMon",
@@ -491,12 +556,12 @@ NODES = [
     N("evolve_void", "utility", 3, 7, 2, "void_passive", 1, 1, 1.0, [], "Evolve: SinjiMon",
       "VajiMon → SinjiMon Evolve'unu açar.", "Unlocks VajiMon → SinjiMon evolution.", currency="mc", unlocks=["evolve:void"]),
     N("blitz_path_2", "utility", 3, 8, -1, "merge_mastery", 2, 1000000, R_ECO, [("blitz_level", 1)], "Blitz Path II",
-      "Blitz, Rekor Boss'un 15 / 10 kat altına kadar uzanır.", "Blitz reaches 15 / 10 floors below your Record Boss.", sim_w=1.0),
+      "Blitz, Rekor Boss'un 2 kat altına kadar uzanır.", "Blitz reaches 2 floors below your Record Boss.", sim_w=1.0),
     N("fusion_synergy", "utility", 4, 8, 0, "coin_gain_3", 5, 30000000, R_ECO, [("fusion_transfer", 0.05)], "Fusion Synergy",
       "Fusion'a aktarılan güç +%5 (seviye başına; %100 → %125). Act 1'de mühürlüdür.",
       "Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.", sealed_until_rebirth=True),
     N("upgrade_cap_2", "utility", 4, 9, -1, "blitz_path_2", 5, 3000000, 8.0, [("upgrade_cap", 30)], "Upgrade Cap II",
-      "Realm Upgrade maks. seviye sınırı +30 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner.", "Realm Upgrade max level +30 per level (100 → 250). In Endless the cap stretches +1 per floor.", sim_w=3),
+      "Realm Upgrade yumuşak tavanı +30 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner.", "Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.", sim_w=3),
 
     # ---------------- CHANCE (Guney) ----------------
     N("crit_chance_1", "chance", 1, 1, 0, "awakening", 5, 10, R_ECO, [("crit_chance_add", 0.02)], "Crit Chance I",
@@ -563,6 +628,9 @@ NODE_TF = {
     "naji_mastery_1": 3, "naji_mastery_2": 60,
     "vitality_1": 2, "regen_1": 8, "recruit_1": 8, "water_passive": 22, "regen_2": 40, "vitality_2": 30,
     "life_passive": 55, "recruit_2": 50, "vitality_3": 75, "second_wind": 92, "vitality_4": 125, "recruit_3": 140,
+    "endurance_1": 1, "endurance_2": 3, "endurance_3": 11, "endurance_4": 21, "endurance_5": 31, "endurance_6": 41,
+    "endurance_7": 51, "endurance_8": 61, "endurance_9": 71, "endurance_10": 81, "endurance_11": 91,
+    "steady_pace": 26, "deep_breath": 56,
     "sharp_click_1": 1, "auto_strike": 6, "swift_strike_1": 7, "sharp_click_2": 30, "majimon_might_1": 20,
     "fire_passive": 12, "backline_focus": 45, "majimon_might_2": 58, "air_passive": 48, "swift_strike_2": 70,
     "skill_haste_1": 80, "majimon_might_3": 115, "skill_haste_2": 150,
@@ -605,7 +673,7 @@ def apply_node_tf():
 
 def apply_level_costs():
     """content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin fiyati.
-    Fiyatlar seviye icinde en az x1.10 artacak sekilde duzeltilir ve her biri AYRI yuvarlanir."""
+    Fiyatlar seviye icinde en az x1.10 ve en az +1 artacak sekilde duzeltilir ve her biri AYRI yuvarlanir."""
     import json, os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content_levels.json")
     lv = json.load(open(path)) if os.path.exists(path) else {}
@@ -629,8 +697,8 @@ def apply_level_costs():
                 c = round_price(node_cost_from_tf(base_tf) * n["r"] ** k)
             else:
                 c = node_cost_from_tf(t)
-            if costs and c < costs[-1] * 1.10:
-                c = round_price(costs[-1] * 1.10)
+            if costs and c < max(costs[-1] * 1.10, costs[-1] + 1):
+                c = max(round_price(costs[-1] * 1.10), costs[-1] + 1)   # en az x1.10 ve en az +1 (kucuk fiyatlarda 1 -> 2)
             costs.append(c)
         n["costs"] = costs
         n["level_tf"] = tfs
@@ -648,6 +716,8 @@ def node_grid_pos(n):
         return (0, 0)
     if b == "naji":
         return (d, -d)              # kuzey-dogu diyagonali
+    if b == "stamina":
+        return (-d - l, -d + l)     # kuzey-bati diyagonali; l=1 yan Node (dik ofset)
     if b == "health":
         return (l, -d)
     if b == "attack":
@@ -780,7 +850,7 @@ CARDS = [
     # MYTHIC (4)
     C("prismatic_resonance", "mythic", "Prismatic Resonance", "elements>=3", 1, [("majimon_dmg_pct", 1.00), ("passive_power_pct", 0.50)], "Tüm Majimon ve Fusion hasarı x2.0; aktif pasiflerin tümü +%50 güçlenir", "All Majimon & Fusion damage x2.0; all active passives +50%"),
     C("chrono_overdrive", "mythic", "Chrono Overdrive", None, 1, [("speed_all_pct", 0.50), ("skill_haste_cap_chrono", 1)], "Mouse ve Majimon Attack Speed x1.5; Skill Haste tavanı %55 → %65", "Mouse & Majimon Attack Speed x1.5; Skill Haste cap 55% → 65%"),
-    C("sovereigns_decree", "mythic", "Sovereign's Decree", "mythic_awakening+fusions>=1", 1, [("decree_per_star", 0.35)], "Sahnedeki her ağırlıklı yıldız (Evolved ★ = 1, Fusion ★ = 3) tüm orduya +%35 hasar verir (toplamsal)", "Each weighted star on the field (Evolved ★ = 1, Fusion ★ = 3) gives the army +35% damage (additive)", sim_value=("majimon_dmg_pct", 2.00)),
+    C("sovereigns_decree", "mythic", "Sovereign's Decree", "mythic_awakening+fusions>=1", 1, [("decree_per_star", 0.35)], "Sahnedeki her ağırlıklı yıldız (Evolved ★ = 1, Fusion ★ = 3) tüm orduya +%35 hasar verir (toplamsal)", "Each weighted star on the field (Evolved ★ = 1, Fusion ★ = 3) gives the army +35% damage (additive)"),
     C("cataclysmic_convergence", "mythic", "Cataclysmic Convergence", "mythic_awakening+fusions>=2", 1, [("convergence_nova", 10)], "Her 10. Majimon skilli ekran çapında elementel nova patlatarak tüm efektleri uygular (o skillin 5 katı hasar)", "Every 10th Majimon skill triggers a screen-wide elemental nova (5x that skill's damage)", sim_value=("skill_dmg_pct", 1.50)),
 ]
 CARD_BY_ID = {c["id"]: c for c in CARDS}
@@ -904,14 +974,19 @@ BOSS_ABILITIES = {
 # 9) PACING HEDEFLERI (simulasyon kabul kriterleri)
 # ---------------------------------------------------------------------------
 TARGETS = {
-    # Karar (2026-12-07): kullanicinin akis kurali (boss basina en fazla 3 run, her olumde 1-2 Node) saat hedefinden ONCELIKLIDIR.
+    # Karar (2026-12-08, Denge v3): oyun basi zorlar, run'lar kisadir (Stamina), ilk Node'lar 1-2 NodeCoin'dir.
+    # "Boss basina en fazla 3 run" kurali kalkti: bolge basina birkac run beklenir; her run'da Node alinir.
     # Sim oyuncusu (aninda karar, optimal satin alma) ile olculen araliklar; gercek oyuncu tahmini ~x1.3-1.5.
-    "act1_hours": (3.0, 4.0),
-    "f200_hours": (16.0, 20.0),
-    "nodes_per_run_min": 1,           # olumlerin >=%90'inda en az 1 Node seviyesi
-    "runs_per_normal_boss": (1, 3),   # bolgeye ilk giristen boss kesilene kadar
-    "runs_per_milestone_boss": (1, 5),  # Milestone (F50/F100/F150/F200) biraz daha zor olabilir (kullanici izni)
-    "endless_hours": (10.0, 16.0),      # Crown'dan F999'a
+    "act1_hours": (4.5, 7.5),
+    "f200_hours": (10.0, 16.0),       # Denge v3.1: Act 2 surunmeleri (alimsiz, 20-70 dk'lik run'lar) kalkti
+    "nodes_per_run_min": 1,           # alinabilir Node varken biten run'larin >=%90'inda en az 1 Node seviyesi
+    "first_run_seconds": (15.0, 30.0),  # ilk run: Stamina 20 -> ~20 sn
+    "first_boss_minutes": (12.0, 35.0), # F10 Boss'un ilk kesimi
+    "runs_per_normal_boss": (1, 12),  # bolgeye ilk giristen boss kesilene kadar (Act 1 ortalamasi ~4-6)
+    "runs_per_milestone_boss": (1, 14),
+    "endless_hours": (7.0, 14.0),       # Crown'dan F999'a
+    "idle_seconds_max": 120.0,          # kullanici kurali: run icinde 2 dk'dan uzun alimsiz sure olmamali (playtest.py olcer)
+    "run_minutes_max": 30.0,            # hicbir run bundan uzun surmemeli (Act 1 / Act 2 / Endless)
     "reclimb_minutes": (0.0, 5.0),      # Momentum Climb: run basindan Rekor Boss'un ustune cikis, medyan (dk)
 }
 
@@ -928,6 +1003,7 @@ TARGETS = {
 STAT_DEFS = {
     # --- genel hasar / hiz ---
     "mouse_dmg_pct":        ("pct", None, "Mouse Attack hasarı çarpanı"),
+    "mouse_dmg_add":        ("add", None, "Mouse Attack taban hasarına düz eklenir (taban 3; Sharp Click I)"),
     "majimon_dmg_pct":      ("pct", None, "Tüm Majimon (temel/evolved/fusion) hasar çarpanı"),
     "class_dmg_pct":        ("pct", None, "class_dmg_pct:<sınıf> — o sınıfın tüm formlarının (ve onu içeren Fusion'ların) hasarı"),
     "class_speed_pct":      ("pct", None, "class_speed_pct:<sınıf> — o sınıfın saldırı hızı"),
@@ -941,6 +1017,10 @@ STAT_DEFS = {
     "mouse_area_pct":       ("pct", None, "Mouse Attack yarıçap çarpanı (taban 18 px)"),
     # --- hayatta kalma ---
     "hero_hp_pct":          ("pct", None, "Ana karakter Max HP çarpanı"),
+    "hero_hp_add":          ("add", None, "Ana karakter taban Max HP'sine düz eklenir (taban 20; Vitality I)"),
+    "stamina_add":          ("add", None, "Taban Max Stamina'ya düz eklenir (taban 20)"),
+    "stamina_pct":          ("pct", None, "Max Stamina çarpanı"),
+    "stamina_drain_pct":    ("pct", None, "Stamina tüketimi çarpanı (negatif = azalma; toplam çarpan en az 0.4)"),
     "regen_pct":            ("add", 0.10, "Saniyede Max HP oranı kadar yenilenme (tavan 0.10; Endless 0.12)"),
     "regen_mult_pct":       ("pct", None, "Tüm yenilenme çarpanı (regen_pct'ye uygulanır, tavan sonrası değil önce)"),
     "armor_pts":            ("add", 0.80, "Armor puanı: 0.01 = %1 hasar azaltma (toplamsal, tavan %80; Endless %85)"),
@@ -954,7 +1034,7 @@ STAT_DEFS = {
     "crit_coin_bonus":      ("add", None, "Kritik vuruşla öldürülen düşmandan +MonCoin oranı"),
     # --- ordu / menü ---
     "unit_cost_pct":        ("pct", None, "Majimon birim fiyatı çarpanı (Evolve ücreti dahil; Recruiter Node'ları, negatif)"),
-    "upgrade_cap":          ("count", None, "Realm Upgrade maks. seviye eklentisi (taban 20)"),
+    "upgrade_cap":          ("count", None, "Realm Upgrade yumuşak tavan eklentisi (taban 20; tavanın üstü pahalıdır)"),
     "evolve_req":           ("count", None, "Evolve için gereken birim eklentisi (negatif; taban 10, en az 5)"),
     "fusion_transfer":      ("add", None, "Fusion güç aktarım oranına eklenir (taban 1.00)"),
     "wave_density":         ("count", None, "Dalga başına ek düşman yuvası (taban 2)"),
@@ -964,7 +1044,7 @@ STAT_DEFS = {
     # --- otomasyon / bayraklar ---
     "auto_strike":          ("flag", None, "İmlecin altına otomatik Mouse vuruşu"),
     "auto_upgrade":         ("flag", None, "Realm Upgrade otomatik alım (aç/kapa)"),
-    "continuous_wave":      ("flag", None, "Dalga arası 2.0 sn → 0.5 sn (aç/kapa)"),
+    "continuous_wave":      ("flag", None, "Dalga arası 1.0 sn → 0.4 sn (aç/kapa)"),
     "auto_pick_cards":      ("flag", None, "Kart hakkı otomatik seçimi: en yüksek nadirlik, eşitlikte en soldaki (aç/kapa)"),
     "backline_focus":       ("count", None, "Arka sıraya doğrudan hedef alabilen sınıf sayısı (oyuncu seçer)"),
     # --- kart sistemi ---
@@ -1103,6 +1183,11 @@ UI_STRINGS = {
     "ui.hud.wave": "Wave {wave}/{waves}",
     "ui.hud.hp": "HP {hp}/{max_hp}",
     "ui.hud.regen": "+{value}/s",
+    "ui.hud.stamina": "Stamina {stamina}/{max_stamina}",
+    "ui.hud.stamina_drain": "-{value}/s",
+    "ui.hud.stamina_free": "No Stamina cost",
+    "ui.hud.stamina_low": "Stamina is running out!",
+    "ui.hud.stamina_refill": "Stamina restored!",
     "ui.hud.armor": "Armor {value}%",
     "ui.hud.wave_rage": "WAVE RAGE",
     "ui.hud.boss_rage": "BOSS RAGE",
@@ -1125,7 +1210,8 @@ UI_STRINGS = {
     "ui.buy.level": "Lv {level}",
     "ui.buy.detail_dmg": "Lv {level} · dmg ×{mult}",
     "ui.buy.detail_hp": "Lv {level} · HP ×{mult}",
-    "ui.buy.capped": "Max Level",
+    "ui.buy.overcap": "Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes raise the cap.",
+    "ui.buy.detail_cap": "{detail} · cap {cap}",
     "ui.majimon.owned": "Owned: {count}",
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.evolve_ready": "Evolve ready!",
@@ -1209,6 +1295,9 @@ UI_STRINGS = {
     "ui.summary.cause": "Cause: {cause}",
     "ui.summary.cause_death": "The Hero fell",
     "ui.summary.cause_retreat": "Retreated",
+    "ui.summary.cause_exhausted": "Out of Stamina",
+    "ui.summary.tip_exhausted": "Endurance Nodes give you more Stamina, so every run lasts longer.",
+    "ui.summary.tip_death": "Vitality and Attack Nodes keep the Hero standing deeper into the Realm.",
     "ui.summary.cards_unpicked": "Cards left unpicked: {count}",
     "ui.summary.affordable": "You can afford {count} new Nodes.",
     "ui.summary.upgrade": "Upgrade",
@@ -1231,7 +1320,7 @@ UI_STRINGS = {
     "ui.nodes.next": "Next: Lv {level}",
     "ui.nodes.then": "Then: Lv {level}",
     "ui.nodes.maxed": "Max level",
-    "ui.nodes.hint": "Drag to pan · wheel to zoom",
+    "ui.nodes.hint": "Drag to pan · wheel to zoom · double-click to buy",
     "ui.nodes.legend_owned": "Owned",
     "ui.nodes.legend_affordable": "Affordable",
     "ui.nodes.legend_locked": "Locked",
@@ -1241,6 +1330,7 @@ UI_STRINGS = {
     "ui.nodes.branch.attack": "Attack branch",
     "ui.nodes.branch.utility": "Utility branch",
     "ui.nodes.branch.chance": "Chance branch",
+    "ui.nodes.branch.stamina": "Stamina branch",
     # Momentum Climb (Revive her zaman F1'den)
     "ui.climb.blitz": "BLITZ",
     "ui.climb.cruise": "CRUISE",
@@ -1335,6 +1425,8 @@ UI_STRINGS = {
     "ui.key.settings": "Settings",
     # FTUE ipuclari
     "ui.hint.click": "Click monsters to attack!",
+    "ui.hint.stamina": "Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.",
+    "ui.hint.stamina_region": "A new region drains Stamina faster. Endurance Nodes take you deeper.",
     "ui.hint.awakening": "Spend NodeCoin to awaken your first MajiMon.",
     "ui.hint.buy_majimon": "Buy NajiMon. They fight at your side.",
     "ui.hint.upgrades": "Upgrades make you stronger for this run.",
@@ -1357,7 +1449,7 @@ STORY_STRINGS = {
     "story.prologue.title": "Realm Collapse",
     "story.prologue.proclamation": "The monsters can no longer be controlled. The Capital cannot protect the outer settlements. Everyone must now take responsibility for their own fate.",
     "story.prologue.wake": "You wake in Hearthwood Square. A small light hovers at your side: LunaMon.",
-    "story.prologue.awakening": "LunaMon points to the glowing Node. Awaken your first MajiMon.",
+    "story.prologue.stand": "Monsters flood the square. Strike them down while your Stamina lasts. Every fall makes you stronger.",
     "story.region.enter": "{region}",
     "story.act1_end.title": "Hearthwood Stands",
     "story.act1_end.line1": "The village is saved, but smoke rises on every horizon.",
@@ -1377,7 +1469,7 @@ STORY_STRINGS = {
 # Steam basarimlari (31). condition: GameData/AchievementSystem'in okudugu kosul (kayit alanlari §14.3).
 #   "<sayac> >= N" | "node:<id>" | "boss:<kat>" | "flag:<ad>"
 ACHIEVEMENTS = [
-    ("first_steps", "First Steps", "Complete the Prologue.", "flag:prologue_done"),
+    ("first_steps", "First Steps", "Finish your first run.", "flag:prologue_done"),
     ("awakening", "Awakening", "Buy MajiMon Awakening.", "node:awakening"),
     ("first_boss", "Region Cleared", "Defeat your first Region Boss.", "boss:10"),
     ("first_evolve", "Evolution", "Evolve a Majimon for the first time.", "evolves >= 1"),

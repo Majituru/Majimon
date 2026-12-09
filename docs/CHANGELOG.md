@@ -5,6 +5,87 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-09 — Görseller: konsept → PixelLab pixel art → oyun (210 görsel, 20 bölge × 3 katman)
+
+**Neden:** kullanıcı konsept görsellerini `Majimon Character & Maps/` klasörüne koydu ve şunları istedi: hepsi PixelLab ile pixel art'a çevrilsin (konseptler oyuna doğrudan girmesin), haritalar üç katmanlı olsun, kartlarda yazısız tasarım kullanılsın ve yazılar Godot'tan gelsin, şimdilik tek yön ve animasyonsuz üretilsin, üretilen her şey PixelLab sitesinde de görünsün, herkes koştuğu / saldırdığı yöne baksın.
+
+**Ne değişti:**
+- **Görsel hattı (yeni):** `tools/art_import.py` (plan → upload → unzoom → fetch → process → sheet → library), `tools/art_maps.py` (üç katman, kesintisiz dikiş), `tools/art_cards.py` (yazı kutuları, gömülü nadirlik yazısının silinmesi). Durum `tools/art_manifest.json`, PixelLab karşılıkları `tools/art_library.json`, yön listesi `tools/art_flip.json`.
+- **Üretim:** 20 çekirdek sprite (ana karakter, LunaMon, 9 temel, 9 Evolved), 50 + 50 yaratık, 28 Fusion, 42 kart, 20 bölge. Yöntem PixelLab `unzoom_image` (görsel başına 0.1 hak).
+- **Yön:** ordu sağa, düşmanlar sola. tools/art_flip.json listesindeki sprite'lar çevrildi (Act 1 yaratıklarının 35'i, temel / Evolved 14'ü, LunaMon, Fusion'ların 21'i); Act 2 yaratıkları zaten sola bakıyordu. Hepsi denetim sayfalarında gözle doğrulandı.
+- **Oyun:** dünya 2 kat çözünürlükte çizilir (`Visuals.RENDER_SCALE`); sprite'lar tür yüksekliğine küçültülür (`Visuals.SPRITE_H`). `world_view.gd` ordu, ana karakter, LunaMon, düşman ve Boss'u sprite ile çizer; bölge katmanları sola akar (`_draw_back`, `_draw_front`). Formasyon 3 sütun × 4 satır oldu, sayaç etiketleri en üstte çizilir. Kart ekranı kart görselini kullanır; ad, açıklama ve nadirlik oyundan yazılır (`_picture_card`). Ana menü ve Prolog sahneleri de sprite kullanır. Görseli olmayan her şey eskisi gibi şekille çizilir.
+- **PixelLab kütüphanesi:** 139 sprite Objects (tek yönlü nesne), 20 bölge Maps, 60 harita katmanı + 42 kart + 256 px'i aşan 9 sprite Creator galerisi; `Majimon 1–7` klasörleri. PixelLab'te tek yönlü görselden Character yapılamadığı (4/8 yön ürettirir) ve hazır görsel UI varlığı olarak alınamadığı için bu bölümler seçildi (GDD §18.2). Toplam harcama 24.2 hak (kalan 4975.8).
+- **Geliştirici bayrağı:** `--tab=N` (sağ panel sekmesi; ekran görüntüleri için).
+- **Belgeler:** GDD §13 (üretim notu, sprite boyutları, harita katmanları, kartlar), §18.1 (7 kullanıcı kararı), §18.2 (5 uygulama kararı); TECHNICAL §1, §3, §4.10, §4.12 (yeni), §7.4, §11; CLAUDE.md.
+
+**Dosyalar:** `tools/art_import.py`, `tools/art_maps.py`, `tools/art_cards.py`, `tools/art_*.json`, `tools/art_raw/`, `game/art/**`, `game/scripts/systems/visuals.gd`, `game/scenes/realm/realm.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/card_picker.gd`, `game/scenes/ui/main_menu.gd`, `game/scenes/ui/cutscene.gd`, `game/project.godot`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:** Godot testleri 1563 geçti, 0 kaldı; ekran görüntüleri (Realm bölge 1, 2, 4, 6; Boss; kart ekranı; ana menü; Prolog). `crosscheck.py` ve `build_map.py --check` temiz.
+
+**Bilinen eksikler:** animasyon yok; alt ön plan şeridi büyük ölçüde alt HUD panelinin arkasında; 256 px'i aşan 9 sprite PixelLab'te nesne değil galeri görseli; atmosfer partikülleri yok (TECHNICAL §11).
+
+---
+
+## 2026-12-08 — Denge v3.1: oyuncu tipi testi, yumuşak Upgrade tavanı, Rekor Boss Stamina basamağı, Endless girişi
+
+**Neden:** kullanıcı "bir tester gibi çalış" dedi: oyunu birkaç kez oynat, mantıklı ve mantıksız Node alan oyuncu ne yaşıyor bak, mantıksız olanı düzelt. Kural: **oyuncu 2–3 dakika boyunca hiçbir şey satın almadan kalmamalı.** Ayrıca üç açık soru karara bağlandı (Decree: en doğrusu uygulansın; kayıt klasörü: önerilen; test profili kaydın üstüne yazılmasın) ve "Boss başına run sayısı şimdilik böyle kalsın" dendi.
+
+**Test (önce):** `tools/playtest.py` 8 Node alım alışkanlığını 3'er tohumla oynattı. Bulunanlar:
+- Act 2'de run içinde ≥ 2 dk alımsız ~48 dönem, toplam ~4.6 saat (en uzunu 44–47 dk); 70 dakikalık run'lar; Rebirth döngüsü başına yalnızca 3–4 run. Neden: sert Upgrade tavanı Act 2'de F15–30'da doluyor (×10^R MonCoin), geriye yalnızca `k²` fiyatlı birimler kalıyor; Stamina Rebirth çarpanıyla hiç bitmiyor, run güç yetmeyen yerde sürünüyor.
+- Endless'ın ilk run'ı 122.8 dk.
+- Sim hataları: MutateCoin aynı alışverişte NodeCoin'den önce harcanıyor (sınıf açılışı bir run gecikiyor); Sovereign's Decree iki kez sayılıyor.
+
+**Ne değişti**
+- **Yumuşak Upgrade tavanı (GDD §5.2):** tavan alımı durdurmaz; tavanın üstündeki her seviye ek ×`upgrade_overcap_growth` (1.5) pahalıdır. `sim.upgrade_cost(line, L, cap)`, `Formulas.upgrade_cost / upgrade_cost_bulk / upgrade_max_affordable` (isteğe bağlı `cap`), `Spending.price / amount / over_cap`; sağ panelde "Max Level" durumu kalktı, tavana yaklaşınca `· cap N` yazar, tavanın üstünde ayrıntı satırı altın olur ve fiyat ipucu ek ücreti açıklar. Upgrade Cap Node metinleri yenilendi.
+- **Stamina basamağı Rekor Boss'a bağlı (GDD §2.6):** `stamina_steps(RekorBoss)` = F100'den itibaren kesilen her Region Boss (en çok 10), çarpan ×3 (= tüketim artışı). `rebirth_stamina_mult` kaldırıldı; `stamina_step_mult / stamina_step_from_boss / stamina_step_max` eklendi. Yeni Rekor Boss kesilince Max Stamina büyür ve dolar (`RunManager._on_boss_killed` → `refresh_max_stamina`).
+- **Endless girişi (GDD §8.2):** Ascension düşmanı F186 statlarına kadar geri çeker (`endless_enemy_floor_min`; F186 üstündeki Act 2 katları dahil), düşman hasarı da düşman katını kullanır; Crown 5 Ascension seviyesi verir (2 idi), Crown'ın ek Stamina basamağı yok.
+- **Blitz hızı:** `blitz_floor_transition_s` 0.3 → 0.2, `blitz_overrun_floor_s` 0.25 → 0.15 (Endless'ta yeniden tırmanış).
+- **Yönlendirme:** Özet ekranı run Stamina ile bittiyse Endurance, ölümle bittiyse Vitality / Attack Node'larını önerir (`ui.summary.tip_exhausted`, `ui.summary.tip_death`).
+- **Sim:** MC ve NC alımları iç içe (`buy_nodes` / `buy_mc_nodes`); Decree `sim_value` kaldırıldı; run günlüğüne `buys`, `idle_max`, `idle_gaps`; Node politikaları (`NODE_POLICIES`, `pick_node`).
+- **Yeni araç `tools/playtest.py`** ve `sim_report.py` içinde `playtest` bölümü; `analyze.py` / Excel `Simulasyon` + `Akis_Kontrol` / GDD §16.2 tablosuna "en uzun alımsız süre" ve "en uzun run" satırları; GDD §16.8 (oyuncu tipi testi, `{{T:playtest}}`).
+- **`content.TARGETS`:** `f200_hours` 10–16, `endless_hours` 7–14, yeni `idle_seconds_max` 120 ve `run_minutes_max` 30.
+- **Gerçek motorda bot oyunu:** `game/tests/run_tests.gd::_run_playtest` (`-- --only=playtest …`) yeni profilden Crown'a kadar gerçek `RunManager` döngüsüyle oynar; sim ile karşılaştırma raporu yazar. Varsayılan testlere dahil değildir.
+- **Kayıt klasörü:** `project.godot` → `use_custom_user_dir`, `custom_user_dir_name="Majimon"`. Bu Mac'teki kayıtlar (`meta.json`, `save_0.json/.bak`, `save_1.json`, `save_2.json`) `~/Library/Application Support/Godot/app_userdata/Majimon/` → `~/Library/Application Support/Majimon/` taşındı.
+- **Geliştirici menüsü:** test profili yüklenince `SaveManager.autosave` kapanır; test profili oyuncunun yuvasına hiç yazılmaz (oyun yeniden açılınca kendi kaydı döner).
+- **Belgeler:** GDD §0, §2.6, §3.3, §5.2, §8.1–8.2, §12.5, §15.4, §16.7–16.8, §18.1–18.2; CLAUDE.md özeti; TECHNICAL §2, §4.4, §5, §7, §9, §11 (Decree maddesi kapandı, Steam Cloud yolu güncellendi).
+
+**Sonuç (sim, 6 tohum):** ilk run 21 sn; ilk Boss ~19 dk (8. run); Act 1 5.3–5.8 sa (46–49 run); Crown 11.8–12.3 sa (103–107 run; önce ~17 sa, fark Act 2 sürünmesinin kalkması); run içinde en uzun alımsız süre 41–56 sn, ≥ 120 sn dönem 0; en uzun run 17–22 dk; Endless 32 run / 8.4 sa, F999 kesildi, en uzun run 22 dk, alımsız en çok 15 sn. Oyuncu tipleri (3 tohum): planlı 12.0 sa, en ucuz 11.9 sa, rastgele 13.4 sa, önce saldırı 13.1 sa, önce can 15.2 sa, en pahalıyı bekleyen 23.7 sa; Stamina almayan F1'de kalır, build yapmayan R3'te F130'da duvara toslar (ikisi de karar gereği; ilki için Özet önerisi eklendi).
+
+**Gerçek motorda bot (tohum 1, Crown'a kadar tam oyun):** en ucuzu alan oyuncu ilk Boss 20.6 dk (8. run), Act 1 6.73 sa (57 run), Crown 12.80 sa (120 run), en uzun run 15.0 dk, en uzun alımsız süre 35 sn, ≥ 120 sn dönem 0, Node'suz run 1. Rastgele alan oyuncu: ilk Boss 20.1 dk, Act 1 7.71 sa (63 run), Crown 14.32 sa (147 run), en uzun run 14.7 dk, alımsız en çok 45 sn. Sim aynı oyuncular için Crown 11.9 / 13.4 sa veriyor: motor Act 1'de sim'den ~%25 yavaş (savaş modeli sapması, TECHNICAL §11), Act 2 süresi aynı.
+
+**Doğrulama:** `crosscheck.py` 48/48; Godot testleri 1563/0 (yeni süit `soft_cap`, Stamina basamağı, geliştirici menüsü kaydı); `build_map.py --check` temiz; ekran görüntüsü: tavan üstü Upgrade satırı, Özet önerisi.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/playtest.py` (yeni), `tools/analyze.py`, `tools/sim_report.py`, `tools/export_json.py`, `tools/crosscheck.py`, `tools/build_excel.py`, `tools/build_gdd.py`, `tools/gdd_src/{00,02,03,05,08,12,15,16,18}_*.md`, `game/project.godot`, `game/scripts/systems/{formulas,spending}.gd`, `game/autoload/{run_manager,game_data}.gd`, `game/scenes/ui/{right_panel,summary,dev_menu}.gd`, `game/tests/run_tests.gd`, üretilenler (GDD md/docx, Excel, `godot_data/`, `game/data/`, `game/i18n/`, `sim_results.json`, CODE_MAP), `CLAUDE.md`, `docs/TECHNICAL.md`.
+
+---
+
+## 2026-12-08 — Denge v3: Stamina, Tam Sayı Kuralı, düşük sayılı oyun başı, yeni Prolog
+
+**Neden:** kullanıcı oyunu oynadıktan sonra istedi: önce hikâye sonra yaratıklar ve ölmeden Node ekranı yok; uyarı metinleri yaratıkları kapatmasın; LunaMon baştan yanımızda; ilk run'da her şey tek vuruşta ölmesin, oyun başı zorlasın, build yapmayan ileride geçemesin; ilk Node'lar 1–2 NodeCoin; vuruşlar kesirli olmasın; Stamina mekaniği; denge benzer oyunlar incelenerek sıfırdan kurulsun.
+
+**Ne değişti**
+- **Stamina (GDD §2.6, yeni):** run saati. 20 Stamina, bölge 1'de 1/sn, bölge 2'de 5/sn, sonra bölge başına ×3; Blitz ve Boss savaşı harcamaz; Boss kesimi ve Boss Pass doldurur; 0'da run "Out of Stamina" ile biter. Yeni Stamina gövdesi (KB diyagonali): Endurance I–XI, Steady Pace, Deep Breath (79 → 92 Node). Rebirth ve Crown Max Stamina'yı ×3.3 yapar.
+- **Tam Sayı Kuralı (GDD §3.9, yeni):** düşman canı, Max HP, Max Stamina yuvarlanır; her vuruş ve düşüm ağırlıklı yuvarlamayla tam sayıdır; DoT, yenilenme ve iyileşme birikimli; 1000 altındaki fiyatlar tam sayı.
+- **Oyun başı:** Mouse tabanı 3, F1 düşmanı 15 can / 2 hasar, sınıf hasarı ×0.25, ilk Node'lar düz bonus (+1 hasar, +5 can, +8 Stamina) ve 1–2 NC. Node fiyatları: dayanak = o katta biten run'ın beklenen NodeCoin gelirinin sabit payı (`calibrate.py --fit`), seviye içi en az ×1.10 ve +1.
+- **Build baskısı:** bölge element avantajı +%25'ten başlar ve her 5 bölgede +%25 büyür.
+- **Ölü zamanlar:** dalga arası 1 sn, kat geçişi 2 sn, Cruise 6…2 kat, düşmanlar ~%25 hızlı.
+- **Prolog:** senaryolu 2 kesimlik run ve `State.PROLOGUE` kaldırıldı. İlk Revive önce ara sahneyi oynatır, sonra sıradan ilk run başlar (~21 sn); ilk run Root fiyatını garanti eder. "First Steps" başarımı ilk run bitince verilir.
+- **Arayüz:** HUD'da Stamina satırı (HP'nin üstünde, tüketim ya da "No Stamina cost"); ipucu balonları ve bildirimler sol alta / sol üste alındı (savaş alanını kapatmaz); Özet'te "Out of Stamina"; Node ağacında Stamina dalı; LunaMon yer tutucusu (ışıklı küre) kahramanın yanında.
+- **Crown:** 2 Ascension seviyesi ve bir Stamina basamağı verir (Endless F210 duvarını kaldırır).
+- **Sim / kalibrasyon:** `sim.py` Stamina, yuvarlama, `boss_fight`; `calibrate.py` yeni güç hedefi (oyun başında düşük, Boss katında Boss kesilebilir) ve gelir-payı dayanakları; `analyze.py` / `sim_report.py` yeni ölçütler; `content.TARGETS` yeniden yazıldı.
+- **Hat araçları:** `export_json.py` (yeni vektörler, 92 Node, senaryo orduları), `build_excel.py` (yeni Stamina sayfası, `round_coin` fiyatları, yeni kabul satırları), `build_gdd.py` (Stamina tabloları, yeni kabul tablosu), `crosscheck.py` (yeni fonksiyonlar).
+- **Testler:** `_run_first_run`, `_run_stamina`, `_run_integers` (yeni); `--only=` süit filtresi; senaryo testi 7: 8 tohum, sabit 2 sn yeniden doldurma, hasar toleransı %30.
+
+**Ölçülen akış (sim, 6 tohum):** ilk run 21 sn; ilk Boss ~19 dk (8. run); Act 1 ~5.7 sa / ~48 run (run medyanı ~7 dk, normal Boss ortalama ~5.6 run); F200 ~16.9 sa; Endless ~14.3 sa; Node'suz run %0; tırmanış medyanı ~2.3 dk.
+
+**Bilinen / açık:** "normal Boss ≤ 3 run" ölçütü kaldırıldı (kullanıcı onayı bekliyor, GDD §18.2). Godot'ta alınan hasar sim'den ~%6–21 yüksek ölçülüyor (kontrol etkisi yaklaşımı); tolerans %30 (TECHNICAL §11).
+
+**Dosyalar:** `tools/{content,sim,calibrate,analyze,sim_report,export_json,build_excel,build_gdd,crosscheck}.py`, `tools/content_levels.json`, `tools/gdd_src/{00,01,02,03,05,06,08,10,11,12,15,16,17,18}_*.md`, `game/scripts/systems/{formulas,run_state,spending,visuals,achievement_system}.gd`, `game/scripts/combat/{combat_sim,army,boss_ai}.gd`, `game/autoload/{run_manager,game_data,event_bus,profile}.gd`, `game/scenes/main.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/{hud,summary,cutscene,node_tree_screen,dev_menu}.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md`; üretilenler (GDD md/docx, Excel, `godot_data/`, `game/data/`).
+
+**Doğrulama:** tam üretim hattı; `crosscheck.py` 48 kontrolün hepsi geçti; `build_map.py --check` temiz; Godot testleri 1329 geçti, 0 kaldı; ilk run, Özet ve Node ağacı ekran görüntüsüyle kontrol edildi.
+
+---
+
 ## 2026-12-08 — Adım 9: Başarımlar, Steam köprüsü, geliştirici menüsü, performans
 
 **Neden:** kullanıcı isteği ("9. adıma geçebilirsin"); GDD §15.7 kodlama sırasının 9. adımı (GDD §12.5, §14.5, §14.6, §21.6).

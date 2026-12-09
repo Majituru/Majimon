@@ -34,19 +34,34 @@ def summary(prof, print_runs=False):
     out["act1_h"] = act1_end
     out["f200_h"] = crown
     out["runs"] = len(log)
-    deaths = [r for r in log if r["reason"] not in ("gate", "crown")]
+    # Node alinamayan run: agacta alinacak NodeCoin seviyesi varken biten ve hic seviye alinamayan run
+    deaths = [r for r in log if r["reason"] not in ("gate", "crown") and r["open_levels"] > 0]
     out["zero_node_deaths"] = sum(1 for r in deaths if r["nodes"] == 0)
     out["zero_node_pct"] = round(100 * out["zero_node_deaths"] / max(1, len(deaths)), 1)
+    out["first_run_s"] = log[0]["t"]
+    out["first_node_cost_runs"] = next((r["run"] for r in log if r["nodes"] > 0), None)
+    b10 = prof.boss_kill_time.get((0, 10))
+    out["first_boss_min"] = round(b10 / 60, 1) if b10 else None
+    out["first_boss_run"] = prof.boss_kill_run.get((0, 10), -1) + 1
+    act1 = [r for r in log if r["rb"] == 0]
+    out["act1_runs"] = len(act1)
+    out["exhausted_pct"] = round(100 * sum(1 for r in log if r["reason"] == "exhausted") / len(log), 1)
+    out["act1_run_len_min_median"] = round(statistics.median(r["t"] for r in act1) / 60, 1)
     out["run_len_min_median"] = round(statistics.median(r["t"] for r in log) / 60, 1)
+    out["run_len_min_max"] = round(max(r["t"] for r in log) / 60, 1)
+    # kullanici kurali: run icinde uzun sure hicbir sey satin alinamayan donem olmamali
+    out["idle_max_s"] = round(max(r["idle_max"] for r in log), 1)
+    out["idle_over_n"] = sum(1 for r in log for g in r["idle_gaps"] if g[0] >= TARGETS["idle_seconds_max"])
     out["floors_per_run_median"] = statistics.median((r["end"] - r["start"] + 1) for r in log)
     rc = [r["reclimb_s"] for r in log if r.get("reclimb_s")]
     out["reclimb_min_median"] = round(statistics.median(rc) / 60, 1) if rc else 0.0   # Momentum Climb: Rekor Boss ustune cikis
     rr = region_report(prof)
     normal = [r["runs"] for r in rr if r["boss"] % 50 != 0]
     mile = [r["runs"] for r in rr if r["boss"] % 50 == 0]
+    a1n = [r["runs"] for r in rr if r["boss"] % 50 != 0 and r["rb"] == 0]
+    out["act1_normal_boss_runs_mean"] = round(statistics.mean(a1n), 2) if a1n else None
     out["normal_boss_runs_mean"] = round(statistics.mean(normal), 2) if normal else None
     out["normal_boss_runs_max"] = max(normal) if normal else None
-    out["normal_boss_over3"] = sum(1 for x in normal if x > 3)
     out["milestone_runs"] = mile
     cyc = {}
     for r in log:

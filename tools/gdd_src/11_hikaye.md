@@ -32,7 +32,7 @@ Ailesini ve köyünü korumaya kararlı olan ana karakter, en sadık dostu **Lun
 
 | An | Sahne | Oyundaki başlık (EN) | Tetik |
 |---|---|---|---|
-| Prolog (ilk run) | Karanlık bildiri gelir, Realm henüz uyanmamıştır. 2 Monster kesildikten sonra ekran beyaza döner ve ana karakter Hearthwood meydanında uyanır. LunaMon ilk kez görünür ve Root Node'unu (MajiMon Awakening) işaret eder. | Realm Collapse | Profilin ilk run'ı (§6.2) |
+| Prolog (ilk run'dan önce) | Karanlık bildiri gelir. Ana karakter Hearthwood meydanında uyanır; LunaMon yanındadır. Canavarlar meydana akar ve ilk run başlar; LunaMon run boyunca ana karakterin yanında kalır. | Realm Collapse | Yeni profilde ilk Revive (§6.2) |
 | F100 | Act 1 finali; ardından Rebirth ekranı ilk kez açılır, kilitli Fusion sekmesinin kilidi kırılır. | Hearthwood Stands | F100 Boss'u, R0 |
 | Her Rebirth | Kısa "şehir kapısı" paneli (Ironwall Bastion → … → Riftwatch Outpost). | (şehir adı) | Kapı Boss'u + Rebirth |
 | F191 | Aurelia Capital sürprizi (barışçıl başkent). | Aurelia Capital | F191'e ilk giriş |

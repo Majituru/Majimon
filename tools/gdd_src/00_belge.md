@@ -37,15 +37,17 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 
 - `F` = kat numarası, `L` = seviye, `R` = Rebirth sayısı, `k` = o run'da o sınıftan alınmış birim sayısı.
 - `Π(1+x)` = farklı kaynakların çarpımı; `Σ` = toplam. Ayrıntı: §3.6 Stat Birleştirme Kuralı.
-- Tüm para ve hasar değerleri **64-bit float** olarak tutulur ve hesaplamada **yuvarlanmaz**; yalnızca Node fiyatları tam sayıdır (§6.3). MutateCoin, Rebirth Coin, seviyeler ve sayaçlar **int**'tir.
+- Tüm para ve hasar değerleri **64-bit float** olarak tutulur, ama oyuncunun gördüğü her vuruş, can, Stamina, düşüm ve küçük fiyat **tam sayıdır** (Tam Sayı Kuralı, §3.9). Node fiyatları tam sayıdır (§6.3). MutateCoin, Rebirth Coin, seviyeler ve sayaçlar **int**'tir.
 
 ### 0.4. v1.0 → v2.0 özeti
 
 - Oyuncu güç eğrisi eksiksiz tanımlandı. Mouse, Realm Upgrade, ordu, Evolve, Fusion, kart ve Node etkileri tek bir formül zinciriyle hesaplanıyor (§3–§5).
 - Node fiyatları sabit tier aralıklarından değil, **her seviyenin hedef katından** üretiliyor. Bu hedef katlar, 6 farklı tohumla çalışan denge simülatörüyle kalibre edildi (§6.3, §16).
 - Kullanıcının akış kuralları kabul ölçütü olarak tanımlandı ve simülatörle doğrulandı:
-  - **Normal Boss:** en fazla 3 run.
-  - **Ölüm sonrası Node:** neredeyse her ölümde en az 1 Node alınıyor.
+  - **Kısa run, sık Node (Denge v3):** ilk run ~{{X:first_run_s}} sn sürer; neredeyse her run sonunda en az 1 Node alınıyor.
+  - **Stamina:** her run'ın bir Stamina bütçesi var; derin katlar Stamina Node'ları ve doğru build ister (§2.6).
+  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre {{X:idle_max_s}} sn, en uzun run {{X:run_max_min}} dk.
+  - **Tam sayılar:** vuruşlar, can ve düşümler tam sayıdır (§3.9).
   - **Momentum Climb:** her run F1'den başlar; kesilmiş Boss'lar tekrar çıkmaz, geçilmiş katlar Blitz ile hızla geçilir.
 - Floor Skip I/II Node'ları kaldırıldı. Ara sürümdeki checkpoint seçici, Stipend, Hazırlık ekranı ve telafi kartları da kaldırıldı; yerlerine **Momentum Climb** (Rekor Boss, Boss Pass, Blitz, Trail Memory) geldi (§2.4).
 - **Kartlar Boss'tan bağımsız:** her 10 katta bir kart hakkı birikir; seçim ekranı kendiliğinden açılmaz, oyuncu HUD'daki Select Card butonuyla istediğinde seçer (§9.1).

@@ -18,6 +18,7 @@ const VIEW_RECT := Rect2(24, 84, 884, 612)
 const BRANCH := {
 	"root": [Color("#F2C94C"), "person"], "naji": [Color("#D6DCE8"), "person"], "health": [Color("#FF5C6C"), "heart"],
 	"attack": [Color("#FF9F43"), "cursor"], "utility": [Color("#7EE0C3"), "chevrons"], "chance": [Color("#4FC3F7"), "star"],
+	"stamina": [Color("#B9F27C"), "bolt"],
 }
 ## Tile border colours by state (legend).
 const OWNED := Color("#F2C94C")

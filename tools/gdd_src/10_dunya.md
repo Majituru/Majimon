@@ -8,7 +8,7 @@
 - **Zıt Çiftler:** Life ↔ Death ve Light ↔ Void (birbirlerinin bölgelerinde avantajlı)
 - **Nötr Bölgeler (Köy / Şehir / Başkent):** NajiMon ve NovajiMon ufak bonus alır.
 
-**Sayısal kural:** avantajlı element ailesi o bölgede **+%{{X:region_adv_pct}}** hasar alır. Aile şunları kapsar: temel form, Evolved form ve o elementi içeren Fusion'lar. Bonus sınıf çarpanına (`CM`) eklenir. Fusion'da iki element de avantajlı olsa bile **bir kez** uygulanır (§4.5). Nötr bölgelerde avantaj NajiMon/NovajiMon'a gider.
+**Sayısal kural:** avantajlı element ailesi o bölgede **+%{{X:region_adv_pct}}** hasar alır; bonus her {{P:region_advantage_tier}} bölgede +%{{X:region_adv_step_pct}} büyür (§3.7, tablo §2.6). İlerleyen bölgelerde doğru elementi getirmeyen build geride kalır. Aile şunları kapsar: temel form, Evolved form ve o elementi içeren Fusion'lar. Bonus sınıf çarpanına (`CM`) eklenir. Fusion'da iki element de avantajlı olsa bile **bir kez** uygulanır (§4.5). Nötr bölgelerde avantaj NajiMon/NovajiMon'a gider.
 
 ### 10.2. Bölge ve Boss Verisi (oyun verisi: `regions.json`)
 

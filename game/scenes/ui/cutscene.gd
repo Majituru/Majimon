@@ -5,7 +5,7 @@ extends Control
 signal finished
 
 ## Story keys, one card each.
-var keys: Array = ["story.prologue.proclamation", "story.prologue.wake", "story.prologue.awakening"]
+var keys: Array = ["story.prologue.proclamation", "story.prologue.wake", "story.prologue.stand"]
 ## Title key.
 var title_key := "story.prologue.title"
 ## Small label above the title.
@@ -89,11 +89,11 @@ func _draw_picture(c: Control, i: int) -> void:
 			c.draw_rect(Rect2(0, h * 0.62, w, h * 0.38), Color("#3A2A3E"))
 			c.draw_circle(Vector2(w * 0.8, 40), 16, Color("#FF9F80"))
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
-			Visuals.draw_shape(c, "tank", Vector2(w / 6.0, h / 3.6), Color("#B83350"))
-			Visuals.draw_shape(c, "front", Vector2(w / 14.0, h / 3.4), Color("#B83350"))
-			Visuals.draw_shape(c, "front", Vector2(w / 3.5, h / 3.3), Color("#B83350"))
-			Visuals.draw_shape(c, "back", Vector2(w / 9.0, h / 6.0), Color("#8A3FC0"))
-			Visuals.draw_shape(c, "back", Vector2(w / 4.2, h / 6.4), Color("#8A3FC0"))
+			_actor(c, "enemy", _monster("back", 0), "back", Vector2(w / 9.0, h / 6.0), 26.0, Color("#8A3FC0"))
+			_actor(c, "enemy", _monster("back", 0), "back", Vector2(w / 4.2, h / 6.4), 26.0, Color("#8A3FC0"))
+			_actor(c, "enemy", _monster("tank", 0), "tank", Vector2(w / 6.0, h / 3.9), 40.0, Color("#B83350"))
+			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 14.0, h / 3.5), 26.0, Color("#B83350"))
+			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 3.5, h / 3.4), 26.0, Color("#B83350"))
 		1:
 			c.draw_rect(Rect2(0, 0, w, h * 0.5), Color("#3A5A8A"))
 			c.draw_rect(Rect2(0, h * 0.3, w, h * 0.2), Color("#E0A070"))
@@ -105,8 +105,9 @@ func _draw_picture(c: Control, i: int) -> void:
 			c.draw_rect(Rect2(w * 0.5 - 70, h * 0.7, 140, 26), Color("#9AA3B5"))
 			c.draw_circle(Vector2(w * 0.5 + 44, h * 0.5), 26, Color("#FFE066", 0.25))
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
-			Visuals.draw_shape(c, "hero", Vector2(w / 6.0, h / 4.4), Visuals.HERO_COLOR)
-			Visuals.draw_shape(c, "swarm", Vector2(w / 6.0 + 15, h / 6.0), Visuals.element_color("light"))
+			_actor(c, "hero", "hero", "hero", Vector2(w / 6.0, h / 4.6), 40.0, Visuals.HERO_COLOR)
+			if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 6.0 + 20, h / 4.6 + 12), 16.0):
+				Visuals.draw_shape(c, "swarm", Vector2(w / 6.0 + 15, h / 6.0), Visuals.element_color("light"))
 		2:
 			c.draw_rect(Rect2(0, 0, w, h), Color("#16213D"))
 			c.draw_rect(Rect2(0, h * 0.6, w, h * 0.4), Color("#1D2A4D"))
@@ -117,8 +118,23 @@ func _draw_picture(c: Control, i: int) -> void:
 			var p := Vector2(w * 0.55, h * 0.45)
 			c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -s), p + Vector2(s, 0), p + Vector2(0, s), p + Vector2(-s, 0)]), UiTheme.NODECOIN)
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
-			Visuals.draw_shape(c, "hero", Vector2(w / 11.0, h / 5.6), Visuals.HERO_COLOR)
-			Visuals.draw_shape(c, "swarm", Vector2(w / 11.0 + 14, h / 7.5), Visuals.element_color("light"))
+			_actor(c, "hero", "hero", "hero", Vector2(w / 11.0, h / 5.8), 40.0, Visuals.HERO_COLOR)
+			if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 11.0 + 20, h / 5.8 + 12), 16.0):
+				Visuals.draw_shape(c, "swarm", Vector2(w / 11.0 + 14, h / 7.5), Visuals.element_color("light"))
+
+
+## Draws a sprite of the given height, or its placeholder shape when the art is missing.
+func _actor(c: CanvasItem, kind: String, id: String, role: String, p: Vector2, h: float, col: Color) -> void:
+	if not Visuals.draw_art(c, kind, id, p, h):
+		Visuals.draw_shape(c, role, p, col)
+
+
+## File name of the first region's monster that plays a role ("" when the data has none).
+func _monster(role: String, region: int) -> String:
+	for m: Dictionary in GameData.regions[region]["monsters"]:
+		if str(m["role"]) == role:
+			return Visuals.slug(str(m["name"]))
+	return ""
 
 
 ## Progress dots: done cards are long gold bars.

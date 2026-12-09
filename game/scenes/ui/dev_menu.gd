@@ -48,10 +48,12 @@ func _add(text: String, cb: Callable) -> void:
 	_box.add_child(b)
 
 
-## Loads a test profile (no save file is touched unless the slot is saved later) and rebuilds the screen.
+## Loads a test profile and rebuilds the screen. Saving stops until the game restarts, so the test profile never
+## overwrites the player's own save slot.
 func _load(kind: String) -> void:
 	if RunManager.run != null and RunManager.state != RunManager.State.END:
 		RunManager.suspend()
+	SaveManager.autosave = false
 	DevSaves.apply(kind)
 	profile_changed.emit()
 
@@ -68,7 +70,7 @@ func _add_moncoin() -> void:
 ## Fights the boss of the current ten-floor block now.
 func _next_boss() -> void:
 	var run := RunManager.run
-	if run == null or RunManager.state == RunManager.State.END or RunManager.state == RunManager.State.PROLOGUE:
+	if run == null or RunManager.state == RunManager.State.END:
 		return
 	var every := int(GameData.P["boss_every"])
 	var F := mini((run.floor_num + every - 1) / every * every, Formulas.max_floor(Profile.rebirths, Profile.crown))

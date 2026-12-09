@@ -170,6 +170,14 @@ func _move_projectiles(dt: float, out: Dictionary) -> void:
 	projectiles = keep
 
 
+## True when a projectile is inside a circle (a single-target Mouse strike aims at it instead of the body behind it).
+func projectile_near(center: Vector2, radius: float) -> bool:
+	for p in projectiles:
+		if (p["pos"] as Vector2).distance_to(center) <= radius + PROJECTILE_RADIUS:
+			return true
+	return false
+
+
 ## A Mouse strike shoots down projectiles inside its circle (GDD 3.4); returns the positions of those destroyed.
 func mouse_hit(center: Vector2, radius: float, dmg: float) -> Array[Vector2]:
 	var gone: Array[Vector2] = []
@@ -208,7 +216,10 @@ func _regen(dt: float) -> void:
 		return
 	if float(boss["mark_t"]) > 0.0 or poisoned(boss):
 		return
-	boss["hp"] = minf(float(boss["max_hp"]), float(boss["hp"]) + float(ab("regen")["regen_pct"]) * float(boss["max_hp"]) * dt)
+	var acc := float(boss.get("regen_acc", 0.0)) + float(ab("regen")["regen_pct"]) * float(boss["max_hp"]) * dt
+	var pts := floorf(acc)   # whole points only (integer rule); the fraction waits
+	boss["regen_acc"] = acc - pts
+	boss["hp"] = minf(float(boss["max_hp"]), float(boss["hp"]) + pts)
 
 
 ## True when an Earth form's Poison is on the enemy.

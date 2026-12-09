@@ -1,4 +1,5 @@
-## Draws the world (fills the Realm field) with placeholder shapes and forwards mouse input to RunManager.
+## Draws the world (fills the Realm field): region layers, sprites (or placeholder shapes) and effects; forwards mouse
+## input to RunManager.
 extends Node2D
 
 ## Checker tile size of the placeholder ground in world px.
@@ -10,8 +11,13 @@ const RING_LIFE := 0.18
 ## Majimon shot travel time in seconds.
 const SHOT_LIFE := 0.16
 ## Army formation slots left of the hero (world px, front column first; GDD 13.2: x 24-150).
-const FORMATION_X := [134.0, 100.0, 66.0, 32.0]
-const FORMATION_Y := [0.0, -38.0, 38.0]
+const FORMATION_X := [106.0, 64.0, 22.0]
+const FORMATION_Y := [-48.0, 16.0, -112.0, 80.0]
+## The hero sprite stands a little left of the combat point so melee enemies meet it instead of covering it.
+const HERO_SPRITE_OFFSET := Vector2(0, -8)
+## Scroll speed of the region layers in world px per second: while fighting and while walking to the next floor.
+const SCROLL_IDLE := 12.0
+const SCROLL_WALK := 90.0
 
 var _numbers: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
@@ -19,12 +25,24 @@ var _shots: Array[Dictionary] = []
 var _font: Font = UiTheme.font("title")
 var _scroll := 0.0
 var _clock := 0.0
+var _back: Node2D    # region ground and scenery strip, drawn behind everything with sharp pixels
+var _front: Node2D   # region foreground strip, drawn over the sprites
 ## Dark base mixed with the region colour for the ground.
 const BG_BASE := Color("#141C2C")
 
 
 ## Subscribes to combat feedback signals.
 func _ready() -> void:
+	_back = Node2D.new()
+	_back.show_behind_parent = true
+	_back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_back.draw.connect(_draw_back)
+	add_child(_back)
+	_front = Node2D.new()
+	_front.z_index = 1
+	_front.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_front.draw.connect(_draw_front)
+	add_child(_front)
 	EventBus.damage_dealt.connect(_on_damage)
 	EventBus.mouse_struck.connect(_on_strike)
 	EventBus.majimon_attacked.connect(_on_shot)
@@ -40,7 +58,7 @@ func _process(delta: float) -> void:
 	RunManager.cursor_inside = Rect2(-origin, Vector2(Visuals.world_view_size())).has_point(m)
 	if RunManager.state != RunManager.State.IDLE and RunManager.state != RunManager.State.END and not RunManager.paused:
 		var walking := RunManager.state == RunManager.State.FLOOR_TRANSITION
-		_scroll = fmod(_scroll + delta * (90.0 if walking else 12.0) * RunManager.speed, TILE * 2.0)
+		_scroll = fmod(_scroll + delta * (SCROLL_WALK if walking else SCROLL_IDLE) * RunManager.speed, 1048576.0)
 	_clock += delta
 	for n in _numbers:
 		n["t"] = float(n["t"]) + delta
@@ -53,6 +71,8 @@ func _process(delta: float) -> void:
 		sh["t"] = float(sh["t"]) + delta
 	_shots = _shots.filter(func(sh: Dictionary) -> bool: return float(sh["t"]) < SHOT_LIFE * (2.0 if sh["skill"] else 1.0))
 	queue_redraw()
+	_back.queue_redraw()
+	_front.queue_redraw()
 
 
 ## A click inside the world queues one manual mouse strike.
@@ -63,30 +83,48 @@ func _unhandled_input(event: InputEvent) -> void:
 			RunManager.click_queued = true
 
 
-## Draws ground, hero, army, enemies, shots, rings and numbers.
+## Draws hero, army, enemies, shots, rings and numbers (the region layers are drawn by _draw_back / _draw_front).
 func _draw() -> void:
 	var run := RunManager.run
 	var col := Visuals.element_color("normal")
 	if run != null:
 		col = Visuals.region_color(run.floor_num)
-	_draw_ground(col)
+	if _ground_tex() == null:
+		_draw_ground(col)
 	draw_set_transform(Visuals.world_origin())
 	if run == null:
 		return
-	Visuals.draw_shape(self, "hero", CombatSim.HERO_POS, Visuals.HERO_COLOR)
 	_draw_army()
-	for e in RunManager.combat.active():
+	var hero_tex := Visuals.texture("hero", "hero")
+	if hero_tex != null:
+		Visuals.draw_sprite(self, hero_tex, CombatSim.HERO_POS + HERO_SPRITE_OFFSET, float(Visuals.SPRITE_H["hero"]))
+	else:
+		Visuals.draw_shape(self, "hero", CombatSim.HERO_POS, Visuals.HERO_COLOR)
+	Visuals.draw_lunamon(self, CombatSim.HERO_POS, _clock)
+	var foes: Array = RunManager.combat.active()
+	foes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))   # lower lanes in front
+	for e: Dictionary in foes:
 		var p := CombatSim.pos_of(e)
-		var c := col
-		if bool(e["harmless"]):
-			c = c.lerp(UiTheme.BLITZ, 0.35)
-		if float(e["flash"]) > 0.0:
-			c = Color.WHITE
-		Visuals.draw_shape(self, str(e["role"]), p, c)
+		var role := str(e["role"])
+		var tex := Visuals.enemy_texture(run.floor_num, "boss" if bool(e["boss"]) else role)
+		var r := Visuals.body_radius(role)
+		if tex != null:
+			var tint := Color.WHITE
+			if bool(e["harmless"]):
+				tint = Color(0.72, 0.88, 1.0, 0.82)
+			if float(e["flash"]) > 0.0:
+				tint = Color(1.4, 1.25, 1.25, tint.a)
+			r = Visuals.draw_sprite(self, tex, p, float(Visuals.SPRITE_H["boss" if bool(e["boss"]) else role]), tint).y * 0.5
+		else:
+			var c := col
+			if bool(e["harmless"]):
+				c = c.lerp(UiTheme.BLITZ, 0.35)
+			if float(e["flash"]) > 0.0:
+				c = Color.WHITE
+			Visuals.draw_shape(self, role, p, c)
 		var hpf := clampf(float(e["hp"]) / float(e["max_hp"]), 0.0, 1.0)
-		var r := Visuals.body_radius(str(e["role"]))
 		if hpf < 1.0 or bool(e["boss"]):
-			var w := maxf(14.0, r * 2.0)
+			var w := maxf(14.0, r * 1.4)
 			draw_rect(Rect2(p + Vector2(-w * 0.5, -r - 6), Vector2(w, 3)), Color(0, 0, 0, 0.6))
 			draw_rect(Rect2(p + Vector2(-w * 0.5, -r - 6), Vector2(w * hpf, 3)), Visuals.HP_COLOR)
 	_draw_boss_kit()
@@ -122,6 +160,8 @@ func _draw_boss_kit() -> void:
 		return
 	var bp := CombatSim.pos_of(ai.boss)
 	var br := Visuals.body_radius("boss")
+	if RunManager.run != null and Visuals.enemy_texture(RunManager.run.floor_num, "boss") != null:
+		br = float(Visuals.SPRITE_H["boss"]) * 0.5
 	if ai.phase2:
 		var pulse := 0.5 + 0.5 * sin(_clock * 8.0)
 		draw_arc(bp, br + 6.0, 0.0, TAU, 32, Color(UiTheme.HP, 0.45 + 0.35 * pulse), 3.0)
@@ -148,24 +188,39 @@ func _draw_army() -> void:
 	var forms := RunManager.army.forms
 	var shown := mini(forms.size(), int(GameData.P["visible_army_max"]))
 	var run := RunManager.run
-	for i in shown:
+	var order: Array = range(shown)
+	order.sort_custom(func(a: int, b: int) -> bool: return _slot_pos(a).y < _slot_pos(b).y)   # lower rows in front
+	var tags: Array = []   # [position, text, gold]; drawn after the bodies so a lower row never covers a counter
+	for i: int in order:
 		var f: Dictionary = forms[i]
 		var p := _slot_pos(i)
 		var cid := str(f["cid"])
 		var evo := bool(f["evo"])
-		if bool(f["fusion"]):
-			Visuals.draw_fusion(self, cid, p)
-			_draw_tag(p + Vector2(0, 3), "★%d" % run.fusion_stars(cid), true)
+		var fusion := bool(f["fusion"])
+		var tex := Visuals.form_texture(cid, evo, fusion)
+		var h := float(Visuals.SPRITE_H["fusion" if fusion else ("evo" if evo else "base")])
+		var half := h * 0.5 if tex != null else 9.0   # placeholder bodies are about 18 px
+		if fusion:
+			if tex != null:
+				Visuals.draw_sprite(self, tex, p, h)
+			else:
+				Visuals.draw_fusion(self, cid, p)
+			tags.append([p + Vector2(0, half - 6.0), "★%d" % run.fusion_stars(cid), true])
 			continue
 		if not evo and Visuals.stack_tier(int(run.base[cid])) >= 2 and GameSettings.vfx_level() >= 2:
-			draw_circle(p, 13.0, Color(Visuals.element_color(str(GameData.class_by_id[cid]["element"])).lightened(0.3), 0.35))
+			draw_circle(p, half + 4.0, Color(Visuals.element_color(str(GameData.class_by_id[cid]["element"])).lightened(0.3), 0.35))
 		if not evo and Spending.evolve_ready(run, cid):
 			var pulse := 0.6 + 0.4 * sin(_clock * 6.0)
-			draw_arc(p, 14.0, 0.0, TAU, 28, Color(UiTheme.GOLD, pulse), 2.0)
-		Visuals.draw_majimon(self, cid, evo, p)
-		_draw_tag(p, ("★%d" % int(run.evo_stars[cid])) if evo else ("x%d" % int(run.base[cid])), evo)
+			draw_arc(p, half + 5.0, 0.0, TAU, 28, Color(UiTheme.GOLD, pulse), 2.0)
+		if tex != null:
+			Visuals.draw_sprite(self, tex, p, h)
+		else:
+			Visuals.draw_majimon(self, cid, evo, p)
+		tags.append([p + Vector2(0, half - 9.0), ("★%d" % int(run.evo_stars[cid])) if evo else ("x%d" % int(run.base[cid])), evo])
+	for t: Array in tags:
+		_draw_tag(t[0], str(t[1]), bool(t[2]))
 	if forms.size() > shown:
-		var bp := _slot_pos(shown - 1) + Vector2(-30, 0)
+		var bp := _slot_pos(shown - 1) + Vector2(0, 40)
 		var sb := UiTheme.box(Color(0, 0, 0, 0.55), 6)
 		draw_style_box(sb, Rect2(bp - Vector2(13, 7), Vector2(26, 14)))
 		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (forms.size() - shown), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
@@ -209,9 +264,53 @@ func _slot_pos(i: int) -> Vector2:
 	return Vector2(FORMATION_X[mini(col, FORMATION_X.size() - 1)], CombatSim.HERO_POS.y + FORMATION_Y[row])
 
 
+## Ground layer of the current region, or null (no run, or the art does not exist yet).
+func _ground_tex() -> Texture2D:
+	var run := RunManager.run
+	return null if run == null else Visuals.region_layer(run.floor_num, "ground")
+
+
+## One horizontally repeating strip of a region layer at world y, scrolled left by the walk distance.
+func _draw_strip(ci: CanvasItem, tex: Texture2D, y: float, view_w: float) -> void:
+	var sz := tex.get_size() * Visuals.MAP_SCALE
+	var x := -fmod(_scroll, sz.x)
+	while x < view_w:
+		ci.draw_texture_rect(tex, Rect2(Vector2(x, y), sz), false)
+		x += sz.x
+
+
+## Back layers (GDD 13.1): the scenery strip along the top, then the ground tile repeated below it (the tile's first
+## row continues the strip's last row; the three layers share one horizontal period, see tools/art_maps.py).
+func _draw_back() -> void:
+	var ground := _ground_tex()
+	if ground == null:
+		return
+	var view := Vector2(Visuals.world_view_size())
+	var y := 0.0
+	var top := Visuals.region_layer(RunManager.run.floor_num, "top")
+	if top != null:
+		_draw_strip(_back, top, 0.0, view.x)
+		y = top.get_size().y * Visuals.MAP_SCALE
+	var gh := ground.get_size().y * Visuals.MAP_SCALE
+	while y < view.y:
+		_draw_strip(_back, ground, y, view.x)
+		y += gh
+
+
+## Front layer (GDD 13.1): the foreground strip along the bottom edge, over the sprites (its ground part is transparent).
+func _draw_front() -> void:
+	var run := RunManager.run
+	if run == null:
+		return
+	var tex := Visuals.region_layer(run.floor_num, "front")
+	if tex != null:
+		_draw_strip(_front, tex, Visuals.MAP_FRONT_TOP, float(Visuals.world_view_size().x))
+
+
 ## Checkered placeholder ground tinted by the region element (UI reference look), scrolling while walking.
 func _draw_ground(col: Color) -> void:
 	var view := Vector2(Visuals.world_view_size())
+	var shift := fmod(_scroll, TILE * 2.0)
 	var a := BG_BASE.lerp(col, 0.12)
 	var b := a.lightened(0.035)
 	draw_rect(Rect2(Vector2.ZERO, view), a)
@@ -220,7 +319,7 @@ func _draw_ground(col: Color) -> void:
 	for y in rows:
 		for x in cols:
 			if (x + y) % 2 == 0:
-				draw_rect(Rect2(Vector2(x * TILE - _scroll, y * TILE), Vector2(TILE, TILE)), b)
+				draw_rect(Rect2(Vector2(x * TILE - shift, y * TILE), Vector2(TILE, TILE)), b)
 	var shade := Color(0, 0, 0, 0.0)
 	for i in 6:
 		shade.a = 0.05 * (6 - i)

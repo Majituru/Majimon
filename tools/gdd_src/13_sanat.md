@@ -1,16 +1,20 @@
 ## 13. Görsel Sanat Yönü ve Ses Tasarımı
 
-> **Üretim notu: önce basit şekiller, sanat sonra (kullanıcı kararı, 2026-12-07).** Oyun önce **yer tutucu görsellerle** yapılır. Her element bir renktir; her düşman rolü bir şekildir (Ön Sıra kare, Tank büyük kare, Arka Sıra üçgen, Sürü küçük daireler, Boss büyük şekil). Pixel art ve sprite'lar oynanış kesinleşince eklenir.
-> - **Yapı buna göre kurulur:** her yaratığın, ana karakterin, merminin ve bölge arka planının görseli **veriden gelen bir yoldan** yüklenir. Dosya yoksa aynı boyutta renkli bir şekil çizilir. Çizimler geldikçe kod değişmeden yerlerine geçer.
+> **Üretim notu: konsept → PixelLab pixel art → oyun (kullanıcı kararı, 2026-12-09).** Kullanıcının `Majimon Character & Maps/` klasörüne koyduğu PNG'lerin hepsi **konsept görseldir**; oyuna doğrudan girmez. Her görsel önce **PixelLab** ile gerçek pixel art'a çevrilir, sonra oyuna alınır.
+> - **Tek araç:** `tools/art_import.py` (ayrıntı TECHNICAL §4.12). Konsepti PixelLab'e yükler, `unzoom_image` ile konseptin kendi piksel ızgarasına indirir (görsel başına 0.1 üretim hakkı), zemini keser, kırpar, yönü düzeltir ve `game/art/` altına yazar.
+> - **PixelLab kütüphanesi:** oyuna giren her görsel PixelLab hesabında da durur (ileride başka yerde kullanmak ve sprite animasyonlarını PixelLab ile üretmek için). Karakter ve yaratıklar **Objects** bölümünde tek yönlü nesnedir (`animate_object` ile canlandırılır); bölgeler **Maps** bölümünde harita, katmanları ve kartlar **Creator galerisinde**dir. Hepsi `Majimon 1–7` klasörlerine dosyalanır.
+> - **Yön kuralı:** her sprite **koştuğu ve saldırdığı yöne** bakar. Ana karakter, LunaMon ve bütün Majimon'lar (temel, Evolved, Fusion) **sağa**; bütün düşmanlar ve Boss'lar **sola** bakar. Konseptte ters bakanlar araçta çevrilir (`tools/art_flip.json`); her parti gözle denetlenir.
+> - **Şimdilik tek yön, animasyon yok:** yalnızca oyunda görünen yön üretilir; koşu ve saldırı sprite'ları sonraki aşamadır (üretim hakkı sınırlı).
+> - **Üretim sırası:** ana karakter, LunaMon, temel ve Evolved Majimon → Act 1 haritaları → Act 1 yaratıkları → kartlar → Fusion Majimon → Act 2 yaratıkları → Act 2 haritaları.
+> - **Yer tutucu kuralı sürer:** her görsel **veriden gelen bir yoldan** yüklenir (`res://art/<tür>/<id>.png`). Dosya yoksa aynı yerde renkli şekil çizilir (renk = element, şekil = rol: Ön Sıra kare, Tank büyük kare, Arka Sıra üçgen, Sürü küçük daire, Boss büyük şekil).
 > - Çarpışma ve hedefleme boyutları görselden bağımsızdır; sprite değişince oynanış değişmez.
-> - **Sıra:** (1) Act 1 basit şekillerle oynanır ve dengelenir. (2) Stil denemesi: ana karakter, 1–2 sınıf, bir bölgenin 5 düşmanı ve 1 Boss çizilir; boyut, palet ve okunabilirlik kilitlenir. (3) Kalan yaratıklar bölge bölge üretilir (5 rol için temel gövde + bölgeye göre renk ve aksesuar farkı). (4) Haritalar ve arka planlar en son yapılır.
 
 ### 13.1. 2D Pixel Art Standartları
 
 **Karar:** pixel art yalnızca **dünya katmanı** içindir (karakterler, düşmanlar, mermiler, VFX, arka plan). Arayüz ayrı katmanda tam çözünürlükte ve modern çizilir (§12.2.1, karar 7 Aralık 2026).
 
 - **Dünya katmanı:** dünya, Realm alanının (sağ panelin solundaki 900×720) tamamını doldurur. 640 px genişlik `Visuals.WORLD_SCALE` (varsayılan 900/640 = ×1.40625) ile büyütülür; `SubViewport` 640×512'dir ve savaş şeridi (640×360) dikeyde ortalanır. Ölçek tek ayardır (§18).
-  - SubViewport'ta doku filtresi `Nearest`; kamera ve sprite konumları tam piksele yuvarlanır (`snap_2d_transforms_to_pixel = true`).
+  - **Ayrıntılı sprite için yüksek çözünürlük (karar 9 Aralık 2026):** `SubViewport` dünyayı `Visuals.RENDER_SCALE` katı pikselle çizer ve küçültülerek gösterilir; dünya koordinatları (640×512) değişmez. Sprite'lar kendi boyutundan küçük çizildiği için `Linear + mipmap` filtreyle, harita katmanları tam sayı katla ve `Nearest` filtreyle çizilir.
 - **Pencere ve arayüz katmanı:**
   - `display/window/size/viewport_width = 1280`, `viewport_height = 720`.
   - `stretch/mode = "canvas_items"`, `stretch/aspect = "keep"`.
@@ -19,17 +23,23 @@
 - **Yazı tipi:** arayüz Fredoka (başlık, buton, sayı) ve Nunito (gövde) kullanır; pixel font kullanılmaz. Oyun yalnızca İngilizce olduğundan font alt kümesi yalnızca Basic Latin (ASCII 32–126) ve şu sembolleri içerir: {{X:en_glyphs}}. Türkçe ya da başka dillerin harfleri gerekmez. Yeni bir sembol eklenecekse önce `content.EN_ALLOWED_NON_ASCII`'ye ve font alt kümesine eklenir.
 - **v1 metni:** aşağıdaki v1 alıntısındaki pixel arayüz ve pixel font ifadeleri yalnızca dünya katmanı için geçerlidir; arayüz için §12.2.1 geçerlidir.
 - **Sahne yerleşimi (dahili piksel):**
-  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır (x 24–150).
+  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır: 3 sütun × 4 satır (x 22–106), alt satırlar öndedir ve xN / ★ etiketleri her zaman en üstte çizilir.
   - Düşmanlar x = 600'de, yani ana karakterden {{P:spawn_distance_px}} px uzakta doğar (sağ kenardan 40 px içeride, 0.3 sn fade-in ile).
   - Yakın dövüşçüler ana karaktere 30 px, Arka Sıra 200 px kala durur (§3.2).
 
 - **Referans Çözünürlük ve Ölçek:** (Önerilen) 16:9 dahili pixel kanvası (örn. 640×360 veya 480×270), tam sayı ölçekleme (integer scaling) ile 1080p / 1440p / 4K ekranlarda keskin piksel görünümü.
-- **Sprite Ölçek Hiyerarşisi:**
-- Ana Karakter & Temel Majimon: 32×32 px (sahnede tek büyük sprite kuralı sayesinde net ve detaylı).
-- Evolved & Fusion Majimon: 40×40 px – 48×48 px (görsel güç sıçramasını anında hissettirir).
-- Standart Monster (Ön Sıra / Arka Sıra / Sürü): 24×24 px – 32×32 px; Tank: 40×40 px; Region Boss: 64×64 px – 96×96 px.
-- LunaMon: 24×24 px (karakterin yanında dikkat dağıtmadan parlayan sıcak tonlu yoldaş).
-- **3 Katmanlı Harita Yapısı:** Tüm 20 bölge sola akan 3 katmanla üretilir: (1) Tekrarlı zemin tile'ı, (2) Üst/alt yol kenarı dekor şeridi (ağaç, fener, barikat, sütun), (3) Hafif atmosfer partikülü (yaprak, köz, yağmur, yıldız tozu). Bu yapı 20 bölgenin tamamını ayırt edilebilir kılarken çizim üretim yükünü kontrol altında tutar.
+- **Sprite ayrıntısı ve boyutu (karar 9 Aralık 2026: "Detaylı"):** sprite'lar konseptin kendi piksel ızgarasında tutulur (çoğu 100–260 px, en büyükleri ~320 px); oyunda türüne göre sabit bir **yüksekliğe** küçültülerek çizilir (`Visuals.SPRITE_H`, dünya pikseli). Genişlik `Visuals.SPRITE_MAX_ASPECT` ile sınırlanır.
+  - Ana karakter 70; LunaMon 30 (karakterin ayağının dibinde durur).
+  - Temel Majimon 44; Evolved 54; Fusion 62 (görsel güç sıçraması boyutla da okunur).
+  - Ön Sıra ve Arka Sıra 48; Sürü 34; Tank 68; Region Boss 124.
+  - Düşman görseli bölgeden gelir: `regions.json` içindeki 5 yaratığın rolü, dalgadaki role eşlenir (dosya adı yaratık adının küçük harfli hâlidir, `Visuals.slug`).
+- **3 Katmanlı Harita Yapısı (karar 9 Aralık 2026):** 20 bölgenin her biri üç ayrı görselden oluşur ve üçü de **aynı hızla sola akar**, yatayda kesintisiz tekrarlanır:
+  1. **Zemin karosu** (`rNN_ground.png`): yatay ve dikey kesintisiz; savaş alanını doldurur.
+  2. **Üst manzara şeridi** (`rNN_top.png`): evler, ağaçlar, kayalar; alt satırları zemine kesintisiz bağlanır.
+  3. **Alt ön plan şeridi** (`rNN_front.png`): çit, çalı, taş; zemin kısmı saydamdır ve sprite'ların **üstüne** çizilir. Ordunun en alt sırasının hemen altında başlar (`Visuals.MAP_FRONT_TOP`), böylece hiçbir sprite'ı örtmez.
+  - Üç katman tek konseptten üretilir: konsept PixelLab ile gerçek piksele indirilir, `tools/art_maps.py` onu en az farklı dikiş boyunca kesintisiz hâle getirir ve katmanlara böler. Bir harita pikseli `Visuals.MAP_SCALE` dünya pikselidir.
+  - **Atmosfer partikülü** (yaprak, köz, yağmur, yıldız tozu) dördüncü adımdır ve sonra eklenir.
+- **Kartlar (karar 9 Aralık 2026):** kart görseli çerçeve + resimdir; **üzerindeki bütün yazılar oyundan yazılır** (ad, açıklama, nadirlik; `tr()`). Yazısız konsept kullanılır; konseptteki nadirlik kelimesi plakadan silinir. Üç yazı kutusunun yeri `game/art/cards/layout.json` dosyasındadır (`tools/art_cards.py` bulur).
 - **Okunabilirlik Kuralları:** Zemin paletleri düşük doygunlukta (desaturated), Majimon skilleri ve düşman mermileri yüksek kontrastlı element renklerinde tutulur.
 
 ### 13.2. Animasyon ve VFX

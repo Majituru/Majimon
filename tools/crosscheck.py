@@ -56,7 +56,7 @@ ok(not bad, "params.json = content.PARAMS (%d anahtar)" % len(C.PARAMS), "farkl�
 nodes = J("nodes.json")
 NJ = {n["id"]: n for n in nodes}
 bad = [n["id"] for n in C.NODES if NJ.get(n["id"], {}).get("costs") != n["costs"]]
-ok(not bad and len(nodes) == 79, "nodes.json fiyatları = content (79 Node)", "farklı: %s" % bad[:5])
+ok(not bad and len(nodes) == len(C.NODES) == 92, "nodes.json fiyatları = content (92 Node)", "farklı: %s" % bad[:5])
 cards = J("cards.json")
 ok(len(cards["cards"]) == 42, "cards.json 42 kart")
 fus = J("fusions.json")
@@ -67,7 +67,12 @@ fns = {"hp": lambda F, a: _asc(a, S.hp_base, F), "dmg": lambda F, a: _asc(a, S.d
        "enemy_floor": lambda F, a: _asc(a, S.enemy_floor, F), "moncoin": S.moncoin_base,
        "nodecoin": S.nodecoin_base, "M": S.upg_dmg_mult, "V": S.upg_hp_mult, "unit_cost": S.unit_cost,
        "floor_coin_units": S.floor_coin_units, "region_index": S.region_index,
-       "is_boss_floor": lambda F: bool(S.is_boss_floor(F)), "is_milestone_floor": lambda F: bool(S.is_milestone_floor(F))}
+       "is_boss_floor": lambda F: bool(S.is_boss_floor(F)), "is_milestone_floor": lambda F: bool(S.is_milestone_floor(F)),
+       "round_coin": S.round_coin, "round_stat": S.round_stat, "roll_int": S.roll_int,
+       "enemy_hp": lambda F, a, m: _asc(a, lambda f: S.enemy_hp(f, m), F), "hero_max_hp": S.hero_max_hp,
+       "unit_price": S.unit_price, "region_number": S.region_number, "stamina_drain": S.stamina_drain,
+       "region_advantage": S.region_advantage, "stamina_steps": S.stamina_steps,
+       "max_stamina": S.max_stamina, "stamina_drain_mult": S.stamina_drain_mult}
 
 
 def _asc(a, f, F):
@@ -202,7 +207,7 @@ for n in nodes:
         want = " / ".join(num(c, 2) for c in n["costs"])
         if want not in line:
             bad.append((n["id"], want))
-ok(not bad, "GDD Node tabloları = nodes.json fiyatları (79)", str(bad[:4]))
+ok(not bad, "GDD Node tabloları = nodes.json fiyatları (92)", str(bad[:4]))
 missing = [c["id"] for c in cards["cards"] if c["name"] not in md]
 missing += [f["name"] for f in fus if f["name"] not in md]
 missing += [g["name"] for g in RG if g["name"] not in md]

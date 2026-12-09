@@ -39,7 +39,7 @@ static func met(cond: String) -> bool:
 ## Value of a counter (lifetime profile values; run-only ones read the live run).
 static func counter(name: String) -> float:
 	var run := RunManager.run
-	var live := run != null and RunManager.state != RunManager.State.PROLOGUE
+	var live := run != null
 	match name:
 		"classes_unlocked":
 			var n := 0
@@ -81,8 +81,8 @@ static func counter(name: String) -> float:
 ## A named profile flag.
 static func flag(name: String) -> bool:
 	match name:
-		"prologue_done":
-			return Profile.prologue_done
+		"prologue_done":   # the Prologue story was seen and the first run is over
+			return Profile.prologue_done and Profile.runs > 0
 		"crown":
 			return Profile.crown
 		"rb_tree_complete":

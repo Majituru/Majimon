@@ -607,20 +607,24 @@ func _refresh_rows() -> void:
 				mult = Formulas.V(lv)
 			"P":
 				mult = Formulas.passive_mult(lv)
-		(r["detail"] as Label).text = tr(str(r["key"])).format({"level": lv, "mult": NumberFormat.fmt(mult)}) \
+		var detail := tr(str(r["key"])).format({"level": lv, "mult": NumberFormat.fmt(mult)}) \
 			if lv > 0 else tr("ui.buy.level").format({"level": lv})
 		var b: Button = r["buy"]
 		if run == null:
+			(r["detail"] as Label).text = detail
 			b.disabled = true
 			continue
+		# soft cap: the row shows the cap once it is close; above it the detail turns gold and the price tooltip explains
+		var cap := Spending.level_cap(run)
+		var over := Spending.over_cap(run, line)
+		(r["detail"] as Label).text = tr("ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap else detail
 		var n := Spending.amount(run, line, _mode)
-		if n <= 0:
-			b.text = tr("ui.buy.capped")
-			b.disabled = true
-		else:
-			var cost := Spending.price(run, line, n)
-			b.text = NumberFormat.fmt(cost)
-			b.disabled = not Formulas.can_afford(run.moncoin, cost) or RunManager.state == RunManager.State.END
+		var cost := Spending.price(run, line, n)
+		b.text = NumberFormat.fmt(cost)
+		b.tooltip_text = tr("ui.buy.overcap").format({"cap": cap,
+			"mult": NumberFormat.fmt(float(GameData.P["upgrade_overcap_growth"]))}) if over else ""
+		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if over else UiTheme.TEXT_DIM)
+		b.disabled = not Formulas.can_afford(run.moncoin, cost) or RunManager.state == RunManager.State.END
 
 
 ## Auto strip tiles: lock state, switch and tooltip.

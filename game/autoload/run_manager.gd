@@ -2,7 +2,7 @@
 extends Node
 
 ## Run states; transitions only through _enter(). Boss Pass is instant (no state of its own).
-enum State { IDLE, PROLOGUE, BLITZ, WAVE, WAVE_GAP, BOSS, FLOOR_TRANSITION, END }
+enum State { IDLE, BLITZ, WAVE, WAVE_GAP, BOSS, FLOOR_TRANSITION, END }
 ## Momentum Climb zone of the current floor (GDD 2.4).
 enum Zone { NEW_GROUND, CRUISE, BLITZ }
 
@@ -20,8 +20,11 @@ var state_t := 0.0                   # time spent in the current state
 var continuous_wave := true          # player switch; works only with the Continuous Wave node
 var cursor := Vector2(-9999, -9999)  # mouse position in world pixels
 var cursor_inside := false
-var click_queued := false
+var click_at := Vector2.ZERO         # world point of the last manual click
+var click_left := 0.0                # seconds the last manual click still waits for the cooldown (input buffer)
+var bolts: Array[Dictionary] = []    # Mouse spells in flight: {at, e (followed enemy or empty), single, radius, left, total}
 var force_auto_strike := false       # tests: strike the primary target as if Auto-Strike were on
+var stamina_free := false            # tests/developer: Stamina never drains
 var mouse_cd := 0.0
 var paused := false
 var zone: Zone = Zone.NEW_GROUND
@@ -33,6 +36,7 @@ var card_open := false               # Card Pick screen is open (the game waits)
 var frenzy_t := 0.0                  # Soul Siphon: damage window after an execute
 var overheal := 0.0                  # Circle of Rebirth: overflow heal, fading over overheal_window_s
 var chain_n := 0                     # Chain Strike: Mouse strikes counted
+var heal_acc := 0.0                  # integer rule: fraction of healing waiting to become a whole point
 var floor_snapshot: Dictionary = {}  # run state at the start of the current floor (save resumes from it; GDD 14.3)
 var _stats_dirty := true
 
@@ -57,11 +61,10 @@ func start_run() -> void:
 	_stats_dirty = true
 	_refresh_stats()
 	run.hero_hp = run.max_hp
+	run.stamina = run.max_stamina
 	blitz_rest = []
 	EventBus.currency_changed.emit(&"moncoin", 0.0)
-	if Profile.runs == 0 and Profile.node_level("awakening") == 0:
-		_start_prologue()
-		return
+	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 	_begin_floor()
 
 
@@ -70,9 +73,12 @@ func _reset_run_side() -> void:
 	combat.clear()
 	army = Army.new()
 	mouse_cd = 0.0
+	click_left = 0.0
+	bolts.clear()
 	frenzy_t = 0.0
 	overheal = 0.0
 	chain_n = 0
+	heal_acc = 0.0
 	card_open = false
 	paused = false
 	floor_snapshot = {}
@@ -93,14 +99,17 @@ func resume(saved: Dictionary) -> void:
 		"twin": str(live["twin_rng"]).to_int()})
 	_stats_dirty = true
 	_refresh_stats()
+	if not (snap["run"] as Dictionary).has("stamina"):   # a save from before Stamina existed
+		run.stamina = run.max_stamina
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 	_begin_floor()
 	run.nc_floor_paid = float(live.get("nc_floor_paid", 0.0))
 
 
-## The run part of the save: floor snapshot plus live card state; null between runs and in the Prologue.
+## The run part of the save: floor snapshot plus live card state; null between runs.
 func save_dict() -> Variant:
-	if run == null or floor_snapshot.is_empty() or state == State.END or state == State.IDLE or state == State.PROLOGUE:
+	if run == null or floor_snapshot.is_empty() or state == State.END or state == State.IDLE:
 		return null
 	var live := run.pack(RunState.LIVE_KEYS)
 	live["nc_floor_paid"] = run.nc_floor_paid
@@ -123,10 +132,50 @@ func retreat() -> void:
 		_end(&"retreat")
 
 
-## Recomputes hero max HP after a Vitality change.
+## Recomputes hero max HP after a Vitality change (a whole number, GDD 3.9).
 func refresh_hero_max_hp() -> void:
-	var P := GameData.P
-	run.max_hp = float(P["hero_base_hp"]) * Formulas.V(run.level("hero_vitality")) * StatSystem.mult("hero_hp_pct")
+	run.max_hp = Formulas.hero_max_hp(StatSystem.add("hero_hp_add"), run.level("hero_vitality"), StatSystem.mult("hero_hp_pct"))
+
+
+## Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6).
+func refresh_max_stamina() -> void:
+	run.max_stamina = Formulas.max_stamina(StatSystem.add("stamina_add"), StatSystem.mult("stamina_pct"),
+		Formulas.stamina_steps(Profile.record_boss()))
+
+
+## Stamina is draining now: waves, wave gaps and floor transitions cost Stamina; Blitz floors and Boss fights do not.
+func stamina_draining() -> bool:
+	if run == null or stamina_free:
+		return false
+	match state:
+		State.WAVE, State.WAVE_GAP:
+			return true
+		State.FLOOR_TRANSITION:
+			return zone != Zone.BLITZ and run.floor_num < Formulas.max_floor(Profile.rebirths, Profile.crown)
+	return false
+
+
+## Stamina spent per second on the current floor (region rate x Node multiplier); also shown on the HUD.
+func stamina_drain_per_s() -> float:
+	return Formulas.stamina_drain(run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct"))
+
+
+## Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended.
+func _stamina_tick(dt: float) -> bool:
+	if not stamina_draining():
+		return false
+	run.stamina = maxf(0.0, run.stamina - stamina_drain_per_s() * dt)
+	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
+	if run.stamina > 0.0:
+		return false
+	_end(&"exhausted")
+	return true
+
+
+## A Boss kill or Boss Pass refills Stamina (boss_kill_stamina_pct of the maximum).
+func _refill_stamina() -> void:
+	run.stamina = maxf(run.stamina, Formulas.round_stat(run.max_stamina * float(GameData.P["boss_kill_stamina_pct"])))
+	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 
 
 ## One fixed combat step in the GDD 15.4 order.
@@ -135,9 +184,12 @@ func combat_step(dt: float) -> void:
 	run.time += dt
 	state_t += dt
 	Profile.stats["play_seconds"] = float(Profile.stats["play_seconds"]) + dt
+	if _stamina_tick(dt):
+		return
 	match state:
 		State.WAVE_GAP:
 			army.tick(dt, combat, run.max_hp)   # no enemies: Majimon reload between waves
+			_mouse_tick(dt, false)
 			if state_t >= _wave_gap():
 				if zone == Zone.BLITZ:
 					_next_rest_group()
@@ -147,6 +199,7 @@ func combat_step(dt: float) -> void:
 			return
 		State.FLOOR_TRANSITION:
 			army.tick(dt, combat, run.max_hp)
+			_mouse_tick(dt, false)
 			if state_t >= _transition_time():
 				run.floor_num += 1
 				_begin_floor()
@@ -175,9 +228,6 @@ func combat_step(dt: float) -> void:
 	_hero_tick(dt, incoming)
 	if state == State.END:
 		return
-	if state == State.PROLOGUE:
-		_prologue_check()
-		return
 	# Blitz guard: unfinished Blitz floor sends its leftovers as normal, harmful waves
 	if state == State.BLITZ and not combat.enemies.is_empty() and state_t >= float(GameData.P["blitz_guard_s"]):
 		_blitz_guard()
@@ -199,30 +249,101 @@ func _boss_kit_tick(dt: float) -> float:
 	var total := 0.0
 	for m: float in res["hits"]:
 		var per := float(ai.boss["dmg"]) * m * (1.0 - damage_reduction()) * rage_mult()
-		total += maxf(float(GameData.P["min_damage_per_hit"]), per)
+		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
 	return total
 
 
-## Mouse strike: manual click (cooldown) or Auto-Strike under the cursor.
-func _mouse_tick(dt: float) -> void:
+## A manual click at a world point. It strikes at once when the cooldown is over; otherwise it waits at most
+## mouse_click_buffer_s and is then dropped, so a fast double click never turns into a late strike (GDD 3.7).
+func click(at: Vector2) -> void:
+	click_at = at
+	click_left = float(GameData.P["mouse_click_buffer_s"])
+
+
+## Mouse strike (GDD 3.7): a manual click or Auto-Strike under the cursor casts a spell when the cooldown is over, and
+## spells in flight land. fighting = false (between waves): only manual clicks cast.
+func _mouse_tick(dt: float, fighting := true) -> void:
 	var P := GameData.P
 	mouse_cd = maxf(0.0, mouse_cd - dt)
-	var rate := float(P["mouse_strike_rate"]) * StatSystem.mult("speed_all_pct")
-	var auto := StatSystem.flag("auto_strike") and cursor_inside
-	var target := cursor
-	if force_auto_strike:
-		var act := combat.active()
-		if act.is_empty():
-			return
-		target = CombatSim.pos_of(act[0])
-		auto = true
-	if mouse_cd > 0.0 or not (auto or click_queued):
+	_bolt_tick(dt)
+	var fire := click_left > 0.0
+	click_left = maxf(0.0, click_left - dt)
+	var target := click_at
+	if fighting and not fire:
+		if force_auto_strike:
+			var act := combat.active()
+			if not act.is_empty():
+				target = CombatSim.pos_of(_sim_mouse_target(act))
+				fire = true
+		elif StatSystem.flag("auto_strike") and cursor_inside:
+			target = cursor
+			fire = true
+	if mouse_cd > 0.0 or not fire:
 		return
-	click_queued = false
-	mouse_cd = 1.0 / rate
-	var radius := float(P["mouse_base_radius_px"]) * StatSystem.mult("mouse_area_pct")
-	EventBus.mouse_struck.emit(target, radius)
-	var struck := combat.in_radius(target, radius)
+	click_left = 0.0
+	mouse_cd = mouse_interval()
+	_cast(target)
+
+
+## Seconds between two Mouse strikes right now.
+func mouse_interval() -> float:
+	return 1.0 / (float(GameData.P["mouse_strike_rate"]) * StatSystem.mult("speed_all_pct"))
+
+
+## True while the Mouse strike hits one target only: no Mouse area bonus yet (GDD 3.7).
+func mouse_single() -> bool:
+	return StatSystem.mult("mouse_area_pct") <= 1.0 + 1.0e-6
+
+
+## Casts one Mouse strike at a world point: the spell leaves the hero and lands after mouse_bolt_s. A single-target
+## spell follows the enemy under the point; a boss projectile under the point is aimed at first.
+func _cast(target: Vector2) -> void:
+	var P := GameData.P
+	var single := mouse_single()
+	var aimed: Dictionary = {}
+	var base := float(P["mouse_base_radius_px"])
+	if single and not (combat.boss_ai != null and combat.boss_ai.projectile_near(target, base)):
+		aimed = combat.pick(target)
+	bolts.append({
+		"at": target, "e": aimed, "single": single, "radius": base * StatSystem.mult("mouse_area_pct"),
+		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]),
+	})
+
+
+## Moves the spells in flight (a single-target spell follows its enemy) and lands those that arrive.
+func _bolt_tick(dt: float) -> void:
+	if bolts.is_empty():
+		return
+	var flying: Array[Dictionary] = []
+	for b in bolts:
+		var e: Dictionary = b["e"]
+		if not e.is_empty() and float(e["hp"]) > 0.0:
+			b["at"] = CombatSim.pos_of(e)
+		b["left"] = float(b["left"]) - dt
+		if float(b["left"]) > 0.0:
+			flying.append(b)
+		else:
+			_land(b)
+	bolts = flying
+
+
+## A Mouse spell lands: damage to its target (single) or to every enemy in its circle (area), Chain Strike, and boss
+## projectiles shot down.
+func _land(b: Dictionary) -> void:
+	var P := GameData.P
+	var at: Vector2 = b["at"]
+	var single := bool(b["single"])
+	var radius := float(P["mouse_base_radius_px"]) if single else float(b["radius"])
+	var struck: Array[Dictionary] = []
+	if single:
+		var e: Dictionary = b["e"]
+		if not e.is_empty() and (float(e["hp"]) <= 0.0 or not combat.holds(e)):
+			e = combat.pick(at)   # the target fell on the way: whoever stands there now
+		if not e.is_empty():
+			struck.append(e)
+	else:
+		struck = combat.in_radius(at, radius)
+	EventBus.mouse_struck.emit(at, radius)
 	for e in struck:
 		var raw := _mouse_damage(bool(e["boss"]))
 		if bool(e["ranged"]):
@@ -232,10 +353,24 @@ func _mouse_tick(dt: float) -> void:
 			raw *= float(P["crit_damage_base"]) + StatSystem.add("crit_damage_add")
 		var d := combat.hit(e, raw, true, false, crit)
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
-	_chain_strike(target, struck)
-	if combat.boss_ai != null:
-		for p in combat.boss_ai.mouse_hit(target, radius, _mouse_damage(true)):
+	_chain_strike(at, struck)
+	if combat.boss_ai != null and not (single and not struck.is_empty()):
+		for p in combat.boss_ai.mouse_hit(at, radius, _mouse_damage(true)):
 			EventBus.projectile_destroyed.emit(p)
+
+
+## Mouse target of the simulated player (sim.fight): the nearest Back Row enemy while a front row stands (Majimon
+## cannot reach it), otherwise the nearest enemy.
+func _sim_mouse_target(act: Array[Dictionary]) -> Dictionary:
+	var back: Dictionary = {}
+	var front := false
+	for e in act:
+		if bool(e["ranged"]):
+			if back.is_empty():
+				back = e
+		else:
+			front = true
+	return back if front and not back.is_empty() else act[0]
 
 
 ## Chain Strike: every chain_strike_every-th strike also hits the nearest enemies outside the strike circle.
@@ -273,8 +408,13 @@ func _card_tick(dt: float) -> void:
 	combat.mods["all"] = m
 
 
-## Heals the hero; the part above max HP feeds Circle of Rebirth.
+## Heals the hero in whole points (the fraction waits in heal_acc); the part above max HP feeds Circle of Rebirth.
 func _heal(amount: float) -> void:
+	heal_acc += amount
+	amount = floorf(heal_acc)
+	heal_acc -= amount
+	if amount <= 0.0:
+		return
 	var room := maxf(0.0, run.max_hp - run.hero_hp)
 	if amount > room:
 		overheal += amount - room
@@ -312,7 +452,7 @@ func _card_mods() -> Dictionary:
 
 ## Mouse hit damage before crit and resistance (GDD 3.7).
 func _mouse_damage(vs_boss: bool) -> float:
-	var m := float(GameData.P["mouse_base_damage"]) * Formulas.M(run.level("mouse_attack")) \
+	var m := (float(GameData.P["mouse_base_damage"]) + StatSystem.add("mouse_dmg_add")) * Formulas.M(run.level("mouse_attack")) \
 		* StatSystem.mult("mouse_dmg_pct") * StatSystem.mult("dmg_all_pct")
 	if vs_boss:
 		m *= StatSystem.mult("boss_dmg_pct")
@@ -351,6 +491,8 @@ func _pay(units: float) -> float:
 		* pow(float(P["rebirth_moncoin_mult"]), Profile.rebirths)
 	var nc := Formulas.nodecoin(F, Profile.has_rb("rb_node_overflow")) * units * StatSystem.mult("nodecoin_pct") \
 		* pow(float(P["rebirth_nodecoin_mult"]), Profile.rebirths)
+	mc = CombatSim.whole(mc)   # whole coins (weighted rounding, GDD 3.9)
+	nc = CombatSim.whole(nc)
 	run.moncoin += mc
 	if FusionTable.unlocked():   # Fusion Reserve: this share of income is kept for Fusion fees (GDD 5.4)
 		run.fusion_bank += mc * float(Profile.automation["fusion_reserve"])
@@ -378,7 +520,7 @@ func _hero_tick(dt: float, incoming: float) -> void:
 	if run.hero_hp <= 0.0:
 		if StatSystem.flag("second_wind") and not run.second_wind_used:
 			run.second_wind_used = true
-			run.hero_hp = run.max_hp * float(P["second_wind_hp"])
+			run.hero_hp = Formulas.round_stat(run.max_hp * float(P["second_wind_hp"]))
 		else:
 			run.hero_hp = 0.0
 			EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
@@ -390,7 +532,7 @@ func _hero_tick(dt: float, incoming: float) -> void:
 ## Wave or boss rage multiplier for the current segment (GDD 3.4).
 func rage_mult() -> float:
 	var P := GameData.P
-	if state == State.PROLOGUE or state == State.BLITZ:
+	if state == State.BLITZ:
 		return 1.0
 	var pre := "boss" if state == State.BOSS else "wave"
 	var start := float(P[pre + "_rage_start_s"])
@@ -552,13 +694,14 @@ func dev_boss(F: int) -> void:
 	_enter(State.BOSS)
 
 
-## Boss Pass: a boss already killed this cycle steps aside; coins, full heal and the Endless Ascension charge, no
+## Boss Pass: a boss already killed this cycle steps aside; coins, full heal, full Stamina and the Endless Ascension charge, no
 ## MutateCoin or RC (GDD 2.4, 8.3).
 func _boss_pass() -> void:
 	var F := run.floor_num
 	_pay(Formulas.boss_coin_mult(F))
 	run.asc_charges += Formulas.asc_charge(F, run.record_at_start)
-	run.hero_hp = maxf(run.hero_hp, run.max_hp * float(GameData.P["boss_kill_heal_pct"]))
+	run.hero_hp = maxf(run.hero_hp, Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
+	_refill_stamina()
 	run.bosses_passed += 1
 	SaveManager.request_save()
 	EventBus.boss_passed.emit(F)
@@ -591,7 +734,9 @@ func _on_boss_killed() -> void:
 	if state == State.BOSS and (secs <= 0.0 or state_t < secs):
 		Profile.stats["best_boss_kill_seconds"] = state_t
 	SaveManager.request_save()
-	run.hero_hp = maxf(run.hero_hp, run.max_hp * float(GameData.P["boss_kill_heal_pct"]))
+	run.hero_hp = maxf(run.hero_hp, Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
+	refresh_max_stamina()   # a new Record Boss may add a Max Stamina step
+	_refill_stamina()
 	EventBus.boss_killed.emit(F, first)
 	if F == int(GameData.P["act2_last_floor"]) and not Profile.crown:
 		Profile.take_relic()
@@ -623,53 +768,24 @@ func _floor_done() -> void:
 	_enter(State.FLOOR_TRANSITION)
 
 
-## Prologue (GDD 6.2): a few harmless front-row enemies, then the Realm collapses.
-func _start_prologue() -> void:
-	var P := GameData.P
-	combat.clear()
-	var r: Dictionary = GameData.roles["front"]
-	for i in int(P["prologue_kills"]):
-		var hp := Formulas.hp(1)
-		var e := {
-			"role": "front", "hp": hp, "max_hp": hp, "dmg": 0.0, "interval": float(r["interval"]),
-			"speed": float(r["speed"]), "stop": float(r["stop"]) + i * 24.0, "resist": 0.0, "coin": float(r["coin"]),
-			"ranged": false, "dist": float(P["spawn_distance_px"]), "y": CombatSim.HERO_POS.y + (i - 0.5) * 40.0,
-			"spawn": i * float(P["slot_stagger_s"]), "atk": 0.0, "wave": 0, "harmless": true, "boss": false, "flash": 0.0,
-		}
-		e.merge(CombatSim.STATUS.duplicate(true))
-		combat.enemies.append(e)
-	zone = Zone.NEW_GROUND
-	waves_this_floor = 1
-	_enter(State.PROLOGUE)
-
-
-## Ends the prologue after enough kills or the time limit; grants at least the Root price.
-func _prologue_check() -> void:
-	var P := GameData.P
-	if run.kills < int(P["prologue_kills"]) and state_t < float(P["prologue_seconds"]):
-		return
-	var root_cost := float(GameData.node_by_id["awakening"]["costs"][0])
-	if run.nc_earned < root_cost:
-		Profile.add_nodecoin(root_cost - run.nc_earned)
-		run.nc_earned = root_cost
-	Profile.prologue_done = true
-	_end(&"prologue")
-
-
-## Ends the run and updates the profile.
+## Ends the run and updates the profile. The very first run always leaves at least the Root price (GDD 6.2).
 func _end(reason: StringName) -> void:
 	run.death_reason = reason
 	run.death_floor = run.floor_num
 	run.cards_unpicked = run.pending_cards()
 	card_open = false
+	if Profile.runs == 0 and Profile.node_level("awakening") == 0:
+		var root_cost := float(GameData.node_by_id["awakening"]["costs"][0])
+		if Profile.nodecoin < root_cost:
+			run.nc_earned += root_cost - Profile.nodecoin
+			Profile.add_nodecoin(root_cost - Profile.nodecoin)
 	Profile.runs += 1
-	if reason != &"prologue":
-		Profile.best_floor = maxi(Profile.best_floor, run.floor_num)
-	if Profile.crown and reason != &"crown" and reason != &"prologue":   # Endless progress (GDD 8.2)
+	Profile.best_floor = maxi(Profile.best_floor, run.floor_num)
+	if Profile.crown and reason != &"crown":   # Endless progress (GDD 8.2)
 		Profile.asc += run.asc_charges
 		Profile.endless_record = maxi(Profile.endless_record, run.floor_num)
 	Profile.stats["best_run_blitz_floors"] = maxi(int(Profile.stats["best_run_blitz_floors"]), run.blitz_floors)
-	if reason != &"prologue" and Profile.has_rb("rb_auto_node"):   # Auto-Node Architect (GDD 7.3)
+	if Profile.has_rb("rb_auto_node"):   # Auto-Node Architect (GDD 7.3)
 		Profile.fill_template(Profile.node_template)
 	_enter(State.END)
 	SaveManager.request_save()
@@ -760,6 +876,7 @@ func _refresh_stats() -> void:
 	for k: String in dev_bonus:
 		StatSystem.put("dev", k, float(dev_bonus[k]))
 	refresh_hero_max_hp()
+	refresh_max_stamina()
 	army.rebuild(run, run.floor_num)
 	combat.execute = army.execute
 	combat.mods = _card_mods()

@@ -5,7 +5,7 @@
 | Katman | Akış | Ritim (simülasyon) |
 |---|---|---|
 | Mikro (savaş) | Sağdan gelen dalgalara Mouse ve Majimon ordusuyla saldır. MonCoin ve NodeCoin topla. Sağ panelden Upgrade, Majimon, Evolve ve (Act 2'de) Fusion al. | Saniyeler |
-| Mezo (run ve Node) | 10 dalga = 1 kat; her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her {{P:card_every_floors}} katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can 0 olunca run biter. Node ağacında kalıcı güçlenme alınır, Revive ile her zaman F1'den tekrar girilir; geçilmiş katlar Momentum Climb ile hızla geçilir (§2.4). | Run medyanı ~{{X:run_len}} dk / ~{{X:run_floors}} kat |
+| Mezo (run ve Node) | 10 dalga = 1 kat; her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her {{P:card_every_floors}} katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır, Revive ile her zaman F1'den tekrar girilir; geçilmiş katlar Momentum Climb ile hızla geçilir (§2.4). | Run medyanı ~{{X:run_len}} dk / ~{{X:run_floors}} kat |
 | Makro (Rebirth, Act 2, Endless) | Kapı Boss'unu kes (R0: F100, R1: F110 … R9: F190). Rebirth yap: x10 MonCoin, x3 NodeCoin, +1 RC ve +10 kat kazanılır. F200 = Crown → Endless F201–F999. | Act 1 ~{{X:act1_h}} sa · F200 ~{{X:f200_h}} sa · Endless ~{{X:endless_h}} sa |
 
 ### 2.2. Realm ve "Revive" Felsefesi
@@ -31,7 +31,7 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 **Region Boss:** her 10. katın ({{P:boss_every}}) 10 dalgası bittikten sonra gelir. Boss kesilince sırasıyla şunlar olur:
 
 1. Ödüller verilir: 10x Ön Sıra coin'i (Milestone'da 20x) ve döngüde ilk kesimse MutateCoin.
-2. Ana karakter Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir.
+2. Ana karakter Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir ve **Stamina tamamen dolar** (§2.6).
 3. Kat temizlendiği için Kart Kilometre Taşı dolar: bekleyen kart sayısı 1 artar (§9.1). Seçim ekranı kendiliğinden **açılmaz**.
 4. Boss bu döngüde ilk kez kesildiyse **Rekor Boss** güncellenir (§2.4).
 5. Bölge değişir.
@@ -57,7 +57,7 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
   - Swift Return (RC): Cruise {{P:swift_return_reach}} kat kısalır (en az {{P:blitz_min_cruise}} kat kalır) ve Blitz düşmanları ek ×{{P:swift_return_speed_mult}} hızlı gelir.
 - **Ezici güç (Overrun):** ordunun toplam DPS'i (tek hedef + AoE) Blitz katının toplam canını {{P:blitz_overrun_s}} sn içinde eritiyorsa kat anında düşer ({{P:blitz_overrun_floor_s}} sn; düşmanlar doğar doğmaz patlar). Tap Titans'ın kat atlamasına benzer: fark büyüdükçe tırmanış hızlanır.
 - **Blitz koruması:** bir Blitz katı {{P:blitz_guard_s}} sn içinde temizlenemezse o katın kalan düşmanları **kendi dalgaları hâlinde normal** gelir (hasar verirler). Sonraki kat yine Blitz olarak denenir. Bu kural, Node respec'i ya da Rebirth sonrası zayıf ordunun Blitz'te takılmasını önler.
-- **Boss Pass:** bu döngüde kesilmiş bir Boss tekrar karşına çıkmaz; **ödülleri yine verilir**: 10x coin (Milestone 20x), %{{X:boss_heal_pct}} iyileşme ve (Endless'ta) Ascension yükü. MutateCoin döngüde yalnızca ilk kesimde verildiği için tekrar gelmez. Kart Boss'a bağlı değildir: her {{P:card_every_floors}} katta bir kart hakkı Blitz'te de birikir ve **Select Card** butonunda bekler; hız kesilmez (§9.1). Rekor Boss'un iyileşmesi sayesinde oyuncu New Ground'a tam canla girer.
+- **Boss Pass:** bu döngüde kesilmiş bir Boss tekrar karşına çıkmaz; **ödülleri yine verilir**: 10x coin (Milestone 20x), %{{X:boss_heal_pct}} iyileşme, tam Stamina ve (Endless'ta) Ascension yükü. MutateCoin döngüde yalnızca ilk kesimde verildiği için tekrar gelmez. Kart Boss'a bağlı değildir: her {{P:card_every_floors}} katta bir kart hakkı Blitz'te de birikir ve **Select Card** butonunda bekler; hız kesilmez (§9.1). Rekor Boss'un iyileşmesi sayesinde oyuncu New Ground'a tam canla girer.
 - **Trail Memory (seyreltme):** Cruise katlarının dalga sayısı `round_half_up(10 × (1 − azaltma))`'dır; azaltma Trail Memory ile seviye başına 0.06 artar, tavanı {{P:trail_thin_cap}}'dur (10 → 7 dalga). **Katın toplam MonCoin ve NodeCoin'i değişmez:** öldürme başına düşüm `floor_coin_units(10 dalga) / floor_coin_units(n dalga)` ile çarpılır. Böylece daha az düşman, daha az hasar ve daha hızlı geçiş demektir; daha az coin demek değildir.
 - **Ekonomi:** Blitz düşmanları normal katın düşmanlarıdır; Blitz katı ve Cruise katı, normal katla aynı MonCoin ve NodeCoin'i verir. `moncoin_growth` 1.24 olduğu için F1 – B−10 arasının toplam coin'i, son katların yalnızca küçük bir kısmıdır. Ordunun asıl gücü Cruise ve New Ground'dan gelir; Blitz ekonomiyi şişirmez.
 - **Respec güvenliği:** ordu her run güncel Node ağacıyla sıfırdan kurulur. Eski run'dan taşınan ordu ya da iade kuralı yoktur.
@@ -67,12 +67,32 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 
 ### 2.5. Ölüm, Özet Ekranı ve Retreat
 
-- **Ölüm:** run, ana karakterin canı 0 olunca biter; Majimon'lar hasar almaz. Özet ekranında şunlar gösterilir: ulaşılan kat, kesilen düşman, kazanılan NodeCoin ve MutateCoin, alınan kartlar, seçilmeden kalan kart hakları (`ui.summary.cards_unpicked`) ve ölüm nedeni (dalga / Boss / Öfke).
+- **Ölüm:** run, ana karakterin canı ya da Stamina'sı 0 olunca biter; Majimon'lar hasar almaz. Özet ekranında şunlar gösterilir: ulaşılan kat, kesilen düşman, kazanılan NodeCoin ve MutateCoin, alınan kartlar, seçilmeden kalan kart hakları (`ui.summary.cards_unpicked`) ve bitiş nedeni (dalga / Boss / Öfke / Stamina bitti: `ui.summary.cause_exhausted`).
 - **Özet ekranı butonları:** **Upgrade** (Node ağacına gider) ve **Revive** (F1'den yeni run başlatır; seçim ekranı yoktur).
 - **Retreat:** Realm'de her zaman bulunan bir butondur. Run'ı güvenle bitirir; o ana kadar kazanılan NodeCoin ve MutateCoin korunur. Kilitlenme ayrıca Dalga ve Boss Öfkesi ile de engellenir (§3.4).
 - **Kalıcılık:** NodeCoin anında profile yazılır, ama yalnızca Node ekranında harcanır. MonCoin ve kartlar run'a özeldir; run bitince silinir.
 
-### 2.6. Oyun Modları
+### 2.6. Stamina: Run Saati
+
+**Karar (§18, 8 Aralık 2026):** her run'ın bir **Stamina** bütçesi vardır. Ana karakter ilerledikçe Stamina saniyede sabit bir hızla azalır; 0 olunca run biter (Özet ekranında "Out of Stamina") ve oyuncu kazandığı NodeCoin ile Node ağacına gider. Güçlü bir ordu tek başına derine götürmez: derin katlar Stamina Node'ları ister. Benzer oyunlardaki "run saati" mekaniklerinin (sürekli can kaybı, pil, yakıt) Majimon karşılığıdır (§18).
+
+- **Max Stamina:** `round(({{P:stamina_base}} + Σstamina_add) × Π(1 + stamina_pct) × {{P:stamina_step_mult}}^basamak)`.
+  - **Basamak (Rekor Boss):** `basamak = clamp((Rekor Boss − {{P:stamina_step_from_boss}}) div 10 + 1, 0, {{P:stamina_step_max}})`. Act 1'de 0'dır (yalnızca Node'lar). F{{P:stamina_step_from_boss}}'den itibaren bu döngüde kesilen (ya da Remembered Path ile kesilmiş sayılan) her Region Boss Max Stamina'yı ×{{P:stamina_step_mult}} yapar; bu, sıradaki bölgenin tüketim artışını tam karşılar. Boss kesilince Max Stamina hemen büyür ve çubuk dolar.
+  - **Rebirth çarpanı yoktur (Denge v3.1, §18.2).** Rebirth Stamina Node'larını sıfırlar; oyuncu her döngüde Stamina dalını yeniden kurar. Böylece Stamina Act 2 ve Endless'ta da run saatidir: sınırdaki bölgenin bütçesi her zaman Act 1'in son bölgesindeki kadardır.
+- **Tüketim (Stamina/sn):** bölge 1'de (F1–10) {{P:stamina_drain_base}}, bölge 2'de (F11–20) {{P:stamina_drain_r2}}, sonraki her bölgede ×{{P:stamina_drain_growth}}. Bölge 20'den sonra artmaz; Endless katları F191–200 tüketimini kullanır. Node'lar tüketimi `max({{P:stamina_drain_min_mult}}, Π(1 + stamina_drain_pct))` ile çarpar.
+- **Ne zaman azalır:** dalgada, dalga arasında ve kat geçişinde (Cruise ve New Ground). **Blitz katları ve Boss savaşları Stamina harcamaz.** Blitz koruması devreye girerse o katın normal gelen dalgaları harcar.
+- **Dolum:** Boss kesimi ve Boss Pass Stamina'yı %{{X:stamina_refill_pct}} doldurur (canla birlikte). Böylece **her bölge kendi bütçesidir**: oyuncu bir bölgenin 10 katını tek Stamina çubuğuyla geçmeli, Boss'u ise canıyla yenmelidir.
+- **Ritim:** ilk run Node'suz ~{{X:first_run_s}} sn sürer. Endurance I–II alındıkça bölge 1 rahatlar ve F10 Boss'u can ile dövüşülür; F11'de tüketim ×{{P:stamina_drain_r2}} olur ve Stamina baskısı geri döner. Her bölgenin kendi Endurance Node'u vardır (§6).
+- **Node'lar (Stamina dalı):** Endurance I–XI (Max Stamina), Steady Pace ve Deep Breath (tüketim azaltma).
+- **Simülasyon:** run'ların ~%{{X:exhausted_pct}}'i Stamina bitince, kalanı ölümle sona erer.
+
+{{T:stamina}}
+
+Node'suz Max Stamina (Rekor Boss basamağı):
+
+{{T:stamina_steps}}
+
+### 2.7. Oyun Modları
 
 | Mod | Kat | Açılış | Özellik |
 |---|---|---|---|

@@ -15,6 +15,8 @@ var fusions: Dictionary = {}      # recipe id "a+b" -> {stars, units_naji, units
 var fusion_bank := 0.0            # MonCoin set aside by Fusion Reserve (auto-buy leaves it; fees use it first)
 var hero_hp := 0.0
 var max_hp := 0.0
+var stamina := 0.0                # run clock (GDD 2.6): drains while walking and fighting waves; 0 ends the run
+var max_stamina := 0.0
 var second_wind_used := false
 var kills := 0
 var nc_earned := 0.0
@@ -94,7 +96,7 @@ func present_classes() -> Array[String]:
 
 ## Fields of the floor-start snapshot (GDD 14.3): everything a floor replays from.
 const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "purchased", "evo_stars", "evo_units",
-	"hero_hp", "max_hp", "second_wind_used", "kills", "nc_earned", "time", "record_boss", "bosses_passed", "blitz_floors",
+	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "nc_earned", "time", "record_boss", "bosses_passed", "blitz_floors",
 	"fusions", "fusion_bank", "asc_charges", "record_at_start"]
 ## Fields saved live (they change mid-floor and must not replay): cards and rights, MutateCoin count.
 const LIVE_KEYS := ["cards", "card_floors", "offer", "rerolls_left", "double_left", "last_card_floor", "mc_earned",

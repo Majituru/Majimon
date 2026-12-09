@@ -47,7 +47,7 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 		var cid := str(c["id"])
 		var cm := StatSystem.mult("class_dmg_pct:" + cid) * Formulas.M(run.level("cp:" + cid))
 		if adv == cid:
-			cm *= 1.0 + float(P["region_advantage_bonus"])
+			cm *= 1.0 + Formulas.region_advantage(F)
 		var rate := float(c["rate"]) * StatSystem.mult("class_speed_pct:" + cid) * speed_all
 		var n := int(run.base[cid])
 		if n > 0:
@@ -65,13 +65,13 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 			out.append(evo_form)
 	for fid: String in run.fusions:
 		if int(run.fusions[fid]["stars"]) > 0:
-			out.append(_fusion_form(run, fid, adv, common, speed_all, crit_add, cdmg, haste, skill_dmg, star_res, backline))
+			out.append(_fusion_form(run, fid, adv, Formulas.region_advantage(F), common, speed_all, crit_add, cdmg, haste, skill_dmg, star_res, backline))
 	return out
 
 
 ## A Fusion shooter (sim.compute_power): power of the spent stars' units x evolve_power_mult x transfer, class
 ## multipliers as a geometric mean with the region advantage applied once, averaged speed, kit from both Evolved forms.
-static func _fusion_form(run: RunState, fid: String, adv: String, common: float, speed_all: float, crit_add: float,
+static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: float, common: float, speed_all: float, crit_add: float,
 		cdmg: float, haste: float, skill_dmg: float, star_res: bool, backline: Array[String]) -> Dictionary:
 	var P := GameData.P
 	var f: Dictionary = run.fusions[fid]
@@ -81,7 +81,7 @@ static func _fusion_form(run: RunState, fid: String, adv: String, common: float,
 	var cn: Dictionary = GameData.class_by_id["naji"]
 	var cm := sqrt(_class_mult_raw(run, ab[0]) * _class_mult_raw(run, ab[1]))
 	if adv == ab[0] or adv == ab[1]:
-		cm *= 1.0 + float(P["region_advantage_bonus"])
+		cm *= 1.0 + adv_bonus
 	var sp := (StatSystem.mult("class_speed_pct:" + ab[0]) + StatSystem.mult("class_speed_pct:" + ab[1])) * 0.5 * speed_all
 	var base_rate := (float(ca["rate"]) + float(cb["rate"])) * 0.5
 	var unit_dps := float(f["units_naji"]) * float(cn["dmg"]) * float(cn["rate"]) \
@@ -209,7 +209,7 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 	var m_rate := float(P["mouse_strike_rate"]) * StatSystem.mult("speed_all_pct")
 	if not force_auto and not StatSystem.flag("auto_strike"):
 		m_rate *= float(P["manual_click_efficiency"])
-	var m_dmg := float(P["mouse_base_damage"]) * Formulas.M(run.level("mouse_attack")) * StatSystem.mult("mouse_dmg_pct") \
+	var m_dmg := (float(P["mouse_base_damage"]) + StatSystem.add("mouse_dmg_add")) * Formulas.M(run.level("mouse_attack")) * StatSystem.mult("mouse_dmg_pct") \
 		* StatSystem.mult("dmg_all_pct") * boss_mult
 	var mouse_st := m_dmg * m_rate * Formulas.crit_factor(float(P["mouse_crit_base"]) + StatSystem.raw("crit_chance_add"),
 		float(P["crit_damage_base"]) + StatSystem.raw("crit_damage_add"))
@@ -222,7 +222,7 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 		extra -= w
 		j2 += 1
 	var endless := F > int(P["act2_last_floor"])
-	var max_hp := float(P["hero_base_hp"]) * StatSystem.mult("hero_hp_pct") * Formulas.V(run.level("hero_vitality"))
+	var max_hp := Formulas.hero_max_hp(StatSystem.add("hero_hp_add"), run.level("hero_vitality"), StatSystem.mult("hero_hp_pct"))
 	var regen_cap := float(P["regen_cap_endless" if endless else "regen_cap"])
 	return {
 		"mouse_st": mouse_st, "mouse_aoe_sum": mouse_aoe, "maj_st": maj_st, "maj_aoe_sum": maj_aoe,

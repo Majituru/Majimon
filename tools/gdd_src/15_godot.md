@@ -15,7 +15,7 @@ Dosyalar proje klasöründe `godot_data/` altında üretilir ve Godot projesine 
 | `classes.json` | 9 sınıf, temel + Evolved statlar | §4.1 tablosundaki tüm alanlar |
 | `passives.json` | 8 pasif | `stat, base` |
 | `upgrade_lines.json` | 4 Upgrade satırı türü | `base_cost, kind` |
-| `nodes.json` | 79 Node | `id, branch, tier, d, l, grid, parent, max_lv, currency, costs[], level_tf[], effects[[stat,value]], unlocks[], sealed_until_rebirth` |
+| `nodes.json` | {{X:node_count}} Node | `id, branch, tier, d, l, grid, parent, max_lv, currency, costs[], level_tf[], effects[[stat,value]], unlocks[], sealed_until_rebirth` |
 | `rebirth_nodes.json` | 18 kayıt (16 RC + Crown + Eternal Power) | `id, path, cost, parent, special_cost, repeatable` |
 | `cards.json` | 42 kart + nadirlik ağırlıkları | `cards[{id,rarity,req,max_stack,effects}]`, `rarity_weights`, `luck1_delta`, `luck2_delta`, `mythic_awakening_mult` |
 | `fusions.json` | 28 tarif | `id` (`"fire+air"`, kayıttaki `fusion_collection` anahtarı), `a, b, name, theme, skill` |
@@ -194,12 +194,14 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
      | WAVE (w = 0..9)
      → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → kapı/Crown ise END)
      → [F % 10 == 0] pending_cards += 1 (card_earned sinyali; ekran açılmaz)
-     → FLOOR_TRANSITION (Blitz 0.3 / Cruise 1 / normal 4 sn, otomatik kayıt, snapshot) → ...
-     → END (ölüm | Retreat → SUMMARY; kapı → [ilk kez: Act 1 ara sahnesi] → REBIRTH_SCREEN; Crown → final ara sahnesi; F999)
+     → FLOOR_TRANSITION (Blitz {{P:blitz_floor_transition_s}} / Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn, otomatik kayıt, snapshot) → ...
+     → END (ölüm | Stamina 0 ("exhausted") | Retreat → SUMMARY; kapı → [ilk kez: Act 1 ara sahnesi] → REBIRTH_SCREEN; Crown → final ara sahnesi; F999)
      → NODE_SCREEN → IDLE
 ```
 
-- **Prolog:** `profile.stats.runs == 0` ve Root alınmamışsa START yerine `PROLOGUE` oynar (§6.2).
+- **Prolog:** ayrı bir durum değildir. `profile.prologue_done` yanlışken ilk Revive önce ara sahneyi oynatır, sonra sıradan bir run başlatır (§6.2). İlk run sonunda NodeCoin en az Root fiyatına tamamlanır.
+- **Stamina:** her savaş adımının başında `RunManager._stamina_tick` çalışır: WAVE, WAVE_GAP ve (Blitz dışı) FLOOR_TRANSITION durumlarında `Formulas.stamina_drain(F) × stamina_drain_mult` kadar azaltır; BLITZ ve BOSS'ta azaltmaz. 0'da run `exhausted` nedeniyle biter. Boss kesimi ve Boss Pass `_refill_stamina` çağırır (§2.6). Max Stamina `Formulas.stamina_steps(Profile.record_boss())` basamağını kullanır; Boss kesilince `refresh_max_stamina` dolumdan önce çağrılır.
+- **Tam sayılar:** vuruş, düşüm ve alınan hasar `CombatSim.whole` (`Formulas.roll_int`, `RNG.combat_rng`) ile tam sayıya çevrilir; DoT, yenilenme ve iyileşme birikimli uygulanır (§3.9).
 - **Auto-Pick Cards:** `profile.automation.cards` açık ve Node alınmışsa `RunManager` hak doğduğu anda `CardOffer.generate()` + `CardOffer.auto_pick()` çağırır; `CardPicker` açılmaz, oyun durmaz, `card_offered` ve `card_picked` sinyalleri yine verilir. Anahtar açıldığında bekleyen haklar aynı yoldan sırayla işlenir.
 - **Kart seçimi (durum makinesinin dışında):** `CardPicker` bir arayüz katmanıdır. Oyuncu Select Card'a (ya da `K`'ye) basınca `RunManager.card_open = true` olur ve savaş adımları durur (arayüz çalışmaya devam eder). `card_floors[0]` için teklif yoksa üretilir (`card_offered`), seçim yapılınca kart run'a eklenir (`card_picked`) ve sıradaki hak gösterilir. "Later" ya da son hak seçilince oyun devam eder. Run hangi durumda olursa olsun (Blitz, dalga, Boss) açılabilir; END'de kalan haklar `cards_unpicked` olarak özete yazılır.
 - **BOSS_PASS sırası:** coin'ler eklenir → Endless ise Ascension yükü → can %100. MC ve RC verilmez (ilk kesimde alınmıştı).
@@ -219,16 +221,18 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
 
 | # | Senaryo | Geçiş ölçütü |
 |---|---|---|
-| 1 | Prolog ve Root | Prolog {{P:prologue_kills}} kesimle biter ve {{P:prologue_kills}} NC verir. Root 1 NC'dir. Root sonrası 4 dal görünür. Sıfır kesimde (oyuncu hiç tıklamazsa) Prolog {{P:prologue_seconds}} sn sonra yine biter ve en az 1 NC verir. |
+| 1 | İlk run ve Root | Yeni profilde ilk run F1'den sıradan bir run olarak başlar ve Node'suz Stamina ile ~{{P:stamina_base}} sn'de biter ("exhausted"). Root 1 NC'dir ve ilk run sıfır kesimde bile fiyatını verir. Root sonrası dallar görünür. |
+| 1b | Stamina | Tüketim yalnızca dalga, dalga arası ve Blitz dışı kat geçişinde işler; Blitz ve Boss'ta durur. Boss kesimi ve Boss Pass Stamina'yı doldurur. Bölge 2'de tüketim bölge 1'in {{P:stamina_drain_r2}} katıdır. |
+| 1c | Tam sayılar | Bir run boyunca ana karakterin canı, alınan vuruşlar, MonCoin ve NodeCoin tam sayı kalır; {{P:coin_round_below}} altındaki fiyatlar tam sayıdır (§3.9). |
 | 2 | F10 zafer / yenilgi | Boss'a 0 kartla girilir; zaferde 1 kart hakkı doğar ve seçim ekranı kendiliğinden açılmaz. Yenilgide Boss ödülü ve kart hakkı 0'dır. Aynı döngüde ikinci kesim MC vermez, kart hakkı verir. |
-| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: F1–F30 Blitz (hasarsız), F31–F50 Cruise, F10–F50 Boss'ları Boss Pass ile geçilir ve 5 kart hakkı Select Card'da birikir (Blitz hiç bölünmez). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Blitz katı 8 sn'de bitmezse kalan dalgalar hasar verir. |
+| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: F1 … F(50 − Cruise) Blitz (hasarsız), kalan katlar Cruise (Cruise uzunluğu `blitz_cruise_floors`), F10–F50 Boss'ları Boss Pass ile geçilir ve 5 kart hakkı Select Card'da birikir (Blitz hiç bölünmez). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Blitz katı {{P:blitz_guard_s}} sn'de bitmezse kalan dalgalar hasar verir. |
 | 4 | Node fiyatı | Coin Gain I'in 5 seviyesi tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
 | 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
 | 6 | R10 → F200 → Endless RC | F190 kapısı R10'u verir ve F200 açılır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
-| 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de 20'şer dalga, 4 farklı tohumla oynatılır. Sim beklenen değer akışıdır; tek bir rastgele 20 dalgalık örneğin hasar gürültüsü toleransla aynı büyüklüktedir, bu yüzden 4 tohumun ortalaması alınır. Godot'taki ortalama dalga süresi ve alınan hasar, `sim.py::fight` sonucunun ±%15 içinde olmalıdır. Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
+| 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de 20'şer dalga, 4 farklı tohumla oynatılır. Sim beklenen değer akışıdır; tek bir rastgele 20 dalgalık örneğin hasar gürültüsü toleransla aynı büyüklüktedir, bu yüzden 4 tohumun ortalaması alınır. Sabit bir orduyla 8 tohum oynatılır. Godot'taki ortalama dalga süresi `sim.py::fight` sonucunun ±%15, alınan hasar ±%30 içinde olmalıdır (tam sayı vuruşları ve gerçek kontrol süreleri hasar gürültüsünü büyütür; Majimon yeniden doldurma süresi senaryoda 2 sn sabittir). Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
 | 8 | Kart teklifi | Aynı tohumla 10 000 teklif üretilir. Nadirlik frekansları ağırlıkların ±%1 içinde olmalıdır. Kopya teklif ve uygunsuz kart görülmemelidir. |
 | 9 | Kayıt | Kart teklifi açıkken ya da "Later" ile kapatılmışken çıkış yapılıp girilir: aynı teklif ve aynı sayıda bekleyen hak gelir. Kat ortasında çıkış yapılıp girilir: kat başından devam edilir ve o katın NC'si iki kez verilmez. |
-| 10 | Akış kuralları | Gerçek oyuncu playtest'inde normal Boss başına run sayısı ≤ 3 ve ölümlerin %90'ında ≥ 1 Node alınmalıdır. Tırmanış medyanı ≤ 5 dk olmalıdır. Değilse yalnızca `node_cost_scale` (±0.1) veya `blitz_cruise_floors` ayarlanır. |
+| 10 | Akış kuralları | Gerçek oyuncu playtest'inde ilk run ~{{P:stamina_base}} sn sürmeli, run'ların %90'ında ≥ 1 Node alınmalı ve tırmanış medyanı ≤ 5 dk olmalıdır. Değilse yalnızca `node_cost_scale` (±0.1), Stamina parametreleri veya `blitz_cruise_floors` ayarlanır. |
 | 11 | Dil (yalnızca İngilizce) | `crosscheck.py` geçer: her anahtar dolu, Türkçe harf yok, yalnızca izinli semboller. Godot'ta `grep` ile `.gd`/`.tscn` dosyalarında oyuncuya görünen sabit metin bulunmaz; eksik anahtar çalışma zamanında anahtarın kendisi olarak görünür ve test bunu yakalar. |
 | 12 | Auto-Pick Cards | Teklif [Common, Epic, Rare, Epic] iken ilk Epic alınır; seçim ekranı açılmaz, oyun durmaz. Anahtar kapalıyken 2 hak birikir; anahtar açılınca ikisi de hemen seçilir ve Select Card butonu gizlenir. Reroll hakkı harcanmaz. |
 

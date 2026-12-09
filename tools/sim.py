@@ -26,9 +26,11 @@ from content import (PARAMS as P, BOSS_ABILITIES, ENEMY_ROLES, WAVE_PATTERN, ROL
 ENDLESS_SHIFT = 0   # = endless_asc_floors * Eternal Ascension seviyesi (do_run basinda ayarlanir)
 
 def enemy_floor(F):
-    """Dusman statlarinin hesaplandigi kat. Endless'ta Eternal Ascension egriyi 4L kat geri ceker."""
-    if F > P["act2_last_floor"]:
-        return max(P["act2_last_floor"] + 1, F - ENDLESS_SHIFT)   # Ascension dusmani asla F201'in altina cekmez
+    """Dusman statlarinin hesaplandigi kat. Eternal Ascension egriyi 4L kat geri ceker, ama endless_enemy_floor_min'in
+    altina cekmez; o katin altindaki katlar degismez (Crown oncesi Ascension 0'dir: kat = F)."""
+    m = P["endless_enemy_floor_min"]
+    if F > m:
+        return max(m, F - ENDLESS_SHIFT)
     return F
 
 def hp_base(F):
@@ -36,11 +38,12 @@ def hp_base(F):
     return P["hp_base"] * P["hp_growth"] ** (enemy_floor(F) - 1)
 
 def dmg_base(F):
-    """Normal dusman taban hasari; F200 ustunde endless_dmg_growth ile devam eder."""
+    """Normal dusman taban hasari (dusman katina gore); F200 ustunde endless_dmg_growth ile devam eder."""
     A = P["act2_last_floor"]
-    if F > A:
-        return P["dmg_base"] * P["dmg_growth"] ** (A - 1) * P["endless_dmg_growth"] ** (enemy_floor(F) - A)
-    return P["dmg_base"] * P["dmg_growth"] ** (F - 1)
+    ef = enemy_floor(F)
+    if ef > A:
+        return P["dmg_base"] * P["dmg_growth"] ** (A - 1) * P["endless_dmg_growth"] ** (ef - A)
+    return P["dmg_base"] * P["dmg_growth"] ** (ef - 1)
 
 def moncoin_base(F):
     """Gercek kattaki carpansiz On Sira MonCoin dusumu (MonCoinBase(F))."""
@@ -51,9 +54,67 @@ def nodecoin_base(F, overflow=False):
     g = P["nodecoin_growth_overflow"] if overflow else P["nodecoin_growth"]
     return P["nodecoin_base"] * g ** (F - 1)
 
+def round_coin(x):
+    """Fiyat yuvarlama (tam sayi kurali): coin_round_below altinda en yakin tam sayi (yarim yukari, en az 1); ustunde degismez."""
+    if x < P["coin_round_below"]:
+        return float(max(1, int(math.floor(x + 0.5))))
+    return x
+
+def round_stat(x):
+    """Can / Stamina gibi havuzlar tam sayidir: en yakin tam sayi (yarim yukari, en az 1)."""
+    return float(max(1, int(math.floor(x + 0.5))))
+
+def roll_int(x, roll):
+    """Agirlikli yuvarlama (tam sayi vurus/coin): x'in tam kismi, kesir kismi olasiligiyla +1 (roll: [0,1) rastgele sayi).
+    Beklenen deger x'tir; boylece yuzde bonuslari kaybolmaz. x > 0 ise sonuc en az 1'dir (ekranda 0 vurus gorunmez)."""
+    if x <= 0:
+        return 0
+    base = math.floor(x)
+    n = base + (1 if roll < x - base else 0)
+    return int(max(1, n))
+
+
+def region_number(F):
+    """Dongusel olmayan bolge numarasi: 1..20 (F200 ustu 20'de kalir). Stamina tuketimi ve element avantaji bunu kullanir."""
+    return min((F - 1) // P["boss_every"] + 1, P["act2_last_floor"] // P["boss_every"])
+
+def stamina_drain(F):
+    """Saniyelik taban Stamina tuketimi: 1. bolge stamina_drain_base; r. bolge round(stamina_drain_r2 x growth^(r-2))."""
+    r = region_number(F)
+    if r <= 1:
+        return P["stamina_drain_base"]
+    return float(int(math.floor(P["stamina_drain_r2"] * P["stamina_drain_growth"] ** (r - 2) + 0.5)))
+
+def max_stamina(stamina_add, stamina_mult, steps):
+    """Max Stamina = round((stamina_base + duz ek) x yuzde carpani x stamina_step_mult^basamak)."""
+    return round_stat((P["stamina_base"] + stamina_add) * stamina_mult * P["stamina_step_mult"] ** steps)
+
+def stamina_steps(record_boss):
+    """Max Stamina basamagi: Rekor Boss stamina_step_from_boss'tan itibaren her Region Boss icin 1 (en cok stamina_step_max).
+    Act 1'de 0'dir (yalnizca Node'lar); Act 2'de kesilen her Boss siradaki bolgenin tuketim artisini karsilar."""
+    every = P["boss_every"]
+    return int(max(0, min(P["stamina_step_max"], (record_boss - P["stamina_step_from_boss"]) // every + 1)))
+
+
+def stamina_drain_mult(pct_mult):
+    """Stamina tuketim carpani (Node'lar): en az stamina_drain_min_mult."""
+    return max(P["stamina_drain_min_mult"], pct_mult)
+
+def region_advantage(F):
+    """Bolge element avantaji: region_advantage_bonus + region_advantage_step x ((bolge-1) // region_advantage_tier)."""
+    return P["region_advantage_bonus"] + P["region_advantage_step"] * ((region_number(F) - 1) // P["region_advantage_tier"])
+
+def enemy_hp(F, role_mult):
+    """Bir dusmanin tam sayi cani: round(HP(F) x rol carpani), en az 1."""
+    return round_stat(hp_base(F) * role_mult)
+
+def hero_max_hp(hp_add, vitality_level, hp_mult):
+    """Hero Max HP = round((hero_base_hp + duz ek) x V(L) x yuzde carpani)."""
+    return round_stat((P["hero_base_hp"] + hp_add) * upg_hp_mult(vitality_level) * hp_mult)
+
 def fusion_fee(F):
     """Fusion ucreti: o katin carpansiz taban On Sira dusumunun fusion_fee_front_drops kati (Rebirth/Coin Gain yok)."""
-    return P["fusion_fee_front_drops"] * moncoin_base(F)
+    return round_coin(P["fusion_fee_front_drops"] * moncoin_base(F))
 
 def remembered_path_floor(rebirths):
     """Remembered Path: Rebirth sonrasi (yeni R) kesilmis sayilan en yuksek Boss kati = az once kesilen kapi - 50."""
@@ -91,7 +152,7 @@ def region_index(F):
 def boss_hp(F):
     """Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan)."""
     m = P["boss_hp_mult"] * (P["milestone_boss_hp_mult"] if is_milestone_floor(F) else 1.0)
-    return hp_base(F) * m
+    return round_stat(hp_base(F) * m)
 
 def boss_coin_mult(F):
     """Boss coin carpani (Milestone ise ek carpan)."""
@@ -109,13 +170,19 @@ def upg_passive_mult(L):
     """Pasif Upgrade egrisi P(L) = 1 + linear*L."""
     return 1 + P["upg_passive_linear"] * L
 
-def upgrade_cost(line, L):
-    """Realm Upgrade satirinin L. seviye fiyati."""
-    return UPGRADE_LINES[line]["base_cost"] * P["upgrade_cost_growth"] ** L
+def upgrade_cost(line, L, cap=None):
+    """Realm Upgrade satirinin (L+1). seviyesinin fiyati (L = mevcut seviye; round_coin ile tam sayi).
+    Tavan yumusaktir: cap verilirse tavanin ustundeki her seviye fiyati ayrica upgrade_overcap_growth ile carpar."""
+    over = 0 if cap is None else max(0, L - cap + 1)
+    return round_coin(UPGRADE_LINES[line]["base_cost"] * P["upgrade_cost_growth"] ** L * P["upgrade_overcap_growth"] ** over)
 
 def unit_cost(k):
-    """Bir sinifin k. biriminin MonCoin fiyati."""
+    """Bir sinifin k. biriminin carpansiz MonCoin fiyati (yuvarlanmamis egri)."""
     return P["unit_cost_base"] * P["unit_cost_growth"] ** k * P["unit_cost_accel"] ** (k * k)
+
+def unit_price(k, cost_mult=1.0):
+    """Odenen birim fiyati: round_coin(UnitCost(k) x Recruiter carpani)."""
+    return round_coin(unit_cost(k) * cost_mult)
 
 def node_level_cost(node, L):
     """L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi)."""
@@ -192,6 +259,10 @@ class Profile:
         self.boss_kill_run = {}
         self.nodes_bought_per_run = []
         self.cycle_best = 0           # bu Rebirth dongusunde ulasilan en yuksek kat
+        self.boss_fights = []         # (rebirth, kat, sonuc, sure, kalan can orani) - denge olcumu
+        self.last_reason = None       # son run'in bitis nedeni (sim oyuncusunun Node onceligi buna bakar)
+        self.policy = "planned"       # Node alim politikasi (NODE_POLICIES); playtest.py farkli oyuncu tiplerini dener
+        self.policy_rng = random.Random(0)
 
     def record_boss(self):
         """Rekor Boss: bu dongude kesilen en yuksek Boss kati (0 = yok). Boss Pass ve Blitz buna gore calisir."""
@@ -244,6 +315,11 @@ class RunState:
         self.reclimb_time = None     # Rekor Boss'un ustune (yeni kata) ulasma suresi (sn)
         self.pending_cards = 0       # Kart Kilometre Tasi ile biriken, henuz secilmemis kart haklari
         self.cards_unpicked = 0      # run bittiginde secilmeden kalan kart haklari
+        self.stamina = 0.0           # kalan Stamina (run basinda Max Stamina)
+        self.stamina_max = 0.0
+        self.new_time = 0.0          # yeni katlarda (Rekor Boss ustu) gecen sure
+        self.buys = 0                # run ici satin alma sayisi (Upgrade, birim, Evolve, Fusion)
+        self.buy_log = []            # (run saniyesi, kat): en az bir alim yapilan anlar (alimsiz sure olcumu)
 
 
 # ===========================================================================
@@ -251,7 +327,7 @@ class RunState:
 #    - "pct" statlar: ayni kaynakta TOPLANIR, farkli kaynaklar CARPILIR: prod(1+sum_k)
 #    - "add" statlar: duz toplanir
 # ===========================================================================
-PCT_STATS_PREFIX = ("mouse_dmg_pct", "majimon_dmg_pct", "class_dmg_pct", "class_speed_pct", "speed_all_pct",
+PCT_STATS_PREFIX = ("stamina_pct", "stamina_drain_pct", "mouse_dmg_pct", "majimon_dmg_pct", "class_dmg_pct", "class_speed_pct", "speed_all_pct",
                     "hero_hp_pct", "regen_mult_pct", "moncoin_pct", "nodecoin_pct", "mouse_area_pct", "boss_dmg_pct",
                     "dmg_all_pct", "skill_dmg_pct", "enemy_speed_pct", "enemy_dps_taken_pct", "ranged_dmg_taken_pct",
                     "passive_power_pct")
@@ -379,7 +455,7 @@ def compute_power(profile, run, st, F, vs_boss=False):
     """Doner: dict(mouse_st, mouse_aoe[list], maj_st, maj_aoe[list], mark, shred, execute, cc, hp, regen, dr)"""
     reg = REGIONS[region_index(F) - 1]
     adv = reg["advantage"]
-    adv_b = P["region_advantage_bonus"]
+    adv_b = region_advantage(F)
     crit_add = st.a("crit_chance_add")
     cdmg = P["crit_damage_base"] + st.a("crit_damage_add")
     speed_all = st.mult("speed_all_pct")
@@ -397,7 +473,8 @@ def compute_power(profile, run, st, F, vs_boss=False):
     decree_mult = 1.0 + P["decree_per_star"] * w_stars if decree else 1.0
 
     # --- Mouse
-    m_dmg = P["mouse_base_damage"] * upg_dmg_mult(run.upg.get("mouse_attack", 0)) * st.mult("mouse_dmg_pct") * dmg_all * boss_mult
+    m_dmg = ((P["mouse_base_damage"] + st.a("mouse_dmg_add")) * upg_dmg_mult(run.upg.get("mouse_attack", 0))
+             * st.mult("mouse_dmg_pct") * dmg_all * boss_mult)
     m_rate = P["mouse_strike_rate"] * speed_all
     if st.a("auto_strike") <= 0:
         m_rate *= P["manual_click_efficiency"]
@@ -501,8 +578,7 @@ def compute_power(profile, run, st, F, vs_boss=False):
         maj_st *= 1.0  # sim_value ile skill_dmg_pct'ye yansitildi
 
     # --- hayatta kalma
-    hp_mult = st.mult("hero_hp_pct") * upg_hp_mult(run.upg.get("hero_vitality", 0))
-    max_hp = P["hero_base_hp"] * hp_mult
+    max_hp = hero_max_hp(st.a("hero_hp_add"), run.upg.get("hero_vitality", 0), st.mult("hero_hp_pct"))
     regen_cap = P["regen_cap_endless"] if F > P["act2_last_floor"] else P["regen_cap"]
     regen = min(regen_cap, st.a("regen_pct") * st.mult("regen_mult_pct") + heal_skill) * max_hp
     armor_cap = P["armor_cap_endless"] if F > P["act2_last_floor"] else P["armor_cap"]
@@ -510,7 +586,9 @@ def compute_power(profile, run, st, F, vs_boss=False):
     cc_factor = (1.0 - min(P["sim_cc_cap"], cc)) * st.mult("enemy_dps_taken_pct")
     return dict(mouse_st=mouse_st, mouse_aoe=mouse_aoe, maj_st=maj_st, maj_aoe=maj_aoe, mark=mark, shred=shred,
                 execute=execute, cc_factor=cc_factor, max_hp=max_hp, regen=regen, dr=dr,
-                second_wind=st.a("second_wind") > 0)
+                second_wind=st.a("second_wind") > 0,
+                max_stamina=max_stamina(st.a("stamina_add"), st.mult("stamina_pct"), stamina_steps(profile.record_boss())),
+                drain_mult=stamina_drain_mult(st.mult("stamina_drain_pct")))
 
 
 # ===========================================================================
@@ -541,7 +619,7 @@ def make_wave(F, w, density, enemy_speed_mult, execute):
         r = ENEMY_ROLES[role]
         count = P["swarm_group_size"] if role == "swarm" else 1
         for _ in range(count):
-            hp = hp_base(F) * r["hp"] * (1 - execute)
+            hp = enemy_hp(F, r["hp"]) * (1 - execute)
             enemies.append(dict(role=role, hp=hp, dmg=dmg_base(F) * r["dmg"], interval=r["interval"],
                                 speed=r["speed"] * enemy_speed_mult, stop=r["stop"], resist=r["resist"],
                                 coin=r["coin"], dist=P["spawn_distance_px"], spawn=i * P["slot_stagger_s"],
@@ -677,12 +755,13 @@ def evolve_req(profile, st):
 
 def spend(profile, run, st, F):
     """Otomatik harcama algoritmasi (GDD §5.4): Upgrade, birim, Evolve sirasiyla MonCoin harcar."""
-    cap_u = upgrade_cap(st, profile) + endless_cap_bonus(F)  # Endless: tavan esner
+    cap_u = upgrade_cap(st, profile) + endless_cap_bonus(F)  # yumusak tavan (Endless'ta esner); ustu pahali ama acik
     ucm = st.mult("unit_cost_pct")   # Recruiter Node'lari (ordu sinirsizdir; fiyat egrisi dogal sinirdir)
     req = evolve_req(profile, st)
     twin = "rb_twin_evolution" in profile.rb
     pres = present_classes(run)
     guard = 0
+    n_buy = 0
     while guard < 2000:
         guard += 1
         # Evolve once (ucretsiz degil: siradaki birim fiyati kadar)
@@ -690,7 +769,7 @@ def spend(profile, run, st, F):
         for c in CLASSES:
             cid = c["id"]
             if evolve_unlocked(profile, cid) and run.base[cid] >= req:
-                fee = unit_cost(run.purchased[cid]) * ucm * P["evolve_fee_units"]
+                fee = unit_price(run.purchased[cid], ucm * P["evolve_fee_units"])
                 if run.moncoin >= fee:
                     run.moncoin -= fee
                     run.base[cid] -= req
@@ -698,47 +777,47 @@ def spend(profile, run, st, F):
                     run.evo_stars[cid] += stars
                     run.evo_units[cid] += req * stars
                     did = True
+                    n_buy += 1
         if did:
             continue
         cands = []
-        if run.upg.get("mouse_attack", 0) < cap_u:
-            cands.append((upgrade_cost("mouse_attack", run.upg.get("mouse_attack", 0)), "upg", "mouse_attack"))
-        if run.upg.get("hero_vitality", 0) < cap_u:
-            cands.append((upgrade_cost("hero_vitality", run.upg.get("hero_vitality", 0)) , "upg", "hero_vitality"))
+        cands.append((upgrade_cost("mouse_attack", run.upg.get("mouse_attack", 0), cap_u), "upg", "mouse_attack"))
+        cands.append((upgrade_cost("hero_vitality", run.upg.get("hero_vitality", 0), cap_u), "upg", "hero_vitality"))
         for c in CLASSES:
             cid = c["id"]
             if not class_unlocked(profile, cid):
                 continue
-            cands.append((unit_cost(run.purchased[cid]) * ucm, "unit", cid))
+            cands.append((unit_price(run.purchased[cid], ucm), "unit", cid))
             if cid in pres:
                 key = "cp:" + cid
-                if run.upg.get(key, 0) < cap_u:
-                    cands.append((upgrade_cost("class_power", run.upg.get(key, 0)), "upg", key))
+                cands.append((upgrade_cost("class_power", run.upg.get(key, 0), cap_u), "upg", key))
                 if cid != "naji" and passive_active(profile, cid):
                     key = "pas:" + cid
-                    if run.upg.get(key, 0) < cap_u:
-                        cands.append((upgrade_cost("passive", run.upg.get(key, 0)), "upg", key))
+                    cands.append((upgrade_cost("passive", run.upg.get(key, 0), cap_u), "upg", key))
         if not cands:
             break
         cost, kind, key = min(cands, key=lambda x: x[0])
         if cost > run.moncoin:
             break
         run.moncoin -= cost
+        n_buy += 1
         if kind == "upg":
             old_max = None
             if key == "hero_vitality":
-                old_max = P["hero_base_hp"] * upg_hp_mult(run.upg.get(key, 0))
+                old_max = hero_max_hp(st.a("hero_hp_add"), run.upg.get(key, 0), st.mult("hero_hp_pct"))
             run.upg[key] = run.upg.get(key, 0) + 1
             if key == "hero_vitality" and run.hero_hp is not None:
-                new_max = P["hero_base_hp"] * upg_hp_mult(run.upg[key])
-                run.hero_hp += (new_max - old_max) * st.mult("hero_hp_pct")
+                run.hero_hp += hero_max_hp(st.a("hero_hp_add"), run.upg[key], st.mult("hero_hp_pct")) - old_max
         else:
             run.purchased[key] += 1
             run.base[key] += 1
             pres.add(key)
     # Fusion (Act 2)
     if "rb_elemental_fusion" in profile.rb:
-        fuse_all(profile, run, F)
+        n_buy += fuse_all(profile, run, F) or 0
+    if n_buy:
+        run.buys += n_buy
+        run.buy_log.append((run.time, F))
 
 
 def fuse_all(profile, run, F):
@@ -883,7 +962,9 @@ def grant_card_pick(profile, run, st, rng, choose=True, auto=False):
 # ===========================================================================
 # 8) BIR RUN (Godot: RunManager.gd)
 # ===========================================================================
-OVERHEAD_PER_RUN_S = 30.0     # ozet + node ekrani (hazirlik ekrani yok: Revive dogrudan F1'den baslar)
+OVERHEAD_BASE_S = 10.0        # ozet + Node ekranina gecis (hazirlik ekrani yok: Revive dogrudan F1'den baslar)
+OVERHEAD_PER_NODE_S = 2.0     # alinan her Node seviyesi icin dusunme/tiklama suresi
+OVERHEAD_MAX_S = 40.0
 CARD_OPEN_S = 1.0             # "Select Card" ile secim ekranini acma/kapama (oyun durur)
 CARD_PICK_S = 3.0             # bekleyen her kart icin secim suresi
 SIM_CARD_BATCH_BLITZ = 3      # sim oyuncusu Blitz sirasinda bu kadar kart birikince secim ekranini acar
@@ -903,18 +984,29 @@ def rebirth_nc_mult(profile):
     return P["rebirth_nodecoin_mult"] ** profile.rebirths
 
 
+def boss_fight(profile, run, st, F, espeed=1.0):
+    """F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc)."""
+    pw = compute_power(profile, run, st, F, vs_boss=True)
+    reg_d = REGIONS[region_index(F) - 1]
+    bhp = boss_hp(F)
+    rb_ = ENEMY_ROLES["boss"]
+    boss = dict(role="boss", hp=bhp, max_hp=bhp, dmg=dmg_base(F) * P["boss_dmg_mult"], interval=rb_["interval"],
+                speed=rb_["speed"] * espeed, stop=rb_["stop"], resist=rb_["resist"], base_resist=rb_["resist"],
+                coin=0, dist=P["spawn_distance_px"], spawn=0.0, ranged=False)
+    kit = reg_d["boss_kit"]
+    # Yenilenme Mark ya da Poison altinda durur: sim'de Mark/Poison surekli kabul edilir (LajiMon / EajiMon sahnede)
+    poisoned = run.base["earth"] > 0 or run.evo_stars["earth"] > 0 or any(
+        f["stars"] > 0 and "earth" in key for key, f in run.fusions.items())
+    regen = BOSS_ABILITIES["regen"]["regen_pct"] * bhp if ("regen" in kit and pw["mark"] <= 0 and not poisoned) else 0.0
+    res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen, time_cap=240,
+                           kit=kit)
+    return res, t, [e for e in killed if not e.get("add")], pw
+
+
 def do_run(profile, rng, start_floor=None, verbose=False):
-    """Tek bir run'i bastan sona oynatir (Prolog, Momentum Climb: Blitz / Cruise / yeni katlar, Boss, olum/kapi)."""
+    """Tek bir run'i bastan sona oynatir (Momentum Climb: Blitz / Cruise / yeni katlar, Boss, olum / Stamina bitimi / kapi).
+    Ilk run da normal bir run'dir (Root yokken yalnizca Mouse); Stamina bitince biter."""
     global ENDLESS_SHIFT
-    if profile.runs == 0 and profile.lv("awakening") == 0:
-        run = RunState(1)
-        run.time = P["prologue_seconds"]
-        run.kills = P["prologue_kills"]
-        run.moncoin = P["prologue_kills"] * moncoin_base(1)
-        run.nc_earned = P["prologue_kills"] * nodecoin_base(1)
-        run.death_floor = 1
-        run.death_reason = "prologue"
-        return finish_run(profile, run, verbose)
     ENDLESS_SHIFT = P["endless_asc_floors"] * profile.asc
     # Momentum Climb: Revive her zaman F1'den, 0 Majimon ve 0 MonCoin ile (GDD §2.4)
     S = start_floor or 1
@@ -926,7 +1018,22 @@ def do_run(profile, rng, start_floor=None, verbose=False):
     st = build_stats(profile, run)
     pw = compute_power(profile, run, st, S)
     run.hero_hp = pw["max_hp"]
+    smax = pw["max_stamina"]
+    dmult = pw["drain_mult"]
+    run.stamina = smax
+    run.stamina_max = smax
     overflow = "rb_node_overflow" in profile.rb
+
+    def drain(seconds, floor):
+        """Stamina harcar; bittiyse True."""
+        run.stamina -= seconds * stamina_drain(floor) * dmult
+        return run.stamina <= 1e-9
+
+    def exhausted(floor):
+        run.death_floor = floor
+        run.death_reason = "exhausted"
+        return finish_run(profile, run, verbose)
+
     F = S
     max_floor = profile.max_floor()
     if B < S:
@@ -991,12 +1098,15 @@ def do_run(profile, rng, start_floor=None, verbose=False):
                     fresh = make_wave(F, w, density, espeed, pw["execute"])
                     for j, e in enumerate(rest):
                         e.update(dist=P["spawn_distance_px"], spawn=j * P["slot_stagger_s"], speed=fresh[min(j, len(fresh) - 1)]["speed"])
-                    res2, t2, k2 = fight(rest, pw, run, profile, st, F)
+                    cap = run.stamina / (stamina_drain(F) * dmult)
+                    res2, t2, k2 = fight(rest, pw, run, profile, st, F, time_cap=min(180.0, cap))
                     run.time += t2 + gap
                     for e in k2:
                         run.moncoin += moncoin_base(F) * e["coin"] * mc_mult
                         run.nc_earned += nodecoin_base(F, overflow) * e["coin"] * nc_mult
                         run.kills += 1
+                    if (res2 == "stall" and cap < 180.0) or (res2 == "win" and drain(t2 + gap, F)):
+                        return exhausted(F)
                     if res2 != "win":
                         run.death_floor = F
                         run.death_reason = res2
@@ -1012,12 +1122,17 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             for w in range(n_waves):
                 pw = compute_power(profile, run, st, F)
                 enemies = make_wave(F, w, density, espeed, pw["execute"])
-                res, t, killed = fight(enemies, pw, run, profile, st, F)
+                cap = run.stamina / (stamina_drain(F) * dmult)
+                res, t, killed = fight(enemies, pw, run, profile, st, F, time_cap=min(180.0, cap))
                 run.time += t + gap
+                if F > B:
+                    run.new_time += t + gap
                 for e in killed:
                     run.moncoin += moncoin_base(F) * e["coin"] * mc_mult * cscale
                     run.nc_earned += nodecoin_base(F, overflow) * e["coin"] * nc_mult * cscale
                     run.kills += 1
+                if (res == "stall" and cap < 180.0) or (res == "win" and drain(t + gap, F)):
+                    return exhausted(F)
                 if res != "win":
                     run.death_floor = F
                     run.death_reason = res
@@ -1030,27 +1145,15 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.moncoin += moncoin_base(F) * bc * mc_mult
             run.nc_earned += nodecoin_base(F, overflow) * bc * nc_mult
             run.bosses_passed += 1
+            run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
             run.hero_hp = max(run.hero_hp, compute_power(profile, run, st, F)["max_hp"] * P["boss_kill_heal_pct"])
             run.asc_charges += asc_charge(F, run.record_at_start)
             st = build_stats(profile, run)
             spend(profile, run, st, F)
         elif is_boss_floor(F):
-            pw = compute_power(profile, run, st, F, vs_boss=True)
-            reg_d = REGIONS[region_index(F) - 1]
-            bhp = boss_hp(F)
-            rb_ = ENEMY_ROLES["boss"]
-            boss = dict(role="boss", hp=bhp, max_hp=bhp, dmg=dmg_base(F) * P["boss_dmg_mult"], interval=rb_["interval"],
-                        speed=rb_["speed"] * espeed, stop=rb_["stop"], resist=rb_["resist"], base_resist=rb_["resist"],
-                        coin=0, dist=P["spawn_distance_px"], spawn=0.0, ranged=False)
-            kit = reg_d["boss_kit"]
-            # Yenilenme Mark ya da Poison altinda durur: sim'de Mark/Poison surekli kabul edilir (LajiMon / EajiMon sahnede)
-            poisoned = run.base["earth"] > 0 or run.evo_stars["earth"] > 0 or any(
-                f["stars"] > 0 and "earth" in key for key, f in run.fusions.items())
-            regen = BOSS_ABILITIES["regen"]["regen_pct"] * bhp if ("regen" in kit and pw["mark"] <= 0 and not poisoned) else 0.0
-            res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen, time_cap=240,
-                                   kit=kit)
-            killed = [e for e in killed if not e.get("add")]
+            res, t, killed, pw = boss_fight(profile, run, st, F, espeed)
             run.time += t
+            profile.boss_fights.append((profile.rebirths, F, res, round(t, 1), round(max(0.0, run.hero_hp) / pw["max_hp"], 2)))
             if res != "win":
                 run.death_floor = F
                 run.death_reason = "boss_" + res
@@ -1060,10 +1163,15 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.nc_earned += nodecoin_base(F, overflow) * bc * nc_mult
             run.kills += 1
             run.bosses_killed.append(F)
+            run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
             run.hero_hp = max(run.hero_hp, compute_power(profile, run, st, F)["max_hp"] * P["boss_kill_heal_pct"])
             # MC: dongudeki ilk kesim
             if F not in profile.boss_killed_cycle:
                 profile.boss_killed_cycle.add(F)
+                # yeni Rekor Boss: Max Stamina basamagi artabilir; Stamina yeni tavana dolar
+                smax = compute_power(profile, run, st, F)["max_stamina"]
+                run.stamina_max = smax
+                run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
                 mcg = boss_mutatecoin(profile)
                 profile.mc += mcg
                 run.mc_earned += mcg
@@ -1085,6 +1193,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             # Rebirth kapisi
             if F == P["act2_last_floor"] and not profile.crown:
                 profile.crown = True
+                profile.asc += int(P["crown_ascension"])
                 run.death_floor = F
                 run.death_reason = "crown"
                 return finish_run(profile, run, verbose)
@@ -1095,8 +1204,14 @@ def do_run(profile, rng, start_floor=None, verbose=False):
         # Kart Kilometre Tasi: her card_every_floors kat temizlenince 1 kart hakki birikir (Boss'tan bagimsiz)
         if F % P["card_every_floors"] == 0:
             run.pending_cards += 1
-        run.time += (P["blitz_floor_transition_s"] if in_blitz else
-                     P["cruise_floor_transition_s"] if F <= B else P["floor_transition_s"])
+        trans = (P["blitz_floor_transition_s"] if in_blitz else
+                 P["cruise_floor_transition_s"] if F <= B else P["floor_transition_s"])
+        run.time += trans
+        if not in_blitz:
+            if F > B:
+                run.new_time += trans
+            if F < max_floor and drain(trans, F):
+                return exhausted(F)
         F += 1
         run.max_floor_reached = F
         if run.reclimb_time is None and F > B:
@@ -1110,21 +1225,31 @@ def do_run(profile, rng, start_floor=None, verbose=False):
 def finish_run(profile, run, verbose, rebirth=False):
     """Run sonu: NC/Ascension/rekor guncellemesi ve istatistikler."""
     run.cards_unpicked = run.pending_cards
+    if profile.runs == 0:
+        # ilk run en az Root fiyati kadar NodeCoin verir (oyuncu hic vurmasa da Node ekraninda Root alinabilir)
+        run.nc_earned = max(run.nc_earned, float(NODE_BY_ID["awakening"]["costs"][0]))
     profile.nc += run.nc_earned
     if profile.crown and run.death_reason != "crown":
         profile.asc += run.asc_charges
         profile.endless_record = max(profile.endless_record, run.death_floor or 0)
     profile.cycle_best = max(profile.cycle_best, run.death_floor or 0)
-    profile.time += run.time + OVERHEAD_PER_RUN_S
     profile.runs += 1
+    profile.last_reason = run.death_reason
+    open_levels = sum(n["max_lv"] - profile.lv(n["id"]) for n in NODES if n["currency"] == "nc")
     bought = buy_nodes(profile)
+    profile.time += run.time + min(OVERHEAD_MAX_S, OVERHEAD_BASE_S + OVERHEAD_PER_NODE_S * bought)
     profile.nodes_bought_per_run.append(bought)
+    marks = [(0.0, run.start_floor)] + run.buy_log + [(run.time, run.death_floor or run.start_floor)]
+    gaps = [(marks[i + 1][0] - marks[i][0], marks[i][1]) for i in range(len(marks) - 1)]
+    idle_max, idle_floor = max(gaps)
     profile.log.append(dict(run=profile.runs, rb=profile.rebirths, start=run.start_floor, end=run.death_floor,
                             reason=run.death_reason, t=round(run.time, 1), nc=run.nc_earned, nodes=bought,
                             total_h=round(profile.time / 3600, 3), cards=sum(run.cards.values()), kills=run.kills,
                             record_boss=run.record_boss, blitz_floors=run.blitz_floors,
                             blitz_s=round(sum(run.blitz_times), 1), blitz_off=run.blitz_off,
-                            bosses_passed=run.bosses_passed,
+                            bosses_passed=run.bosses_passed, new_s=round(run.new_time, 1), smax=run.stamina_max,
+                            open_levels=open_levels, buys=run.buys, idle_max=round(idle_max, 1), idle_floor=idle_floor,
+                            idle_gaps=[(round(g, 1), f) for g, f in gaps if g >= 90.0], moncoin_left=run.moncoin,
                             reclimb_s=None if run.reclimb_time is None else round(run.reclimb_time, 1)))
     if verbose:
         print(profile.log[-1])
@@ -1136,6 +1261,7 @@ def finish_run(profile, run, verbose, rebirth=False):
 # ===========================================================================
 # 9) NODE / MC / RC SATIN ALMA POLITIKASI
 # ===========================================================================
+STAMINA_W_WHEN_KILLED = 0.25
 MC_PRIORITY = ["unlock_fire", "unlock_light", "evolve_fire", "unlock_death", "evolve_light", "unlock_air",
                "evolve_death", "evolve_air", "novaji_evolve", "unlock_water", "unlock_earth", "unlock_void",
                "unlock_life", "evolve_water", "evolve_earth", "evolve_void", "evolve_life"]
@@ -1156,14 +1282,71 @@ def node_available(profile, n):
     return True
 
 
-def buy_nodes(profile):
-    """Sim oyuncusunun Node alim politikasi (once MC, sonra NC)."""
+# Oyuncu tipleri (playtest.py): Node ekraninda NodeCoin / MutateCoin'i nasil harcadiklari.
+#   planned     : fiyat / deger sirasi (sim'in varsayilan, "mantikli" oyuncusu)
+#   cheapest    : hep en ucuz seviye (degere bakmaz)
+#   random      : alabildiklerinden rastgele; MutateCoin'i de rastgele harcar
+#   priciest    : alabildiginin en pahalisi ("pahali olan iyidir")
+#   attack_first: once Attack + NajiMon dallari; artan NodeCoin ile diger dallarin en ucuzu (tek dala yuklenen oyuncu)
+#   health_first: once Health dali; artan NodeCoin ile diger dallarin en ucuzu
+#   no_stamina  : planli, ama Stamina gövdesine hic dokunmaz
+#   no_build    : planli, ama MutateCoin harcamaz (element sinifi / Evolve acmaz)
+NODE_POLICIES = ("planned", "cheapest", "random", "priciest", "attack_first", "health_first", "no_stamina", "no_build")
+POLICY_BRANCHES = {"attack_first": ("attack", "naji"), "health_first": ("health",)}
+
+
+def nc_candidates(profile):
+    """Alinabilir NodeCoin seviyeleri: (fiyat, node) listesi."""
+    out = []
+    for n in NODES:
+        if n["currency"] != "nc" or not node_available(profile, n):
+            continue
+        out.append((node_level_cost(n, profile.lv(n["id"]) + 1), n))
+    return out
+
+
+def pick_node(profile, cands):
+    """Politikaya gore siradaki NodeCoin seviyesini secer; (fiyat, node) ya da None (alim yok)."""
+    pol = profile.policy
+    if not cands:
+        return None
+    if pol in ("planned", "no_stamina", "no_build"):
+        best = None
+        for c, n in cands:
+            if pol == "no_stamina" and n["branch"] == "stamina":
+                continue
+            w = n["sim_w"]
+            if n["branch"] == "stamina" and profile.last_reason not in (None, "exhausted"):
+                w = STAMINA_W_WHEN_KILLED     # can bitip olen oyuncu once guc/can Node'larina bakar
+            if best is None or c / w < best[0]:
+                best = (c / w, c, n)
+        if best is None or best[1] > profile.nc:
+            return None
+        return best[1], best[2]
+    if pol in POLICY_BRANCHES:
+        pref = [x for x in cands if (x[1]["branch"] in POLICY_BRANCHES[pol] or x[1]["id"] == "awakening") and x[0] <= profile.nc]
+        cands = pref or cands
+        pol = "cheapest"
+    afford = [x for x in cands if x[0] <= profile.nc]
+    if not afford:
+        return None
+    if pol == "cheapest":
+        return min(afford, key=lambda x: x[0])
+    if pol == "priciest":
+        return max(afford, key=lambda x: x[0])
+    return profile.policy_rng.choice(afford)     # random
+
+
+def buy_mc_nodes(profile):
+    """MutateCoin Node'lari: oncelik sirasiyla, ust Node'u alinmis olanlar. Alinan sayiyi dondurur."""
     bought = 0
-    # MC
-    changed = True
+    changed = profile.policy != "no_build"
     while changed and profile.mc > 0:
         changed = False
-        for nid in MC_PRIORITY:
+        order = list(MC_PRIORITY)
+        if profile.policy == "random":
+            profile.policy_rng.shuffle(order)
+        for nid in order:
             n = NODE_BY_ID[nid]
             if node_available(profile, n) and profile.mc >= 1:
                 profile.mc -= 1
@@ -1171,23 +1354,24 @@ def buy_nodes(profile):
                 bought += 1
                 changed = True
                 break
-    # NC
+    return bought
+
+
+def buy_nodes(profile):
+    """Sim oyuncusunun Node alim politikasi; politika profile.policy (NODE_POLICIES).
+    MC ve NC alimlari ayni oturumda donusumlu yapilir: NC ile alinan bir ust Node, bekleyen MC'yi hemen harcanabilir kilar."""
+    bought = buy_mc_nodes(profile)
     guard = 0
     while guard < 500:
         guard += 1
-        best = None
-        for n in NODES:
-            if n["currency"] != "nc" or not node_available(profile, n):
-                continue
-            c = node_level_cost(n, profile.lv(n["id"]) + 1)
-            score = c / n["sim_w"]
-            if best is None or score < best[0]:
-                best = (score, c, n)
-        if best is None or best[1] > profile.nc:
+        best = pick_node(profile, nc_candidates(profile))
+        if best is None:
             break
-        profile.nc -= best[1]
-        profile.nodes[best[2]["id"]] = profile.lv(best[2]["id"]) + 1
+        profile.nc -= best[0]
+        profile.nodes[best[1]["id"]] = profile.lv(best[1]["id"]) + 1
         bought += 1
+        if profile.mc > 0:
+            bought += buy_mc_nodes(profile)
     # RC
     for rid in RC_PRIORITY:
         if rid in profile.rb:
@@ -1237,17 +1421,21 @@ def do_rebirth(profile):
 # 10) TAM OYUN SIMULASYONU
 # ===========================================================================
 
-def simulate(seed=1, max_hours=40.0, stop_after_crown=True, verbose=False):
-    """Tek tohumla tam oyun simulasyonu (Crown'a ya da sure sinirina kadar)."""
+def simulate(seed=1, max_hours=40.0, stop_after_crown=True, verbose=False, policy="planned", max_runs=None):
+    """Tek tohumla tam oyun simulasyonu (Crown'a, sure sinirina ya da run sinirina kadar); policy: NODE_POLICIES."""
     rng = random.Random(seed)
     random.seed(seed)
     prof = Profile()
+    prof.policy = policy
+    prof.policy_rng = random.Random(seed * 7919 + 13)
     milestones = {}
     while prof.time < max_hours * 3600:
         run = do_run(prof, rng, verbose=verbose)
         for f in run.bosses_killed:
             key = (prof.rebirths if run.death_reason != "gate" else prof.rebirths - 1, f)
         if prof.crown and stop_after_crown:
+            break
+        if max_runs and prof.runs >= max_runs:
             break
     return prof
 

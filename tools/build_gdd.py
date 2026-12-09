@@ -88,7 +88,7 @@ ROLE_TR = {k: v["name_tr"] for k, v in C.ENEMY_ROLES.items()}
 ROLE_SHORT = {"front": "Ön", "tank": "Tank", "back": "Arka", "swarm": "Sürü", "boss": "Boss"}
 EL_TR = {"normal": "Normal", "neutral": "Nötr", "fire": "Fire", "water": "Water", "earth": "Earth", "air": "Air",
          "light": "Light", "void": "Void", "life": "Life", "death": "Death"}
-BRANCH_TR = {"root": "Root", "naji": "NajiMon", "health": "Health", "attack": "Attack", "utility": "Utility", "chance": "Chance"}
+BRANCH_TR = {"root": "Root", "naji": "NajiMon", "stamina": "Stamina", "health": "Health", "attack": "Attack", "utility": "Utility", "chance": "Chance"}
 RARITY_TR = {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "mythic": "Mythic"}
 agg = SIM["aggregate"]
 END = SIM["endless_probe"]
@@ -142,6 +142,8 @@ X = {
                              sorted(C.ROLE_UNLOCK_FLOOR.items(), key=lambda kv: kv[1])),
     "boss_interval": pval(C.ENEMY_ROLES["boss"]["interval"]),
     "boss_resist": pval(C.ENEMY_ROLES["boss"]["resist"]),
+    "boss_speed": pval(C.ENEMY_ROLES["boss"]["speed"]),
+    "boss_stop": pval(C.ENEMY_ROLES["boss"]["stop"]),
     "second_wind_pct": pct(P["second_wind_hp"]),
     "node_anchors": ", ".join("F%d → 10^%.2f" % (a, b) for a, b in P["node_cost_anchors"]),
     "rc_tree_cost": str(sum(r["cost"] for r in C.REBIRTH_NODES if r["path"] != "hidden")),
@@ -151,6 +153,29 @@ X = {
     "regen_cap_endless_pct": pct(P["regen_cap_endless"]),
     "double_card_pct": pct(P["double_card_chance"]),
     "region_adv_pct": pct(P["region_advantage_bonus"]),
+    "region_adv_step_pct": pct(P["region_advantage_step"]),
+    "idle_max_s": num(agg["idle_max_s"]["max"]),
+    "idle_target_s": num(SIM["targets"]["idle_seconds_max"]),
+    "run_max_min": num(agg["run_len_min_max"]["max"]),
+    "endless_run_max_min": num(END["run_minutes_max"]),
+    "endless_first_run_min": num(END["all_runs"][0]["minutes"]),
+    "playtest_seeds": str(SIM["playtest"][0]["seeds"]),
+    "playtest_hours": "40",
+    "first_run_s": num(agg["first_run_s"]["mean"]),
+    "first_boss_min": num(agg["first_boss_min"]["mean"]),
+    "first_boss_run": num(agg["first_boss_run"]["mean"]),
+    "act1_runs": num(agg["act1_runs"]["mean"]),
+    "act1_boss_runs": num(agg["act1_normal_boss_runs_mean"]["mean"]),
+    "act1_run_len": num(agg["act1_run_len_min_median"]["mean"]),
+    "exhausted_pct": num(agg["exhausted_pct"]["mean"]),
+    "stamina_min_mult_pct": pct(P["stamina_drain_min_mult"]),
+    "stamina_refill_pct": pct(P["boss_kill_stamina_pct"]),
+    "node_count": str(len(C.NODES)),
+    "tf_auto_strike": str(C.NODE_BY_ID["auto_strike"]["level_tf"][0]),
+    "tf_auto_upgrade": str(C.NODE_BY_ID["auto_upgrade"]["level_tf"][0]),
+    "tf_auto_pick": str(C.NODE_BY_ID["auto_pick_cards"]["level_tf"][0]),
+    "f1_enemy_hp": num(sim.enemy_hp(1, 1.0)),
+    "f1_enemy_dmg": num(sim.dmg_base(1)),
     "fusion_reserve_max_pct": pct(P["fusion_reserve_max"]),
     "en_glyphs": " ".join(C.EN_ALLOWED_NON_ASCII),
     "ui_count": str(len(C.UI_STRINGS)),
@@ -199,6 +224,50 @@ def T_climb_zones():
         rows.append([str(lv), src, str(n), "F1 – F%d" % max(0, 50 - n), "F1 – F%d" % max(0, 150 - n)])
     return md_table(["Blitz seviyesi", "Kaynak", "Cruise uzunluğu (kat)", "Blitz bölgesi (Rekor Boss F50)",
                      "Blitz bölgesi (Rekor Boss F150)"], rows)
+
+
+def T_stamina():
+    rows = []
+    for g in range(1, 21):
+        F = (g - 1) * 10 + 1
+        rows.append([g, "F%d–F%d" % (F, F + 9), C.REGIONS[g - 1]["name"], num(sim.stamina_drain(F)), pct(sim.region_advantage(F))])
+    return md_table(["Bölge", "Katlar", "Ad", "Tüketim (Stamina/sn)", "Element avantajı"], rows)
+
+
+POLICY_TR = {
+    "planned": ("Planlı", "fiyat / değer sırasıyla alır (sim oyuncusu)"),
+    "cheapest": ("En ucuzu alan", "her zaman en ucuz seviyeyi alır"),
+    "random": ("Rastgele", "alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar"),
+    "priciest": ("En pahalıyı alan", "alabildiğinin en pahalısını alır"),
+    "attack_first": ("Saldırıya yüklenen", "önce Attack + NajiMon dalları, artanla diğerleri"),
+    "health_first": ("Cana yüklenen", "önce Health dalı, artanla diğerleri"),
+    "no_stamina": ("Stamina almayan", "Stamina gövdesine hiç dokunmaz"),
+    "no_build": ("Build yapmayan", "MutateCoin harcamaz: element sınıfı ve Evolve açmaz"),
+}
+
+
+def T_playtest():
+    rows = []
+    for r in SIM["playtest"]:
+        name, how = POLICY_TR[r["policy"]]
+        done = r["crown_n"] == r["seeds"]
+        rows.append([name, how,
+                     "—" if r["boss10_min"] is None else num(r["boss10_min"]) + " dk",
+                     "—" if r["act1_h"] is None else "%s sa, %s run" % (num(r["act1_h"]), num(r["act1_runs"])),
+                     num(r["crown_h"]) + " sa" if done else "ulaşamadı (R%d F%d)" % (r["end_rb"], r["end_floor"]),
+                     "%d run / %s sa (R%d F%d)" % (r["stuck_runs"], num(r["stuck_h"]), r["stuck_rb"], r["stuck_floor"]),
+                     num(r["zero_node_pct"]) + " %"])
+    return md_table(["Oyuncu tipi", "Node alışkanlığı", "İlk Boss", "Act 1", "Crown (F200)", "En uzun tıkanma", "Node'suz run"], rows)
+
+
+def T_stamina_steps():
+    rows = []
+    every = P["boss_every"]
+    for st in range(0, int(P["stamina_step_max"]) + 1):
+        B = P["stamina_step_from_boss"] + (st - 1) * every
+        lab = "F%d ve altı" % B if st == 0 else ("F%d ve üstü (Endless dahil)" % B if st == P["stamina_step_max"] else "F%d" % B)
+        rows.append([lab, st, num(sim.max_stamina(0.0, 1.0, st))])
+    return md_table(["Rekor Boss", "Basamak", "Node'suz Max Stamina"], rows)
 
 
 def T_enemy_roles():
@@ -315,13 +384,13 @@ def T_upgrade_curve():
 def T_unit_cost():
     rows = []
     for k in (0, 1, 5, 9, 10, 15, 20, 25, 30, 40, 50):
-        rows.append([k, num(sim.unit_cost(k)), num(sum(sim.unit_cost(j) for j in range(k + 1)))])
-    return md_table(["k (alınmış birim)", "UnitCost(k)", "0..k toplamı"], rows)
+        rows.append([k, num(sim.unit_price(k)), num(sum(sim.unit_price(j) for j in range(k + 1)))])
+    return md_table(["k (alınmış birim)", "Birim fiyatı", "0..k toplamı"], rows)
 
 
 def T_node_summary():
     rows = []
-    for b in ("root", "naji", "health", "attack", "utility", "chance"):
+    for b in ("root", "naji", "stamina", "health", "attack", "utility", "chance"):
         ns = [n for n in C.NODES if n["branch"] == b]
         mc = [n for n in ns if n["currency"] == "mc"]
         nc = [n for n in ns if n["currency"] == "nc"]
@@ -451,11 +520,27 @@ def T_sim_summary():
          ok(t["act1_hours"][0] <= agg["act1_h"]["mean"] <= t["act1_hours"][1])],
         ["F200 (Crown) süresi", "%s–%s sa" % tuple(t["f200_hours"]), mm("f200_h") + " sa",
          ok(t["f200_hours"][0] <= agg["f200_h"]["mean"] <= t["f200_hours"][1])],
-        ["Node alamadan biten ölüm", "≤ %10", mm("zero_node_pct") + " %", ok(agg["zero_node_pct"]["max"] <= 10)],
-        ["Normal Boss başına run (ort.)", "1–3", mm("normal_boss_runs_mean"), ok(agg["normal_boss_runs_mean"]["max"] <= 3)],
-        ["Normal Boss başına run (en kötü)", "≤ 3", mm("normal_boss_runs_max"), ok(agg["normal_boss_runs_max"]["max"] <= 3)],
-        ["3 run'ı aşan normal Boss sayısı", "0", mm("normal_boss_over3"), ok(agg["normal_boss_over3"]["max"] == 0)],
-        ["Milestone Boss başına run", "1–5", mm("milestone_runs"), ok(agg["milestone_runs"]["max"] <= 5)],
+        ["İlk run süresi", "%s–%s sn" % tuple(t["first_run_seconds"]), mm("first_run_s") + " sn",
+         ok(t["first_run_seconds"][0] <= agg["first_run_s"]["mean"] <= t["first_run_seconds"][1])],
+        ["İlk Boss (F10) kesimi", "%s–%s dk" % tuple(t["first_boss_minutes"]),
+         "%s dk, %s. run" % (mm("first_boss_min"), num(agg["first_boss_run"]["mean"])),
+         ok(t["first_boss_minutes"][0] <= agg["first_boss_min"]["mean"] <= t["first_boss_minutes"][1])],
+        ["Node alamadan biten run (alınacak Node varken)", "≤ %10", mm("zero_node_pct") + " %", ok(agg["zero_node_pct"]["max"] <= 10)],
+        ["Normal Boss başına run, Act 1 (ort.)", "—", mm("act1_normal_boss_runs_mean"), "bilgi"],
+        ["Normal Boss başına run, tüm oyun (ort.)", "—", mm("normal_boss_runs_mean"), "bilgi"],
+        ["Normal Boss başına run (en kötü)", "≤ %d" % t["runs_per_normal_boss"][1], mm("normal_boss_runs_max"),
+         ok(agg["normal_boss_runs_max"]["max"] <= t["runs_per_normal_boss"][1])],
+        ["Milestone Boss başına run", "≤ %d" % t["runs_per_milestone_boss"][1], mm("milestone_runs"),
+         ok(agg["milestone_runs"]["max"] <= t["runs_per_milestone_boss"][1])],
+        ["Rekor Boss'a yeniden tırmanış (medyan)", "≤ %s dk" % num(t["reclimb_minutes"][1]), mm("reclimb_min_median") + " dk",
+         ok(agg["reclimb_min_median"]["max"] <= t["reclimb_minutes"][1])],
+        ["Run içinde en uzun alımsız süre", "≤ %s sn" % num(t["idle_seconds_max"]), mm("idle_max_s") + " sn",
+         ok(agg["idle_max_s"]["max"] <= t["idle_seconds_max"] and END["idle_max_s"] <= t["idle_seconds_max"])],
+        ["En uzun run (Act 1–2 / Endless)", "≤ %s dk" % num(t["run_minutes_max"]),
+         "%s dk / %s dk" % (num(agg["run_len_min_max"]["max"]), num(END["run_minutes_max"])),
+         ok(agg["run_len_min_max"]["max"] <= t["run_minutes_max"] and END["run_minutes_max"] <= t["run_minutes_max"])],
+        ["Stamina bitince sona eren run", "—", mm("exhausted_pct") + " %", "bilgi"],
+        ["Act 1 run sayısı", "—", mm("act1_runs"), "bilgi"],
         ["Endless: Crown → F999 Final Boss", "%s–%s sa" % tuple(t["endless_hours"]),
          "%s sa, %d run, Final Boss: %s" % (num(END["hours_to_best"]), END["runs"], "kesildi" if END.get("final_boss_killed") else "—"),
          ok(t["endless_hours"][0] <= END["hours_to_best"] <= t["endless_hours"][1] and END.get("final_boss_killed"))],
@@ -481,7 +566,7 @@ def T_boss_runs():
         rows.append(["R%d" % rb, "F%d" % f, kind, num(statistics.mean(runs)), max(runs),
                      num(statistics.mean(x["hours"] for x in v))])
     return md_table(["Döngü", "Boss", "Tür", "Run (ort.)", "Run (en kötü)", "İlk kesim (sa, ort.)"], rows) + \
-        "\n\nAct 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; hepsi 1–3 run'dır ve kabul ölçütüne dahildir."
+        "\n\nAct 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; kabul ölçütüne dahildir."
 
 
 def T_endless_progress():
@@ -553,6 +638,7 @@ TABLES = {
     "rebirth_gates": T_rebirth_gates, "rebirth_nodes": T_rebirth_nodes, "rarity": T_rarity, "cards": T_cards,
     "regions": T_regions, "sim_summary": T_sim_summary, "boss_runs": T_boss_runs, "cycles": T_cycles,
     "endless_progress": T_endless_progress,
+    "stamina": T_stamina, "stamina_steps": T_stamina_steps, "playtest": T_playtest,
     "glossary": T_glossary, "ui_strings": T_ui_strings, "story_strings": T_story_strings, "achievements": T_achievements,
     "strings_nodes": T_strings_nodes, "strings_rb": T_strings_rb, "strings_cards": T_strings_cards, "strings_misc": T_strings_misc,
 }

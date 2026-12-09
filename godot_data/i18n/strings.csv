@@ -28,6 +28,11 @@ ui.hud.floor,Floor {floor}
 ui.hud.wave,Wave {wave}/{waves}
 ui.hud.hp,HP {hp}/{max_hp}
 ui.hud.regen,+{value}/s
+ui.hud.stamina,Stamina {stamina}/{max_stamina}
+ui.hud.stamina_drain,-{value}/s
+ui.hud.stamina_free,No Stamina cost
+ui.hud.stamina_low,Stamina is running out!
+ui.hud.stamina_refill,Stamina restored!
 ui.hud.armor,Armor {value}%
 ui.hud.wave_rage,WAVE RAGE
 ui.hud.boss_rage,BOSS RAGE
@@ -49,7 +54,8 @@ ui.buy.cost,Cost: {cost}
 ui.buy.level,Lv {level}
 ui.buy.detail_dmg,Lv {level} · dmg ×{mult}
 ui.buy.detail_hp,Lv {level} · HP ×{mult}
-ui.buy.capped,Max Level
+ui.buy.overcap,Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes raise the cap.
+ui.buy.detail_cap,{detail} · cap {cap}
 ui.majimon.owned,Owned: {count}
 ui.majimon.evolve,Evolve
 ui.majimon.evolve_ready,Evolve ready!
@@ -129,6 +135,9 @@ ui.summary.time,Run Time
 ui.summary.cause,Cause: {cause}
 ui.summary.cause_death,The Hero fell
 ui.summary.cause_retreat,Retreated
+ui.summary.cause_exhausted,Out of Stamina
+ui.summary.tip_exhausted,"Endurance Nodes give you more Stamina, so every run lasts longer."
+ui.summary.tip_death,Vitality and Attack Nodes keep the Hero standing deeper into the Realm.
 ui.summary.cards_unpicked,Cards left unpicked: {count}
 ui.summary.affordable,You can afford {count} new Nodes.
 ui.summary.upgrade,Upgrade
@@ -160,6 +169,7 @@ ui.nodes.branch.health,Health branch
 ui.nodes.branch.attack,Attack branch
 ui.nodes.branch.utility,Utility branch
 ui.nodes.branch.chance,Chance branch
+ui.nodes.branch.stamina,Stamina branch
 ui.climb.blitz,BLITZ
 ui.climb.cruise,CRUISE
 ui.climb.frontier,New Ground
@@ -247,6 +257,8 @@ ui.key.revive,Revive
 ui.key.select_card,Select Card
 ui.key.settings,Settings
 ui.hint.click,Click monsters to attack!
+ui.hint.stamina,Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.
+ui.hint.stamina_region,A new region drains Stamina faster. Endurance Nodes take you deeper.
 ui.hint.awakening,Spend NodeCoin to awaken your first MajiMon.
 ui.hint.buy_majimon,Buy NajiMon. They fight at your side.
 ui.hint.upgrades,Upgrades make you stronger for this run.
@@ -264,7 +276,7 @@ ui.common.saving,Saving...
 story.prologue.title,Realm Collapse
 story.prologue.proclamation,The monsters can no longer be controlled. The Capital cannot protect the outer settlements. Everyone must now take responsibility for their own fate.
 story.prologue.wake,You wake in Hearthwood Square. A small light hovers at your side: LunaMon.
-story.prologue.awakening,LunaMon points to the glowing Node. Awaken your first MajiMon.
+story.prologue.stand,Monsters flood the square. Strike them down while your Stamina lasts. Every fall makes you stronger.
 story.region.enter,{region}
 story.act1_end.title,Hearthwood Stands
 story.act1_end.line1,"The village is saved, but smoke rises on every horizon."
@@ -301,15 +313,41 @@ role.back.name,Backline
 role.swarm.name,Swarm (group of 3)
 role.boss.name,Region Boss
 node.awakening.name,MajiMon Awakening
-node.awakening.desc,Unlocks NajiMon; reveals the 4 main branches.
+node.awakening.desc,Unlocks NajiMon; reveals the branches of the tree.
 node.naji_mastery_1.name,NajiMon Mastery I
 node.naji_mastery_1.desc,"NajiMon/NovajiMon damage +20%, attack speed +5% per level."
 node.naji_mastery_2.name,NajiMon Mastery II
 node.naji_mastery_2.desc,"NajiMon/NovajiMon damage +40%, attack speed +8% per level."
 node.novaji_evolve.name,NovajiMon Evolve
 node.novaji_evolve.desc,Unlocks NajiMon → NovajiMon evolution.
+node.endurance_1.name,Endurance I
+node.endurance_1.desc,Max Stamina +8 per level.
+node.endurance_2.name,Endurance II
+node.endurance_2.desc,Max Stamina +36 per level.
+node.endurance_3.name,Endurance III
+node.endurance_3.desc,Max Stamina +80% per level.
+node.endurance_4.name,Endurance IV
+node.endurance_4.desc,Max Stamina +40% per level.
+node.endurance_5.name,Endurance V
+node.endurance_5.desc,Max Stamina +40% per level.
+node.endurance_6.name,Endurance VI
+node.endurance_6.desc,Max Stamina +40% per level.
+node.endurance_7.name,Endurance VII
+node.endurance_7.desc,Max Stamina +40% per level.
+node.endurance_8.name,Endurance VIII
+node.endurance_8.desc,Max Stamina +40% per level.
+node.endurance_9.name,Endurance IX
+node.endurance_9.desc,Max Stamina +40% per level.
+node.endurance_10.name,Endurance X
+node.endurance_10.desc,Max Stamina +40% per level.
+node.endurance_11.name,Endurance XI
+node.endurance_11.desc,Max Stamina +40% per level.
+node.steady_pace.name,Steady Pace
+node.steady_pace.desc,Stamina drain -4% per level.
+node.deep_breath.name,Deep Breath
+node.deep_breath.desc,Stamina drain -5% per level.
 node.vitality_1.name,Vitality I
-node.vitality_1.desc,Hero Max HP +20% per level.
+node.vitality_1.desc,Hero Max HP +5 per level.
 node.regen_1.name,Regeneration I
 node.regen_1.desc,Regenerate 0.4% Max HP/s per level (cap 10%/s).
 node.recruit_1.name,Recruiter I
@@ -341,7 +379,7 @@ node.vitality_4.desc,Hero Max HP +80% per level.
 node.recruit_3.name,Recruiter III
 node.recruit_3.desc,Majimon unit price -5% per level.
 node.sharp_click_1.name,Sharp Click I
-node.sharp_click_1.desc,Mouse Attack damage +25% per level.
+node.sharp_click_1.desc,Mouse Attack damage +1 per level.
 node.auto_strike.name,Auto-Strike
 node.auto_strike.desc,Automatically strikes under the cursor; no clicking needed.
 node.swift_strike_1.name,Swift Strike I
@@ -389,15 +427,15 @@ node.coin_gain_2.desc,MonCoin gain +35% per level.
 node.unlock_earth.name,Unlock: EajiMon
 node.unlock_earth.desc,Unlocks the EajiMon class.
 node.upgrade_cap_1.name,Upgrade Cap I
-node.upgrade_cap_1.desc,Realm Upgrade max level +16 per level (20 → 100).
+node.upgrade_cap_1.desc,Realm Upgrade cap +16 per level (20 → 100). Levels above the cap cost far more.
 node.node_harvester_1.name,Node Harvester I
 node.node_harvester_1.desc,NodeCoin gain +20% per level.
 node.earth_passive.name,EajiMon Passive
 node.earth_passive.desc,Activates the EajiMon Armor passive.
 node.blitz_path_1.name,Blitz Path I
-node.blitz_path_1.desc,"Blitz: floors up to 40 / 30 / 20 below your Record Boss arrive all at once (no Boss, fast transitions)."
+node.blitz_path_1.desc,Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors cost no Stamina).
 node.continuous_wave.name,Continuous Wave
-node.continuous_wave.desc,Wave gap 2.0 s → 0.5 s (toggle in Realm).
+node.continuous_wave.desc,Wave gap 1.0 s → 0.4 s (toggle in Realm).
 node.evolve_earth.name,Evolve: QuajiMon
 node.evolve_earth.desc,Unlocks EajiMon → QuajiMon evolution.
 node.unlock_void.name,Unlock: VajiMon
@@ -415,11 +453,11 @@ node.coin_gain_3.desc,MonCoin gain +60% per level.
 node.evolve_void.name,Evolve: SinjiMon
 node.evolve_void.desc,Unlocks VajiMon → SinjiMon evolution.
 node.blitz_path_2.name,Blitz Path II
-node.blitz_path_2.desc,Blitz reaches 15 / 10 floors below your Record Boss.
+node.blitz_path_2.desc,Blitz reaches 2 floors below your Record Boss.
 node.fusion_synergy.name,Fusion Synergy
 node.fusion_synergy.desc,Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.
 node.upgrade_cap_2.name,Upgrade Cap II
-node.upgrade_cap_2.desc,Realm Upgrade max level +30 per level (100 → 250). In Endless the cap stretches +1 per floor.
+node.upgrade_cap_2.desc,Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.
 node.crit_chance_1.name,Crit Chance I
 node.crit_chance_1.desc,Mouse and all Majimon Crit Chance +2% per level.
 node.crit_power_1.name,Crit Power I
@@ -916,7 +954,7 @@ upgrade.hero_vitality.name,Hero Vitality
 upgrade.class_power.name,{class} Power
 upgrade.passive.name,{class} Passive
 ach.first_steps.name,First Steps
-ach.first_steps.desc,Complete the Prologue.
+ach.first_steps.desc,Finish your first run.
 ach.awakening.name,Awakening
 ach.awakening.desc,Buy MajiMon Awakening.
 ach.first_boss.name,Region Cleared

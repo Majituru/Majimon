@@ -11,25 +11,28 @@
 
 - **Taban eğriler:** `MonCoinBase(F) = {{P:moncoin_base}} × {{P:moncoin_growth}}^(F−1)`, `NodeCoinBase(F) = {{P:nodecoin_base}} × {{P:nodecoin_growth}}^(F−1)` (Node Overflow ile taban {{P:nodecoin_growth_overflow}}).
 - **Rol coin çarpanı:** §3.2 tablosundaki `coin` sütunu (Ön Sıra 1.0, Tank 2.0, Arka Sıra 1.2, Sürü 0.4 × 3 kişi).
-- **Yuvarlama yok:** düşümler float olarak toplanır. Ekranda §14.4 sayı biçimiyle gösterilir. v1'deki INT/ROUND farkı (inceleme s.2) böylece ortadan kalkar.
+- **Tam sayı:** her düşüm Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9); bakiyeler float tutulur ama küçük sayılarda hep tamdır. Ekranda §14.4 sayı biçimiyle gösterilir.
+- **İlk run:** ilk run ne kadar kısa sürerse sürsün Root Node'unun fiyatını (1 NC) garanti eder (§6.2).
 - **Endless:** coin'ler her zaman **gerçek kattan** hesaplanır; Eternal Ascension yalnızca düşman statlarını aşağı çeker (§8).
 
 ### 5.2. Realm Upgrade Menüsü (MonCoin, run içi)
 
 {{T:upgrade_lines}}
 
-- **Fiyat:** `UpgradeCost(satır, L) = taban × {{P:upgrade_cost_growth}}^L`. L = mevcut seviye; ilk alım L=0 fiyatıdır. MonCoin kat başına ×{{P:moncoin_growth}} büyüdüğü için oyuncu kat başına yaklaşık 1 seviye alır.
+- **Fiyat:** `UpgradeCost(satır, L) = round_coin(taban × {{P:upgrade_cost_growth}}^L)` ({{P:coin_round_below}} altında tam sayı, §3.9). L = mevcut seviye; ilk alım L=0 fiyatıdır. MonCoin kat başına ×{{P:moncoin_growth}} büyüdüğü için oyuncu kat başına yaklaşık 1 seviye alır.
 - **Hasar etkisi:** `M(L) = (1 + {{P:upg_dmg_linear}} × L) × {{P:upg_dmg_step}}^(L/10)`. Üs süreklidir; Godot'ta `pow(2.0, L / 10.0)`.
 - **Hero Vitality etkisi:** `V(L) = (1 + {{P:upg_hp_linear}} × L) × {{P:upg_hp_step}}^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
 - **Pasif etkisi:** `P(L) = 1 + {{P:upg_passive_linear}} × L` (§4.4).
-- **Tavan:** her satırın en yüksek seviyesi `{{P:upgrade_cap_base}} + Upgrade Cap I/II`; sırasıyla 20 → 100 → 250. Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner.
+- **Yumuşak tavan (Denge v3.1, §18.2):** her satırın tavanı `{{P:upgrade_cap_base}} + Upgrade Cap I/II`'dir; sırasıyla 20 → 100 → 250. Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner. **Tavan alımı durdurmaz, pahalılaştırır:** tavanın üstündeki n. seviyenin fiyatı ayrıca `{{P:upgrade_overcap_growth}}^n` ile çarpılır (`UpgradeCost(satır, L, tavan) = round_coin(taban × {{P:upgrade_cost_growth}}^L × {{P:upgrade_overcap_growth}}^max(0, L − tavan + 1))`).
+  - **Neden:** sert tavanda, Rebirth MonCoin çarpanı yüzünden Act 2'de tüm satırlar ilk 15–30 katta doluyor, oyuncu 5–40 dakika boyunca hiçbir şey satın alamıyordu (oyuncu tipi testi, §16.8). Yumuşak tavanla MonCoin her an bir işe yarar; run içinde en uzun alımsız süre {{X:idle_max_s}} sn'dir (hedef ≤ {{X:idle_target_s}} sn).
+  - Arayüzde satır tavana yaklaşınca "cap N" yazar; tavanın üstünde bu ayrıntı satırı altın olur ve fiyat ipucu ek çarpanı açıklar.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
 
 {{T:upgrade_curve}}
 
 ### 5.3. Birim, Evolve ve Fusion Fiyatları
 
-- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)` × Recruiter indirimi (her sınıf kendi `k` sayacını tutar, run başında 0). Ordu sınırı yoktur; `k²` terimi doğal frendir.
+- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)` × Recruiter indirimi; ödenen fiyat `round_coin` ile yuvarlanır (her sınıf kendi `k` sayacını tutar, run başında 0). Ordu sınırı yoktur; `k²` terimi doğal frendir.
 - **Evolve ücreti:** o sınıfın sıradaki birim fiyatı × {{P:evolve_fee_units}} (§4.3).
 - **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
 
@@ -71,6 +74,8 @@ Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçey
   - Tek seviyenin hasar etkisi `M(L+1)/M(L)`: L=10'da ×1.13, L=30'da ×1.10.
   - Oyuncu Mouse, ordu, Güç ve Pasif satırlarını birlikte büyütür, ama run içi toplam büyüme düşman canının ×{{P:hp_growth}}'ünün altında kalır.
   - Bu açık her katta birikir ve run'ı bitirir. Bu bir **koşu içi açık** (in-run deficit) tasarımıdır (Pecorella, Math of Idle Games I).
+- **İkinci fren, Stamina:** savaş açığına ek olarak her bölge bir Stamina bütçesi ister (§2.6). Tüketim bölge başına ×{{P:stamina_drain_growth}} artar; yalnızca hasara yatırım yapan oyuncu güçlü olsa da derine inemez.
+- **Düşük sayılı oyun başı:** ilk Node'lar 1–2 NodeCoin'dir ve düz bonus verir (+1 Mouse hasarı, +5 can, +8 Stamina); fiyatlar ilerledikçe üstel büyür (§6.3). Benzer oyunların (Nodebuster vb.) "küçük tam sayılarla başla" yaklaşımıdır (§18).
 - **Açığı kapatan kalıcı güç:** Node'lar, MC ile açılan sınıflar, Rebirth çarpanları. Node fiyatları her seviyenin hedef katından üretilir (§6.3). Böylece neredeyse her ölümde en az 1 Node seviyesi alınır.
 - **NodeCoin ×{{P:nodecoin_growth}} < HP ×{{P:hp_growth}}:** aşağı katta farm yapmak NC/HP oranında verimsizdir (F100'de F1'in ~%1.6'sı). İlerlemenin yolu yeni katlardır.
 - **Momentum Climb ekonomisi:** her run F1'den başladığı için oyuncu alt katların coin'ini de toplar. MonCoin ×{{P:moncoin_growth}} büyüdüğü için F1 – B−10 arasının toplamı son katların küçük bir kısmıdır. Trail Memory dalga azaltsa da katın toplam coin'i korunur (§2.4).

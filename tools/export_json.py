@@ -57,7 +57,7 @@ def stat_ok(stat):
 
 
 check(C.VERSION == "2.0", "content.VERSION 2.0 degil")
-check(len(C.NODES) == 79, "Node sayisi 79 degil: %d" % len(C.NODES))
+check(len(C.NODES) == 92, "Node sayisi 92 degil: %d" % len(C.NODES))
 check(len(C.CARDS) == 42, "kart sayisi 42 degil: %d" % len(C.CARDS))
 check(len(C.FUSIONS) == 28, "Fusion sayisi 28 degil")
 check(len(C.REGIONS) == 20, "bolge sayisi 20 degil")
@@ -76,7 +76,8 @@ for n in C.NODES:
     check(all(isinstance(c, int) and c >= 1 for c in n["costs"]), "%s: fiyat pozitif tam sayi degil" % nid)
     if n["currency"] == "nc" and nid != "awakening":
         for a, b in zip(n["costs"], n["costs"][1:]):
-            check(b >= a * 1.10 - 1e-9 or C.round_price(a * 1.10) == b, "%s: seviye fiyati x1.10 kuralini bozuyor (%s→%s)" % (nid, a, b))
+            check(b > a and (b >= a * 1.10 - 1e-9 or C.round_price(a * 1.10) == b),
+                  "%s: seviye fiyati x1.10 / +1 kuralini bozuyor (%s→%s)" % (nid, a, b))
     check(n["currency"] in ("nc", "mc"), "%s: bilinmeyen para birimi" % nid)
     for s, v in n["effects"]:
         check(stat_ok(s), "%s: bilinmeyen stat %s" % (nid, s))
@@ -249,9 +250,10 @@ def with_asc(asc, f, *a):
         S.ENDLESS_SHIFT = old
 
 
-FLOORS = [1, 2, 5, 6, 10, 17, 30, 49, 50, 51, 60, 99, 100, 101, 150, 190, 199, 200, 201, 202, 250, 333, 500, 777, 998, 999]
+FLOORS = [1, 2, 5, 6, 10, 17, 30, 49, 50, 51, 60, 99, 100, 101, 150, 185, 186, 187, 190, 199, 200, 201, 202, 250, 333, 500, 777, 998, 999]
+ASC_FROM = C.PARAMS["endless_enemy_floor_min"]     # Ascension bu katin ustundeki katlari geri ceker (Crown sonrasi)
 for F in FLOORS:
-    for asc in ([0, 3, 50, 300] if F > 200 else [0]):
+    for asc in ([0, 1, 3, 50, 300] if F > ASC_FROM else [0, 3]):
         tv("enemy_floor", [F, asc], with_asc(asc, S.enemy_floor, F))
         tv("hp", [F, asc], with_asc(asc, S.hp_base, F))
         tv("dmg", [F, asc], with_asc(asc, S.dmg_base, F))
@@ -267,8 +269,12 @@ for L in [0, 1, 2, 5, 9, 10, 11, 20, 25, 50, 99, 100, 101, 250, 600]:
 for k, u in C.UPGRADE_LINES.items():
     for L in [0, 1, 10, 37, 100, 250]:
         tv("upgrade_cost", [u["base_cost"], L], S.upgrade_cost(k, L))
+    for L, cap in [(0, 20), (19, 20), (20, 20), (21, 20), (37, 20), (100, 100), (104, 100), (250, 251), (300, 250)]:
+        tv("upgrade_cost", [u["base_cost"], L, cap], S.upgrade_cost(k, L, cap))      # yumusak tavan
     for L, n in [(0, 1), (0, 10), (37, 25), (100, 100)]:
         tv("upgrade_cost_bulk", [u["base_cost"], L, n], sum(S.upgrade_cost(k, L + i) for i in range(n)))
+    for L, n, cap in [(0, 10, 20), (15, 10, 20), (20, 5, 20), (95, 12, 100)]:
+        tv("upgrade_cost_bulk", [u["base_cost"], L, n, cap], sum(S.upgrade_cost(k, L + i, cap) for i in range(n)))
 for k in [0, 1, 2, 9, 10, 19, 30, 60]:
     tv("unit_cost", [k], S.unit_cost(k))
 for dens in range(0, 6):
@@ -330,13 +336,33 @@ for F, rec in [(150, 200), (200, 200), (210, 200), (290, 300), (289, 300), (280,
     tv("asc_charge", [F, rec], S.asc_charge(F, rec))
 for F in [1, 100, 200, 201, 250, 999]:
     tv("endless_cap_bonus", [F], S.endless_cap_bonus(F))
-# bulk kapali form = dongu toplami (Formulas.upgrade_cost_bulk)
-for t in TV:
-    if t["fn"] == "upgrade_cost_bulk":
-        b, L, n = t["args"]
-        g = P["upgrade_cost_growth"]
-        closed = b * g ** L * (g ** n - 1) / (g - 1)
-        assert abs(closed - t["expect"]) <= 1e-9 * max(1.0, abs(t["expect"])), t
+# Denge v3 (GDD §2.6, §3.9, §18): tam sayi kurallari ve Stamina
+for x in [0.0, 0.2, 0.49, 0.5, 1.0, 1.5, 2.49, 2.5, 7.5, 999.4, 999.5, 1000.0, 1234.56, 1e12]:
+    tv("round_coin", [x], S.round_coin(x))
+    tv("round_stat", [x], S.round_stat(x))
+for x, roll in [(0.0, 0.5), (0.3, 0.0), (0.3, 0.9), (1.0, 0.0), (2.5, 0.49), (2.5, 0.5), (5.13, 0.12), (5.13, 0.13), (5.13, 0.99),
+                (41.999, 0.5), (1e9 + 0.25, 0.2), (1e9 + 0.25, 0.3)]:
+    tv("roll_int", [x, roll], S.roll_int(x, roll))
+for F in [1, 2, 5, 10, 11, 30, 100, 186, 190, 200, 201, 250, 999]:
+    for asc in ([0, 3] if F > ASC_FROM else [0]):
+        for rm in [1.0, 2.5, 0.7, 0.3]:
+            tv("enemy_hp", [F, asc, rm], with_asc(asc, S.enemy_hp, F, rm))
+for add, L, m in [(0.0, 0, 1.0), (5.0, 0, 1.0), (25.0, 3, 1.0), (25.0, 12, 1.35), (0.0, 100, 2.5), (25.0, 250, 7.77)]:
+    tv("hero_max_hp", [add, L, m], S.hero_max_hp(add, L, m))
+for k in [0, 1, 2, 9, 10, 19, 30, 60]:
+    for cm in [1.0, 0.8, 0.5]:
+        tv("unit_price", [k, cm], S.unit_price(k, cm))
+for F in [1, 10, 11, 20, 21, 31, 50, 91, 100, 101, 150, 191, 200, 201, 500, 999]:
+    tv("region_number", [F], S.region_number(F))
+    tv("stamina_drain", [F], S.stamina_drain(F))
+    tv("region_advantage", [F], S.region_advantage(F))
+for B in [0, 10, 50, 90, 100, 110, 150, 190, 200, 210, 500, 990]:
+    tv("stamina_steps", [B], S.stamina_steps(B))
+for add, m, steps in [(0.0, 1.0, 0), (8.0, 1.0, 0), (220.0, 1.0, 0), (220.0, 5.0, 0), (220.0, 5.0 * 3.0 ** 8, 0), (40.0, 1.8, 3),
+                      (220.0, 5.0 * 3.0 ** 8, 10)]:
+    tv("max_stamina", [add, m, steps], S.max_stamina(add, m, steps))
+for m in [1.0, 0.8, 0.6, 0.4, 0.3, 0.0]:
+    tv("stamina_drain_mult", [m], S.stamina_drain_mult(m))
 
 # Savas senaryolari (GDD §15.6-B test 7): sabit ordu, F30/F60/F100'de 20 normal dalga (w = k mod 10), her dalga tam canla.
 # Ordular, dalgalar ortalama ~8 sn surecek (Tank dalgalari < 19 sn, Dalga Ofkesi yok) ve dusmanlar menzilde
@@ -346,16 +372,16 @@ for t in TV:
 # "avg_time"/"avg_dmg": sim.fight ortalamalari (Godot ayrik savasi +-%15 icinde olmali).
 COMBAT_SCENARIOS = [
     (30, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_water": 1, "water_passive": 1},
-     {"mouse_attack": 8, "hero_vitality": 36, "cp:naji": 4, "cp:fire": 4, "cp:water": 4, "pas:water": 3},
+     {"mouse_attack": 24, "hero_vitality": 36, "cp:naji": 20, "cp:fire": 20, "cp:water": 20, "pas:water": 3},
      {"naji": 10, "fire": 8, "water": 6}, {}),
     (60, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_earth": 1, "unlock_light": 1, "novaji_evolve": 1,
           "fire_passive": 1, "earth_passive": 1},
-     {"mouse_attack": 45, "hero_vitality": 82, "cp:naji": 51, "cp:fire": 51, "cp:earth": 51, "cp:light": 51, "pas:fire": 5, "pas:earth": 5},
+     {"mouse_attack": 65, "hero_vitality": 92, "cp:naji": 71, "cp:fire": 71, "cp:earth": 71, "cp:light": 71, "pas:fire": 5, "pas:earth": 5},
      {"naji": 6, "fire": 14, "earth": 10, "light": 8}, {"naji": (2, 20.0)}),
     (100, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_void": 1, "unlock_death": 1, "unlock_life": 1,
            "novaji_evolve": 1, "evolve_fire": 1, "evolve_death": 1, "life_passive": 1, "death_passive": 1},
-     {"mouse_attack": 125, "hero_vitality": 148, "cp:naji": 142, "cp:fire": 142, "cp:void": 142, "cp:death": 142,
-      "cp:life": 142, "pas:life": 10, "pas:death": 10},
+     {"mouse_attack": 149, "hero_vitality": 158, "cp:naji": 166, "cp:fire": 166, "cp:void": 166, "cp:death": 166,
+      "cp:life": 166, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
 COMBAT = []
@@ -386,7 +412,7 @@ for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
     power["maj_st_boss"] = pwb["maj_st"]
     COMBAT.append(dict(floor=F, nodes=nodes, upg=upg, base=base, evo={c: [s_, u] for c, (s_, u) in evo.items()},
-                       power=power, waves=20, avg_time=sum(times) / 20, avg_dmg=sum(dmgs) / 20, tolerance=0.15))
+                       power=power, waves=20, avg_time=sum(times) / 20, avg_dmg=sum(dmgs) / 20, tolerance=0.15, dmg_tolerance=0.30))
 # Act 2 guc senaryolari (GDD §4.5, §7.3): Fusion formlari, Star Resonance, Fusion Overdrive, Passive Mastery, bolge
 # avantaji (bir kez), Eternal Power. Yalnizca "power" karsilastirilir (Godot Army.expected, 1e-9); savas yok.
 POWER_SCENARIOS = [

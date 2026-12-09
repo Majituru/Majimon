@@ -2,7 +2,7 @@
 
 | # | İnceleme maddesi (sayfa) | v2.0 çözümü | Bölüm |
 |---|---|---|---|
-| 1 | Run geliri F1 için 25 NC varsayımı; ilk ölümde 1–2 NC (s.2) | Gelir kat × gerçekleşen öldürme × rol coin olarak simülasyonda hesaplanır. İlk ölüm senaryolu Prolog'dur (2 NC). | §5.1, §6.2 |
+| 1 | Run geliri F1 için 25 NC varsayımı; ilk ölümde 1–2 NC (s.2) | Gelir kat × gerçekleşen öldürme × rol coin olarak simülasyonda hesaplanır. İlk run ~20 sn sürer ve ~5 NC verir (Denge v3, §2.6); ilk Node'lar 1–2 NC'dir. | §5.1, §6.2 |
 | 2 | INT ile ROUND farkı, düşüm yuvarlama (s.2) | Düşümler float'tır ve yuvarlanmaz. Yalnızca Node fiyatları tam sayıdır. | §5.1 |
 | 3 | Boss ödülü yalnızca zaferde (s.2, s.4) | Boss ödülü ve MC yalnızca Boss öldüğünde verilir. Kart hakkı her 10 kat temizlenince doğar; Boss katında ölen oyuncu o hakkı alamaz. | §2.3, §9.1 |
 | 4 | Farklı başlangıç katlarının net gelir ve NC/dk karşılaştırması (s.2) | Her run F1'den başlar (Momentum Climb); geçilmiş katların coin'i korunur, tırmanış süresi Rekor Boss bandına göre ölçülür (§2.4 tablo). | §2.4 |

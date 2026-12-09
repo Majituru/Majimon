@@ -1,0 +1,1383 @@
+{
+ "assets": {
+  "base_air": {
+   "id": "e758dbaa-466a-41f1-81e4-a87a8ae2a8d9",
+   "kind": "object",
+   "name": "Base - Aajimon"
+  },
+  "base_death": {
+   "id": "06a401ec-955c-425f-99a9-249104219a48",
+   "kind": "object",
+   "name": "Base - Dajimon"
+  },
+  "base_earth": {
+   "id": "ba4d1698-ff2a-44a5-a7b2-8563dde6faf7",
+   "kind": "object",
+   "name": "Base - Eajimon"
+  },
+  "base_fire": {
+   "id": "feb8dbbc-e406-415b-a44c-8040cd0daeae",
+   "kind": "object",
+   "name": "Base - Fajimon"
+  },
+  "base_life": {
+   "id": "e3d9bfd8-5c17-472e-bc26-3e8c4e9b8783",
+   "kind": "gallery",
+   "name": "Base - Liajimon"
+  },
+  "base_light": {
+   "id": "dd98a8d2-c17c-426b-bc6c-8d904d20eecf",
+   "kind": "gallery",
+   "name": "Base - Lajimon"
+  },
+  "base_naji": {
+   "id": "4c6742ed-a440-4304-9c86-9de6b5e3b80c",
+   "kind": "object",
+   "name": "Base - Najimon"
+  },
+  "base_void": {
+   "id": "252b7b05-7ede-45a7-8052-bbed666b8079",
+   "kind": "object",
+   "name": "Base - Vajimon"
+  },
+  "base_water": {
+   "id": "a4ebccf4-5f47-46b3-90a8-625d71667f3b",
+   "kind": "object",
+   "name": "Base - Wajimon"
+  },
+  "card_abyssal_fracture": {
+   "id": "05fca92c-eaaa-4205-980e-036143f2e4d7",
+   "kind": "gallery",
+   "name": "Card - Abyssal Fracture (Epic)"
+  },
+  "card_arcane_tempo": {
+   "id": "6e8bf3ec-cb90-42a2-ac03-9bb819810f87",
+   "kind": "gallery",
+   "name": "Card - Arcane Tempo (Uncommon)"
+  },
+  "card_astral_storm": {
+   "id": "309c01f7-94f4-4556-932b-3de6a7c4423d",
+   "kind": "gallery",
+   "name": "Card - Astral Storm (Legendary)"
+  },
+  "card_backline_hunter": {
+   "id": "227415f2-14de-43ef-b0b7-f7e089ba6998",
+   "kind": "gallery",
+   "name": "Card - Backline Hunter (Rare)"
+  },
+  "card_blinding_radiance": {
+   "id": "ec0bc726-112f-4395-b3ce-f2ca4b7f675b",
+   "kind": "gallery",
+   "name": "Card - Blinding Radiance (Epic)"
+  },
+  "card_brutal_impact": {
+   "id": "f5195720-a4e6-401a-911f-d7e0505d59ab",
+   "kind": "gallery",
+   "name": "Card - Brutal Impact (Common)"
+  },
+  "card_cataclysmic_convergence": {
+   "id": "0242f4d1-b4d7-4708-9eb2-1eba733a016e",
+   "kind": "gallery",
+   "name": "Card - Cataclysmic Convergence (Mythic)"
+  },
+  "card_chain_strike": {
+   "id": "1c8731b1-cfc7-4228-ad58-df2ee2498e12",
+   "kind": "gallery",
+   "name": "Card - Chain Strike (Rare)"
+  },
+  "card_chilling_field": {
+   "id": "b3407ce4-c6be-4726-864c-de407fb32d26",
+   "kind": "gallery",
+   "name": "Card - Chilling Field (Rare)"
+  },
+  "card_chrono_overdrive": {
+   "id": "5a3a21ef-7f76-4b09-b144-beed1844fd76",
+   "kind": "gallery",
+   "name": "Card - Chrono Overdrive (Mythic)"
+  },
+  "card_circle_of_rebirth": {
+   "id": "ec1453b0-3769-4300-b111-6fe837ae53eb",
+   "kind": "gallery",
+   "name": "Card - Circle of Rebirth (Legendary)"
+  },
+  "card_commanders_banner": {
+   "id": "1edcc787-2c76-4a27-982e-fb4fb260b864",
+   "kind": "gallery",
+   "name": "Card - Commanders Banner (Uncommon)"
+  },
+  "card_copper_rush": {
+   "id": "5f059d9f-3ee4-4d7d-8b46-bff6d93459f3",
+   "kind": "gallery",
+   "name": "Card - Copper Rush (Common)"
+  },
+  "card_eternal_fire": {
+   "id": "6778463b-d4f5-413d-ae24-7fae581be548",
+   "kind": "gallery",
+   "name": "Card - Eternal Fire (Legendary)"
+  },
+  "card_executioners_mark": {
+   "id": "c02d1dbb-996b-4837-9545-bf2b84b26d93",
+   "kind": "gallery",
+   "name": "Card - Executioners Mark (Rare)"
+  },
+  "card_fortified_line": {
+   "id": "70ff43b0-1142-492c-82b4-a4f0134349c6",
+   "kind": "gallery",
+   "name": "Card - Fortified Line (Uncommon)"
+  },
+  "card_giant_slayer": {
+   "id": "3ea1d315-a017-48da-b36d-c7f98f1e75e7",
+   "kind": "gallery",
+   "name": "Card - Giant Slayer (Uncommon)"
+  },
+  "card_golden_crit": {
+   "id": "b4dca805-2a0c-456d-8cd1-0eff561559de",
+   "kind": "gallery",
+   "name": "Card - Golden Crit (Rare)"
+  },
+  "card_iron_will": {
+   "id": "defc7525-05ef-40a2-ae45-e018b36c6861",
+   "kind": "gallery",
+   "name": "Card - Iron Will (Common)"
+  },
+  "card_keen_eye": {
+   "id": "4c64ff83-9e73-47eb-bffe-94247984fcf9",
+   "kind": "gallery",
+   "name": "Card - Keen Eye (Common)"
+  },
+  "card_kinetic_burst": {
+   "id": "862cf7d2-b624-445c-ad82-fe71c2eaa423",
+   "kind": "gallery",
+   "name": "Card - Kinetic Burst (Rare)"
+  },
+  "card_lethal_precision": {
+   "id": "4c084f93-87e1-4ca9-b678-d87ae23dd3e5",
+   "kind": "gallery",
+   "name": "Card - Lethal Precision (Uncommon)"
+  },
+  "card_magma_tempest": {
+   "id": "cb1dcf48-5c97-4ef5-addf-9e22f8b44471",
+   "kind": "gallery",
+   "name": "Card - Magma Tempest (Legendary)"
+  },
+  "card_natures_ward": {
+   "id": "0358846a-d1d6-4166-8aa3-4dcb49d3aacb",
+   "kind": "gallery",
+   "name": "Card - Natures Ward (Epic)"
+  },
+  "card_node_magnet": {
+   "id": "528ac760-f1a2-4f89-8427-fcbec71d1c43",
+   "kind": "gallery",
+   "name": "Card - Node Magnet (Uncommon)"
+  },
+  "card_permafrost_mire": {
+   "id": "35ad196b-5460-47ed-b155-13e873aff067",
+   "kind": "gallery",
+   "name": "Card - Permafrost Mire (Legendary)"
+  },
+  "card_prismatic_resonance": {
+   "id": "83ea7f05-5440-43e3-bbdb-bf3fb82530f6",
+   "kind": "gallery",
+   "name": "Card - Prismatic Resonance (Mythic)"
+  },
+  "card_quick_hands": {
+   "id": "7c9d9fcb-d2c2-4cce-8dc4-23333646b3e3",
+   "kind": "gallery",
+   "name": "Card - Quick Hands (Common)"
+  },
+  "card_riptide_surge": {
+   "id": "055c5532-4ad7-442a-b303-756f14366b48",
+   "kind": "gallery",
+   "name": "Card - Riptide Surge (Epic)"
+  },
+  "card_sharpened_focus": {
+   "id": "3531c183-7e15-4798-b8ac-b36a8651c393",
+   "kind": "gallery",
+   "name": "Card - Sharpened Focus (Common)"
+  },
+  "card_shockwave_click": {
+   "id": "ffc7f80d-cad4-444e-bb21-3d215942f79a",
+   "kind": "gallery",
+   "name": "Card - Shockwave Click (Uncommon)"
+  },
+  "card_skill_echo": {
+   "id": "82d6638a-23ea-4bbb-90e2-ac775f281ca7",
+   "kind": "gallery",
+   "name": "Card - Skill Echo (Rare)"
+  },
+  "card_solar_eclipse": {
+   "id": "e609f06a-3a34-4e99-99c0-8206a7ef7dfc",
+   "kind": "gallery",
+   "name": "Card - Solar Eclipse (Legendary)"
+  },
+  "card_soul_siphon": {
+   "id": "fc8a5d11-5f73-4449-b5c1-ba340f736880",
+   "kind": "gallery",
+   "name": "Card - Soul Siphon (Epic)"
+  },
+  "card_sovereigns_decree": {
+   "id": "a29b5763-467f-4504-b034-3fa54c4ac8ef",
+   "kind": "gallery",
+   "name": "Card - Sovereigns Decree (Mythic)"
+  },
+  "card_stone_skin": {
+   "id": "ea92723b-7b24-4048-b9db-bb7ce3ff7a1b",
+   "kind": "gallery",
+   "name": "Card - Stone Skin (Common)"
+  },
+  "card_tailwind_barrage": {
+   "id": "9fe0c18e-2a31-4150-b544-648b265bba68",
+   "kind": "gallery",
+   "name": "Card - Tailwind Barrage (Epic)"
+  },
+  "card_tremor_echo": {
+   "id": "ea32af1e-3451-47da-8980-87fb4f140a6d",
+   "kind": "gallery",
+   "name": "Card - Tremor Echo (Epic)"
+  },
+  "card_vampiric_harvest": {
+   "id": "ba734a55-862c-42c3-93d3-40ac468a881a",
+   "kind": "gallery",
+   "name": "Card - Vampiric Harvest (Rare)"
+  },
+  "card_vital_surge": {
+   "id": "3fe14464-38fb-4551-9bb5-75ff4c29ef4f",
+   "kind": "gallery",
+   "name": "Card - Vital Surge (Uncommon)"
+  },
+  "card_wide_sweep": {
+   "id": "b9124e3f-b8a3-4a19-a44d-ef15ba3d30b5",
+   "kind": "gallery",
+   "name": "Card - Wide Sweep (Common)"
+  },
+  "card_wildfire_spread": {
+   "id": "3fa0e08b-ff04-4442-a46b-ec89f53dd5ea",
+   "kind": "gallery",
+   "name": "Card - Wildfire Spread (Epic)"
+  },
+  "enemy_alabaster_rhino": {
+   "id": "e2bc42c7-ba1f-45bb-80cb-6857f544162d",
+   "kind": "object",
+   "name": "A1 R08 - Alabaster Rhino"
+  },
+  "enemy_anchor_troll": {
+   "id": "098cc09c-1d1a-4003-95fd-1458fbca9fcd",
+   "kind": "object",
+   "name": "A2 R13 - Anchor Troll"
+  },
+  "enemy_ash_juggernaut": {
+   "id": "24f59b58-8a41-4969-a632-02aef2635996",
+   "kind": "object",
+   "name": "A1 R10 - Ash Juggernaut"
+  },
+  "enemy_astral_leviathan": {
+   "id": "4ef51ce6-4f3b-449a-91ae-c5c5b8628ce4",
+   "kind": "object",
+   "name": "A1 R09 - Astral Leviathan"
+  },
+  "enemy_aurelian_hound": {
+   "id": "de37ccde-3995-4e97-a16e-b07bd472eac1",
+   "kind": "object",
+   "name": "A2 R20 - Aurelian Hound"
+  },
+  "enemy_barnacle_eel": {
+   "id": "d37946c6-7331-437f-8890-8446ef59e6ec",
+   "kind": "object",
+   "name": "A2 R13 - Barnacle Eel"
+  },
+  "enemy_barricade_rat": {
+   "id": "870a21a4-0330-4a60-b2fa-0a785112a801",
+   "kind": "object",
+   "name": "A2 R11 - Barricade Rat"
+  },
+  "enemy_basalt_shell": {
+   "id": "9dc3a71f-6c12-4a9d-8f83-f88224a68b23",
+   "kind": "object",
+   "name": "A1 R05 - Basalt Shell"
+  },
+  "enemy_basilica_golem": {
+   "id": "ea2b6a73-2060-4d4f-ae48-61adf564b9ad",
+   "kind": "object",
+   "name": "A2 R18 - Basilica Golem"
+  },
+  "enemy_bastion_treant": {
+   "id": "b09f4ffa-dd9b-491a-9d73-f8c9cd8b9564",
+   "kind": "object",
+   "name": "A2 R12 - Bastion Treant"
+  },
+  "enemy_blight_mantis": {
+   "id": "1dbd1345-ebfd-44fa-8efb-5904e5731db2",
+   "kind": "object",
+   "name": "A2 R16 - Blight Mantis"
+  },
+  "enemy_blight_ravager": {
+   "id": "73f6e628-424e-4edf-891c-550e39403c58",
+   "kind": "object",
+   "name": "A1 R10 - Blight Ravager"
+  },
+  "enemy_bramble_sovereign": {
+   "id": "7076ffc2-a2cf-43ec-94a2-3ff6384e6ad5",
+   "kind": "object",
+   "name": "A2 R16 - Bramble Sovereign"
+  },
+  "enemy_bramble_spitter": {
+   "id": "9d8c6e25-6184-4395-90e1-60e5e8669d7b",
+   "kind": "object",
+   "name": "A2 R12 - Bramble Spitter"
+  },
+  "enemy_bramblefang_alpha": {
+   "id": "0bbd0faf-a495-4ab0-b480-4880dd18c411",
+   "kind": "object",
+   "name": "A1 R01 - Bramblefang Alpha"
+  },
+  "enemy_briar_viper": {
+   "id": "32e56db1-3a6c-419a-8645-654ee0aaf36c",
+   "kind": "object",
+   "name": "A1 R02 - Briar Viper"
+  },
+  "enemy_brine_spitter": {
+   "id": "c33c6960-2ba5-4b17-9e86-41c58ba03a19",
+   "kind": "object",
+   "name": "A1 R03 - Brine Spitter"
+  },
+  "enemy_canopy_hopper": {
+   "id": "7257dd7a-8668-474c-82a1-5bd07af24f68",
+   "kind": "object",
+   "name": "A1 R06 - Canopy Hopper"
+  },
+  "enemy_cinder_salamander": {
+   "id": "a62e02f7-9569-4753-bd2d-51544f6559b8",
+   "kind": "object",
+   "name": "A1 R05 - Cinder Salamander"
+  },
+  "enemy_cinder_wolf": {
+   "id": "86be466b-8bc5-4fa4-85a5-ad6315dc734c",
+   "kind": "object",
+   "name": "A1 R10 - Cinder Wolf"
+  },
+  "enemy_cobble_scarab": {
+   "id": "50fa0131-f021-455c-94c7-fa213e6afba8",
+   "kind": "object",
+   "name": "A2 R12 - Cobble Scarab"
+  },
+  "enemy_coral_hulk": {
+   "id": "8e01938e-bdf5-4ae9-bc75-b08c7c71a487",
+   "kind": "object",
+   "name": "A1 R03 - Coral Hulk"
+  },
+  "enemy_crag_creeper": {
+   "id": "cc3f41a0-2ff7-4b9a-ba64-112ddb853c0f",
+   "kind": "object",
+   "name": "A2 R12 - Crag Creeper"
+  },
+  "enemy_crowned_mammoth": {
+   "id": "64ecdd85-844d-4aa2-b2f6-58e16c73cf61",
+   "kind": "object",
+   "name": "A2 R20 - Crowned Mammoth"
+  },
+  "enemy_crucible_brute": {
+   "id": "de64f6b5-ba54-4ad4-881e-61e6c51928d5",
+   "kind": "object",
+   "name": "A2 R15 - Crucible Brute"
+  },
+  "enemy_crypt_stalker": {
+   "id": "e43bae94-11f8-4643-b5d6-3e806e5d7966",
+   "kind": "object",
+   "name": "A2 R17 - Crypt Stalker"
+  },
+  "enemy_cumulus_ram": {
+   "id": "5a9a43b5-29cb-4534-ba03-33399e55eb01",
+   "kind": "object",
+   "name": "A1 R04 - Cumulus Ram"
+  },
+  "enemy_dread_megalodon": {
+   "id": "4d4e3b62-9613-4157-99f2-4bfb14fbdea4",
+   "kind": "gallery",
+   "name": "A2 R13 - Dread Megalodon"
+  },
+  "enemy_dread_revenant": {
+   "id": "7cf4e2a6-a148-4177-ab87-50a6f00b4343",
+   "kind": "object",
+   "name": "A1 R07 - Dread Revenant"
+  },
+  "enemy_dusk_bat": {
+   "id": "29508225-7069-4d4d-ad5f-f15815b6c693",
+   "kind": "object",
+   "name": "A1 R07 - Dusk Bat"
+  },
+  "enemy_ember_beetle": {
+   "id": "bbc4445f-272e-4b04-93fd-33f63df62031",
+   "kind": "object",
+   "name": "A1 R05 - Ember Beetle"
+  },
+  "enemy_furnace_drake": {
+   "id": "f8d16650-912d-4264-9741-9779683e8410",
+   "kind": "object",
+   "name": "A2 R15 - Furnace Drake"
+  },
+  "enemy_gale_hawk": {
+   "id": "650edb45-79f1-4bf7-aa16-e2fcb64de9aa",
+   "kind": "object",
+   "name": "A1 R04 - Gale Hawk"
+  },
+  "enemy_gargoyle_fiend": {
+   "id": "fbc3ba57-fb63-45ac-9e94-39153678948a",
+   "kind": "object",
+   "name": "A2 R17 - Gargoyle Fiend"
+  },
+  "enemy_glare_panther": {
+   "id": "126d7db2-233c-4a7d-ba7c-f602552848fb",
+   "kind": "object",
+   "name": "A2 R18 - Glare Panther"
+  },
+  "enemy_gloomfang_lord": {
+   "id": "1d5de37d-93f2-4001-9564-a55a71d82120",
+   "kind": "object",
+   "name": "A2 R17 - Gloomfang Lord"
+  },
+  "enemy_grand_chancellor_royal_beasts": {
+   "id": "ac463f7c-51f9-4d8e-9eab-1805fae548d1",
+   "kind": "object",
+   "name": "A2 R20 - Grand Chancellor & Royal Beasts"
+  },
+  "enemy_granite_tortoise": {
+   "id": "f56371a5-c747-4bcd-95fa-fb4dbbbf3351",
+   "kind": "object",
+   "name": "A1 R02 - Granite Tortoise"
+  },
+  "enemy_halo_firefly": {
+   "id": "c8f89067-35a4-41af-afe1-8b1da4730c46",
+   "kind": "object",
+   "name": "A1 R08 - Halo Firefly"
+  },
+  "enemy_heartwood_bull": {
+   "id": "cbb3784c-6978-4624-bf82-604c74cada2e",
+   "kind": "object",
+   "name": "A1 R06 - Heartwood Bull"
+  },
+  "enemy_hex_crow": {
+   "id": "7597bb10-b1ca-40bb-ae70-06909a9b6775",
+   "kind": "object",
+   "name": "A1 R10 - Hex Crow"
+  },
+  "enemy_hull_ripper": {
+   "id": "e935d344-7503-4974-a403-e7ce460231a3",
+   "kind": "gallery",
+   "name": "A2 R13 - Hull Ripper"
+  },
+  "enemy_imperial_phoenix": {
+   "id": "382a7fe5-6216-4b90-819f-81a439afa8d4",
+   "kind": "object",
+   "name": "A2 R20 - Imperial Phoenix"
+  },
+  "enemy_ironbark_colossus": {
+   "id": "9995b92d-ede4-402b-a382-4d340102dad3",
+   "kind": "object",
+   "name": "A1 R02 - Ironbark Colossus"
+  },
+  "enemy_ironjaw_hound": {
+   "id": "c9bf7dc2-a2ad-433d-a589-f6129866b231",
+   "kind": "object",
+   "name": "A2 R11 - Ironjaw Hound"
+  },
+  "enemy_keep_tortoise": {
+   "id": "f8931bbe-e8c7-44e4-aa9a-9b4d517b910b",
+   "kind": "object",
+   "name": "A2 R12 - Keep Tortoise"
+  },
+  "enemy_lantern_wraith": {
+   "id": "bd22e31e-dc28-44ef-a0fb-1921925fc529",
+   "kind": "object",
+   "name": "A2 R17 - Lantern Wraith"
+  },
+  "enemy_magma_jackal": {
+   "id": "72080291-a013-412c-b158-4835799090f2",
+   "kind": "object",
+   "name": "A1 R05 - Magma Jackal"
+  },
+  "enemy_marrow_ripper": {
+   "id": "82b10b42-a8da-45a2-b092-2c7ef11f5a5a",
+   "kind": "object",
+   "name": "A1 R07 - Marrow Ripper"
+  },
+  "enemy_molten_behemoth": {
+   "id": "025fc27e-b0dc-4c9b-a0d4-ce679b4c47bb",
+   "kind": "object",
+   "name": "A2 R15 - Molten Behemoth"
+  },
+  "enemy_mossback_brute": {
+   "id": "d368f9a7-5e51-44d7-a50d-1253cbbe693a",
+   "kind": "object",
+   "name": "A1 R01 - Mossback Brute"
+  },
+  "enemy_nebula_crab": {
+   "id": "e27b5a34-ebd7-40b0-90c2-4aad69bb420b",
+   "kind": "object",
+   "name": "A1 R09 - Nebula Crab"
+  },
+  "enemy_nectar_moth": {
+   "id": "115ac7e3-434c-45f5-833f-7c0a947795eb",
+   "kind": "object",
+   "name": "A1 R06 - Nectar Moth"
+  },
+  "enemy_nimbus_ox": {
+   "id": "8d08dfba-23fc-436e-8024-c9206b9668cb",
+   "kind": "object",
+   "name": "A2 R14 - Nimbus Ox"
+  },
+  "enemy_ossuary_hulk": {
+   "id": "5be83cee-e409-411a-be19-f3c91bc9c6fc",
+   "kind": "object",
+   "name": "A1 R07 - Ossuary Hulk"
+  },
+  "enemy_overgrown_mammoth": {
+   "id": "e5f2632d-bcff-40e5-8cfd-d5d0b0ad98ad",
+   "kind": "object",
+   "name": "A2 R16 - Overgrown Mammoth"
+  },
+  "enemy_pebble_gremlin": {
+   "id": "3284c2b0-28de-424c-b85d-fec54399bf80",
+   "kind": "object",
+   "name": "A1 R01 - Pebble Gremlin"
+  },
+  "enemy_pier_piranha": {
+   "id": "2a8f285a-acfd-4265-9847-b3b277b4cd75",
+   "kind": "object",
+   "name": "A2 R13 - Pier Piranha"
+  },
+  "enemy_prism_owl": {
+   "id": "0a854463-0264-40c1-aec9-818e138373ba",
+   "kind": "object",
+   "name": "A1 R08 - Prism Owl"
+  },
+  "enemy_prism_wasp": {
+   "id": "14f45b54-a233-4a43-b20d-87c265e63db4",
+   "kind": "object",
+   "name": "A2 R18 - Prism Wasp"
+  },
+  "enemy_radiant_seraphim": {
+   "id": "da916833-be64-49f4-ac3d-61e3b8bcd246",
+   "kind": "object",
+   "name": "A2 R18 - Radiant Seraphim"
+  },
+  "enemy_reef_ripper": {
+   "id": "b99ae4b2-a1b5-45c9-b504-6ed7ff93bed4",
+   "kind": "object",
+   "name": "A1 R03 - Reef Ripper"
+  },
+  "enemy_rift_panther": {
+   "id": "60c3bb7d-700c-47b2-84d4-74575fd6780a",
+   "kind": "object",
+   "name": "A1 R09 - Rift Panther"
+  },
+  "enemy_rift_swarm": {
+   "id": "e0a34419-aa6d-46f0-9fd3-7bb6d8021579",
+   "kind": "object",
+   "name": "A2 R19 - Rift Swarm"
+  },
+  "enemy_riftborn_devourer": {
+   "id": "e463e0b6-5692-427e-8e8d-4e41d748b054",
+   "kind": "object",
+   "name": "A2 R19 - Riftborn Devourer"
+  },
+  "enemy_rot_blossom": {
+   "id": "07dc6aaa-6448-49e2-ab93-5f1ae1356bd7",
+   "kind": "object",
+   "name": "A2 R16 - Rot Blossom"
+  },
+  "enemy_royal_mane": {
+   "id": "89974a7d-5a1d-44db-b056-fc660debb666",
+   "kind": "object",
+   "name": "A2 R20 - Royal Mane"
+  },
+  "enemy_ruinbringer_beast": {
+   "id": "04bbaf9c-e559-4bea-9d39-338c95de47d9",
+   "kind": "object",
+   "name": "A1 R10 - Ruinbringer Beast"
+  },
+  "enemy_sap_mantis": {
+   "id": "bedaf720-8242-4da0-98e2-4ca754f9132a",
+   "kind": "object",
+   "name": "A1 R06 - Sap Mantis"
+  },
+  "enemy_shade_jackal": {
+   "id": "787cc392-f0a3-481d-838f-a352d9476602",
+   "kind": "object",
+   "name": "A2 R17 - Shade Jackal"
+  },
+  "enemy_siege_tusker": {
+   "id": "37a381c8-f48f-4060-895b-c334c84695e5",
+   "kind": "object",
+   "name": "A2 R11 - Siege Tusker"
+  },
+  "enemy_singularity_eye": {
+   "id": "f17b67e6-b61f-421c-ae74-642f01cc37af",
+   "kind": "object",
+   "name": "A2 R19 - Singularity Eye"
+  },
+  "enemy_skim_fin": {
+   "id": "b563959b-45cf-4a1d-b00e-0d6d4ac6c6b9",
+   "kind": "object",
+   "name": "A1 R03 - Skim Fin"
+  },
+  "enemy_skyrend_chimera": {
+   "id": "eadcb809-10c8-42c0-ba12-faa3161657e9",
+   "kind": "object",
+   "name": "A2 R14 - Skyrend Chimera"
+  },
+  "enemy_slag_hound": {
+   "id": "f9c9c2bd-8753-4f54-ad7a-da0645e15c9c",
+   "kind": "object",
+   "name": "A2 R15 - Slag Hound"
+  },
+  "enemy_sling_kobold": {
+   "id": "14ad4b58-f26b-496a-b1db-d2abc0d17e27",
+   "kind": "object",
+   "name": "A2 R11 - Sling Kobold"
+  },
+  "enemy_solar_griffin": {
+   "id": "ff721305-ab80-424a-b3a0-a5babc51a704",
+   "kind": "object",
+   "name": "A1 R08 - Solar Griffin"
+  },
+  "enemy_spark_mite": {
+   "id": "d53ee4ac-7178-4249-8e47-7fe98f4d0082",
+   "kind": "object",
+   "name": "A2 R15 - Spark Mite"
+  },
+  "enemy_spore_pod": {
+   "id": "f687d586-544b-4764-9af3-c7dfa7c239af",
+   "kind": "object",
+   "name": "A1 R02 - Spore Pod"
+  },
+  "enemy_squall_mote": {
+   "id": "71304697-56fc-475d-afe8-f68a33dcf688",
+   "kind": "object",
+   "name": "A2 R14 - Squall Mote"
+  },
+  "enemy_star_beholder": {
+   "id": "a7065be9-5ff8-468e-af5f-fb53ec531ee5",
+   "kind": "object",
+   "name": "A1 R09 - Star Beholder"
+  },
+  "enemy_storm_wyvern": {
+   "id": "f6c0b8b1-4bf6-471f-bdfd-48cf5ef365db",
+   "kind": "object",
+   "name": "A2 R14 - Storm Wyvern"
+  },
+  "enemy_sunbeam_moth": {
+   "id": "0a67ea67-43dd-4c2a-9e3d-ef3b21a90688",
+   "kind": "object",
+   "name": "A2 R18 - Sunbeam Moth"
+  },
+  "enemy_sunmane_lion": {
+   "id": "5c7593ff-0450-4229-bf03-8df3ab35ee34",
+   "kind": "object",
+   "name": "A1 R08 - Sunmane Lion"
+  },
+  "enemy_talon_harpy": {
+   "id": "3bf35fdb-8fd8-48f8-98ac-8593278cd761",
+   "kind": "object",
+   "name": "A1 R04 - Talon Harpy"
+  },
+  "enemy_tempest_roc": {
+   "id": "6ba95693-6073-4c05-a142-0a96eb024639",
+   "kind": "object",
+   "name": "A1 R04 - Tempest Roc"
+  },
+  "enemy_thorn_hornet": {
+   "id": "a4d7e363-526c-400f-87d9-d8e144005959",
+   "kind": "object",
+   "name": "A2 R16 - Thorn Hornet"
+  },
+  "enemy_thorn_lasher": {
+   "id": "58c02f9e-8551-4040-a480-99c0435c55bd",
+   "kind": "object",
+   "name": "A1 R02 - Thorn Lasher"
+  },
+  "enemy_thunder_shrike": {
+   "id": "d6e51507-964e-4f6d-896b-600b7b371333",
+   "kind": "object",
+   "name": "A2 R14 - Thunder Shrike"
+  },
+  "enemy_tidebreaker_kraken": {
+   "id": "b4641873-882a-47cc-894b-ba34f97465cb",
+   "kind": "object",
+   "name": "A1 R03 - Tidebreaker Kraken"
+  },
+  "enemy_timber_wolf": {
+   "id": "c08669c6-ba37-4b09-a8ea-9dfaac0f90cd",
+   "kind": "object",
+   "name": "A1 R01 - Timber Wolf"
+  },
+  "enemy_tusker_cub": {
+   "id": "44447ea5-5b68-44cf-be01-4d7c3f158c13",
+   "kind": "object",
+   "name": "A1 R01 - Tusker Cub"
+  },
+  "enemy_verdant_stag": {
+   "id": "970c14dd-b0ac-47ca-9a87-d37d043a9843",
+   "kind": "object",
+   "name": "A1 R06 - Verdant Stag"
+  },
+  "enemy_void_leech": {
+   "id": "b10e9515-6bdf-44df-9459-d168da98bc47",
+   "kind": "object",
+   "name": "A1 R09 - Void Leech"
+  },
+  "enemy_void_monolith": {
+   "id": "c928147f-a61b-4acc-8c75-8b62529e2e85",
+   "kind": "gallery",
+   "name": "A2 R19 - Void Monolith"
+  },
+  "enemy_vulcan_wyrm": {
+   "id": "7bbdbd7b-196e-4e61-bb3a-0a70b8ea2c05",
+   "kind": "object",
+   "name": "A1 R05 - Vulcan Wyrm"
+  },
+  "enemy_wail_specter": {
+   "id": "f0e78295-ecba-4361-9f0c-1b0cbe45fb62",
+   "kind": "object",
+   "name": "A1 R07 - Wail Specter"
+  },
+  "enemy_wallbreaker_direbear": {
+   "id": "5bdbce09-e8a8-4186-aac4-d5f998359458",
+   "kind": "object",
+   "name": "A2 R11 - Wallbreaker Direbear"
+  },
+  "enemy_warp_prowler": {
+   "id": "2dbc2ba1-52c4-469f-b96b-f8201161d71b",
+   "kind": "object",
+   "name": "A2 R19 - Warp Prowler"
+  },
+  "enemy_zephyr_wisp": {
+   "id": "5eaab63e-9d82-434e-85b8-d2e1b174edcc",
+   "kind": "object",
+   "name": "A1 R04 - Zephyr Wisp"
+  },
+  "evo_air": {
+   "id": "5db8e076-6fdb-4fe4-ad23-eacc9992ac9c",
+   "kind": "object",
+   "name": "Evolved - HurjiMon"
+  },
+  "evo_death": {
+   "id": "06fc2f3f-c764-4b98-ac96-14f6be001570",
+   "kind": "object",
+   "name": "Evolved - ReajiMon"
+  },
+  "evo_earth": {
+   "id": "c0eea8bd-d742-4b99-9c38-b1d649edf1c8",
+   "kind": "gallery",
+   "name": "Evolved - QuajiMon"
+  },
+  "evo_fire": {
+   "id": "71e20f81-91e6-4c8a-b87b-f95a7a1ea6e3",
+   "kind": "object",
+   "name": "Evolved - InfajiMon"
+  },
+  "evo_life": {
+   "id": "b8cb6344-ec68-45e2-83db-2bf4b07680dc",
+   "kind": "object",
+   "name": "Evolved - VerjiMon"
+  },
+  "evo_light": {
+   "id": "2598d48c-f4f6-42e0-8196-e3463d229235",
+   "kind": "object",
+   "name": "Evolved - RadjiMon"
+  },
+  "evo_naji": {
+   "id": "4f2071ce-3f20-4fdb-a2ba-2f667620ec3f",
+   "kind": "object",
+   "name": "Evolved - NovajiMon"
+  },
+  "evo_void": {
+   "id": "73ad7177-6a8c-4dfd-897e-8b12d9f03714",
+   "kind": "object",
+   "name": "Evolved - SinjiMon"
+  },
+  "evo_water": {
+   "id": "622b8bf2-8607-4eff-93ea-c86e28ae3e5c",
+   "kind": "object",
+   "name": "Evolved - TsujiMon"
+  },
+  "fusion_air_death": {
+   "id": "7e1d7ac4-74e6-419e-9916-7cb6832ecc6e",
+   "kind": "object",
+   "name": "Fusion - WrajiMon"
+  },
+  "fusion_air_life": {
+   "id": "d80e3ff8-ecbf-442d-8486-0006327ed241",
+   "kind": "object",
+   "name": "Fusion - SpojiMon"
+  },
+  "fusion_air_light": {
+   "id": "1b76ed77-0ac1-4b6a-9fb6-d3e5e15685dc",
+   "kind": "gallery",
+   "name": "Fusion - AurojiMon"
+  },
+  "fusion_air_void": {
+   "id": "fd46b29d-817a-4b21-b6aa-30e6cb1c0f8b",
+   "kind": "object",
+   "name": "Fusion - RifjiMon"
+  },
+  "fusion_earth_air": {
+   "id": "025676b5-cadf-45f5-a639-be49d022c4f4",
+   "kind": "object",
+   "name": "Fusion - SanjiMon"
+  },
+  "fusion_earth_death": {
+   "id": "fc7bbccf-da80-486b-9a7a-12c6dfc37eff",
+   "kind": "object",
+   "name": "Fusion - GrajiMon"
+  },
+  "fusion_earth_life": {
+   "id": "0754e200-7577-4db7-8431-8ee5b0d9a1a3",
+   "kind": "object",
+   "name": "Fusion - BriajiMon"
+  },
+  "fusion_earth_light": {
+   "id": "ecb10814-98b8-4fcd-9e6e-a70387464930",
+   "kind": "object",
+   "name": "Fusion - CryjiMon"
+  },
+  "fusion_earth_void": {
+   "id": "95ecc8ba-a04c-4e2d-91b4-170a96848dcd",
+   "kind": "object",
+   "name": "Fusion - ObjiMon"
+  },
+  "fusion_fire_air": {
+   "id": "a1a028fe-f106-471d-8fc1-7f5705d31412",
+   "kind": "object",
+   "name": "Fusion - PlajiMon"
+  },
+  "fusion_fire_death": {
+   "id": "6032072a-b89f-4518-86f4-50cc01d66d48",
+   "kind": "object",
+   "name": "Fusion - HelajiMon"
+  },
+  "fusion_fire_earth": {
+   "id": "8cfdcd63-8d73-418d-9e42-69d3776f22ae",
+   "kind": "object",
+   "name": "Fusion - MagjiMon"
+  },
+  "fusion_fire_life": {
+   "id": "feba3706-b2a4-4201-bf3c-ca5f89e20827",
+   "kind": "object",
+   "name": "Fusion - PhojiMon"
+  },
+  "fusion_fire_light": {
+   "id": "93427494-d1d2-4a86-885c-887f884b0f83",
+   "kind": "object",
+   "name": "Fusion - SolajiMon"
+  },
+  "fusion_fire_void": {
+   "id": "85267c8f-0f99-4b6d-a984-496397bfd7fa",
+   "kind": "object",
+   "name": "Fusion - NethajiMon"
+  },
+  "fusion_fire_water": {
+   "id": "c6486bea-ed81-4e24-a665-053c22ff789f",
+   "kind": "object",
+   "name": "Fusion - StajiMon"
+  },
+  "fusion_life_death": {
+   "id": "f43a23bd-e3a7-4d69-8a32-a712b51c5db3",
+   "kind": "object",
+   "name": "Fusion - CycjiMon"
+  },
+  "fusion_light_death": {
+   "id": "ff86ad30-9606-4ed0-8d9c-b509a9a6cde6",
+   "kind": "object",
+   "name": "Fusion - JudjiMon"
+  },
+  "fusion_light_life": {
+   "id": "2f9d17ab-0243-4af4-bd72-dba518f4200c",
+   "kind": "gallery",
+   "name": "Fusion - BlojiMon"
+  },
+  "fusion_light_void": {
+   "id": "1c5dcb28-50a1-4fa4-90db-2c788cbc8855",
+   "kind": "gallery",
+   "name": "Fusion - EclijiMon"
+  },
+  "fusion_void_death": {
+   "id": "76f94917-cc32-4301-9d3b-985fa845b4a7",
+   "kind": "object",
+   "name": "Fusion - OblijiMon"
+  },
+  "fusion_void_life": {
+   "id": "1bb3ce27-c455-420f-976a-95d555e07c8e",
+   "kind": "object",
+   "name": "Fusion - ParajiMon"
+  },
+  "fusion_water_air": {
+   "id": "eba0834d-2b7d-49d2-a634-6ae9be4b7383",
+   "kind": "object",
+   "name": "Fusion - BliajiMon"
+  },
+  "fusion_water_death": {
+   "id": "64f20862-647b-4aa7-8826-f683988193ac",
+   "kind": "object",
+   "name": "Fusion - StyjiMon"
+  },
+  "fusion_water_earth": {
+   "id": "5c1b98bc-55bb-4870-a724-99c8a60f23bf",
+   "kind": "object",
+   "name": "Fusion - SwajiMon"
+  },
+  "fusion_water_life": {
+   "id": "e6167096-d646-40e3-aadd-5e45ccc0e967",
+   "kind": "object",
+   "name": "Fusion - OajiMon"
+  },
+  "fusion_water_light": {
+   "id": "b27a6919-fb11-4038-bc5e-bd143d755aaf",
+   "kind": "object",
+   "name": "Fusion - PrijiMon"
+  },
+  "fusion_water_void": {
+   "id": "c8725d8c-6c9e-46d6-87a2-e51c67f33ac7",
+   "kind": "object",
+   "name": "Fusion - AbajiMon"
+  },
+  "hero": {
+   "id": "0c225617-c649-4698-91bd-6cf37da1b3e3",
+   "kind": "object",
+   "name": "Hero"
+  },
+  "lunamon": {
+   "id": "f5e25fe7-361a-4c0e-a7a0-c4869cadd129",
+   "kind": "object",
+   "name": "LunaMon"
+  },
+  "region_01:front": {
+   "id": "e3494074-027f-4dc0-b489-c7d19146b768",
+   "kind": "gallery",
+   "name": "Map R01 - Hearthwood Village - front"
+  },
+  "region_01:ground": {
+   "id": "c49f81a7-900e-4739-98a5-3a94571eb0d0",
+   "kind": "gallery",
+   "name": "Map R01 - Hearthwood Village - ground"
+  },
+  "region_01:map": {
+   "id": "1acb0a0d-9374-453a-b9e1-8aa964d7927c",
+   "kind": "map",
+   "name": "Map R01 - Hearthwood Village",
+   "tiles": "0bf21c6d-ebe4-4a8d-935f-0d3b0b530278"
+  },
+  "region_01:top": {
+   "id": "62a9a579-dfb3-49a9-bf17-811613b73eec",
+   "kind": "gallery",
+   "name": "Map R01 - Hearthwood Village - top"
+  },
+  "region_02:front": {
+   "id": "5d840e22-341f-4690-84d4-b6d7e77618c3",
+   "kind": "gallery",
+   "name": "Map R02 - Brambledeep Wilds - front"
+  },
+  "region_02:ground": {
+   "id": "3119446d-c01a-41d4-a457-2f75aed358a9",
+   "kind": "gallery",
+   "name": "Map R02 - Brambledeep Wilds - ground"
+  },
+  "region_02:map": {
+   "id": "b144dd83-f55e-43d9-95f3-c1dcbcf55add",
+   "kind": "map",
+   "name": "Map R02 - Brambledeep Wilds",
+   "tiles": "29e8d430-7115-46a5-8c3a-8bb00f71c197"
+  },
+  "region_02:top": {
+   "id": "6b4fcb00-5929-41ce-b65e-1b207398ab10",
+   "kind": "gallery",
+   "name": "Map R02 - Brambledeep Wilds - top"
+  },
+  "region_03:front": {
+   "id": "cbea3222-8d71-48e4-a288-87f3fd19b595",
+   "kind": "gallery",
+   "name": "Map R03 - Tidebreak Coast - front"
+  },
+  "region_03:ground": {
+   "id": "f2196cfd-3583-4b8d-b0da-99f0c54cd739",
+   "kind": "gallery",
+   "name": "Map R03 - Tidebreak Coast - ground"
+  },
+  "region_03:map": {
+   "id": "9c22d2de-71de-41f0-975e-3d62e9fefced",
+   "kind": "map",
+   "name": "Map R03 - Tidebreak Coast",
+   "tiles": "4169952d-a2ec-4a3c-babb-cec20a4f068c"
+  },
+  "region_03:top": {
+   "id": "a08e5603-6335-4b11-899f-52443e9fb6aa",
+   "kind": "gallery",
+   "name": "Map R03 - Tidebreak Coast - top"
+  },
+  "region_04:front": {
+   "id": "58478209-4a37-4ea6-8c08-ed5ab50b5ea6",
+   "kind": "gallery",
+   "name": "Map R04 - Windspire Ridge - front"
+  },
+  "region_04:ground": {
+   "id": "27d5a685-c8a9-4875-bf5f-5723601d082e",
+   "kind": "gallery",
+   "name": "Map R04 - Windspire Ridge - ground"
+  },
+  "region_04:map": {
+   "id": "3079d5e4-6322-4409-b920-7fcf6f1a1858",
+   "kind": "map",
+   "name": "Map R04 - Windspire Ridge",
+   "tiles": "9f6d2c60-cf62-430a-932e-ba5c43e8b32e"
+  },
+  "region_04:top": {
+   "id": "6cd677ef-042a-4670-9be3-0d43a1dd054c",
+   "kind": "gallery",
+   "name": "Map R04 - Windspire Ridge - top"
+  },
+  "region_05:front": {
+   "id": "64741337-ce3a-4239-b1f9-c65e49e673b8",
+   "kind": "gallery",
+   "name": "Map R05 - Cinderfall Caldera - front"
+  },
+  "region_05:ground": {
+   "id": "1b72781a-3bcf-4127-9015-ac973bf856df",
+   "kind": "gallery",
+   "name": "Map R05 - Cinderfall Caldera - ground"
+  },
+  "region_05:map": {
+   "id": "21fb8500-07eb-404e-91d7-64d64d570d65",
+   "kind": "map",
+   "name": "Map R05 - Cinderfall Caldera",
+   "tiles": "bae4b124-a907-4b7f-bad6-386cfbe7a966"
+  },
+  "region_05:top": {
+   "id": "79c77357-66b8-476d-a00d-055794468c04",
+   "kind": "gallery",
+   "name": "Map R05 - Cinderfall Caldera - top"
+  },
+  "region_06:front": {
+   "id": "1249c961-a063-4853-b74c-372252e3695d",
+   "kind": "gallery",
+   "name": "Map R06 - Elderbloom Canopy - front"
+  },
+  "region_06:ground": {
+   "id": "26d74e27-b25e-4346-91c6-d6f4703894ce",
+   "kind": "gallery",
+   "name": "Map R06 - Elderbloom Canopy - ground"
+  },
+  "region_06:map": {
+   "id": "56652b5e-9190-4c5e-8830-a7a8b25e7b7e",
+   "kind": "map",
+   "name": "Map R06 - Elderbloom Canopy",
+   "tiles": "956a789b-590a-48a3-a0d4-e28e88f75fd5"
+  },
+  "region_06:top": {
+   "id": "7789da11-b717-42a6-8383-1585661e8ed0",
+   "kind": "gallery",
+   "name": "Map R06 - Elderbloom Canopy - top"
+  },
+  "region_07:front": {
+   "id": "a18c42cc-4afc-4d0d-8baf-5d750b3e1201",
+   "kind": "gallery",
+   "name": "Map R07 - Ashen Hollow - front"
+  },
+  "region_07:ground": {
+   "id": "1e0a21aa-bb4c-4071-af5d-3d2eee679ba4",
+   "kind": "gallery",
+   "name": "Map R07 - Ashen Hollow - ground"
+  },
+  "region_07:map": {
+   "id": "47672184-1b30-4e38-b0e9-5e18014d6540",
+   "kind": "map",
+   "name": "Map R07 - Ashen Hollow",
+   "tiles": "e19cd7c0-6bcb-4fe8-981c-d74b691060ba"
+  },
+  "region_07:top": {
+   "id": "45ac49a9-a5e9-4f92-9e05-66651d8f5453",
+   "kind": "gallery",
+   "name": "Map R07 - Ashen Hollow - top"
+  },
+  "region_08:front": {
+   "id": "20d54afa-db93-46a5-8e9a-1f065797ed05",
+   "kind": "gallery",
+   "name": "Map R08 - Sunspire Sanctum - front"
+  },
+  "region_08:ground": {
+   "id": "aa4fb8bb-79b8-4468-b58d-da186da08df1",
+   "kind": "gallery",
+   "name": "Map R08 - Sunspire Sanctum - ground"
+  },
+  "region_08:map": {
+   "id": "fb301067-cdf2-4087-b7a3-c1c5e02a19b6",
+   "kind": "map",
+   "name": "Map R08 - Sunspire Sanctum",
+   "tiles": "1e5101ad-d0f4-4459-97dd-9705dd5a70bd"
+  },
+  "region_08:top": {
+   "id": "40b4202d-8c5a-445b-83ce-fd3be8935fa4",
+   "kind": "gallery",
+   "name": "Map R08 - Sunspire Sanctum - top"
+  },
+  "region_09:front": {
+   "id": "3558269f-1bb8-4aa7-9224-5eeddfef769c",
+   "kind": "gallery",
+   "name": "Map R09 - Nullveil Expanse - front"
+  },
+  "region_09:ground": {
+   "id": "08cc11a4-3438-4533-844a-eafd50a60fcb",
+   "kind": "gallery",
+   "name": "Map R09 - Nullveil Expanse - ground"
+  },
+  "region_09:map": {
+   "id": "677b2b6a-a082-4f16-9f53-7f510d66818a",
+   "kind": "map",
+   "name": "Map R09 - Nullveil Expanse",
+   "tiles": "c4e4be14-df29-47f4-bf12-a83328520b41"
+  },
+  "region_09:top": {
+   "id": "487d6d97-ecde-4a1b-9848-9ac27aeab3b1",
+   "kind": "gallery",
+   "name": "Map R09 - Nullveil Expanse - top"
+  },
+  "region_10:front": {
+   "id": "b0112004-9940-43b3-a2ea-a4f67f423ff1",
+   "kind": "gallery",
+   "name": "Map R10 - Shattered Hearthwood - front"
+  },
+  "region_10:ground": {
+   "id": "0959ee5d-9810-4e8c-9e4b-c7188aab6ab5",
+   "kind": "gallery",
+   "name": "Map R10 - Shattered Hearthwood - ground"
+  },
+  "region_10:map": {
+   "id": "916b9763-98bd-4580-ba31-7dbfdc769053",
+   "kind": "map",
+   "name": "Map R10 - Shattered Hearthwood",
+   "tiles": "570bdcab-59d4-4b40-ac85-560b69bcfcb9"
+  },
+  "region_10:top": {
+   "id": "555db69c-88e6-403c-a4f0-02c0c814a4f9",
+   "kind": "gallery",
+   "name": "Map R10 - Shattered Hearthwood - top"
+  },
+  "region_11:front": {
+   "id": "5be8a199-6d93-4ee6-98a0-97a8528d6e70",
+   "kind": "gallery",
+   "name": "Map R11 - Ironwall Bastion - front"
+  },
+  "region_11:ground": {
+   "id": "24a1e1c5-101d-436d-8f8f-caabfd3b6fbc",
+   "kind": "gallery",
+   "name": "Map R11 - Ironwall Bastion - ground"
+  },
+  "region_11:map": {
+   "id": "8e3a79fa-24d2-4e97-a2de-fbfa7cd08a19",
+   "kind": "map",
+   "name": "Map R11 - Ironwall Bastion",
+   "tiles": "9e9b14e3-23b7-4cf4-b1f4-cb580ffab5c1"
+  },
+  "region_11:top": {
+   "id": "66f410ef-ada7-41a4-b9db-8e1daa454aa1",
+   "kind": "gallery",
+   "name": "Map R11 - Ironwall Bastion - top"
+  },
+  "region_12:front": {
+   "id": "69a57adf-936c-45d9-baa9-b30759448631",
+   "kind": "gallery",
+   "name": "Map R12 - Stonebloom Keep - front"
+  },
+  "region_12:ground": {
+   "id": "1a562be8-a468-426c-82c2-69aa9cdc8526",
+   "kind": "gallery",
+   "name": "Map R12 - Stonebloom Keep - ground"
+  },
+  "region_12:map": {
+   "id": "ef758a94-9a40-49da-8684-0470f72082fa",
+   "kind": "map",
+   "name": "Map R12 - Stonebloom Keep",
+   "tiles": "9e743f53-d1b7-4dd8-bc24-e17087c68548"
+  },
+  "region_12:top": {
+   "id": "3264ae11-8c8a-4470-94cd-2150a1d16093",
+   "kind": "gallery",
+   "name": "Map R12 - Stonebloom Keep - top"
+  },
+  "region_13:front": {
+   "id": "f7eaab6b-acb7-43bc-af5a-23d84ea57ee5",
+   "kind": "gallery",
+   "name": "Map R13 - Port Maris - front"
+  },
+  "region_13:ground": {
+   "id": "106958ee-7a55-4839-8b2e-8cd7f92365d4",
+   "kind": "gallery",
+   "name": "Map R13 - Port Maris - ground"
+  },
+  "region_13:map": {
+   "id": "74a9c539-fe96-4125-8003-4bd2c0473535",
+   "kind": "map",
+   "name": "Map R13 - Port Maris",
+   "tiles": "19c6aa6d-c730-416d-b000-d86339d555ae"
+  },
+  "region_13:top": {
+   "id": "878fb3b4-f3e3-4559-919e-2fb5ae95609b",
+   "kind": "gallery",
+   "name": "Map R13 - Port Maris - top"
+  },
+  "region_14:front": {
+   "id": "bd1eb321-6219-4ed4-9db3-7c698fd7a97d",
+   "kind": "gallery",
+   "name": "Map R14 - Cloudcrest Spire - front"
+  },
+  "region_14:ground": {
+   "id": "822c5444-b473-492b-b170-ab75eac8fff0",
+   "kind": "gallery",
+   "name": "Map R14 - Cloudcrest Spire - ground"
+  },
+  "region_14:map": {
+   "id": "5cef9857-456f-4c36-b14a-b7470dd1376a",
+   "kind": "map",
+   "name": "Map R14 - Cloudcrest Spire",
+   "tiles": "c1a3cb43-6717-4535-b8d2-24bd63927145"
+  },
+  "region_14:top": {
+   "id": "08bb8b89-5513-4e56-813f-91e6f2213858",
+   "kind": "gallery",
+   "name": "Map R14 - Cloudcrest Spire - top"
+  },
+  "region_15:front": {
+   "id": "d0df8e1d-8f14-486a-8c89-11096a2a7e10",
+   "kind": "gallery",
+   "name": "Map R15 - Pyreforge Foundry - front"
+  },
+  "region_15:ground": {
+   "id": "8def8e32-d8b0-44a0-ae7d-14d643734bf8",
+   "kind": "gallery",
+   "name": "Map R15 - Pyreforge Foundry - ground"
+  },
+  "region_15:map": {
+   "id": "692e19c6-7c2e-4f50-b538-11095a8fe4c2",
+   "kind": "map",
+   "name": "Map R15 - Pyreforge Foundry",
+   "tiles": "296817b5-3539-49b8-954e-fa8973f00405"
+  },
+  "region_15:top": {
+   "id": "00fdba3e-2e93-41b5-a60b-dc72e61e7e95",
+   "kind": "gallery",
+   "name": "Map R15 - Pyreforge Foundry - top"
+  },
+  "region_16:front": {
+   "id": "9b8f29a3-2f16-4003-a170-4e93b6ad8710",
+   "kind": "gallery",
+   "name": "Map R16 - Sylvanhold Haven - front"
+  },
+  "region_16:ground": {
+   "id": "39b3ae43-2a5f-4f2a-88b0-08077e488c93",
+   "kind": "gallery",
+   "name": "Map R16 - Sylvanhold Haven - ground"
+  },
+  "region_16:map": {
+   "id": "2b6f6f2a-7bbb-4d31-a7dd-dada7f79c82c",
+   "kind": "map",
+   "name": "Map R16 - Sylvanhold Haven",
+   "tiles": "72815555-7737-4f76-8718-13267b42d34d"
+  },
+  "region_16:top": {
+   "id": "48e57050-47eb-49a5-bba9-7977fbebe76d",
+   "kind": "gallery",
+   "name": "Map R16 - Sylvanhold Haven - top"
+  },
+  "region_17:front": {
+   "id": "b361c24e-37a9-4704-b343-d551ca626203",
+   "kind": "gallery",
+   "name": "Map R17 - Gloomspire Ward - front"
+  },
+  "region_17:ground": {
+   "id": "e232d3a4-cec7-4b06-927c-840cac2cc548",
+   "kind": "gallery",
+   "name": "Map R17 - Gloomspire Ward - ground"
+  },
+  "region_17:map": {
+   "id": "4fec8f08-c828-4c7a-9adc-87bb4d62aa62",
+   "kind": "map",
+   "name": "Map R17 - Gloomspire Ward",
+   "tiles": "d70e24fe-b6de-43b3-a6c8-1c3b45696985"
+  },
+  "region_17:top": {
+   "id": "d0bfe589-3fe0-4671-ac6f-1db0ae9f0381",
+   "kind": "gallery",
+   "name": "Map R17 - Gloomspire Ward - top"
+  },
+  "region_18:front": {
+   "id": "f6c121ae-b632-42ea-8c3c-4bd6fb2bbbc8",
+   "kind": "gallery",
+   "name": "Map R18 - Dawncrest Basilica - front"
+  },
+  "region_18:ground": {
+   "id": "8a5e9af2-ea44-494c-8dab-63e5b44d613e",
+   "kind": "gallery",
+   "name": "Map R18 - Dawncrest Basilica - ground"
+  },
+  "region_18:map": {
+   "id": "327b51ab-3665-4206-8998-c072eac5ba86",
+   "kind": "map",
+   "name": "Map R18 - Dawncrest Basilica",
+   "tiles": "e13bb3e9-b7c8-489a-889c-2360bdcccb47"
+  },
+  "region_18:top": {
+   "id": "7bebd7f8-9eac-4b82-a28e-998a1d441d98",
+   "kind": "gallery",
+   "name": "Map R18 - Dawncrest Basilica - top"
+  },
+  "region_19:front": {
+   "id": "ceb934b2-1566-41a3-9a0d-bf77cf8238a0",
+   "kind": "gallery",
+   "name": "Map R19 - Riftwatch Outpost - front"
+  },
+  "region_19:ground": {
+   "id": "7fa6bcd7-3115-4125-a6ae-deb1d4116dcb",
+   "kind": "gallery",
+   "name": "Map R19 - Riftwatch Outpost - ground"
+  },
+  "region_19:map": {
+   "id": "620b1df9-6812-43b4-9a16-0ed884b6bd01",
+   "kind": "map",
+   "name": "Map R19 - Riftwatch Outpost",
+   "tiles": "c459cc95-a486-452d-abef-f8c1d6f74139"
+  },
+  "region_19:top": {
+   "id": "9ef875f0-667b-453e-bd0b-f92ebac425e8",
+   "kind": "gallery",
+   "name": "Map R19 - Riftwatch Outpost - top"
+  },
+  "region_20:front": {
+   "id": "1eff79d7-69e3-4e42-b44e-12fc73c8f612",
+   "kind": "gallery",
+   "name": "Map R20 - Aurelia Capital - front"
+  },
+  "region_20:ground": {
+   "id": "b2b467d6-a896-4142-85bf-842769bab42e",
+   "kind": "gallery",
+   "name": "Map R20 - Aurelia Capital - ground"
+  },
+  "region_20:map": {
+   "id": "8e3fa6fd-343f-4722-809e-a429c368ed67",
+   "kind": "map",
+   "name": "Map R20 - Aurelia Capital",
+   "tiles": "9c4ae75f-4ee4-4e9c-b75a-0d65d96c0fe1"
+  },
+  "region_20:top": {
+   "id": "52a4beff-1e40-4535-b2c3-4f48adf36154",
+   "kind": "gallery",
+   "name": "Map R20 - Aurelia Capital - top"
+  }
+ },
+ "folders": {
+  "1_core": "960942f4-8f3c-46dc-8a7c-72e2f5394469",
+  "2_act1_maps": "18b53fad-1320-40e7-94c9-324dfb3bc3d8",
+  "3_act1_monsters": "95586e70-334e-4cee-aef7-b2e984f14373",
+  "4_cards": "828996d7-4cb4-4d66-b38e-2bc5676ba067",
+  "5_fusion": "7db9e671-6e72-4839-b6e3-a33ccf8bf0df",
+  "6_act2_monsters": "13ec924d-17c5-4aff-b7a2-5c8f1ffacf11",
+  "7_act2_maps": "d8abce54-47ed-41f3-912a-3e28e23fd7c6"
+ }
+}

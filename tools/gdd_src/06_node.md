@@ -1,13 +1,14 @@
-## 6. Normal Node Ağacı (79 Node)
+## 6. Normal Node Ağacı ({{X:node_count}} Node)
 
 ### 6.1. Mimari, Satın Alma ve Respec
 
-- **Yapı:** ortada **MajiMon Awakening (Root)** bulunur. Ondan dört ana dal ve bir NajiMon gövdesi çıkar:
+- **Yapı:** ortada **MajiMon Awakening (Root)** bulunur. Ondan dört ana dal, bir NajiMon gövdesi ve bir Stamina gövdesi çıkar:
   - **Health:** Kuzey.
   - **Attack:** Doğu.
   - **Utility:** Batı.
   - **Chance:** Güney.
   - **NajiMon gövdesi:** Kuzey-Doğu diyagonali.
+  - **Stamina gövdesi:** Kuzey-Batı diyagonali. Endurance I–XI (her bölge için bir Max Stamina Node'u), Steady Pace ve Deep Breath (tüketim azaltma) (§2.6).
 - **Element dağılımı:** her ana dalda 2 elementin Unlock + Pasif + Evolve zinciri vardır.
   - **Health:** Water, Life.
   - **Attack:** Fire, Air.
@@ -21,29 +22,30 @@
 - **Mühürlü Node:** Fusion Synergy, ilk Rebirth'e kadar adı ve açıklaması "???" ile maskelenir ve alınamaz. Fusion sürprizi böylece Act 1'de korunur (inceleme s.8). Fusion sekmesi de Act 1'de "???" görünür.
 - **Izgara konumu (Godot):** dal-yerel `(d = derinlik, l = şerit)` → ekran ızgarası. 1 hücre = 96 px önerilir.
   - Root `(0,0)`.
-  - NajiMon gövdesi: `(d, −d)`.
+  - NajiMon gövdesi: `(d, −d)`. Stamina gövdesi: `(−d − l, −d + l)`.
   - Health: `(l, −d)`; Attack: `(d, l)`; Utility: `(−d, l)`; Chance: `(l, d)`.
   - Tablolardaki `ızgara` sütunu bu dönüşümün sonucudur.
 
 ### 6.2. Prolog ve Root
 
-Oyunun ilk run'ı **senaryolu Prolog**dur (v1 FTUE, dakika 0–2). Realm henüz uyanmamıştır:
+**Karar (§18, 8 Aralık 2026):** önce hikâye, sonra savaş; ölmeden (ya da Stamina bitmeden) Node ekranına geçilmez.
 
-1. Oyuncu Mouse ile {{P:prologue_kills}} Ön Sıra düşmanı keser ({{P:prologue_kills}} NC).
-2. Ardından "Realm Çöküşü" ara sahnesiyle run biter. Bu bir savaş sonucu değildir. Oyuncu {{P:prologue_seconds}} sn içinde {{P:prologue_kills}} kesimi tamamlamazsa Prolog yine biter ve en az 1 NC verilir; Root her durumda alınabilir.
-3. Node ekranında yalnızca parlayan Root görünür: **MajiMon Awakening (1 NC)**.
-4. Root alınınca NajiMon satın alımı ve 4 dal açılır.
+1. Yeni profilde **Revive**'a basılınca önce "Realm Collapse" ara sahnesi oynar (§11.4). Ara sahne bitince ilk run başlar.
+2. İlk run **sıradan bir run'dır**: F1'den başlar, LunaMon ana karakterin yanındadır ve oyuncu Mouse ile savaşır. Run, can ya da Stamina bitince sona erer; Node'suz ~{{X:first_run_s}} sn sürer (§2.6).
+3. Özet ekranından sonra Node ekranında yalnızca parlayan Root görünür: **MajiMon Awakening (1 NC)**. İlk run, oyuncu hiç düşman kesemese bile Root'un fiyatını garanti eder.
+4. Root alınınca NajiMon satın alımı, 4 dal ve Stamina gövdesi açılır.
 
-Prolog yalnızca profilin ilk run'ında oynanır. Simülasyon da bu kuralla çalışır; 2. run F1'den başlar ve medyanda F30 Boss'una ulaşır.
+Ara sahne yalnızca profilin ilk run'ından önce oynanır. Simülasyon da ilk run'ı bu kuralla oynar.
 
 ### 6.3. Fiyat Üretimi (tek formül)
 
-Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyuncunun o seviyeyi satın alması beklenen kattır ve `tools/calibrate.py` ile üretilir. Kalibrasyonun kuralı: planlanan seviyeler alınmış bir oyuncunun her kattaki tek hedef DPS / Ön Sıra HP oranı ≈ 3'tür (Milestone bölgelerinde 4.5, F30/F40'ta 3.6). Böylece ağaç gücü kat kat düzgün dağılır.
+Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyuncunun o seviyeyi satın alması beklenen kattır ve `tools/calibrate.py` ile üretilir. Kalibrasyonun kuralı: planlanan seviyeler alınmış bir oyuncunun her kattaki savaş fazlası hedef değeri tutturur; hedef oyun başında düşüktür ve katla birlikte artar, Boss katlarında Boss'un kesilebilir olması da aranır (`calibrate.py`: `S_EARLY`, `S_TARGET`, `MILESTONE_S`). Böylece oyun başı zorlar ve ağaç gücü kat kat düzgün dağılır.
 
 - **Fiyat:** `Fiyat(L) = yuvarla(10^(C(tf_L) + {{P:node_cost_scale}}))`.
-- **C(tf):** dayanak noktaları arasında doğrusal enterpolasyondur. Dayanaklar, o kata kadar giden bir run'ın NodeCoin gelirinin ~%50'sidir: {{X:node_anchors}}.
+- **C(tf):** dayanak noktaları arasında doğrusal enterpolasyondur. Dayanaklar, o katta biten bir run'ın beklenen NodeCoin gelirinin sabit bir payıdır (`calibrate.py --fit`, `COST_FRACTION`); böylece her run birkaç Node seviyesi aldırır: {{X:node_anchors}}.
 - **F100 sonrası:** kat başına +{{P:node_cost_slope_after}} (Act 2 Node'ları; efektif kat = kat + 6.64 × Rebirth).
-- **Artış koruması:** bir seviye, önceki seviyenin en az ×1.10'u olacak şekilde düzeltilir.
+- **Artış koruması:** bir seviye, önceki seviyenin en az ×1.10'u ve en az 1 fazlası olacak şekilde düzeltilir (küçük fiyatlarda da her seviye bir öncekinden pahalıdır).
+- **Oyun başı (karar §18):** ilk Node'lar 1–2 NodeCoin'dir (Endurance I ve Sharp Click I'in ilk seviyeleri 1 NC); fiyatlar hedef katla birlikte üstel büyür.
 - **Yuvarlama:**
   - 100'ün altı tam sayıya yuvarlanır.
   - 100 ve üstü ilk 2 anlamlı basamağa yuvarlanır (1234 → 1200).
@@ -75,6 +77,10 @@ Sütunlar:
 #### Root ve NajiMon Gövdesi
 
 {{T:nodes:root+naji}}
+
+#### Stamina Gövdesi (Kuzey-Batı)
+
+{{T:nodes:stamina}}
 
 #### Health (Kuzey) — Water, Life
 

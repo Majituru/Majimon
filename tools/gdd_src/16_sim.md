@@ -18,7 +18,7 @@
 
 {{T:sim_summary}}
 
-**Karar notu (7 Aralık 2026):** kullanıcının akış kuralı (normal Boss başına en fazla 3 run, neredeyse her ölümde Node) saat hedeflerinden **önceliklidir**. Simülasyonda Act 1 ≈ {{X:act1_h}} saat ve F200 ≈ {{X:f200_h}} saattir. Gerçek oyuncu için tahmin: Act 1 ≈ 4–5 sa, F200 ≈ 22–26 sa. Süre, akışı bozmadan aşağıdaki "zaman düğmeleri" ile ayarlanabilir.
+**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~{{X:act1_run_len}} dk) ve Act 1 ~{{X:act1_runs}} run sürer; normal bir Boss Act 1'de ortalama ~{{X:act1_boss_runs}} run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ {{X:act1_h}} saat ve F200 ≈ {{X:f200_h}} saattir; gerçek oyuncu ×1.3–1.5 sürer.
 
 ### 16.3. Boss Başına Run Sayısı
 
@@ -41,6 +41,9 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 | `wave_gap_s` | {{P:wave_gap_s}} sn | Dalga arası bekleme. +1 sn ≈ kat başına +10 sn. Run sayısını değiştirmez. |
 | `slot_stagger_s` | {{P:slot_stagger_s}} sn | Yuva doğuş aralığı. Run başına toplam süreyi uzatır. |
 | `floor_transition_s` | {{P:floor_transition_s}} sn | Kat geçişi yürüme animasyonu |
+| `upgrade_overcap_growth` | ×{{P:upgrade_overcap_growth}} | Yumuşak tavanın üstündeki her seviyenin ek fiyat çarpanı. Küçültmek run içi alımı sıklaştırır ve Rebirth MonCoin çarpanını güçlendirir. |
+| `stamina_step_mult`, `stamina_step_max` | ×{{P:stamina_step_mult}}, {{P:stamina_step_max}} | Act 2 / Endless'ta sınır bölgesinin Stamina bütçesi. Tüketim artışından ({{P:stamina_drain_growth}}) büyük seçilirse Act 2 run'ları uzar. |
+| `stamina_base`, `stamina_drain_*` | {{P:stamina_base}}; {{P:stamina_drain_base}} / {{P:stamina_drain_r2}} / ×{{P:stamina_drain_growth}} | Run uzunluğunu ve bölge başına gereken Endurance yatırımını belirler (§2.6). |
 | `node_cost_scale` | {{P:node_cost_scale}} | +0.1 → tüm Node'lar %26 pahalı. Run sayısını **artırır**; akış kuralı yeniden doğrulanmalıdır. |
 
 ### 16.7. Bilinen Yaklaşımlar
@@ -51,3 +54,20 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 - **Boss yetenekleri:** ortalama DPS'i değiştirmez (bütçe kuralı, §3.4). Simülasyon yalnızca normal vuruş DPS'ini kullanır.
 
 Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülür.
+
+### 16.8. Oyuncu Tipi Testi (Denge v3.1)
+
+`tools/playtest.py` aynı oyunu farklı Node alım alışkanlıklarıyla oynatır ({{X:playtest_seeds}} tohum, {{X:playtest_hours}} saat sınırı) ve şunları ölçer: ilk Boss, Act 1 ve Crown süresi; en uzun tıkanma (rekor kat ilerlemeden geçen run ve süre); Node alınamayan run oranı; run içinde alımsız geçen süreler. Sonuçlar `sim_report.py` ile `sim_results.json`'a yazılır.
+
+{{T:playtest}}
+
+**Okuma:**
+
+- **Sıra önemsiz, ihmal önemli.** Planlı, en ucuzu alan ve rastgele alan oyuncu birbirine yakın sürede bitirir: her run'da bir şey alan oyuncu cezalandırılmaz. Tek dala yüklenen ya da yalnızca pahalı Node'u bekleyen oyuncu yavaşlar ama bitirir.
+- **Stamina almayan oyuncu F1'de kalır** (kullanıcı kararı: Stamina Node'u almadan derine gidilemez). Özet ekranı bitiş nedenine göre ne alınacağını söyler (`ui.summary.tip_exhausted`, `ui.summary.tip_death`), ipuçları Stamina dalını gösterir.
+- **Build yapmayan oyuncu Act 2'yi geçemez** (kullanıcı kararı): element sınıfı ve Evolve açmayan oyuncu ilk Rebirth'lerden sonra duvara toslar.
+- **Alımsız süre:** hiçbir oyuncu tipinde run içinde {{X:idle_target_s}} sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer {{X:idle_max_s}} sn, en uzun run {{X:run_max_min}} dk'dır (Endless {{X:endless_run_max_min}} dk).
+
+**Gerçek motorda karşılaştırma:** aynı test Godot'ta bot ile de oynatılır (`game/tests/run_tests.gd`, `-- --only=playtest --until=crown`): bot yeni profilden başlar, Auto-Strike gibi vurur, harcama algoritmasıyla (§5.4) alır, kartları Auto-Pick kuralıyla seçer, Node'ları politikasına göre alır ve her Rebirth'ü yapar. İlk Boss, Act 1, Crown süreleri ve en uzun alımsız süre simülasyonla karşılaştırılır; fark büyükse önce simülasyon düzeltilir (§15.6).
+
+**Bu testle bulunan ve düzeltilenler (8 Aralık 2026):** sert Upgrade tavanı (Act 2'de 5–40 dk alımsız süre) → yumuşak tavan; Act 2'de etkisiz Stamina (10 katta 23 dakikalık sürünme, 70 dakikalık run) → Rekor Boss basamağı; Endless'ın 2 saatlik ilk run'ı → Ascension tabanı F{{P:endless_enemy_floor_min}} ve {{P:crown_ascension}} başlangıç seviyesi; simülasyonda MutateCoin'in bir run gecikmeyle harcanması ve Sovereign's Decree'nin çift sayılması.

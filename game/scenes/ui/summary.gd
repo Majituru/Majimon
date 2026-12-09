@@ -29,7 +29,11 @@ func _ready() -> void:
 	var title := UiTheme.title_label(tr("ui.summary.title"), 40)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	var cause := "ui.summary.cause_retreat" if run.death_reason == &"retreat" else "ui.summary.cause_death"
+	var cause := "ui.summary.cause_death"
+	if run.death_reason == &"retreat":
+		cause = "ui.summary.cause_retreat"
+	elif run.death_reason == &"exhausted":
+		cause = "ui.summary.cause_exhausted"
 	var cp := UiTheme.pill(tr("ui.summary.cause").format({"cause": tr(cause)}), Color("#FF8FA0"), 15)
 	cp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(cp)
@@ -53,6 +57,13 @@ func _ready() -> void:
 		chips.add_child(UiTheme.pill(tr("ui.summary.affordable").format({"count": afford}), UiTheme.READY, 15, true))
 	if run.cards_unpicked > 0:
 		chips.add_child(UiTheme.pill(tr("ui.summary.cards_unpicked").format({"count": run.cards_unpicked}), UiTheme.GOLD, 15))
+	if run.death_reason == &"exhausted" or run.death_reason == &"death":   # what to buy next (GDD 12.4)
+		var tip := Label.new()
+		tip.text = tr("ui.summary.tip_exhausted" if run.death_reason == &"exhausted" else "ui.summary.tip_death")
+		tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tip.add_theme_font_size_override("font_size", 15)
+		tip.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+		v.add_child(tip)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	v.add_child(h)

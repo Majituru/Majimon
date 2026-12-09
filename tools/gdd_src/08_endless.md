@@ -19,7 +19,7 @@
 
 | Tavan | Act 1–2 | Endless (F>200) |
 |---|---|---|
-| Realm Upgrade seviyesi | 20 / 100 / 250 | + {{P:endless_upgrade_cap_per_floor}} × (F − 200) |
+| Realm Upgrade yumuşak tavanı (§5.2) | 20 / 100 / 250 | + {{P:endless_upgrade_cap_per_floor}} × (F − 200) |
 | Armor (hasar azaltma) | %{{X:armor_cap_pct}} | %{{X:armor_cap_endless_pct}} |
 | Health Regen | Max HP %{{X:regen_cap_pct}}/sn | Max HP %{{X:regen_cap_endless_pct}}/sn |
 | Skill Haste | %55 (Chrono Overdrive ile %65) | %65 |
@@ -27,8 +27,9 @@
 
 ### 8.2. Eternal Ascension (kendi kendini dengeleyen ilerleme)
 
+- **Crown başlangıcı:** Crown of Eternity alınınca profil {{P:crown_ascension}} Ascension seviyesiyle başlar. Ascension, F{{P:endless_enemy_floor_min}}'nın üstündeki her katı geri çeker (Act 2'nin son katları dahil), ama düşmanı F{{P:endless_enemy_floor_min}} statlarının altına indirmez. Böylece Endless'ın ilk katları Crown'ı yeni almış oyuncu için rahattır ve ilk Boss (F210) duvar olmaz. Stamina bütçesi Endless'ta sabittir ({{P:stamina_step_max}} basamak, §2.6); ilk Endless run'ı ölçümde ~{{X:endless_first_run_min}} dk sürer (önceki dengede 2 saatti).
 - **Seviye kazanımı:** her Endless run'ında, run başındaki Endless rekorunun en fazla {{P:endless_asc_band}} kat altındaki (veya üstündeki) her Endless Boss kesimi **+1 Ascension yükü** verir. Yükler **run sonunda** profile eklenir: `asc += yük`.
-- **Etki:** Endless düşmanları `F_d = max(201, F − {{P:endless_asc_floors}} × asc)` katının statlarıyla hesaplanır. Coin'ler gerçek kattan gelir.
+- **Etki:** F{{P:endless_enemy_floor_min}}'nın üstündeki katlarda düşman `F_d = max({{P:endless_enemy_floor_min}}, F − {{P:endless_asc_floors}} × asc)` katının statlarıyla hesaplanır (Crown öncesinde asc = 0 olduğu için F_d = F). Coin'ler gerçek kattan gelir.
 - **Neden dengeli:**
   - Her seviye düşmanı {{P:endless_asc_floors}} kat geri çeker, ama yük yalnızca rekorun {{P:endless_asc_band}} kat bandında kazanılır.
   - Oyuncu rekoru geçemiyorsa band içindeki Boss'ları keserek yavaşça güçlenir. Geçiyorsa band yukarı kayar.

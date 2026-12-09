@@ -7,13 +7,18 @@ const VECTORS := "res://tests/test_vectors.json"
 const INT_ARG_FNS := {
 	"enemy_floor": [0, 1], "hp": [0, 1], "dmg": [0, 1], "moncoin": [0], "nodecoin": [0],
 	"is_boss_floor": [0], "is_milestone_floor": [0], "region_index": [0], "M": [0], "V": [0],
-	"upgrade_cost": [1], "upgrade_cost_bulk": [1, 2], "unit_cost": [0], "floor_coin_units": [0, 1],
+	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "unit_cost": [0], "floor_coin_units": [0, 1],
 	"blitz_last_floor": [0, 1], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
 	"remembered_path_floor": [0], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
+	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0],
+	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
 }
 ## Seeds per combat scenario (test 7): the Godot average over all of them is compared with the sim.
-const SCENARIO_SEEDS := 4
+const SCENARIO_SEEDS := 8
+## Majimon reload time between scenario waves. sim.fight has no wave gap (its skills are an average flow), so the
+## scenario keeps the 2 s reference it was calibrated with, whatever wave_gap_s is in the game.
+const SCENARIO_RELOAD_S := 2.0
 ## Number format examples from GDD 14.4.
 const FORMAT_CASES := [
 	[999.0, "999"], [1234.0, "1.23K"], [12345678.0, "12.3M"], [1.0e33, "1.00Dc"], [1.25e36, "1.25e36"],
@@ -32,28 +37,18 @@ func _ready() -> void:
 	if gd == null:
 		_err("GameData autoload missing")
 	else:
-		_run_vectors()
-		_run_format()
-		_run_loop()
-		_run_prologue()
-		_run_climb()
-		_run_blitz_guard()
-		_run_army()
-		_run_backline()
-		_run_volley()
-		_run_boss()
-		_run_cards()
-		_run_card_fx()
-		_run_save()
-		_run_resume()
-		_run_settings()
-		_run_power()
-		_run_fusion()
-		_run_rebirth()
-		_run_endless()
-		_run_achievements()
-		_run_perf()
-		_run_scenarios()
+		RunManager.stamina_free = true       # suites that are not about Stamina run without the run clock
+		var only := ""
+		for a: String in OS.get_cmdline_user_args():
+			if a.begins_with("--only="):   # developer: run the named suites only, e.g. --only=stamina,scenarios
+				only = a.trim_prefix("--only=")
+		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "blitz_guard", "army",
+				"backline", "volley", "boss", "cards", "card_fx", "save", "resume", "settings", "power", "fusion", "rebirth",
+				"endless", "achievements", "perf", "scenarios"]:
+			if only == "" or only.split(",").has(suite):
+				call("_run_" + suite)
+		if only.split(",").has("playtest"):   # developer: bot playthrough report, never part of the default run
+			_run_playtest()
 	print("TESTS: %d passed, %d failed" % [_pass, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)
 
@@ -70,7 +65,8 @@ func _run_vectors() -> void:
 		var fn: String = v["fn"]
 		var args: Array = (v["args"] as Array).duplicate()
 		for i: int in INT_ARG_FNS.get(fn, []):
-			args[i] = int(args[i])
+			if i < args.size():   # optional trailing arguments (the soft cap)
+				args[i] = int(args[i])
 		if not names.has(fn):
 			_err("missing Formulas.%s" % fn)
 			continue
@@ -136,29 +132,434 @@ func _step_until(pred: Callable, max_steps: int) -> bool:
 	return pred.call()
 
 
-## GDD 15.6-B #1: Prologue ends after the kills (2 NC), Root costs 1 NC and opens the 4 branches; 0 kills still ends.
-func _run_prologue() -> void:
+## GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after about 20 s,
+## pays whole NodeCoin (at least the Root price even with 0 kills); Root opens the branches, the trunk and Stamina.
+func _run_first_run() -> void:
 	var RM: Node = RunManager
+	var P := GameData.P
 	Profile.reset()
 	RM.dev_bonus = {}
+	RM.stamina_free = false
 	RM.force_auto_strike = true
+	RNG.seed_run(4242)
 	RM.start_run()
-	_check(RM.state == RM.State.PROLOGUE, "prologue: first run starts in PROLOGUE")
-	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 60)
-	_check(RM.run.death_reason == &"prologue", "prologue: ends as prologue")
-	var kills: int = GameData.P["prologue_kills"]
-	_check(is_equal_approx(Profile.nodecoin, kills * Formulas.nodecoin(1, false)), "prologue: kills give NodeCoin")
-	_check(Profile.buy_node("awakening"), "prologue: Root bought")
+	_check(RM.state == RM.State.WAVE and RM.run.floor_num == 1, "first run: starts on F1 with a normal wave")
+	_check(is_equal_approx(RM.run.max_stamina, float(P["stamina_base"])) and is_equal_approx(RM.run.stamina, RM.run.max_stamina),
+		"first run: starts with %d Stamina" % int(P["stamina_base"]))
+	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 120)
+	var want_s := float(P["stamina_base"]) / float(P["stamina_drain_base"])
+	_check(RM.run.death_reason == &"exhausted" and absf(RM.run.time - want_s) < 0.5,
+		"first run: ends exhausted after ~%d s (%.1f s, %s)" % [int(want_s), RM.run.time, RM.run.death_reason])
+	_check(Profile.nodecoin >= 1.0 and is_equal_approx(Profile.nodecoin, roundf(Profile.nodecoin)) and RM.run.kills > 0,
+		"first run: kills pay whole NodeCoin (%s NC, %d kills)" % [str(Profile.nodecoin), RM.run.kills])
+	_check(Profile.buy_node("awakening"), "first run: Root bought")
 	var branches := 0
 	for n: Dictionary in GameData.nodes:
 		if n["parent"] == "awakening" and Profile.node_parent_ok(str(n["id"])):
 			branches += 1
-	_check(branches >= 5, "prologue: Root opens 4 branches and the NajiMon trunk (%d)" % branches)
+	_check(branches >= 6, "first run: Root opens 4 branches, the NajiMon trunk and Stamina (%d)" % branches)
+	var cheap := 0
+	for id: String in ["endurance_1", "sharp_click_1"]:
+		if int(GameData.node_by_id[id]["costs"][0]) <= 2:
+			cheap += 1
+	_check(cheap == 2, "first run: the first Nodes cost 1-2 NodeCoin")
 	Profile.reset()
 	RM.force_auto_strike = false
 	RM.start_run()
-	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 90)
-	_check(RM.run.death_reason == &"prologue" and Profile.nodecoin >= 1.0, "prologue: 0 kills still ends with >= 1 NC (%s, %s, %.2f)" % [RM.run.death_reason, RM.state, Profile.nodecoin])
+	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 120)
+	_check(RM.state == RM.State.END and RM.run.kills == 0 and Profile.nodecoin >= 1.0,
+		"first run: 0 kills (falls or runs out) still ends with the Root price (%s, %.2f NC)" % [RM.run.death_reason, Profile.nodecoin])
+	RM.stamina_free = true
+
+
+## GDD 2.6: Stamina drains by region rate in waves, gaps and transitions; not in Blitz or Boss fights; a Boss kill and
+## a Boss Pass refill it; Endurance Nodes, Rebirths and the Crown raise the maximum; Steady Pace cuts the drain.
+func _run_stamina() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "endurance_1": 5}
+	RM.dev_bonus = {"mouse_dmg_pct": 1.0e9, "mouse_area_pct": 20.0}
+	RM.stamina_free = false
+	RM.force_auto_strike = true
+	RM.start_run()
+	var e1 := float(GameData.node_by_id["endurance_1"]["effects"][0][1]) * 5.0
+	_check(is_equal_approx(RM.run.max_stamina, float(P["stamina_base"]) + e1), "stamina: Endurance I adds flat Stamina (%s)" % str(RM.run.max_stamina))
+	_check(RM.stamina_draining() and is_equal_approx(RM.stamina_drain_per_s(), float(P["stamina_drain_base"])),
+		"stamina: region 1 drains %s per second" % str(P["stamina_drain_base"]))
+	var s0: float = RM.run.stamina
+	for i in 60:
+		RM.combat_step(RM.DT)
+	_check(absf((s0 - RM.run.stamina) - float(P["stamina_drain_base"])) < 0.05, "stamina: one second of fighting costs the region rate")
+	RM.run.floor_num = 11
+	_check(is_equal_approx(RM.stamina_drain_per_s(), float(P["stamina_drain_r2"])), "stamina: region 2 drains %s per second" % str(P["stamina_drain_r2"]))
+	RM.dev_boss(10)
+	RM.run.stamina = 7.0
+	var sb: float = RM.run.stamina
+	for i in 30:
+		RM.combat_step(RM.DT)
+	_check(RM.state != RM.State.BOSS or is_equal_approx(RM.run.stamina, sb), "stamina: a Boss fight costs none")
+	_check(_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30) and is_equal_approx(RM.run.stamina, RM.run.max_stamina),
+		"stamina: a Boss kill refills Stamina")
+	RM.run.stamina = 3.0
+	RM.run.floor_num = 10
+	RM._boss_pass()
+	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a Boss Pass refills Stamina")
+	RM.retreat()
+	# Blitz floors cost none
+	Profile.boss_killed_cycle = [10, 20, 30]
+	RM.start_run()
+	var sblitz: float = RM.run.stamina
+	_step_until(func() -> bool: return RM.run.floor_num >= 3, 60 * 60)
+	_check(RM.zone == RM.Zone.BLITZ and is_equal_approx(RM.run.stamina, sblitz), "stamina: Blitz floors cost none")
+	RM.retreat()
+	# drain Nodes, Rebirth and Crown steps
+	Profile.nodes["steady_pace"] = 5
+	RM.start_run()
+	RM.run.floor_num = 31
+	var cut := 1.0 + float(GameData.node_by_id["steady_pace"]["effects"][0][1]) * 5.0
+	_check(is_equal_approx(RM.stamina_drain_per_s(), Formulas.stamina_drain(31) * cut), "stamina: Steady Pace cuts the drain")
+	RM.retreat()
+	var base_max: float = RM.run.max_stamina
+	Profile.rebirths = 2
+	RM.start_run()
+	_check(is_equal_approx(RM.run.max_stamina, base_max), "stamina: Rebirth alone does not change Max Stamina")
+	RM.retreat()
+	# Record Boss steps: every Region Boss from stamina_step_from_boss multiplies Max Stamina
+	var from_boss := int(P["stamina_step_from_boss"])
+	Profile.boss_killed_cycle = [from_boss - 10]
+	RM.start_run()
+	_check(is_equal_approx(RM.run.max_stamina, base_max), "stamina: no step below the first step boss")
+	RM.retreat()
+	Profile.boss_killed_cycle = [from_boss - 10, from_boss, from_boss + 10]
+	RM.start_run()
+	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 2))),
+		"stamina: two Record Boss steps multiply Max Stamina twice")
+	# killing the next Region Boss adds a step and refills to the new maximum
+	RM.run.floor_num = from_boss + 20
+	RM.run.stamina = 1.0
+	RM._on_boss_killed()
+	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 3)))
+		and is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a new Record Boss raises Max Stamina and refills it")
+	RM.retreat()
+	Profile.rebirths = 0
+	Profile.boss_killed_cycle = []
+	# running out ends the run as "exhausted"
+	Profile.boss_killed_cycle = []
+	RM.dev_bonus = {"hero_hp_add": 1000.0}
+	RM.force_auto_strike = false
+	RM.start_run()
+	RM.run.stamina = 0.5
+	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 5)
+	_check(RM.run.death_reason == &"exhausted" and RM.run.hero_hp > 0.0, "stamina: 0 Stamina ends the run as exhausted")
+	RM.stamina_free = true
+
+
+## True when x is a whole number.
+func _whole(x: float) -> bool:
+	return is_equal_approx(x, roundf(x))
+
+
+## Order in which the playtest bot spends MutateCoin and Rebirth Coin (the simulator's player uses the same order).
+const BOT_MC_ORDER := ["unlock_fire", "unlock_light", "evolve_fire", "unlock_death", "evolve_light", "unlock_air",
+	"evolve_death", "evolve_air", "novaji_evolve", "unlock_water", "unlock_earth", "unlock_void", "unlock_life",
+	"evolve_water", "evolve_earth", "evolve_void", "evolve_life"]
+const BOT_RC_ORDER := ["rb_elemental_fusion", "rb_mutate_abundance_1", "rb_remembered_path", "rb_auto_recruit",
+	"rb_swift_return", "rb_auto_evolve", "rb_star_resonance", "rb_fusion_overdrive", "rb_twin_evolution",
+	"rb_mythic_awakening", "rb_passive_mastery", "rb_node_overflow", "rb_mutate_abundance_2", "rb_keep_merge",
+	"rb_auto_fusion", "rb_auto_node"]
+
+
+## Bot playthrough in the real game loop (developer report, never part of the default run):
+##   -- --only=playtest [--policy=cheapest|random|no_stamina|no_build] [--seeds=3] [--hours=1] [--until=act1|crown|f999] [--runs]
+## Each game starts from a new profile: the bot strikes like Auto-Strike, buys in the Realm as the auto-spend does, picks
+## cards by the Auto-Pick rule, spends NodeCoin between runs by the policy and takes every Rebirth. It prints the
+## milestones and a summary to compare with tools/playtest.py: first Boss, Act 1, Crown, runs, the longest run and the
+## longest stretch with no purchase.
+func _run_playtest() -> void:
+	var RM: Node = RunManager
+	var policy := "cheapest"
+	var seeds := 3
+	var hours := 1.0
+	var until := ""
+	var per_run := false
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--policy="):
+			policy = a.trim_prefix("--policy=")
+		elif a.begins_with("--seeds="):
+			seeds = int(a.trim_prefix("--seeds="))
+		elif a.begins_with("--hours="):
+			hours = float(a.trim_prefix("--hours="))
+		elif a.begins_with("--until="):
+			until = a.trim_prefix("--until=")
+		elif a == "--runs":
+			per_run = true
+	RM.stamina_free = false
+	RM.force_auto_strike = true
+	RM.dev_bonus = {}
+	for sd in range(1, seeds + 1):
+		Profile.reset()
+		Profile.prologue_done = true
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1000 + sd
+		var total := 0.0
+		var idle_worst := 0.0
+		var idle_over := 0
+		var idle_where := ""
+		var run_worst := 0.0
+		var run_where := ""
+		var zero_node := 0
+		var stuck := 0
+		var stuck_worst := 0
+		var cycle_best := 0
+		var marks: Array[String] = []
+		var limit := 120.0   # user rule: no 2-minute stretch without a purchase (content.TARGETS idle_seconds_max)
+		print("playtest seed %d policy %s" % [sd, policy])
+		while total < hours * 3600.0:
+			RNG.seed_run(sd * 100000 + Profile.runs)
+			RM.start_run()
+			var run: RunState = RM.run
+			var last_buy := 0.0
+			var idle := 0.0
+			var idle_floor := 1
+			var buys := 0
+			var seen := 0
+			var cap_seen := 0
+			var step := 0
+			var had10 := Profile.boss_killed_cycle.has(10) or Profile.rebirths > 0
+			while RM.state != RM.State.END and step < 60 * 60 * 180:
+				RM.combat_step(RM.DT)
+				step += 1
+				if step % 6 != 0:
+					continue
+				while run.pending_cards() > 0 and RM.state != RM.State.END:   # Select Card as soon as a right arrives
+					var offer: Array = RM.card_offer()
+					if offer.is_empty():
+						break
+					RM.pick_card(CardOffer.auto_pick(offer), true)
+				Spending.auto_spend(run, true)
+				var count := _purchase_count(run)   # the game's own automation buys inside combat_step: compare across steps
+				cap_seen = Spending.level_cap(run)
+				if count != seen:
+					buys += maxi(0, count - seen)
+					seen = count
+					last_buy = run.time
+				elif run.time - last_buy > idle:
+					idle = run.time - last_buy
+					idle_floor = run.floor_num
+				if not had10 and Profile.boss_killed_cycle.has(10):
+					had10 = true
+					marks.append("first Boss %.1f min (run %d)" % [(total + run.time) / 60.0, Profile.runs + 1])
+			total += run.time
+			var tag := "R%d F%d" % [Profile.rebirths, run.floor_num]
+			if idle > idle_worst:
+				idle_worst = idle
+				idle_where = "%s, run %d, floor %d" % [tag, Profile.runs, idle_floor]
+			idle_over += 1 if idle >= limit else 0
+			if run.time > run_worst:
+				run_worst = run.time
+				run_where = "%s, run %d, %s" % [tag, Profile.runs, run.death_reason]
+			if run.floor_num > cycle_best:
+				cycle_best = run.floor_num
+				stuck = 0
+			else:
+				stuck += 1
+				stuck_worst = maxi(stuck_worst, stuck)
+			var reason := run.death_reason
+			if reason == &"gate":
+				if Profile.rebirths == 0:
+					marks.append("Act 1 %.2f h (%d runs)" % [total / 3600.0, Profile.runs])
+				Profile.do_rebirth()
+				cycle_best = 0
+				stuck = 0
+			elif reason == &"crown":
+				marks.append("Crown %.2f h (%d runs)" % [total / 3600.0, Profile.runs])
+			elif reason == &"f999":
+				marks.append("F999 %.2f h (%d runs)" % [total / 3600.0, Profile.runs])
+			var bought := _playtest_buy_nodes(policy, rng)
+			zero_node += 1 if bought == 0 and reason != &"gate" else 0
+			if per_run:
+				var units := 0
+				for k: String in run.purchased:
+					units += int(run.purchased[k])
+				print("  run %3d  R%-2d F%-3d %-9s %5.1f min  NC %-8s nodes %3d  buys %5d  idle %3.0f s (F%d)  total %.2f h  | cap %d mouse %d vit %d units %d coin %s" % [
+					Profile.runs, Profile.rebirths, run.floor_num, reason, run.time / 60.0, NumberFormat.fmt(run.nc_earned), bought,
+					buys, idle, idle_floor, total / 3600.0, cap_seen, run.level("mouse_attack"), run.level("hero_vitality"), units,
+					NumberFormat.fmt(run.moncoin)])
+			total += minf(40.0, 10.0 + 2.0 * bought)   # summary and Node screen, as the simulator counts it
+			if (until == "act1" and Profile.rebirths >= 1) or (until == "crown" and Profile.crown) or reason == &"f999":
+				break
+		print("playtest seed %d: %s" % [sd, "; ".join(marks)])
+		print("  %d runs in %.2f h, R%d, best floor %d, Endless record %d, runs without a Node %d, longest streak without progress %d runs" % [
+			Profile.runs, total / 3600.0, Profile.rebirths, Profile.best_floor, Profile.endless_record if Profile.crown else 0,
+			zero_node, stuck_worst])
+		print("  longest run %.1f min (%s); longest stretch with no purchase %.0f s (%s); runs with a stretch >= %.0f s: %d" % [
+			run_worst / 60.0, run_where, idle_worst, idle_where, limit, idle_over])
+	RM.force_auto_strike = false
+	RM.stamina_free = true
+	Profile.reset()
+
+
+## Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter).
+func _purchase_count(run: RunState) -> int:
+	var n := 0
+	for k: String in run.upg:
+		n += int(run.upg[k])
+	for k: String in run.purchased:
+		n += int(run.purchased[k])
+	return n
+
+
+## Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns
+## the NodeCoin and MutateCoin levels bought.
+func _playtest_buy_nodes(policy: String, rng: RandomNumberGenerator) -> int:
+	for id: String in BOT_RC_ORDER:
+		if not Profile.has_rb(id) and not Profile.buy_rb(id):
+			break
+	while Profile.buy_rb("rb_eternal_power"):
+		pass
+	var bought := 0
+	for guard in 4000:
+		var did := false
+		if policy != "no_build":
+			var order: Array = BOT_MC_ORDER.duplicate()
+			if policy == "random":
+				for i in range(order.size() - 1, 0, -1):
+					var j := rng.randi_range(0, i)
+					var t: String = order[i]
+					order[i] = order[j]
+					order[j] = t
+			for id: String in order:
+				if Profile.buy_node(id):
+					bought += 1
+					did = true
+					break
+		if did:
+			continue
+		var opts: Array[Dictionary] = []
+		for n: Dictionary in GameData.nodes:
+			var id := str(n["id"])
+			if n["currency"] == "mc" or (policy == "no_stamina" and str(n["branch"]) == "stamina"):
+				continue
+			if Profile.can_buy_node(id):
+				opts.append({"id": id, "cost": Profile.node_next_cost(id)})
+		if opts.is_empty():
+			break
+		var pick: Dictionary = opts[0]
+		if policy == "random":
+			pick = opts[rng.randi_range(0, opts.size() - 1)]
+		else:
+			for o: Dictionary in opts:
+				if float(o["cost"]) < float(pick["cost"]):
+					pick = o
+		if not Profile.buy_node(str(pick["id"])):
+			break
+		bought += 1
+	return bought
+
+
+## GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use.
+func _run_soft_cap() -> void:
+	var RM: Node = RunManager
+	var P: Dictionary = GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {}
+	RM.start_run()
+	var run: RunState = RM.run
+	var cap := Spending.level_cap(run)
+	var base := Spending.base_cost("mouse_attack")
+	var g := float(P["upgrade_cost_growth"])
+	var og := float(P["upgrade_overcap_growth"])
+	_check(cap == int(P["upgrade_cap_base"]) and not Spending.over_cap(run, "mouse_attack"), "soft cap: base cap without Nodes")
+	run.upg["mouse_attack"] = cap - 1
+	_check(is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap - 1))),
+		"soft cap: the last level below the cap has the plain price")
+	run.upg["mouse_attack"] = cap
+	_check(Spending.over_cap(run, "mouse_attack")
+		and is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap) * og)),
+		"soft cap: the first level above the cap costs the surcharge once")
+	run.upg["mouse_attack"] = cap + 3
+	_check(is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap + 3) * pow(og, 4))),
+		"soft cap: the surcharge compounds per level above the cap")
+	# buying above the cap works by hand and by auto-spend
+	run.moncoin = Spending.price(run, "mouse_attack", 1)
+	_check(Spending.amount(run, "mouse_attack", 1) == 1 and Spending.buy_upgrade(run, "mouse_attack", 1)
+		and run.level("mouse_attack") == cap + 4, "soft cap: a level above the cap can be bought")
+	run.upg["mouse_attack"] = cap
+	run.upg["hero_vitality"] = cap
+	run.moncoin = Spending.price(run, "mouse_attack", 1) * 40.0
+	Spending.auto_spend(run, true)
+	_check(run.level("mouse_attack") > cap and run.level("hero_vitality") > cap, "soft cap: auto-spend keeps buying above the cap")
+	run.upg["mouse_attack"] = cap - 2
+	run.moncoin = Formulas.upgrade_cost_bulk(base, cap - 2, 5, cap)
+	_check(Spending.amount(run, "mouse_attack", -1) == 5, "soft cap: Max counts the surcharged levels (got %d)" % Spending.amount(run, "mouse_attack", -1))
+	# Upgrade Cap Nodes move the cap, which makes the same level cheaper
+	var before := Formulas.upgrade_cost(base, cap + 5, cap)
+	Profile.nodes["upgrade_cap_1"] = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(Spending.level_cap(run) > cap and Formulas.upgrade_cost(base, cap + 5, Spending.level_cap(run)) < before,
+		"soft cap: Upgrade Cap Nodes raise the cap and cut the price")
+	RM.retreat()
+	Profile.reset()
+
+
+## GDD 3.9 integer rule: enemy HP, hero HP, Stamina maximum, hits, coins and prices are whole numbers.
+func _run_integers() -> void:
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "vitality_1": 3, "sharp_click_1": 2, "coin_gain_1": 2}
+	RM.dev_bonus = {"mouse_dmg_pct": 0.37, "regen_pct": 0.013, "hero_hp_add": 400.0}
+	RM.force_auto_strike = true
+	RNG.seed_run(99)
+	RM.start_run()
+	RM.run.moncoin = 60.0
+	Spending.buy_unit(RM.run, "naji")
+	RM.run.floor_num = 14
+	RM._begin_floor()
+	var ok: bool = _whole(RM.run.max_hp) and _whole(RM.run.max_stamina)
+	var seen_hit := false
+	var seen_hurt := false
+	var bad := ""
+	var hits := [0, 0]
+	var cb := func(_p: Vector2, amount: float, _crit: bool) -> void:
+		hits[0] += 1
+		if not is_equal_approx(amount, roundf(amount)) or amount < 1.0:
+			hits[1] += 1
+	EventBus.damage_dealt.connect(cb)
+	for i in 60 * 40:
+		if RM.state == RM.State.END:
+			break
+		var hp0: float = RM.run.hero_hp
+		RM.combat_step(RM.DT)
+		for e: Dictionary in RM.combat.enemies:
+			ok = ok and _whole(float(e["hp"])) and _whole(float(e["max_hp"]))
+			seen_hit = seen_hit or float(e["hp"]) < float(e["max_hp"])
+		ok = ok and _whole(RM.run.hero_hp) and _whole(RM.run.moncoin) and _whole(Profile.nodecoin)
+		if not ok and bad == "":
+			bad = "hp %s mc %s nc %s enemies %s" % [str(RM.run.hero_hp), str(RM.run.moncoin), str(Profile.nodecoin),
+				str(RM.combat.enemies.map(func(x: Dictionary) -> float: return float(x["hp"])))]
+		seen_hurt = seen_hurt or RM.run.hero_hp < hp0
+	EventBus.damage_dealt.disconnect(cb)
+	_check(ok and seen_hit and seen_hurt, "integers: HP, hits taken, MonCoin and NodeCoin stay whole numbers (%s; hit %s hurt %s)" % [bad, seen_hit, seen_hurt])
+	_check(hits[0] > 20 and hits[1] == 0, "integers: every hit dealt is a whole number >= 1 (%d hits)" % hits[0])
+	var prices_ok := true
+	var lim := float(GameData.P["coin_round_below"])
+	for k in 12:
+		for price: float in [Formulas.unit_price(k, 0.93), Formulas.upgrade_cost(4.0, k)]:
+			prices_ok = prices_ok and (_whole(price) or price >= lim)
+	_check(prices_ok, "integers: unit and upgrade prices below 1000 are whole numbers")
+	var sum := 0
+	for i in 2000:
+		sum += Formulas.roll_int(5.4, RNG.combat_rng.randf())
+	_check(absf(sum / 2000.0 - 5.4) < 0.06, "integers: weighted rounding keeps the average (5.4 -> %.3f)" % (sum / 2000.0))
+	RM.retreat()
+	RM.force_auto_strike = false
+	RM.dev_bonus = {}
 
 
 ## GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-30 Blitz (harmless), F31-50 Cruise, 5 Boss Passes, 5 card rights.
@@ -183,11 +584,13 @@ func _run_climb() -> void:
 		if RM.zone == RM.Zone.BLITZ and RM.run.hero_hp < hp_before - 1e-9:
 			hurt_in_blitz = true
 	var ok_zones := true
+	var blitz_to := Formulas.blitz_last_floor(50, 0, false)
 	for f in range(1, 51):
-		var want: int = RM.Zone.BLITZ if f <= 30 else RM.Zone.CRUISE
+		var want: int = RM.Zone.BLITZ if f <= blitz_to else RM.Zone.CRUISE
 		if zones.get(f, -1) != want:
 			ok_zones = false
-	_check(ok_zones, "climb: F1-30 Blitz, F31-50 Cruise")
+	_check(ok_zones and blitz_to == 50 - int(GameData.P["blitz_cruise_floors"][0]),
+		"climb: F1-%d Blitz, F%d-50 Cruise" % [blitz_to, blitz_to + 1])
 	_check(not hurt_in_blitz, "climb: Blitz enemies deal no damage")
 	_check(RM.run.bosses_passed == 5, "climb: 5 Boss Passes (got %d)" % RM.run.bosses_passed)
 	_check(RM.run.pending_cards() == 5, "climb: 5 card rights waiting (got %d)" % RM.run.pending_cards())
@@ -195,7 +598,7 @@ func _run_climb() -> void:
 	RM.retreat()
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0, "trail_thin": 0.3}
 	RM.start_run()
-	_step_until(func() -> bool: return RM.run.floor_num == 31 and RM.state == RM.State.WAVE, 60 * 60 * 20)
+	_step_until(func() -> bool: return RM.run.floor_num == blitz_to + 1 and RM.state == RM.State.WAVE, 60 * 60 * 20)
 	_check(RM.waves_this_floor == 7, "climb: Trail Memory 5 gives 7-wave Cruise floors (got %d)" % RM.waves_this_floor)
 	RM.retreat()
 	RM.force_auto_strike = false
@@ -240,12 +643,12 @@ func _run_army() -> void:
 	_check(not Spending.buy_unit(r, "water"), "army: locked class cannot be bought")
 	var ok_price := true
 	for k in 5:
-		var want := Formulas.unit_cost(k) * StatSystem.mult("unit_cost_pct")
+		var want := Formulas.unit_price(k, StatSystem.mult("unit_cost_pct"))
 		var before := r.moncoin
 		ok_price = ok_price and Spending.buy_unit(r, "naji") and absf(before - r.moncoin - want) <= 1e-6
-	_check(ok_price and int(r.base["naji"]) == 5, "army: unit k costs unit_cost(k)")
+	_check(ok_price and int(r.base["naji"]) == 5, "army: unit k costs unit_price(k) (whole coins)")
 	r.purchased["naji"] = 40
-	r.moncoin = 1.0e40
+	r.moncoin = 1.0e60
 	_check(Spending.buy_unit(r, "naji") and int(r.base["naji"]) == 6, "army: no army cap (x40 still buys)")
 	r.base["naji"] = 5
 	r.moncoin = 1.0e9
@@ -262,7 +665,8 @@ func _run_army() -> void:
 	_check(not Spending.evolve(r, "naji"), "army: Evolve needs the Evolve node")
 	Profile.nodes["novaji_evolve"] = 1
 	var fee := Spending.evolve_fee(r, "naji")
-	_check(is_equal_approx(fee, Spending.unit_price(r, "naji") * float(P["evolve_fee_units"])), "army: Evolve fee = next unit price x fee units")
+	_check(is_equal_approx(fee, Formulas.unit_price(int(r.purchased["naji"]), StatSystem.mult("unit_cost_pct") * float(P["evolve_fee_units"]))),
+		"army: Evolve fee = next unit price x fee units")
 	var mc := r.moncoin
 	_check(Spending.evolve(r, "naji") and int(r.base["naji"]) == 0 and int(r.evo_stars["naji"]) == 1
 		and is_equal_approx(float(r.evo_units["naji"]), float(req)) and is_equal_approx(mc - r.moncoin, fee),
@@ -291,7 +695,8 @@ func _run_army() -> void:
 	r2.moncoin = 200.0
 	Spending.auto_spend(r2, true)
 	var bought_units := int(r2.purchased["naji"]) + int(r2.purchased["fire"])
-	_check(bought_units > 0 and r2.level("mouse_attack") > 0 and r2.moncoin < 8.0 * 1.22, "auto: forced spend buys units and upgrades down to the last coin")
+	_check(bought_units > 0 and r2.level("mouse_attack") > 0 and r2.moncoin < Spending.price(r2, "mouse_attack", 1),
+		"auto: forced spend buys units and upgrades down to the last coin")
 	RM.dev_bonus = {}
 
 
@@ -377,7 +782,8 @@ func _run_volley() -> void:
 				hit += 1
 		totals[foc] = tot
 		_check(hit == (1 if foc else mini(bolts, 3)), "volley: %s hits %d enemies" % ["Focus" if foc else "Spread", hit])
-	_check(absf(float(totals[true]) - float(totals[false])) <= 1e-9 * float(totals[true]), "volley: same total damage in Focus and Spread")
+	# whole-number hits: each bolt rounds on its own, so the totals differ by less than one point per bolt
+	_check(absf(float(totals[true]) - float(totals[false])) <= float(bolts), "volley: same total damage in Focus and Spread")
 
 
 ## Boss kit (GDD 3.4): the damage budget keeps the average boss DPS, Phase 2, regen, Armor Stance, summons, projectiles.
@@ -654,6 +1060,11 @@ func _run_card_fx() -> void:
 			hits += 1
 	_check(hits == 1, "card fx: Chain Strike fires on every 5th Mouse strike")
 	RM.combat.clear()
+	RM.dev_bonus = {"hero_hp_add": 10000.0 - float(P["hero_base_hp"])}   # round numbers for the whole-point heal
+	RM.mark_dirty()
+	RM._refresh_stats()
+	RM.heal_acc = 0.0
+	r.floor_num = 150                                                    # big coins: no rounding in the ratio below
 	r.hero_hp = r.max_hp * 0.5
 	r.kills = int(P["vampiric_kills"]) - 1
 	var k1 := _dummy(RM.combat, 100.0, 1.0)
@@ -754,7 +1165,8 @@ func _run_scenarios() -> void:
 		_check(not died, "scenario F%d: hero survives every wave" % F)
 		_check(absf(at / st - 1.0) <= lim, "scenario F%d: avg wave time within %d%% of sim" % [F, int(lim * 100)])
 		# damage: relative when it matters, absolute (2% of max HP) when the sim takes almost none
-		_check(absf(ad - sd) <= maxf(lim * sd, 0.02 * r.max_hp), "scenario F%d: avg damage within %d%% of sim" % [F, int(lim * 100)])
+		var dlim := float(sc["dmg_tolerance"])
+		_check(absf(ad - sd) <= maxf(dlim * sd, 0.02 * r.max_hp), "scenario F%d: avg damage within %d%% of sim" % [F, int(dlim * 100)])
 
 
 ## Act 2 power vectors (GDD 4.5, 7.3): Fusion forms, Star Resonance, Fusion Overdrive, Passive Mastery, advantage once,
@@ -1050,8 +1462,9 @@ func _run_endless() -> void:
 	_check(Profile.rebirths == 10 and Formulas.max_floor(10, false) == a2, "endless: R10 opens F200")
 	RM.start_run()
 	_kill_boss(a2)
-	_check(RM.run.death_reason == &"crown" and Profile.has_rb("rb_crown_of_eternity") and Profile.asc == 0
-		and Profile.endless_record == a2, "endless: F200 Relic opens the Crown; the Crown run adds no Ascension")
+	var ca := int(P["crown_ascension"])
+	_check(RM.run.death_reason == &"crown" and Profile.has_rb("rb_crown_of_eternity") and Profile.asc == ca
+		and Profile.endless_record == a2, "endless: F200 Relic opens the Crown with its Ascension levels; the run adds none")
 	_check(Formulas.max_floor(10, true) == int(P["endless_last_floor"]), "endless: the Crown lifts the cap to F999")
 	# first Endless run: F210..F250 for the first time = +5 RC, every kill in the band charges Ascension
 	var rc0 := Profile.rebirthcoin
@@ -1073,10 +1486,10 @@ func _run_endless() -> void:
 	_check(Profile.rebirthcoin == rc1 + 1, "endless: the first F260 kill pays +1 RC")
 	var charges: int = RM.run.asc_charges
 	RM.retreat()
-	_check(Profile.asc == charges and Profile.endless_record == 260, "endless: run end adds the charges and the record")
+	_check(Profile.asc == ca + charges and Profile.endless_record == 260, "endless: run end adds the charges and the record")
 	var d := _disk(Profile.to_dict())
 	Profile.from_dict(d)
-	_check(Profile.asc == charges and Profile.endless_record == 260 and not Profile.eternity_complete,
+	_check(Profile.asc == ca + charges and Profile.endless_record == 260 and not Profile.eternity_complete,
 		"endless: Ascension and record survive the save")
 	# second run: band = record at start - endless_asc_band; Boss Pass charges inside it only
 	RM.start_run()
@@ -1091,7 +1504,7 @@ func _run_endless() -> void:
 	RM._start_wave(0)
 	var e: Dictionary = RM.combat.enemies[0]
 	var role_hp := float(GameData.roles[str(e["role"])]["hp"])
-	_check(is_equal_approx(float(e["max_hp"]), Formulas.hp(250, Profile.asc) * role_hp)
+	_check(is_equal_approx(float(e["max_hp"]), Formulas.enemy_hp(250, Profile.asc, role_hp))
 		and Formulas.hp(250, Profile.asc) < Formulas.hp(250, 0), "endless: wave enemies use the Ascension floor")
 	RM.dev_boss(270)
 	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.boss_hp(270, Profile.asc)),
@@ -1139,6 +1552,24 @@ func _run_endless() -> void:
 	RM._reset_run_side()
 	RM.run = null
 	Profile.reset()
+	# the F12 menu never writes a test profile over the player's slot (user decision, GDD 18.2)
+	Profile.hero_name = "Keeper"
+	Profile.nodes = {"awakening": 1}
+	SaveManager.autosave = true
+	SaveManager.save_now()
+	var slot_before := FileAccess.get_file_as_string(SaveManager.path(SaveManager.slot, "json"))
+	var menu: CanvasLayer = load("res://scenes/ui/dev_menu.gd").new()
+	menu.call("_load", "r5")
+	SaveManager.save_now()
+	Profile.buy_node("awakening")   # any later change asks for a save, which stays off
+	_check(Profile.rebirths == 5 and not SaveManager.autosave and slot_before.length() > 0
+		and FileAccess.get_file_as_string(SaveManager.path(SaveManager.slot, "json")) == slot_before,
+		"dev menu: a loaded test profile is never saved over the slot")
+	menu.free()
+	SaveManager.autosave = false
+	RM._reset_run_side()
+	RM.run = null
+	Profile.reset()
 
 
 ## GDD 14.6 / 21.6: every achievement condition is valid; each unlocks once when its condition holds; Steam is off
@@ -1158,9 +1589,11 @@ func _run_achievements() -> void:
 	EventBus.achievement_unlocked.connect(cb)
 	_check(AchievementSystem.unlock_new().is_empty(), "achievements: a fresh profile unlocks nothing")
 	Profile.prologue_done = true
+	_check(AchievementSystem.unlock_new().is_empty(), "achievements: the Prologue story alone unlocks nothing")
+	Profile.runs = 1
 	Profile.nodes = {"awakening": 1}
 	var got := AchievementSystem.unlock_new()
-	_check(got.has("first_steps") and got.has("awakening") and got.size() == 2, "achievements: Prologue and Root unlock")
+	_check(got.has("first_steps") and got.has("awakening") and got.size() == 2, "achievements: the first run and Root unlock")
 	_check(AchievementSystem.unlock_new().is_empty() and heard.size() == 2, "achievements: each unlocks and is announced once")
 	Profile.boss_killed_ever.append(10)
 	EventBus.class_evolved.emit("fire", 1)
@@ -1373,7 +1806,7 @@ func _fight_waves(r: RunState, count: int) -> Array:
 		r.hero_hp = r.max_hp
 		res[0] = -1.0
 		# the wave gap as in the game: Majimon reload with no enemies on the field
-		for i in int(float(GameData.P["wave_gap_s"]) / RM.DT):
+		for i in int(SCENARIO_RELOAD_S / RM.DT):
 			RM.army.tick(RM.DT, gap, r.max_hp)
 		RM._start_wave(k % 10)
 		var steps := 0

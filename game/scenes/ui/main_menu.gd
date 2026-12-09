@@ -198,17 +198,21 @@ func _stat_row(parent: Node, key: String, value: String, col: Color, icon: Strin
 	return val
 
 
-## Centre stage: spotlight with the hero and two placeholder Majimon (shapes until art arrives).
+## Centre stage: spotlight with the hero, LunaMon and two Majimon (their sprites, or shapes when the art is missing).
 func _draw_stage() -> void:
 	var pts := PackedVector2Array()
 	for i in 32:
 		pts.append(Vector2.from_angle(TAU * i / 32.0) * Vector2(140, 32) + Vector2(0, 76))
 	_stage.draw_colored_polygon(pts, Color("#2B3D78", 0.55))
 	_stage.draw_set_transform(Vector2.ZERO, 0.0, Vector2(4, 4))
-	Visuals.draw_shape(_stage, "hero", Vector2(0, 0), Visuals.HERO_COLOR)
-	Visuals.draw_shape(_stage, "front", Vector2(-21, 9), Visuals.element_color("water"))
-	Visuals.draw_shape(_stage, "front", Vector2(21, 9), Visuals.element_color("fire"))
-	Visuals.draw_shape(_stage, "swarm", Vector2(19, -26), Visuals.element_color("light"))
+	if not Visuals.draw_art(_stage, "majimon", "water", Vector2(-27, 7), 24.0):
+		Visuals.draw_shape(_stage, "front", Vector2(-21, 9), Visuals.element_color("water"))
+	if not Visuals.draw_art(_stage, "majimon", "fire", Vector2(27, 7), 24.0):
+		Visuals.draw_shape(_stage, "front", Vector2(21, 9), Visuals.element_color("fire"))
+	if not Visuals.draw_art(_stage, "hero", "hero", Vector2(0, -4), 46.0):
+		Visuals.draw_shape(_stage, "hero", Vector2(0, 0), Visuals.HERO_COLOR)
+	if not Visuals.draw_art(_stage, "companion", "lunamon", Vector2(13, 12), 15.0):
+		Visuals.draw_shape(_stage, "swarm", Vector2(19, -26), Visuals.element_color("light"))
 
 
 ## Enter starts a run (GDD 12.3 shortcut).
