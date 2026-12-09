@@ -235,6 +235,9 @@ PARAMS = {
     "wave_gap_s": 1.0,
     "slot_stagger_s": 0.5,
     "floor_transition_s": 2.0,
+    "run_end_pause_s": 1.8,            # run bitince (olum, yorulma, Retreat...) Ozet'ten once bitis yazisi + animasyon; tiklama atlar
+    "run_end_skip_after_s": 0.35,      # bitis yazisi en az bu kadar gorunur (yanlis tiklama atlamasin)
+    "revive_pause_s": 0.9,             # Revive: ilk dalgadan once ana karakterin dogus animasyonu (yalniz goruntu)
     "continuous_wave_gap_s": 0.4,      # Continuous Wave Node'u: dalga arasi bekleme 1.0 -> 0.4 sn
     "swarm_group_size": 3,
     "wave_base_slots": 2,              # dalga basina temel dusman yuvasi (Wave Density ile +1/seviye)
@@ -753,8 +756,8 @@ REBIRTH_NODES = [
     dict(id="rb_mutate_abundance_1", path="economy", cost=1, parent="rb_elemental_fusion", name="Mutate Abundance I",
          desc_tr="Her Region Boss ilk kesimde 1 yerine 2 MutateCoin düşürür.", desc_en="Each Region Boss first kill drops 2 MutateCoin instead of 1."),
     dict(id="rb_remembered_path", path="economy", cost=1, parent="rb_mutate_abundance_1", name="Remembered Path",
-         desc_tr="Rebirth sonrası, yeni kesilen kapının 50 kat altına kadar olan Boss'lar kesilmiş sayılır (Rekor Boss R1: F50, R5: F90, R10: F140); Boss Pass ile geçilir ve MutateCoin'leri hemen verilir.",
-         desc_en="After Rebirth, Bosses up to 50 floors below the gate you just cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once."),
+         desc_tr="Rebirth sonrası, kesilen en yüksek Rebirth basamağının 50 kat altına kadar olan Boss'lar kesilmiş sayılır (Rekor Boss R1: F50, R5: F90, R10: F140); Boss Pass ile geçilir ve MutateCoin'leri hemen verilir.",
+         desc_en="After Rebirth, Bosses up to 50 floors below the highest Gate Boss you cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once."),
     dict(id="rb_mutate_abundance_2", path="economy", cost=2, parent="rb_mutate_abundance_1", name="Mutate Abundance II",
          desc_tr="Her Region Boss ilk kesimde 3 MutateCoin düşürür ve her Rebirth başında +2 MutateCoin verir.",
          desc_en="Each Region Boss first kill drops 3 MutateCoin; +2 MutateCoin at the start of each Rebirth."),
@@ -986,7 +989,8 @@ TARGETS = {
     "runs_per_milestone_boss": (1, 14),
     "endless_hours": (7.0, 14.0),       # Crown'dan F999'a
     "idle_seconds_max": 120.0,          # kullanici kurali: run icinde 2 dk'dan uzun alimsiz sure olmamali (playtest.py olcer)
-    "run_minutes_max": 30.0,            # hicbir run bundan uzun surmemeli (Act 1 / Act 2 / Endless)
+    "run_minutes_max": 30.0,            # hicbir run bundan uzun surmemeli (Act 1 / Endless)
+    "run_minutes_max_act2": 36.0,       # Act 2'de kat siniri yok: tek run'da 60-80 kat cikilan buyuk tirmanislar biraz daha uzun olabilir
     "reclimb_minutes": (0.0, 5.0),      # Momentum Climb: run basindan Rekor Boss'un ustune cikis, medyan (dk)
 }
 
@@ -1296,6 +1300,14 @@ UI_STRINGS = {
     "ui.summary.cause_death": "The Hero fell",
     "ui.summary.cause_retreat": "Retreated",
     "ui.summary.cause_exhausted": "Out of Stamina",
+    "ui.summary.cause_cap": "Last floor reached",
+    "ui.summary.rebirth_rights": "Rebirth rights ready: {count}",
+    "ui.runend.death": "DEFEATED",
+    "ui.runend.exhausted": "EXHAUSTED",
+    "ui.runend.retreat": "RETREAT",
+    "ui.runend.cap": "COMPLETE",
+    "ui.runend.victory": "VICTORY",
+    "ui.runend.floor": "Floor {floor}",
     "ui.summary.tip_exhausted": "Endurance Nodes give you more Stamina, so every run lasts longer.",
     "ui.summary.tip_death": "Vitality and Attack Nodes keep the Hero standing deeper into the Realm.",
     "ui.summary.cards_unpicked": "Cards left unpicked: {count}",
@@ -1350,9 +1362,11 @@ UI_STRINGS = {
     "ui.rebirth.confirm": "Rebirth",
     "ui.rebirth.later": "Later",
     "ui.rebirth.gate_defeated": "Floor {floor} Gate Boss defeated",
+    "ui.rebirth.rights": "Rebirth rights ready: {count}",
+    "ui.rebirth.right_earned": "Rebirth right earned ({count} ready)",
     "ui.rebirth.done": "Rebirth {count} complete",
     "ui.rebirth.current": "Rebirth {count}",
-    "ui.rebirth.next_gate": "Next gate: Floor {floor}",
+    "ui.rebirth.next_gate": "Next Rebirth right: Floor {floor} Gate Boss",
     "ui.rebirth.balance": "{rc} Rebirth Coin",
     "ui.rebirth.spend_hint": "Spend Rebirth Coin in the Rebirth Tree.",
     "ui.rebirth.continue": "Continue",

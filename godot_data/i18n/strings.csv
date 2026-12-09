@@ -136,6 +136,14 @@ ui.summary.cause,Cause: {cause}
 ui.summary.cause_death,The Hero fell
 ui.summary.cause_retreat,Retreated
 ui.summary.cause_exhausted,Out of Stamina
+ui.summary.cause_cap,Last floor reached
+ui.summary.rebirth_rights,Rebirth rights ready: {count}
+ui.runend.death,DEFEATED
+ui.runend.exhausted,EXHAUSTED
+ui.runend.retreat,RETREAT
+ui.runend.cap,COMPLETE
+ui.runend.victory,VICTORY
+ui.runend.floor,Floor {floor}
 ui.summary.tip_exhausted,"Endurance Nodes give you more Stamina, so every run lasts longer."
 ui.summary.tip_death,Vitality and Attack Nodes keep the Hero standing deeper into the Realm.
 ui.summary.cards_unpicked,Cards left unpicked: {count}
@@ -159,7 +167,7 @@ ui.nodes.buy,Buy · {cost}
 ui.nodes.next,Next: Lv {level}
 ui.nodes.then,Then: Lv {level}
 ui.nodes.maxed,Max level
-ui.nodes.hint,Drag to pan · wheel to zoom
+ui.nodes.hint,Drag to pan · wheel to zoom · double-click to buy
 ui.nodes.legend_owned,Owned
 ui.nodes.legend_affordable,Affordable
 ui.nodes.legend_locked,Locked
@@ -187,9 +195,11 @@ ui.rebirth.keeps_list,"Rebirth Tree, Rebirth Coin, Fusion Collection"
 ui.rebirth.confirm,Rebirth
 ui.rebirth.later,Later
 ui.rebirth.gate_defeated,Floor {floor} Gate Boss defeated
+ui.rebirth.rights,Rebirth rights ready: {count}
+ui.rebirth.right_earned,Rebirth right earned ({count} ready)
 ui.rebirth.done,Rebirth {count} complete
 ui.rebirth.current,Rebirth {count}
-ui.rebirth.next_gate,Next gate: Floor {floor}
+ui.rebirth.next_gate,Next Rebirth right: Floor {floor} Gate Boss
 ui.rebirth.balance,{rc} Rebirth Coin
 ui.rebirth.spend_hint,Spend Rebirth Coin in the Rebirth Tree.
 ui.rebirth.continue,Continue
@@ -419,7 +429,7 @@ node.armor_1.desc,Hero Armor +3 points (3% damage reduction) per level (cap 80%)
 node.wave_density_1.name,Wave Density I
 node.wave_density_1.desc,Enemy slots per wave +1 per level.
 node.blast_radius_1.name,Blast Radius I
-node.blast_radius_1.desc,Mouse Attack area +15% per level.
+node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +15% per level.
 node.auto_upgrade.name,Auto-Upgrade
 node.auto_upgrade.desc,Automatically buys Realm Upgrades cheapest-first while MonCoin allows (toggle).
 node.coin_gain_2.name,Coin Gain II
@@ -511,7 +521,7 @@ rb.rb_auto_node.desc,"At run end, auto-buys the selected Node Template cheapest-
 rb.rb_mutate_abundance_1.name,Mutate Abundance I
 rb.rb_mutate_abundance_1.desc,Each Region Boss first kill drops 2 MutateCoin instead of 1.
 rb.rb_remembered_path.name,Remembered Path
-rb.rb_remembered_path.desc,"After Rebirth, Bosses up to 50 floors below the gate you just cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once."
+rb.rb_remembered_path.desc,"After Rebirth, Bosses up to 50 floors below the highest Gate Boss you cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once."
 rb.rb_mutate_abundance_2.name,Mutate Abundance II
 rb.rb_mutate_abundance_2.desc,Each Region Boss first kill drops 3 MutateCoin; +2 MutateCoin at the start of each Rebirth.
 rb.rb_node_overflow.name,Node Overflow

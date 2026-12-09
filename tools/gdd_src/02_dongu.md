@@ -6,7 +6,7 @@
 |---|---|---|
 | Mikro (savaş) | Sağdan gelen dalgalara Mouse ve Majimon ordusuyla saldır. MonCoin ve NodeCoin topla. Sağ panelden Upgrade, Majimon, Evolve ve (Act 2'de) Fusion al. | Saniyeler |
 | Mezo (run ve Node) | 10 dalga = 1 kat; her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her {{P:card_every_floors}} katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır, Revive ile her zaman F1'den tekrar girilir; geçilmiş katlar Momentum Climb ile hızla geçilir (§2.4). | Run medyanı ~{{X:run_len}} dk / ~{{X:run_floors}} kat |
-| Makro (Rebirth, Act 2, Endless) | Kapı Boss'unu kes (R0: F100, R1: F110 … R9: F190). Rebirth yap: x10 MonCoin, x3 NodeCoin, +1 RC ve +10 kat kazanılır. F200 = Crown → Endless F201–F999. | Act 1 ~{{X:act1_h}} sa · F200 ~{{X:f200_h}} sa · Endless ~{{X:endless_h}} sa |
+| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~{{X:act1_h}} sa · F200 ~{{X:f200_h}} sa · Endless ~{{X:endless_h}} sa |
 
 ### 2.2. Realm ve "Revive" Felsefesi
 
@@ -20,7 +20,8 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 
 - **Rol formülü:** dalga `w` (0–9) ve yuva `i` için `rol = WAVE_PATTERN[(w + 3·i) mod 10]`.
 - **Rol kilitleri:** bir rolün açılış katından önce o yuvaya Ön Sıra gelir (§3.2).
-- **Sürü:** "Sürü" yuvası tek düşman değil, {{P:swarm_group_size}} kişilik bir gruptur.
+- **Sürü:** "Sürü" yuvası tek düşman değil, {{P:swarm_group_size}} kişilik bir gruptur. Üyeler **ayrı noktalardan** gelir (kullanıcı kararı, §18): her biri kendi şeridinde yürür ve aralarında bir gövde boyu mesafe vardır; tek vuruş grubun tamamını düşüremez.
+- **Şeritler:** sahadaki her düşman kendi şeridini alır: önce ana karakterin hizası, sonra sırayla bir üst ve bir alt şerit. 7 şerit normal görüşe sığar. Daha kalabalık sahada şerit sayısı 11'e çıkar ve kamera geri çekilir (§13.1). 11'den fazla düşman şerit paylaşır ve öndekinin arkasında sıraya girer (en çok 3 sıra). Dış şeritlerdeki düşmanlar biraz geride durur; kalabalık, ana karakterin önünde bir yay oluşturur.
 
 **Doğuş zamanlaması:**
 
@@ -68,6 +69,8 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 ### 2.5. Ölüm, Özet Ekranı ve Retreat
 
 - **Ölüm:** run, ana karakterin canı ya da Stamina'sı 0 olunca biter; Majimon'lar hasar almaz. Özet ekranında şunlar gösterilir: ulaşılan kat, kesilen düşman, kazanılan NodeCoin ve MutateCoin, alınan kartlar, seçilmeden kalan kart hakları (`ui.summary.cards_unpicked`) ve bitiş nedeni (dalga / Boss / Öfke / Stamina bitti: `ui.summary.cause_exhausted`).
+- **Bitiş anı (karar 9 Aralık 2026):** run bitince Özet hemen açılmaz. Önce kısa bir es verilir (`P.run_end_pause_s`): ana karakter o bitişe özel animasyonunu oynar, ekranı koyu bir şerit keser ve üstünde tek kelime ile ulaşılan kat yazar; kelimenin yanında aynı animasyon büyük hâliyle yeniden oynar. Bitişler: can bitti **DEFEATED** (yere düşer), Stamina bitti **EXHAUSTED** (tek dizinin üstüne çöker, soluklanır), Retreat **RETREAT** (büyü girdabıyla çekilir), F100 kapısı / Crown / F999 **VICTORY** (alevi havaya kaldırır). Oyunun son katına yeniden varılırsa (Rebirth yapmadan F100, ya da finali kesilmiş F999) run **COMPLETE** yazısıyla biter. Tıklama ya da herhangi bir tuş esi atlar (`P.run_end_skip_after_s` sonra). Es bitince Özet ya da ara sahne açılır.
+- **Revive anı:** Revive'dan sonra ilk dalga `P.revive_pause_s` kadar bekler; ana karakter bu sırada doğuş animasyonunu oynar (önceki run ölümle bittiyse yerden kalkar, öteki durumlarda çömelip alevini parlatır). Bu es yalnızca görüntüdür: run saati işlemez, Stamina harcanmaz.
 - **Özet ekranı butonları:** **Upgrade** (Node ağacına gider) ve **Revive** (F1'den yeni run başlatır; seçim ekranı yoktur).
 - **Retreat:** Realm'de her zaman bulunan bir butondur. Run'ı güvenle bitirir; o ana kadar kazanılan NodeCoin ve MutateCoin korunur. Kilitlenme ayrıca Dalga ve Boss Öfkesi ile de engellenir (§3.4).
 - **Kalıcılık:** NodeCoin anında profile yazılır, ama yalnızca Node ekranında harcanır. MonCoin ve kartlar run'a özeldir; run bitince silinir.

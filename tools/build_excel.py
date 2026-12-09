@@ -790,6 +790,7 @@ cols = [("act1_h", "Act 1 (sa)", FMT_H), ("f200_h", "F200 (sa)", FMT_H), ("runs"
         ("first_run_s", "İlk run (sn)", "0"), ("first_boss_min", "İlk Boss (dk)", "0.0"), ("exhausted_pct", "Stamina ile biten run %", "0.0"),
         ("ms_max", "Milestone run (maks.)", "0"), ("ms_mean", "Milestone run (ort.)", "0.00"),
         ("reclimb_min_median", "Tırmanış medyan (dk)", "0.0"), ("run_len_min_max", "En uzun run (dk)", "0.0"),
+        ("run_len_min_max_act1", "En uzun run, Act 1 (dk)", "0.0"),
         ("idle_max_s", "En uzun alımsız süre (sn)", "0")]
 hdr(ws, 5, ["Tohum"] + [c_[1] for c_ in cols])
 r = 5
@@ -925,8 +926,10 @@ checks = [
      "Kullanıcı izni: her 50 katta bir Boss biraz daha zor olabilir"),
     ("Run içinde en uzun alımsız süre (sn), en kötü tohum", 0, T["idle_seconds_max"], "=Simulasyon!%s%d" % (SIMCOL["idle_max_s"], mx), "0",
      "Kullanıcı kuralı: oyuncu 2–3 dk boyunca hiçbir şey satın almadan kalmamalı (yumuşak Upgrade tavanı)"),
-    ("En uzun run (dk), en kötü tohum", 0, T["run_minutes_max"], "=Simulasyon!%s%d" % (SIMCOL["run_len_min_max"], mx), "0.0",
+    ("En uzun run, Act 1 (dk), en kötü tohum", 0, T["run_minutes_max"], "=Simulasyon!%s%d" % (SIMCOL["run_len_min_max_act1"], mx), "0.0",
      "Stamina her bölgede run saatidir (Rekor Boss basamağı)"),
+    ("En uzun run, Act 1–2 (dk), en kötü tohum", 0, T["run_minutes_max_act2"], "=Simulasyon!%s%d" % (SIMCOL["run_len_min_max"], mx), "0.0",
+     "Act 2'de kat sınırı yok: büyük tırmanış run'ları biraz daha uzun olabilir (kullanıcı kararı 9 Aralık 2026)"),
     ("Endless: Crown → F999 (sa)", T["endless_hours"][0], T["endless_hours"][1], "=" + END_H, FMT_H, ""),
     ("Endless: F999 Final Boss kesildi (1 = evet)", 1, 1, "=" + END_F, "0", ""),
     ("Momentum Climb: Rekor Boss'a yeniden tırmanış, medyan (dk), en kötü tohum", T["reclimb_minutes"][0], T["reclimb_minutes"][1],

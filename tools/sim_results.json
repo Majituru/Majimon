@@ -15,14 +15,14 @@
    "mean": 5.6
   },
   "f200_h": {
-   "min": 11.803,
-   "max": 12.294,
-   "mean": 12.07
+   "min": 9.992,
+   "max": 11.359,
+   "mean": 10.75
   },
   "runs": {
-   "min": 103,
-   "max": 107,
-   "mean": 105
+   "min": 81,
+   "max": 89,
+   "mean": 86.33
   },
   "zero_node_pct": {
    "min": 0.0,
@@ -30,19 +30,19 @@
    "mean": 0.0
   },
   "run_len_min_median": {
-   "min": 6.4,
-   "max": 6.6,
-   "mean": 6.52
+   "min": 6.6,
+   "max": 6.8,
+   "mean": 6.7
   },
   "floors_per_run_median": {
-   "min": 49.0,
-   "max": 50,
-   "mean": 49.5
+   "min": 48,
+   "max": 49,
+   "mean": 48.17
   },
   "normal_boss_runs_mean": {
-   "min": 1.86,
-   "max": 1.9,
-   "mean": 1.88
+   "min": 2.05,
+   "max": 2.17,
+   "mean": 2.12
   },
   "normal_boss_runs_max": {
    "min": 8,
@@ -50,9 +50,9 @@
    "mean": 8.33
   },
   "reclimb_min_median": {
-   "min": 1.8,
-   "max": 2.1,
-   "mean": 1.93
+   "min": 2.0,
+   "max": 2.4,
+   "mean": 2.23
   },
   "first_run_s": {
    "min": 21.1,
@@ -75,9 +75,9 @@
    "mean": 48
   },
   "exhausted_pct": {
-   "min": 86.4,
-   "max": 87.6,
-   "mean": 86.82
+   "min": 91.4,
+   "max": 95.5,
+   "mean": 93.98
   },
   "act1_run_len_min_median": {
    "min": 6.8,
@@ -90,14 +90,19 @@
    "mean": 5.62
   },
   "run_len_min_max": {
-   "min": 16.9,
-   "max": 22.1,
-   "mean": 18.98
+   "min": 24.6,
+   "max": 28.9,
+   "mean": 27.05
+  },
+  "run_len_min_max_act1": {
+   "min": 12.1,
+   "max": 13.2,
+   "mean": 12.6
   },
   "idle_max_s": {
-   "min": 40.7,
-   "max": 55.7,
-   "mean": 46.78
+   "min": 31.3,
+   "max": 48.8,
+   "mean": 44.18
   },
   "idle_over_n": {
    "min": 0,
@@ -105,17 +110,17 @@
    "mean": 0
   },
   "milestone_runs": {
-   "min": 1,
+   "min": 0,
    "max": 10,
-   "mean": 2.03
+   "mean": 2.26
   }
  },
  "per_seed": {
   "1": {
    "summary": {
     "act1_h": 5.736,
-    "f200_h": 12.276,
-    "runs": 107,
+    "f200_h": 11.043,
+    "runs": 89,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -123,16 +128,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 49,
-    "exhausted_pct": 86.9,
+    "exhausted_pct": 94.4,
     "act1_run_len_min_median": 6.9,
-    "run_len_min_median": 6.6,
-    "run_len_min_max": 19.5,
-    "idle_max_s": 43.9,
+    "run_len_min_median": 6.8,
+    "run_len_min_max": 28.8,
+    "run_len_min_max_act1": 12.2,
+    "idle_max_s": 31.3,
     "idle_over_n": 0,
-    "floors_per_run_median": 50,
-    "reclimb_min_median": 2.0,
+    "floors_per_run_median": 48,
+    "reclimb_min_median": 2.4,
     "act1_normal_boss_runs_mean": 5.62,
-    "normal_boss_runs_mean": 1.89,
+    "normal_boss_runs_mean": 2.15,
     "normal_boss_runs_max": 8,
     "milestone_runs": [
      10,
@@ -140,44 +146,29 @@
      3,
      2,
      2,
-     2,
-     2,
      1,
-     1,
+     2,
      2,
      1,
      1,
-     1,
-     1,
-     1,
-     1,
-     2
+     2,
+     3
     ],
     "cycle_hours": {
      "0": 5.74,
-     "1": 1.57,
-     "2": 0.95,
-     "3": 0.95,
-     "4": 0.38,
-     "5": 0.38,
-     "6": 0.36,
-     "7": 0.38,
-     "8": 0.41,
-     "9": 0.49,
-     "10": 0.68
+     "1": 1.67,
+     "2": 1.17,
+     "4": 1.06,
+     "8": 0.56,
+     "10": 0.85
     },
     "cycle_runs": {
      "0": 49,
      "1": 16,
      "2": 10,
-     "3": 8,
-     "4": 4,
-     "5": 4,
-     "6": 3,
-     "7": 3,
+     "4": 6,
      "8": 3,
-     "9": 3,
-     "10": 4
+     "10": 5
     }
    },
    "boss_runs": [
@@ -311,403 +302,259 @@
      "rb": 2,
      "boss": 10,
      "runs": 2,
-     "hours": 7.36
+     "hours": 7.46
     },
     {
      "rb": 2,
      "boss": 20,
      "runs": 2,
-     "hours": 7.44
+     "hours": 7.54
     },
     {
      "rb": 2,
      "boss": 30,
      "runs": 2,
-     "hours": 7.55
+     "hours": 7.64
     },
     {
      "rb": 2,
      "boss": 40,
      "runs": 2,
-     "hours": 7.67
+     "hours": 7.76
     },
     {
      "rb": 2,
      "boss": 50,
-     "runs": 2,
-     "hours": 7.78
-    },
-    {
-     "rb": 2,
-     "boss": 60,
      "runs": 2,
      "hours": 7.87
     },
     {
      "rb": 2,
+     "boss": 60,
+     "runs": 2,
+     "hours": 7.96
+    },
+    {
+     "rb": 2,
      "boss": 70,
      "runs": 2,
-     "hours": 7.95
+     "hours": 8.05
     },
     {
      "rb": 2,
      "boss": 80,
-     "runs": 1,
-     "hours": 8.01
+     "runs": 2,
+     "hours": 8.15
     },
     {
      "rb": 2,
      "boss": 90,
      "runs": 2,
-     "hours": 8.09
+     "hours": 8.26
     },
     {
      "rb": 2,
      "boss": 100,
-     "runs": 2,
-     "hours": 8.17
+     "runs": 1,
+     "hours": 8.29
     },
     {
      "rb": 2,
      "boss": 110,
      "runs": 1,
-     "hours": 8.21
+     "hours": 8.33
     },
     {
      "rb": 2,
      "boss": 120,
      "runs": 1,
-     "hours": 8.24
+     "hours": 8.37
     },
     {
-     "rb": 3,
+     "rb": 2,
+     "boss": 130,
+     "runs": 1,
+     "hours": 8.45
+    },
+    {
+     "rb": 4,
      "boss": 10,
      "runs": 2,
-     "hours": 8.31
+     "hours": 8.63
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 20,
-     "runs": 2,
-     "hours": 8.39
-    },
-    {
-     "rb": 3,
-     "boss": 30,
      "runs": 1,
-     "hours": 8.43
+     "hours": 8.67
     },
     {
-     "rb": 3,
-     "boss": 40,
+     "rb": 4,
+     "boss": 30,
      "runs": 2,
-     "hours": 8.55
+     "hours": 8.78
     },
     {
-     "rb": 3,
+     "rb": 4,
+     "boss": 40,
+     "runs": 1,
+     "hours": 8.83
+    },
+    {
+     "rb": 4,
      "boss": 50,
      "runs": 2,
-     "hours": 8.65
+     "hours": 8.92
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 60,
      "runs": 1,
-     "hours": 8.69
+     "hours": 8.95
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 70,
      "runs": 2,
-     "hours": 8.77
+     "hours": 9.04
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 80,
      "runs": 1,
-     "hours": 8.81
+     "hours": 9.08
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 90,
-     "runs": 2,
-     "hours": 8.89
-    },
-    {
-     "rb": 3,
-     "boss": 100,
      "runs": 1,
-     "hours": 8.93
+     "hours": 9.11
     },
     {
-     "rb": 3,
+     "rb": 4,
+     "boss": 100,
+     "runs": 2,
+     "hours": 9.19
+    },
+    {
+     "rb": 4,
      "boss": 110,
      "runs": 1,
-     "hours": 8.96
+     "hours": 9.23
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 120,
      "runs": 1,
-     "hours": 9.02
+     "hours": 9.27
     },
     {
-     "rb": 3,
+     "rb": 4,
      "boss": 130,
-     "runs": 2,
-     "hours": 9.2
+     "runs": 1,
+     "hours": 9.3
     },
     {
      "rb": 4,
-     "boss": 90,
-     "runs": 2,
-     "hours": 9.39
+     "boss": 140,
+     "runs": 1,
+     "hours": 9.34
     },
     {
      "rb": 4,
-     "boss": 100,
+     "boss": 150,
+     "runs": 1,
+     "hours": 9.37
+    },
+    {
+     "rb": 4,
+     "boss": 160,
      "runs": 1,
      "hours": 9.42
     },
     {
      "rb": 4,
-     "boss": 110,
+     "boss": 170,
      "runs": 1,
-     "hours": 9.46
+     "hours": 9.51
     },
     {
-     "rb": 4,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.5
-    },
-    {
-     "rb": 4,
+     "rb": 8,
      "boss": 130,
-     "runs": 1,
-     "hours": 9.53
-    },
-    {
-     "rb": 4,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.57
-    },
-    {
-     "rb": 5,
-     "boss": 100,
-     "runs": 2,
-     "hours": 9.76
-    },
-    {
-     "rb": 5,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.8
-    },
-    {
-     "rb": 5,
-     "boss": 120,
      "runs": 1,
      "hours": 9.84
     },
     {
-     "rb": 5,
-     "boss": 130,
+     "rb": 8,
+     "boss": 140,
      "runs": 1,
-     "hours": 9.87
+     "hours": 9.88
     },
     {
-     "rb": 5,
-     "boss": 140,
+     "rb": 8,
+     "boss": 150,
      "runs": 1,
      "hours": 9.91
     },
     {
-     "rb": 5,
-     "boss": 150,
+     "rb": 8,
+     "boss": 160,
      "runs": 1,
      "hours": 9.95
     },
     {
-     "rb": 6,
-     "boss": 110,
+     "rb": 8,
+     "boss": 170,
      "runs": 1,
-     "hours": 10.11
+     "hours": 9.98
     },
     {
-     "rb": 6,
-     "boss": 120,
+     "rb": 8,
+     "boss": 180,
      "runs": 1,
-     "hours": 10.15
+     "hours": 10.02
     },
     {
-     "rb": 6,
-     "boss": 130,
+     "rb": 8,
+     "boss": 190,
      "runs": 1,
-     "hours": 10.18
+     "hours": 10.08
     },
     {
-     "rb": 6,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.22
-    },
-    {
-     "rb": 6,
+     "rb": 10,
      "boss": 150,
-     "runs": 1,
-     "hours": 10.26
+     "runs": 2,
+     "hours": 10.43
     },
     {
-     "rb": 6,
+     "rb": 10,
      "boss": 160,
      "runs": 1,
-     "hours": 10.3
+     "hours": 10.47
     },
     {
-     "rb": 7,
-     "boss": 120,
+     "rb": 10,
+     "boss": 170,
      "runs": 1,
      "hours": 10.51
     },
     {
-     "rb": 7,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.54
-    },
-    {
-     "rb": 7,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.58
-    },
-    {
-     "rb": 7,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.61
-    },
-    {
-     "rb": 7,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.65
-    },
-    {
-     "rb": 7,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.69
-    },
-    {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.92
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.95
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.99
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.03
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.06
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.1
-    },
-    {
-     "rb": 9,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.4
-    },
-    {
-     "rb": 9,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.44
-    },
-    {
-     "rb": 9,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.47
-    },
-    {
-     "rb": 9,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.51
-    },
-    {
-     "rb": 9,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.55
-    },
-    {
-     "rb": 9,
-     "boss": 190,
-     "runs": 1,
-     "hours": 11.59
-    },
-    {
-     "rb": 10,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.88
-    },
-    {
-     "rb": 10,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.91
-    },
-    {
-     "rb": 10,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.95
-    },
-    {
      "rb": 10,
      "boss": 180,
      "runs": 1,
-     "hours": 11.99
+     "hours": 10.55
     },
     {
      "rb": 10,
      "boss": 190,
      "runs": 1,
-     "hours": 12.04
+     "hours": 10.64
     },
     {
      "rb": 10,
      "boss": 200,
-     "runs": 2,
-     "hours": 12.27
+     "runs": 3,
+     "hours": 11.04
     }
    ],
    "log": [
@@ -1803,12 +1650,12 @@
      "run": 65,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 7.3,
-     "nodes": 21,
-     "total_h": 7.306,
-     "cards": 10,
+     "end": 118,
+     "reason": "exhausted",
+     "minutes": 13.1,
+     "nodes": 22,
+     "total_h": 7.403,
+     "cards": 11,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 22.8,
@@ -1824,7 +1671,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 14,
-     "total_h": 7.323,
+     "total_h": 7.419,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -1841,7 +1688,7 @@
      "reason": "exhausted",
      "minutes": 3.1,
      "nodes": 28,
-     "total_h": 7.385,
+     "total_h": 7.481,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -1857,8 +1704,8 @@
      "end": 27,
      "reason": "exhausted",
      "minutes": 5.3,
-     "nodes": 31,
-     "total_h": 7.485,
+     "nodes": 30,
+     "total_h": 7.582,
      "cards": 2,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -1875,7 +1722,7 @@
      "reason": "exhausted",
      "minutes": 5.2,
      "nodes": 26,
-     "total_h": 7.583,
+     "total_h": 7.679,
      "cards": 3,
      "record_boss": 20,
      "blitz_floors": 14,
@@ -1890,9 +1737,9 @@
      "start": 1,
      "end": 44,
      "reason": "exhausted",
-     "minutes": 6.9,
-     "nodes": 27,
-     "total_h": 7.709,
+     "minutes": 6.6,
+     "nodes": 29,
+     "total_h": 7.8,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -1908,8 +1755,8 @@
      "end": 54,
      "reason": "exhausted",
      "minutes": 5.8,
-     "nodes": 50,
-     "total_h": 7.817,
+     "nodes": 49,
+     "total_h": 7.909,
      "cards": 5,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -1922,11 +1769,11 @@
      "run": 72,
      "rb": 2,
      "start": 1,
-     "end": 67,
+     "end": 66,
      "reason": "exhausted",
      "minutes": 4.5,
-     "nodes": 27,
-     "total_h": 7.903,
+     "nodes": 26,
+     "total_h": 7.995,
      "cards": 6,
      "record_boss": 50,
      "blitz_floors": 47,
@@ -1939,12 +1786,12 @@
      "run": 73,
      "rb": 2,
      "start": 1,
-     "end": 83,
+     "end": 78,
      "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 50,
-     "total_h": 8.035,
-     "cards": 8,
+     "minutes": 5.3,
+     "nodes": 38,
+     "total_h": 8.095,
+     "cards": 7,
      "record_boss": 60,
      "blitz_floors": 57,
      "blitz_s": 15.4,
@@ -1956,12 +1803,29 @@
      "run": 74,
      "rb": 2,
      "start": 1,
-     "end": 95,
+     "end": 90,
      "reason": "exhausted",
-     "minutes": 4.5,
-     "nodes": 37,
-     "total_h": 8.121,
-     "cards": 9,
+     "minutes": 6.2,
+     "nodes": 36,
+     "total_h": 8.209,
+     "cards": 8,
+     "record_boss": 70,
+     "blitz_floors": 68,
+     "blitz_s": 13.6,
+     "blitz_off": false,
+     "bosses_passed": 7,
+     "reclimb_s": 44.5
+    },
+    {
+     "run": 75,
+     "rb": 2,
+     "start": 1,
+     "end": 139,
+     "reason": "exhausted",
+     "minutes": 21.4,
+     "nodes": 34,
+     "total_h": 8.577,
+     "cards": 13,
      "record_boss": 80,
      "blitz_floors": 78,
      "blitz_s": 15.1,
@@ -1970,31 +1834,14 @@
      "reclimb_s": 48.0
     },
     {
-     "run": 75,
-     "rb": 2,
-     "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.3,
-     "nodes": 11,
-     "total_h": 8.252,
-     "cards": 11,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
      "run": 76,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
      "end": 1,
      "reason": "exhausted",
      "minutes": 0.3,
-     "nodes": 20,
-     "total_h": 8.269,
+     "nodes": 28,
+     "total_h": 8.593,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -2005,14 +1852,14 @@
     },
     {
      "run": 77,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 14,
+     "end": 25,
      "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 34,
-     "total_h": 8.334,
-     "cards": 1,
+     "minutes": 6.0,
+     "nodes": 68,
+     "total_h": 8.705,
+     "cards": 2,
      "record_boss": 0,
      "blitz_floors": 0,
      "blitz_s": 0,
@@ -2022,388 +1869,116 @@
     },
     {
      "run": 78,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 35,
+     "end": 45,
      "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 48,
-     "total_h": 8.465,
-     "cards": 3,
-     "record_boss": 10,
-     "blitz_floors": 4,
-     "blitz_s": 8.5,
+     "minutes": 9.2,
+     "nodes": 81,
+     "total_h": 8.869,
+     "cards": 4,
+     "record_boss": 20,
+     "blitz_floors": 14,
+     "blitz_s": 10.0,
      "blitz_off": true,
-     "bosses_passed": 1,
-     "reclimb_s": 54.2
+     "bosses_passed": 2,
+     "reclimb_s": 88.4
     },
     {
      "run": 79,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 48,
+     "end": 68,
      "reason": "exhausted",
-     "minutes": 7.4,
-     "nodes": 64,
-     "total_h": 8.599,
-     "cards": 4,
-     "record_boss": 30,
-     "blitz_floors": 24,
-     "blitz_s": 11.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": 104.2
-    },
-    {
-     "run": 80,
-     "rb": 3,
-     "start": 1,
-     "end": 66,
-     "reason": "exhausted",
-     "minutes": 6.5,
-     "nodes": 47,
-     "total_h": 8.718,
+     "minutes": 6.8,
+     "nodes": 57,
+     "total_h": 8.993,
      "cards": 6,
      "record_boss": 40,
      "blitz_floors": 37,
      "blitz_s": 12.4,
      "blitz_off": false,
      "bosses_passed": 4,
-     "reclimb_s": 49.2
+     "reclimb_s": 45.9
+    },
+    {
+     "run": 80,
+     "rb": 4,
+     "start": 1,
+     "end": 94,
+     "reason": "exhausted",
+     "minutes": 8.4,
+     "nodes": 63,
+     "total_h": 9.143,
+     "cards": 9,
+     "record_boss": 60,
+     "blitz_floors": 58,
+     "blitz_s": 12.1,
+     "blitz_off": false,
+     "bosses_passed": 6,
+     "reclimb_s": 41.0
     },
     {
      "run": 81,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 84,
+     "end": 178,
      "reason": "exhausted",
-     "minutes": 6.8,
-     "nodes": 60,
-     "total_h": 8.843,
-     "cards": 8,
-     "record_boss": 60,
-     "blitz_floors": 57,
-     "blitz_s": 11.9,
+     "minutes": 28.8,
+     "nodes": 21,
+     "total_h": 9.634,
+     "cards": 17,
+     "record_boss": 90,
+     "blitz_floors": 88,
+     "blitz_s": 16.6,
      "blitz_off": false,
-     "bosses_passed": 6,
-     "reclimb_s": 49.4
+     "bosses_passed": 9,
+     "reclimb_s": 51.5
     },
     {
      "run": 82,
-     "rb": 3,
-     "start": 1,
-     "end": 130,
-     "reason": "exhausted",
-     "minutes": 17.4,
-     "nodes": 36,
-     "total_h": 9.144,
-     "cards": 12,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 83,
-     "rb": 3,
-     "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 3.2,
-     "nodes": 1,
-     "total_h": 9.201,
-     "cards": 12,
-     "record_boss": 120,
-     "blitz_floors": 118,
-     "blitz_s": 21.1,
-     "blitz_off": false,
-     "bosses_passed": 12,
-     "reclimb_s": 62.0
-    },
-    {
-     "run": 84,
-     "rb": 4,
-     "start": 1,
-     "end": 28,
-     "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 9.237,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 85,
-     "rb": 4,
-     "start": 1,
-     "end": 56,
-     "reason": "exhausted",
-     "minutes": 3.1,
-     "nodes": 97,
-     "total_h": 9.3,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 56,
-     "blitz_s": 111.4,
-     "blitz_off": true,
-     "bosses_passed": 5,
-     "reclimb_s": null
-    },
-    {
-     "run": 86,
-     "rb": 4,
-     "start": 1,
-     "end": 83,
-     "reason": "exhausted",
-     "minutes": 1.6,
-     "nodes": 86,
-     "total_h": 9.338,
-     "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 21.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 63.8
-    },
-    {
-     "run": 87,
-     "rb": 4,
-     "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 13.8,
-     "nodes": 31,
-     "total_h": 9.579,
-     "cards": 13,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 88,
-     "rb": 5,
-     "start": 1,
-     "end": 30,
-     "reason": "exhausted",
-     "minutes": 1.4,
-     "nodes": 118,
-     "total_h": 9.614,
-     "cards": 0,
-     "record_boss": 90,
-     "blitz_floors": 30,
-     "blitz_s": 68.8,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 89,
-     "rb": 5,
-     "start": 1,
-     "end": 71,
-     "reason": "exhausted",
-     "minutes": 2.4,
-     "nodes": 135,
-     "total_h": 9.666,
-     "cards": 7,
-     "record_boss": 90,
-     "blitz_floors": 71,
-     "blitz_s": 95.9,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 90,
-     "rb": 5,
-     "start": 1,
-     "end": 97,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 46,
-     "total_h": 9.714,
-     "cards": 9,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 91,
-     "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.9,
-     "nodes": 19,
-     "total_h": 9.957,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 92,
-     "rb": 6,
-     "start": 1,
-     "end": 33,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 156,
-     "total_h": 9.996,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 33,
-     "blitz_s": 70.9,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 93,
-     "rb": 6,
-     "start": 1,
-     "end": 80,
-     "reason": "exhausted",
-     "minutes": 3.2,
-     "nodes": 138,
-     "total_h": 10.061,
-     "cards": 7,
-     "record_boss": 100,
-     "blitz_floors": 80,
-     "blitz_s": 118.4,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 94,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 14.5,
-     "nodes": 24,
-     "total_h": 10.314,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 95,
-     "rb": 7,
-     "start": 1,
-     "end": 35,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 183,
-     "total_h": 10.354,
-     "cards": 3,
-     "record_boss": 110,
-     "blitz_floors": 35,
-     "blitz_s": 72.4,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 96,
-     "rb": 7,
-     "start": 1,
-     "end": 93,
-     "reason": "exhausted",
-     "minutes": 5.3,
-     "nodes": 118,
-     "total_h": 10.454,
-     "cards": 9,
-     "record_boss": 110,
-     "blitz_floors": 93,
-     "blitz_s": 143.1,
-     "blitz_off": true,
-     "bosses_passed": 9,
-     "reclimb_s": null
-    },
-    {
-     "run": 97,
-     "rb": 7,
-     "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
-     "nodes": 17,
-     "total_h": 10.698,
-     "cards": 16,
-     "record_boss": 110,
-     "blitz_floors": 108,
-     "blitz_s": 19.6,
-     "blitz_off": false,
-     "bosses_passed": 11,
-     "reclimb_s": 58.5
-    },
-    {
-     "run": 98,
      "rb": 8,
      "start": 1,
      "end": 39,
      "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 201,
-     "total_h": 10.744,
+     "minutes": 2.0,
+     "nodes": 202,
+     "total_h": 9.679,
      "cards": 3,
      "record_boss": 120,
      "blitz_floors": 39,
-     "blitz_s": 85.9,
+     "blitz_s": 82.6,
      "blitz_off": true,
      "bosses_passed": 3,
      "reclimb_s": null
     },
     {
-     "run": 99,
+     "run": 83,
      "rb": 8,
      "start": 1,
-     "end": 105,
+     "end": 106,
      "reason": "exhausted",
-     "minutes": 6.6,
+     "minutes": 5.8,
      "nodes": 110,
-     "total_h": 10.865,
+     "total_h": 9.787,
      "cards": 10,
      "record_boss": 120,
-     "blitz_floors": 105,
-     "blitz_s": 175.4,
+     "blitz_floors": 106,
+     "blitz_s": 168.9,
      "blitz_off": true,
      "bosses_passed": 10,
      "reclimb_s": null
     },
     {
-     "run": 100,
+     "run": 84,
      "rb": 8,
      "start": 1,
-     "end": 180,
-     "reason": "gate",
-     "minutes": 14.1,
-     "nodes": 7,
-     "total_h": 11.106,
-     "cards": 17,
+     "end": 199,
+     "reason": "exhausted",
+     "minutes": 24.0,
+     "nodes": 6,
+     "total_h": 10.193,
+     "cards": 19,
      "record_boss": 120,
      "blitz_floors": 118,
      "blitz_s": 21.1,
@@ -2412,100 +1987,49 @@
      "reclimb_s": 62.0
     },
     {
-     "run": 101,
-     "rb": 9,
+     "run": 85,
+     "rb": 10,
      "start": 1,
-     "end": 42,
+     "end": 46,
      "reason": "exhausted",
-     "minutes": 2.3,
-     "nodes": 222,
-     "total_h": 11.156,
+     "minutes": 2.9,
+     "nodes": 253,
+     "total_h": 10.252,
      "cards": 3,
-     "record_boss": 130,
-     "blitz_floors": 42,
-     "blitz_s": 91.5,
+     "record_boss": 140,
+     "blitz_floors": 46,
+     "blitz_s": 105.8,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 102,
-     "rb": 9,
+     "run": 86,
+     "rb": 10,
      "start": 1,
-     "end": 114,
+     "end": 142,
      "reason": "exhausted",
-     "minutes": 10.9,
-     "nodes": 96,
-     "total_h": 11.348,
-     "cards": 11,
-     "record_boss": 130,
-     "blitz_floors": 114,
-     "blitz_s": 186.0,
+     "minutes": 6.9,
+     "nodes": 65,
+     "total_h": 10.378,
+     "cards": 14,
+     "record_boss": 140,
+     "blitz_floors": 138,
+     "blitz_s": 135.5,
      "blitz_off": true,
-     "bosses_passed": 11,
-     "reclimb_s": null
+     "bosses_passed": 14,
+     "reclimb_s": 335.0
     },
     {
-     "run": 103,
-     "rb": 9,
+     "run": 87,
+     "rb": 10,
      "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.7,
+     "end": 196,
+     "reason": "exhausted",
+     "minutes": 22.4,
      "nodes": 0,
-     "total_h": 11.596,
+     "total_h": 10.755,
      "cards": 22,
-     "record_boss": 130,
-     "blitz_floors": 128,
-     "blitz_s": 22.6,
-     "blitz_off": false,
-     "bosses_passed": 13,
-     "reclimb_s": 65.5
-    },
-    {
-     "run": 104,
-     "rb": 10,
-     "start": 1,
-     "end": 45,
-     "reason": "exhausted",
-     "minutes": 2.8,
-     "nodes": 248,
-     "total_h": 11.654,
-     "cards": 3,
-     "record_boss": 140,
-     "blitz_floors": 45,
-     "blitz_s": 103.0,
-     "blitz_off": true,
-     "bosses_passed": 4,
-     "reclimb_s": null
-    },
-    {
-     "run": 105,
-     "rb": 10,
-     "start": 1,
-     "end": 135,
-     "reason": "exhausted",
-     "minutes": 9.4,
-     "nodes": 70,
-     "total_h": 11.822,
-     "cards": 13,
-     "record_boss": 140,
-     "blitz_floors": 135,
-     "blitz_s": 171.9,
-     "blitz_off": true,
-     "bosses_passed": 13,
-     "reclimb_s": null
-    },
-    {
-     "run": 106,
-     "rb": 10,
-     "start": 1,
-     "end": 200,
-     "reason": "exhausted",
-     "minutes": 19.5,
-     "nodes": 0,
-     "total_h": 12.149,
-     "cards": 21,
      "record_boss": 140,
      "blitz_floors": 138,
      "blitz_s": 24.1,
@@ -2514,29 +2038,46 @@
      "reclimb_s": 69.0
     },
     {
-     "run": 107,
+     "run": 88,
+     "rb": 10,
+     "start": 1,
+     "end": 197,
+     "reason": "exhausted",
+     "minutes": 9.8,
+     "nodes": 0,
+     "total_h": 10.921,
+     "cards": 25,
+     "record_boss": 190,
+     "blitz_floors": 188,
+     "blitz_s": 90.3,
+     "blitz_off": true,
+     "bosses_passed": 19,
+     "reclimb_s": 185.5
+    },
+    {
+     "run": 89,
      "rb": 10,
      "start": 1,
      "end": 200,
      "reason": "crown",
-     "minutes": 7.4,
+     "minutes": 7.2,
      "nodes": 0,
-     "total_h": 12.276,
-     "cards": 23,
+     "total_h": 11.043,
+     "cards": 26,
      "record_boss": 190,
      "blitz_floors": 188,
-     "blitz_s": 48.8,
+     "blitz_s": 44.4,
      "blitz_off": false,
      "bosses_passed": 19,
-     "reclimb_s": 110.5
+     "reclimb_s": 101.0
     }
    ]
   },
   "2": {
    "summary": {
     "act1_h": 5.609,
-    "f200_h": 11.924,
-    "runs": 104,
+    "f200_h": 9.992,
+    "runs": 81,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -2544,16 +2085,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 48,
-    "exhausted_pct": 86.5,
+    "exhausted_pct": 91.4,
     "act1_run_len_min_median": 6.8,
-    "run_len_min_median": 6.5,
-    "run_len_min_max": 16.9,
-    "idle_max_s": 47.4,
+    "run_len_min_median": 6.7,
+    "run_len_min_max": 26.7,
+    "run_len_min_max_act1": 13.2,
+    "idle_max_s": 46.1,
     "idle_over_n": 0,
-    "floors_per_run_median": 49.0,
-    "reclimb_min_median": 1.9,
+    "floors_per_run_median": 48,
+    "reclimb_min_median": 2.3,
     "act1_normal_boss_runs_mean": 5.5,
-    "normal_boss_runs_mean": 1.86,
+    "normal_boss_runs_mean": 2.15,
     "normal_boss_runs_max": 9,
     "milestone_runs": [
      10,
@@ -2561,14 +2103,8 @@
      3,
      2,
      2,
-     2,
-     2,
-     1,
      1,
      2,
-     1,
-     1,
-     1,
      1,
      1,
      1,
@@ -2576,28 +2112,18 @@
     ],
     "cycle_hours": {
      "0": 5.61,
-     "1": 1.5,
-     "2": 0.98,
-     "3": 0.81,
-     "4": 0.4,
-     "5": 0.38,
-     "6": 0.38,
-     "7": 0.41,
-     "8": 0.4,
-     "9": 0.51,
-     "10": 0.57
+     "1": 1.69,
+     "3": 0.95,
+     "5": 0.6,
+     "8": 0.57,
+     "10": 0.58
     },
     "cycle_runs": {
      "0": 48,
      "1": 16,
-     "2": 10,
      "3": 7,
-     "4": 4,
      "5": 4,
-     "6": 3,
-     "7": 3,
      "8": 3,
-     "9": 3,
      "10": 3
     }
    },
@@ -2729,406 +2255,220 @@
      "hours": 7.1
     },
     {
-     "rb": 2,
-     "boss": 10,
-     "runs": 2,
-     "hours": 7.16
-    },
-    {
-     "rb": 2,
-     "boss": 20,
-     "runs": 2,
-     "hours": 7.24
-    },
-    {
-     "rb": 2,
-     "boss": 30,
-     "runs": 2,
-     "hours": 7.36
-    },
-    {
-     "rb": 2,
-     "boss": 40,
-     "runs": 2,
-     "hours": 7.49
-    },
-    {
-     "rb": 2,
-     "boss": 50,
-     "runs": 2,
-     "hours": 7.61
-    },
-    {
-     "rb": 2,
-     "boss": 60,
-     "runs": 2,
-     "hours": 7.7
-    },
-    {
-     "rb": 2,
-     "boss": 70,
-     "runs": 2,
-     "hours": 7.79
-    },
-    {
-     "rb": 2,
-     "boss": 80,
-     "runs": 1,
-     "hours": 7.83
-    },
-    {
-     "rb": 2,
-     "boss": 90,
-     "runs": 2,
-     "hours": 7.91
-    },
-    {
-     "rb": 2,
-     "boss": 100,
-     "runs": 2,
-     "hours": 8.0
-    },
-    {
-     "rb": 2,
-     "boss": 110,
-     "runs": 1,
-     "hours": 8.03
-    },
-    {
-     "rb": 2,
+     "rb": 1,
      "boss": 120,
      "runs": 1,
-     "hours": 8.07
+     "hours": 7.19
     },
     {
      "rb": 3,
      "boss": 10,
      "runs": 2,
-     "hours": 8.14
+     "hours": 7.35
     },
     {
      "rb": 3,
      "boss": 20,
      "runs": 2,
-     "hours": 8.22
+     "hours": 7.43
     },
     {
      "rb": 3,
      "boss": 30,
      "runs": 1,
-     "hours": 8.26
+     "hours": 7.47
     },
     {
      "rb": 3,
      "boss": 40,
      "runs": 2,
-     "hours": 8.38
+     "hours": 7.59
     },
     {
      "rb": 3,
      "boss": 50,
      "runs": 2,
-     "hours": 8.48
+     "hours": 7.69
     },
     {
      "rb": 3,
      "boss": 60,
      "runs": 1,
-     "hours": 8.52
+     "hours": 7.73
     },
     {
      "rb": 3,
      "boss": 70,
      "runs": 2,
-     "hours": 8.6
+     "hours": 7.81
     },
     {
      "rb": 3,
      "boss": 80,
      "runs": 1,
-     "hours": 8.64
+     "hours": 7.85
     },
     {
      "rb": 3,
      "boss": 90,
      "runs": 2,
-     "hours": 8.73
+     "hours": 7.94
     },
     {
      "rb": 3,
      "boss": 100,
      "runs": 1,
-     "hours": 8.76
+     "hours": 7.97
     },
     {
      "rb": 3,
      "boss": 110,
      "runs": 1,
-     "hours": 8.8
+     "hours": 8.01
     },
     {
      "rb": 3,
      "boss": 120,
      "runs": 1,
-     "hours": 8.83
+     "hours": 8.05
     },
     {
      "rb": 3,
      "boss": 130,
      "runs": 1,
-     "hours": 8.88
+     "hours": 8.08
     },
     {
-     "rb": 4,
-     "boss": 90,
+     "rb": 3,
+     "boss": 140,
+     "runs": 1,
+     "hours": 8.14
+    },
+    {
+     "rb": 5,
+     "boss": 100,
      "runs": 2,
+     "hours": 8.44
+    },
+    {
+     "rb": 5,
+     "boss": 110,
+     "runs": 1,
+     "hours": 8.47
+    },
+    {
+     "rb": 5,
+     "boss": 120,
+     "runs": 1,
+     "hours": 8.51
+    },
+    {
+     "rb": 5,
+     "boss": 130,
+     "runs": 1,
+     "hours": 8.55
+    },
+    {
+     "rb": 5,
+     "boss": 140,
+     "runs": 1,
+     "hours": 8.58
+    },
+    {
+     "rb": 5,
+     "boss": 150,
+     "runs": 1,
+     "hours": 8.62
+    },
+    {
+     "rb": 5,
+     "boss": 160,
+     "runs": 1,
+     "hours": 8.66
+    },
+    {
+     "rb": 5,
+     "boss": 170,
+     "runs": 1,
+     "hours": 8.72
+    },
+    {
+     "rb": 8,
+     "boss": 130,
+     "runs": 1,
+     "hours": 9.05
+    },
+    {
+     "rb": 8,
+     "boss": 140,
+     "runs": 1,
      "hours": 9.08
     },
     {
-     "rb": 4,
-     "boss": 100,
+     "rb": 8,
+     "boss": 150,
      "runs": 1,
      "hours": 9.12
     },
     {
-     "rb": 4,
-     "boss": 110,
+     "rb": 8,
+     "boss": 160,
      "runs": 1,
-     "hours": 9.15
+     "hours": 9.16
     },
     {
-     "rb": 4,
-     "boss": 120,
+     "rb": 8,
+     "boss": 170,
      "runs": 1,
      "hours": 9.19
     },
     {
-     "rb": 4,
-     "boss": 130,
+     "rb": 8,
+     "boss": 180,
      "runs": 1,
      "hours": 9.23
     },
     {
-     "rb": 4,
-     "boss": 140,
+     "rb": 8,
+     "boss": 190,
      "runs": 1,
-     "hours": 9.28
+     "hours": 9.3
     },
     {
-     "rb": 5,
-     "boss": 100,
-     "runs": 2,
-     "hours": 9.48
-    },
-    {
-     "rb": 5,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.51
-    },
-    {
-     "rb": 5,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.55
-    },
-    {
-     "rb": 5,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.58
-    },
-    {
-     "rb": 5,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.62
-    },
-    {
-     "rb": 5,
+     "rb": 10,
      "boss": 150,
      "runs": 1,
-     "hours": 9.66
+     "hours": 9.75
     },
     {
-     "rb": 6,
-     "boss": 110,
+     "rb": 10,
+     "boss": 160,
      "runs": 1,
-     "hours": 9.82
+     "hours": 9.79
     },
     {
-     "rb": 6,
-     "boss": 120,
+     "rb": 10,
+     "boss": 170,
+     "runs": 1,
+     "hours": 9.83
+    },
+    {
+     "rb": 10,
+     "boss": 180,
      "runs": 1,
      "hours": 9.86
     },
     {
-     "rb": 6,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.89
-    },
-    {
-     "rb": 6,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.93
-    },
-    {
-     "rb": 6,
-     "boss": 150,
-     "runs": 1,
-     "hours": 9.97
-    },
-    {
-     "rb": 6,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.04
-    },
-    {
-     "rb": 7,
-     "boss": 120,
-     "runs": 1,
-     "hours": 10.26
-    },
-    {
-     "rb": 7,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.3
-    },
-    {
-     "rb": 7,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.33
-    },
-    {
-     "rb": 7,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.37
-    },
-    {
-     "rb": 7,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.4
-    },
-    {
-     "rb": 7,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.44
-    },
-    {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.65
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.68
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.72
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.76
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.79
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 10.84
-    },
-    {
-     "rb": 9,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.16
-    },
-    {
-     "rb": 9,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.2
-    },
-    {
-     "rb": 9,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.24
-    },
-    {
-     "rb": 9,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.27
-    },
-    {
-     "rb": 9,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.31
-    },
-    {
-     "rb": 9,
-     "boss": 190,
-     "runs": 1,
-     "hours": 11.36
-    },
-    {
-     "rb": 10,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.69
-    },
-    {
-     "rb": 10,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.73
-    },
-    {
-     "rb": 10,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.77
-    },
-    {
-     "rb": 10,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.8
-    },
-    {
      "rb": 10,
      "boss": 190,
      "runs": 1,
-     "hours": 11.84
+     "hours": 9.9
     },
     {
      "rb": 10,
      "boss": 200,
      "runs": 1,
-     "hours": 11.92
+     "hours": 9.99
     }
    ],
    "log": [
@@ -4207,12 +3547,12 @@
      "run": 64,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 5.7,
-     "nodes": 11,
-     "total_h": 7.106,
-     "cards": 10,
+     "end": 130,
+     "reason": "boss_dead",
+     "minutes": 16.9,
+     "nodes": 19,
+     "total_h": 7.296,
+     "cards": 12,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 16.6,
@@ -4222,13 +3562,13 @@
     },
     {
      "run": 65,
-     "rb": 2,
+     "rb": 3,
      "start": 1,
      "end": 1,
      "reason": "exhausted",
      "minutes": 0.3,
-     "nodes": 14,
-     "total_h": 7.122,
+     "nodes": 20,
+     "total_h": 7.313,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -4239,13 +3579,13 @@
     },
     {
      "run": 66,
-     "rb": 2,
+     "rb": 3,
      "start": 1,
-     "end": 13,
+     "end": 14,
      "reason": "exhausted",
-     "minutes": 3.1,
-     "nodes": 29,
-     "total_h": 7.185,
+     "minutes": 3.3,
+     "nodes": 34,
+     "total_h": 7.378,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -4256,183 +3596,13 @@
     },
     {
      "run": 67,
-     "rb": 2,
-     "start": 1,
-     "end": 29,
-     "reason": "exhausted",
-     "minutes": 5.9,
-     "nodes": 32,
-     "total_h": 7.294,
-     "cards": 2,
-     "record_boss": 10,
-     "blitz_floors": 4,
-     "blitz_s": 8.5,
-     "blitz_off": true,
-     "bosses_passed": 1,
-     "reclimb_s": 55.9
-    },
-    {
-     "run": 68,
-     "rb": 2,
-     "start": 1,
-     "end": 38,
-     "reason": "exhausted",
-     "minutes": 5.9,
-     "nodes": 27,
-     "total_h": 7.404,
-     "cards": 3,
-     "record_boss": 20,
-     "blitz_floors": 14,
-     "blitz_s": 10.0,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": 67.8
-    },
-    {
-     "run": 69,
-     "rb": 2,
-     "start": 1,
-     "end": 47,
-     "reason": "exhausted",
-     "minutes": 7.5,
-     "nodes": 34,
-     "total_h": 7.539,
-     "cards": 4,
-     "record_boss": 30,
-     "blitz_floors": 24,
-     "blitz_s": 11.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": 104.2
-    },
-    {
-     "run": 70,
-     "rb": 2,
-     "start": 1,
-     "end": 55,
-     "reason": "exhausted",
-     "minutes": 5.8,
-     "nodes": 42,
-     "total_h": 7.648,
-     "cards": 5,
-     "record_boss": 40,
-     "blitz_floors": 37,
-     "blitz_s": 12.6,
-     "blitz_off": false,
-     "bosses_passed": 4,
-     "reclimb_s": 56.0
-    },
-    {
-     "run": 71,
-     "rb": 2,
-     "start": 1,
-     "end": 67,
-     "reason": "exhausted",
-     "minutes": 4.9,
-     "nodes": 28,
-     "total_h": 7.74,
-     "cards": 6,
-     "record_boss": 50,
-     "blitz_floors": 47,
-     "blitz_s": 13.9,
-     "blitz_off": false,
-     "bosses_passed": 5,
-     "reclimb_s": 49.4
-    },
-    {
-     "run": 72,
-     "rb": 2,
-     "start": 1,
-     "end": 83,
-     "reason": "exhausted",
-     "minutes": 6.5,
-     "nodes": 51,
-     "total_h": 7.859,
-     "cards": 8,
-     "record_boss": 60,
-     "blitz_floors": 57,
-     "blitz_s": 11.9,
-     "blitz_off": false,
-     "bosses_passed": 6,
-     "reclimb_s": 49.4
-    },
-    {
-     "run": 73,
-     "rb": 2,
-     "start": 1,
-     "end": 97,
-     "reason": "exhausted",
-     "minutes": 4.7,
-     "nodes": 34,
-     "total_h": 7.948,
-     "cards": 9,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 74,
-     "rb": 2,
-     "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.6,
-     "nodes": 10,
-     "total_h": 8.082,
-     "cards": 11,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 75,
-     "rb": 3,
-     "start": 1,
-     "end": 1,
-     "reason": "exhausted",
-     "minutes": 0.3,
-     "nodes": 20,
-     "total_h": 8.099,
-     "cards": 0,
-     "record_boss": 0,
-     "blitz_floors": 0,
-     "blitz_s": 0,
-     "blitz_off": false,
-     "bosses_passed": 0,
-     "reclimb_s": 0.0
-    },
-    {
-     "run": 76,
-     "rb": 3,
-     "start": 1,
-     "end": 14,
-     "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 34,
-     "total_h": 8.165,
-     "cards": 1,
-     "record_boss": 0,
-     "blitz_floors": 0,
-     "blitz_s": 0,
-     "blitz_off": false,
-     "bosses_passed": 0,
-     "reclimb_s": 0.0
-    },
-    {
-     "run": 77,
      "rb": 3,
      "start": 1,
      "end": 35,
      "reason": "exhausted",
      "minutes": 7.2,
      "nodes": 48,
-     "total_h": 8.296,
+     "total_h": 7.509,
      "cards": 3,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -4442,14 +3612,14 @@
      "reclimb_s": 54.2
     },
     {
-     "run": 78,
+     "run": 68,
      "rb": 3,
      "start": 1,
      "end": 48,
      "reason": "exhausted",
      "minutes": 7.4,
      "nodes": 64,
-     "total_h": 8.43,
+     "total_h": 7.644,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -4459,14 +3629,14 @@
      "reclimb_s": 104.2
     },
     {
-     "run": 79,
+     "run": 69,
      "rb": 3,
      "start": 1,
      "end": 66,
      "reason": "exhausted",
      "minutes": 6.4,
-     "nodes": 49,
-     "total_h": 8.548,
+     "nodes": 48,
+     "total_h": 7.762,
      "cards": 6,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -4476,14 +3646,14 @@
      "reclimb_s": 49.2
     },
     {
-     "run": 80,
+     "run": 70,
      "rb": 3,
      "start": 1,
-     "end": 85,
+     "end": 86,
      "reason": "exhausted",
-     "minutes": 7.1,
-     "nodes": 64,
-     "total_h": 8.677,
+     "minutes": 6.9,
+     "nodes": 67,
+     "total_h": 7.888,
      "cards": 8,
      "record_boss": 60,
      "blitz_floors": 57,
@@ -4493,15 +3663,15 @@
      "reclimb_s": 49.4
     },
     {
-     "run": 81,
+     "run": 71,
      "rb": 3,
      "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 12.0,
-     "nodes": 30,
-     "total_h": 8.889,
-     "cards": 12,
+     "end": 150,
+     "reason": "boss_dead",
+     "minutes": 20.7,
+     "nodes": 36,
+     "total_h": 8.245,
+     "cards": 14,
      "record_boss": 80,
      "blitz_floors": 78,
      "blitz_s": 15.1,
@@ -4510,82 +3680,14 @@
      "reclimb_s": 48.0
     },
     {
-     "run": 82,
-     "rb": 4,
-     "start": 1,
-     "end": 28,
-     "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 8.925,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 83,
-     "rb": 4,
-     "start": 1,
-     "end": 55,
-     "reason": "exhausted",
-     "minutes": 3.1,
-     "nodes": 96,
-     "total_h": 8.987,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 55,
-     "blitz_s": 106.8,
-     "blitz_off": true,
-     "bosses_passed": 5,
-     "reclimb_s": null
-    },
-    {
-     "run": 84,
-     "rb": 4,
-     "start": 1,
-     "end": 82,
-     "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 79,
-     "total_h": 9.033,
-     "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 40.5,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 93.4
-    },
-    {
-     "run": 85,
-     "rb": 4,
-     "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 14.6,
-     "nodes": 39,
-     "total_h": 9.288,
-     "cards": 13,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 86,
+     "run": 72,
      "rb": 5,
      "start": 1,
      "end": 30,
      "reason": "exhausted",
      "minutes": 1.4,
      "nodes": 118,
-     "total_h": 9.323,
+     "total_h": 8.28,
      "cards": 0,
      "record_boss": 90,
      "blitz_floors": 30,
@@ -4595,31 +3697,31 @@
      "reclimb_s": null
     },
     {
-     "run": 87,
+     "run": 73,
      "rb": 5,
      "start": 1,
-     "end": 71,
+     "end": 72,
      "reason": "exhausted",
      "minutes": 2.6,
-     "nodes": 135,
-     "total_h": 9.378,
+     "nodes": 137,
+     "total_h": 8.335,
      "cards": 7,
      "record_boss": 90,
-     "blitz_floors": 71,
-     "blitz_s": 101.5,
+     "blitz_floors": 72,
+     "blitz_s": 105.5,
      "blitz_off": true,
      "bosses_passed": 7,
      "reclimb_s": null
     },
     {
-     "run": 88,
+     "run": 74,
      "rb": 5,
      "start": 1,
-     "end": 97,
+     "end": 98,
      "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 46,
-     "total_h": 9.425,
+     "minutes": 2.5,
+     "nodes": 45,
+     "total_h": 8.387,
      "cards": 9,
      "record_boss": 90,
      "blitz_floors": 88,
@@ -4629,168 +3731,66 @@
      "reclimb_s": 51.5
     },
     {
-     "run": 89,
+     "run": 75,
      "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.8,
-     "nodes": 19,
-     "total_h": 9.667,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 90,
-     "rb": 6,
-     "start": 1,
-     "end": 33,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 154,
-     "total_h": 9.706,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 33,
-     "blitz_s": 72.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 91,
-     "rb": 6,
-     "start": 1,
-     "end": 77,
-     "reason": "exhausted",
-     "minutes": 3.1,
-     "nodes": 136,
-     "total_h": 9.769,
-     "cards": 7,
-     "record_boss": 100,
-     "blitz_floors": 77,
-     "blitz_s": 109.8,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 92,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 16.0,
-     "nodes": 28,
-     "total_h": 10.046,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 93,
-     "rb": 7,
-     "start": 1,
-     "end": 35,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 184,
-     "total_h": 10.086,
-     "cards": 3,
-     "record_boss": 110,
-     "blitz_floors": 35,
-     "blitz_s": 72.3,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 94,
-     "rb": 7,
-     "start": 1,
-     "end": 92,
-     "reason": "exhausted",
-     "minutes": 6.6,
-     "nodes": 117,
-     "total_h": 10.208,
-     "cards": 9,
-     "record_boss": 110,
-     "blitz_floors": 92,
-     "blitz_s": 150.3,
-     "blitz_off": true,
-     "bosses_passed": 9,
-     "reclimb_s": null
-    },
-    {
-     "run": 95,
-     "rb": 7,
-     "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
-     "nodes": 17,
-     "total_h": 10.452,
-     "cards": 16,
-     "record_boss": 110,
-     "blitz_floors": 108,
-     "blitz_s": 19.6,
-     "blitz_off": false,
-     "bosses_passed": 11,
-     "reclimb_s": 58.5
-    },
-    {
-     "run": 96,
-     "rb": 8,
-     "start": 1,
-     "end": 38,
-     "reason": "exhausted",
-     "minutes": 2.0,
-     "nodes": 202,
-     "total_h": 10.496,
-     "cards": 3,
-     "record_boss": 120,
-     "blitz_floors": 38,
-     "blitz_s": 79.2,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 97,
-     "rb": 8,
-     "start": 1,
-     "end": 107,
-     "reason": "exhausted",
-     "minutes": 5.3,
-     "nodes": 110,
-     "total_h": 10.595,
-     "cards": 10,
-     "record_boss": 120,
-     "blitz_floors": 107,
-     "blitz_s": 153.2,
-     "blitz_off": true,
-     "bosses_passed": 10,
-     "reclimb_s": null
-    },
-    {
-     "run": 98,
-     "rb": 8,
      "start": 1,
      "end": 180,
-     "reason": "gate",
-     "minutes": 14.9,
-     "nodes": 6,
-     "total_h": 10.85,
+     "reason": "exhausted",
+     "minutes": 26.7,
+     "nodes": 18,
+     "total_h": 8.843,
      "cards": 17,
+     "record_boss": 90,
+     "blitz_floors": 88,
+     "blitz_s": 16.6,
+     "blitz_off": false,
+     "bosses_passed": 9,
+     "reclimb_s": 51.5
+    },
+    {
+     "run": 76,
+     "rb": 8,
+     "start": 1,
+     "end": 39,
+     "reason": "exhausted",
+     "minutes": 2.1,
+     "nodes": 201,
+     "total_h": 8.89,
+     "cards": 3,
+     "record_boss": 120,
+     "blitz_floors": 39,
+     "blitz_s": 87.6,
+     "blitz_off": true,
+     "bosses_passed": 3,
+     "reclimb_s": null
+    },
+    {
+     "run": 77,
+     "rb": 8,
+     "start": 1,
+     "end": 106,
+     "reason": "exhausted",
+     "minutes": 5.7,
+     "nodes": 110,
+     "total_h": 8.995,
+     "cards": 10,
+     "record_boss": 120,
+     "blitz_floors": 106,
+     "blitz_s": 161.4,
+     "blitz_off": true,
+     "bosses_passed": 10,
+     "reclimb_s": null
+    },
+    {
+     "run": 78,
+     "rb": 8,
+     "start": 1,
+     "end": 198,
+     "reason": "exhausted",
+     "minutes": 24.7,
+     "nodes": 7,
+     "total_h": 9.414,
+     "cards": 19,
      "record_boss": 120,
      "blitz_floors": 118,
      "blitz_s": 21.1,
@@ -4799,100 +3799,49 @@
      "reclimb_s": 62.0
     },
     {
-     "run": 99,
-     "rb": 9,
-     "start": 1,
-     "end": 42,
-     "reason": "exhausted",
-     "minutes": 2.5,
-     "nodes": 221,
-     "total_h": 10.903,
-     "cards": 3,
-     "record_boss": 130,
-     "blitz_floors": 42,
-     "blitz_s": 96.5,
-     "blitz_off": true,
-     "bosses_passed": 4,
-     "reclimb_s": null
-    },
-    {
-     "run": 100,
-     "rb": 9,
-     "start": 1,
-     "end": 114,
-     "reason": "exhausted",
-     "minutes": 11.8,
-     "nodes": 97,
-     "total_h": 11.11,
-     "cards": 11,
-     "record_boss": 130,
-     "blitz_floors": 114,
-     "blitz_s": 187.5,
-     "blitz_off": true,
-     "bosses_passed": 11,
-     "reclimb_s": null
-    },
-    {
-     "run": 101,
-     "rb": 9,
-     "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.7,
-     "nodes": 0,
-     "total_h": 11.358,
-     "cards": 25,
-     "record_boss": 130,
-     "blitz_floors": 128,
-     "blitz_s": 22.6,
-     "blitz_off": false,
-     "bosses_passed": 13,
-     "reclimb_s": 65.5
-    },
-    {
-     "run": 102,
+     "run": 79,
      "rb": 10,
      "start": 1,
      "end": 44,
      "reason": "exhausted",
      "minutes": 2.7,
-     "nodes": 247,
-     "total_h": 11.414,
+     "nodes": 246,
+     "total_h": 9.471,
      "cards": 3,
      "record_boss": 140,
      "blitz_floors": 44,
-     "blitz_s": 95.8,
+     "blitz_s": 96.1,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 103,
+     "run": 80,
      "rb": 10,
      "start": 1,
      "end": 133,
      "reason": "exhausted",
-     "minutes": 12.9,
-     "nodes": 71,
-     "total_h": 11.639,
+     "minutes": 13.0,
+     "nodes": 72,
+     "total_h": 9.699,
      "cards": 13,
      "record_boss": 140,
      "blitz_floors": 133,
-     "blitz_s": 181.2,
+     "blitz_s": 183.1,
      "blitz_off": true,
      "bosses_passed": 13,
      "reclimb_s": null
     },
     {
-     "run": 104,
+     "run": 81,
      "rb": 10,
      "start": 1,
      "end": 200,
      "reason": "crown",
-     "minutes": 16.9,
+     "minutes": 17.4,
      "nodes": 0,
-     "total_h": 11.924,
-     "cards": 23,
+     "total_h": 9.992,
+     "cards": 25,
      "record_boss": 140,
      "blitz_floors": 138,
      "blitz_s": 24.1,
@@ -4905,8 +3854,8 @@
   "3": {
    "summary": {
     "act1_h": 5.308,
-    "f200_h": 11.803,
-    "runs": 103,
+    "f200_h": 10.511,
+    "runs": 84,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -4914,16 +3863,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 46,
-    "exhausted_pct": 86.4,
+    "exhausted_pct": 94.0,
     "act1_run_len_min_median": 6.9,
-    "run_len_min_median": 6.4,
-    "run_len_min_max": 18.0,
-    "idle_max_s": 55.7,
+    "run_len_min_median": 6.7,
+    "run_len_min_max": 25.3,
+    "run_len_min_max_act1": 12.1,
+    "idle_max_s": 48.8,
     "idle_over_n": 0,
-    "floors_per_run_median": 50,
-    "reclimb_min_median": 1.8,
+    "floors_per_run_median": 48.0,
+    "reclimb_min_median": 2.1,
     "act1_normal_boss_runs_mean": 5.62,
-    "normal_boss_runs_mean": 1.89,
+    "normal_boss_runs_mean": 2.06,
     "normal_boss_runs_max": 8,
     "milestone_runs": [
      7,
@@ -4932,43 +3882,31 @@
      2,
      2,
      2,
-     2,
-     1,
-     1,
-     2,
      1,
      1,
      1,
      1,
      1,
-     1,
-     1
+     0,
+     0
     ],
     "cycle_hours": {
      "0": 5.31,
-     "1": 1.64,
-     "2": 1.01,
-     "3": 0.88,
-     "4": 0.4,
-     "5": 0.38,
-     "6": 0.35,
-     "7": 0.37,
-     "8": 0.43,
-     "9": 0.51,
-     "10": 0.54
+     "1": 1.75,
+     "2": 1.3,
+     "6": 0.98,
+     "8": 0.54,
+     "9": 0.27,
+     "10": 0.36
     },
     "cycle_runs": {
      "0": 46,
      "1": 17,
      "2": 10,
-     "3": 7,
-     "4": 4,
-     "5": 4,
-     "6": 3,
-     "7": 3,
+     "6": 5,
      "8": 3,
-     "9": 3,
-     "10": 3
+     "9": 2,
+     "10": 1
     }
    },
    "boss_runs": [
@@ -5102,403 +4040,271 @@
      "rb": 2,
      "boss": 10,
      "runs": 2,
-     "hours": 7.0
+     "hours": 7.11
     },
     {
      "rb": 2,
      "boss": 20,
      "runs": 2,
-     "hours": 7.08
+     "hours": 7.19
     },
     {
      "rb": 2,
      "boss": 30,
      "runs": 2,
-     "hours": 7.2
+     "hours": 7.31
     },
     {
      "rb": 2,
      "boss": 40,
      "runs": 2,
-     "hours": 7.33
+     "hours": 7.44
     },
     {
      "rb": 2,
      "boss": 50,
      "runs": 2,
-     "hours": 7.45
+     "hours": 7.56
     },
     {
      "rb": 2,
      "boss": 60,
      "runs": 2,
-     "hours": 7.55
+     "hours": 7.66
     },
     {
      "rb": 2,
      "boss": 70,
-     "runs": 1,
-     "hours": 7.59
-    },
-    {
-     "rb": 2,
-     "boss": 80,
-     "runs": 2,
-     "hours": 7.67
-    },
-    {
-     "rb": 2,
-     "boss": 90,
      "runs": 2,
      "hours": 7.76
     },
     {
      "rb": 2,
+     "boss": 80,
+     "runs": 1,
+     "hours": 7.81
+    },
+    {
+     "rb": 2,
+     "boss": 90,
+     "runs": 2,
+     "hours": 7.89
+    },
+    {
+     "rb": 2,
      "boss": 100,
      "runs": 2,
-     "hours": 7.88
+     "hours": 7.98
     },
     {
      "rb": 2,
      "boss": 110,
      "runs": 1,
-     "hours": 7.91
+     "hours": 8.02
     },
     {
      "rb": 2,
      "boss": 120,
      "runs": 1,
-     "hours": 7.95
+     "hours": 8.05
     },
     {
-     "rb": 3,
-     "boss": 10,
-     "runs": 2,
-     "hours": 8.01
-    },
-    {
-     "rb": 3,
-     "boss": 20,
-     "runs": 2,
+     "rb": 2,
+     "boss": 130,
+     "runs": 1,
      "hours": 8.09
     },
     {
-     "rb": 3,
+     "rb": 2,
+     "boss": 140,
+     "runs": 1,
+     "hours": 8.14
+    },
+    {
+     "rb": 2,
+     "boss": 150,
+     "runs": 1,
+     "hours": 8.24
+    },
+    {
+     "rb": 6,
+     "boss": 10,
+     "runs": 2,
+     "hours": 8.42
+    },
+    {
+     "rb": 6,
+     "boss": 20,
+     "runs": 1,
+     "hours": 8.46
+    },
+    {
+     "rb": 6,
      "boss": 30,
      "runs": 1,
-     "hours": 8.13
+     "hours": 8.5
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 40,
      "runs": 2,
-     "hours": 8.25
+     "hours": 8.58
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 50,
-     "runs": 2,
-     "hours": 8.35
+     "runs": 1,
+     "hours": 8.62
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 60,
      "runs": 1,
-     "hours": 8.39
+     "hours": 8.65
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 70,
      "runs": 2,
-     "hours": 8.47
+     "hours": 8.73
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 80,
      "runs": 1,
-     "hours": 8.51
+     "hours": 8.76
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 90,
-     "runs": 2,
-     "hours": 8.59
+     "runs": 1,
+     "hours": 8.8
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 100,
      "runs": 1,
-     "hours": 8.63
+     "hours": 8.84
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 110,
      "runs": 1,
-     "hours": 8.67
+     "hours": 8.87
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 120,
      "runs": 1,
-     "hours": 8.72
+     "hours": 8.91
     },
     {
-     "rb": 3,
+     "rb": 6,
      "boss": 130,
-     "runs": 1,
-     "hours": 8.82
-    },
-    {
-     "rb": 4,
-     "boss": 90,
      "runs": 2,
-     "hours": 9.02
+     "hours": 9.04
     },
     {
-     "rb": 4,
-     "boss": 100,
-     "runs": 1,
-     "hours": 9.06
-    },
-    {
-     "rb": 4,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.09
-    },
-    {
-     "rb": 4,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.13
-    },
-    {
-     "rb": 4,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.17
-    },
-    {
-     "rb": 4,
+     "rb": 6,
      "boss": 140,
+     "runs": 1,
+     "hours": 9.08
+    },
+    {
+     "rb": 6,
+     "boss": 150,
+     "runs": 1,
+     "hours": 9.12
+    },
+    {
+     "rb": 6,
+     "boss": 160,
+     "runs": 1,
+     "hours": 9.16
+    },
+    {
+     "rb": 6,
+     "boss": 170,
      "runs": 1,
      "hours": 9.22
     },
     {
-     "rb": 5,
-     "boss": 100,
-     "runs": 2,
-     "hours": 9.42
-    },
-    {
-     "rb": 5,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.45
-    },
-    {
-     "rb": 5,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.49
-    },
-    {
-     "rb": 5,
+     "rb": 8,
      "boss": 130,
      "runs": 1,
-     "hours": 9.52
+     "hours": 9.57
     },
     {
-     "rb": 5,
+     "rb": 8,
      "boss": 140,
-     "runs": 1,
-     "hours": 9.56
-    },
-    {
-     "rb": 5,
-     "boss": 150,
      "runs": 1,
      "hours": 9.6
     },
     {
-     "rb": 6,
-     "boss": 110,
+     "rb": 8,
+     "boss": 150,
+     "runs": 1,
+     "hours": 9.64
+    },
+    {
+     "rb": 8,
+     "boss": 160,
+     "runs": 1,
+     "hours": 9.67
+    },
+    {
+     "rb": 8,
+     "boss": 170,
+     "runs": 1,
+     "hours": 9.71
+    },
+    {
+     "rb": 8,
+     "boss": 180,
      "runs": 1,
      "hours": 9.76
     },
     {
-     "rb": 6,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.8
-    },
-    {
-     "rb": 6,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.84
-    },
-    {
-     "rb": 6,
+     "rb": 9,
      "boss": 140,
-     "runs": 1,
-     "hours": 9.87
-    },
-    {
-     "rb": 6,
-     "boss": 150,
-     "runs": 1,
-     "hours": 9.91
-    },
-    {
-     "rb": 6,
-     "boss": 160,
-     "runs": 1,
-     "hours": 9.95
-    },
-    {
-     "rb": 7,
-     "boss": 120,
-     "runs": 1,
-     "hours": 10.13
-    },
-    {
-     "rb": 7,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.17
-    },
-    {
-     "rb": 7,
-     "boss": 140,
-     "runs": 1,
+     "runs": 0,
      "hours": 10.21
     },
     {
-     "rb": 7,
+     "rb": 9,
      "boss": 150,
-     "runs": 1,
+     "runs": 0,
      "hours": 10.24
     },
     {
-     "rb": 7,
+     "rb": 9,
      "boss": 160,
-     "runs": 1,
+     "runs": 0,
      "hours": 10.28
     },
     {
-     "rb": 7,
+     "rb": 9,
      "boss": 170,
-     "runs": 1,
+     "runs": 0,
      "hours": 10.32
     },
     {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.57
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.6
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.64
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.67
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.71
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 10.75
-    },
-    {
-     "rb": 9,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.08
-    },
-    {
-     "rb": 9,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.11
-    },
-    {
-     "rb": 9,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.15
-    },
-    {
-     "rb": 9,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.19
-    },
-    {
      "rb": 9,
      "boss": 180,
-     "runs": 1,
-     "hours": 11.22
+     "runs": 0,
+     "hours": 10.35
     },
     {
      "rb": 9,
      "boss": 190,
-     "runs": 1,
-     "hours": 11.26
+     "runs": 0,
+     "hours": 10.4
     },
     {
-     "rb": 10,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.55
-    },
-    {
-     "rb": 10,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.59
-    },
-    {
-     "rb": 10,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.63
-    },
-    {
-     "rb": 10,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.66
-    },
-    {
-     "rb": 10,
-     "boss": 190,
-     "runs": 1,
-     "hours": 11.7
-    },
-    {
-     "rb": 10,
+     "rb": 9,
      "boss": 200,
-     "runs": 1,
-     "hours": 11.8
+     "runs": 0,
+     "hours": 10.51
     }
    ],
    "log": [
@@ -6560,12 +5366,12 @@
      "run": 63,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 6.1,
-     "nodes": 17,
-     "total_h": 6.946,
-     "cards": 10,
+     "end": 120,
+     "reason": "exhausted",
+     "minutes": 12.8,
+     "nodes": 19,
+     "total_h": 7.058,
+     "cards": 11,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 16.6,
@@ -6581,7 +5387,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 14,
-     "total_h": 6.962,
+     "total_h": 7.074,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -6598,7 +5404,7 @@
      "reason": "exhausted",
      "minutes": 3.1,
      "nodes": 29,
-     "total_h": 7.025,
+     "total_h": 7.136,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -6615,7 +5421,7 @@
      "reason": "exhausted",
      "minutes": 5.9,
      "nodes": 32,
-     "total_h": 7.134,
+     "total_h": 7.246,
      "cards": 2,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -6632,7 +5438,7 @@
      "reason": "exhausted",
      "minutes": 5.9,
      "nodes": 27,
-     "total_h": 7.244,
+     "total_h": 7.355,
      "cards": 3,
      "record_boss": 20,
      "blitz_floors": 14,
@@ -6648,8 +5454,8 @@
      "end": 48,
      "reason": "exhausted",
      "minutes": 7.4,
-     "nodes": 36,
-     "total_h": 7.378,
+     "nodes": 35,
+     "total_h": 7.49,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -6666,7 +5472,7 @@
      "reason": "exhausted",
      "minutes": 6.5,
      "nodes": 44,
-     "total_h": 7.498,
+     "total_h": 7.61,
      "cards": 5,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -6679,12 +5485,12 @@
      "run": 70,
      "rb": 2,
      "start": 1,
-     "end": 73,
+     "end": 70,
      "reason": "exhausted",
-     "minutes": 6.6,
-     "nodes": 34,
-     "total_h": 7.619,
-     "cards": 7,
+     "minutes": 5.6,
+     "nodes": 29,
+     "total_h": 7.715,
+     "cards": 6,
      "record_boss": 50,
      "blitz_floors": 47,
      "blitz_s": 13.9,
@@ -6696,28 +5502,28 @@
      "run": 71,
      "rb": 2,
      "start": 1,
-     "end": 85,
+     "end": 84,
      "reason": "exhausted",
-     "minutes": 4.9,
-     "nodes": 47,
-     "total_h": 7.712,
+     "minutes": 6.9,
+     "nodes": 50,
+     "total_h": 7.841,
      "cards": 8,
-     "record_boss": 70,
-     "blitz_floors": 67,
-     "blitz_s": 13.4,
+     "record_boss": 60,
+     "blitz_floors": 57,
+     "blitz_s": 11.9,
      "blitz_off": false,
-     "bosses_passed": 7,
-     "reclimb_s": 52.9
+     "bosses_passed": 6,
+     "reclimb_s": 49.4
     },
     {
      "run": 72,
      "rb": 2,
      "start": 1,
-     "end": 100,
+     "end": 96,
      "reason": "exhausted",
-     "minutes": 6.2,
-     "nodes": 32,
-     "total_h": 7.827,
+     "minutes": 4.7,
+     "nodes": 30,
+     "total_h": 7.931,
      "cards": 9,
      "record_boss": 80,
      "blitz_floors": 78,
@@ -6730,12 +5536,12 @@
      "run": 73,
      "rb": 2,
      "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.3,
-     "nodes": 6,
-     "total_h": 7.955,
-     "cards": 11,
+     "end": 157,
+     "reason": "exhausted",
+     "minutes": 25.3,
+     "nodes": 26,
+     "total_h": 8.363,
+     "cards": 15,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 16.6,
@@ -6745,13 +5551,13 @@
     },
     {
      "run": 74,
-     "rb": 3,
+     "rb": 6,
      "start": 1,
      "end": 1,
      "reason": "exhausted",
      "minutes": 0.3,
-     "nodes": 20,
-     "total_h": 7.972,
+     "nodes": 44,
+     "total_h": 8.38,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -6762,14 +5568,14 @@
     },
     {
      "run": 75,
-     "rb": 3,
+     "rb": 6,
      "start": 1,
-     "end": 14,
+     "end": 35,
      "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 34,
-     "total_h": 8.037,
-     "cards": 1,
+     "minutes": 8.6,
+     "nodes": 116,
+     "total_h": 8.534,
+     "cards": 3,
      "record_boss": 0,
      "blitz_floors": 0,
      "blitz_s": 0,
@@ -6779,370 +5585,47 @@
     },
     {
      "run": 76,
-     "rb": 3,
-     "start": 1,
-     "end": 35,
-     "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 48,
-     "total_h": 8.168,
-     "cards": 3,
-     "record_boss": 10,
-     "blitz_floors": 4,
-     "blitz_s": 8.5,
-     "blitz_off": true,
-     "bosses_passed": 1,
-     "reclimb_s": 54.2
-    },
-    {
-     "run": 77,
-     "rb": 3,
-     "start": 1,
-     "end": 48,
-     "reason": "exhausted",
-     "minutes": 7.4,
-     "nodes": 65,
-     "total_h": 8.302,
-     "cards": 4,
-     "record_boss": 30,
-     "blitz_floors": 24,
-     "blitz_s": 11.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": 104.2
-    },
-    {
-     "run": 78,
-     "rb": 3,
+     "rb": 6,
      "start": 1,
      "end": 65,
      "reason": "exhausted",
-     "minutes": 6.4,
-     "nodes": 46,
-     "total_h": 8.42,
+     "minutes": 8.2,
+     "nodes": 105,
+     "total_h": 8.681,
      "cards": 6,
-     "record_boss": 40,
-     "blitz_floors": 37,
-     "blitz_s": 12.4,
+     "record_boss": 30,
+     "blitz_floors": 28,
+     "blitz_s": 11.0,
      "blitz_off": false,
-     "bosses_passed": 4,
-     "reclimb_s": 45.9
+     "bosses_passed": 3,
+     "reclimb_s": 40.7
     },
     {
-     "run": 79,
-     "rb": 3,
+     "run": 77,
+     "rb": 6,
      "start": 1,
-     "end": 84,
+     "end": 129,
      "reason": "exhausted",
-     "minutes": 6.7,
-     "nodes": 60,
-     "total_h": 8.544,
-     "cards": 8,
+     "minutes": 17.9,
+     "nodes": 51,
+     "total_h": 8.991,
+     "cards": 12,
      "record_boss": 60,
-     "blitz_floors": 57,
-     "blitz_s": 11.9,
+     "blitz_floors": 58,
+     "blitz_s": 12.1,
      "blitz_off": false,
      "bosses_passed": 6,
-     "reclimb_s": 49.4
+     "reclimb_s": 41.0
     },
     {
-     "run": 80,
-     "rb": 3,
-     "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 16.7,
-     "nodes": 36,
-     "total_h": 8.832,
-     "cards": 12,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 81,
-     "rb": 4,
-     "start": 1,
-     "end": 28,
-     "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 8.868,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 82,
-     "rb": 4,
-     "start": 1,
-     "end": 55,
-     "reason": "exhausted",
-     "minutes": 3.0,
-     "nodes": 96,
-     "total_h": 8.93,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 55,
-     "blitz_s": 103.3,
-     "blitz_off": true,
-     "bosses_passed": 5,
-     "reclimb_s": null
-    },
-    {
-     "run": 83,
-     "rb": 4,
-     "start": 1,
-     "end": 82,
-     "reason": "exhausted",
-     "minutes": 1.9,
-     "nodes": 79,
-     "total_h": 8.973,
-     "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 35.3,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 82.8
-    },
-    {
-     "run": 84,
-     "rb": 4,
-     "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 14.7,
-     "nodes": 39,
-     "total_h": 9.229,
-     "cards": 13,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 85,
-     "rb": 5,
-     "start": 1,
-     "end": 30,
-     "reason": "exhausted",
-     "minutes": 1.4,
-     "nodes": 118,
-     "total_h": 9.264,
-     "cards": 0,
-     "record_boss": 90,
-     "blitz_floors": 30,
-     "blitz_s": 68.8,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 86,
-     "rb": 5,
-     "start": 1,
-     "end": 72,
-     "reason": "exhausted",
-     "minutes": 2.3,
-     "nodes": 138,
-     "total_h": 9.314,
-     "cards": 7,
-     "record_boss": 90,
-     "blitz_floors": 72,
-     "blitz_s": 99.4,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 87,
-     "rb": 5,
-     "start": 1,
-     "end": 98,
-     "reason": "exhausted",
-     "minutes": 2.5,
-     "nodes": 44,
-     "total_h": 9.366,
-     "cards": 9,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 88,
-     "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.9,
-     "nodes": 18,
-     "total_h": 9.608,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 89,
+     "run": 78,
      "rb": 6,
      "start": 1,
-     "end": 33,
+     "end": 179,
      "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 154,
-     "total_h": 9.647,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 33,
-     "blitz_s": 72.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 90,
-     "rb": 6,
-     "start": 1,
-     "end": 79,
-     "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 137,
-     "total_h": 9.713,
-     "cards": 7,
-     "record_boss": 100,
-     "blitz_floors": 79,
-     "blitz_s": 119.0,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 91,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 14.1,
-     "nodes": 27,
-     "total_h": 9.959,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 92,
-     "rb": 7,
-     "start": 1,
-     "end": 37,
-     "reason": "exhausted",
-     "minutes": 1.9,
-     "nodes": 187,
-     "total_h": 10.001,
-     "cards": 3,
-     "record_boss": 110,
-     "blitz_floors": 37,
-     "blitz_s": 81.0,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 93,
-     "rb": 7,
-     "start": 1,
-     "end": 96,
-     "reason": "exhausted",
-     "minutes": 4.2,
-     "nodes": 116,
-     "total_h": 10.083,
-     "cards": 9,
-     "record_boss": 110,
-     "blitz_floors": 96,
-     "blitz_s": 144.6,
-     "blitz_off": true,
-     "bosses_passed": 9,
-     "reclimb_s": null
-    },
-    {
-     "run": 94,
-     "rb": 7,
-     "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
-     "nodes": 15,
-     "total_h": 10.327,
-     "cards": 16,
-     "record_boss": 110,
-     "blitz_floors": 108,
-     "blitz_s": 19.6,
-     "blitz_off": false,
-     "bosses_passed": 11,
-     "reclimb_s": 58.5
-    },
-    {
-     "run": 95,
-     "rb": 8,
-     "start": 1,
-     "end": 40,
-     "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 203,
-     "total_h": 10.374,
-     "cards": 3,
-     "record_boss": 120,
-     "blitz_floors": 40,
-     "blitz_s": 87.7,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 96,
-     "rb": 8,
-     "start": 1,
-     "end": 107,
-     "reason": "exhausted",
-     "minutes": 7.7,
-     "nodes": 108,
-     "total_h": 10.514,
-     "cards": 10,
-     "record_boss": 120,
-     "blitz_floors": 107,
-     "blitz_s": 188.2,
-     "blitz_off": true,
-     "bosses_passed": 10,
-     "reclimb_s": null
-    },
-    {
-     "run": 97,
-     "rb": 8,
-     "start": 1,
-     "end": 180,
-     "reason": "gate",
-     "minutes": 14.1,
-     "nodes": 7,
-     "total_h": 10.755,
+     "minutes": 20.7,
+     "nodes": 2,
+     "total_h": 9.34,
      "cards": 17,
      "record_boss": 120,
      "blitz_floors": 118,
@@ -7152,114 +5635,114 @@
      "reclimb_s": 62.0
     },
     {
-     "run": 98,
+     "run": 79,
+     "rb": 8,
+     "start": 1,
+     "end": 39,
+     "reason": "exhausted",
+     "minutes": 2.1,
+     "nodes": 201,
+     "total_h": 9.386,
+     "cards": 3,
+     "record_boss": 120,
+     "blitz_floors": 39,
+     "blitz_s": 87.3,
+     "blitz_off": true,
+     "bosses_passed": 3,
+     "reclimb_s": null
+    },
+    {
+     "run": 80,
+     "rb": 8,
+     "start": 1,
+     "end": 104,
+     "reason": "exhausted",
+     "minutes": 6.9,
+     "nodes": 109,
+     "total_h": 9.513,
+     "cards": 10,
+     "record_boss": 120,
+     "blitz_floors": 104,
+     "blitz_s": 173.2,
+     "blitz_off": true,
+     "bosses_passed": 10,
+     "reclimb_s": null
+    },
+    {
+     "run": 81,
+     "rb": 8,
+     "start": 1,
+     "end": 190,
+     "reason": "exhausted",
+     "minutes": 21.5,
+     "nodes": 8,
+     "total_h": 9.879,
+     "cards": 18,
+     "record_boss": 120,
+     "blitz_floors": 118,
+     "blitz_s": 21.1,
+     "blitz_off": false,
+     "bosses_passed": 12,
+     "reclimb_s": 62.0
+    },
+    {
+     "run": 82,
      "rb": 9,
      "start": 1,
      "end": 42,
      "reason": "exhausted",
-     "minutes": 2.5,
-     "nodes": 221,
-     "total_h": 10.807,
+     "minutes": 2.3,
+     "nodes": 222,
+     "total_h": 9.928,
      "cards": 3,
      "record_boss": 130,
      "blitz_floors": 42,
-     "blitz_s": 95.2,
+     "blitz_s": 90.9,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 99,
+     "run": 83,
      "rb": 9,
      "start": 1,
-     "end": 113,
+     "end": 114,
      "reason": "exhausted",
-     "minutes": 12.3,
-     "nodes": 97,
-     "total_h": 11.023,
+     "minutes": 12.8,
+     "nodes": 96,
+     "total_h": 10.153,
      "cards": 11,
      "record_boss": 130,
-     "blitz_floors": 113,
-     "blitz_s": 183.3,
+     "blitz_floors": 114,
+     "blitz_s": 194.6,
      "blitz_off": true,
      "bosses_passed": 11,
      "reclimb_s": null
     },
     {
-     "run": 100,
-     "rb": 9,
+     "run": 84,
+     "rb": 10,
      "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.5,
+     "end": 200,
+     "reason": "crown",
+     "minutes": 21.3,
      "nodes": 0,
-     "total_h": 11.268,
-     "cards": 22,
+     "total_h": 10.511,
+     "cards": 21,
      "record_boss": 130,
      "blitz_floors": 128,
      "blitz_s": 22.6,
      "blitz_off": false,
      "bosses_passed": 13,
      "reclimb_s": 65.5
-    },
-    {
-     "run": 101,
-     "rb": 10,
-     "start": 1,
-     "end": 45,
-     "reason": "exhausted",
-     "minutes": 2.9,
-     "nodes": 248,
-     "total_h": 11.326,
-     "cards": 3,
-     "record_boss": 140,
-     "blitz_floors": 45,
-     "blitz_s": 104.4,
-     "blitz_off": true,
-     "bosses_passed": 4,
-     "reclimb_s": null
-    },
-    {
-     "run": 102,
-     "rb": 10,
-     "start": 1,
-     "end": 135,
-     "reason": "exhausted",
-     "minutes": 9.7,
-     "nodes": 70,
-     "total_h": 11.499,
-     "cards": 13,
-     "record_boss": 140,
-     "blitz_floors": 135,
-     "blitz_s": 171.4,
-     "blitz_off": true,
-     "bosses_passed": 13,
-     "reclimb_s": null
-    },
-    {
-     "run": 103,
-     "rb": 10,
-     "start": 1,
-     "end": 200,
-     "reason": "crown",
-     "minutes": 18.0,
-     "nodes": 0,
-     "total_h": 11.803,
-     "cards": 20,
-     "record_boss": 140,
-     "blitz_floors": 138,
-     "blitz_s": 24.1,
-     "blitz_off": false,
-     "bosses_passed": 14,
-     "reclimb_s": 69.0
     }
    ]
   },
   "4": {
    "summary": {
     "act1_h": 5.767,
-    "f200_h": 12.294,
-    "runs": 106,
+    "f200_h": 10.975,
+    "runs": 89,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -7267,16 +5750,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 49,
-    "exhausted_pct": 86.8,
+    "exhausted_pct": 94.4,
     "act1_run_len_min_median": 7.0,
     "run_len_min_median": 6.6,
-    "run_len_min_max": 18.9,
-    "idle_max_s": 49.2,
+    "run_len_min_max": 24.6,
+    "run_len_min_max_act1": 12.9,
+    "idle_max_s": 46.4,
     "idle_over_n": 0,
-    "floors_per_run_median": 49.0,
-    "reclimb_min_median": 2.1,
+    "floors_per_run_median": 48,
+    "reclimb_min_median": 2.3,
     "act1_normal_boss_runs_mean": 5.75,
-    "normal_boss_runs_mean": 1.89,
+    "normal_boss_runs_mean": 2.14,
     "normal_boss_runs_max": 8,
     "milestone_runs": [
      9,
@@ -7284,44 +5768,31 @@
      4,
      2,
      2,
-     2,
-     2,
-     1,
      1,
      2,
      1,
      1,
      1,
-     1,
-     1,
-     1,
-     1
+     0,
+     0
     ],
     "cycle_hours": {
      "0": 5.77,
-     "1": 1.57,
-     "2": 0.95,
-     "3": 0.97,
-     "4": 0.43,
-     "5": 0.38,
-     "6": 0.36,
-     "7": 0.42,
-     "8": 0.42,
-     "9": 0.49,
-     "10": 0.54
+     "1": 1.67,
+     "2": 1.17,
+     "3": 1.22,
+     "7": 0.56,
+     "9": 0.25,
+     "10": 0.33
     },
     "cycle_runs": {
      "0": 49,
      "1": 16,
      "2": 10,
      "3": 8,
-     "4": 4,
-     "5": 4,
-     "6": 3,
      "7": 3,
-     "8": 3,
-     "9": 3,
-     "10": 3
+     "9": 2,
+     "10": 1
     }
    },
    "boss_runs": [
@@ -7455,403 +5926,253 @@
      "rb": 2,
      "boss": 10,
      "runs": 2,
-     "hours": 7.4
+     "hours": 7.49
     },
     {
      "rb": 2,
      "boss": 20,
      "runs": 2,
-     "hours": 7.48
+     "hours": 7.57
     },
     {
      "rb": 2,
      "boss": 30,
      "runs": 2,
-     "hours": 7.58
+     "hours": 7.68
     },
     {
      "rb": 2,
      "boss": 40,
      "runs": 2,
-     "hours": 7.7
+     "hours": 7.8
     },
     {
      "rb": 2,
      "boss": 50,
      "runs": 2,
-     "hours": 7.81
+     "hours": 7.91
     },
     {
      "rb": 2,
      "boss": 60,
-     "runs": 2,
-     "hours": 7.9
-    },
-    {
-     "rb": 2,
-     "boss": 70,
      "runs": 2,
      "hours": 7.99
     },
     {
      "rb": 2,
+     "boss": 70,
+     "runs": 2,
+     "hours": 8.08
+    },
+    {
+     "rb": 2,
      "boss": 80,
-     "runs": 1,
-     "hours": 8.04
+     "runs": 2,
+     "hours": 8.18
     },
     {
      "rb": 2,
      "boss": 90,
      "runs": 2,
-     "hours": 8.12
+     "hours": 8.29
     },
     {
      "rb": 2,
      "boss": 100,
-     "runs": 2,
-     "hours": 8.21
+     "runs": 1,
+     "hours": 8.33
     },
     {
      "rb": 2,
      "boss": 110,
      "runs": 1,
-     "hours": 8.24
+     "hours": 8.37
     },
     {
      "rb": 2,
      "boss": 120,
      "runs": 1,
-     "hours": 8.28
+     "hours": 8.49
     },
     {
      "rb": 3,
      "boss": 10,
      "runs": 2,
-     "hours": 8.35
+     "hours": 8.67
     },
     {
      "rb": 3,
      "boss": 20,
      "runs": 2,
-     "hours": 8.43
+     "hours": 8.75
     },
     {
      "rb": 3,
      "boss": 30,
      "runs": 1,
-     "hours": 8.47
+     "hours": 8.79
     },
     {
      "rb": 3,
      "boss": 40,
      "runs": 2,
-     "hours": 8.59
+     "hours": 8.91
     },
     {
      "rb": 3,
      "boss": 50,
      "runs": 2,
-     "hours": 8.69
+     "hours": 9.01
     },
     {
      "rb": 3,
      "boss": 60,
      "runs": 1,
-     "hours": 8.72
+     "hours": 9.04
     },
     {
      "rb": 3,
      "boss": 70,
      "runs": 2,
-     "hours": 8.81
+     "hours": 9.13
     },
     {
      "rb": 3,
      "boss": 80,
      "runs": 1,
-     "hours": 8.85
+     "hours": 9.17
     },
     {
      "rb": 3,
      "boss": 90,
-     "runs": 2,
-     "hours": 8.93
-    },
-    {
-     "rb": 3,
-     "boss": 100,
-     "runs": 1,
-     "hours": 8.97
-    },
-    {
-     "rb": 3,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.01
-    },
-    {
-     "rb": 3,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.08
-    },
-    {
-     "rb": 3,
-     "boss": 130,
      "runs": 2,
      "hours": 9.26
     },
     {
-     "rb": 4,
-     "boss": 90,
-     "runs": 2,
-     "hours": 9.45
-    },
-    {
-     "rb": 4,
+     "rb": 3,
      "boss": 100,
      "runs": 1,
-     "hours": 9.49
+     "hours": 9.29
     },
     {
-     "rb": 4,
+     "rb": 3,
      "boss": 110,
      "runs": 1,
-     "hours": 9.53
+     "hours": 9.33
     },
     {
-     "rb": 4,
+     "rb": 3,
      "boss": 120,
      "runs": 1,
-     "hours": 9.56
+     "hours": 9.4
     },
     {
-     "rb": 4,
+     "rb": 3,
      "boss": 130,
+     "runs": 2,
+     "hours": 9.57
+    },
+    {
+     "rb": 3,
+     "boss": 140,
      "runs": 1,
      "hours": 9.61
     },
     {
-     "rb": 4,
-     "boss": 140,
+     "rb": 3,
+     "boss": 150,
      "runs": 1,
-     "hours": 9.68
+     "hours": 9.65
     },
     {
-     "rb": 5,
-     "boss": 100,
-     "runs": 2,
-     "hours": 9.88
-    },
-    {
-     "rb": 5,
-     "boss": 110,
+     "rb": 3,
+     "boss": 160,
      "runs": 1,
-     "hours": 9.92
+     "hours": 9.71
     },
     {
-     "rb": 5,
+     "rb": 7,
      "boss": 120,
-     "runs": 1,
-     "hours": 9.95
-    },
-    {
-     "rb": 5,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.99
-    },
-    {
-     "rb": 5,
-     "boss": 140,
      "runs": 1,
      "hours": 10.02
     },
     {
-     "rb": 5,
-     "boss": 150,
+     "rb": 7,
+     "boss": 130,
      "runs": 1,
      "hours": 10.06
     },
     {
-     "rb": 6,
-     "boss": 110,
+     "rb": 7,
+     "boss": 140,
      "runs": 1,
-     "hours": 10.24
+     "hours": 10.09
     },
     {
-     "rb": 6,
-     "boss": 120,
+     "rb": 7,
+     "boss": 150,
+     "runs": 1,
+     "hours": 10.13
+    },
+    {
+     "rb": 7,
+     "boss": 160,
+     "runs": 1,
+     "hours": 10.17
+    },
+    {
+     "rb": 7,
+     "boss": 170,
+     "runs": 1,
+     "hours": 10.2
+    },
+    {
+     "rb": 7,
+     "boss": 180,
      "runs": 1,
      "hours": 10.27
     },
     {
-     "rb": 6,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.31
-    },
-    {
-     "rb": 6,
+     "rb": 9,
      "boss": 140,
-     "runs": 1,
-     "hours": 10.34
-    },
-    {
-     "rb": 6,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.38
-    },
-    {
-     "rb": 6,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.42
-    },
-    {
-     "rb": 7,
-     "boss": 120,
-     "runs": 1,
-     "hours": 10.66
-    },
-    {
-     "rb": 7,
-     "boss": 130,
-     "runs": 1,
+     "runs": 0,
      "hours": 10.69
     },
     {
-     "rb": 7,
-     "boss": 140,
-     "runs": 1,
+     "rb": 9,
+     "boss": 150,
+     "runs": 0,
      "hours": 10.73
     },
     {
-     "rb": 7,
-     "boss": 150,
-     "runs": 1,
+     "rb": 9,
+     "boss": 160,
+     "runs": 0,
      "hours": 10.77
     },
     {
-     "rb": 7,
-     "boss": 160,
-     "runs": 1,
+     "rb": 9,
+     "boss": 170,
+     "runs": 0,
      "hours": 10.8
     },
     {
-     "rb": 7,
-     "boss": 170,
-     "runs": 1,
+     "rb": 9,
+     "boss": 180,
+     "runs": 0,
      "hours": 10.84
     },
     {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 11.08
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.12
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.15
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.19
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.22
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.26
-    },
-    {
-     "rb": 9,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.57
-    },
-    {
-     "rb": 9,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.6
-    },
-    {
-     "rb": 9,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.64
-    },
-    {
-     "rb": 9,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.67
-    },
-    {
-     "rb": 9,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.71
-    },
-    {
      "rb": 9,
      "boss": 190,
-     "runs": 1,
-     "hours": 11.75
+     "runs": 0,
+     "hours": 10.88
     },
     {
-     "rb": 10,
-     "boss": 150,
-     "runs": 1,
-     "hours": 12.05
-    },
-    {
-     "rb": 10,
-     "boss": 160,
-     "runs": 1,
-     "hours": 12.09
-    },
-    {
-     "rb": 10,
-     "boss": 170,
-     "runs": 1,
-     "hours": 12.12
-    },
-    {
-     "rb": 10,
-     "boss": 180,
-     "runs": 1,
-     "hours": 12.16
-    },
-    {
-     "rb": 10,
-     "boss": 190,
-     "runs": 1,
-     "hours": 12.2
-    },
-    {
-     "rb": 10,
+     "rb": 9,
      "boss": 200,
-     "runs": 1,
-     "hours": 12.29
+     "runs": 0,
+     "hours": 10.97
     }
    ],
    "log": [
@@ -8947,12 +7268,12 @@
      "run": 65,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 9.6,
+     "end": 116,
+     "reason": "exhausted",
+     "minutes": 15.4,
      "nodes": 19,
-     "total_h": 7.341,
-     "cards": 10,
+     "total_h": 7.437,
+     "cards": 11,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 32.2,
@@ -8968,7 +7289,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 14,
-     "total_h": 7.357,
+     "total_h": 7.454,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -8985,7 +7306,7 @@
      "reason": "exhausted",
      "minutes": 3.1,
      "nodes": 28,
-     "total_h": 7.419,
+     "total_h": 7.516,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -9000,9 +7321,9 @@
      "start": 1,
      "end": 27,
      "reason": "exhausted",
-     "minutes": 5.3,
-     "nodes": 31,
-     "total_h": 7.519,
+     "minutes": 5.4,
+     "nodes": 30,
+     "total_h": 7.616,
      "cards": 2,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -9019,7 +7340,7 @@
      "reason": "exhausted",
      "minutes": 5.2,
      "nodes": 26,
-     "total_h": 7.617,
+     "total_h": 7.714,
      "cards": 3,
      "record_boss": 20,
      "blitz_floors": 14,
@@ -9034,9 +7355,9 @@
      "start": 1,
      "end": 44,
      "reason": "exhausted",
-     "minutes": 6.9,
-     "nodes": 31,
-     "total_h": 7.743,
+     "minutes": 6.6,
+     "nodes": 27,
+     "total_h": 7.835,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -9052,25 +7373,25 @@
      "end": 55,
      "reason": "exhausted",
      "minutes": 5.7,
-     "nodes": 47,
-     "total_h": 7.849,
+     "nodes": 51,
+     "total_h": 7.941,
      "cards": 5,
      "record_boss": 40,
      "blitz_floors": 37,
      "blitz_s": 13.5,
      "blitz_off": true,
      "bosses_passed": 4,
-     "reclimb_s": 60.3
+     "reclimb_s": 62.5
     },
     {
      "run": 72,
      "rb": 2,
      "start": 1,
-     "end": 67,
+     "end": 66,
      "reason": "exhausted",
-     "minutes": 4.8,
-     "nodes": 27,
-     "total_h": 7.94,
+     "minutes": 4.5,
+     "nodes": 26,
+     "total_h": 8.028,
      "cards": 6,
      "record_boss": 50,
      "blitz_floors": 47,
@@ -9083,52 +7404,52 @@
      "run": 73,
      "rb": 2,
      "start": 1,
-     "end": 83,
+     "end": 78,
      "reason": "exhausted",
-     "minutes": 7.1,
-     "nodes": 49,
-     "total_h": 8.07,
-     "cards": 8,
+     "minutes": 5.3,
+     "nodes": 35,
+     "total_h": 8.128,
+     "cards": 7,
      "record_boss": 60,
      "blitz_floors": 57,
-     "blitz_s": 13.2,
+     "blitz_s": 15.4,
      "blitz_off": false,
      "bosses_passed": 6,
-     "reclimb_s": 50.7
+     "reclimb_s": 52.9
     },
     {
      "run": 74,
      "rb": 2,
      "start": 1,
-     "end": 95,
+     "end": 90,
      "reason": "exhausted",
-     "minutes": 4.6,
-     "nodes": 35,
-     "total_h": 8.157,
-     "cards": 9,
+     "minutes": 6.1,
+     "nodes": 36,
+     "total_h": 8.241,
+     "cards": 8,
+     "record_boss": 70,
+     "blitz_floors": 68,
+     "blitz_s": 13.6,
+     "blitz_off": false,
+     "bosses_passed": 7,
+     "reclimb_s": 44.5
+    },
+    {
+     "run": 75,
+     "rb": 2,
+     "start": 1,
+     "end": 126,
+     "reason": "exhausted",
+     "minutes": 21.6,
+     "nodes": 31,
+     "total_h": 8.611,
+     "cards": 12,
      "record_boss": 80,
      "blitz_floors": 78,
      "blitz_s": 15.1,
      "blitz_off": false,
      "bosses_passed": 8,
      "reclimb_s": 48.0
-    },
-    {
-     "run": 75,
-     "rb": 2,
-     "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.4,
-     "nodes": 13,
-     "total_h": 8.291,
-     "cards": 11,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
     },
     {
      "run": 76,
@@ -9138,7 +7459,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 20,
-     "total_h": 8.307,
+     "total_h": 8.628,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -9155,7 +7476,7 @@
      "reason": "exhausted",
      "minutes": 3.3,
      "nodes": 34,
-     "total_h": 8.373,
+     "total_h": 8.694,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -9172,7 +7493,7 @@
      "reason": "exhausted",
      "minutes": 7.2,
      "nodes": 48,
-     "total_h": 8.504,
+     "total_h": 8.825,
      "cards": 3,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -9189,7 +7510,7 @@
      "reason": "exhausted",
      "minutes": 7.4,
      "nodes": 65,
-     "total_h": 8.638,
+     "total_h": 8.96,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -9202,11 +7523,11 @@
      "run": 80,
      "rb": 3,
      "start": 1,
-     "end": 65,
+     "end": 66,
      "reason": "exhausted",
-     "minutes": 6.5,
-     "nodes": 46,
-     "total_h": 8.757,
+     "minutes": 6.3,
+     "nodes": 47,
+     "total_h": 9.076,
      "cards": 6,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -9219,11 +7540,11 @@
      "run": 81,
      "rb": 3,
      "start": 1,
-     "end": 84,
+     "end": 85,
      "reason": "exhausted",
-     "minutes": 6.8,
+     "minutes": 7.1,
      "nodes": 59,
-     "total_h": 8.882,
+     "total_h": 9.206,
      "cards": 8,
      "record_boss": 60,
      "blitz_floors": 57,
@@ -9236,11 +7557,11 @@
      "run": 82,
      "rb": 3,
      "start": 1,
-     "end": 128,
+     "end": 129,
      "reason": "exhausted",
-     "minutes": 18.9,
-     "nodes": 36,
-     "total_h": 9.207,
+     "minutes": 18.2,
+     "nodes": 35,
+     "total_h": 9.52,
      "cards": 12,
      "record_boss": 80,
      "blitz_floors": 78,
@@ -9253,12 +7574,12 @@
      "run": 83,
      "rb": 3,
      "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 3.2,
-     "nodes": 2,
-     "total_h": 9.264,
-     "cards": 12,
+     "end": 170,
+     "reason": "exhausted",
+     "minutes": 18.1,
+     "nodes": 10,
+     "total_h": 9.831,
+     "cards": 16,
      "record_boss": 120,
      "blitz_floors": 118,
      "blitz_s": 21.1,
@@ -9268,235 +7589,48 @@
     },
     {
      "run": 84,
-     "rb": 4,
+     "rb": 7,
      "start": 1,
-     "end": 28,
+     "end": 37,
      "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 9.3,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
+     "minutes": 1.9,
+     "nodes": 187,
+     "total_h": 9.873,
+     "cards": 3,
+     "record_boss": 110,
+     "blitz_floors": 37,
+     "blitz_s": 79.8,
      "blitz_off": true,
-     "bosses_passed": 2,
+     "bosses_passed": 3,
      "reclimb_s": null
     },
     {
      "run": 85,
-     "rb": 4,
+     "rb": 7,
      "start": 1,
-     "end": 54,
+     "end": 94,
      "reason": "exhausted",
-     "minutes": 3.2,
-     "nodes": 95,
-     "total_h": 9.365,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 54,
-     "blitz_s": 108.9,
+     "minutes": 5.1,
+     "nodes": 114,
+     "total_h": 9.969,
+     "cards": 9,
+     "record_boss": 110,
+     "blitz_floors": 94,
+     "blitz_s": 143.5,
      "blitz_off": true,
-     "bosses_passed": 5,
+     "bosses_passed": 9,
      "reclimb_s": null
     },
     {
      "run": 86,
-     "rb": 4,
-     "start": 1,
-     "end": 83,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 83,
-     "total_h": 9.405,
-     "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 27.6,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 71.3
-    },
-    {
-     "run": 87,
-     "rb": 4,
-     "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 16.7,
-     "nodes": 36,
-     "total_h": 9.694,
-     "cards": 13,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 88,
-     "rb": 5,
-     "start": 1,
-     "end": 30,
-     "reason": "exhausted",
-     "minutes": 1.4,
-     "nodes": 118,
-     "total_h": 9.73,
-     "cards": 0,
-     "record_boss": 90,
-     "blitz_floors": 30,
-     "blitz_s": 68.8,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 89,
-     "rb": 5,
-     "start": 1,
-     "end": 70,
-     "reason": "exhausted",
-     "minutes": 2.5,
-     "nodes": 135,
-     "total_h": 9.782,
-     "cards": 6,
-     "record_boss": 90,
-     "blitz_floors": 70,
-     "blitz_s": 95.6,
-     "blitz_off": true,
-     "bosses_passed": 6,
-     "reclimb_s": null
-    },
-    {
-     "run": 90,
-     "rb": 5,
-     "start": 1,
-     "end": 97,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 46,
-     "total_h": 9.829,
-     "cards": 9,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 91,
-     "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.9,
-     "nodes": 19,
-     "total_h": 10.073,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 92,
-     "rb": 6,
-     "start": 1,
-     "end": 35,
-     "reason": "exhausted",
-     "minutes": 1.8,
-     "nodes": 166,
-     "total_h": 10.114,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 35,
-     "blitz_s": 80.9,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 93,
-     "rb": 6,
-     "start": 1,
-     "end": 80,
-     "reason": "exhausted",
-     "minutes": 3.6,
-     "nodes": 128,
-     "total_h": 10.185,
-     "cards": 7,
-     "record_boss": 100,
-     "blitz_floors": 80,
-     "blitz_s": 125.1,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 94,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 14.3,
-     "nodes": 24,
-     "total_h": 10.434,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 95,
      "rb": 7,
      "start": 1,
-     "end": 35,
+     "end": 188,
      "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 185,
-     "total_h": 10.474,
-     "cards": 3,
-     "record_boss": 110,
-     "blitz_floors": 35,
-     "blitz_s": 72.4,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 96,
-     "rb": 7,
-     "start": 1,
-     "end": 93,
-     "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 116,
-     "total_h": 10.605,
-     "cards": 9,
-     "record_boss": 110,
-     "blitz_floors": 93,
-     "blitz_s": 159.2,
-     "blitz_off": true,
-     "bosses_passed": 9,
-     "reclimb_s": null
-    },
-    {
-     "run": 97,
-     "rb": 7,
-     "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
+     "minutes": 24.6,
      "nodes": 17,
-     "total_h": 10.849,
-     "cards": 16,
+     "total_h": 10.391,
+     "cards": 18,
      "record_boss": 110,
      "blitz_floors": 108,
      "blitz_s": 19.6,
@@ -9505,165 +7639,63 @@
      "reclimb_s": 58.5
     },
     {
-     "run": 98,
-     "rb": 8,
-     "start": 1,
-     "end": 40,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 203,
-     "total_h": 10.896,
-     "cards": 3,
-     "record_boss": 120,
-     "blitz_floors": 40,
-     "blitz_s": 89.0,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 99,
-     "rb": 8,
-     "start": 1,
-     "end": 106,
-     "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 108,
-     "total_h": 11.027,
-     "cards": 10,
-     "record_boss": 120,
-     "blitz_floors": 106,
-     "blitz_s": 174.0,
-     "blitz_off": true,
-     "bosses_passed": 10,
-     "reclimb_s": null
-    },
-    {
-     "run": 100,
-     "rb": 8,
-     "start": 1,
-     "end": 180,
-     "reason": "gate",
-     "minutes": 14.0,
-     "nodes": 7,
-     "total_h": 11.268,
-     "cards": 17,
-     "record_boss": 120,
-     "blitz_floors": 118,
-     "blitz_s": 21.1,
-     "blitz_off": false,
-     "bosses_passed": 12,
-     "reclimb_s": 62.0
-    },
-    {
-     "run": 101,
+     "run": 87,
      "rb": 9,
      "start": 1,
      "end": 42,
      "reason": "exhausted",
-     "minutes": 2.5,
-     "nodes": 221,
-     "total_h": 11.32,
+     "minutes": 2.3,
+     "nodes": 222,
+     "total_h": 10.441,
      "cards": 3,
      "record_boss": 130,
      "blitz_floors": 42,
-     "blitz_s": 95.1,
+     "blitz_s": 91.7,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 102,
+     "run": 88,
      "rb": 9,
      "start": 1,
      "end": 114,
      "reason": "exhausted",
-     "minutes": 10.9,
-     "nodes": 97,
-     "total_h": 11.512,
+     "minutes": 11.3,
+     "nodes": 96,
+     "total_h": 10.641,
      "cards": 11,
      "record_boss": 130,
      "blitz_floors": 114,
-     "blitz_s": 178.7,
+     "blitz_s": 183.6,
      "blitz_off": true,
      "bosses_passed": 11,
      "reclimb_s": null
     },
     {
-     "run": 103,
-     "rb": 9,
+     "run": 89,
+     "rb": 10,
      "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.4,
+     "end": 200,
+     "reason": "crown",
+     "minutes": 19.9,
      "nodes": 0,
-     "total_h": 11.755,
-     "cards": 21,
+     "total_h": 10.975,
+     "cards": 25,
      "record_boss": 130,
      "blitz_floors": 128,
      "blitz_s": 22.6,
      "blitz_off": false,
      "bosses_passed": 13,
      "reclimb_s": 65.5
-    },
-    {
-     "run": 104,
-     "rb": 10,
-     "start": 1,
-     "end": 45,
-     "reason": "exhausted",
-     "minutes": 2.8,
-     "nodes": 253,
-     "total_h": 11.813,
-     "cards": 3,
-     "record_boss": 140,
-     "blitz_floors": 45,
-     "blitz_s": 103.0,
-     "blitz_off": true,
-     "bosses_passed": 4,
-     "reclimb_s": null
-    },
-    {
-     "run": 105,
-     "rb": 10,
-     "start": 1,
-     "end": 135,
-     "reason": "exhausted",
-     "minutes": 10.3,
-     "nodes": 65,
-     "total_h": 11.996,
-     "cards": 13,
-     "record_boss": 140,
-     "blitz_floors": 135,
-     "blitz_s": 178.2,
-     "blitz_off": true,
-     "bosses_passed": 13,
-     "reclimb_s": null
-    },
-    {
-     "run": 106,
-     "rb": 10,
-     "start": 1,
-     "end": 200,
-     "reason": "crown",
-     "minutes": 17.7,
-     "nodes": 0,
-     "total_h": 12.294,
-     "cards": 23,
-     "record_boss": 140,
-     "blitz_floors": 138,
-     "blitz_s": 24.1,
-     "blitz_off": false,
-     "bosses_passed": 14,
-     "reclimb_s": 69.0
     }
    ]
   },
   "5": {
    "summary": {
     "act1_h": 5.616,
-    "f200_h": 12.066,
-    "runs": 105,
+    "f200_h": 10.608,
+    "runs": 86,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -9671,16 +7703,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 48,
-    "exhausted_pct": 86.7,
+    "exhausted_pct": 94.2,
     "act1_run_len_min_median": 7.0,
-    "run_len_min_median": 6.6,
-    "run_len_min_max": 22.1,
-    "idle_max_s": 43.8,
+    "run_len_min_median": 6.8,
+    "run_len_min_max": 28.0,
+    "run_len_min_max_act1": 12.9,
+    "idle_max_s": 46.8,
     "idle_over_n": 0,
-    "floors_per_run_median": 49,
-    "reclimb_min_median": 1.9,
+    "floors_per_run_median": 48.0,
+    "reclimb_min_median": 2.3,
     "act1_normal_boss_runs_mean": 5.75,
-    "normal_boss_runs_mean": 1.9,
+    "normal_boss_runs_mean": 2.17,
     "normal_boss_runs_max": 8,
     "milestone_runs": [
      9,
@@ -9690,42 +7723,27 @@
      2,
      2,
      2,
-     1,
-     1,
      2,
      1,
      1,
      1,
-     1,
-     1,
-     1,
-     2
+     1
     ],
     "cycle_hours": {
      "0": 5.62,
-     "1": 1.55,
-     "2": 0.96,
-     "3": 0.8,
-     "4": 0.38,
-     "5": 0.38,
-     "6": 0.35,
-     "7": 0.38,
-     "8": 0.4,
-     "9": 0.5,
-     "10": 0.75
+     "1": 1.65,
+     "2": 1.12,
+     "4": 1.04,
+     "8": 0.59,
+     "10": 0.59
     },
     "cycle_runs": {
      "0": 48,
      "1": 16,
      "2": 10,
-     "3": 7,
-     "4": 4,
-     "5": 4,
-     "6": 3,
-     "7": 3,
+     "4": 6,
      "8": 3,
-     "9": 3,
-     "10": 4
+     "10": 3
     }
    },
    "boss_runs": [
@@ -9859,403 +7877,259 @@
      "rb": 2,
      "boss": 10,
      "runs": 2,
-     "hours": 7.23
+     "hours": 7.32
     },
     {
      "rb": 2,
      "boss": 20,
      "runs": 2,
-     "hours": 7.3
+     "hours": 7.4
     },
     {
      "rb": 2,
      "boss": 30,
      "runs": 2,
-     "hours": 7.41
+     "hours": 7.51
     },
     {
      "rb": 2,
      "boss": 40,
      "runs": 2,
-     "hours": 7.53
+     "hours": 7.63
     },
     {
      "rb": 2,
      "boss": 50,
-     "runs": 2,
-     "hours": 7.64
-    },
-    {
-     "rb": 2,
-     "boss": 60,
      "runs": 2,
      "hours": 7.73
     },
     {
      "rb": 2,
-     "boss": 70,
+     "boss": 60,
      "runs": 2,
      "hours": 7.82
     },
     {
      "rb": 2,
-     "boss": 80,
+     "boss": 70,
      "runs": 2,
-     "hours": 7.92
+     "hours": 7.91
     },
     {
      "rb": 2,
-     "boss": 90,
+     "boss": 80,
      "runs": 1,
      "hours": 7.96
     },
     {
      "rb": 2,
-     "boss": 100,
+     "boss": 90,
      "runs": 2,
      "hours": 8.04
     },
     {
      "rb": 2,
+     "boss": 100,
+     "runs": 2,
+     "hours": 8.13
+    },
+    {
+     "rb": 2,
      "boss": 110,
      "runs": 1,
-     "hours": 8.08
+     "hours": 8.16
     },
     {
      "rb": 2,
      "boss": 120,
      "runs": 1,
-     "hours": 8.11
+     "hours": 8.2
     },
     {
-     "rb": 3,
-     "boss": 10,
-     "runs": 2,
-     "hours": 8.18
-    },
-    {
-     "rb": 3,
-     "boss": 20,
-     "runs": 2,
-     "hours": 8.26
-    },
-    {
-     "rb": 3,
-     "boss": 30,
-     "runs": 1,
-     "hours": 8.3
-    },
-    {
-     "rb": 3,
-     "boss": 40,
-     "runs": 2,
-     "hours": 8.42
-    },
-    {
-     "rb": 3,
-     "boss": 50,
-     "runs": 2,
-     "hours": 8.52
-    },
-    {
-     "rb": 3,
-     "boss": 60,
-     "runs": 1,
-     "hours": 8.56
-    },
-    {
-     "rb": 3,
-     "boss": 70,
-     "runs": 2,
-     "hours": 8.64
-    },
-    {
-     "rb": 3,
-     "boss": 80,
-     "runs": 1,
-     "hours": 8.68
-    },
-    {
-     "rb": 3,
-     "boss": 90,
-     "runs": 2,
-     "hours": 8.76
-    },
-    {
-     "rb": 3,
-     "boss": 100,
-     "runs": 1,
-     "hours": 8.8
-    },
-    {
-     "rb": 3,
-     "boss": 110,
-     "runs": 1,
-     "hours": 8.83
-    },
-    {
-     "rb": 3,
-     "boss": 120,
-     "runs": 1,
-     "hours": 8.87
-    },
-    {
-     "rb": 3,
+     "rb": 2,
      "boss": 130,
      "runs": 1,
-     "hours": 8.91
+     "hours": 8.27
+    },
+    {
+     "rb": 4,
+     "boss": 10,
+     "runs": 2,
+     "hours": 8.45
+    },
+    {
+     "rb": 4,
+     "boss": 20,
+     "runs": 1,
+     "hours": 8.49
+    },
+    {
+     "rb": 4,
+     "boss": 30,
+     "runs": 2,
+     "hours": 8.59
+    },
+    {
+     "rb": 4,
+     "boss": 40,
+     "runs": 1,
+     "hours": 8.65
+    },
+    {
+     "rb": 4,
+     "boss": 50,
+     "runs": 2,
+     "hours": 8.73
+    },
+    {
+     "rb": 4,
+     "boss": 60,
+     "runs": 1,
+     "hours": 8.77
+    },
+    {
+     "rb": 4,
+     "boss": 70,
+     "runs": 2,
+     "hours": 8.85
+    },
+    {
+     "rb": 4,
+     "boss": 80,
+     "runs": 1,
+     "hours": 8.89
     },
     {
      "rb": 4,
      "boss": 90,
-     "runs": 2,
-     "hours": 9.11
+     "runs": 1,
+     "hours": 8.93
     },
     {
      "rb": 4,
      "boss": 100,
+     "runs": 2,
+     "hours": 9.01
+    },
+    {
+     "rb": 4,
+     "boss": 110,
+     "runs": 1,
+     "hours": 9.04
+    },
+    {
+     "rb": 4,
+     "boss": 120,
+     "runs": 1,
+     "hours": 9.08
+    },
+    {
+     "rb": 4,
+     "boss": 130,
+     "runs": 1,
+     "hours": 9.12
+    },
+    {
+     "rb": 4,
+     "boss": 140,
      "runs": 1,
      "hours": 9.15
     },
     {
      "rb": 4,
-     "boss": 110,
+     "boss": 150,
      "runs": 1,
      "hours": 9.19
     },
     {
      "rb": 4,
-     "boss": 120,
+     "boss": 160,
      "runs": 1,
-     "hours": 9.22
+     "hours": 9.23
     },
     {
      "rb": 4,
+     "boss": 170,
+     "runs": 1,
+     "hours": 9.31
+    },
+    {
+     "rb": 8,
      "boss": 130,
-     "runs": 1,
-     "hours": 9.26
-    },
-    {
-     "rb": 4,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.29
-    },
-    {
-     "rb": 5,
-     "boss": 100,
-     "runs": 2,
-     "hours": 9.49
-    },
-    {
-     "rb": 5,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.53
-    },
-    {
-     "rb": 5,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.56
-    },
-    {
-     "rb": 5,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.6
-    },
-    {
-     "rb": 5,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.64
-    },
-    {
-     "rb": 5,
-     "boss": 150,
      "runs": 1,
      "hours": 9.67
     },
     {
-     "rb": 6,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.84
-    },
-    {
-     "rb": 6,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.87
-    },
-    {
-     "rb": 6,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.91
-    },
-    {
-     "rb": 6,
+     "rb": 8,
      "boss": 140,
      "runs": 1,
-     "hours": 9.95
+     "hours": 9.7
     },
     {
-     "rb": 6,
+     "rb": 8,
      "boss": 150,
      "runs": 1,
-     "hours": 9.98
+     "hours": 9.74
     },
     {
-     "rb": 6,
+     "rb": 8,
      "boss": 160,
      "runs": 1,
-     "hours": 10.02
+     "hours": 9.78
     },
     {
-     "rb": 7,
-     "boss": 120,
+     "rb": 8,
+     "boss": 170,
      "runs": 1,
-     "hours": 10.22
+     "hours": 9.81
     },
     {
-     "rb": 7,
-     "boss": 130,
+     "rb": 8,
+     "boss": 180,
      "runs": 1,
-     "hours": 10.26
+     "hours": 9.85
     },
     {
-     "rb": 7,
-     "boss": 140,
+     "rb": 8,
+     "boss": 190,
+     "runs": 1,
+     "hours": 9.9
+    },
+    {
+     "rb": 10,
+     "boss": 150,
      "runs": 1,
      "hours": 10.29
     },
     {
-     "rb": 7,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.33
-    },
-    {
-     "rb": 7,
+     "rb": 10,
      "boss": 160,
      "runs": 1,
-     "hours": 10.37
+     "hours": 10.32
     },
     {
-     "rb": 7,
+     "rb": 10,
      "boss": 170,
+     "runs": 1,
+     "hours": 10.36
+    },
+    {
+     "rb": 10,
+     "boss": 180,
      "runs": 1,
      "hours": 10.4
     },
     {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.63
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.66
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.7
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.74
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.77
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 10.81
-    },
-    {
-     "rb": 9,
-     "boss": 140,
-     "runs": 1,
-     "hours": 11.13
-    },
-    {
-     "rb": 9,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.16
-    },
-    {
-     "rb": 9,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.2
-    },
-    {
-     "rb": 9,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.23
-    },
-    {
-     "rb": 9,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.27
-    },
-    {
-     "rb": 9,
-     "boss": 190,
-     "runs": 1,
-     "hours": 11.31
-    },
-    {
-     "rb": 10,
-     "boss": 150,
-     "runs": 1,
-     "hours": 11.63
-    },
-    {
-     "rb": 10,
-     "boss": 160,
-     "runs": 1,
-     "hours": 11.67
-    },
-    {
-     "rb": 10,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.71
-    },
-    {
-     "rb": 10,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.75
-    },
-    {
      "rb": 10,
      "boss": 190,
      "runs": 1,
-     "hours": 11.84
+     "hours": 10.49
     },
     {
      "rb": 10,
      "boss": 200,
-     "runs": 2,
-     "hours": 12.06
+     "runs": 1,
+     "hours": 10.61
     }
    ],
    "log": [
@@ -11334,12 +9208,12 @@
      "run": 64,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 8.8,
-     "nodes": 20,
-     "total_h": 7.17,
-     "cards": 10,
+     "end": 117,
+     "reason": "exhausted",
+     "minutes": 14.6,
+     "nodes": 21,
+     "total_h": 7.267,
+     "cards": 11,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 40.3,
@@ -11355,7 +9229,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 14,
-     "total_h": 7.186,
+     "total_h": 7.283,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -11372,7 +9246,7 @@
      "reason": "exhausted",
      "minutes": 3.1,
      "nodes": 28,
-     "total_h": 7.248,
+     "total_h": 7.345,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -11388,8 +9262,8 @@
      "end": 27,
      "reason": "exhausted",
      "minutes": 5.3,
-     "nodes": 31,
-     "total_h": 7.348,
+     "nodes": 30,
+     "total_h": 7.445,
      "cards": 2,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -11406,7 +9280,7 @@
      "reason": "exhausted",
      "minutes": 5.2,
      "nodes": 26,
-     "total_h": 7.447,
+     "total_h": 7.543,
      "cards": 3,
      "record_boss": 20,
      "blitz_floors": 14,
@@ -11421,9 +9295,9 @@
      "start": 1,
      "end": 44,
      "reason": "exhausted",
-     "minutes": 6.9,
-     "nodes": 28,
-     "total_h": 7.573,
+     "minutes": 6.6,
+     "nodes": 29,
+     "total_h": 7.663,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -11438,9 +9312,9 @@
      "start": 1,
      "end": 55,
      "reason": "exhausted",
-     "minutes": 5.8,
-     "nodes": 49,
-     "total_h": 7.68,
+     "minutes": 5.7,
+     "nodes": 50,
+     "total_h": 7.769,
      "cards": 5,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -11455,9 +9329,9 @@
      "start": 1,
      "end": 66,
      "reason": "exhausted",
-     "minutes": 4.6,
+     "minutes": 4.8,
      "nodes": 26,
-     "total_h": 7.767,
+     "total_h": 7.86,
      "cards": 6,
      "record_boss": 50,
      "blitz_floors": 47,
@@ -11470,12 +9344,12 @@
      "run": 72,
      "rb": 2,
      "start": 1,
-     "end": 78,
+     "end": 83,
      "reason": "exhausted",
-     "minutes": 5.3,
-     "nodes": 34,
-     "total_h": 7.868,
-     "cards": 7,
+     "minutes": 7.1,
+     "nodes": 50,
+     "total_h": 7.99,
+     "cards": 8,
      "record_boss": 60,
      "blitz_floors": 57,
      "blitz_s": 15.4,
@@ -11487,29 +9361,29 @@
      "run": 73,
      "rb": 2,
      "start": 1,
-     "end": 93,
+     "end": 95,
      "reason": "exhausted",
-     "minutes": 6.8,
-     "nodes": 50,
-     "total_h": 7.992,
+     "minutes": 4.5,
+     "nodes": 37,
+     "total_h": 8.076,
      "cards": 9,
-     "record_boss": 70,
-     "blitz_floors": 68,
-     "blitz_s": 13.6,
+     "record_boss": 80,
+     "blitz_floors": 78,
+     "blitz_s": 15.1,
      "blitz_off": false,
-     "bosses_passed": 7,
-     "reclimb_s": 44.5
+     "bosses_passed": 8,
+     "reclimb_s": 48.0
     },
     {
      "run": 74,
      "rb": 2,
      "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.4,
-     "nodes": 15,
-     "total_h": 8.126,
-     "cards": 11,
+     "end": 140,
+     "reason": "exhausted",
+     "minutes": 18.2,
+     "nodes": 20,
+     "total_h": 8.39,
+     "cards": 13,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 16.6,
@@ -11519,13 +9393,13 @@
     },
     {
      "run": 75,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
      "end": 1,
      "reason": "exhausted",
      "minutes": 0.3,
-     "nodes": 20,
-     "total_h": 8.142,
+     "nodes": 28,
+     "total_h": 8.407,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -11536,14 +9410,14 @@
     },
     {
      "run": 76,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 14,
+     "end": 24,
      "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 34,
-     "total_h": 8.208,
-     "cards": 1,
+     "minutes": 6.1,
+     "nodes": 67,
+     "total_h": 8.52,
+     "cards": 2,
      "record_boss": 0,
      "blitz_floors": 0,
      "blitz_s": 0,
@@ -11553,47 +9427,30 @@
     },
     {
      "run": 77,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 35,
+     "end": 45,
      "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 48,
-     "total_h": 8.339,
-     "cards": 3,
-     "record_boss": 10,
-     "blitz_floors": 4,
-     "blitz_s": 8.5,
+     "minutes": 9.2,
+     "nodes": 82,
+     "total_h": 8.684,
+     "cards": 4,
+     "record_boss": 20,
+     "blitz_floors": 14,
+     "blitz_s": 10.0,
      "blitz_off": true,
-     "bosses_passed": 1,
-     "reclimb_s": 54.2
+     "bosses_passed": 2,
+     "reclimb_s": 88.4
     },
     {
      "run": 78,
-     "rb": 3,
+     "rb": 4,
      "start": 1,
-     "end": 48,
+     "end": 68,
      "reason": "exhausted",
-     "minutes": 7.4,
-     "nodes": 65,
-     "total_h": 8.473,
-     "cards": 4,
-     "record_boss": 30,
-     "blitz_floors": 24,
-     "blitz_s": 11.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": 104.2
-    },
-    {
-     "run": 79,
-     "rb": 3,
-     "start": 1,
-     "end": 65,
-     "reason": "exhausted",
-     "minutes": 6.4,
-     "nodes": 46,
-     "total_h": 8.591,
+     "minutes": 6.8,
+     "nodes": 57,
+     "total_h": 8.808,
      "cards": 6,
      "record_boss": 40,
      "blitz_floors": 37,
@@ -11603,321 +9460,83 @@
      "reclimb_s": 45.9
     },
     {
-     "run": 80,
-     "rb": 3,
+     "run": 79,
+     "rb": 4,
      "start": 1,
-     "end": 85,
+     "end": 95,
      "reason": "exhausted",
-     "minutes": 6.6,
+     "minutes": 8.3,
      "nodes": 63,
-     "total_h": 8.713,
-     "cards": 8,
+     "total_h": 8.957,
+     "cards": 9,
      "record_boss": 60,
-     "blitz_floors": 57,
-     "blitz_s": 11.9,
+     "blitz_floors": 58,
+     "blitz_s": 12.1,
      "blitz_off": false,
      "bosses_passed": 6,
-     "reclimb_s": 49.4
+     "reclimb_s": 41.0
+    },
+    {
+     "run": 80,
+     "rb": 4,
+     "start": 1,
+     "end": 179,
+     "reason": "exhausted",
+     "minutes": 28.0,
+     "nodes": 21,
+     "total_h": 9.434,
+     "cards": 17,
+     "record_boss": 90,
+     "blitz_floors": 88,
+     "blitz_s": 16.6,
+     "blitz_off": false,
+     "bosses_passed": 9,
+     "reclimb_s": 51.5
     },
     {
      "run": 81,
-     "rb": 3,
+     "rb": 8,
      "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 12.1,
-     "nodes": 33,
-     "total_h": 8.925,
-     "cards": 12,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
+     "end": 40,
+     "reason": "exhausted",
+     "minutes": 2.2,
+     "nodes": 203,
+     "total_h": 9.481,
+     "cards": 3,
+     "record_boss": 120,
+     "blitz_floors": 40,
+     "blitz_s": 89.3,
+     "blitz_off": true,
+     "bosses_passed": 3,
+     "reclimb_s": null
     },
     {
      "run": 82,
-     "rb": 4,
+     "rb": 8,
      "start": 1,
-     "end": 28,
+     "end": 106,
      "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 8.962,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
+     "minutes": 7.4,
+     "nodes": 108,
+     "total_h": 9.616,
+     "cards": 10,
+     "record_boss": 120,
+     "blitz_floors": 106,
+     "blitz_s": 176.8,
      "blitz_off": true,
-     "bosses_passed": 2,
+     "bosses_passed": 10,
      "reclimb_s": null
     },
     {
      "run": 83,
-     "rb": 4,
-     "start": 1,
-     "end": 58,
-     "reason": "exhausted",
-     "minutes": 3.1,
-     "nodes": 100,
-     "total_h": 9.024,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 58,
-     "blitz_s": 106.3,
-     "blitz_off": true,
-     "bosses_passed": 5,
-     "reclimb_s": null
-    },
-    {
-     "run": 84,
-     "rb": 4,
-     "start": 1,
-     "end": 84,
-     "reason": "exhausted",
-     "minutes": 1.7,
-     "nodes": 85,
-     "total_h": 9.064,
-     "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 18.4,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 59.9
-    },
-    {
-     "run": 85,
-     "rb": 4,
-     "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 13.8,
-     "nodes": 29,
-     "total_h": 9.305,
-     "cards": 13,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 86,
-     "rb": 5,
-     "start": 1,
-     "end": 30,
-     "reason": "exhausted",
-     "minutes": 1.4,
-     "nodes": 118,
-     "total_h": 9.34,
-     "cards": 0,
-     "record_boss": 90,
-     "blitz_floors": 30,
-     "blitz_s": 68.8,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 87,
-     "rb": 5,
-     "start": 1,
-     "end": 71,
-     "reason": "exhausted",
-     "minutes": 2.6,
-     "nodes": 135,
-     "total_h": 9.394,
-     "cards": 7,
-     "record_boss": 90,
-     "blitz_floors": 71,
-     "blitz_s": 100.3,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 88,
-     "rb": 5,
-     "start": 1,
-     "end": 97,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 46,
-     "total_h": 9.441,
-     "cards": 9,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 89,
-     "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.8,
-     "nodes": 19,
-     "total_h": 9.683,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 90,
-     "rb": 6,
-     "start": 1,
-     "end": 34,
-     "reason": "exhausted",
-     "minutes": 1.8,
-     "nodes": 160,
-     "total_h": 9.724,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 34,
-     "blitz_s": 77.8,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 91,
-     "rb": 6,
-     "start": 1,
-     "end": 82,
-     "reason": "exhausted",
-     "minutes": 3.2,
-     "nodes": 137,
-     "total_h": 9.788,
-     "cards": 8,
-     "record_boss": 100,
-     "blitz_floors": 82,
-     "blitz_s": 117.3,
-     "blitz_off": true,
-     "bosses_passed": 8,
-     "reclimb_s": null
-    },
-    {
-     "run": 92,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 14.2,
-     "nodes": 21,
-     "total_h": 10.035,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 93,
-     "rb": 7,
-     "start": 1,
-     "end": 37,
-     "reason": "exhausted",
-     "minutes": 1.9,
-     "nodes": 187,
-     "total_h": 10.078,
-     "cards": 3,
-     "record_boss": 110,
-     "blitz_floors": 37,
-     "blitz_s": 83.6,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 94,
-     "rb": 7,
-     "start": 1,
-     "end": 94,
-     "reason": "exhausted",
-     "minutes": 4.8,
-     "nodes": 114,
-     "total_h": 10.169,
-     "cards": 9,
-     "record_boss": 110,
-     "blitz_floors": 94,
-     "blitz_s": 138.6,
-     "blitz_off": true,
-     "bosses_passed": 9,
-     "reclimb_s": null
-    },
-    {
-     "run": 95,
-     "rb": 7,
-     "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
-     "nodes": 17,
-     "total_h": 10.413,
-     "cards": 16,
-     "record_boss": 110,
-     "blitz_floors": 108,
-     "blitz_s": 19.6,
-     "blitz_off": false,
-     "bosses_passed": 11,
-     "reclimb_s": 58.5
-    },
-    {
-     "run": 96,
      "rb": 8,
      "start": 1,
-     "end": 39,
+     "end": 199,
      "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 202,
-     "total_h": 10.459,
-     "cards": 3,
-     "record_boss": 120,
-     "blitz_floors": 39,
-     "blitz_s": 83.4,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 97,
-     "rb": 8,
-     "start": 1,
-     "end": 105,
-     "reason": "exhausted",
-     "minutes": 6.3,
-     "nodes": 109,
-     "total_h": 10.575,
-     "cards": 10,
-     "record_boss": 120,
-     "blitz_floors": 105,
-     "blitz_s": 168.8,
-     "blitz_off": true,
-     "bosses_passed": 10,
-     "reclimb_s": null
-    },
-    {
-     "run": 98,
-     "rb": 8,
-     "start": 1,
-     "end": 180,
-     "reason": "gate",
-     "minutes": 14.0,
+     "minutes": 24.0,
      "nodes": 7,
-     "total_h": 10.815,
-     "cards": 17,
+     "total_h": 10.022,
+     "cards": 19,
      "record_boss": 120,
      "blitz_floors": 118,
      "blitz_s": 21.1,
@@ -11926,131 +9545,63 @@
      "reclimb_s": 62.0
     },
     {
-     "run": 99,
-     "rb": 9,
-     "start": 1,
-     "end": 42,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 222,
-     "total_h": 10.863,
-     "cards": 3,
-     "record_boss": 130,
-     "blitz_floors": 42,
-     "blitz_s": 88.6,
-     "blitz_off": true,
-     "bosses_passed": 4,
-     "reclimb_s": null
-    },
-    {
-     "run": 100,
-     "rb": 9,
-     "start": 1,
-     "end": 114,
-     "reason": "exhausted",
-     "minutes": 11.8,
-     "nodes": 96,
-     "total_h": 11.071,
-     "cards": 11,
-     "record_boss": 130,
-     "blitz_floors": 114,
-     "blitz_s": 190.1,
-     "blitz_off": true,
-     "bosses_passed": 11,
-     "reclimb_s": null
-    },
-    {
-     "run": 101,
-     "rb": 9,
-     "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.5,
-     "nodes": 0,
-     "total_h": 11.317,
-     "cards": 20,
-     "record_boss": 130,
-     "blitz_floors": 128,
-     "blitz_s": 22.6,
-     "blitz_off": false,
-     "bosses_passed": 13,
-     "reclimb_s": 65.5
-    },
-    {
-     "run": 102,
+     "run": 84,
      "rb": 10,
      "start": 1,
-     "end": 44,
+     "end": 47,
      "reason": "exhausted",
-     "minutes": 2.7,
-     "nodes": 246,
-     "total_h": 11.373,
+     "minutes": 2.8,
+     "nodes": 257,
+     "total_h": 10.081,
      "cards": 3,
      "record_boss": 140,
-     "blitz_floors": 44,
-     "blitz_s": 96.8,
+     "blitz_floors": 47,
+     "blitz_s": 104.9,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 103,
+     "run": 85,
      "rb": 10,
      "start": 1,
-     "end": 133,
+     "end": 140,
      "reason": "exhausted",
-     "minutes": 11.7,
-     "nodes": 72,
-     "total_h": 11.579,
+     "minutes": 8.4,
+     "nodes": 61,
+     "total_h": 10.232,
      "cards": 13,
      "record_boss": 140,
-     "blitz_floors": 133,
-     "blitz_s": 178.7,
+     "blitz_floors": 138,
+     "blitz_s": 164.7,
      "blitz_off": true,
      "bosses_passed": 13,
      "reclimb_s": null
     },
     {
-     "run": 104,
+     "run": 86,
      "rb": 10,
      "start": 1,
-     "end": 196,
-     "reason": "exhausted",
-     "minutes": 22.1,
+     "end": 200,
+     "reason": "crown",
+     "minutes": 22.4,
      "nodes": 0,
-     "total_h": 11.951,
-     "cards": 24,
+     "total_h": 10.608,
+     "cards": 20,
      "record_boss": 140,
      "blitz_floors": 138,
      "blitz_s": 24.1,
      "blitz_off": false,
      "bosses_passed": 14,
      "reclimb_s": 69.0
-    },
-    {
-     "run": 105,
-     "rb": 10,
-     "start": 1,
-     "end": 200,
-     "reason": "crown",
-     "minutes": 6.8,
-     "nodes": 0,
-     "total_h": 12.066,
-     "cards": 21,
-     "record_boss": 190,
-     "blitz_floors": 188,
-     "blitz_s": 41.8,
-     "blitz_off": false,
-     "bosses_passed": 19,
-     "reclimb_s": 98.0
     }
    ]
   },
   "6": {
    "summary": {
     "act1_h": 5.58,
-    "f200_h": 12.082,
-    "runs": 105,
+    "f200_h": 11.359,
+    "runs": 89,
     "zero_node_deaths": 0,
     "zero_node_pct": 0.0,
     "first_run_s": 21.1,
@@ -12058,16 +9609,17 @@
     "first_boss_min": 19.2,
     "first_boss_run": 8,
     "act1_runs": 48,
-    "exhausted_pct": 87.6,
+    "exhausted_pct": 95.5,
     "act1_run_len_min_median": 7.0,
-    "run_len_min_median": 6.4,
-    "run_len_min_max": 18.5,
-    "idle_max_s": 40.7,
+    "run_len_min_median": 6.6,
+    "run_len_min_max": 28.9,
+    "run_len_min_max_act1": 12.3,
+    "idle_max_s": 45.7,
     "idle_over_n": 0,
-    "floors_per_run_median": 50,
-    "reclimb_min_median": 1.9,
+    "floors_per_run_median": 49,
+    "reclimb_min_median": 2.0,
     "act1_normal_boss_runs_mean": 5.5,
-    "normal_boss_runs_mean": 1.87,
+    "normal_boss_runs_mean": 2.05,
     "normal_boss_runs_max": 9,
     "milestone_runs": [
      10,
@@ -12076,41 +9628,29 @@
      2,
      2,
      2,
-     2,
-     1,
-     1,
-     2,
      1,
      1,
      1,
      1,
      1,
-     2,
+     1,
      1
     ],
     "cycle_hours": {
      "0": 5.58,
-     "1": 1.68,
-     "2": 0.95,
-     "3": 0.9,
-     "4": 0.41,
-     "5": 0.38,
-     "6": 0.36,
-     "7": 0.42,
-     "8": 0.4,
-     "9": 0.49,
-     "10": 0.53
+     "1": 1.78,
+     "2": 1.28,
+     "5": 0.98,
+     "7": 0.55,
+     "9": 0.64,
+     "10": 0.55
     },
     "cycle_runs": {
      "0": 48,
      "1": 17,
      "2": 10,
-     "3": 7,
-     "4": 4,
-     "5": 4,
-     "6": 3,
+     "5": 5,
      "7": 3,
-     "8": 3,
      "9": 3,
      "10": 3
     }
@@ -12246,403 +9786,295 @@
      "rb": 2,
      "boss": 10,
      "runs": 2,
-     "hours": 7.31
+     "hours": 7.41
     },
     {
      "rb": 2,
      "boss": 20,
      "runs": 2,
-     "hours": 7.39
+     "hours": 7.49
     },
     {
      "rb": 2,
      "boss": 30,
      "runs": 2,
-     "hours": 7.5
+     "hours": 7.6
     },
     {
      "rb": 2,
      "boss": 40,
      "runs": 2,
-     "hours": 7.62
+     "hours": 7.74
     },
     {
      "rb": 2,
      "boss": 50,
      "runs": 2,
-     "hours": 7.73
+     "hours": 7.86
     },
     {
      "rb": 2,
      "boss": 60,
      "runs": 2,
-     "hours": 7.82
+     "hours": 7.96
     },
     {
      "rb": 2,
      "boss": 70,
      "runs": 2,
-     "hours": 7.91
+     "hours": 8.05
     },
     {
      "rb": 2,
      "boss": 80,
      "runs": 1,
-     "hours": 7.95
+     "hours": 8.1
     },
     {
      "rb": 2,
      "boss": 90,
      "runs": 2,
-     "hours": 8.03
+     "hours": 8.18
     },
     {
      "rb": 2,
      "boss": 100,
      "runs": 2,
-     "hours": 8.12
+     "hours": 8.27
     },
     {
      "rb": 2,
      "boss": 110,
      "runs": 1,
-     "hours": 8.16
+     "hours": 8.3
     },
     {
      "rb": 2,
      "boss": 120,
      "runs": 1,
-     "hours": 8.2
-    },
-    {
-     "rb": 3,
-     "boss": 10,
-     "runs": 2,
-     "hours": 8.26
-    },
-    {
-     "rb": 3,
-     "boss": 20,
-     "runs": 2,
      "hours": 8.34
     },
     {
-     "rb": 3,
-     "boss": 30,
-     "runs": 1,
-     "hours": 8.38
-    },
-    {
-     "rb": 3,
-     "boss": 40,
-     "runs": 2,
-     "hours": 8.5
-    },
-    {
-     "rb": 3,
-     "boss": 50,
-     "runs": 2,
-     "hours": 8.6
-    },
-    {
-     "rb": 3,
-     "boss": 60,
-     "runs": 1,
-     "hours": 8.64
-    },
-    {
-     "rb": 3,
-     "boss": 70,
-     "runs": 2,
-     "hours": 8.72
-    },
-    {
-     "rb": 3,
-     "boss": 80,
-     "runs": 1,
-     "hours": 8.76
-    },
-    {
-     "rb": 3,
-     "boss": 90,
-     "runs": 2,
-     "hours": 8.84
-    },
-    {
-     "rb": 3,
-     "boss": 100,
-     "runs": 1,
-     "hours": 8.88
-    },
-    {
-     "rb": 3,
-     "boss": 110,
-     "runs": 1,
-     "hours": 8.92
-    },
-    {
-     "rb": 3,
-     "boss": 120,
-     "runs": 1,
-     "hours": 8.98
-    },
-    {
-     "rb": 3,
+     "rb": 2,
      "boss": 130,
+     "runs": 1,
+     "hours": 8.4
+    },
+    {
+     "rb": 2,
+     "boss": 140,
+     "runs": 1,
+     "hours": 8.51
+    },
+    {
+     "rb": 5,
+     "boss": 10,
+     "runs": 2,
+     "hours": 8.69
+    },
+    {
+     "rb": 5,
+     "boss": 20,
+     "runs": 1,
+     "hours": 8.73
+    },
+    {
+     "rb": 5,
+     "boss": 30,
+     "runs": 2,
+     "hours": 8.83
+    },
+    {
+     "rb": 5,
+     "boss": 40,
+     "runs": 1,
+     "hours": 8.89
+    },
+    {
+     "rb": 5,
+     "boss": 50,
+     "runs": 1,
+     "hours": 8.94
+    },
+    {
+     "rb": 5,
+     "boss": 60,
+     "runs": 2,
+     "hours": 9.02
+    },
+    {
+     "rb": 5,
+     "boss": 70,
+     "runs": 1,
+     "hours": 9.05
+    },
+    {
+     "rb": 5,
+     "boss": 80,
      "runs": 1,
      "hours": 9.09
     },
     {
-     "rb": 4,
+     "rb": 5,
      "boss": 90,
      "runs": 2,
-     "hours": 9.3
-    },
-    {
-     "rb": 4,
-     "boss": 100,
-     "runs": 1,
-     "hours": 9.34
-    },
-    {
-     "rb": 4,
-     "boss": 110,
-     "runs": 1,
-     "hours": 9.37
-    },
-    {
-     "rb": 4,
-     "boss": 120,
-     "runs": 1,
-     "hours": 9.41
-    },
-    {
-     "rb": 4,
-     "boss": 130,
-     "runs": 1,
-     "hours": 9.45
-    },
-    {
-     "rb": 4,
-     "boss": 140,
-     "runs": 1,
-     "hours": 9.5
+     "hours": 9.17
     },
     {
      "rb": 5,
      "boss": 100,
-     "runs": 2,
-     "hours": 9.7
+     "runs": 1,
+     "hours": 9.21
     },
     {
      "rb": 5,
      "boss": 110,
      "runs": 1,
-     "hours": 9.73
+     "hours": 9.24
     },
     {
      "rb": 5,
      "boss": 120,
      "runs": 1,
-     "hours": 9.77
+     "hours": 9.28
     },
     {
      "rb": 5,
      "boss": 130,
      "runs": 1,
-     "hours": 9.81
+     "hours": 9.31
     },
     {
      "rb": 5,
      "boss": 140,
      "runs": 1,
-     "hours": 9.84
+     "hours": 9.35
     },
     {
      "rb": 5,
      "boss": 150,
      "runs": 1,
-     "hours": 9.88
+     "hours": 9.4
     },
     {
-     "rb": 6,
-     "boss": 110,
+     "rb": 5,
+     "boss": 160,
+     "runs": 1,
+     "hours": 9.49
+    },
+    {
+     "rb": 7,
+     "boss": 120,
+     "runs": 1,
+     "hours": 9.8
+    },
+    {
+     "rb": 7,
+     "boss": 130,
+     "runs": 1,
+     "hours": 9.83
+    },
+    {
+     "rb": 7,
+     "boss": 140,
+     "runs": 1,
+     "hours": 9.87
+    },
+    {
+     "rb": 7,
+     "boss": 150,
+     "runs": 1,
+     "hours": 9.9
+    },
+    {
+     "rb": 7,
+     "boss": 160,
+     "runs": 1,
+     "hours": 9.94
+    },
+    {
+     "rb": 7,
+     "boss": 170,
+     "runs": 1,
+     "hours": 9.98
+    },
+    {
+     "rb": 7,
+     "boss": 180,
      "runs": 1,
      "hours": 10.04
     },
     {
-     "rb": 6,
-     "boss": 120,
-     "runs": 1,
-     "hours": 10.08
-    },
-    {
-     "rb": 6,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.12
-    },
-    {
-     "rb": 6,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.15
-    },
-    {
-     "rb": 6,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.19
-    },
-    {
-     "rb": 6,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.24
-    },
-    {
-     "rb": 7,
-     "boss": 120,
-     "runs": 1,
-     "hours": 10.47
-    },
-    {
-     "rb": 7,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.51
-    },
-    {
-     "rb": 7,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.55
-    },
-    {
-     "rb": 7,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.58
-    },
-    {
-     "rb": 7,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.62
-    },
-    {
-     "rb": 7,
-     "boss": 170,
-     "runs": 1,
-     "hours": 10.66
-    },
-    {
-     "rb": 8,
-     "boss": 130,
-     "runs": 1,
-     "hours": 10.88
-    },
-    {
-     "rb": 8,
-     "boss": 140,
-     "runs": 1,
-     "hours": 10.91
-    },
-    {
-     "rb": 8,
-     "boss": 150,
-     "runs": 1,
-     "hours": 10.95
-    },
-    {
-     "rb": 8,
-     "boss": 160,
-     "runs": 1,
-     "hours": 10.98
-    },
-    {
-     "rb": 8,
-     "boss": 170,
-     "runs": 1,
-     "hours": 11.02
-    },
-    {
-     "rb": 8,
-     "boss": 180,
-     "runs": 1,
-     "hours": 11.06
-    },
-    {
      "rb": 9,
      "boss": 140,
      "runs": 1,
-     "hours": 11.36
+     "hours": 10.46
     },
     {
      "rb": 9,
      "boss": 150,
      "runs": 1,
-     "hours": 11.39
+     "hours": 10.49
     },
     {
      "rb": 9,
      "boss": 160,
      "runs": 1,
-     "hours": 11.43
+     "hours": 10.53
     },
     {
      "rb": 9,
      "boss": 170,
      "runs": 1,
-     "hours": 11.47
+     "hours": 10.56
     },
     {
      "rb": 9,
      "boss": 180,
      "runs": 1,
-     "hours": 11.5
+     "hours": 10.6
     },
     {
      "rb": 9,
      "boss": 190,
      "runs": 1,
-     "hours": 11.55
+     "hours": 10.69
     },
     {
      "rb": 10,
      "boss": 150,
-     "runs": 2,
-     "hours": 11.83
+     "runs": 1,
+     "hours": 11.11
     },
     {
      "rb": 10,
      "boss": 160,
      "runs": 1,
-     "hours": 11.86
+     "hours": 11.14
     },
     {
      "rb": 10,
      "boss": 170,
      "runs": 1,
-     "hours": 11.9
+     "hours": 11.18
     },
     {
      "rb": 10,
      "boss": 180,
      "runs": 1,
-     "hours": 11.93
+     "hours": 11.22
     },
     {
      "rb": 10,
      "boss": 190,
      "runs": 1,
-     "hours": 11.98
+     "hours": 11.26
     },
     {
      "rb": 10,
      "boss": 200,
      "runs": 1,
-     "hours": 12.08
+     "hours": 11.36
     }
    ],
    "log": [
@@ -13738,12 +11170,12 @@
      "run": 65,
      "rb": 1,
      "start": 1,
-     "end": 110,
-     "reason": "gate",
-     "minutes": 8.6,
-     "nodes": 19,
-     "total_h": 7.258,
-     "cards": 10,
+     "end": 117,
+     "reason": "exhausted",
+     "minutes": 14.4,
+     "nodes": 20,
+     "total_h": 7.355,
+     "cards": 11,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 26.5,
@@ -13759,7 +11191,7 @@
      "reason": "exhausted",
      "minutes": 0.3,
      "nodes": 14,
-     "total_h": 7.275,
+     "total_h": 7.371,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -13775,8 +11207,8 @@
      "end": 13,
      "reason": "exhausted",
      "minutes": 3.1,
-     "nodes": 28,
-     "total_h": 7.337,
+     "nodes": 29,
+     "total_h": 7.434,
      "cards": 1,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -13789,11 +11221,11 @@
      "run": 68,
      "rb": 2,
      "start": 1,
-     "end": 27,
+     "end": 29,
      "reason": "exhausted",
-     "minutes": 5.4,
-     "nodes": 31,
-     "total_h": 7.437,
+     "minutes": 5.9,
+     "nodes": 32,
+     "total_h": 7.543,
      "cards": 2,
      "record_boss": 10,
      "blitz_floors": 4,
@@ -13806,11 +11238,11 @@
      "run": 69,
      "rb": 2,
      "start": 1,
-     "end": 36,
+     "end": 38,
      "reason": "exhausted",
-     "minutes": 5.3,
-     "nodes": 26,
-     "total_h": 7.536,
+     "minutes": 5.9,
+     "nodes": 27,
+     "total_h": 7.653,
      "cards": 3,
      "record_boss": 20,
      "blitz_floors": 14,
@@ -13823,11 +11255,11 @@
      "run": 70,
      "rb": 2,
      "start": 1,
-     "end": 44,
+     "end": 48,
      "reason": "exhausted",
-     "minutes": 6.9,
-     "nodes": 28,
-     "total_h": 7.661,
+     "minutes": 7.4,
+     "nodes": 35,
+     "total_h": 7.787,
      "cards": 4,
      "record_boss": 30,
      "blitz_floors": 24,
@@ -13840,28 +11272,28 @@
      "run": 71,
      "rb": 2,
      "start": 1,
-     "end": 55,
+     "end": 56,
      "reason": "exhausted",
-     "minutes": 5.7,
-     "nodes": 49,
-     "total_h": 7.768,
+     "minutes": 6.6,
+     "nodes": 42,
+     "total_h": 7.908,
      "cards": 5,
      "record_boss": 40,
      "blitz_floors": 37,
-     "blitz_s": 13.5,
-     "blitz_off": true,
+     "blitz_s": 12.6,
+     "blitz_off": false,
      "bosses_passed": 4,
-     "reclimb_s": 60.3
+     "reclimb_s": 56.0
     },
     {
      "run": 72,
      "rb": 2,
      "start": 1,
-     "end": 66,
+     "end": 67,
      "reason": "exhausted",
-     "minutes": 4.5,
-     "nodes": 27,
-     "total_h": 7.854,
+     "minutes": 4.9,
+     "nodes": 26,
+     "total_h": 8.001,
      "cards": 6,
      "record_boss": 50,
      "blitz_floors": 47,
@@ -13876,26 +11308,26 @@
      "start": 1,
      "end": 83,
      "reason": "exhausted",
-     "minutes": 7.1,
-     "nodes": 54,
-     "total_h": 7.983,
+     "minutes": 6.9,
+     "nodes": 52,
+     "total_h": 8.127,
      "cards": 8,
      "record_boss": 60,
      "blitz_floors": 57,
-     "blitz_s": 15.4,
+     "blitz_s": 13.2,
      "blitz_off": false,
      "bosses_passed": 6,
-     "reclimb_s": 52.9
+     "reclimb_s": 50.7
     },
     {
      "run": 74,
      "rb": 2,
      "start": 1,
-     "end": 98,
+     "end": 96,
      "reason": "exhausted",
-     "minutes": 4.7,
-     "nodes": 34,
-     "total_h": 8.073,
+     "minutes": 4.8,
+     "nodes": 33,
+     "total_h": 8.218,
      "cards": 9,
      "record_boss": 80,
      "blitz_floors": 78,
@@ -13908,12 +11340,12 @@
      "run": 75,
      "rb": 2,
      "start": 1,
-     "end": 120,
-     "reason": "gate",
-     "minutes": 7.4,
-     "nodes": 10,
-     "total_h": 8.206,
-     "cards": 11,
+     "end": 148,
+     "reason": "exhausted",
+     "minutes": 24.1,
+     "nodes": 23,
+     "total_h": 8.631,
+     "cards": 14,
      "record_boss": 90,
      "blitz_floors": 88,
      "blitz_s": 16.6,
@@ -13923,13 +11355,13 @@
     },
     {
      "run": 76,
-     "rb": 3,
+     "rb": 5,
      "start": 1,
      "end": 1,
      "reason": "exhausted",
      "minutes": 0.3,
-     "nodes": 20,
-     "total_h": 8.223,
+     "nodes": 35,
+     "total_h": 8.648,
      "cards": 0,
      "record_boss": 0,
      "blitz_floors": 0,
@@ -13940,14 +11372,14 @@
     },
     {
      "run": 77,
-     "rb": 3,
+     "rb": 5,
      "start": 1,
-     "end": 14,
+     "end": 26,
      "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 34,
-     "total_h": 8.288,
-     "cards": 1,
+     "minutes": 6.2,
+     "nodes": 75,
+     "total_h": 8.763,
+     "cards": 2,
      "record_boss": 0,
      "blitz_floors": 0,
      "blitz_s": 0,
@@ -13957,150 +11389,48 @@
     },
     {
      "run": 78,
-     "rb": 3,
-     "start": 1,
-     "end": 35,
-     "reason": "exhausted",
-     "minutes": 7.2,
-     "nodes": 48,
-     "total_h": 8.419,
-     "cards": 3,
-     "record_boss": 10,
-     "blitz_floors": 4,
-     "blitz_s": 8.5,
-     "blitz_off": true,
-     "bosses_passed": 1,
-     "reclimb_s": 54.2
-    },
-    {
-     "run": 79,
-     "rb": 3,
-     "start": 1,
-     "end": 48,
-     "reason": "exhausted",
-     "minutes": 7.4,
-     "nodes": 64,
-     "total_h": 8.553,
-     "cards": 4,
-     "record_boss": 30,
-     "blitz_floors": 24,
-     "blitz_s": 11.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": 104.2
-    },
-    {
-     "run": 80,
-     "rb": 3,
-     "start": 1,
-     "end": 66,
-     "reason": "exhausted",
-     "minutes": 6.4,
-     "nodes": 47,
-     "total_h": 8.672,
-     "cards": 6,
-     "record_boss": 40,
-     "blitz_floors": 37,
-     "blitz_s": 12.4,
-     "blitz_off": false,
-     "bosses_passed": 4,
-     "reclimb_s": 49.2
-    },
-    {
-     "run": 81,
-     "rb": 3,
-     "start": 1,
-     "end": 85,
-     "reason": "exhausted",
-     "minutes": 6.6,
-     "nodes": 60,
-     "total_h": 8.793,
-     "cards": 8,
-     "record_boss": 60,
-     "blitz_floors": 57,
-     "blitz_s": 11.9,
-     "blitz_off": false,
-     "bosses_passed": 6,
-     "reclimb_s": 49.4
-    },
-    {
-     "run": 82,
-     "rb": 3,
-     "start": 1,
-     "end": 130,
-     "reason": "gate",
-     "minutes": 17.9,
-     "nodes": 36,
-     "total_h": 9.103,
-     "cards": 12,
-     "record_boss": 80,
-     "blitz_floors": 78,
-     "blitz_s": 15.1,
-     "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 48.0
-    },
-    {
-     "run": 83,
-     "rb": 4,
-     "start": 1,
-     "end": 28,
-     "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 101,
-     "total_h": 9.139,
-     "cards": 0,
-     "record_boss": 80,
-     "blitz_floors": 28,
-     "blitz_s": 73.1,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 84,
-     "rb": 4,
+     "rb": 5,
      "start": 1,
      "end": 54,
      "reason": "exhausted",
-     "minutes": 3.4,
-     "nodes": 94,
-     "total_h": 9.207,
-     "cards": 3,
-     "record_boss": 80,
-     "blitz_floors": 54,
-     "blitz_s": 115.9,
+     "minutes": 11.9,
+     "nodes": 96,
+     "total_h": 8.972,
+     "cards": 5,
+     "record_boss": 20,
+     "blitz_floors": 16,
+     "blitz_s": 10.3,
      "blitz_off": true,
-     "bosses_passed": 5,
-     "reclimb_s": null
+     "bosses_passed": 2,
+     "reclimb_s": 70.4
     },
     {
-     "run": 85,
-     "rb": 4,
+     "run": 79,
+     "rb": 5,
      "start": 1,
-     "end": 82,
+     "end": 84,
      "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 81,
-     "total_h": 9.253,
+     "minutes": 8.2,
+     "nodes": 89,
+     "total_h": 9.12,
      "cards": 8,
-     "record_boss": 80,
-     "blitz_floors": 77,
-     "blitz_s": 39.6,
+     "record_boss": 50,
+     "blitz_floors": 48,
+     "blitz_s": 10.6,
      "blitz_off": false,
-     "bosses_passed": 8,
-     "reclimb_s": 93.6
+     "bosses_passed": 5,
+     "reclimb_s": 37.5
     },
     {
-     "run": 86,
-     "rb": 4,
+     "run": 80,
+     "rb": 5,
      "start": 1,
-     "end": 140,
-     "reason": "gate",
-     "minutes": 14.9,
-     "nodes": 39,
-     "total_h": 9.513,
-     "cards": 13,
+     "end": 168,
+     "reason": "exhausted",
+     "minutes": 28.9,
+     "nodes": 23,
+     "total_h": 9.613,
+     "cards": 16,
      "record_boss": 80,
      "blitz_floors": 78,
      "blitz_s": 15.1,
@@ -14109,168 +11439,49 @@
      "reclimb_s": 48.0
     },
     {
-     "run": 87,
-     "rb": 5,
-     "start": 1,
-     "end": 30,
-     "reason": "exhausted",
-     "minutes": 1.4,
-     "nodes": 118,
-     "total_h": 9.548,
-     "cards": 0,
-     "record_boss": 90,
-     "blitz_floors": 30,
-     "blitz_s": 68.8,
-     "blitz_off": true,
-     "bosses_passed": 2,
-     "reclimb_s": null
-    },
-    {
-     "run": 88,
-     "rb": 5,
-     "start": 1,
-     "end": 71,
-     "reason": "exhausted",
-     "minutes": 2.4,
-     "nodes": 135,
-     "total_h": 9.6,
-     "cards": 7,
-     "record_boss": 90,
-     "blitz_floors": 71,
-     "blitz_s": 94.2,
-     "blitz_off": true,
-     "bosses_passed": 7,
-     "reclimb_s": null
-    },
-    {
-     "run": 89,
-     "rb": 5,
-     "start": 1,
-     "end": 97,
-     "reason": "exhausted",
-     "minutes": 2.2,
-     "nodes": 46,
-     "total_h": 9.647,
-     "cards": 9,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 90,
-     "rb": 5,
-     "start": 1,
-     "end": 150,
-     "reason": "gate",
-     "minutes": 13.9,
-     "nodes": 19,
-     "total_h": 9.891,
-     "cards": 14,
-     "record_boss": 90,
-     "blitz_floors": 88,
-     "blitz_s": 16.6,
-     "blitz_off": false,
-     "bosses_passed": 9,
-     "reclimb_s": 51.5
-    },
-    {
-     "run": 91,
-     "rb": 6,
-     "start": 1,
-     "end": 32,
-     "reason": "exhausted",
-     "minutes": 1.5,
-     "nodes": 151,
-     "total_h": 9.928,
-     "cards": 3,
-     "record_boss": 100,
-     "blitz_floors": 32,
-     "blitz_s": 64.5,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 92,
-     "rb": 6,
-     "start": 1,
-     "end": 82,
-     "reason": "exhausted",
-     "minutes": 3.3,
-     "nodes": 145,
-     "total_h": 9.994,
-     "cards": 8,
-     "record_boss": 100,
-     "blitz_floors": 82,
-     "blitz_s": 118.7,
-     "blitz_off": true,
-     "bosses_passed": 8,
-     "reclimb_s": null
-    },
-    {
-     "run": 93,
-     "rb": 6,
-     "start": 1,
-     "end": 160,
-     "reason": "gate",
-     "minutes": 14.5,
-     "nodes": 22,
-     "total_h": 10.246,
-     "cards": 15,
-     "record_boss": 100,
-     "blitz_floors": 98,
-     "blitz_s": 18.1,
-     "blitz_off": false,
-     "bosses_passed": 10,
-     "reclimb_s": 55.0
-    },
-    {
-     "run": 94,
+     "run": 81,
      "rb": 7,
      "start": 1,
-     "end": 36,
+     "end": 35,
      "reason": "exhausted",
-     "minutes": 1.8,
-     "nodes": 185,
-     "total_h": 10.288,
+     "minutes": 1.7,
+     "nodes": 183,
+     "total_h": 9.653,
      "cards": 3,
      "record_boss": 110,
-     "blitz_floors": 36,
-     "blitz_s": 77.2,
+     "blitz_floors": 35,
+     "blitz_s": 72.4,
      "blitz_off": true,
      "bosses_passed": 3,
      "reclimb_s": null
     },
     {
-     "run": 95,
+     "run": 82,
      "rb": 7,
      "start": 1,
      "end": 93,
      "reason": "exhausted",
-     "minutes": 7.4,
-     "nodes": 116,
-     "total_h": 10.422,
+     "minutes": 4.7,
+     "nodes": 118,
+     "total_h": 9.743,
      "cards": 9,
      "record_boss": 110,
      "blitz_floors": 93,
-     "blitz_s": 160.8,
+     "blitz_s": 137.9,
      "blitz_off": true,
      "bosses_passed": 9,
      "reclimb_s": null
     },
     {
-     "run": 96,
+     "run": 83,
      "rb": 7,
      "start": 1,
-     "end": 170,
-     "reason": "gate",
-     "minutes": 14.0,
+     "end": 189,
+     "reason": "exhausted",
+     "minutes": 24.4,
      "nodes": 17,
-     "total_h": 10.666,
-     "cards": 16,
+     "total_h": 10.161,
+     "cards": 18,
      "record_boss": 110,
      "blitz_floors": 108,
      "blitz_s": 19.6,
@@ -14279,100 +11490,49 @@
      "reclimb_s": 58.5
     },
     {
-     "run": 97,
-     "rb": 8,
-     "start": 1,
-     "end": 39,
-     "reason": "exhausted",
-     "minutes": 2.1,
-     "nodes": 202,
-     "total_h": 10.712,
-     "cards": 3,
-     "record_boss": 120,
-     "blitz_floors": 39,
-     "blitz_s": 85.6,
-     "blitz_off": true,
-     "bosses_passed": 3,
-     "reclimb_s": null
-    },
-    {
-     "run": 98,
-     "rb": 8,
-     "start": 1,
-     "end": 106,
-     "reason": "exhausted",
-     "minutes": 5.9,
-     "nodes": 109,
-     "total_h": 10.822,
-     "cards": 10,
-     "record_boss": 120,
-     "blitz_floors": 106,
-     "blitz_s": 170.4,
-     "blitz_off": true,
-     "bosses_passed": 10,
-     "reclimb_s": null
-    },
-    {
-     "run": 99,
-     "rb": 8,
-     "start": 1,
-     "end": 180,
-     "reason": "gate",
-     "minutes": 14.1,
-     "nodes": 7,
-     "total_h": 11.064,
-     "cards": 17,
-     "record_boss": 120,
-     "blitz_floors": 118,
-     "blitz_s": 21.1,
-     "blitz_off": false,
-     "bosses_passed": 12,
-     "reclimb_s": 62.0
-    },
-    {
-     "run": 100,
+     "run": 84,
      "rb": 9,
      "start": 1,
      "end": 43,
      "reason": "exhausted",
      "minutes": 2.2,
      "nodes": 223,
-     "total_h": 11.112,
+     "total_h": 10.209,
      "cards": 3,
      "record_boss": 130,
      "blitz_floors": 43,
-     "blitz_s": 91.1,
+     "blitz_s": 91.9,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 101,
+     "run": 85,
      "rb": 9,
      "start": 1,
      "end": 114,
      "reason": "exhausted",
-     "minutes": 10.8,
+     "minutes": 10.9,
      "nodes": 95,
-     "total_h": 11.303,
+     "total_h": 10.402,
      "cards": 11,
      "record_boss": 130,
      "blitz_floors": 114,
-     "blitz_s": 176.6,
+     "blitz_s": 183.0,
      "blitz_off": true,
      "bosses_passed": 11,
      "reclimb_s": null
     },
     {
-     "run": 102,
+     "run": 86,
      "rb": 9,
      "start": 1,
-     "end": 190,
-     "reason": "gate",
-     "minutes": 14.7,
+     "end": 196,
+     "reason": "exhausted",
+     "minutes": 24.1,
      "nodes": 0,
-     "total_h": 11.55,
-     "cards": 21,
+     "total_h": 10.806,
+     "cards": 20,
      "record_boss": 130,
      "blitz_floors": 128,
      "blitz_s": 22.6,
@@ -14381,49 +11541,49 @@
      "reclimb_s": 65.5
     },
     {
-     "run": 103,
+     "run": 87,
      "rb": 10,
      "start": 1,
-     "end": 46,
+     "end": 44,
      "reason": "exhausted",
-     "minutes": 2.9,
-     "nodes": 257,
-     "total_h": 11.609,
+     "minutes": 2.7,
+     "nodes": 247,
+     "total_h": 10.862,
      "cards": 3,
      "record_boss": 140,
-     "blitz_floors": 46,
-     "blitz_s": 105.5,
+     "blitz_floors": 44,
+     "blitz_s": 96.5,
      "blitz_off": true,
      "bosses_passed": 4,
      "reclimb_s": null
     },
     {
-     "run": 104,
+     "run": 88,
      "rb": 10,
      "start": 1,
-     "end": 142,
+     "end": 134,
      "reason": "exhausted",
-     "minutes": 9.1,
-     "nodes": 61,
-     "total_h": 11.772,
-     "cards": 14,
+     "minutes": 10.8,
+     "nodes": 71,
+     "total_h": 11.053,
+     "cards": 13,
      "record_boss": 140,
-     "blitz_floors": 138,
-     "blitz_s": 150.8,
+     "blitz_floors": 134,
+     "blitz_s": 177.2,
      "blitz_off": true,
-     "bosses_passed": 14,
-     "reclimb_s": 446.7
+     "bosses_passed": 13,
+     "reclimb_s": null
     },
     {
-     "run": 105,
+     "run": 89,
      "rb": 10,
      "start": 1,
      "end": 200,
      "reason": "crown",
-     "minutes": 18.5,
+     "minutes": 18.2,
      "nodes": 0,
-     "total_h": 12.082,
-     "cards": 21,
+     "total_h": 11.359,
+     "cards": 25,
      "record_boss": 140,
      "blitz_floors": 138,
      "blitz_s": 24.1,
@@ -14868,45 +12028,45 @@
  "climb": [
   {
    "band": "F1\u2013F50",
-   "runs": 253,
-   "reclimb_min_median": 2.6,
+   "runs": 243,
+   "reclimb_min_median": 2.7,
    "reclimb_min_max": 6.7,
    "blitz_floors_median": 24,
-   "blitz_s_per_floor": 2.56,
-   "guard_pct": 81.4,
+   "blitz_s_per_floor": 2.61,
+   "guard_pct": 81.1,
    "passed_median": 3,
    "reached_pct": 100.0
   },
   {
    "band": "F51\u2013F100",
-   "runs": 205,
-   "reclimb_min_median": 1.4,
+   "runs": 138,
+   "reclimb_min_median": 1.7,
    "reclimb_min_max": 5.1,
-   "blitz_floors_median": 71,
-   "blitz_s_per_floor": 0.86,
-   "guard_pct": 36.1,
-   "passed_median": 7,
-   "reached_pct": 82.4
+   "blitz_floors_median": 67.0,
+   "blitz_s_per_floor": 0.88,
+   "guard_pct": 29.0,
+   "passed_median": 7.0,
+   "reached_pct": 98.6
   },
   {
    "band": "F101\u2013F150",
-   "runs": 74,
-   "reclimb_min_median": 1.0,
-   "reclimb_min_max": 7.4,
-   "blitz_floors_median": 108.0,
-   "blitz_s_per_floor": 0.99,
-   "guard_pct": 64.9,
-   "passed_median": 11.0,
-   "reached_pct": 36.5
+   "runs": 41,
+   "reclimb_min_median": 1.1,
+   "reclimb_min_max": 5.6,
+   "blitz_floors_median": 108,
+   "blitz_s_per_floor": 0.95,
+   "guard_pct": 63.4,
+   "passed_median": 11,
+   "reached_pct": 39.0
   },
   {
    "band": "F151\u2013F200",
    "runs": 2,
-   "reclimb_min_median": 1.7,
-   "reclimb_min_max": 1.8,
+   "reclimb_min_median": 2.4,
+   "reclimb_min_max": 3.1,
    "blitz_floors_median": 188.0,
-   "blitz_s_per_floor": 0.24,
-   "guard_pct": 0.0,
+   "blitz_s_per_floor": 0.36,
+   "guard_pct": 50.0,
    "passed_median": 19.0,
    "reached_pct": 100.0
   }
@@ -14918,9 +12078,9 @@
    "boss10_min": 19.18,
    "act1_h": 5.55,
    "act1_runs": 47.67,
-   "crown_h": 12.0,
+   "crown_h": 10.52,
    "crown_n": 3,
-   "runs": 104.67,
+   "runs": 84.67,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 3,
@@ -14929,8 +12089,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 6.52,
-   "run_min_max": 19.5
+   "run_min_median": 6.7,
+   "run_min_max": 28.8
   },
   {
    "policy": "cheapest",
@@ -14938,9 +12098,9 @@
    "boss10_min": 18.57,
    "act1_h": 5.43,
    "act1_runs": 51.67,
-   "crown_h": 11.88,
+   "crown_h": 10.06,
    "crown_n": 3,
-   "runs": 112.33,
+   "runs": 88.33,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 5,
@@ -14949,8 +12109,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 5.68,
-   "run_min_max": 22.9
+   "run_min_median": 5.95,
+   "run_min_max": 27.6
   },
   {
    "policy": "random",
@@ -14958,9 +12118,9 @@
    "boss10_min": 19.63,
    "act1_h": 5.94,
    "act1_runs": 58.67,
-   "crown_h": 13.43,
+   "crown_h": 11.13,
    "crown_n": 3,
-   "runs": 137,
+   "runs": 104,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 5,
@@ -14969,8 +12129,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 5.19,
-   "run_min_max": 22.3
+   "run_min_median": 5.54,
+   "run_min_max": 32.4
   },
   {
    "policy": "priciest",
@@ -14978,9 +12138,9 @@
    "boss10_min": 19.99,
    "act1_h": 9.19,
    "act1_runs": 72.67,
-   "crown_h": 23.69,
+   "crown_h": 18.33,
    "crown_n": 3,
-   "runs": 216.67,
+   "runs": 152.67,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 9,
@@ -14989,8 +12149,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 6.1,
-   "run_min_max": 21.7
+   "run_min_median": 6.72,
+   "run_min_max": 35.4
   },
   {
    "policy": "attack_first",
@@ -14998,9 +12158,9 @@
    "boss10_min": 21.3,
    "act1_h": 6.02,
    "act1_runs": 71,
-   "crown_h": 13.05,
+   "crown_h": 10.78,
    "crown_n": 3,
-   "runs": 152,
+   "runs": 118,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 4,
@@ -15009,8 +12169,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 4.22,
-   "run_min_max": 19.2
+   "run_min_median": 4.43,
+   "run_min_max": 27.3
   },
   {
    "policy": "health_first",
@@ -15018,9 +12178,9 @@
    "boss10_min": 24.9,
    "act1_h": 7.88,
    "act1_runs": 74.67,
-   "crown_h": 15.2,
+   "crown_h": 12.76,
    "crown_n": 3,
-   "runs": 149.67,
+   "runs": 117.67,
    "end_rb": 10,
    "end_floor": 200,
    "stuck_runs": 7,
@@ -15029,8 +12189,8 @@
    "stuck_rb": 0,
    "zero_node_pct": 0.0,
    "idle_n": 0,
-   "run_min_median": 5.37,
-   "run_min_max": 17.8
+   "run_min_median": 5.75,
+   "run_min_max": 32.0
   },
   {
    "policy": "no_stamina",
@@ -15060,17 +12220,17 @@
    "act1_runs": 63.33,
    "crown_h": null,
    "crown_n": 0,
-   "runs": 222.33,
+   "runs": 220.67,
    "end_rb": 3,
    "end_floor": 130,
-   "stuck_runs": 99,
-   "stuck_h": 21.3,
+   "stuck_runs": 80,
+   "stuck_h": 16.6,
    "stuck_floor": 129,
    "stuck_rb": 3,
-   "zero_node_pct": 46.96,
+   "zero_node_pct": 47.2,
    "idle_n": 0,
-   "run_min_median": 11.45,
-   "run_min_max": 17.9
+   "run_min_median": 11.57,
+   "run_min_max": 19.8
   }
  ],
  "targets": {
@@ -15105,6 +12265,7 @@
   ],
   "idle_seconds_max": 120.0,
   "run_minutes_max": 30.0,
+  "run_minutes_max_act2": 36.0,
   "reclimb_minutes": [
    0.0,
    5.0

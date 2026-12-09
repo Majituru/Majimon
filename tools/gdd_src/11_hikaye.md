@@ -34,7 +34,7 @@ Ailesini ve köyünü korumaya kararlı olan ana karakter, en sadık dostu **Lun
 |---|---|---|---|
 | Prolog (ilk run'dan önce) | Karanlık bildiri gelir. Ana karakter Hearthwood meydanında uyanır; LunaMon yanındadır. Canavarlar meydana akar ve ilk run başlar; LunaMon run boyunca ana karakterin yanında kalır. | Realm Collapse | Yeni profilde ilk Revive (§6.2) |
 | F100 | Act 1 finali; ardından Rebirth ekranı ilk kez açılır, kilitli Fusion sekmesinin kilidi kırılır. | Hearthwood Stands | F100 Boss'u, R0 |
-| Her Rebirth | Kısa "şehir kapısı" paneli (Ironwall Bastion → … → Riftwatch Outpost). | (şehir adı) | Kapı Boss'u + Rebirth |
+| Her Rebirth | Kısa "şehir kapısı" paneli (Ironwall Bastion → … → Riftwatch Outpost). | (şehir adı) | Rebirth (birden çok basamak atlandıysa varılan şehrin paneli) |
 | F191 | Aurelia Capital sürprizi (barışçıl başkent). | Aurelia Capital | F191'e ilk giriş |
 | F200 | Grand Chancellor ifşası; Relic düşer → Crown of Eternity. | The Grand Chancellor | F200 Boss'u |
 | F201 | Bölgeler Eternal paletle döner. | Endless Realm | İlk Endless run'ı |

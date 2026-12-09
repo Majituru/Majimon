@@ -3,6 +3,8 @@ extends Node
 
 ## An enemy died; coins already include all multipliers.
 signal enemy_killed(role: StringName, coins: float, is_boss: bool)
+## A dead enemy left the field at a world position (display: its death clip plays there).
+signal enemy_fell(pos: Vector2, role: StringName, is_boss: bool)
 ## Every enemy of a wave is dead.
 signal wave_cleared(floor_num: int, wave: int)
 ## The last wave (and boss, if any) of a floor is done.
@@ -17,8 +19,10 @@ signal card_offered(card_ids: Array, rerolls_left: int)
 signal currency_changed(currency: StringName, value: float)
 ## The run state machine entered a new state.
 signal run_state_changed(state: int)
-## The run ended; reason is death, retreat, gate, crown or f999.
+## The run ended; reason is death, exhausted, retreat, cap, gate, crown or f999.
 signal run_ended(reason: StringName, floor_num: int)
+## An Act 2 Rebirth step boss fell: a Rebirth right was banked and the run goes on (rights = waiting now).
+signal rebirth_right_earned(rights: int)
 ## A rebirth finished.
 signal rebirth_done(rebirths: int)
 ## A card right was earned (every card_every_floors floors).
@@ -31,6 +35,10 @@ signal stamina_changed(stamina: float, max_stamina: float)
 signal nodes_changed()
 ## A mouse strike landed (world position, radius) for the strike ring effect.
 signal mouse_struck(pos: Vector2, radius: float)
+## A Mouse spell left the hero's hand toward a world point (the hero's cast clip).
+signal mouse_cast(target: Vector2)
+## A fresh run waits `seconds` before its first wave while the hero's intro clip plays (kind: revive or get_up).
+signal run_intro(kind: StringName, seconds: float)
 ## Damage was dealt to an enemy (world position) for floating numbers.
 signal damage_dealt(pos: Vector2, amount: float, crit: bool)
 ## The Blitz guard fired on a floor: leftovers come as normal waves.

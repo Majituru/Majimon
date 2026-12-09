@@ -428,21 +428,35 @@ func mutate_tier() -> int:
 	return 1 if has_rb("rb_mutate_abundance_1") else 0
 
 
-## The gate boss of this cycle is down and Rebirth waits (Later keeps it on the Node screen; GDD 7.1).
-## F200 is the Crown, not a gate.
+## Rebirth rights waiting in this cycle (GDD 7.1): one per Rebirth step boss killed (F100, F110 ... F190).
+func rebirth_rights() -> int:
+	return 0 if crown else Formulas.rebirth_rights(rebirths, record_boss())
+
+
+## A Rebirth right waits (the Rebirth button stays on the Node screen until it is used; GDD 7.1).
 func rebirth_ready() -> bool:
-	var gate := Formulas.gate_floor(rebirths)
-	return not crown and gate < int(GameData.P["act2_last_floor"]) and boss_killed_cycle.has(gate)
+	return rebirth_rights() > 0
 
 
-## Rebirth (GDD 7.2, sim.do_rebirth): count and RC up; the Normal tree (Root kept; Merge Mastery with Keep Merge),
+## Applies Rebirth steps without any reset: the count and the Rebirth Coin of each step (the Crown uses it for rights
+## that still wait when F200 falls).
+func grant_rebirth_steps(steps: int) -> void:
+	if steps <= 0:
+		return
+	var rc := steps * int(GameData.P["rebirth_rc_per_rebirth"])
+	rebirths += steps
+	rebirthcoin += rc
+	rc_earned += rc
+	EventBus.currency_changed.emit(&"rebirthcoin", float(rebirthcoin))
+
+
+## Rebirth (GDD 7.2, sim.do_rebirth): every waiting right is used at once (count and RC up by that many steps, at
+## least one); the Normal tree (Root kept; Merge Mastery with Keep Merge),
 ## NodeCoin, MutateCoin (Mutate Abundance II: a start amount) and this cycle's bosses reset. Remembered Path counts the
 ## bosses up to remembered_path_floor as killed and pays their MutateCoin at once.
 func do_rebirth() -> void:
 	var P := GameData.P
-	rebirths += 1
-	rebirthcoin += int(P["rebirth_rc_per_rebirth"])
-	rc_earned += int(P["rebirth_rc_per_rebirth"])
+	grant_rebirth_steps(maxi(1, rebirth_rights()))
 	var keep_merge := node_level("merge_mastery") if has_rb("rb_keep_merge") else 0
 	var kept := {}
 	for id: String in nodes:

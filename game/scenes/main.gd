@@ -14,6 +14,8 @@ func _ready() -> void:
 	theme = UiTheme.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	EventBus.run_ended.connect(_on_run_ended)
+	_apply_cursor()
+	get_window().size_changed.connect(_apply_cursor)
 	add_child(load("res://scenes/ui/achievement_toast.gd").new())   # achievement toasts over every screen
 	var args := OS.get_cmdline_user_args()
 	for a: String in args:
@@ -58,6 +60,10 @@ func _ready() -> void:
 		Profile.automation["fusion_reserve"] = 0.2
 		Profile.boss_killed_cycle.assign(range(10, 51, 10))
 		show_menu()
+	for a: String in args:
+		if a.begins_with("--dev-rights="):   # developer: N Rebirth rights wait (Act 2 step bosses of this cycle are down)
+			var top := Formulas.gate_floor(Profile.rebirths) + int(GameData.P["boss_every"]) * (int(a.get_slice("=", 1)) - 1)
+			Profile.boss_killed_cycle.assign(range(10, top + 1, 10))
 	if args.has("--dev-gate"):  # developer: the F100 gate boss is down (Rebirth waits)
 		Profile.runs = 30
 		Profile.prologue_done = true
@@ -108,6 +114,20 @@ func _ready() -> void:
 		for id: String in ["unlock_fire", "unlock_water", "novaji_evolve", "evolve_fire", "fire_passive", "water_passive", "auto_upgrade"]:
 			Profile.nodes[id] = 1
 		Profile.focus["fire"] = false  # show both volley modes
+	for a: String in args:
+		if a.begins_with("--dev-click="):   # developer: a left click at window position x,y after t s (input mapping check)
+			_dev_click(a.get_slice("=", 1))
+		if a.begins_with("--dev-cursor="):   # developer: fixed cursor at world position x,y (cursor feedback screenshots)
+			RunManager.dev_cursor = Vector2(float(a.get_slice("=", 1).get_slice(",", 0)), float(a.get_slice(",", 1)))
+		if a.begins_with("--dev-end="):   # developer: end the run as reason after t s, e.g. --dev-end=exhausted:3 (run end banner)
+			var why := StringName(a.get_slice("=", 1).get_slice(":", 0))
+			get_tree().create_timer(float(a.get_slice(":", 1))).timeout.connect(func() -> void:
+				if RunManager.run != null and RunManager.state != RunManager.State.END:
+					RunManager.call("_end", why))
+		if a.begins_with("--dev-param="):   # developer: override one parameter, e.g. --dev-param=mouse_bolt_s:0.5
+			GameData.P[a.get_slice("=", 1).get_slice(":", 0)] = float(a.get_slice(":", 1))
+		if a.begins_with("--dev-stat="):   # developer: extra stat, e.g. --dev-stat=wave_density:6 (screenshots)
+			RunManager.dev_bonus[a.get_slice("=", 1).get_slice(":", 0)] = float(a.get_slice(":", 1))
 	if OS.get_cmdline_user_args().has("--autoplay"):  # developer: start a run with auto strike
 		RunManager.force_auto_strike = not OS.get_cmdline_user_args().has("--nostrike")
 		if args.has("--skip-story"):  # developer: a fresh profile goes straight to its first run
@@ -153,6 +173,48 @@ func _ready() -> void:
 			_shot_later(a.trim_prefix("--shot="))
 
 
+## Developer: sends a left click at window position "x,y[,seconds[,double]]" and prints where it landed in the world.
+func _dev_click(arg: String) -> void:
+	await get_tree().create_timer(float(arg.get_slice(",", 2)) if arg.get_slice_count(",") > 2 else 3.0).timeout
+	var pos := Vector2(float(arg.get_slice(",", 0)), float(arg.get_slice(",", 1)))
+	var mb := InputEventMouseButton.new()
+	mb.button_index = MOUSE_BUTTON_LEFT
+	mb.pressed = true
+	mb.position = pos
+	mb.global_position = pos
+	mb.double_click = arg.get_slice_count(",") > 3   # a fourth field ("x,y,seconds,double") makes it a double click
+	Input.parse_input_event(mb)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var near := "-"
+	if RunManager.run != null:
+		for e in RunManager.combat.active():
+			near += " %s@%s" % [e["role"], str(CombatSim.pos_of(e).round())]
+	print("DEV CLICK window=%s world=%s bolts=%d enemies=%s" % [str(pos), str(RunManager.click_at.round()), RunManager.bolts.size(), near])
+
+
+## Releases the custom cursor textures before the engine shuts down.
+func _exit_tree() -> void:
+	for shape: Input.CursorShape in [Input.CURSOR_ARROW, Input.CURSOR_POINTING_HAND]:
+		Input.set_custom_mouse_cursor(null, shape)
+
+
+## Sets the game's mouse cursor (art/ui/cursor.png, made with PixelLab): drawn at a whole multiple of its pixels that
+## grows with the window, hot spot at the arrow tip (GDD 13.1).
+func _apply_cursor() -> void:
+	var tex := Visuals.texture("ui", "cursor")
+	if tex == null or DisplayServer.get_name() == "headless":
+		return
+	var k := clampi(int(get_window().size.y / 720.0 + 0.01), 1, 4)
+	var img := tex.get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	img.resize(img.get_width() * k, img.get_height() * k, Image.INTERPOLATE_NEAREST)
+	for shape: Input.CursorShape in [Input.CURSOR_ARROW, Input.CURSOR_POINTING_HAND]:
+		Input.set_custom_mouse_cursor(ImageTexture.create_from_image(img), shape, Visuals.CURSOR_TIP * k)
+
+
 ## Developer profiles: the first n Endurance Nodes at full level, so the Stamina matches the profile's Record Boss.
 func _dev_endurance(n: int) -> void:
 	for i in range(1, n + 1):
@@ -189,8 +251,10 @@ func revive() -> void:
 		_saved_run = null
 		RunManager.resume(saved)
 		return
+	var last: StringName = &"" if RunManager.run == null else RunManager.run.death_reason
 	RNG.seed_run(Profile.run_seed())
 	RunManager.start_run()
+	RunManager.begin_intro(&"get_up" if last == &"death" else &"revive")   # a short beat: the hero rises, then the first wave
 
 
 ## Switches the active profile slot: the current one is saved, the chosen one loaded.
@@ -262,9 +326,20 @@ func toggle_dev_menu() -> void:
 	add_child(m)
 
 
-## After a run ends: the gate boss opens the Rebirth screen (the first time after the Act 1 ending); the F200 boss
-## plays the finale (Crown, GDD 7.4); every other run (death, exhaustion, retreat) shows the Summary, then the Node Tree.
-func _on_run_ended(reason: StringName, _floor_num: int) -> void:
+## A run ended: the Realm shows the run end banner for a short beat (the hero's ending clip and one word; a click
+## skips it), then the next screen opens. Without a Realm on screen (or with a zero pause) it opens at once.
+func _on_run_ended(reason: StringName, floor_num: int) -> void:
+	if _screen != null and _screen.has_method("show_run_end") and float(GameData.P["run_end_pause_s"]) > 0.0:
+		var banner: Control = _screen.call("show_run_end", reason, floor_num)
+		banner.connect("finished", _after_run_end.bind(reason), CONNECT_ONE_SHOT)
+	else:
+		_after_run_end(reason)
+
+
+## After the run end banner: the gate boss opens the Rebirth screen (the first time after the Act 1 ending); the F200
+## boss plays the finale (Crown, GDD 7.4); every other run (death, exhaustion, retreat, floor limit) shows the Summary,
+## then the Node Tree.
+func _after_run_end(reason: StringName) -> void:
 	match reason:
 		&"gate":
 			if Profile.rebirths == 0:
@@ -342,11 +417,18 @@ func _set_screen(c: Control) -> void:
 		c.connect("ascension_pressed", show_ascension)
 
 
-## Developer screenshot: waits (optional "path:seconds"), saves the viewport as PNG and quits.
+## Developer screenshot: waits (optional "path:seconds"), saves the viewport as PNG and quits. "path:seconds:count:gap"
+## saves `count` pictures `gap` seconds apart as path_00.png, path_01.png, ... (animation checks).
 func _shot_later(arg: String) -> void:
 	var parts := arg.split(":")
 	var secs := 6.0 if parts.size() < 2 else float(parts[1])
 	await get_tree().create_timer(secs).timeout
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(parts[0])
+	if parts.size() >= 4:
+		for i in int(parts[2]):
+			get_viewport().get_texture().get_image().save_png("%s_%02d.png" % [parts[0].trim_suffix(".png"), i])
+			await get_tree().create_timer(float(parts[3])).timeout
+			await RenderingServer.frame_post_draw
+	else:
+		get_viewport().get_texture().get_image().save_png(parts[0])
 	get_tree().quit()

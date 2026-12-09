@@ -19,6 +19,11 @@ const HERO_COLOR := Color("#F2C94C")
 const HP_COLOR := Color("#FF5C6C")
 ## Mouse strike ring colour.
 const STRIKE_COLOR := Color(1, 0.95, 0.7)
+## Hot spot of the mouse cursor art (art/ui/cursor.png): the arrow tip, in art pixels.
+const CURSOR_TIP := Vector2(3, 2)
+## Mouse spell colours (the hero's blue-violet flame): glow / trail and bright core.
+const SPELL_COLOR := Color("#7A7BFF")
+const SPELL_CORE := Color("#EEF3FF")
 ## Chilling Field zone colour.
 const CHILL_COLOR := Color("#BFE9FF")
 ## Card mechanic rings (EventBus.card_effect kind -> [colour, default radius px]).
@@ -48,6 +53,26 @@ const SPRITE_H := {
 	"hero": 70.0, "lunamon": 30.0, "base": 44.0, "evo": 54.0, "fusion": 62.0,
 	"front": 48.0, "back": 48.0, "swarm": 34.0, "tank": 68.0, "boss": 124.0,
 }
+## Hero animation clips (res://art/hero/anim/<clip>.png: square cells in a row, made by tools/art_import.py):
+## frames per second and the frame the clip loops back to after its last one (-1 = plays once and holds).
+const HERO_ANIMS := {
+	"idle": [7.0, 0], "walk": [9.0, 0], "run": [12.0, 0], "cast": [30.0, -1], "hurt": [13.0, -1],
+	"death": [10.0, -1], "exhausted": [9.0, 5], "retreat": [11.0, -1], "victory": [10.0, 3],
+	"revive": [11.0, -1], "get_up": [11.0, -1],
+}
+## Cell side of a hero animation sheet in art px, and the height of the standing figure inside a cell (the cell
+## centre is the figure's centre, so a cell is drawn at the same point as the still sprite).
+const HERO_CELL := 256.0
+const HERO_FIGURE_H := 218.0
+## Unit animation clips (Majimon forms, LunaMon and monsters; GDD 13.2): seconds one pass of a clip takes. Sheets are
+## res://art/<kind>/anim/<id>_<clip>.png, square UNIT_CELL cells in a row (tools/art_import.py unit_anims): idle, walk
+## and run are clean loops, attack and skill play once, death plays once and ends on an empty frame.
+const UNIT_CLIP_S := {"idle": 1.2, "walk": 0.9, "run": 0.55, "attack": 0.55, "skill": 0.8, "death": 0.6}
+## Cell side of a unit sheet in art px, the gap under the figure's feet and the longest side a figure may have in a
+## cell (larger sprites were scaled down to it); the same values as tools/art_import.py CHAR_CANVAS / FOOT / FIT.
+const UNIT_CELL := 256.0
+const UNIT_FOOT := 12.0
+const UNIT_FIT := 232.0
 ## A sprite may be this much wider than its height before it is scaled by width instead.
 const SPRITE_MAX_ASPECT := 1.35
 ## World px per art px of the region layers (ground, top strip, front strip); with RENDER_SCALE it gives whole pixels.
@@ -92,26 +117,45 @@ static func slug(display_name: String) -> String:
 	return out
 
 
-static var _enemy_cache: Dictionary = {}
+static var _enemy_ids: Dictionary = {}
 
 
-## Sprite of the monster that plays a role in the region of floor F (regions.json monsters), or null.
-static func enemy_texture(F: int, role: String) -> Texture2D:
+## Art id of the monster that plays a role in the region of floor F (regions.json monsters), "" when there is none.
+static func enemy_id(F: int, role: String) -> String:
 	var key := "%d:%s" % [Formulas.region_index(F), role]
-	if not _enemy_cache.has(key):
-		var tex: Texture2D = null
+	if not _enemy_ids.has(key):
+		var id := ""
 		for m: Dictionary in GameData.region_for_floor(F)["monsters"]:
 			if str(m["role"]) == role:
-				tex = texture("enemy", slug(str(m["name"])))
-		_enemy_cache[key] = tex
-	return _enemy_cache[key]
+				id = slug(str(m["name"]))
+		_enemy_ids[key] = id
+	return _enemy_ids[key]
+
+
+## Art ids of every monster of the region of floor F.
+static func region_enemy_ids(F: int) -> Array[String]:
+	var out: Array[String] = []
+	for m: Dictionary in GameData.region_for_floor(F)["monsters"]:
+		out.append(slug(str(m["name"])))
+	return out
+
+
+## Sprite of the monster that plays a role in the region of floor F, or null.
+static func enemy_texture(F: int, role: String) -> Texture2D:
+	var id := enemy_id(F, role)
+	return null if id == "" else texture("enemy", id)
+
+
+## Art id of a base class or its Evolved form ("fire", "fire_evo").
+static func form_id(cid: String, evo: bool) -> String:
+	return cid + ("_evo" if evo else "")
 
 
 ## Sprite of an army form: base class, Evolved form or Fusion recipe ("a+b"), or null.
 static func form_texture(cid: String, evo: bool, fusion := false) -> Texture2D:
 	if fusion:
 		return texture("fusion", cid.replace("+", "_"))
-	return texture("majimon", cid + ("_evo" if evo else ""))
+	return texture("majimon", form_id(cid, evo))
 
 
 ## The three layers of a region (GDD 13.1): "ground" (tiles both ways), "top" (scenery strip) and "front" (foreground
@@ -143,17 +187,167 @@ static func draw_art(ci: CanvasItem, kind: String, id: String, p: Vector2, h: fl
 	return true
 
 
+## Size a sprite is drawn at for the height h (width capped by SPRITE_MAX_ASPECT).
+static func sprite_size(tex: Texture2D, h: float) -> Vector2:
+	var ts := tex.get_size()
+	var k := h / ts.y
+	if ts.x * k > h * SPRITE_MAX_ASPECT:
+		k = h * SPRITE_MAX_ASPECT / ts.x
+	return ts * k
+
+
 ## Draws a sprite centred at p with the given height in the caller's units (width capped by SPRITE_MAX_ASPECT);
 ## returns the drawn size.
 static func draw_sprite(ci: CanvasItem, tex: Texture2D, p: Vector2, h: float, tint := Color.WHITE) -> Vector2:
 	if ci.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:   # sprites are drawn smaller than their art
 		ci.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var ts := tex.get_size()
-	var k := h / ts.y
-	if ts.x * k > h * SPRITE_MAX_ASPECT:
-		k = h * SPRITE_MAX_ASPECT / ts.x
-	var sz := ts * k
+	var sz := sprite_size(tex, h)
 	ci.draw_texture_rect(tex, Rect2(p - sz * 0.5, sz), false, tint)
+	return sz
+
+
+## Ground shadow under every body (GDD 13.1): colour, width as a share of the body width, height as a share of the
+## shadow width, and how far the feet sink into it (share of the shadow height).
+const SHADOW_COLOR := Color(0.06, 0.04, 0.10, 0.24)
+const SHADOW_WIDTH := 0.78
+const SHADOW_FLAT := 0.30
+const SHADOW_SINK := 0.30
+const SHADOW_POINTS := 18
+
+
+## Draws a soft flat ellipse on the ground for a body whose feet are at `foot` and whose drawn width is `body_w`
+## (two layers: a wide faint one and a darker core). It ties the sprite to the ground.
+static func draw_shadow(ci: CanvasItem, foot: Vector2, body_w: float) -> void:
+	var w := body_w * SHADOW_WIDTH
+	var c := foot - Vector2(0, w * SHADOW_FLAT * SHADOW_SINK)
+	for layer in 2:
+		var rx := w * (0.5 if layer == 0 else 0.36)
+		var pts := PackedVector2Array()
+		for i in SHADOW_POINTS:
+			var a := TAU * float(i) / float(SHADOW_POINTS)
+			pts.append(c + Vector2(cos(a) * rx, sin(a) * rx * SHADOW_FLAT))
+		ci.draw_colored_polygon(pts, SHADOW_COLOR)
+
+
+## Frames in a hero animation clip (0 = no sheet, the still sprite is drawn instead).
+static func hero_frames(clip: String) -> int:
+	var tex := texture("hero/anim", clip)
+	return 0 if tex == null else int(tex.get_width() / HERO_CELL)
+
+
+## Frames per second of a hero animation clip.
+static func hero_clip_fps(clip: String) -> float:
+	return float((HERO_ANIMS.get(clip, [10.0, -1]) as Array)[0])
+
+
+## Seconds a hero animation clip takes to play once.
+static func hero_clip_length(clip: String) -> float:
+	return float(hero_frames(clip)) / hero_clip_fps(clip)
+
+
+## Frame shown `t` seconds into a clip of `n` frames: a looping clip wraps to its loop frame, the others hold the last.
+static func hero_frame(clip: String, t: float, n: int) -> int:
+	var f := int(maxf(t, 0.0) * hero_clip_fps(clip))
+	if f < n:
+		return f
+	var loop_from := int((HERO_ANIMS.get(clip, [10.0, -1]) as Array)[1])
+	if loop_from < 0 or loop_from >= n:
+		return n - 1
+	return loop_from + (f - n) % (n - loop_from)
+
+
+## Draws the hero's animation frame with the standing figure `h` world px tall, centred on p (the same point and size
+## as the still sprite). Returns false when the clip has no sheet.
+static func draw_hero(ci: CanvasItem, clip: String, t: float, p: Vector2, h: float, tint := Color.WHITE) -> bool:
+	var n := hero_frames(clip)
+	if n == 0:
+		return false
+	if ci.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+		ci.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var side := h * HERO_CELL / HERO_FIGURE_H
+	var src := Rect2(hero_frame(clip, t, n) * HERO_CELL, 0, HERO_CELL, HERO_CELL)
+	ci.draw_texture_rect_region(texture("hero/anim", clip), Rect2(p - Vector2(side, side) * 0.5, Vector2(side, side)), src, tint)
+	return true
+
+
+static var _sheets: Dictionary = {}       # unit sheet path -> Texture2D, or null when the file does not exist
+static var _sheet_wait: Dictionary = {}   # unit sheet paths being loaded in the background
+## True = unit sheets load at once instead of in the background (tests).
+static var sheets_now := false
+
+
+## Animation sheet of a unit clip, or null: the clip does not exist, or the sheet is still loading. Sheets load in the
+## background, so entering a region never stalls a frame; the still sprite is drawn until the sheet is there.
+static func unit_sheet(kind: String, id: String, clip: String) -> Texture2D:
+	var path := "res://art/%s/anim/%s_%s.png" % [kind, id, clip]
+	if _sheets.has(path):
+		return _sheets[path]
+	if not _sheet_wait.has(path):
+		if not ResourceLoader.exists(path):
+			_sheets[path] = null
+			return null
+		if sheets_now:
+			_sheets[path] = load(path)
+			return _sheets[path]
+		if ResourceLoader.load_threaded_request(path) != OK:
+			_sheets[path] = null
+			return null
+		_sheet_wait[path] = true
+		return null
+	var status := ResourceLoader.load_threaded_get_status(path)
+	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		return null
+	_sheet_wait.erase(path)
+	_sheets[path] = ResourceLoader.load_threaded_get(path) as Texture2D if status == ResourceLoader.THREAD_LOAD_LOADED else null
+	return _sheets[path]
+
+
+## Forgets the loaded unit sheets of a kind, except those of the ids to keep (the monsters of a region left behind
+## give their memory back).
+static func drop_unit_sheets(kind: String, keep: Array[String]) -> void:
+	var prefix := "res://art/%s/anim/" % kind
+	for path: String in _sheets.keys():
+		if not path.begins_with(prefix):
+			continue
+		var kept := false
+		for id in keep:
+			kept = kept or path.begins_with(prefix + id + "_")
+		if not kept:
+			_sheets.erase(path)
+
+
+## Frames in a unit clip (0 = no sheet yet: the still sprite is drawn instead).
+static func unit_frames(kind: String, id: String, clip: String) -> int:
+	var tex := unit_sheet(kind, id, clip)
+	return 0 if tex == null else int(tex.get_width() / UNIT_CELL)
+
+
+## Frame shown `t` seconds into a unit clip of `n` frames: a loop wraps, a one-shot holds its last frame.
+static func unit_frame(clip: String, t: float, n: int, loop: bool) -> int:
+	var f := int(maxf(t, 0.0) / float(UNIT_CLIP_S.get(clip, 1.0)) * n)
+	return f % n if loop else mini(f, n - 1)
+
+
+## Draws one frame of a unit clip so that the standing figure is `h` world px tall and centred on p: the same point
+## and size as the still sprite res://art/<kind>/<id>.png (width capped by SPRITE_MAX_ASPECT). Returns the figure's
+## drawn size, or Vector2.ZERO when the sheet is not there (the caller draws the still sprite).
+static func draw_unit(ci: CanvasItem, kind: String, id: String, clip: String, frame: int, p: Vector2, h: float,
+		tint := Color.WHITE) -> Vector2:
+	var sheet := unit_sheet(kind, id, clip)
+	var still := texture(kind, id)
+	if sheet == null or still == null:
+		return Vector2.ZERO
+	if ci.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+		ci.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var sz := sprite_size(still, h)
+	var ts := still.get_size()
+	var fit := minf(1.0, UNIT_FIT / maxf(ts.x, ts.y))   # the figure in the cell is the still sprite, scaled to fit
+	var k := sz.y / (ts.y * fit)                        # world px per cell px
+	var fig_h := roundf(ts.y * fit)
+	var corner := p - Vector2(UNIT_CELL * 0.5, UNIT_CELL - UNIT_FOOT - fig_h * 0.5) * k
+	var n := int(sheet.get_width() / UNIT_CELL)
+	var src := Rect2(clampi(frame, 0, n - 1) * UNIT_CELL, 0, UNIT_CELL, UNIT_CELL)
+	ci.draw_texture_rect_region(sheet, Rect2(corner, Vector2(UNIT_CELL, UNIT_CELL) * k), src, tint)
 	return sz
 
 

@@ -112,7 +112,7 @@ if __name__ == "__main__":
     for k in ("act1_h", "f200_h", "runs", "zero_node_pct", "run_len_min_median", "floors_per_run_median",
               "normal_boss_runs_mean", "normal_boss_runs_max", "reclimb_min_median", "first_run_s", "first_boss_min",
               "first_boss_run", "act1_runs", "exhausted_pct", "act1_run_len_min_median", "act1_normal_boss_runs_mean",
-              "run_len_min_max", "idle_max_s", "idle_over_n"):
+              "run_len_min_max", "run_len_min_max_act1", "idle_max_s", "idle_over_n"):
         vals = [s["summary"][k] for s in seeds.values() if s["summary"][k] is not None]
         agg[k] = dict(min=min(vals), max=max(vals), mean=round(statistics.mean(vals), 2))
     mile = [x for s in seeds.values() for x in s["summary"]["milestone_runs"]]

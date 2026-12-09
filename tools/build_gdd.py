@@ -157,6 +157,9 @@ X = {
     "idle_max_s": num(agg["idle_max_s"]["max"]),
     "idle_target_s": num(SIM["targets"]["idle_seconds_max"]),
     "run_max_min": num(agg["run_len_min_max"]["max"]),
+    "run_target_min": num(C.TARGETS["run_minutes_max"]),
+    "run_target_act2_min": num(C.TARGETS["run_minutes_max_act2"]),
+    "pt_run_max_min": num(max(r["run_min_max"] for r in SIM["playtest"] if r["crown_h"])),
     "endless_run_max_min": num(END["run_minutes_max"]),
     "endless_first_run_min": num(END["all_runs"][0]["minutes"]),
     "playtest_seeds": str(SIM["playtest"][0]["seeds"]),
@@ -437,10 +440,11 @@ def T_rebirth_gates():
             cyc_r.setdefault(int(k), []).append(v)
     rows = []
     for R in range(0, 11):
-        gate = "F%d" % (100 + 10 * R) if R < 10 else "F200 (Crown)"
-        rows.append([R, "F%d" % min(200, 100 + 10 * R), gate, "×" + num(P["rebirth_moncoin_mult"] ** R),
+        gate = "F%d" % (100 + 10 * R) if R < 10 else "— (F200 = Crown)"
+        top = "F%d" % (P["act1_last_floor"] if R == 0 else P["act2_last_floor"])
+        rows.append([R, top, gate, "×" + num(P["rebirth_moncoin_mult"] ** R),
                      "×" + num(P["rebirth_nodecoin_mult"] ** R), R * P["rebirth_rc_per_rebirth"]])
-    return md_table(["R", "Kat tavanı", "Kapı Boss'u", "MonCoin çarpanı", "NodeCoin çarpanı", "Toplam RC (Rebirth'ten)"], rows)
+    return md_table(["R", "Çıkılabilen son kat", "Sıradaki hakkı veren Boss", "MonCoin çarpanı", "NodeCoin çarpanı", "Toplam RC (Rebirth'ten)"], rows)
 
 
 def T_cycles():
@@ -451,15 +455,17 @@ def T_cycles():
         for k, v in s["summary"]["cycle_runs"].items():
             cyc_r.setdefault(int(k), []).append(v)
     rows = []
-    tot = 0.0
+    seeds_n = len(SIM["per_seed"])
     for R in range(0, 11):
-        h = statistics.mean(cyc_h.get(R, [0]))
-        tot += h
-        rows.append(["R%d" % R, "F%d" % (100 + 10 * R) if R < 10 else "F200 (Crown)", num(h), num(tot),
-                     num(statistics.mean(cyc_r.get(R, [0])))])
-    return md_table(["Döngü", "Hedef Boss", "Döngü süresi (sa, ort.)", "Kümülatif (sa)", "Döngüdeki run (ort.)"], rows) + \
-        "\n\nEski rekora dönüş hızlanır: R0 ≈ %s sa sürerken R4–R7 döngüleri ≈ 1 sa sürer. Pecorella'nın prestige ölçütü " \
-        "(prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir." % num(statistics.mean(cyc_h.get(0, [0])))
+        if R not in cyc_h:
+            rows.append(["R%d" % R, "0 / %d" % seeds_n, "—", "—"])
+            continue
+        rows.append(["R%d" % R, "%d / %d" % (len(cyc_h[R]), seeds_n), num(statistics.mean(cyc_h[R])), num(statistics.mean(cyc_r[R]))])
+    return md_table(["Döngü", "Bu döngüyü oynayan tohum", "Döngü süresi (sa, ort.)", "Döngüdeki run (ort.)"], rows) + \
+        "\n\nAct 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların " \
+        "hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri " \
+        "oynar. R0 ≈ %s sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski " \
+        "rekora dönüş süresi) bu tabloyla izlenir." % num(statistics.mean(cyc_h.get(0, [0])))
 
 
 def T_rebirth_nodes():
@@ -536,9 +542,10 @@ def T_sim_summary():
          ok(agg["reclimb_min_median"]["max"] <= t["reclimb_minutes"][1])],
         ["Run içinde en uzun alımsız süre", "≤ %s sn" % num(t["idle_seconds_max"]), mm("idle_max_s") + " sn",
          ok(agg["idle_max_s"]["max"] <= t["idle_seconds_max"] and END["idle_max_s"] <= t["idle_seconds_max"])],
-        ["En uzun run (Act 1–2 / Endless)", "≤ %s dk" % num(t["run_minutes_max"]),
-         "%s dk / %s dk" % (num(agg["run_len_min_max"]["max"]), num(END["run_minutes_max"])),
-         ok(agg["run_len_min_max"]["max"] <= t["run_minutes_max"] and END["run_minutes_max"] <= t["run_minutes_max"])],
+        ["En uzun run (Act 1 / Act 2 / Endless)", "≤ %s / %s / %s dk" % (num(t["run_minutes_max"]), num(t["run_minutes_max_act2"]), num(t["run_minutes_max"])),
+         "%s dk / %s dk / %s dk" % (num(agg["run_len_min_max_act1"]["max"]), num(agg["run_len_min_max"]["max"]), num(END["run_minutes_max"])),
+         ok(agg["run_len_min_max_act1"]["max"] <= t["run_minutes_max"] and agg["run_len_min_max"]["max"] <= t["run_minutes_max_act2"]
+            and END["run_minutes_max"] <= t["run_minutes_max"])],
         ["Stamina bitince sona eren run", "—", mm("exhausted_pct") + " %", "bilgi"],
         ["Act 1 run sayısı", "—", mm("act1_runs"), "bilgi"],
         ["Endless: Crown → F999 Final Boss", "%s–%s sa" % tuple(t["endless_hours"]),

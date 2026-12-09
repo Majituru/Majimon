@@ -205,3 +205,20 @@ static func _build() -> Theme:
 	t.set_font("font", "TooltipLabel", font("body"))
 	t.set_stylebox("panel", "AcceptDialog", card())
 	return t
+
+
+## Makes a toast card close on a left click: the card takes the click (it never reaches the world), every child lets
+## it through, and close runs once. Call after the card's children are built.
+static func click_to_close(card: Control, close: Callable) -> void:
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	var stack: Array[Node] = card.get_children()
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Control:
+			(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.append_array(n.get_children())
+	card.gui_input.connect(func(event: InputEvent) -> void:
+		var mb := event as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			card.accept_event()
+			close.call())

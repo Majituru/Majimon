@@ -5,6 +5,167 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-09 (9) — Majimon, LunaMon ve Act 1 canavar animasyonları oyuna bağlandı
+
+**Neden (kullanıcı):** "Animasyonları oyuna bağla."
+
+**Ne değişti:**
+- **Sayfa üretimi:** `tools/art_import.py::unit_anims` (`python3 art_import.py anims`) 263 klibi `game/art/<tür>/anim/<kimlik>_<klip>.png` sayfalarına çevirir (90 Majimon, 3 LunaMon, 170 canavar; hak harcamaz). Kapalı kliplerde yinelenen son kare atılır; açık koşu klipleri temiz döngüye kırpılır; ölüm 3. kareden başlar.
+- **Ordu:** her form ana karakterin temposuyla durur / yürür / koşar; atışta saldırı, yetenekte özel yetenek klibi oynar (`UnitAnim`). LunaMon durur / yürür / koşar.
+- **Canavarlar:** yürüme karesi katedilen yoldan, saldırı karesi vuruş sayacından okunur (`UnitAnim.enemy_pose`); Boss vuruş arasında durma, yetenekte özel yetenek klibi oynar; ölen canavarın ölüm klibi düştüğü yerde oynar (`EventBus.enemy_fell`, yeni sinyal).
+- **Yükleme:** sayfalar arka planda yüklenir, hazır olana dek tek kare çizilir; geride kalan bölgenin canavar sayfaları bellekten atılır.
+- **Savaş kaydı:** `struck` alanı (yalnızca görüntü; ilk vuruştan önce saldırı klibinin devamı oynamaz).
+- **Geliştirici:** `--shot=yol:saniye:adet:aralık` art arda kare kaydeder.
+- **Test:** yeni süit `anims` (30 kontrol).
+
+**Benim seçimlerim (GDD §18.2):** ölüm klibinin ilk üç karesi oyuna girmez (duran poz + kenarı kesik vuruş izi); canavar adımı yola, saldırısı vuruş anına bağlı; ordu ana karakterin temposunu izler; sayfalar arka planda yüklenir.
+
+**Dosyalar:** `game/scripts/systems/unit_anim.gd` (yeni), `game/scripts/systems/visuals.gd`, `game/scenes/realm/world_view.gd`, `game/autoload/event_bus.gd`, `game/autoload/run_manager.gd`, `game/scripts/combat/combat_sim.gd`, `game/scenes/main.gd`, `game/tests/run_tests.gd`, `tools/art_import.py`, `game/art/majimon/anim/`, `game/art/companion/anim/`, `game/art/enemy/anim/` (yeni, üretilir), `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md` (§4.15 yeni), `CLAUDE.md`.
+
+**Doğrulama:** Godot süiti 1725 geçti / 0 kaldı; gerçek pencerede kare dizileriyle yürüme, saldırı, Boss yeteneği, ölüm, Blitz kalabalığı ve bölge geçişi gözle denetlendi; Act 2'de animasyonsuz canavarlar tek kareyle çiziliyor; günlükte hata yok.
+
+---
+
+## 2026-12-09 (8) — Act 1 canavar animasyonları, tıklayınca kapanan bildirimler
+
+**Neden (kullanıcı):** "Başarım ve bildirimler kalsın, sorun değil; ama tıklandığında kapansın." ve "Şimdi Act 1 monster'ların animasyonlarını yap."
+
+**Ne değişti:**
+- **Bildirimler tıklayınca kapanır:** başarım kutusu (sıradaki başarım hemen gelir), HUD bildirimi (Boss Pass, Evolve, Boss uyarısı) ve Auto-pick bildirimi sol tıkla kapanır. Tıklama kutuda kalır, Mouse vuruşu olmaz. Ortak yardımcı `UiTheme.click_to_close`.
+- **50 PixelLab Character (Act 1 canavarları):** 40 normal canavar × Walk, Attack, Death ve 10 Region Boss × Idle, Walk, Attack, Skill, Death = **170 animasyon**, 9 kare, yalnızca sola bakış yönü. Klasör "Majimon 3"; kareler `tools/art_raw/enemy_<kimlik>_character/anim/<ad>/`. Ölüm klibinde canavar yere yıkılır ve parçacıklara dağılır (son kare boş). **Oyuna henüz bağlı değil.**
+- **Araç:** `tools/art_import.py::enemy_plan` (yeni), `chars_create` / `chars_animate` bakış yönünü ve klasörü plandan alır; `CHAR_ENEMY_FACING`, `CHAR_ENEMY_ACTS`, `CHAR_ENEMY_CLIPS`, `CHAR_BOSS_CLIPS`; `Death` açık klip. `tools/art_anims.json` → `enemy_moves` (6 gövde tipi) ve `enemies` (50 tarif).
+- **Yeniden üretilenler:** Timber Wolf Death; Gale Hawk Death (gövde dağılmıyordu); Tempest Roc Skill (efekt tuvalden taşıyordu); Dread Revenant Skill, Void Leech / Nebula Crab / Halo Firefly Attack (saldırı arkaya gidiyordu); Alabaster Rhino Attack ve Star Beholder Attack (iki kez), Bramblefang Alpha Skill.
+- **Test:** yeni süit `toasts` (12 kontrol).
+
+**Bilinen:** ölüm kliplerinin çoğunda ilk iki karede bir vuruş izi çiziliyor ("çizme" tarifi işe yaramadı); öldüren darbe gibi okunuyor, bırakıldı.
+
+**Dosyalar:** `game/ui/theme/ui_theme.gd`, `game/scenes/ui/achievement_toast.gd`, `game/scenes/ui/hud.gd`, `game/tests/run_tests.gd`, `tools/art_import.py`, `tools/art_anims.json`, `tools/art_library.json`, `tools/art_raw/enemy_*_character/` (yeni), `tools/gdd_src/12_ui.md`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:** Godot süiti 1695 geçti / 0 kaldı; başarım kutusu gerçek pencerede tıklamayla kapatıldı (vuruş çıkmadı); 170 animasyonun hepsi kare kare gözle incelendi.
+
+---
+
+## 2026-12-09 (7) — Majimon ve LunaMon animasyon kareleri (PixelLab Character), mantıklı partiküller
+
+**Neden (kullanıcı):** "9 temel 9 evolved için animasyonlara başla, LunaMon'u da bunlarla beraber yap." ve "Partiküller biraz mantıklı olsun, havada uçuşan kemik falan çok mantıksız. Earth alanında yapraklar, Water'da su, Fire'da ash mantıklı; diğerlerine de bunun gibi mantıklı parçacıklar bulmalısın."
+
+**Ne değişti:**
+- **19 PixelLab Character:** 9 temel + 9 Evolved form ve LunaMon, oyundaki sprite'tan içe aktarıldı (256×256 tuval; öteki yönler üretilmedi, kullanıcı kuralı "yalnızca bakış yönü"). Klasör "Majimon 1", kimlikler `art_library.json` → `characters`.
+- **93 animasyon:** her form için Idle, Walk, Run, Attack, Skill; LunaMon için Idle, Walk, Run. 9 kare, yalnızca bakış yönü. Air ve Void formları süzülür. Kareler `tools/art_raw/<anahtar>_character/anim/<ad>/` altında. **Oyuna henüz bağlı değil.**
+- **Yeniden üretilenler (5):** FajiMon Run (duran poza dönüyordu → Run artık açık döngü, `CHAR_OPEN_CLIPS`), WajiMon Walk (kuyrukta gri leke), AajiMon Run (gövde bozuluyordu), EajiMon Run iki kez (kaplumbağa kulaklı bir hayvana dönüşüyordu → sınıfa özel tarif).
+- **Araç:** `tools/art_import.py` → `char_plan`, `char_ref`, `chars_create`, `chars_animate` (10 eşzamanlı iş sınırında bekleyip yeniden dener; `--redo` eski animasyonu siler), komutlar `chars-create`, `chars-animate`. Tarifler yeni `tools/art_anims.json`'da (gövde tipi hareketleri + sınıfa özel Attack / Skill / istenirse hareket). `characters` indirirken artık `ref.png`'yi silmez.
+- **Partiküller:** `Atmosphere.KINDS` yeniden yazıldı. Kemik, ruh alevi, konfeti, kurdele, ateş böceği, alev, boşluk kırığı çıkarıldı; `wisps` ve `confetti` takımları kaldırıldı, `blossoms` (başkent: çiçek yaprağı) eklendi. Death bölgeleri kül + kuru yaprak, ateş bölgeleri kül + köz, kıyı su damlası + serpinti, Earth yaprak + tohum.
+
+**Dosyalar:** `tools/art_import.py`, `tools/art_anims.json` (yeni), `tools/art_library.json`, `tools/art_raw/*_character/` (yeni), `game/scripts/systems/atmosphere.gd`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`, `game/scenes/ui/hud.gd`, `game/scenes/ui/ascension_screen.gd`.
+
+- **Ayrıntılı testte bulunan iki arayüz hatası düzeltildi:** (1) Rekor Boss'tan sonra bölge adı rozet yüzünden kesiliyordu ("Stonebloom Kee", "Pyreforge Found"): rozet artık kat numarasının yanında, ad kartın tüm genişliğini kullanır (`hud.gd::_build_floor_card`). (2) Ascension ekranında ilerleme çubuğunun etiketleri Endless başında üst üste biniyordu: iki satır da doluysa etiket sağa kayar (`ascension_screen.gd`).
+
+**Doğrulama (ayrıntılı test):** 93 animasyonun hepsi kare kare gözle incelendi; Godot süiti 1683 geçti / 0 kaldı; `crosscheck` 48/48; `build_map --check` temiz; `analyze.py 1` (Crown 11,0 sa / 89 run) ve `playtest.py 4` (denge değişmedi; sonuçlar önceki turla aynı); gerçek pencerede 20 bölgenin hepsi, bütün ekranlar (menü, Node ağacı, Özet, Rebirth, Ascension, kart seçimi, ayarlar, Prolog) ve dört uzun oturum (ilk run, Act 2, Endless, hikâye) açıldı, günlüklerde hata ya da uyarı yok; gerçek motorda bot oyunu Crown'a kadar oynadı (10,90 sa / 90 run, en uzun run 22,5 dk, en uzun alımsız süre 37 sn).
+
+---
+
+## 2026-12-09 (6) — Yer gölgesi, atmosfer partikülleri, Act 2 run hedefi
+
+**Neden (kullanıcı):** "Karakterler çok havada kalıyor gibi, hafif küçük bir gölge eklenir mi?", "ambiyansı yansıtmak için partikülleri de ekleyelim", en uzun run konusunda "önerin neyse öyle ilerleyelim".
+
+**Ne değişti:**
+- **Yer gölgesi:** ana karakter, LunaMon, her Majimon ve her düşmanın (Boss dahil) ayağının altında hafif, yassı, iki katmanlı bir gölge. Bütün gövdelerden önce çizilir. `Visuals.draw_shadow`, `Visuals.sprite_size`, `world_view.gd::_draw_shadows`.
+- **Atmosfer partikülleri:** 20 bölgeye 15 takım (yaprak, köz, yağmur, yıldız tozu, çiçek yaprağı, ruh alevi, konfeti …). Uzak katman gövdelerin arkasında, yakın katman önünde; zeminle birlikte kayar; VFX ayarı sayıyı belirler (Minimal: yok). Yeni `game/scripts/systems/atmosphere.gd` (`Atmosphere`). 56 sprite PixelLab'te tek üretimle yapıldı (10 hak), hesapta "Majimon 9 - FX" klasöründe; `tools/art_import.py::fx` → `game/art/fx/`.
+- **En uzun run hedefi:** Act 2 için ayrı hedef `run_minutes_max_act2` = 36 dk (Act 1 ve Endless 30 dk kalır). `tools/analyze.py` Act 1'in en uzun run'ını ayrı ölçer (`run_len_min_max_act1`); GDD §16.2 ve Excel "Hedef-Sonuç" iki satır gösterir. Denge sayısı değişmedi.
+- **Test:** yeni süit `atmosphere` (35 kontrol).
+
+**Dosyalar:** `game/scripts/systems/atmosphere.gd` (yeni), `game/scripts/systems/visuals.gd`, `game/scenes/realm/world_view.gd`, `game/tests/run_tests.gd`, `game/art/fx/` (yeni, üretilir), `tools/art_import.py`, `tools/art_library.json`, `tools/art_raw/fx/`, `tools/content.py` (TARGETS), `tools/analyze.py`, `tools/sim_report.py`, `tools/build_gdd.py`, `tools/build_excel.py`, `tools/gdd_src/` (13, 16, 18), `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
+## 2026-12-09 (5) — Act 2'de kat sınırı kalktı; Rebirth hakları birikir
+
+**Neden (kullanıcı):** "Floor Limit gibi bir şey yapmayalım." Oyuncu F100'de (Act 1 biter) ve F200'de (Act 2 biter) dursun; arada ve sonrasında çıkabildiği kadar çıksın. F100'den sonraki run'da F110'u kesen oyuncuyu durdurmak anlamsız. Sorulan iki karar: Act 2'de Rebirth "biriken haklar" ile çalışır; F999 finali kalır.
+
+**Ne değişti:**
+- **Kural:** eski `MaxFloor(R) = min(200, 100 + 10R)` tavanı kalktı. Yeni: R0 → F100, R ≥ 1 → F200, Crown → F999. Act 2'de F110 … F190 Boss'ları ilk kesimde birer Rebirth hakkı kazandırır, run durmaz. Rebirth biriken hakların hepsini birden kullanır (R ve RC o kadar artar, tek sıfırlama). F200'de bekleyen haklar sıfırlama olmadan işlenir (Crown'a hep R10 ile girilir).
+- **Sim (`tools/sim.py`):** `rebirth_rights`, `grant_rebirth_steps`, `Profile.max_floor`, `do_run` (F100 dışındaki basamaklar run'ı bitirmez), `finish_run` (run bitince hak varsa Rebirth), `do_rebirth` (çok basamak). `tools/analyze.py` döngü süresini atlanan R'lere göre ölçer.
+- **Godot:** `Formulas.max_floor`, `Formulas.rebirth_rights` (15 yeni test vektörü), `Profile.rebirth_rights` / `grant_rebirth_steps` / `do_rebirth`, `RunManager._on_boss_killed`, yeni sinyal `rebirth_right_earned` (HUD bildirimi), Özet'te "Rebirth rights ready" rozeti, Rebirth ekranı hak sayısını ve toplam RC'yi gösterir. Motor botu sim ile aynı Rebirth kuralını kullanır.
+- **Metinler:** "FLOOR LIMIT" yazısı kaldırıldı; son kata yeniden varılan nadir durumda "COMPLETE" yazar. Remembered Path ve Rebirth ekranı metinleri "kapı" yerine hakları anlatır.
+- **GDD:** §7.1 yeniden yazıldı, §2, §7.3–7.4, §12, §15, §16 tabloları, §18 kararları.
+
+**Pacing (6 tohum):** Act 1 5,31–5,77 sa (değişmedi); F200 9,99–11,36 sa, ortalama 10,75 (önce 12,07; hedef 10–16); Act 2 artık 10 yerine 5–6 döngü sürüyor; en uzun run 28,9 dk (hedef ≤ 30; önce 22,1); alımsız süre en çok 48,8 sn. Parametre değişmedi.
+
+**Açık (oyuncu tipleri, `playtest.py 4`):** Crown süreleri kısaldı (planned 10,5; cheapest 10,1; random 11,1; attack_first 10,8; health_first 12,8; priciest 18,3 sa). En uzun run üç tipte 30 dk hedefini aşıyor: random 32,4, health_first 32,0, priciest 35,4 dk (önce 17,8–22,9). Dengeye dokunulmadı; karar kullanıcıda (TECHNICAL §11).
+
+**Doğrulama:** Godot testleri 1648 geçti / 0 kaldı; `crosscheck.py` 48/48.
+
+**Dosyalar:** `tools/sim.py`, `tools/analyze.py`, `tools/export_json.py`, `tools/build_gdd.py`, `tools/content.py` (metinler), `tools/gdd_src/` (02, 07, 11, 12, 15, 17, 18), `game/scripts/systems/formulas.gd`, `game/autoload/profile.gd`, `game/autoload/run_manager.gd`, `game/autoload/event_bus.gd`, `game/scenes/ui/hud.gd`, `game/scenes/ui/summary.gd`, `game/scenes/ui/rebirth_screen.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
+## 2026-12-09 (4) — Ana karakter animasyonları oyunda; run bitiş esi ve yazısı; Revive esi; üç yeni bitiş animasyonu
+
+**Neden (kullanıcı):** animasyonlar oyuna bağlansın; ölünce ya da Stamina bitince Özet anında geldiği için oyuncu ne olduğunu anlamıyordu: kısa bir es, bitişi söyleyen kısa bir yazı ve yanında karakterin animasyonu olsun; Revive'da da kısa es; farklı bitişlere farklı animasyon (Stamina bitince tek dize çöküş gibi).
+
+**Ne yapıldı:**
+- **PixelLab:** Hero karakterine üç bitiş animasyonu eklendi: Exhausted (tek dizinin üstüne çöker, soluklanır), Retreat (büyü girdabıyla çekilir), Victory (alevi havaya kaldırır). 3 hak; kalan 4940,55.
+- **Sayfalar:** `tools/art_import.py::hero_anims` 11 klibi `game/art/hero/anim/` altına 256 px hücreli sayfalar olarak yazar (figür durağan sprite ile aynı yerde ve boyda).
+- **Oyunda animasyon:** `HeroAnim` klibi seçer, `Visuals.draw_hero` çizer. Savaşta Idle, dalga arasında Walk, kat geçişinde ve eritilen Blitz katında Run, her Mouse büyüsünde Cast, hasarda kırmızı parlama + seyrek Hurt.
+- **Harita akışı:** harita artık ana karakterin temposuyla akar (savaşta durur). Eski sürekli yavaş akış kalktı.
+- **Run bitişi:** `run_end_banner.gd`: önce animasyon sahnede görünür, sonra koyu şerit açılır; DEFEATED / EXHAUSTED / RETREAT / FLOOR LIMIT / VICTORY, altında kat, yanında bitiş animasyonu. `run_end_pause_s` 1,8 sn; tıklama ya da tuş `run_end_skip_after_s` (0,35 sn) sonra atlar. Sonra Özet / Rebirth / ara sahne.
+- **Revive esi:** `revive_pause_s` 0,9 sn; ölümden sonra Get Up, öteki durumlarda Revive klibi. Run saati ve Stamina işlemez; düşmanlar es bitince görünür.
+- Özet ekranı kat tavanıyla biten run'da artık "The Hero fell" yerine "Floor limit reached" yazar.
+- Yeni sinyaller `mouse_cast`, `run_intro`; yeni geliştirici bayrağı `--dev-end=neden:sn`.
+
+**Dosyalar:** `tools/content.py` (3 parametre, 7 metin), `tools/art_import.py`, `tools/art_library.json`, `game/art/hero/anim/`, `game/scripts/systems/hero_anim.gd` (yeni), `game/scenes/ui/run_end_banner.gd` (yeni), `game/scripts/systems/visuals.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/realm/realm.gd`, `game/scenes/main.gd`, `game/autoload/run_manager.gd`, `game/autoload/event_bus.gd`, `game/scenes/ui/summary.gd`, `game/tests/run_tests.gd`, GDD kaynakları (§2.5, §13, §18), `docs/TECHNICAL.md` (§4.5, §4.12, §4.14, §7, §11), `CLAUDE.md`.
+
+**Doğrulama:** `hero` süiti (46 kontrol); dört bitiş yazısı, Revive esi, savaş / yürüme / büyü kareleri ekran görüntüsüyle kontrol edildi. Sim değişmedi (esler oyun saatinin dışında).
+
+---
+
+## 2026-12-09 (3) — Ana karakterin animasyon kareleri (PixelLab Character)
+
+**Neden (kullanıcı):** yalnızca ana karakterin sprite'ları yapılsın (yürüme, koşma, durma, vuruş, hasar alma ve gereken ötekiler); karakter tek yöne koştuğu için öteki yönler gerekmez; üretim PixelLab'te olsun ve Characters bölümünde görünsün.
+
+**Ne yapıldı:**
+- PixelLab'te **Hero** adlı Character kuruldu (Characters bölümü, klasör `Majimon 1 - Hero, LunaMon, Majimon`). Oyundaki sprite olduğu gibi korunur ve karakterin **south-east** yönüdür; öteki 7 yön `rotate_image` ile çizildi (PixelLab karakter için 8 yön ister; oyuna girmezler).
+- Sekiz animasyon, yalnızca oyundaki bakış yönünde: Idle (8 kare), Walk (8), Run (8), Cast (9), Hurt (5), Death (9), Revive (9; çömelip alevi parlatır), Get Up (9; Death'in son karesinden kalkar). Zayıf kalan ikinci bir hasar denemesi silindi.
+- `tools/art_import.py::characters` (yeni komut `characters`): Character'ın yön ve animasyon karelerini `tools/art_raw/hero_character/` altına indirir (73 PNG). Kimlikler `tools/art_library.json` → `characters.hero`.
+- **Oyuna bağlanmadı:** kod değişmedi; ana karakter oyunda şimdilik durağan (TECHNICAL §11).
+
+**Üretim hakkı:** 22,25 harcandı (yönler 6, karakter 0,25, animasyonlar 16); kalan 4943,55.
+
+**Dosyalar:** `tools/art_import.py`, `tools/art_library.json`, `tools/art_raw/hero_character/`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:** her animasyonun kareleri inceleme sayfasında gözle kontrol edildi (yön, ölçek, renk tutarlılığı); `crosscheck.py` ve `build_map.py --check` temiz.
+
+---
+
+## 2026-12-09 (2) — Mouse vuruşu yenilendi: tek hedef → alan, büyü, tıklama belleği; Sürü dağılımı; uzaklaşan kamera; imleç; Node'da çift tıklama
+
+**Neden (kullanıcı):** oyun başında alan bonusu almadığımız hâlde alana vuruyorduk; vuruş yaratığı tam tutmuyordu; hızlı çift tıklamada ikinci tıklama sonradan kendiliğinden vuruyordu; Sürü üçlüsü dip dibe geldiği için tek vuruşta ölüyordu; kalabalık düşman ordusu ekrana sığmayacaktı. İstekler: önce tek hedef sonra alan, ana karakterden kavisli giden büyü, ayrı noktalardan gelen Sürü, ordu büyüdükçe uzaklaşan görüş, yeni imleç, Node'a çift tıklayarak satın alma.
+
+**İnceleme bulguları (Mouse):**
+- **"Kendiliğinden ikinci tıklama":** tıklama süresiz saklanıyordu (`click_queued`). Vuruş hızı 2/sn olduğu için ikinci tıklama 0,5 sn sonra, o an imleç neredeyse oraya vuruyordu; dalga arasında yapılan tıklama bir sonraki dalganın başında vuruyordu.
+- **"Tam tutmuyor":** isabet ölçüsü yer tutucu şeklin yarıçapıydı (Ön Sıra 9 px, Boss 26 px); sprite'lar ise 48–124 px. Boss'un başına ya da ayağına tıklamak ıskalıyordu.
+- **"Alan gibi vuruyor":** taban 18 px çember + üst üste duran düşmanlar (Sürü üyeleri aynı noktada) → tek vuruş hepsine işliyordu. Simülatör ise baştan beri tek hedef + alan bonusu başına ek hedef varsayıyordu; oyun sim'den güçlüydü.
+- **Koordinat eşlemesi doğru:** pencere → dünya dönüşümü 2 kat çözünürlükte ve kamera uzaklaşmışken piksel piksel doğrulandı (`--dev-click`).
+
+**Ne değişti:**
+- **Tek hedef → alan:** alan bonusu yokken vuruş yalnızca imlecin altındaki düşmana işler; ilk bonusla çembere döner (`RunManager.mouse_single`, `CombatSim.pick`). Blast Radius I açıklaması güncellendi.
+- **İsabet:** yarıçap = sprite yüksekliğinin yarısı (`CombatSim.hit_radius`); küçük gövde büyüğün önüne geçer.
+- **Tıklama belleği:** `P.mouse_click_buffer_s` (0,15 sn); süresi dolan tıklama düşer. Vuruş, tıklanan noktaya yapılır (imlecin sonraki yerine değil). Vuruş hızı değişmedi.
+- **Büyü:** her vuruş ana karakterin elinden çıkar, `P.mouse_bolt_s` (0,12 sn) uçar, rastgele yukarı / aşağı kavis çizer; hasar varınca işlenir; tek hedefte hedefi izler (`RunManager.bolts`, `_cast`, `_bolt_tick`, `_land`; çizim `world_view.gd::_draw_spells`).
+- **Sürü ve şeritler:** her gövde kendi şeridinde; Sürü üyeleri ayrı şerit + 34 px arayla; şerit sayısı 7 → en çok 11; fazlası arkada sıraya girer; dış şeritler yay çizer.
+- **Kamera:** şerit sayısına göre uzaklaşır (en çok ×0,67), yavaş geri gelir; düşmanlar her yakınlıkta sağ kenardan girer (`CombatSim.far_stretch`, yalnızca görüntü). Harita şeritleri görüşün kenarlarına yapışır.
+- **İmleç:** PixelLab'te üretildi (64 adaydan seçildi, `Majimon 8 - UI` klasörü); `main.gd::_apply_cursor`. Savaş alanında köşe işaretleri / çember / bekleme halkası.
+- **Node ağacı:** çift tıklama bir seviye satın alır; ipucu satırı güncellendi.
+- **Geliştirici bayrakları:** `--dev-stat`, `--dev-param`, `--dev-cursor`, `--dev-click`.
+
+**Denge:** `sim.py` değişmedi (zaten tek hedef + alan eşdeğeri modelliyordu); oyun sim'e yaklaştı. Yeni parametreler yalnızca oyun tarafındadır.
+
+**Dosyalar:** `tools/content.py` (2 parametre, 2 metin), `tools/gdd_src/02_dongu.md`, `03_savas.md`, `12_ui.md`, `13_sanat.md`, `18_kararlar.md`, `tools/art_import.py` (`8_ui` klasörü), `tools/art_library.json`, `tools/art_raw/ui_cursor*.png`, `game/art/ui/cursor.png`, `game/autoload/run_manager.gd`, `game/scripts/combat/combat_sim.gd`, `game/scripts/combat/boss_ai.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/realm/realm.gd`, `game/scenes/main.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/scripts/systems/visuals.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md` (§4.10, §4.12, §4.13 yeni, §7.3, §11), `CLAUDE.md`.
+
+**Doğrulama:** Godot testleri 1583 geçti, 0 kaldı (yeni `mouse` süiti: 20 kontrol); ekran görüntüleri: tek hedef işareti, alan çemberi, büyü, 11 şeritli kalabalık, Blitz; `crosscheck.py` ve `build_map.py --check`.
+
+---
+
 ## 2026-12-09 — Görseller: konsept → PixelLab pixel art → oyun (210 görsel, 20 bölge × 3 katman)
 
 **Neden:** kullanıcı konsept görsellerini `Majimon Character & Maps/` klasörüne koydu ve şunları istedi: hepsi PixelLab ile pixel art'a çevrilsin (konseptler oyuna doğrudan girmesin), haritalar üç katmanlı olsun, kartlarda yazısız tasarım kullanılsın ve yazılar Godot'tan gelsin, şimdilik tek yön ve animasyonsuz üretilsin, üretilen her şey PixelLab sitesinde de görünsün, herkes koştuğu / saldırdığı yöne baksın.

@@ -8747,7 +8747,7 @@
     1,
     false
    ],
-   "expect": 110
+   "expect": 200
   },
   {
    "fn": "gate_floor",
@@ -8777,7 +8777,7 @@
     5,
     false
    ],
-   "expect": 150
+   "expect": 200
   },
   {
    "fn": "gate_floor",
@@ -8807,7 +8807,7 @@
     9,
     false
    ],
-   "expect": 190
+   "expect": 200
   },
   {
    "fn": "gate_floor",
@@ -8937,6 +8937,126 @@
     10
    ],
    "expect": 140
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    0,
+    0
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    0,
+    90
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    0,
+    100
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    1,
+    50
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    1,
+    100
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    1,
+    110
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    1,
+    119
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    1,
+    130
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    2,
+    110
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    4,
+    170
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    4,
+    190
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    3,
+    200
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    9,
+    190
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    10,
+    190
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "rebirth_rights",
+   "args": [
+    10,
+    200
+   ],
+   "expect": 0
   },
   {
    "fn": "endless_rc_gain",

@@ -19,7 +19,7 @@ const ROW_Y := [104.0, 206.0, 286.0, 362.0, 436.0]
 ## Placeholder glyph per path.
 const PATH_ICON := {"root": "fusion", "automation": "bolt", "economy": "mutatecoin", "power": "star"}
 
-var _offer := false                  # the gate boss is down and Rebirth waits
+var _offer := false                  # Rebirth rights wait (Act 1 gate boss, or Act 2 step bosses)
 var _done := false                   # Rebirth was made on this screen
 var _left: Control
 var _tree: Control
@@ -86,19 +86,22 @@ func _build_left() -> void:
 	v.add_theme_constant_override("separation", 18)
 	card.add_child(v)
 	var top := ""
-	if _offer:
-		top = tr("ui.rebirth.gate_defeated").format({"floor": Formulas.gate_floor(Profile.rebirths)})
+	var rights := Profile.rebirth_rights()
+	if _offer and Profile.rebirths == 0:
+		top = tr("ui.rebirth.gate_defeated").format({"floor": Formulas.gate_floor(0)})
+	elif _offer:
+		top = tr("ui.rebirth.rights").format({"count": rights})
 	elif _done:
 		top = tr("ui.rebirth.done").format({"count": Profile.rebirths})
 	else:
 		top = tr("ui.rebirth.current").format({"count": Profile.rebirths})
 	v.add_child(UiTheme.label(top, 15, Color("#FFB3CB"), "body_heavy"))
 	v.add_child(UiTheme.title_label(tr("ui.rebirth.title"), 64))
-	var r := Profile.rebirths + (1 if _offer else 0)
+	var r := Profile.rebirths + (rights if _offer else 0)
 	var mults := tr("ui.rebirth.multipliers").format({
 		"mc": NumberFormat.fmt(pow(float(GameData.P["rebirth_moncoin_mult"]), r)),
 		"nc": NumberFormat.fmt(pow(float(GameData.P["rebirth_nodecoin_mult"]), r))})
-	var big := tr("ui.rebirth.gain").format({"rc": int(GameData.P["rebirth_rc_per_rebirth"])}) if _offer \
+	var big := tr("ui.rebirth.gain").format({"rc": rights * int(GameData.P["rebirth_rc_per_rebirth"])}) if _offer \
 		else tr("ui.rebirth.balance").format({"rc": Profile.rebirthcoin})
 	v.add_child(_gain_box(big, mults))
 	if not _offer:

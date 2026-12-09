@@ -10,7 +10,7 @@ const INT_ARG_FNS := {
 	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "unit_cost": [0], "floor_coin_units": [0, 1],
 	"blitz_last_floor": [0, 1], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
-	"remembered_path_floor": [0], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
+	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
 	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0],
 	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
 }
@@ -44,13 +44,139 @@ func _ready() -> void:
 				only = a.trim_prefix("--only=")
 		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "blitz_guard", "army",
 				"backline", "volley", "boss", "cards", "card_fx", "save", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "perf", "scenarios"]:
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "perf", "scenarios"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
 		if only.split(",").has("playtest"):   # developer: bot playthrough report, never part of the default run
 			_run_playtest()
 	print("TESTS: %d passed, %d failed" % [_pass, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)
+
+
+## GDD 13.2: Majimon forms, LunaMon and the Act 1 monsters are animated. Every sheet exists, an army form picks its
+## clip from the hero's pace and its attacks, a monster's pose comes from its combat record, and a kill announces
+## where the death clip plays.
+func _run_anims() -> void:
+	Visuals.sheets_now = true
+	var n_forms := 0
+	for c: Dictionary in GameData.classes:
+		for evo: bool in [false, true]:
+			var id := Visuals.form_id(str(c["id"]), evo)
+			var ok := true
+			for clip: String in ["idle", "walk", "run", "attack", "skill"]:
+				ok = ok and Visuals.unit_frames("majimon", id, clip) >= 4
+			n_forms += 1 if ok else 0
+	_check(n_forms == GameData.classes.size() * 2, "anims: every Majimon form has its five clips (%d forms)" % n_forms)
+	_check(Visuals.unit_frames("companion", "lunamon", "idle") >= 4 and Visuals.unit_frames("companion", "lunamon", "walk") >= 4
+		and Visuals.unit_frames("companion", "lunamon", "run") >= 4, "anims: LunaMon has idle, walk and run")
+	var n_mon := 0
+	var n_ok := 0
+	for r: Dictionary in GameData.regions:
+		if int(r["act"]) != 1:
+			continue
+		for m: Dictionary in r["monsters"]:
+			var id := Visuals.slug(str(m["name"]))
+			var ok := true
+			for clip: String in (["idle", "walk", "attack", "skill", "death"] if str(m["role"]) == "boss" else ["walk", "attack", "death"]):
+				ok = ok and Visuals.unit_frames("enemy", id, clip) >= 4
+			n_mon += 1
+			n_ok += 1 if ok else 0
+	_check(n_mon == 50 and n_ok == n_mon, "anims: every Act 1 monster has its clips (%d of %d)" % [n_ok, n_mon])
+	_check(Visuals.unit_frames("enemy", "no_such_monster", "walk") == 0, "anims: a monster without a sheet has no frames")
+	_check(Visuals.unit_frame("walk", float(Visuals.UNIT_CLIP_S["walk"]) + 0.01, 8, true) == 0, "anims: a loop wraps to its first frame")
+	_check(Visuals.unit_frame("death", 99.0, 6, false) == 5, "anims: a one-shot holds its last frame")
+	# army form: base clip by pace, one-shots over it
+	var u := UnitAnim.new("majimon", "fire")
+	u.tick(0.1, 0.0)
+	_check(u.clip() == "idle", "anims: a form idles while the hero fights")
+	u.tick(0.1, 34.0)
+	_check(u.clip() == "walk", "anims: a form walks with the hero")
+	u.tick(0.1, 90.0)
+	_check(u.clip() == "run", "anims: a form runs with the hero")
+	_check(u.play("attack") and u.clip() == "attack" and u.frame() >= UnitAnim.SHOT_FROM, "anims: an attack plays its clip from the release frame")
+	_check(not u.play("attack"), "anims: a second attack does not restart a clip that just began")
+	u.tick(float(Visuals.UNIT_CLIP_S["attack"]) * 0.7, 0.0)
+	_check(u.play("attack"), "anims: a later attack restarts the clip")
+	_check(u.play("skill") and u.clip() == "skill" and not u.play("attack"), "anims: a skill plays out before an attack replaces it")
+	u.tick(2.0, 0.0)
+	_check(u.clip() == "idle", "anims: the one-shot ends and the base clip returns")
+	_check(not UnitAnim.new("fusion", "fire_light").play("attack"), "anims: a form without sheets plays nothing")
+	var a1 := UnitAnim.new("majimon", "fire")
+	var a2 := UnitAnim.new("majimon", "water")
+	_check(not is_equal_approx(a1.phase, a2.phase), "anims: forms do not breathe in step")
+	# monster pose from the combat record
+	var role: Dictionary = GameData.roles["front"]
+	var e := {"role": "front", "dist": 300.0, "stop": float(role["stop"]), "engaged": false, "harmless": false, "boss": false,
+		"interval": float(role["interval"]), "atk": 0.0, "struck": false}
+	var wolf := "timber_wolf"
+	var stride := float(role["speed"]) * float(Visuals.UNIT_CLIP_S["walk"])
+	var p0: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
+	e["dist"] = 300.0 - stride * 0.5
+	var p1: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
+	e["dist"] = 300.0 - stride
+	var p2: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
+	_check(p0[0] == "walk" and p1[0] == "walk" and p1[1] != p0[1] and p2[1] == p0[1],
+		"anims: a walking monster steps with the distance walked (one stride = one cycle)")
+	e["dist"] = e["stop"]
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: a monster in reach that has not engaged holds its standing pose")
+	e["engaged"] = true
+	e["atk"] = float(e["interval"]) * 0.5
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: between attacks it holds its standing pose")
+	var na := Visuals.unit_frames("enemy", wolf, "attack")
+	e["atk"] = float(e["interval"]) - 0.001
+	var hit: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
+	_check(hit[0] == "attack" and absi(int(hit[1]) - int(UnitAnim.HIT_AT * na)) <= 1, "anims: the hit lands in the middle of the attack clip")
+	e["atk"] = 0.02
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: no follow-through before its first hit")
+	e["struck"] = true
+	var after: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
+	_check(after[0] == "attack" and int(after[1]) >= int(hit[1]), "anims: the clip follows through after the hit")
+	e["harmless"] = true
+	e["atk"] = float(e["interval"]) - 0.001
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: a harmless Blitz monster does not attack")
+	var swarm: Dictionary = GameData.roles["swarm"]
+	var fast := {"role": "swarm", "dist": float(swarm["stop"]), "stop": float(swarm["stop"]), "engaged": true, "harmless": false,
+		"boss": false, "interval": 0.2, "atk": 0.1, "struck": true}
+	var seen := {}
+	for i in 20:
+		fast["atk"] = 0.2 * float(i) / 20.0
+		seen[int(UnitAnim.enemy_pose(fast, wolf, 0.0)[1])] = true
+	_check(seen.size() >= 4, "anims: a fast attacker plays its whole clip inside its interval (%d frames seen)" % seen.size())
+	var boss := {"role": "boss", "dist": 30.0, "stop": 30.0, "engaged": true, "harmless": false, "boss": true, "interval": 2.0,
+		"atk": 1.0, "struck": true}
+	_check(UnitAnim.enemy_pose(boss, "bramblefang_alpha", 0.3)[0] == "idle", "anims: a boss idles between attacks")
+	_check(UnitAnim.enemy_pose(boss, "bramblefang_alpha", 0.3, 0.2)[0] == "skill", "anims: a boss ability plays its skill clip")
+	_check(UnitAnim.enemy_pose(boss, "", 0.0) == ["", 0] and UnitAnim.enemy_pose(e, "no_such_monster", 0.0) == ["", 0],
+		"anims: a monster without sheets falls back to its still sprite")
+	# memory: sheets of a region left behind are forgotten
+	var loaded := Visuals.unit_frames("enemy", "thorn_lasher", "walk") > 0 and Visuals._sheets.has("res://art/enemy/anim/thorn_lasher_walk.png")
+	Visuals.drop_unit_sheets("enemy", Visuals.region_enemy_ids(1))
+	_check(loaded and not Visuals._sheets.has("res://art/enemy/anim/thorn_lasher_walk.png") and Visuals._sheets.has("res://art/enemy/anim/timber_wolf_walk.png")
+		and Visuals._sheets.has("res://art/majimon/anim/fire_idle.png"), "anims: leaving a region drops only its monster sheets")
+	# a kill announces where the death clip plays, and an attack marks the monster as having struck
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.start_run()
+	RM.combat.clear()
+	RM.combat.add_wave(1, 1, 0, 1.0, 0.0, false)
+	RM.combat.advance(0.01)
+	var foe: Dictionary = RM.combat.enemies[0]
+	foe["dist"] = foe["stop"]
+	foe["atk"] = float(foe["interval"]) - 0.01
+	RM.combat.enemy_attacks(0.05, 1.0, 0.0, 1.0)
+	_check(bool(foe["struck"]), "anims: a landed hit marks the monster (its follow-through may play)")
+	var fell := []
+	var on_fell := func(pos: Vector2, role_name: StringName, is_boss: bool) -> void: fell.append([pos, role_name, is_boss])
+	EventBus.enemy_fell.connect(on_fell)
+	var at := CombatSim.pos_of(foe)
+	foe["hp"] = 0.0
+	RM.call("_collect_dead")
+	EventBus.enemy_fell.disconnect(on_fell)
+	_check(fell.size() == 1 and (fell[0][0] as Vector2).is_equal_approx(at) and fell[0][1] == StringName(str(foe["role"])) and not fell[0][2],
+		"anims: a kill announces the place and role of the fallen monster")
+	Visuals.sheets_now = false
 
 
 ## Calls every Formulas function listed in the vector file and compares with tolerance.
@@ -197,9 +323,13 @@ func _run_stamina() -> void:
 	RM.dev_boss(10)
 	RM.run.stamina = 7.0
 	var sb: float = RM.run.stamina
+	var boss_free := true
 	for i in 30:
+		if RM.state != RM.State.BOSS:   # the Mouse spell landed and the boss fell: the refill is checked below
+			break
 		RM.combat_step(RM.DT)
-	_check(RM.state != RM.State.BOSS or is_equal_approx(RM.run.stamina, sb), "stamina: a Boss fight costs none")
+		boss_free = boss_free and (RM.state != RM.State.BOSS or is_equal_approx(RM.run.stamina, sb))
+	_check(boss_free, "stamina: a Boss fight costs none")
 	_check(_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30) and is_equal_approx(RM.run.stamina, RM.run.max_stamina),
 		"stamina: a Boss kill refills Stamina")
 	RM.run.stamina = 3.0
@@ -367,7 +497,7 @@ func _run_playtest() -> void:
 				stuck += 1
 				stuck_worst = maxi(stuck_worst, stuck)
 			var reason := run.death_reason
-			if reason == &"gate":
+			if reason == &"gate" or Profile.rebirth_ready():   # sim policy: Rebirth as soon as a right waits (all at once)
 				if Profile.rebirths == 0:
 					marks.append("Act 1 %.2f h (%d runs)" % [total / 3600.0, Profile.runs])
 				Profile.do_rebirth()
@@ -973,6 +1103,371 @@ func _run_cards() -> void:
 	Profile.reset()
 
 
+## Mouse strike (GDD 3.7): single target until the first area bonus, the short click buffer, the spell's flight, the
+## sprite-sized hit area; Swarm members and crowds spread over lanes (GDD 2.3); the camera frames the lanes in use
+## (GDD 13.1); a double click on a node tile buys it (GDD 12).
+func _run_mouse() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
+	RM.force_auto_strike = false
+	RM.start_run()
+	RM.combat.clear()
+	var a := _dummy(RM.combat, 200.0, 1.0e6)
+	var b := _dummy(RM.combat, 200.0, 1.0e6)   # stands on the same spot
+	_check(RM.mouse_single(), "mouse: no area bonus means a single-target strike")
+	RM.click(CombatSim.pos_of(a))
+	RM.combat_step(RM.DT)
+	_check(RM.bolts.size() == 1 and float(a["hp"]) + float(b["hp"]) == 2.0e6, "mouse: a click casts a spell; damage waits for it to land")
+	var steps := 0
+	while not RM.bolts.is_empty() and steps < 60:
+		RM.combat_step(RM.DT)
+		steps += 1
+	_check(absf(steps * RM.DT - float(P["mouse_bolt_s"])) <= RM.DT * 1.5, "mouse: the spell lands after mouse_bolt_s (%d steps)" % steps)
+	_check((float(a["hp"]) < 1.0e6) != (float(b["hp"]) < 1.0e6), "mouse: a single-target strike hits one of two stacked enemies")
+	var hp0 := float(a["hp"]) + float(b["hp"])
+	RM.click(CombatSim.pos_of(a))   # far inside the cooldown: this click must be dropped, not played late
+	for i in 45:
+		RM.combat_step(RM.DT)
+	_check(float(a["hp"]) + float(b["hp"]) == hp0 and RM.bolts.is_empty() and RM.mouse_cd == 0.0,
+		"mouse: a click early in the cooldown is dropped (no late strike)")
+	RM.click(CombatSim.pos_of(a))
+	RM.combat_step(RM.DT)
+	_step_until(func() -> bool: return RM.mouse_cd <= float(P["mouse_click_buffer_s"]) * 0.5, 60)
+	var at := CombatSim.pos_of(a) + Vector2(3, 0)
+	RM.click(at)
+	RM.cursor = Vector2(-500, -500)   # the cursor moves away; the buffered click still strikes where it was made
+	var cast := false
+	for i in 12:
+		RM.combat_step(RM.DT)
+		cast = cast or RM.bolts.size() == 1
+	_check(cast, "mouse: a click just before the cooldown ends is kept and strikes at the clicked point")
+	for i in 40:
+		RM.combat_step(RM.DT)
+	# area: the first area bonus turns the strike into a circle
+	RM.dev_bonus = {"hero_hp_add": 1.0e6, "mouse_area_pct": 0.5}
+	RM._stats_dirty = true
+	RM.combat_step(RM.DT)
+	_check(not RM.mouse_single(), "mouse: an area bonus turns the strike into an area strike")
+	var ha := float(a["hp"])
+	var hb := float(b["hp"])
+	RM.click(CombatSim.pos_of(a))
+	for i in 20:
+		RM.combat_step(RM.DT)
+	_check(float(a["hp"]) < ha and float(b["hp"]) < hb, "mouse: an area strike hits every enemy in its circle")
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
+	RM._stats_dirty = true
+	# hit area = the sprite: a click on the head of a boss counts, a click well above it does not
+	RM.combat.clear()
+	var big := _dummy(RM.combat, 300.0, 1.0e9)
+	big["boss"] = true
+	big["role"] = "boss"
+	big["speed"] = 0.0
+	var head := CombatSim.pos_of(big) + Vector2(0, -float(Visuals.SPRITE_H["boss"]) * 0.45)
+	_check(is_same(RM.combat.pick(head), big) and RM.combat.pick(head + Vector2(0, -40)).is_empty(),
+		"mouse: the hit area follows the sprite size (boss head hits, above it misses)")
+	var small := _dummy(RM.combat, 300.0, 100.0)
+	small["speed"] = 0.0
+	_check(is_same(RM.combat.pick(CombatSim.pos_of(small) + Vector2(4, 4)), small) and is_same(RM.combat.pick(head), big),
+		"mouse: of two overlapping bodies the one centred under the cursor is picked")
+	# Swarm members come from separate points; a crowd takes more lanes and queues behind full ones
+	var cs := CombatSim.new()
+	cs.add_wave(5, 2, 0, 1.0, 0.0, false)
+	var swarm: Array = cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
+	var apart := swarm.size() == int(P["swarm_group_size"])
+	for i in swarm.size():
+		for j in range(i + 1, swarm.size()):
+			apart = apart and CombatSim.pos_of(swarm[i]).distance_to(CombatSim.pos_of(swarm[j])) >= CombatSim.LANE_SPREAD - 0.01
+	_check(apart, "swarm: the members of one Swarm slot start apart from each other")
+	var lanes := {}
+	for e in cs.enemies:
+		lanes[float(e["y"])] = true
+	_check(lanes.size() == cs.enemies.size(), "lanes: every body of a small wave has its own lane")
+	_check(cs.lane_extent() <= float(CombatSim.LANE_BASE_SIDE), "lanes: a small wave fits the normal view")
+	var crowd := CombatSim.new()
+	crowd.add_wave(5, 0, 12, 1.0, 0.0, false)
+	var queued := crowd.enemies.any(func(e: Dictionary) -> bool: return float(e["stop"]) >= float(GameData.roles[e["role"]]["stop"]) + CombatSim.RANK_GAP)
+	_check(is_equal_approx(crowd.lane_extent(), float(CombatSim.LANE_MAX_SIDE)) and queued,
+		"lanes: a crowd uses every lane and queues behind the full ones (%d bodies)" % crowd.enemies.size())
+	var WV: Script = load("res://scenes/realm/world_view.gd")
+	_check(is_equal_approx(float(WV.call("zoom_for", 0.0)), 1.0) and is_equal_approx(float(WV.call("zoom_for", float(CombatSim.LANE_BASE_SIDE))), 1.0)
+		and float(WV.call("zoom_for", float(CombatSim.LANE_MAX_SIDE))) < 0.75, "camera: normal zoom up to the base lanes, pulled back for a crowd")
+	var e0 := _dummy(CombatSim.new(), 30.0, 1.0)
+	var e1 := _dummy(CombatSim.new(), float(P["spawn_distance_px"]), 1.0)
+	var x0 := CombatSim.pos_of(e0).x
+	var x1 := CombatSim.pos_of(e1).x
+	CombatSim.far_stretch = 0.5 / float(P["spawn_distance_px"])
+	_check(CombatSim.pos_of(e0).x - x0 < 2.0 and is_equal_approx(CombatSim.pos_of(e1).x - CombatSim.HERO_POS.x, float(P["spawn_distance_px"]) * 1.5),
+		"camera: the approach is stretched far from the hero and true to scale next to it")
+	CombatSim.far_stretch = 0.0
+	_check(is_equal_approx(CombatSim.pos_of(e1).x, x1), "camera: no stretch at normal zoom")
+	# Node tree: a double click buys one level, a single click only selects
+	Profile.reset()
+	Profile.runs = 1
+	Profile.nodecoin = 1000.0
+	var tree: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(tree)
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	tree.call("_on_tile_input", "awakening", ev)
+	_check(Profile.node_level("awakening") == 0, "nodes: a single click does not buy")
+	ev.double_click = true
+	tree.call("_on_tile_input", "awakening", ev)
+	_check(Profile.node_level("awakening") == 1, "nodes: a double click buys one level")
+	var locked := ""
+	for n: Dictionary in GameData.nodes:
+		if not Profile.can_buy_node(str(n["id"])) and Profile.node_level(str(n["id"])) == 0:
+			locked = str(n["id"])
+			break
+	tree.call("_on_tile_input", locked, ev)
+	_check(locked != "" and Profile.node_level(locked) == 0, "nodes: a double click on a locked node buys nothing")
+	tree.queue_free()
+	Profile.reset()
+	RM.dev_bonus = {}
+
+
+## Atmosphere particles and ground shadows (GDD 13.1): every region has a particle set whose sprites exist; the VFX
+## setting scales the count (none on Minimal); particles drift, follow the ground and stay around the view; a body's
+## shadow sits at its feet and is narrower than the body.
+## A left click press at the centre of nothing in particular (toast tests).
+func _click(button := MOUSE_BUTTON_LEFT, pressed := true) -> InputEventMouseButton:
+	var mb := InputEventMouseButton.new()
+	mb.button_index = button
+	mb.pressed = pressed
+	return mb
+
+
+## Toasts close on a click (user decision): the shared helper, the achievement toast queue and the two HUD notices.
+func _run_toasts() -> void:
+	var card := PanelContainer.new()
+	var inner := Panel.new()
+	var deep := Control.new()
+	inner.add_child(deep)
+	card.add_child(inner)
+	add_child(card)
+	var closed := [0]
+	UiTheme.click_to_close(card, func() -> void: closed[0] += 1)
+	_check(card.mouse_filter == Control.MOUSE_FILTER_STOP, "toasts: the card takes the click")
+	_check(inner.mouse_filter == Control.MOUSE_FILTER_IGNORE and deep.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+			"toasts: children let the click through to the card")
+	card.gui_input.emit(_click(MOUSE_BUTTON_RIGHT))
+	card.gui_input.emit(_click(MOUSE_BUTTON_LEFT, false))
+	card.gui_input.emit(InputEventMouseMotion.new())
+	_check(closed[0] == 0, "toasts: right click, release and motion do not close")
+	card.gui_input.emit(_click())
+	_check(closed[0] == 1, "toasts: a left click closes once")
+	card.queue_free()
+	var toast: CanvasLayer = load("res://scenes/ui/achievement_toast.gd").new()
+	add_child(toast)
+	toast.call("_on_unlocked", "awakening")
+	toast.call("_on_unlocked", "first_boss")
+	var tc: PanelContainer = toast.get("_card")
+	_check(tc.visible and (toast.get("_name") as Label).text == tr("ach.awakening.name"), "toasts: achievement toast shows the first unlock")
+	tc.gui_input.emit(_click())
+	_check(tc.visible and (toast.get("_name") as Label).text == tr("ach.first_boss.name"), "toasts: a click moves on to the next queued achievement")
+	tc.gui_input.emit(_click())
+	_check(not tc.visible and not bool(toast.get("_busy")), "toasts: a click on the last one hides the card")
+	toast.call("_on_unlocked", "awakening")
+	_check(tc.visible and is_equal_approx(tc.modulate.a, 1.0), "toasts: the next unlock after a click shows again")
+	toast.queue_free()
+	var RM: Node = RunManager
+	Profile.reset()
+	RM._reset_run_side()
+	RM.start_run()
+	var hud: Control = load("res://scenes/ui/hud.gd").new()
+	add_child(hud)
+	hud.call("_notify", "Test")
+	hud.call("_process", 0.016)
+	var notice: PanelContainer = hud.get("_notice")
+	_check(notice.visible, "toasts: HUD notice shows")
+	notice.gui_input.emit(_click())
+	hud.call("_process", 0.016)
+	_check(not notice.visible, "toasts: a click closes the HUD notice")
+	hud.call("_on_card_picked", str(GameData.cards["cards"][0]["id"]), true)
+	hud.call("_process", 0.016)
+	var auto: PanelContainer = hud.get("_auto_card")
+	_check(auto.visible, "toasts: Auto-pick notice shows")
+	auto.gui_input.emit(_click())
+	hud.call("_process", 0.016)
+	_check(not auto.visible, "toasts: a click closes the Auto-pick notice")
+	hud.queue_free()
+	RM.run = null
+
+
+func _run_atmosphere() -> void:
+	_check(Atmosphere.REGION_KINDS.size() == GameData.regions.size(), "atmosphere: one particle set per region (%d)" % Atmosphere.REGION_KINDS.size())
+	for i in Atmosphere.REGION_KINDS.size():
+		_check(Atmosphere.KINDS.has(Atmosphere.kind_of(i + 1)), "atmosphere: region %d has a known set (%s)" % [i + 1, Atmosphere.kind_of(i + 1)])
+	var missing: Array[String] = []
+	for k: String in Atmosphere.KINDS:
+		for id: String in Atmosphere.KINDS[k]["sprites"]:
+			if Visuals.texture("fx", id) == null and not missing.has(id):
+				missing.append(id)
+	for id: String in Atmosphere.GLOW + Atmosphere.RISING + Atmosphere.UPRIGHT:
+		if Visuals.texture("fx", id) == null and not missing.has(id):
+			missing.append(id)
+	_check(missing.is_empty(), "atmosphere: every particle sprite exists in art/fx (missing: %s)" % ", ".join(missing))
+	_check(Atmosphere.kind_of(0) == "" and Atmosphere.kind_of(21) == "", "atmosphere: no set outside the region table")
+	var at := Atmosphere.new()
+	at.set_region(1, 2)
+	var full := at.parts.size()
+	_check(full == int(Atmosphere.KINDS["leaves"]["count"]), "atmosphere: Full VFX shows the whole set (%d)" % full)
+	var near := at.parts.filter(func(q: Dictionary) -> bool: return bool(q["near"])).size()
+	_check(near > 0 and near < full, "atmosphere: the set is split into a near and a far layer (%d near of %d)" % [near, full])
+	var first: Dictionary = at.parts[0]
+	at.set_region(1, 2)
+	_check(at.parts.size() == full and is_same(at.parts[0], first), "atmosphere: the same region keeps its particles")
+	at.set_region(1, 1)
+	_check(at.parts.size() > 0 and at.parts.size() < full, "atmosphere: Balanced VFX shows fewer (%d)" % at.parts.size())
+	at.set_region(1, 0)
+	_check(at.parts.is_empty(), "atmosphere: Minimal VFX shows none")
+	at.set_region(5, 2)
+	_check(at.kind == "embers" and at.parts.size() == int(Atmosphere.KINDS["embers"]["count"]), "atmosphere: a new region swaps the set")
+	var view := Vector2(640, 512)
+	var up := 0
+	for q in at.parts:
+		if float((q["v"] as Vector2).y) < 0.0:
+			up += 1
+	_check(up > 0 and up < at.parts.size(), "atmosphere: embers rise while ash falls (%d of %d rise)" % [up, at.parts.size()])
+	var p0: Vector2 = at.parts[0]["p"]
+	var v0: Vector2 = at.parts[0]["v"]
+	at.tick(0.1, 0.0, view)
+	var p1: Vector2 = at.parts[0]["p"]
+	_check(absf((p1.x - p0.x) * view.x - v0.x * 0.1) < 0.01 or absf(p1.x - p0.x) > 0.5, "atmosphere: a particle drifts by its own velocity")
+	at.tick(0.0, 32.0, view)
+	var p2: Vector2 = at.parts[0]["p"]
+	_check(absf((p2.x - p1.x) * view.x + 32.0) < 0.01 or absf(p2.x - p1.x) > 0.5, "atmosphere: particles slide left with the ground")
+	var inside := true
+	for i in 600:
+		at.tick(0.1, 9.0, view)
+	for q in at.parts:
+		var p: Vector2 = q["p"]
+		if p.x < -Atmosphere.MARGIN or p.x > 1.0 + Atmosphere.MARGIN or p.y < -Atmosphere.MARGIN or p.y > 1.0 + Atmosphere.MARGIN:
+			inside = false
+	_check(inside, "atmosphere: particles wrap around the view and never drift away")
+	var tex := Visuals.form_texture("fire", false)
+	if tex != null:
+		var sz := Visuals.sprite_size(tex, 44.0)
+		_check(is_equal_approx(sz.y, 44.0) or is_equal_approx(sz.x, 44.0 * Visuals.SPRITE_MAX_ASPECT), "shadow: sprite_size gives the drawn size")
+	_check(Visuals.SHADOW_WIDTH < 1.0 and Visuals.SHADOW_FLAT < 0.5 and Visuals.SHADOW_COLOR.a <= 0.3,
+		"shadow: narrower than the body, flat and light")
+
+
+## Hero animation (GDD 13) and the two short beats around a run (GDD 2.5): every clip has its sheet; the clip follows
+## the walking pace, casts and hits; each ending has its own clip and word; the Revive intro holds the first wave;
+## the run end banner waits, can be skipped and then lets the next screen open.
+func _run_hero() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	for clip: String in Visuals.HERO_ANIMS:
+		_check(Visuals.hero_frames(clip) >= 4, "hero: clip %s has a sheet (%d frames)" % [clip, Visuals.hero_frames(clip)])
+	_check(Visuals.hero_frame("death", 99.0, 9) == 8, "hero: a one-shot clip holds its last frame")
+	_check(Visuals.hero_frame("idle", 8.0 / 7.0 + 0.01, 8) == 0, "hero: a looping clip wraps to its first frame")
+	var seen := {}
+	for i in 40:
+		seen[Visuals.hero_frame("exhausted", 1.0 + i * 0.111, 9)] = true
+	_check(seen.keys().min() == 5 and seen.keys().max() == 8, "hero: the exhausted clip keeps breathing on one knee (frames 5-8)")
+	var h := HeroAnim.new()
+	h.tick(0.1, 0.0)
+	_check(h.clip() == "idle", "hero: stands while fighting")
+	h.tick(0.1, 34.0)
+	_check(h.clip() == "walk", "hero: walks between waves")
+	h.tick(0.1, 90.0)
+	_check(h.clip() == "run", "hero: runs between floors")
+	h.cast()
+	_check(h.clip() == "cast" and h.time() > 0.0, "hero: a spell plays the cast clip from its release frame")
+	_check(not h.hurt(), "hero: a hit does not cut the cast")
+	h.tick(1.0, 90.0)
+	_check(h.clip() == "run", "hero: the cast ends and the base clip returns")
+	_check(h.hurt() and h.clip() == "hurt", "hero: a hit plays the hurt clip")
+	h.tick(1.0, 0.0)
+	_check(not h.hurt() and h.clip() == "idle", "hero: a second hurt clip waits for its cooldown")
+	h.play_intro(&"get_up")
+	h.cast()
+	_check(h.clip() == "get_up", "hero: nothing interrupts the Revive intro")
+	h.tick(2.0, 0.0)
+	_check(h.clip() == "idle", "hero: the intro ends")
+	var clips := {}
+	for why: StringName in [&"death", &"exhausted", &"retreat", &"cap", &"gate", &"crown", &"f999"]:
+		clips[why] = HeroAnim.end_clip(why)
+	_check(clips[&"death"] == "death" and clips[&"exhausted"] == "exhausted" and clips[&"retreat"] == "retreat"
+		and clips[&"cap"] == "victory" and clips[&"f999"] == "victory", "hero: each ending has its own clip")
+	h.end(&"exhausted")
+	h.cast()
+	h.tick(30.0, 90.0)
+	_check(h.clip() == "exhausted", "hero: the ending clip stays until the screen changes")
+	# the Revive intro holds the run (real time) and spends nothing
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	var was_free: bool = RM.stamina_free
+	RM.stamina_free = false
+	RM.start_run()
+	var got := []
+	var on_intro := func(kind: StringName, seconds: float) -> void: got.append([kind, seconds])
+	EventBus.run_intro.connect(on_intro)
+	RM.begin_intro(&"revive")
+	EventBus.run_intro.disconnect(on_intro)
+	_check(got.size() == 1 and got[0][0] == &"revive" and is_equal_approx(float(got[0][1]), float(P["revive_pause_s"])),
+		"intro: Revive announces its clip and pause")
+	var st0: float = RM.run.stamina
+	var t0: float = RM.run.time
+	RM.call("_physics_process", float(P["revive_pause_s"]) * 0.5)
+	_check(RM.intro_left > 0.0 and is_equal_approx(RM.run.stamina, st0) and is_equal_approx(RM.run.time, t0),
+		"intro: the run waits and no Stamina is spent")
+	var WV: Script = load("res://scenes/realm/world_view.gd")
+	_check(is_equal_approx(float(WV.call("pace_target")), 0.0), "intro: the hero stands during the intro")
+	RM.call("_physics_process", float(P["revive_pause_s"]))
+	RM.call("_physics_process", 1.0 / 60.0)
+	_check(RM.intro_left <= 0.0 and RM.run.time > t0, "intro: the run starts after the pause")
+	RM.state = RunManager.State.FLOOR_TRANSITION
+	_check(float(WV.call("pace_target")) >= HeroAnim.RUN_PACE, "pace: the hero runs to the next floor")
+	RM.state = RunManager.State.WAVE_GAP
+	var gap_pace := float(WV.call("pace_target"))
+	_check(gap_pace >= HeroAnim.WALK_PACE and gap_pace < HeroAnim.RUN_PACE, "pace: the hero walks between waves")
+	RM.state = RunManager.State.BOSS
+	_check(is_equal_approx(float(WV.call("pace_target")), 0.0), "pace: the hero stands in a fight")
+	RM.begin_intro(&"revive")
+	RM.retreat()
+	_check(RM.intro_left <= 0.0 and RM.state == RunManager.State.END, "intro: a run that ends clears the intro")
+	RM.stamina_free = was_free
+	# run end banner: words exist, it waits, a click after the guard skips it
+	var Banner: Script = load("res://scenes/ui/run_end_banner.gd")
+	for kind: String in ["death", "exhausted", "retreat", "cap", "victory"]:
+		_check(tr("ui.runend." + kind) != "ui.runend." + kind, "banner: text for %s" % kind)
+	_check(str(Banner.call("kind_of", &"gate")) == "victory" and str(Banner.call("kind_of", &"exhausted")) == "exhausted",
+		"banner: gate, crown and f999 read as a victory")
+	var banner: Control = Banner.new()
+	banner.set("reason", &"exhausted")
+	banner.set("floor_num", 12)
+	add_child(banner)
+	var done := [0]
+	banner.connect("finished", func() -> void: done[0] += 1)
+	banner.call("_process", float(P["run_end_skip_after_s"]) * 0.5)
+	banner.call("skip")
+	_check(done[0] == 0, "banner: an early click does not skip it")
+	banner.call("_process", float(P["run_end_skip_after_s"]))
+	banner.call("skip")
+	_check(done[0] == 1, "banner: a click after the guard skips it")
+	banner.call("_process", float(P["run_end_pause_s"]))
+	_check(done[0] == 1, "banner: it finishes only once")
+	banner.queue_free()
+	var timed: Control = Banner.new()
+	add_child(timed)
+	timed.connect("finished", func() -> void: done[0] += 10)
+	timed.call("_process", float(P["run_end_pause_s"]) - 0.05)
+	_check(done[0] == 1, "banner: it stays for the pause")
+	timed.call("_process", 0.1)
+	_check(done[0] == 11, "banner: it ends by itself after run_end_pause_s")
+	timed.queue_free()
+	_check(float(P["run_end_pause_s"]) <= 2.5 and float(P["revive_pause_s"]) <= 1.5, "pauses stay short")
+	Profile.reset()
+
+
 ## A plain test enemy (status fields included) at a distance from the hero and a lane offset.
 func _dummy(cs: CombatSim, dist: float, hp: float, y := 0.0) -> Dictionary:
 	var e := {
@@ -1417,10 +1912,37 @@ func _run_rebirth() -> void:
 	RM.dev_boss(F)
 	RM.combat.clear()
 	RM._on_boss_killed()
-	_check(RM.state == RM.State.END and RM.run.death_reason == &"gate" and Profile.rebirth_ready(),
-		"rebirth: the F110 gate boss ends the run for Rebirth (R1)")
+	_check(RM.state != RM.State.END and Profile.rebirth_rights() == 1,
+		"rebirth: the F110 step boss banks a Rebirth right and the run goes on (R1, no floor limit in Act 2)")
 	_check(RM.run.mc_earned == Formulas.boss_mutatecoin(1), "rebirth: Mutate Abundance I doubles boss MutateCoin")
+	var earned := []
+	var on_right := func(n: int) -> void: earned.append(n)
+	EventBus.rebirth_right_earned.connect(on_right)
+	_kill_boss(120)
+	EventBus.rebirth_right_earned.disconnect(on_right)
+	_check(RM.state != RM.State.END and Profile.rebirth_rights() == 2 and earned == [2],
+		"rebirth: a second step boss in the same run banks a second right")
+	RM.retreat()
 	_check(Profile.node_level("vitality_1") == 2, "rebirth: Auto-Node Architect fills the template at run end")
+	var rc_before := Profile.rebirthcoin
+	Profile.do_rebirth()
+	_check(Profile.rebirths == 3 and Profile.rebirthcoin - rc_before == 2 * int(P["rebirth_rc_per_rebirth"])
+		and Profile.rebirth_rights() == 0, "rebirth: one Rebirth uses every waiting right (R1 -> R3, +2 RC)")
+	_check(Formulas.max_floor(0, false) == int(P["act1_last_floor"]) and Formulas.max_floor(1, false) == int(P["act2_last_floor"]),
+		"rebirth: F100 is the only limit before the Crown (Act 1), Act 2 is open to F200")
+	# the Crown at a low Rebirth count applies the rights that still wait, without a reset
+	Profile.rebirths = 4
+	Profile.boss_killed_cycle.assign(range(10, 191, 10))
+	Profile.nodes["vitality_1"] = 2
+	rc_before = Profile.rebirthcoin
+	RM.start_run()
+	_kill_boss(200)
+	_check(RM.run.death_reason == &"crown" and Profile.rebirths == 10 and Profile.rebirthcoin - rc_before == 6
+		and Profile.node_level("vitality_1") == 2, "rebirth: the Crown applies waiting rights (R4 -> R10, +6 RC, no reset)")
+	Profile.crown = false
+	Profile.relic = false
+	Profile.rb.erase("rb_crown_of_eternity")
+	Profile.asc = 0
 	Profile.rebirths = 10
 	Profile.boss_killed_cycle = []
 	RM.start_run()
@@ -1457,7 +1979,9 @@ func _run_endless() -> void:
 	Profile.rebirths = 9
 	RM.start_run()
 	_kill_boss(Formulas.gate_floor(9))
-	_check(RM.run.death_reason == &"gate" and Formulas.gate_floor(9) == 190, "endless: the F190 gate ends R9")
+	_check(RM.state != RM.State.END and Profile.rebirth_rights() == 1 and Formulas.gate_floor(9) == 190,
+		"endless: the F190 step boss banks the last Rebirth right (R9)")
+	RM.retreat()
 	Profile.do_rebirth()
 	_check(Profile.rebirths == 10 and Formulas.max_floor(10, false) == a2, "endless: R10 opens F200")
 	RM.start_run()

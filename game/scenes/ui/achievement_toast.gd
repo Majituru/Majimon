@@ -12,6 +12,7 @@ var _card: PanelContainer
 var _name: Label
 var _desc: Label
 var _busy := false
+var _tween: Tween
 
 
 ## Builds the hidden card and listens for unlocks.
@@ -23,7 +24,6 @@ func _ready() -> void:
 	sb.set_border_width_all(2)
 	_card.add_theme_stylebox_override("panel", sb)
 	_card.custom_minimum_size = Vector2(380, 0)
-	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.visible = false
 	add_child(_card)
 	var h := HBoxContainer.new()
@@ -48,6 +48,7 @@ func _ready() -> void:
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc.custom_minimum_size = Vector2(300, 0)
 	v.add_child(_desc)
+	UiTheme.click_to_close(_card, _dismiss)
 	EventBus.achievement_unlocked.connect(_on_unlocked)
 
 
@@ -73,8 +74,15 @@ func _next() -> void:
 	_card.position = Vector2(x, -_card.size.y)
 	_card.modulate.a = 1.0
 	_card.visible = true
-	var tw := create_tween()
-	tw.tween_property(_card, "position:y", 18.0, FADE_S).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(SHOW_S if _queue.size() < 3 else SHOW_S * 0.35)   # a burst (old save) moves faster
-	tw.tween_property(_card, "modulate:a", 0.0, FADE_S)
-	tw.tween_callback(_next)
+	_tween = create_tween()
+	_tween.tween_property(_card, "position:y", 18.0, FADE_S).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_interval(SHOW_S if _queue.size() < 3 else SHOW_S * 0.35)   # a burst (old save) moves faster
+	_tween.tween_property(_card, "modulate:a", 0.0, FADE_S)
+	_tween.tween_callback(_next)
+
+
+## A click on the card closes it at once; the next queued achievement follows.
+func _dismiss() -> void:
+	if _tween != null:
+		_tween.kill()
+	_next()

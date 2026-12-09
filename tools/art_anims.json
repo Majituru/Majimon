@@ -1,0 +1,412 @@
+{
+ "_note": "PixelLab Character animasyon tarifi (art_import.py chars-create / chars-animate). Oyuncu metni degildir; yalnizca uretim istemidir.",
+ "moves": {
+  "quad": {
+   "Idle": "idle in place: breathing calmly, the chest rises and falls, the tail sways gently and the ears twitch once; all four feet stay planted; it ends in exactly the pose it started in",
+   "Walk": "walking forward in place with a steady four-legged walk cycle: the legs step one after another, the head bobs slightly and the tail sways",
+   "Run": "a continuous running cycle in place: a bounding four-legged gallop, the legs stretch far out and gather under the body again and again, ears and tail stream back; it keeps running the whole time"
+  },
+  "biped": {
+   "Idle": "idle in place: breathing calmly, the chest rises and falls, the tail sways gently and the arms shift slightly; the feet stay planted; it ends in exactly the pose it started in",
+   "Walk": "walking forward in place on its two legs: the legs step one after the other, the arms swing and the tail sways",
+   "Run": "a continuous running cycle in place on its two legs: the body leans forward, the legs pump quickly again and again, arms and tail stream back; it keeps running the whole time"
+  },
+  "float": {
+   "Idle": "hovering in place: the body bobs gently up and down while the wings or tentacles wave slowly; it ends in exactly the pose it started in",
+   "Walk": "gliding slowly forward in place: slow steady beats of the wings or ripples of the tentacles, the body tilted slightly forward",
+   "Run": "a continuous fast flight in place: the body leans far forward, quick strong beats again and again, feathers or tentacles stream straight back; it keeps flying fast the whole time"
+  }
+ },
+ "classes": {
+  "naji": {
+   "body": "quad",
+   "base": "a small brown and cream fox-like creature with big ears and a fluffy tail, on four legs",
+   "evo": "a brown and cream wolf-fox creature with large ears and two fluffy tails, on four legs",
+   "Attack": "attacking: it braces its legs, snaps its head forward and barks out a small white pulse of energy from its mouth, then returns to its ready stance",
+   "Skill": "special attack: it rears up on its hind legs, slams both front paws down on the ground and a ring of white shock energy bursts out around it, then it returns to its ready stance"
+  },
+  "fire": {
+   "body": "biped",
+   "base": "a small fire lizard creature with dark rock scales, an orange belly, a flaming crest and a flame on the tip of its tail, standing upright",
+   "evo": "a fire dragon-lizard with black rock armour plates, glowing lava cracks, a flaming crest and a blazing tail, standing upright with claws",
+   "Attack": "attacking: it leans back, then snaps forward with its mouth wide open and spits a small burst of fire, then returns to its ready stance",
+   "Skill": "special attack: it crouches low, its crest and tail flames flare up huge, it roars toward the sky and flames and lava erupt up around its body, then it returns to its ready stance"
+  },
+  "water": {
+   "body": "quad",
+   "base": "a light blue water creature like a sea-dragon pup with fin ears and a big wave-shaped tail, on four legs",
+   "evo": "a blue water dragon with fin frills and a large curling wave tail, on four legs",
+   "Attack": "attacking: it lowers its head, puffs its cheeks and shoots a short thin jet of water forward from its mouth, then returns to its ready stance",
+   "Skill": "special attack: its wave tail swells and curls high over its back, it swings the tail forward and a big splash of water crashes around it, then it returns to its ready stance"
+  },
+  "earth": {
+   "body": "quad",
+   "base": "a small rock tortoise with a stone-plated shell and a leafy sprout on top, on four legs",
+   "evo": "a large rock tortoise with a heavy stone-plated shell and leaves on top, on four legs",
+   "Attack": "attacking: it pulls its head back into the shell, then thrusts it forward and spits a small stone, then returns to its ready stance",
+   "Skill": "special attack: it lifts its front legs and stomps the ground hard, the shell shakes and dust and small rocks burst up around it, then it returns to its ready stance",
+   "Run": "a continuous hurried scurry in place: the tortoise keeps its round stone shell and its small beaked tortoise head exactly as they are, no ears, while its four short stubby legs paddle quickly again and again and the leaves on top shake; it keeps hurrying the whole time"
+  },
+  "air": {
+   "body": "float",
+   "base": "a white and pale blue feathered bird spirit hovering with spread wings and long tail feathers",
+   "evo": "a white and blue storm phoenix hovering with wide wings and swirling cloud feathers",
+   "Attack": "attacking: it sweeps one wing forward in a sharp slash that throws a small curved blade of wind, then returns to hovering",
+   "Skill": "special attack: it spins around quickly with its wings spread while a whirlwind of white air swirls around its body, then it returns to hovering"
+  },
+  "light": {
+   "body": "biped",
+   "base": "a cream and gold fawn creature with golden antlers and a small sun star above its head, standing upright",
+   "evo": "a radiant white and gold stag spirit with tall golden antlers and a sun crown, standing upright",
+   "Attack": "attacking: it lowers its antlers forward, the star above its head flashes and a small bolt of golden light shoots forward, then it returns to its ready stance",
+   "Skill": "special attack: it raises both arms and its head to the sky, its antlers blaze and a pillar of golden light shines down over it, then it returns to its ready stance"
+  },
+  "void": {
+   "body": "float",
+   "base": "a dark purple floating void creature with one big eye, a starry cloak body and trailing tentacles",
+   "evo": "a large dark purple floating void creature with one big eye, crystal horns and long tentacles",
+   "Attack": "attacking: its eye glows bright, the tentacles pull back and then thrust forward, launching a small dark purple orb, then it returns to hovering",
+   "Skill": "special attack: its body contracts and the tentacles curl inward, a dark swirling vortex opens around it and pulses outward, then it returns to hovering"
+  },
+  "life": {
+   "body": "biped",
+   "base": "a green plant creature with leaf frills, a pink flower bud on its head and a curled fern tail, standing upright",
+   "evo": "a green plant creature with large leaves, a pink blooming flower on its head and a fern tail, standing upright",
+   "Attack": "attacking: it whips one leafy arm forward and flings a small thorn dart, then returns to its ready stance",
+   "Skill": "special attack: it plants its feet, the flower on its head blooms wide and glowing vines and leaves sprout up around it, then it returns to its ready stance"
+  },
+  "death": {
+   "body": "biped",
+   "base": "a dark purple feathered raven creature wearing a bird skull mask, with a dark orb at the tip of its tail, standing upright on bird legs",
+   "evo": "a large dark feathered reaper bird creature with a skull mask and a ghostly orb at the tip of its tail, standing upright",
+   "Attack": "attacking: it slashes forward with one wing claw in a sharp arc that leaves a crescent of purple spirit energy, then returns to its ready stance",
+   "Skill": "special attack: it spreads both wings wide, the dark orb flares and ghostly purple wisps are drawn in toward it from all around, then it returns to its ready stance"
+  }
+ },
+ "lunamon": {
+  "body": "quad",
+  "subject": "a small tan and cream fox pup with big ears and a bushy tail, on four legs"
+ },
+ "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death.",
+ "enemy_moves": {
+  "quad": {
+   "Idle": "idle in place: breathing heavily, the chest rises and falls, the head shifts slightly and the tail sways; all four feet stay planted; it ends in exactly the pose it started in",
+   "Walk": "walking forward in place with a steady four-legged walk cycle: the legs step one after another, the head bobs slightly and the tail sways",
+   "Death": "defeated: it flinches back as if struck hard (no slash, weapon or impact effect is drawn), its legs give way and it collapses onto its side on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  },
+  "biped": {
+   "Idle": "idle in place: breathing heavily, the chest rises and falls and the arms shift slightly; the feet stay planted; it ends in exactly the pose it started in",
+   "Walk": "walking forward in place on its two legs: the legs step one after the other with heavy steps and the arms swing",
+   "Death": "defeated: it staggers back as if struck hard (no slash, weapon or impact effect is drawn), drops to its knees and collapses forward onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  },
+  "float": {
+   "Idle": "hovering in place: the body bobs gently up and down while the wings beat slowly; it ends in exactly the pose it started in",
+   "Walk": "flying forward in place: steady beats of its wings, the body bobs slightly with each beat",
+   "Death": "defeated: it jolts as if struck hard (no slash, weapon or impact effect is drawn), loses its lift, tumbles down to the ground and lies still, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  },
+  "crawl": {
+   "Idle": "idle in place: its raised head sways slowly from side to side and its body shifts; it ends in exactly the pose it started in",
+   "Walk": "slithering forward in place: its long body ripples in smooth S-shaped waves along the ground while the head stays raised",
+   "Death": "defeated: it rears back as if struck hard (no slash, weapon or impact effect is drawn), goes limp and drops flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  },
+  "bug": {
+   "Idle": "idle in place: its legs shift, its feelers twitch and the body rises and falls slightly; it ends in exactly the pose it started in",
+   "Walk": "scuttling forward in place: its thin legs step quickly one after another, the body stays low and steady",
+   "Death": "defeated: it flinches back as if struck hard (no slash, weapon or impact effect is drawn), its legs curl in and it drops onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  },
+  "plant": {
+   "Idle": "idle in place: its leaves rustle and its vines sway slowly; the roots stay planted; it ends in exactly the pose it started in",
+   "Walk": "shuffling forward in place on its root feet: the roots step one after another and the leafy body sways from side to side",
+   "Death": "defeated: it shudders as if struck hard (no slash, weapon or impact effect is drawn), its leaves wither and droop and it collapses into a heap on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+  }
+ },
+ "enemies": {
+  "tusker_cub": {
+   "body": "quad",
+   "subject": "a small brown wild boar piglet with short tusks and a bristly dark mane, on four legs",
+   "Attack": "attacking: it lowers its head, lunges a short step forward and rams upward with its tusks, then returns to its ready stance"
+  },
+  "mossback_brute": {
+   "body": "quad",
+   "subject": "a big brown forest bear whose back is covered in thick tree bark and green moss, on four legs",
+   "Attack": "attacking: it rears up slightly and swipes one heavy clawed front paw forward, then returns to its ready stance"
+  },
+  "pebble_gremlin": {
+   "body": "biped",
+   "subject": "a small tan gremlin with big pointed ears, a green leaf hood and a leaf skirt, holding a wooden slingshot",
+   "Attack": "attacking: it pulls the band of its slingshot far back, aims and lets go, a small grey pebble flies out forward, then returns to its ready stance"
+  },
+  "timber_wolf": {
+   "body": "quad",
+   "subject": "a lean grey and white forest wolf with a bushy dark tail, on four legs",
+   "Attack": "attacking: it lunges its head forward and snaps its jaws in a fast bite, then returns to its ready stance"
+  },
+  "bramblefang_alpha": {
+   "body": "quad",
+   "subject": "a huge brown wolf-bear beast with pale branching antlers wrapped in thorny green vines, on four legs with big claws",
+   "Attack": "attacking: it rears up on its hind legs and slams one huge clawed front paw down in front of it, then returns to its ready stance",
+   "Skill": "special attack: it plants its feet, throws its head back in a roar and shakes its vine-wrapped antlers, a volley of sharp green thorns flies out of the antlers toward the left side of the image, then it returns to its ready stance; nothing flies to the right"
+  },
+  "thorn_lasher": {
+   "body": "plant",
+   "subject": "a bushy plant creature made of thorny green leaves, walking on brown roots, with two long thorny vine whips curling above it",
+   "Attack": "attacking: it draws one long thorny vine back and cracks it forward like a whip, then returns to its ready stance"
+  },
+  "granite_tortoise": {
+   "body": "quad",
+   "subject": "a huge tortoise carrying a mossy grey boulder as its shell, on four thick scaly legs",
+   "Attack": "attacking: it pulls its head back toward the shell, then thrusts it forward in a hard snapping bite, then returns to its ready stance",
+   "Walk": "plodding slowly forward in place: its four thick legs take heavy slow steps one after another, the boulder shell rocks slightly; it stays a tortoise with the same shell and head"
+  },
+  "spore_pod": {
+   "body": "plant",
+   "subject": "a carnivorous plant creature with a wide open fanged mouth, green purple-spotted skin and clusters of purple spore berries on its back, standing on root feet",
+   "Attack": "attacking: it leans back, its mouth swells and it spits a ball of purple poison spores forward, then returns to its ready stance"
+  },
+  "briar_viper": {
+   "body": "crawl",
+   "subject": "a thin green snake with rows of thorns along its back, coiled with its head raised",
+   "Attack": "attacking: it coils back, then strikes its head forward in a lightning-fast bite with fangs bared, then returns to its ready stance"
+  },
+  "ironbark_colossus": {
+   "body": "biped",
+   "subject": "a giant golem made of mossy rocks and twisted ancient tree roots, with a wooden bearded face and huge stone fists, standing upright",
+   "Attack": "attacking: it raises both huge stone fists over its head and smashes them down on the ground in front of it, dust and small rocks burst up, then returns to its ready stance",
+   "Skill": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, its roots tighten and the rock plates glow faintly green while it braces, then it lowers its arms and returns to its ready stance"
+  },
+  "reef_ripper": {
+   "body": "bug",
+   "subject": "a turquoise spiky-shelled shore crab with one giant white-toothed claw and thin pointed legs",
+   "Attack": "attacking: it raises its giant claw high and snaps it shut in a hard pinch forward, then returns to its ready stance"
+  },
+  "coral_hulk": {
+   "body": "biped",
+   "subject": "a hulking dark teal sea brute with pink coral growing over its shoulders and head and big fists, standing upright",
+   "Attack": "attacking: it winds one big fist back and throws a heavy punch forward with a splash of water, then returns to its ready stance"
+  },
+  "brine_spitter": {
+   "body": "quad",
+   "subject": "a blue frog-like amphibian with fin crests and two huge puffed white cheeks, crouching on four legs",
+   "Attack": "attacking: its cheeks swell even bigger, then it shoots a thin fast jet of water forward from its mouth and the cheeks deflate, then returns to its ready stance",
+   "Walk": "hopping forward in place: it crouches, makes a short hop and lands, again and again, its big cheeks wobbling"
+  },
+  "skim_fin": {
+   "body": "float",
+   "subject": "a flying fish with green-blue scales, big orange and cream wing fins and sharp teeth, gliding in the air",
+   "Attack": "attacking: it darts forward with a quick snap of its toothed jaws, then returns to its ready stance",
+   "Walk": "gliding forward in place: its wing fins flutter quickly and its tail fin swishes from side to side"
+  },
+  "tidebreaker_kraken": {
+   "body": "crawl",
+   "subject": "a giant dark blue octopus wearing a golden seashell crown, with many curling tentacles with teal suckers",
+   "Attack": "attacking: it lifts two thick tentacles high and whips them down hard in front of it one after the other, then returns to its ready stance",
+   "Idle": "idle in place: its big head pulses slowly and the tips of its tentacles curl and uncurl; it ends in exactly the pose it started in",
+   "Walk": "crawling forward in place on its tentacles: the tentacles reach forward and pull in rolling waves while the big head bobs",
+   "Death": "defeated: it recoils as if struck hard (no slash, weapon or impact effect is drawn), its tentacles go limp and it slumps flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left",
+   "Skill": "special attack: it lifts several tentacles up, its crown glows and glowing blue orbs of water form above it and are hurled forward, then returns to its ready stance"
+  },
+  "talon_harpy": {
+   "body": "biped",
+   "subject": "a white and grey feathered harpy bird creature with wild spiky feathers, long clawed wing arms and big taloned feet, standing upright",
+   "Attack": "attacking: it hops up a little and rakes forward with its clawed wing arms in two quick slashes, then returns to its ready stance"
+  },
+  "cumulus_ram": {
+   "body": "quad",
+   "subject": "a huge ram with big curled horns and a thick fleece of grey storm cloud with small sparks of lightning, on four hooved legs",
+   "Attack": "attacking: it lowers its horned head, charges a short step and butts forward hard with a gust of wind, then returns to its ready stance"
+  },
+  "gale_hawk": {
+   "body": "float",
+   "subject": "a blue and white hawk in flight with its wings spread wide and teal wind trails on the wing tips",
+   "Attack": "attacking: it beats both wings forward in one sharp stroke and throws a curved teal blade of wind forward, then returns to its ready stance",
+   "Death": "defeated: it jolts as if struck hard, its wings fold and it drops to the ground, then the whole body breaks apart into small drifting feathers and particles that fade away; the last frames are completely empty, nothing is left"
+  },
+  "zephyr_wisp": {
+   "body": "float",
+   "subject": "a small spinning white and blue whirlwind with two glowing eyes",
+   "Attack": "attacking: it spins faster, stretches forward and lashes out with a whip of wind, then shrinks back to its normal spin, then returns to its ready stance",
+   "Walk": "spinning forward in place: the funnel of wind whirls round and round quickly and sways from side to side",
+   "Death": "defeated: it wobbles as if struck hard (no slash, weapon or impact effect is drawn), its spin slows and the funnel unravels into loose wisps of air that drift apart until nothing is left"
+  },
+  "tempest_roc": {
+   "body": "biped",
+   "subject": "a giant mountain eagle with a white head, blue-grey wings edged with yellow lightning bolts and big yellow talons, standing with its wings raised",
+   "Attack": "attacking: it sweeps both huge wings forward in one powerful clap that sends out a shockwave of wind and lightning, then returns to its ready stance",
+   "Idle": "idle in place: it breathes, its raised wings shift slightly and small sparks of lightning flicker along the feathers; it ends in exactly the pose it started in",
+   "Walk": "striding forward in place on its big taloned feet: the feet step one after the other, the raised wings bob with each step",
+   "Skill": "special attack: it keeps its wings raised as they are, throws its head forward and screeches with its beak wide open, sparks crackle along its feathers and three small crackling balls of lightning fly out of its beak one after another toward the left side of the image; every effect has faded away by the end and it is back in its ready stance"
+  },
+  "magma_jackal": {
+   "body": "quad",
+   "subject": "a lean black jackal with cracked rock skin, glowing orange lava cracks and embers dripping from its jaws, on four legs",
+   "Attack": "attacking: it lunges its head forward and snaps its glowing jaws in a fiery bite with a small burst of flame, then returns to its ready stance"
+  },
+  "basalt_shell": {
+   "body": "biped",
+   "subject": "a hulking golem of black volcanic rock with glowing orange lava cracks and huge boulder fists, standing upright",
+   "Attack": "attacking: it winds one huge rock fist back and throws a heavy punch forward with a spray of lava sparks, then returns to its ready stance"
+  },
+  "cinder_salamander": {
+   "body": "quad",
+   "subject": "a red salamander with flames along its back and a long curled flaming tail, low on four legs",
+   "Attack": "attacking: it rears its head back, then spits a glowing ball of embers forward from its mouth, then returns to its ready stance"
+  },
+  "ember_beetle": {
+   "body": "bug",
+   "subject": "a small round beetle with a glowing orange lava shell and dark legs",
+   "Attack": "attacking: it hops forward and rams with its glowing shell in a small burst of sparks, then hops back, then returns to its ready stance",
+   "Walk": "hopping forward in place: it crouches and makes quick small hops again and again, its shell glowing"
+  },
+  "vulcan_wyrm": {
+   "body": "quad",
+   "subject": "a giant wingless lava dragon with red scales, dark horns, glowing lava cracks and a flaming tail tip, on four clawed legs",
+   "Attack": "attacking: it rears its head back, then thrusts it forward with jaws wide open and breathes a short cone of fire, then returns to its ready stance",
+   "Skill": "special attack: it raises its head and its flaming tail to the sky and roars, burning embers shoot up from its tail and rain down in front of it, then returns to its ready stance"
+  },
+  "sap_mantis": {
+   "body": "bug",
+   "subject": "a giant emerald green praying mantis with leaf-shaped wings and two sharp scythe arms, on thin legs",
+   "Attack": "attacking: it raises both scythe arms and slashes them forward one after the other in a quick double cut, then folds them back, then returns to its ready stance"
+  },
+  "heartwood_bull": {
+   "body": "quad",
+   "subject": "a massive bull whose body is woven from thick brown roots and vines with green moss, with curved horns, on four hooves",
+   "Attack": "attacking: it lowers its horns, charges a short step and tosses its head upward in a goring strike, then returns to its ready stance"
+  },
+  "nectar_moth": {
+   "body": "float",
+   "subject": "a giant fluffy cream moth with dark pink wings patterned with glowing flowers, hovering",
+   "Attack": "attacking: it flutters its wings hard and fires a beam of glowing golden pollen forward from its body, then returns to its ready stance",
+   "Walk": "fluttering forward in place: its big wings beat slowly and softly and its fluffy body bobs up and down"
+  },
+  "canopy_hopper": {
+   "body": "bug",
+   "subject": "a bright green grasshopper with leaf-like wings and big folded hind legs",
+   "Attack": "attacking: it springs forward and kicks with its strong hind legs, then hops back, then returns to its ready stance",
+   "Walk": "hopping forward in place: it crouches on its big hind legs, springs up in a short hop and lands, again and again"
+  },
+  "verdant_stag": {
+   "body": "quad",
+   "subject": "an ancient forest stag made of bark and green leaves with huge branch antlers covered in pink blossoms, on four slender legs",
+   "Attack": "attacking: it lowers its head, steps forward and sweeps its huge blossoming antlers upward in a heavy strike, petals scatter, then returns to its ready stance",
+   "Skill": "healing bloom: it raises its head, its antlers glow green, the blossoms open and soft green light and petals swirl around its body, then it returns to its ready stance"
+  },
+  "marrow_ripper": {
+   "body": "biped",
+   "subject": "a hunched pale grave ghoul with bony ribs and very long bone claws, crouching on two legs with its claws near the ground",
+   "Attack": "attacking: it raises one long clawed arm and swings it down forward in a heavy raking slash, then returns to its ready stance",
+   "Walk": "loping forward in place in a hunched crouch: its legs shuffle and its long clawed arms swing low"
+  },
+  "ossuary_hulk": {
+   "body": "biped",
+   "subject": "a hulking dark golem covered in plates of broken white bone armour, with big fists, standing upright",
+   "Attack": "attacking: it lifts one huge bone-plated fist and hammers it down forward, then returns to its ready stance"
+  },
+  "wail_specter": {
+   "body": "float",
+   "subject": "a floating purple ghost with a screaming hollow face, clawed hands and a wispy tail of mist",
+   "Attack": "attacking: it throws its head back in a scream, then hurls a glowing purple soul orb forward from its hands, then returns to its ready stance",
+   "Walk": "drifting forward in place: its misty body ripples and sways and its wispy tail trails and waves",
+   "Death": "defeated: it wails, its misty body thins and tears apart into wisps of purple smoke that drift upward until nothing is left"
+  },
+  "dusk_bat": {
+   "body": "float",
+   "subject": "a large dark purple bat with red eyes and bony wings spread wide, flying",
+   "Attack": "attacking: it folds its wings and dives forward in a quick swooping bite, then flaps back up, then returns to its ready stance"
+  },
+  "dread_revenant": {
+   "body": "float",
+   "subject": "a giant floating wraith lord in dark robes with a broken crown and a skull face, wrapped in purple spirit flames, with clawed hands",
+   "Attack": "attacking: it raises one clawed hand wreathed in dark purple fire and swings it down forward in a heavy slash, then returns to its ready stance",
+   "Idle": "hovering in place: its robes and purple flames flicker and ripple and it bobs slowly; it ends in exactly the pose it started in",
+   "Walk": "gliding forward in place: its robes and purple flames stream behind it as it floats",
+   "Death": "defeated: it recoils, its purple flames gutter out, its robes collapse inward and it dissolves into wisps of purple smoke that drift upward until nothing is left",
+   "Skill": "special attack: it thrusts both clawed hands out toward the left side of the image, its purple flames flare and several glowing purple soul bolts shoot out of its hands one after another, flying to the left, then it returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image."
+  },
+  "sunmane_lion": {
+   "body": "quad",
+   "subject": "a white marble-skinned lion with a big golden mane and a golden tail tuft, on four legs",
+   "Attack": "attacking: it rears up slightly and swipes forward with one glowing golden paw, then returns to its ready stance"
+  },
+  "alabaster_rhino": {
+   "body": "quad",
+   "subject": "a huge rhino made of white stone blocks with one big golden horn, on four thick legs",
+   "Attack": "attacking: its body stays exactly where it is, looking toward the left side of the image; it only dips its head down and jabs its golden horn upward in a short hard thrust, a small flash of light at the horn tip, then lifts its head back to its ready stance; the horn stays on the left side of the body in every frame"
+  },
+  "prism_owl": {
+   "body": "float",
+   "subject": "a white and gold owl with crystal feathers in pale rainbow colours and its wings spread wide, hovering",
+   "Attack": "attacking: its eyes glow bright and it fires a thin piercing beam of golden light forward, then returns to its ready stance"
+  },
+  "halo_firefly": {
+   "body": "float",
+   "subject": "a small golden firefly with clear wings and a bright glowing yellow tail",
+   "Attack": "attacking: it darts forward and jabs with its glowing tail in a small flash of light, then darts back, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
+   "Walk": "buzzing forward in place: its wings blur with fast beats, its glowing tail pulses and its body bobs"
+  },
+  "solar_griffin": {
+   "body": "quad",
+   "subject": "a giant griffin with a white eagle head, a golden sun halo, golden wings and a white lion body with gold markings, standing on four legs",
+   "Attack": "attacking: it rears up and slashes forward with its two front talons one after the other, then returns to its ready stance",
+   "Skill": "light wave: it spreads its golden wings wide, its halo blazes and a wide crescent wave of golden light sweeps forward from its wings, then it folds them back to its ready stance"
+  },
+  "rift_panther": {
+   "body": "quad",
+   "subject": "a sleek black-purple panther with tiny stars in its fur and a long curled tail, crouching low on four legs",
+   "Attack": "attacking: it pounces a short step forward and slashes with one front paw, leaving a streak of purple shadow, then returns to its ready stance"
+  },
+  "nebula_crab": {
+   "body": "bug",
+   "subject": "a huge crab with a shell of jagged purple crystals with glowing cracks, two heavy claws and thick legs",
+   "Attack": "attacking: it raises one heavy crystal claw glowing with purple energy and smashes it down forward, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image."
+  },
+  "star_beholder": {
+   "body": "float",
+   "subject": "a floating dark purple orb covered in many pink eyes with one giant central eye, surrounded by orbiting crystal shards",
+   "Attack": "attacking: its big central eye glows bright, then three thin straight purple laser beams shoot out of the eye horizontally to the left edge of the image, then the glow fades and it returns to its ready pose; nothing is drawn on the right side of the orb",
+   "Walk": "floating forward in place: the orb bobs slowly, its eyes blink and the crystal shards circle around it",
+   "Death": "defeated: its eyes close, cracks spread across the orb and it shatters into shards and sparks that fade until nothing is left"
+  },
+  "void_leech": {
+   "body": "crawl",
+   "subject": "a purple segmented space worm with a round toothed mouth and glowing stripes, its body curled in an S shape",
+   "Attack": "attacking: it coils back and lunges its round toothed mouth forward in a quick bite, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
+   "Walk": "wriggling forward in place through the air: its segmented body ripples in S-shaped waves and its round mouth opens and closes"
+  },
+  "astral_leviathan": {
+   "body": "float",
+   "subject": "a giant floating serpent-dragon of the void with a dark purple starry body, glowing lines, a horned head and blade-like fins, coiled in the air",
+   "Attack": "attacking: it coils back, then whips its bladed tail forward in a heavy sweeping strike that trails dark purple energy, then returns to its ready stance",
+   "Idle": "hovering in place: its long starry body undulates slowly and its fins ripple; it ends in exactly the pose it started in",
+   "Walk": "swimming forward through the air in place: its long starry body undulates in slow waves and its fins ripple",
+   "Death": "defeated: it recoils, the stars in its body go dark, it sinks to the ground and breaks apart into dark shards and sparks that fade until nothing is left",
+   "Skill": "laser rain: it rears its head up, the glowing lines on its body blaze and many thin purple laser beams fire forward from its body, then it returns to its ready stance"
+  },
+  "blight_ravager": {
+   "body": "quad",
+   "subject": "a big mutated bear with burnt black fur and glowing purple veins, on four clawed legs",
+   "Attack": "attacking: it rears up slightly and swipes one heavy clawed front paw forward, trailing purple sparks, then returns to its ready stance"
+  },
+  "ash_juggernaut": {
+   "body": "biped",
+   "subject": "a giant corrupted forest golem of black stone and dead grey roots with a faint purple glow and huge fists, standing upright",
+   "Attack": "attacking: it raises both huge fists and pounds them down on the ground in front of it, a burst of grey ash flies up, then returns to its ready stance"
+  },
+  "hex_crow": {
+   "body": "float",
+   "subject": "a giant raven with black feathers edged in dark magenta flames and red eyes, its wings spread, in flight",
+   "Attack": "attacking: it beats its wings forward and flings several small bolts of black and magenta fire forward one after another, then returns to its ready stance"
+  },
+  "cinder_wolf": {
+   "body": "quad",
+   "subject": "a mutated dark grey wolf with a mane and tail of magenta-red flames, on four legs",
+   "Attack": "attacking: it lunges its head forward and snaps its jaws in a fast bite with a flash of magenta flame, then returns to its ready stance"
+  },
+  "ruinbringer_beast": {
+   "body": "quad",
+   "subject": "a giant horned beast with a dark stone-like hide, glowing crimson cracks and a mane of black and crimson flames, on four clawed legs",
+   "Attack": "attacking: it rears up on its hind legs and smashes both clawed front paws down in front of it, cracks of crimson fire burst from the ground, then returns to its ready stance",
+   "Skill": "special attack: it throws its head back and roars, its flame mane flares and a wide fan of black and crimson fireballs shoots forward, then returns to its ready stance"
+  }
+ }
+}

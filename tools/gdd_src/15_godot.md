@@ -192,7 +192,7 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
      → [F ≤ blitz_last_floor] BLITZ (10 dalga tek seferde, hasarsız; 8 sn koruması → kalan dalgalar WAVE)
      | [F ≤ B] CRUISE_WAVE (trail_waves dalga, coin × trail_coin_scale)
      | WAVE (w = 0..9)
-     → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → kapı/Crown ise END)
+     → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → F100 kapısı (R0) / Crown ise END; Act 2 kapı Boss'u hak biriktirir, run sürer)
      → [F % 10 == 0] pending_cards += 1 (card_earned sinyali; ekran açılmaz)
      → FLOOR_TRANSITION (Blitz {{P:blitz_floor_transition_s}} / Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn, otomatik kayıt, snapshot) → ...
      → END (ölüm | Stamina 0 ("exhausted") | Retreat → SUMMARY; kapı → [ilk kez: Act 1 ara sahnesi] → REBIRTH_SCREEN; Crown → final ara sahnesi; F999)
@@ -228,7 +228,7 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
 | 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: F1 … F(50 − Cruise) Blitz (hasarsız), kalan katlar Cruise (Cruise uzunluğu `blitz_cruise_floors`), F10–F50 Boss'ları Boss Pass ile geçilir ve 5 kart hakkı Select Card'da birikir (Blitz hiç bölünmez). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Blitz katı {{P:blitz_guard_s}} sn'de bitmezse kalan dalgalar hasar verir. |
 | 4 | Node fiyatı | Coin Gain I'in 5 seviyesi tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
 | 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
-| 6 | R10 → F200 → Endless RC | F190 kapısı R10'u verir ve F200 açılır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
+| 6 | R10 → F200 → Endless RC | F190 kapı Boss'u son Rebirth hakkını verir (run durmaz); F200 ilk Rebirth'ten beri açıktır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
 | 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de 20'şer dalga, 4 farklı tohumla oynatılır. Sim beklenen değer akışıdır; tek bir rastgele 20 dalgalık örneğin hasar gürültüsü toleransla aynı büyüklüktedir, bu yüzden 4 tohumun ortalaması alınır. Sabit bir orduyla 8 tohum oynatılır. Godot'taki ortalama dalga süresi `sim.py::fight` sonucunun ±%15, alınan hasar ±%30 içinde olmalıdır (tam sayı vuruşları ve gerçek kontrol süreleri hasar gürültüsünü büyütür; Majimon yeniden doldurma süresi senaryoda 2 sn sabittir). Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
 | 8 | Kart teklifi | Aynı tohumla 10 000 teklif üretilir. Nadirlik frekansları ağırlıkların ±%1 içinde olmalıdır. Kopya teklif ve uygunsuz kart görülmemelidir. |
 | 9 | Kayıt | Kart teklifi açıkken ya da "Later" ile kapatılmışken çıkış yapılıp girilir: aynı teklif ve aynı sayıda bekleyen hak gelir. Kat ortasında çıkış yapılıp girilir: kat başından devam edilir ve o katın NC'si iki kez verilmez. |

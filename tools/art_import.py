@@ -12,6 +12,11 @@ PixelLab uretimi MCP araclariyla yapilir (unzoom_image vb.); bu betik onun onces
   python3 art_import.py fetch                # biten islerin ham ciktisini tools/art_raw/ altina indirir
   python3 art_import.py process [GRUP]       # ham cikti -> arka plan temizligi, kirpma, ayna -> game/art/
   python3 art_import.py sheet GRUP [raw]     # inceleme tablosu (scratch klasorune)
+  python3 art_import.py characters [ANAHTAR] # PixelLab Character'larinin yon ve animasyon karelerini indirir (hak harcamaz)
+  python3 art_import.py chars-create [ANAHTAR ...]            # sprite'tan PixelLab Character kurar (0,25 hak; yon uretmez)
+  python3 art_import.py chars-animate [ANAHTAR ...] [--only=Ad] [--redo]  # animasyonlari siraya koyar (1 hak / animasyon)
+  python3 art_import.py anims [ANAHTAR ...]  # Character kareleri -> game/art/<tur>/anim/<kimlik>_<klip>.png sayfalari (hak harcamaz)
+  python3 art_import.py fx                   # atmosfer partikulleri: tools/art_raw/fx -> game/art/fx (hak harcamaz)
 Ham ciktilar saklanir: son islem (kesme, ayna) uretim hakki harcamadan yeniden yapilabilir.
 """
 import glob
@@ -22,7 +27,7 @@ import subprocess
 import sys
 from collections import deque
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Majimon Character & Maps")
@@ -186,7 +191,8 @@ def unzoom(group):
 
 FOLDERS = {"1_core": "Majimon 1 - Hero, LunaMon, Majimon", "2_act1_maps": "Majimon 2 - Act 1 Maps",
            "3_act1_monsters": "Majimon 3 - Act 1 Monsters", "4_cards": "Majimon 4 - Cards", "5_fusion": "Majimon 5 - Fusion Majimon",
-           "6_act2_monsters": "Majimon 6 - Act 2 Monsters", "7_act2_maps": "Majimon 7 - Act 2 Maps"}
+           "6_act2_monsters": "Majimon 6 - Act 2 Monsters", "7_act2_maps": "Majimon 7 - Act 2 Maps",
+           "8_ui": "Majimon 8 - UI", "9_fx": "Majimon 9 - FX"}   # 8_ui: PixelLab'te dogrudan uretilen arayuz gorselleri (konsepti yok; ornek: imlec)
 LIB_FILE = os.path.join(ROOT, "tools", "art_library.json")
 OBJECT_MAX = 256        # PixelLab nesneleri en cok 256x256; daha buyukleri Creator galerisine gider
 MAP_TILE = 64           # bolge sahnesi PixelLab haritasina bu boyda kare karolarla aktarilir
@@ -397,6 +403,316 @@ def fetch():
     print(n, "indirildi")
 
 
+CHAR_DOWNLOAD = "https://api.pixellab.ai/mcp/characters/%s/download"
+
+
+def characters(key=None):
+    """PixelLab Character'larinin (art_library.json "characters") yon ve animasyon karelerini
+    tools/art_raw/<anahtar>_character/ altina indirir: rotations/<yon>.png, anim/<ad>/NN.png (yalniz bakis yonu). Hak harcamaz."""
+    import shutil
+    import tempfile
+    import zipfile
+    lib = json.load(open(LIB_FILE))
+    for k, c in sorted(lib.get("characters", {}).items()):
+        if key and k != key:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            z = os.path.join(tmp, "c.zip")
+            code = subprocess.run(["curl", "-sS", "-L", "-o", z, "-w", "%{http_code}", CHAR_DOWNLOAD % c["id"]], capture_output=True, text=True).stdout
+            if code != "200":
+                print("bekliyor", k, code)   # 423: bitmemis is var
+                continue
+            dst = os.path.join(RAW, k + "_character")
+            for part in ("rotations", "anim"):   # ref.png (bizim tuvale oturtulmus sprite'imiz) kalir
+                shutil.rmtree(os.path.join(dst, part), ignore_errors=True)
+            count = {}
+            with zipfile.ZipFile(z) as zf:
+                for name in sorted(zf.namelist()):
+                    part = name.split("/")
+                    if not name.endswith(".png") or ".." in part:
+                        continue
+                    if len(part) == 3 and part[1] == "rotations":
+                        out = os.path.join(dst, "rotations", slug(part[2][:-4]) + ".png")
+                    elif len(part) == 5 and part[1] == "animations" and part[3] == c["facing"]:
+                        anim = slug(part[2])
+                        out = os.path.join(dst, "anim", anim, "%02d.png" % count.get(anim, 0))
+                        count[anim] = count.get(anim, 0) + 1
+                    else:
+                        continue
+                    os.makedirs(os.path.dirname(out), exist_ok=True)
+                    with open(out, "wb") as fh:
+                        fh.write(zf.read(name))
+            print(k, "->", os.path.relpath(dst, ROOT), count)
+    hero_anims()
+    unit_anims([key] if key else None)
+
+
+ANIM_FILE = os.path.join(ROOT, "tools", "art_anims.json")
+CHAR_CANVAS = 256    # Character tuvali (PixelLab animasyon tuvaliyle ayni; en cok 256)
+CHAR_FIT = 232       # figurun en uzun kenari bundan buyukse tuvale sigmasi icin kucultulur (hareket payi kalir)
+CHAR_FOOT = 12       # figurun altinda birakilan bosluk
+CHAR_OPEN_CLIPS = ("Run", "Death")   # bitis karesi verilmeyen klipler: kosu dongude kalir, olum duran poza donmez
+CHAR_ENEMY_FACING = "south-west"   # dusmanlar sola bakar
+CHAR_ENEMY_ACTS = (1,)             # animasyonu uretilen Act'ler (regions.json "act")
+CHAR_ENEMY_CLIPS = ("Walk", "Attack", "Death")
+CHAR_BOSS_CLIPS = ("Idle", "Walk", "Attack", "Skill", "Death")
+CHAR_FACING = "south-east"   # oyundaki bakis yonu (saga bakan 3/4 gorunum); animasyon yalnizca bu yonde uretilir
+
+
+def char_plan():
+    """Canlandirilacak formlar: anahtar -> {name, sprite (game/art yolu), subject, body, anims: {ad: hareket}}.
+    9 temel + 9 Evolved form (Idle, Walk, Run, Attack, Skill) ve LunaMon (Idle, Walk, Run). Tarif: art_anims.json."""
+    spec = json.load(open(ANIM_FILE))
+    classes = json.load(open(os.path.join(DATA, "classes.json")))
+    plan = {}
+    for c in classes:
+        s = spec["classes"][c["id"]]
+        for form, suffix in (("base", ""), ("evo", "_evo")):
+            anims = dict(spec["moves"][s["body"]])
+            for name in ("Idle", "Walk", "Run", "Attack", "Skill"):   # sinifa ozel tarif govde tarifinin yerine gecer
+                anims[name] = s.get(name, anims.get(name))
+            plan["%s_%s" % (form, c["id"])] = {"name": c[form], "sprite": "majimon/%s%s.png" % (c["id"], suffix),
+                                              "subject": s[form], "body": s["body"], "anims": anims}
+    plan["lunamon"] = {"name": "LunaMon", "sprite": "companion/lunamon.png", "subject": spec["lunamon"]["subject"],
+                       "body": spec["lunamon"]["body"], "anims": dict(spec["moves"][spec["lunamon"]["body"]])}
+    plan.update(enemy_plan(spec))
+    return plan
+
+
+def enemy_plan(spec=None):
+    """Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder.
+    Normal dusman Walk, Attack, Death; Region Boss Idle, Walk, Attack, Skill, Death. Sola bakarlar."""
+    spec = spec or json.load(open(ANIM_FILE))
+    plan = {}
+    for r in json.load(open(os.path.join(DATA, "regions.json"))):
+        if r["act"] not in CHAR_ENEMY_ACTS:
+            continue
+        for m in r["monsters"]:
+            s = spec["enemies"][slug(m["name"])]
+            moves = spec["enemy_moves"][s["body"]]
+            clips = CHAR_BOSS_CLIPS if m["role"] == "boss" else CHAR_ENEMY_CLIPS
+            plan["enemy_" + slug(m["name"])] = {
+                "name": "A%d R%02d - %s" % (r["act"], r["idx"], m["name"]), "sprite": "enemy/%s.png" % slug(m["name"]),
+                "subject": s["subject"], "body": s["body"], "role": m["role"], "region": r["idx"],
+                "anims": {c: s.get(c, moves.get(c)) for c in clips},
+                "facing": CHAR_ENEMY_FACING, "folder": "3_act1_monsters" if r["act"] == 1 else "6_act2_monsters"}
+    return plan
+
+
+def char_ref(k, p):
+    """Formun sprite'ini CHAR_CANVAS tuvale oturtur (gerekirse CHAR_FIT'e kucultur) ve tools/art_raw/<k>_character/
+    altina ref.png ile aynasini yazar. (klasor, tuvaldeki figur, olcek) dondurur."""
+    im = Image.open(os.path.join(ART, p["sprite"])).convert("RGBA")
+    scale = min(1.0, CHAR_FIT / float(max(im.size)))
+    if scale < 1.0:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.NEAREST)
+    c = Image.new("RGBA", (CHAR_CANVAS, CHAR_CANVAS), (0, 0, 0, 0))
+    c.paste(im, ((CHAR_CANVAS - im.width) // 2, CHAR_CANVAS - CHAR_FOOT - im.height), im)
+    d = os.path.join(RAW, k + "_character")
+    os.makedirs(d, exist_ok=True)
+    c.save(os.path.join(d, "ref.png"))
+    c.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(d, "ref_mirror.png"))
+    return d, im, scale
+
+
+def chars_create(keys):
+    """Oyundaki sprite'tan PixelLab Character kurar (uretim yok: butun yonler bizden, 0,25 hak). Sprite CHAR_CANVAS
+    tuvale oturtulur (gerekirse CHAR_FIT'e kucultulur). Kullanici yalnizca bakis yonunu istedigi icin oteki yonler
+    uretilmez: saga bakanlara ayni sprite, sola bakanlara aynasi konur. Kimlik art_library.json "characters"a yazilir."""
+    lib = json.load(open(LIB_FILE))
+    plan = char_plan()
+    st = {}
+    for k in keys:
+        if k in lib["characters"]:
+            print("var:", k)
+            continue
+        p = plan[k]
+        d, im, scale = char_ref(k, p)
+        right = _lib_upload(os.path.join(d, "ref.png"), st)
+        left = _lib_upload(os.path.join(d, "ref_mirror.png"), st)
+        facing = p.get("facing", CHAR_FACING)
+        folder = p.get("folder", "1_core")
+        own, other = (("south-east", "east", "north-east", "north"), ("south-west", "west", "north-west"))
+        if facing.endswith("west"):   # sprite sola bakiyor: sola bakan yonlere kendisi, saga bakanlara aynasi
+            own, other = ("south-west", "west", "north-west", "north"), ("south-east", "east", "north-east")
+        dirs = {x: right for x in own}
+        dirs.update({x: left for x in other})
+        text = mcp_call("create_character", {"name": p["name"], "description": p["subject"], "mode": "v3", "n_directions": 8,
+                                             "view": "low top-down", "reference_image_url": right, "direction_images": dirs})
+        mm = re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", text)
+        if not mm:
+            print("HATA", k, text[:400])
+            continue
+        lib["characters"][k] = {"id": mm.group(0), "name": p["name"], "facing": facing, "folder": folder,
+                                "canvas": [CHAR_CANVAS, CHAR_CANVAS], "figure": list(im.size), "scale": round(scale, 4),
+                                "animations": {}}
+        with open(LIB_FILE, "w") as fh:
+            json.dump(lib, fh, indent=1, sort_keys=True)
+        try:
+            mcp_call("add_to_project", {"project_id": lib["folders"][folder], "asset_id": mm.group(0)})
+        except RuntimeError as ex:
+            print("klasor:", k, str(ex)[:200])
+        print("kuruldu:", k, mm.group(0), "figur", im.size, "olcek", round(scale, 3))
+
+
+def chars_animate(keys, only=None, redo=False):
+    """Formlarin animasyonlarini siraya koyar (pixminimax, 8 kare, yalnizca bakis yonu: animasyon basina 1 hak).
+    Baslangic ve bitis karesi duran pozdur; boylece klip kendi basina doner (CHAR_OPEN_CLIPS haric: kosu dongude kalir).
+    Grup kimlikleri kutuphaneye yazilir; --redo eskisini siler."""
+    lib = json.load(open(LIB_FILE))
+    plan = char_plan()
+    st = {}
+    for k in keys:
+        c = lib["characters"][k]
+        ref = None
+        for name, action in plan[k]["anims"].items():
+            if (only and name not in only) or (name in c["animations"] and not redo):
+                continue
+            if ref is None:
+                ref = _lib_upload(os.path.join(char_ref(k, plan[k])[0], "ref.png"), st)
+            args = {"character_id": c["id"], "directions": [c["facing"]], "mode": "pixminimax", "frame_count": 8,
+                    "animation_name": name, "action_description": action, "subject_description": plan[k]["subject"]}
+            closed = name not in CHAR_OPEN_CLIPS
+            if closed:
+                args["end_frame_url"] = ref
+            old = c["animations"].get(name, {}).get("group")
+            if old:   # yeniden uretim: eskisi hesapta kalmasin
+                try:
+                    mcp_call("delete_animation", {"character_id": c["id"], "animation_group_id": old})
+                except RuntimeError as ex:
+                    print("silinemedi:", k, name, str(ex)[:160])
+            import time
+            mm = None
+            for attempt in range(40):   # PixelLab ayni anda sinirli sayida is alir: dolu ise bekleyip yeniden dener
+                try:
+                    text = mcp_call("animate_character", args)
+                except RuntimeError as ex:
+                    text = "HATA " + str(ex)
+                mm = re.search(r"group[^0-9a-f]*([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", text)
+                if mm:
+                    break
+                if attempt == 0:
+                    print("bekliyor:", k, name, " ".join(text.split())[:260], flush=True)
+                time.sleep(45)
+            if not mm:
+                print("HATA", k, name, " ".join(text.split())[:300])
+                continue
+            c["animations"][name] = {"group": mm.group(1), "frames": 9,
+                                     "made_with": "pixminimax custom" + (", ends at the rest pose" if closed else ", open cycle")}
+            with open(LIB_FILE, "w") as fh:
+                json.dump(lib, fh, indent=1, sort_keys=True)
+            print("sirada:", k, name, " ".join(l.strip() for l in text.splitlines() if l.strip().startswith(("cost", "status", "group")))[:200], flush=True)
+
+
+HERO_CELL = 256      # animasyon karesinin kenari (PixelLab tuvali); game/scripts/systems/visuals.gd HERO_CELL ile ayni
+HERO_ANCHOR = "cast"  # ilk karesi duran poz olan (ozel) animasyon: figurun yeri ve boyu bundan olculur
+
+
+def hero_anims():
+    """Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png ->
+    game/art/hero/anim/<ad>.png (yan yana HERO_CELL karelik hucreler). Duran figurun merkezi hucre merkezine kaydirilir;
+    boylece oyun, kareyi duragan sprite ile ayni noktaya cizer. Hak harcamaz."""
+    src = os.path.join(RAW, "hero_character", "anim")
+    if not os.path.isdir(src):
+        return
+    ref = Image.open(os.path.join(src, HERO_ANCHOR, "00.png")).convert("RGBA")
+    box = ref.getbbox()
+    dx = HERO_CELL // 2 - (box[0] + box[2]) // 2
+    dy = HERO_CELL // 2 - (box[1] + box[3]) // 2
+    static = Image.open(os.path.join(ART, "hero", "hero.png")).size
+    if abs((box[3] - box[1]) - static[1]) > 2:
+        print("UYARI: animasyondaki figur boyu", box[3] - box[1], "duragan sprite", static[1])
+    out_dir = os.path.join(ART, "hero", "anim")
+    os.makedirs(out_dir, exist_ok=True)
+    for name in sorted(os.listdir(src)):
+        frames = sorted(glob.glob(os.path.join(src, name, "*.png")))
+        if not frames:
+            continue
+        sheet_im = Image.new("RGBA", (HERO_CELL * len(frames), HERO_CELL), (0, 0, 0, 0))
+        for i, f in enumerate(frames):
+            im = Image.open(f).convert("RGBA")
+            if im.size != (HERO_CELL, HERO_CELL):
+                print("UYARI: beklenmeyen kare boyu", f, im.size)
+            cell = Image.new("RGBA", (HERO_CELL, HERO_CELL), (0, 0, 0, 0))
+            cell.paste(im, (dx, dy))
+            sheet_im.paste(cell, (i * HERO_CELL, 0))
+        sheet_im.save(os.path.join(out_dir, name + ".png"))
+    print("hero animasyon sayfalari:", os.path.relpath(out_dir, ROOT), "figur boyu", box[3] - box[1], "kaydirma", (dx, dy))
+
+
+UNIT_DEATH_FROM = 3   # olum klibinin oyuna giren ilk karesi: ilk kareler duran poz ve (cogu klipte) tuvalden tasan vurus izi
+UNIT_LOOP_SEARCH = 4  # acik kosu klibinde son karenin eslestigi kare ilk bu kadar kare icinde aranir
+
+
+def _frame_diff(a, b):
+    """Iki karenin ortalama piksel farki (0 = ayni)."""
+    return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 4.0
+
+
+def unit_anims(keys=None):
+    """Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz):
+    tools/art_raw/<anahtar>_character/anim/<klip>/NN.png -> game/art/<tur>/anim/<kimlik>_<klip>.png (yan yana
+    CHAR_CANVAS karelik hucreler; kareler tuvaldeki yeriyle kalir, oyun figuru CHAR_FOOT / CHAR_FIT ile hizalar:
+    game/scripts/systems/visuals.gd UNIT_CELL / UNIT_FOOT / UNIT_FIT ayni degerlerdir).
+    - Kapali klip (son kare = ilk kare): son kare atilir; sayfa bastan sona dongudur.
+    - Acik kosu (Run): ilk kareler duran pozdan kosuya gecistir; son karenin en cok benzedigi kareden sonrasi alinir,
+      boylece sayfa temiz bir dongudur.
+    - Olum (Death): UNIT_DEATH_FROM karesinden baslar, son kare bostur."""
+    plan = char_plan()
+    n = 0
+    for k in sorted(plan):
+        if keys and k not in keys:
+            continue
+        src = os.path.join(RAW, k + "_character", "anim")
+        if not os.path.isdir(src):
+            continue
+        sprite = plan[k]["sprite"]
+        out_dir = os.path.join(ART, os.path.dirname(sprite), "anim")
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.path.splitext(os.path.basename(sprite))[0]
+        for clip in sorted(os.listdir(src)):
+            frames = [Image.open(f).convert("RGBA") for f in sorted(glob.glob(os.path.join(src, clip, "*.png")))]
+            if len(frames) < 4:
+                continue
+            if any(im.size != (CHAR_CANVAS, CHAR_CANVAS) for im in frames):
+                print("UYARI: beklenmeyen kare boyu", k, clip)
+            step = sum(_frame_diff(frames[i], frames[i + 1]) for i in range(len(frames) - 1)) / (len(frames) - 1)
+            if clip == "death":
+                use = frames[UNIT_DEATH_FROM:]
+            elif _frame_diff(frames[0], frames[-1]) <= max(1.5, 0.5 * step):
+                use = frames[:-1]
+            elif clip == "run":
+                j = min(range(1, UNIT_LOOP_SEARCH + 1), key=lambda i: _frame_diff(frames[-1], frames[i]))
+                use = frames[j + 1:]
+            else:
+                print("UYARI: kapanmayan klip (son kare atildi)", k, clip, round(_frame_diff(frames[0], frames[-1]), 1))
+                use = frames[:-1]
+            sheet_im = Image.new("RGBA", (CHAR_CANVAS * len(use), CHAR_CANVAS), (0, 0, 0, 0))
+            for i, im in enumerate(use):
+                sheet_im.paste(im, (i * CHAR_CANVAS, 0))
+            sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, clip)))
+            n += 1
+    print("birim animasyon sayfalari:", n)
+
+
+def fx():
+    """Atmosfer partikulleri (GDD 13.1): tools/art_raw/fx/*.png (PixelLab'te uretilen 32 px nesneler, klasor
+    "Majimon 9 - FX") -> game/art/fx/. Yalnizca bos kenarlar kirpilir; piksel degismez."""
+    src = os.path.join(RAW, "fx")
+    n = 0
+    for f in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+        if not f.endswith(".png"):
+            continue
+        im = Image.open(os.path.join(src, f)).convert("RGBA")
+        box = im.getbbox()
+        if box:
+            im = im.crop(box)
+        os.makedirs(os.path.join(ART, "fx"), exist_ok=True)
+        im.save(os.path.join(ART, "fx", f))
+        n += 1
+    print(n, "partikul islendi")
+
+
 def cutout(im, keep_pockets=False, tol=14, pocket_min=10):
     """Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler."""
     im = im.convert("RGBA")
@@ -487,6 +803,12 @@ def process(group=None):
         with open(path, "w") as fh:
             json.dump(old, fh, indent=1, sort_keys=True)
     print(n, "dosya islendi")
+    if group in (None, "1_core"):
+        hero_anims()
+    if group is None:
+        unit_anims()
+    if group in (None, "9_fx"):
+        fx()
 
 
 def sheet(group, raw=False, out_dir="/private/tmp/claude-501/s/861880102722/scratchpad/px"):
@@ -543,6 +865,17 @@ if __name__ == "__main__":
         fetch()
     elif cmd == "process":
         process(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "characters":
+        characters(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "chars-create":
+        chars_create(sys.argv[2:] or sorted(char_plan()))
+    elif cmd == "chars-animate":
+        chars_animate([a for a in sys.argv[2:] if not a.startswith("--")] or sorted(char_plan()),
+                      only=[a[7:] for a in sys.argv[2:] if a.startswith("--only=")] or None, redo="--redo" in sys.argv)
+    elif cmd == "anims":
+        unit_anims(sys.argv[2:] or None)
+    elif cmd == "fx":
+        fx()
     elif cmd == "sheet":
         sheet(sys.argv[2], len(sys.argv) > 3 and sys.argv[3] == "raw")
     else:

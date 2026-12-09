@@ -63,8 +63,16 @@ func _ready() -> void:
 	_view.add_child(_world)
 	for n: Dictionary in GameData.nodes:
 		_make_tile(n)
-	var hint := UiTheme.label(tr("ui.nodes.hint"), 13, UiTheme.TEXT_DIM)
-	hint.position = VIEW_RECT.position + Vector2(22, VIEW_RECT.size.y - 34)
+	var hint := PanelContainer.new()   # on a dark plate: node tiles can pass under it while panning
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var plate := UiTheme.box(Color(UiTheme.BG_DEEP, 0.82), 10)
+	plate.content_margin_left = 10
+	plate.content_margin_right = 10
+	plate.content_margin_top = 4
+	plate.content_margin_bottom = 4
+	hint.add_theme_stylebox_override("panel", plate)
+	hint.add_child(UiTheme.label(tr("ui.nodes.hint"), 13, UiTheme.TEXT_DIM))
+	hint.position = VIEW_RECT.position + Vector2(14, VIEW_RECT.size.y - 40)
 	add_child(hint)
 	_build_detail()
 	_tip = HintBubble.make(VIEW_RECT.position + Vector2(20, 20), 300)
@@ -161,6 +169,7 @@ func _make_tile(n: Dictionary) -> void:
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(func() -> void: _on_tile(id))
+	b.gui_input.connect(func(ev: InputEvent) -> void: _on_tile_input(id, ev))
 	_world.add_child(b)
 	var br: Array = BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])
 	var ic := UiIcon.make(str(br[1]), br[0], 32)
@@ -506,6 +515,16 @@ func _on_tile(id: String) -> void:
 		return
 	_selected = id
 	_refresh()
+
+
+## A double click on a node tile buys one level of it (the same purchase as the Buy button; ignored after a drag).
+func _on_tile_input(id: String, event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb == null or not mb.pressed or not mb.double_click or mb.button_index != MOUSE_BUTTON_LEFT or _drag_moved > 6.0:
+		return
+	_selected = id
+	if not Profile.buy_node(id):
+		_refresh()
 
 
 ## First node the player can buy now (default selection), else the Root.

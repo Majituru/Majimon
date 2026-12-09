@@ -49,6 +49,7 @@ def summary(prof, print_runs=False):
     out["act1_run_len_min_median"] = round(statistics.median(r["t"] for r in act1) / 60, 1)
     out["run_len_min_median"] = round(statistics.median(r["t"] for r in log) / 60, 1)
     out["run_len_min_max"] = round(max(r["t"] for r in log) / 60, 1)
+    out["run_len_min_max_act1"] = round(max(r["t"] for r in log if r["rb"] == 0) / 60, 1)
     # kullanici kurali: run icinde uzun sure hicbir sey satin alinamayan donem olmamali
     out["idle_max_s"] = round(max(r["idle_max"] for r in log), 1)
     out["idle_over_n"] = sum(1 for r in log for g in r["idle_gaps"] if g[0] >= TARGETS["idle_seconds_max"])
@@ -66,7 +67,10 @@ def summary(prof, print_runs=False):
     cyc = {}
     for r in log:
         cyc.setdefault(r["rb"], []).append(r)
-    out["cycle_hours"] = {k: round((v[-1]["total_h"] - (cyc[k - 1][-1]["total_h"] if k - 1 in cyc else 0)), 2) for k, v in cyc.items()}
+    # Act 2'de Rebirth basamaklari atlanabilir (R1 -> R3 ...): bir dongunun suresi, bir onceki DURULAN dongunun bitisinden olculur
+    keys = sorted(cyc)
+    ends = {k: (cyc[keys[i - 1]][-1]["total_h"] if i else 0) for i, k in enumerate(keys)}
+    out["cycle_hours"] = {k: round(v[-1]["total_h"] - ends[k], 2) for k, v in cyc.items()}
     out["cycle_runs"] = {k: len(v) for k, v in cyc.items()}
     return out, rr
 

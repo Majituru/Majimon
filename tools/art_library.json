@@ -940,6 +940,286 @@
    "kind": "object",
    "name": "Fusion - AbajiMon"
   },
+  "fx_ash_a": {
+   "id": "5ed04a4e-c50e-4f49-a3dd-b808ada7735a",
+   "kind": "object",
+   "name": "FX - ash_a"
+  },
+  "fx_ash_b": {
+   "id": "b06fce3d-8118-477e-86db-8b33fde228f8",
+   "kind": "object",
+   "name": "FX - ash_b"
+  },
+  "fx_bone": {
+   "id": "7d410e8e-c93f-4268-80c5-a16ed3163d86",
+   "kind": "object",
+   "name": "FX - bone"
+  },
+  "fx_bubble": {
+   "id": "8f66e807-1b3d-4adb-8b5b-f6656f3c56d1",
+   "kind": "object",
+   "name": "FX - bubble"
+  },
+  "fx_cloud": {
+   "id": "e858a1ea-ca95-40da-b9b1-a05bcb09e2fd",
+   "kind": "object",
+   "name": "FX - cloud"
+  },
+  "fx_confetti_gold": {
+   "id": "5cb90a23-9f67-4f1d-875b-bc4e98602e48",
+   "kind": "object",
+   "name": "FX - confetti_gold"
+  },
+  "fx_confetti_white": {
+   "id": "7b5d1995-5cad-4399-84f2-61545840ee64",
+   "kind": "object",
+   "name": "FX - confetti_white"
+  },
+  "fx_drop": {
+   "id": "55e68ab6-97d4-4688-9fea-1a2404eea5d8",
+   "kind": "object",
+   "name": "FX - drop"
+  },
+  "fx_dust_a": {
+   "id": "8fee765b-d690-40ba-a1c2-db33dddf21f1",
+   "kind": "object",
+   "name": "FX - dust_a"
+  },
+  "fx_dust_b": {
+   "id": "067fbdac-d902-4c3d-87c5-053a2dcbd3c4",
+   "kind": "object",
+   "name": "FX - dust_b"
+  },
+  "fx_ember": {
+   "id": "6d65fcc1-c58f-48ae-bbe3-e80ef2d360b6",
+   "kind": "object",
+   "name": "FX - ember"
+  },
+  "fx_ember_streak": {
+   "id": "36f76f70-a478-4ba7-82be-7dd121596c57",
+   "kind": "object",
+   "name": "FX - ember_streak"
+  },
+  "fx_feather_a": {
+   "id": "5341cb6d-b8a4-4873-8f2d-eee9d67c4a02",
+   "kind": "object",
+   "name": "FX - feather_a"
+  },
+  "fx_feather_b": {
+   "id": "a8003ddc-cbf7-4ad9-88d3-9542801d20c3",
+   "kind": "object",
+   "name": "FX - feather_b"
+  },
+  "fx_firefly": {
+   "id": "9762d13f-0a9c-42d4-8fe6-6471c4f7b808",
+   "kind": "object",
+   "name": "FX - firefly"
+  },
+  "fx_flame": {
+   "id": "b732ea4b-86bb-404d-ac52-12291a84e6a8",
+   "kind": "object",
+   "name": "FX - flame"
+  },
+  "fx_flame_spark": {
+   "id": "ad66eaf8-9b7b-4181-b6ed-ec1940949c80",
+   "kind": "object",
+   "name": "FX - flame_spark"
+  },
+  "fx_gust_a": {
+   "id": "07e4c097-0c07-46bc-b52f-6d050576942d",
+   "kind": "object",
+   "name": "FX - gust_a"
+  },
+  "fx_gust_b": {
+   "id": "d430a0dd-e320-439f-a676-32a7029097c2",
+   "kind": "object",
+   "name": "FX - gust_b"
+  },
+  "fx_leaf_brown": {
+   "id": "550a7da6-e95e-436a-8be5-5c35c961cea7",
+   "kind": "object",
+   "name": "FX - leaf_brown"
+  },
+  "fx_leaf_dark": {
+   "id": "d36764eb-d36a-4cb2-8a89-70e1be3c9eb7",
+   "kind": "object",
+   "name": "FX - leaf_dark"
+  },
+  "fx_leaf_green_a": {
+   "id": "b8873be4-a26a-4686-9ab1-ad03cf16c000",
+   "kind": "object",
+   "name": "FX - leaf_green_a"
+  },
+  "fx_leaf_green_b": {
+   "id": "c87cf727-6e91-4f34-b57e-98278d00743b",
+   "kind": "object",
+   "name": "FX - leaf_green_b"
+  },
+  "fx_leaf_maple": {
+   "id": "d527139e-41ac-4f8c-90e4-a128cae313f7",
+   "kind": "object",
+   "name": "FX - leaf_maple"
+  },
+  "fx_leaf_yellow": {
+   "id": "fe52e195-eca9-4f36-be26-59996c17a3b1",
+   "kind": "object",
+   "name": "FX - leaf_yellow"
+  },
+  "fx_mote_gold": {
+   "id": "4aab1061-318c-4a6e-8537-905dd582656f",
+   "kind": "object",
+   "name": "FX - mote_gold"
+  },
+  "fx_mote_void": {
+   "id": "3ca01a35-6b1a-4dfa-8a76-5fb23e45bead",
+   "kind": "object",
+   "name": "FX - mote_void"
+  },
+  "fx_orb_void": {
+   "id": "7ac49165-5efa-4160-ba56-f94b831d5692",
+   "kind": "object",
+   "name": "FX - orb_void"
+  },
+  "fx_petal_a": {
+   "id": "f6363687-98b9-4533-9716-f8fd916e034e",
+   "kind": "object",
+   "name": "FX - petal_a"
+  },
+  "fx_petal_b": {
+   "id": "a7b6b5ff-2c97-45a6-89a2-318a4e6cb43e",
+   "kind": "object",
+   "name": "FX - petal_b"
+  },
+  "fx_petal_c": {
+   "id": "ce54ded4-941b-4141-9f6a-31ab6e12211d",
+   "kind": "object",
+   "name": "FX - petal_c"
+  },
+  "fx_petal_gold": {
+   "id": "b4f56718-6322-4cb0-b7f3-8607dd1358cf",
+   "kind": "object",
+   "name": "FX - petal_gold"
+  },
+  "fx_pollen": {
+   "id": "a4060441-9ca8-4a12-b9e7-2140673babf1",
+   "kind": "object",
+   "name": "FX - pollen"
+  },
+  "fx_rain_a": {
+   "id": "32e33f18-dcb2-42c3-bb69-094b1f6ad78e",
+   "kind": "object",
+   "name": "FX - rain_a"
+  },
+  "fx_rain_b": {
+   "id": "e050ad23-49ee-4803-9eca-770e4b3fe715",
+   "kind": "object",
+   "name": "FX - rain_b"
+  },
+  "fx_ribbon_red": {
+   "id": "46a0a62f-2e5d-4735-9ff4-811bacbe1c27",
+   "kind": "object",
+   "name": "FX - ribbon_red"
+  },
+  "fx_seed": {
+   "id": "da3b3241-66b9-40e6-ba15-104fd67394fa",
+   "kind": "object",
+   "name": "FX - seed"
+  },
+  "fx_shard_void": {
+   "id": "aa0231ce-17a0-48dd-93f6-7d1523175e26",
+   "kind": "object",
+   "name": "FX - shard_void"
+  },
+  "fx_smoke_dark": {
+   "id": "674fe7d2-0b24-48b9-a6b4-87e58d51df5d",
+   "kind": "object",
+   "name": "FX - smoke_dark"
+  },
+  "fx_smoke_light": {
+   "id": "ab78a544-15e9-44e6-9fa7-81de2e4c3482",
+   "kind": "object",
+   "name": "FX - smoke_light"
+  },
+  "fx_snow_dot": {
+   "id": "1b14ef07-c98d-4fe7-8595-72603f1d1317",
+   "kind": "object",
+   "name": "FX - snow_dot"
+  },
+  "fx_snowflake": {
+   "id": "28149f86-df95-49f1-8987-9d08a8681af0",
+   "kind": "object",
+   "name": "FX - snowflake"
+  },
+  "fx_spark_crackle": {
+   "id": "dea6cbdb-3c03-4de7-bcd8-1991c58b7946",
+   "kind": "object",
+   "name": "FX - spark_crackle"
+  },
+  "fx_spark_streak": {
+   "id": "d873e502-9dcd-47e8-a169-ace36e2baa4a",
+   "kind": "object",
+   "name": "FX - spark_streak"
+  },
+  "fx_sparkle_gold": {
+   "id": "e501074a-ef08-4373-92a1-b6fad1b8de1e",
+   "kind": "object",
+   "name": "FX - sparkle_gold"
+  },
+  "fx_sparkle_pink": {
+   "id": "35507ec9-ef28-43c3-a89e-71f60045f462",
+   "kind": "object",
+   "name": "FX - sparkle_pink"
+  },
+  "fx_sparkle_sun": {
+   "id": "d8a8d42d-59df-4d79-84aa-7920e0ee9832",
+   "kind": "object",
+   "name": "FX - sparkle_sun"
+  },
+  "fx_sparkle_void": {
+   "id": "32c786cc-8344-4470-a50b-3bf50276dc75",
+   "kind": "object",
+   "name": "FX - sparkle_void"
+  },
+  "fx_splash": {
+   "id": "935dd3c4-6d5c-4eac-b71c-6fc7192731ed",
+   "kind": "object",
+   "name": "FX - splash"
+  },
+  "fx_spore": {
+   "id": "1270c6cf-ee90-4e2e-944b-b1048c9d9731",
+   "kind": "object",
+   "name": "FX - spore"
+  },
+  "fx_star_void": {
+   "id": "7cb1e62e-d573-4cf7-84ea-62ad9616fd87",
+   "kind": "object",
+   "name": "FX - star_void"
+  },
+  "fx_twinkle": {
+   "id": "5e95938d-704d-4971-9ce1-84c4c671dbe4",
+   "kind": "object",
+   "name": "FX - twinkle"
+  },
+  "fx_twinkle_white": {
+   "id": "1a33768f-8586-4066-a70f-14669df942df",
+   "kind": "object",
+   "name": "FX - twinkle_white"
+  },
+  "fx_wisp_cyan": {
+   "id": "2102d972-c9e6-49fb-aa2a-37c783797339",
+   "kind": "object",
+   "name": "FX - wisp_cyan"
+  },
+  "fx_wisp_soul": {
+   "id": "66cedab6-6793-4ca5-b7d4-4debc2d7ac91",
+   "kind": "object",
+   "name": "FX - wisp_soul"
+  },
+  "fx_wisp_teal": {
+   "id": "80ffe2ff-0a38-42a3-9b25-d879993115e5",
+   "kind": "object",
+   "name": "FX - wisp_teal"
+  },
   "hero": {
    "id": "0c225617-c649-4698-91bd-6cf37da1b3e3",
    "kind": "object",
@@ -1369,6 +1649,2578 @@
    "id": "52a4beff-1e40-4535-b2c3-4f48adf36154",
    "kind": "gallery",
    "name": "Map R20 - Aurelia Capital - top"
+  },
+  "ui_cursor": {
+   "id": "6a4169cc-35ca-4ccd-b2f5-d2aa4d9e713a",
+   "kind": "object",
+   "name": "UI - Cursor"
+  },
+  "ui_cursor_alt": {
+   "id": "769d929a-a902-4255-bd97-48bdb4e6f687",
+   "kind": "object",
+   "name": "UI - Cursor (alternative)"
+  }
+ },
+ "characters": {
+  "base_air": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "6070273b-f27e-42c2-9007-ce8612e21e24",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "a6a5f6ee-460b-45e2-823d-908c6e2f36bf",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "c8c0739a-6b9c-48f5-94d9-3aba98c8cce5",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "d1feca2b-a948-4f76-917d-3bdc25134ed3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "8800fcfc-94e7-4dbb-bda5-394fd932d603",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    146,
+    135
+   ],
+   "folder": "1_core",
+   "id": "f6c0254a-b8f0-4dd7-9a1a-3fbd30c84eb5",
+   "name": "AajiMon",
+   "scale": 1.0
+  },
+  "base_death": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "2151bc10-36ab-46fc-a9c4-a0f50602fd9c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "75e7898a-a66f-4112-a252-daf0a858238f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "c7a90397-e726-4f75-98f1-d0d20454d7de",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "89d9d4a5-d7d1-4ad8-aa24-c89668b8aa83",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "22900646-11d2-4995-bddd-f3168a186db1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    102,
+    116
+   ],
+   "folder": "1_core",
+   "id": "76e521f8-222f-4d3e-a492-806fb9b17d60",
+   "name": "DajiMon",
+   "scale": 1.0
+  },
+  "base_earth": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "24fb969f-28ed-4c8b-94a9-1455514939a1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "2bd5318a-3855-4332-a7ff-d368e3f3a19d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "538a4ab6-400a-4916-a0b6-12b115901cbf",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "83b6354e-dc58-45c8-9c77-14f8102808ed",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "1a52254b-67fc-476d-b6a7-f5b8472dbef3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    89,
+    86
+   ],
+   "folder": "1_core",
+   "id": "e5f039a9-7c34-4a32-b38e-e110d6acfb98",
+   "name": "EajiMon",
+   "scale": 1.0
+  },
+  "base_fire": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "de7b31f1-15c8-49b0-9805-71917880ab1a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "5c783f0a-1331-4a9f-9ff0-fe085f669c9b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "3df2a77d-79ce-48a5-a87a-9d5674b4f37b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "72fa00b9-1d3a-49f8-accd-a5f2ae794334",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "306665e6-b160-4ebe-b58d-6fcb1ae985d3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    91,
+    102
+   ],
+   "folder": "1_core",
+   "id": "3621f3d2-402e-49b0-9106-aee3ac047efc",
+   "name": "FajiMon",
+   "scale": 1.0
+  },
+  "base_life": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "61248d22-62e9-4137-aa70-24daa3595d9e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "ac304530-5619-4bf7-b89a-01e0750042aa",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "d92f7f86-48a7-45ae-be98-e2b009bc836b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "b4e1e2af-0c8a-475b-90db-326f75dfd259",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "9041aef2-370d-4746-a64d-848b106902dc",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    199,
+    232
+   ],
+   "folder": "1_core",
+   "id": "11b1fb37-0771-40c7-91a0-1d8022fbc3c8",
+   "name": "LiajiMon",
+   "scale": 0.7945
+  },
+  "base_light": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "f68da1fe-bc97-4a94-9c0e-1e406ae7a933",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "de3ac476-0da4-4113-8987-a42f812c7d22",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "e32db026-8d57-4829-a19b-6ed60b7f19da",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "738b85af-b1ce-4628-9e4d-545623457bad",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "87699ad3-afb1-4d00-abb5-0dc3e131da12",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    137,
+    232
+   ],
+   "folder": "1_core",
+   "id": "971b4989-0639-4180-8206-bb20a913141c",
+   "name": "LajiMon",
+   "scale": 0.8028
+  },
+  "base_naji": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "519a6dc5-e860-4f93-b886-b597f5ae2f73",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "7ae26347-515c-4488-9e24-dde9f288d8ae",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "7fdda362-a044-4501-a709-a2f84bb8b6d5",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "d5aca909-1df4-49fe-a450-d8bc1445ae1b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "5ed1fa71-fe7e-4264-91fa-9d9a60dbe486",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    122,
+    128
+   ],
+   "folder": "1_core",
+   "id": "89f16cd9-ea2d-473b-84a0-0a3bbfb1bb96",
+   "name": "NajiMon",
+   "scale": 1.0
+  },
+  "base_void": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "fcc0b080-2292-48b0-9763-975eb379b549",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "f34eb22e-d035-4e86-8335-26541f31cf4a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "473fdf25-31a6-4454-a840-5fee299691d1",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "66b053ab-fb62-490d-aab0-221b53ec1de4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "b7780203-9399-423a-825b-0bd995990a4b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    77,
+    104
+   ],
+   "folder": "1_core",
+   "id": "2d5cf246-7639-4dae-bbc7-3b3c855c2d77",
+   "name": "VajiMon",
+   "scale": 1.0
+  },
+  "base_water": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "f7970c3f-9d61-4877-a3c8-8f211f294883",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "6228098b-f243-45fc-b445-8ffe726d121f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "3091ce5b-0f51-44af-bd63-0103051c8b95",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "025e1c15-1fee-4d66-a552-abefa2a5b888",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a9eabb33-9c61-4781-8dee-921d77494127",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    232,
+    205
+   ],
+   "folder": "1_core",
+   "id": "04ff07a6-bfd6-4fbb-9823-6ddf7c156fb9",
+   "name": "WajiMon",
+   "scale": 1.0
+  },
+  "enemy_alabaster_rhino": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "feb1794d-8616-4c44-81ed-ed566e8412c5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "2b64b481-af3d-4c5d-8dde-1855909ea528",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "9ec5279f-b54d-45ea-b710-613f6b5ff736",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    197,
+    175
+   ],
+   "folder": "3_act1_monsters",
+   "id": "ec7d9c23-50ce-461b-8044-57718429c8e7",
+   "name": "A1 R08 - Alabaster Rhino",
+   "scale": 1.0
+  },
+  "enemy_ash_juggernaut": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "97979347-41b4-4f88-b402-9817bdf0777a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "1da46477-e325-415c-8e7a-bbaca2610a6a",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "8929966b-453a-4c8f-8a1d-f359a249237c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    193,
+    201
+   ],
+   "folder": "3_act1_monsters",
+   "id": "58f0aedf-7fec-40e7-82b7-1d6df0c3659f",
+   "name": "A1 R10 - Ash Juggernaut",
+   "scale": 1.0
+  },
+  "enemy_astral_leviathan": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "56937240-6b34-4322-bfe7-cd3c61b7609f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "7fbd3bbd-152f-4448-8ea9-d8112a71141b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "1168624f-c496-4620-a604-be4255afdf96",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "4cfec534-2e7d-439c-8b99-a29e19509aa1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "e4511072-0c32-4f5d-b3bf-2859df2b61e3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    197,
+    206
+   ],
+   "folder": "3_act1_monsters",
+   "id": "74023644-be5b-467e-ab02-fff0f635641a",
+   "name": "A1 R09 - Astral Leviathan",
+   "scale": 1.0
+  },
+  "enemy_basalt_shell": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "20341101-edf1-4274-947d-805804e10551",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "d6ac13c8-e0bc-43e0-87c3-b8a60b21aa92",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "2ce29db3-9583-4833-a33d-355d013c3f48",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    200,
+    201
+   ],
+   "folder": "3_act1_monsters",
+   "id": "c543fd81-2f4c-4b2b-97d6-9934ff25a3ab",
+   "name": "A1 R05 - Basalt Shell",
+   "scale": 1.0
+  },
+  "enemy_blight_ravager": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "2192dcab-4c44-4c82-9137-1efc0062cc4a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "c79e2ca3-f955-43f5-8923-074daabab20e",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "fe2cf4e2-0a37-4993-80c3-9ccac40297f7",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    196,
+    194
+   ],
+   "folder": "3_act1_monsters",
+   "id": "60bd2469-9359-458a-b7b0-a464551d7af3",
+   "name": "A1 R10 - Blight Ravager",
+   "scale": 1.0
+  },
+  "enemy_bramblefang_alpha": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "d69b1c12-a57d-4c86-9faa-fcd14e83a4d4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "75eab690-1ff9-407c-abdd-eb24786d4c23",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "0fa41dbe-1ba7-423a-8846-6d47347ae539",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "9548cb8b-50f4-42ca-a069-dec0d1c7b67d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a414ca27-9a07-4560-bdac-80bb4ebca541",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    196,
+    195
+   ],
+   "folder": "3_act1_monsters",
+   "id": "f6be461c-f869-483b-9afb-f9c9b7cef24c",
+   "name": "A1 R01 - Bramblefang Alpha",
+   "scale": 1.0
+  },
+  "enemy_briar_viper": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "aecb8077-6a02-4e72-9be5-32ac1cb36fff",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "0eb77510-c7f9-42f2-9529-87acd1502bc5",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "5f3ccf6a-4a2e-440d-9a2a-647ca877b14f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    151,
+    161
+   ],
+   "folder": "3_act1_monsters",
+   "id": "552d36d6-b02d-4f41-aa4f-e01a5b8c8b98",
+   "name": "A1 R02 - Briar Viper",
+   "scale": 1.0
+  },
+  "enemy_brine_spitter": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "1bb05e21-8b9c-4b97-90e0-29953c94ea20",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "ff5b312c-d592-4727-826e-67a61d19643b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "19e77385-fa4e-47f7-b8cf-cebcb9ff7c8a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    160,
+    160
+   ],
+   "folder": "3_act1_monsters",
+   "id": "c5984657-20fe-43dc-aa3d-2f0dc0a8c708",
+   "name": "A1 R03 - Brine Spitter",
+   "scale": 1.0
+  },
+  "enemy_canopy_hopper": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "035639ba-b990-4d08-b5bb-a38c6b36a0e3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "a7e8bc7e-9e8b-43b4-8376-7e28bed2bdc6",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "fba9851f-1d64-4723-b909-b7e55e60abe0",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    194,
+    152
+   ],
+   "folder": "3_act1_monsters",
+   "id": "9286c28e-7fae-49e3-8aab-fe2b2fa7800d",
+   "name": "A1 R06 - Canopy Hopper",
+   "scale": 1.0
+  },
+  "enemy_cinder_salamander": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "e5f2fa61-8c65-4f72-b6b3-20429cd32e4b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "97dc0c19-3ba0-4b7f-b30c-e9e93315f7c8",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "22e6b3ac-a9bd-4a42-a103-38a1d8e7559d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    149,
+    135
+   ],
+   "folder": "3_act1_monsters",
+   "id": "cb1329fa-bd0b-44a3-879a-af7b96d491ed",
+   "name": "A1 R05 - Cinder Salamander",
+   "scale": 1.0
+  },
+  "enemy_cinder_wolf": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "88436e03-0dee-42a6-8258-f7c5d7d54a97",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "87cfae74-8c22-4e54-b677-618b3c347445",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a4d18532-faa1-46d3-8b14-b3867ac9cf58",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    209,
+    178
+   ],
+   "folder": "3_act1_monsters",
+   "id": "b0875bd9-8e56-48c0-9a52-022b2d5b86bb",
+   "name": "A1 R10 - Cinder Wolf",
+   "scale": 1.0
+  },
+  "enemy_coral_hulk": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "24e021d9-fe2b-4ec8-a9a0-112b9f7bfaeb",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "2cab1169-4427-455f-a29b-b1bbf00e01a1",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "cb19ec84-3444-434a-b132-a301152ad538",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    192,
+    198
+   ],
+   "folder": "3_act1_monsters",
+   "id": "2f02c416-be84-4073-bfe0-925f66c6d95a",
+   "name": "A1 R03 - Coral Hulk",
+   "scale": 1.0
+  },
+  "enemy_cumulus_ram": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "8e22e355-0679-42a9-ad09-3f88233958b5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "4ffdfa61-ee0f-4b76-a532-cbae338aa45b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "0b3360f7-a584-4266-b929-e2a48571c135",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    195,
+    196
+   ],
+   "folder": "3_act1_monsters",
+   "id": "121dcbaa-c519-42be-9d6e-b29e875999a7",
+   "name": "A1 R04 - Cumulus Ram",
+   "scale": 1.0
+  },
+  "enemy_dread_revenant": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "9939cc06-605b-47d7-8d4d-d3075891358e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "5d0b1c5c-8e8d-4c35-accf-1fb87b1ce642",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "46bd16d0-8d8d-418c-b13e-00a055dbf7c5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "7cb34612-5dc0-4943-9e97-35eab71097bd",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "147273f7-9bd0-4e97-a0bf-2f3f6366e363",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    164,
+    162
+   ],
+   "folder": "3_act1_monsters",
+   "id": "dd03a02e-d25a-4f22-89f1-dcc6986fe005",
+   "name": "A1 R07 - Dread Revenant",
+   "scale": 1.0
+  },
+  "enemy_dusk_bat": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "ac981e23-7935-4939-bd23-a113b737f6c2",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "0c3f1e7f-4305-4d9e-a1c5-b67d19664fc7",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "8b516daa-5af3-4b73-84ab-84d3dcd3ade9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    203,
+    150
+   ],
+   "folder": "3_act1_monsters",
+   "id": "66edbeaf-2300-4955-b3ff-3a10ac30be09",
+   "name": "A1 R07 - Dusk Bat",
+   "scale": 1.0
+  },
+  "enemy_ember_beetle": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "855fb04d-9b8b-48ef-9632-70f1a6d7068a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "bff821c0-c692-47f8-bd1e-dc83df9fa502",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "ed794ded-5934-4b3c-a43b-836afd9d821c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    86,
+    73
+   ],
+   "folder": "3_act1_monsters",
+   "id": "97a8c37d-bddf-444a-8d57-8e60d67a6091",
+   "name": "A1 R05 - Ember Beetle",
+   "scale": 1.0
+  },
+  "enemy_gale_hawk": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "0cc14e20-fba7-47b7-aed4-c692069f4c1b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "b3aa94dd-117d-45b8-8ebc-d9e787b1c5d9",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "8e8ceb85-7855-4642-b61d-8327375ce3e0",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    206,
+    191
+   ],
+   "folder": "3_act1_monsters",
+   "id": "43c903e9-f787-4533-96da-b7f898066b26",
+   "name": "A1 R04 - Gale Hawk",
+   "scale": 1.0
+  },
+  "enemy_granite_tortoise": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "03a18bd6-149d-43c4-bbb3-36636c3819e9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "7689a3f1-2ccc-4227-80cd-0311143c32f8",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "034f1f86-866f-456b-90ac-ec584d85f664",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    192,
+    177
+   ],
+   "folder": "3_act1_monsters",
+   "id": "484d5b12-f814-4cbc-a85f-24297c262b2d",
+   "name": "A1 R02 - Granite Tortoise",
+   "scale": 1.0
+  },
+  "enemy_halo_firefly": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "179d4383-2f63-4128-a51b-b45edfe1e5ab",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "8d3a293f-50f0-41ff-90ea-65389e83892d",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "ffcabffc-9c27-404d-9d24-41cb5009429f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    99,
+    79
+   ],
+   "folder": "3_act1_monsters",
+   "id": "ff040423-98ab-48be-9c4f-506eb2fb8092",
+   "name": "A1 R08 - Halo Firefly",
+   "scale": 1.0
+  },
+  "enemy_heartwood_bull": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "9d7c8520-0aca-4452-ad24-091e8fb70c45",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "c92b42c1-edbf-451b-a145-519eb3503b71",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "f1e91d46-3590-4b7b-a734-f3e275684311",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    197,
+    193
+   ],
+   "folder": "3_act1_monsters",
+   "id": "e32cc589-8f36-40eb-b768-c733ec863ea5",
+   "name": "A1 R06 - Heartwood Bull",
+   "scale": 1.0
+  },
+  "enemy_hex_crow": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "245089e3-1bc6-44e8-af41-e7ad1e73ddc0",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "1302f102-f6f6-47dc-8384-adec7bfa557c",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "ec048ac9-dc9b-441a-892c-33cf0958ee51",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    198,
+    209
+   ],
+   "folder": "3_act1_monsters",
+   "id": "2fec35fc-cea9-41e4-8b2b-152a4d4adfaf",
+   "name": "A1 R10 - Hex Crow",
+   "scale": 1.0
+  },
+  "enemy_ironbark_colossus": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "91de2e99-ba29-4cf5-bd9f-e5d633779eee",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "4fdeadb7-6e48-4839-a01c-9d7bd2e96141",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "86bb224c-e178-48ed-b616-60c4467c5154",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "17c34586-ebe3-40b6-88aa-3dc4dfc6c285",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a2a458ee-7050-408e-bc3d-2c404e34abc5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    196,
+    191
+   ],
+   "folder": "3_act1_monsters",
+   "id": "34f9a963-ba65-45f7-aa75-475f75f3a5ab",
+   "name": "A1 R02 - Ironbark Colossus",
+   "scale": 1.0
+  },
+  "enemy_magma_jackal": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "d0cce24f-4695-421c-883a-54bfd02b65a4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "6c6237c5-c52d-411b-8bd0-8dffd442c619",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "3b2ab2e9-61b9-4b91-ada4-393f237eb092",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    176,
+    172
+   ],
+   "folder": "3_act1_monsters",
+   "id": "e1f2d5f0-2bb8-427c-9ac5-f41c01813bd4",
+   "name": "A1 R05 - Magma Jackal",
+   "scale": 1.0
+  },
+  "enemy_marrow_ripper": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "537496a4-1962-4198-af1c-b8c91a82a4e4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "77a3ced0-210e-49ca-b583-6c8ad97524c6",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "46ed0f21-2926-4e50-a7dd-a20858905715",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    135,
+    131
+   ],
+   "folder": "3_act1_monsters",
+   "id": "49e4329f-84bc-48ba-8317-ed9e52f765e2",
+   "name": "A1 R07 - Marrow Ripper",
+   "scale": 1.0
+  },
+  "enemy_mossback_brute": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "ecf7df53-7bb3-4bdf-a941-ab41b3d642e3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "867f9313-97b3-4ccc-ba3c-e450f37846b0",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "f007c7f1-d567-4410-becc-d3e8bd82aa40",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    189,
+    193
+   ],
+   "folder": "3_act1_monsters",
+   "id": "f3724c31-c059-4ad4-8a53-3eb162e649e3",
+   "name": "A1 R01 - Mossback Brute",
+   "scale": 1.0
+  },
+  "enemy_nebula_crab": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "7d6aba1c-6cf4-4a93-92a1-8c23f594997e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "ba634fca-5b4a-416e-bee1-33092e11536a",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "7be88330-6d97-47d3-9338-4daf73db2097",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    203,
+    181
+   ],
+   "folder": "3_act1_monsters",
+   "id": "7ea53d9d-e922-4cfc-beca-a7b4afa55f0b",
+   "name": "A1 R09 - Nebula Crab",
+   "scale": 1.0
+  },
+  "enemy_nectar_moth": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "b6515335-9e20-4068-b9cc-ce008679db4d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "487a7abb-2aa8-4595-b873-a6c865b74d2b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "7537b595-3f68-4251-a060-101df544fd5f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    197,
+    190
+   ],
+   "folder": "3_act1_monsters",
+   "id": "79ea95ff-6d18-4c46-9276-c40ce8348e2c",
+   "name": "A1 R06 - Nectar Moth",
+   "scale": 1.0
+  },
+  "enemy_ossuary_hulk": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "d93d3c62-b5c8-4faf-b89c-6b89752746c1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "190c6cb9-ac8c-4a82-b378-1a2668f89bfa",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a9fb48bc-837e-4a69-90df-7d353a97f419",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    195,
+    203
+   ],
+   "folder": "3_act1_monsters",
+   "id": "2e25b9c9-87bc-4894-890a-901a437416bc",
+   "name": "A1 R07 - Ossuary Hulk",
+   "scale": 1.0
+  },
+  "enemy_pebble_gremlin": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "aceb344a-397c-4550-8d7f-0a1a051bbe60",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "056eab79-539a-412a-8e11-0832ab436b66",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "40547b99-8ce7-467d-b545-1e7c0d1baf51",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    173,
+    204
+   ],
+   "folder": "3_act1_monsters",
+   "id": "a2e54fad-adf5-48a2-84e6-7479ec02ea78",
+   "name": "A1 R01 - Pebble Gremlin",
+   "scale": 1.0
+  },
+  "enemy_prism_owl": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "95d56abe-0f10-40e0-8c2a-9f34bbc49b1a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "403c0629-10b4-4eff-a1c4-605b95b3a308",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "6a5e139f-ffba-4728-9fda-caed760618a7",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    232,
+    213
+   ],
+   "folder": "3_act1_monsters",
+   "id": "a49b738f-a782-4e3e-9530-efc2b214b09f",
+   "name": "A1 R08 - Prism Owl",
+   "scale": 0.9547
+  },
+  "enemy_reef_ripper": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "6d671a14-6b35-4ce5-b13d-625df4e58a67",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "ac43ecdc-9218-4a65-902f-a82fee50ded0",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "00891505-699f-4ad2-a442-507053851ced",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    202,
+    175
+   ],
+   "folder": "3_act1_monsters",
+   "id": "60909caa-2ff0-478c-aa64-18d10cce403f",
+   "name": "A1 R03 - Reef Ripper",
+   "scale": 1.0
+  },
+  "enemy_rift_panther": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "c074d173-f150-4778-a1d3-70c56298b462",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "450183b2-bd60-4eab-85af-71b4c6dfeecb",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "55f6963e-564f-443b-99bf-cf4c4f325df7",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    164,
+    154
+   ],
+   "folder": "3_act1_monsters",
+   "id": "a5d8cd40-8ab0-4360-8b68-ccdcdef2fc91",
+   "name": "A1 R09 - Rift Panther",
+   "scale": 1.0
+  },
+  "enemy_ruinbringer_beast": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "ff6a119f-1a93-42a4-8ac7-02ca5419020a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "7aa78473-3e5a-4471-bfdb-6d35d460268a",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "a1e95513-9a68-48ec-8b43-2487db9e9a26",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "f7b64211-7ca5-48a5-8256-60b5d989306f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "6dd6529d-d077-42b2-919a-5023f178299e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    202,
+    193
+   ],
+   "folder": "3_act1_monsters",
+   "id": "f8a3df65-7558-4570-b804-2d9b67bc3059",
+   "name": "A1 R10 - Ruinbringer Beast",
+   "scale": 1.0
+  },
+  "enemy_sap_mantis": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "bf30b298-a68a-4a68-8272-6a2a096b04c0",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "4882e7b6-c9a6-4841-a60c-e311eb7103ec",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "21c38164-2b09-42aa-a4f6-bfc2ccaa474b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    191,
+    201
+   ],
+   "folder": "3_act1_monsters",
+   "id": "e6829910-e401-4eec-b39d-8e4c808aef77",
+   "name": "A1 R06 - Sap Mantis",
+   "scale": 1.0
+  },
+  "enemy_skim_fin": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "0b46afde-cb6c-48ac-9f26-e55eeaf8cb28",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "696ad2a4-1329-43e4-a921-bf25e711df7b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "8cacb130-2295-4cbe-84e2-7884eae95807",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    194,
+    164
+   ],
+   "folder": "3_act1_monsters",
+   "id": "f5c0ff08-2cd5-4284-ba1b-046f564b3b02",
+   "name": "A1 R03 - Skim Fin",
+   "scale": 1.0
+  },
+  "enemy_solar_griffin": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "013a351c-8e26-40dc-b660-731e9f771d68",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "337f880b-851c-441b-9863-a5a325daf473",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "ed435701-7b21-4152-91ce-6d165aa585fd",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "2d22b07c-e6b7-4e6d-9a53-f83efc9bb9e6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "016c5319-abb5-4b5b-88e3-5079ffb1aaad",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    202,
+    209
+   ],
+   "folder": "3_act1_monsters",
+   "id": "29843af8-7518-4165-901d-9f60c48ee264",
+   "name": "A1 R08 - Solar Griffin",
+   "scale": 1.0
+  },
+  "enemy_spore_pod": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "536b4c2b-81f4-4d8b-ad8c-4fa212c103a9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "f5462d15-ff8d-44cb-9c78-109752c849a7",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "18bb1bbb-f916-43bf-80fe-bf3215945d78",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    181,
+    200
+   ],
+   "folder": "3_act1_monsters",
+   "id": "3c97dd77-4aba-4b77-ae9c-07f56752ca21",
+   "name": "A1 R02 - Spore Pod",
+   "scale": 1.0
+  },
+  "enemy_star_beholder": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "d985b119-9b82-489e-8c35-acab083e3367",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "2a490253-f80c-4f74-8559-e57977b43774",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "c6c8bba9-e3d5-4cc1-a490-66e3a5c2fb6b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    194,
+    204
+   ],
+   "folder": "3_act1_monsters",
+   "id": "3f60644c-ec67-40c1-99ed-3fb23b51c0ac",
+   "name": "A1 R09 - Star Beholder",
+   "scale": 1.0
+  },
+  "enemy_sunmane_lion": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "55c6df72-cf3a-452d-bd54-69ea8c1ad89b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "594ef4be-fe89-4c78-ac01-701e684f125e",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "2bc8281c-16cc-4b04-82cb-6847a9ad574f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    185,
+    198
+   ],
+   "folder": "3_act1_monsters",
+   "id": "87351538-2c8c-4ff3-9177-1a6a5c6419cc",
+   "name": "A1 R08 - Sunmane Lion",
+   "scale": 1.0
+  },
+  "enemy_talon_harpy": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "180f7dd3-5b80-4b2c-b344-55bb0a8ce265",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "fbfcc3c4-83f2-4a54-aae8-f4d7978b48c7",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "371fc9eb-ff8b-4350-8736-0d31cb26cc5e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    181,
+    206
+   ],
+   "folder": "3_act1_monsters",
+   "id": "d33287d1-694d-41fb-9b33-1a87eff47bb7",
+   "name": "A1 R04 - Talon Harpy",
+   "scale": 1.0
+  },
+  "enemy_tempest_roc": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "6e224db1-a9a0-4d02-9843-d967be5e7485",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "154b7cda-66b7-466d-b08f-e892260330c9",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "214afefd-2906-4c0b-9551-72ec5094eee2",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "055d5784-94b4-40c4-82b5-5f791ee71ab6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "366a6729-2dce-49f9-9f1d-dc4bb5aa91eb",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    206,
+    193
+   ],
+   "folder": "3_act1_monsters",
+   "id": "180ec55e-1c95-4060-80aa-cc81270abc03",
+   "name": "A1 R04 - Tempest Roc",
+   "scale": 1.0
+  },
+  "enemy_thorn_lasher": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "1cd5d579-2d5d-4aff-9753-737be3e0b099",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "cbf52398-1d2a-45d9-a674-965dfde3c77f",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "3f350c12-92b7-4d2a-abb5-3890943c789d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    191,
+    185
+   ],
+   "folder": "3_act1_monsters",
+   "id": "59e880bb-01c1-4217-b078-24c54dd23fe1",
+   "name": "A1 R02 - Thorn Lasher",
+   "scale": 1.0
+  },
+  "enemy_tidebreaker_kraken": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "61222c2b-05a2-46da-8038-e1d2aad2414d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "ce8cd64a-b41b-4ed0-9230-b58b3744f013",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "bd36736c-a468-4d25-a8f0-fa391ea9a47d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "c7ba77ab-7f14-4a81-8666-bc59a806a585",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "d88da439-3cdb-4955-a527-8a424350fe15",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    196,
+    194
+   ],
+   "folder": "3_act1_monsters",
+   "id": "1e0560d0-7744-4f7b-9533-72500c33fb20",
+   "name": "A1 R03 - Tidebreaker Kraken",
+   "scale": 1.0
+  },
+  "enemy_timber_wolf": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "fa664aa7-f0ee-4ea4-b7cd-bfbb4d79957a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "022fc5a4-2373-4b6e-a9cc-cda019dafb8e",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "78a5f4fd-0f92-44e1-84d5-7fcd68aaf3bd",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    168,
+    162
+   ],
+   "folder": "3_act1_monsters",
+   "id": "11ebd666-dbbe-49c5-849b-d485ec02eeb6",
+   "name": "A1 R01 - Timber Wolf",
+   "scale": 1.0
+  },
+  "enemy_tusker_cub": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "05b6f592-d2a1-4ed9-a289-b74a4eb1d289",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "520c029d-bf87-4176-88a9-6a43a50f0f1f",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "866fa248-28fe-482b-9f85-07f05c12264c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    135,
+    137
+   ],
+   "folder": "3_act1_monsters",
+   "id": "25e17c9d-3956-4d3f-a2a4-c3a3ae8d85a7",
+   "name": "A1 R01 - Tusker Cub",
+   "scale": 1.0
+  },
+  "enemy_verdant_stag": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "330784ed-9fba-49e5-a57a-47d3d87cabf5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "058fd4ad-f0fc-4c17-8d09-c0103330b55b",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "c6bcffa9-bb1b-41ed-9bf1-d95f9740f2ce",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "b3eac92d-3510-48f4-adc2-771a54a0d670",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "56563bdd-e47d-47e6-9ee0-07d6e6fcc0e3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    179,
+    199
+   ],
+   "folder": "3_act1_monsters",
+   "id": "ebe79268-f098-4b50-b038-67ca16d8d9e1",
+   "name": "A1 R06 - Verdant Stag",
+   "scale": 1.0
+  },
+  "enemy_void_leech": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "91dea902-b0ad-4b62-8fc7-66298f3e76a1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "6dc287b2-224a-4d63-b60c-f5e363bc06ca",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "1c9cf6da-d3ff-4051-886f-b67c7ec34f8c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    118,
+    196
+   ],
+   "folder": "3_act1_monsters",
+   "id": "822f7b03-b1cc-4054-a9c3-0493abe17a1a",
+   "name": "A1 R09 - Void Leech",
+   "scale": 1.0
+  },
+  "enemy_vulcan_wyrm": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "0057c0b5-ffa7-48f6-bff0-45769cbaec50",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "94d2e3ce-52a7-4d9e-9a18-27156caacdd6",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "096424a7-6af6-4324-acb7-6539efab343b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "6ac7cd15-411d-4189-9e42-3c83c0456ee1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "14787233-5873-439a-9b53-4d952fc4c1fa",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    199,
+    200
+   ],
+   "folder": "3_act1_monsters",
+   "id": "6814546a-bee3-45aa-9b29-b2c80dd8c82e",
+   "name": "A1 R05 - Vulcan Wyrm",
+   "scale": 1.0
+  },
+  "enemy_wail_specter": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "3ce7377b-020d-43e8-8bbf-81ba01fe576a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "4387ffa8-5957-40a5-946a-08fdfad2be8a",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "48500656-7a89-48f1-b85c-16eb88496f50",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    176,
+    195
+   ],
+   "folder": "3_act1_monsters",
+   "id": "22aa7de0-3e3c-4438-bd24-522a281fc893",
+   "name": "A1 R07 - Wail Specter",
+   "scale": 1.0
+  },
+  "enemy_zephyr_wisp": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "5a9e9fa6-9b3a-4796-9b52-609931bfbb94",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "fbc899ef-ebcd-4daf-9b95-39ea20b22116",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "a3faddd7-46ba-4865-964f-6664d9eb35d5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-west",
+   "figure": [
+    125,
+    173
+   ],
+   "folder": "3_act1_monsters",
+   "id": "5178c8be-8696-42dc-b849-8100cb1dcc28",
+   "name": "A1 R04 - Zephyr Wisp",
+   "scale": 1.0
+  },
+  "evo_air": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "1eeae584-f49a-420d-a564-b9f9bc35a105",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "b1987782-75f6-4828-9e33-2873ae15bd81",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "96244aaa-fa32-406a-8a45-b7b003cb9c8a",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "d57e8f0a-1cd8-4a94-bb4c-7e898a114a64",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "50617045-1885-452c-afaf-8369b7a30a72",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    198,
+    203
+   ],
+   "folder": "1_core",
+   "id": "f430cb53-34ea-41c6-832a-ae8e0e59b46f",
+   "name": "HurjiMon",
+   "scale": 1.0
+  },
+  "evo_death": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "003125ba-54d3-4c69-8064-bbd3170df91a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "ecc7093f-0c19-41d4-8024-e8da4240c1f7",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "33037482-22cc-488d-9c79-0aa9e077fb99",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "193d9c12-b748-4784-8124-a4d178d9b4d5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "e08d896d-d03a-4280-bb62-9b24b29d32be",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    181,
+    211
+   ],
+   "folder": "1_core",
+   "id": "e6ba906e-b4bf-4067-8b10-5c8c3fbb7631",
+   "name": "ReajiMon",
+   "scale": 1.0
+  },
+  "evo_earth": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "0064fc13-6f73-4b4e-9ef9-03a71b2a688c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "51acf2a0-3f2b-46d6-8c0b-6565a85af83c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "40aa013d-e003-4751-b828-5fbae4cdfc2d",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "62a4eacf-a96f-4ef7-b571-866ed973e8be",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "5b243784-657a-4356-8594-85f9588fa550",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    232,
+    191
+   ],
+   "folder": "1_core",
+   "id": "dfaf98e1-0acb-4f2d-9c10-a2f1ae59c632",
+   "name": "QuajiMon",
+   "scale": 0.7508
+  },
+  "evo_fire": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "6767356b-ab91-4aaf-a940-97f87e559f90",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "fa84132d-83a2-4cb8-90f2-52bab9501e5e",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "3b2b2098-8210-4607-b1d8-735840cfcc3c",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "d70aca77-0800-405c-a772-8056b0cbb6b2",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "5a55e3c6-9627-4ec1-9256-fdeb37f193d6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    193,
+    204
+   ],
+   "folder": "1_core",
+   "id": "da66168f-aa3c-40fe-8dd1-91eab18008e1",
+   "name": "InfajiMon",
+   "scale": 1.0
+  },
+  "evo_life": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "9e012436-7980-4b60-8de0-dd03cdf8ade2",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "a6d628b8-2d5c-4da0-86ae-9d4d3ce6de5c",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "feadc53f-e8d7-4f4f-b0ee-2aa5b3646162",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "b74883aa-be6e-4bc6-8420-784265fc9d7f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "91b05e16-405f-48c6-813f-5b05c56a92ab",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    165,
+    210
+   ],
+   "folder": "1_core",
+   "id": "645e596c-d633-4612-aa8a-89f078156e3c",
+   "name": "VerjiMon",
+   "scale": 1.0
+  },
+  "evo_light": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "91f56056-e85d-48b6-986f-d587aa10ed95",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "f2f52726-65ef-48c7-a3ac-574ac0d6c954",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "96ca630d-a34b-445f-a1a0-472d1a9081c8",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "21bfb1a2-bcca-4a6c-91ea-6938ce9298e9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "d13ded97-8b98-461d-95a1-e895155aff14",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    143,
+    232
+   ],
+   "folder": "1_core",
+   "id": "2544c729-a3d7-4169-ab8d-abdb1a8cbb4e",
+   "name": "RadjiMon",
+   "scale": 0.9627
+  },
+  "evo_naji": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "e6363368-a946-4203-84cb-b04d3b69433d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "fc0c00ed-0b25-45c4-8136-b71bc346effc",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "2d0f2975-66dc-43e8-a8cc-f9ac531a49aa",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "891944f9-cfb6-4397-b6c8-ce898f5535c6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "935884ec-ca8c-4170-8e77-604c803f79f5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    156,
+    166
+   ],
+   "folder": "1_core",
+   "id": "e269390c-bd70-471a-aa22-37c8525811a1",
+   "name": "NovajiMon",
+   "scale": 1.0
+  },
+  "evo_void": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "11f87e25-ff57-41f1-b8cb-920ec1afee8d",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "26f79d79-a093-477c-a870-57819b692dee",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "4bf923ff-e447-4265-9c57-e72890db4f96",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "73d71c95-33ad-4998-87bb-3cd9769714dc",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "e94f69b1-6242-4b50-9543-13b2bbc77933",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    169,
+    203
+   ],
+   "folder": "1_core",
+   "id": "73a6996d-324b-49a0-a310-bfc96203ae01",
+   "name": "SinjiMon",
+   "scale": 1.0
+  },
+  "evo_water": {
+   "animations": {
+    "Attack": {
+     "frames": 9,
+     "group": "830d8e67-1a33-4427-a88a-8f67e3e57174",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Idle": {
+     "frames": 9,
+     "group": "401ff18e-dd65-42d8-aa44-2d1221993192",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "98baf8af-1a44-4ade-8537-970f255147c8",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Skill": {
+     "frames": 9,
+     "group": "63ee27b8-4b0a-4cea-9900-1be4bdd7c4c9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "38928932-1e32-4bc4-ae11-73a8df5bcad6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    181,
+    180
+   ],
+   "folder": "1_core",
+   "id": "ab8558bb-93fa-4711-b09f-6407b240c584",
+   "name": "TsujiMon",
+   "scale": 1.0
+  },
+  "hero": {
+   "anim_canvas": [
+    256,
+    256
+   ],
+   "animations": {
+    "Cast": {
+     "frames": 9,
+     "group": "018523eb-9aa2-434e-8d94-349d503ddc31",
+     "made_with": "v3 custom"
+    },
+    "Death": {
+     "frames": 9,
+     "group": "e8f5e379-7305-4017-9cca-d12e1909880e",
+     "made_with": "pixminimax custom"
+    },
+    "Exhausted": {
+     "frames": 9,
+     "group": "57ffa437-d897-4060-83a0-4156e6bf7e71",
+     "made_with": "pixminimax custom"
+    },
+    "Get Up": {
+     "frames": 9,
+     "group": "5ea7c6fe-ff1c-4771-8341-a3ccef37089a",
+     "made_with": "pixminimax custom, starts at the last Death frame"
+    },
+    "Hurt": {
+     "frames": 5,
+     "group": "09042822-2208-4e67-92b5-8441befccd3e",
+     "made_with": "pixminimax custom"
+    },
+    "Idle": {
+     "frames": 8,
+     "group": "d81f0d44-cf76-4389-91ac-d82044087def",
+     "made_with": "pixminimax template: idle breathing"
+    },
+    "Retreat": {
+     "frames": 9,
+     "group": "4f5c6366-7d19-4867-9c51-9b2f1d24ac7c",
+     "made_with": "pixminimax custom"
+    },
+    "Revive": {
+     "frames": 9,
+     "group": "3abaaf15-fe6f-422c-9dcd-0408ddb54859",
+     "made_with": "pixminimax custom"
+    },
+    "Run": {
+     "frames": 8,
+     "group": "0fd9fc1d-1cfa-46c7-9dda-f9a6cdb8d87d",
+     "made_with": "pixminimax template: running"
+    },
+    "Victory": {
+     "frames": 9,
+     "group": "d69c7100-0dbc-468b-ba9e-2407b085c2d4",
+     "made_with": "pixminimax custom"
+    },
+    "Walk": {
+     "frames": 8,
+     "group": "1e212cb5-01f5-4d23-8e67-b35b08c5d3c0",
+     "made_with": "pixminimax template: walking"
+    }
+   },
+   "canvas": [
+    192,
+    240
+   ],
+   "facing": "south-east",
+   "folder": "1_core",
+   "id": "133c60ea-6384-4c81-877e-fb6ce98a71ec",
+   "name": "Hero",
+   "rotate_job": "95a61af4-b4fc-4568-96e4-c530a8bb20a3"
+  },
+  "lunamon": {
+   "animations": {
+    "Idle": {
+     "frames": 9,
+     "group": "2d78d644-b245-4fbf-9d8d-960dea3df2b9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Run": {
+     "frames": 9,
+     "group": "e1125a43-b0a9-4db1-af05-d1d18a3315dc",
+     "made_with": "pixminimax custom, open cycle"
+    },
+    "Walk": {
+     "frames": 9,
+     "group": "5e38f146-f76a-4e99-84f2-f57dbaac74a4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    }
+   },
+   "canvas": [
+    256,
+    256
+   ],
+   "facing": "south-east",
+   "figure": [
+    101,
+    120
+   ],
+   "folder": "1_core",
+   "id": "a4b98b4f-1cbb-4454-b61f-30075fcf1baa",
+   "name": "LunaMon",
+   "scale": 1.0
   }
  },
  "folders": {
@@ -1378,6 +4230,8 @@
   "4_cards": "828996d7-4cb4-4d66-b38e-2bc5676ba067",
   "5_fusion": "7db9e671-6e72-4839-b6e3-a33ccf8bf0df",
   "6_act2_monsters": "13ec924d-17c5-4aff-b7a2-5c8f1ffacf11",
-  "7_act2_maps": "d8abce54-47ed-41f3-912a-3e28e23fd7c6"
+  "7_act2_maps": "d8abce54-47ed-41f3-912a-3e28e23fd7c6",
+  "8_ui": "2aa8ff4b-76b1-4851-a68f-8cf33cab28dc",
+  "9_fx": "82a9e38e-054f-4237-8b38-8dfed159d2d2"
  }
 }

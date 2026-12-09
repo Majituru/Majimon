@@ -116,6 +116,15 @@ def fusion_fee(F):
     """Fusion ucreti: o katin carpansiz taban On Sira dusumunun fusion_fee_front_drops kati (Rebirth/Coin Gain yok)."""
     return round_coin(P["fusion_fee_front_drops"] * moncoin_base(F))
 
+def rebirth_rights(rebirths, record_boss):
+    """Biriken Rebirth hakki (GDD 7.1): bu dongude kesilen Rebirth basamagi Boss'lari (F100, F110 ... F190) eksi
+    yapilmis Rebirth sayisi. Basamak Boss'u kesilince run durmaz; haklar Rebirth yapilinca hepsi birden kullanilir."""
+    first, step = P["act1_last_floor"], P["boss_every"]
+    if record_boss < first:
+        return 0
+    steps = (P["act2_last_floor"] - first) // step
+    return max(0, min(steps, (record_boss - first) // step + 1) - rebirths)
+
 def remembered_path_floor(rebirths):
     """Remembered Path: Rebirth sonrasi (yeni R) kesilmis sayilan en yuksek Boss kati = az once kesilen kapi - 50."""
     return max(0, P["act1_last_floor"] + P["boss_every"] * (rebirths - 1) - P["remembered_path_below_gate"])
@@ -273,14 +282,20 @@ class Profile:
         return self.nodes.get(nid, 0)
 
     def max_floor(self):
-        """Bu dongude cikilabilecek en yuksek kat (Rebirth kapisi / F200 / F999)."""
+        """Cikilabilecek en yuksek kat: ilk Rebirth'e kadar Act 1 sonu (F100), sonra Act 2 sonu (F200), Crown ile F999.
+        Act 2'de Rebirth basina kat siniri yoktur (karar 9 Aralik 2026)."""
         if self.crown:
             return P["endless_last_floor"]
-        return min(P["act2_last_floor"], 100 + 10 * self.rebirths)
+        return P["act1_last_floor"] if self.rebirths == 0 else P["act2_last_floor"]
 
     def gate_floor(self):
-        """Bir sonraki Rebirth icin kesilmesi gereken Boss katı: 90 + 10*(n+1)."""
-        return 100 + 10 * self.rebirths
+        """Siradaki Rebirth basamagi: Boss'u kesilince 1 Rebirth hakki veren kat (100 + 10*R). Yalniz R0'da (F100,
+        Act 1 sonu) run'i bitirir; Act 2'de run surer."""
+        return P["act1_last_floor"] + P["boss_every"] * self.rebirths
+
+    def rebirth_rights(self):
+        """Bu dongude biriken, henuz kullanilmamis Rebirth hakki."""
+        return rebirth_rights(self.rebirths, max(self.boss_killed_cycle) if self.boss_killed_cycle else 0)
 
 
 class RunState:
@@ -1190,14 +1205,16 @@ def do_run(profile, rng, start_floor=None, verbose=False):
                 profile.endless_rewarded = F
             st = build_stats(profile, run)
             spend(profile, run, st, F)
-            # Rebirth kapisi
+            # Act sonlari: F200 = Crown (run biter; bekleyen Rebirth haklari sifirlama olmadan islenir),
+            # F100 (R0) = Act 1 sonu (run biter, Rebirth). Act 2'deki basamak Boss'lari run'i durdurmaz.
             if F == P["act2_last_floor"] and not profile.crown:
                 profile.crown = True
                 profile.asc += int(P["crown_ascension"])
+                grant_rebirth_steps(profile, profile.rebirth_rights())
                 run.death_floor = F
                 run.death_reason = "crown"
                 return finish_run(profile, run, verbose)
-            if F >= profile.gate_floor() and not profile.crown and F < P["act2_last_floor"]:
+            if profile.rebirths == 0 and F >= profile.gate_floor() and not profile.crown:
                 run.death_floor = F
                 run.death_reason = "gate"
                 return finish_run(profile, run, verbose, rebirth=True)
@@ -1253,8 +1270,9 @@ def finish_run(profile, run, verbose, rebirth=False):
                             reclimb_s=None if run.reclimb_time is None else round(run.reclimb_time, 1)))
     if verbose:
         print(profile.log[-1])
-    if rebirth:
-        do_rebirth(profile)
+    # Rebirth politikasi (sim): Act 1 sonunda hemen; Act 2'de run bitince biriken hak varsa hemen (hepsi birden)
+    if rebirth or (not profile.crown and profile.rebirth_rights() > 0):
+        profile.log[-1]["rb_steps"] = do_rebirth(profile)
     return run
 
 
@@ -1392,12 +1410,19 @@ def buy_nodes(profile):
     return bought
 
 
+def grant_rebirth_steps(profile, steps):
+    """Rebirth basamaklarini isler: sayac ve basamak basina RC (sifirlama yapmaz)."""
+    profile.rebirths += steps
+    profile.rc += steps * P["rebirth_rc_per_rebirth"]
+    profile.rc_earned += steps * P["rebirth_rc_per_rebirth"]
+
+
 def do_rebirth(profile):
-    """Rebirth: sayac, RC, sifirlamalar ve korunan degerler."""
-    profile.rebirths += 1
+    """Rebirth: biriken haklarin hepsi birden kullanilir (sayac, RC), sonra sifirlamalar ve korunan degerler.
+    Kullanilan basamak sayisini dondurur."""
+    steps = max(1, profile.rebirth_rights())
+    grant_rebirth_steps(profile, steps)
     profile.cycle_best = 0
-    profile.rc += P["rebirth_rc_per_rebirth"]
-    profile.rc_earned += P["rebirth_rc_per_rebirth"]
     keep_merge = profile.lv("merge_mastery") if "rb_keep_merge" in profile.rb else 0
     profile.nodes = {"awakening": 1}     # Root (MajiMon Awakening) Rebirth'te sifirlanmaz
     if keep_merge:
@@ -1415,6 +1440,7 @@ def do_rebirth(profile):
             profile.mc += mcg
     # RC harcamasi
     buy_nodes(profile)
+    return steps
 
 
 # ===========================================================================
@@ -1431,8 +1457,6 @@ def simulate(seed=1, max_hours=40.0, stop_after_crown=True, verbose=False, polic
     milestones = {}
     while prof.time < max_hours * 3600:
         run = do_run(prof, rng, verbose=verbose)
-        for f in run.bosses_killed:
-            key = (prof.rebirths if run.death_reason != "gate" else prof.rebirths - 1, f)
         if prof.crown and stop_after_crown:
             break
         if max_runs and prof.runs >= max_runs:

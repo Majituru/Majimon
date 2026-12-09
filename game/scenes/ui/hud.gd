@@ -63,6 +63,7 @@ func _ready() -> void:
 		if first:
 			_tip.show_once("mutatecoin"))
 	EventBus.boss_passed.connect(_on_boss_passed)
+	EventBus.rebirth_right_earned.connect(func(rights: int) -> void: _notify(tr("ui.rebirth.right_earned").format({"count": rights})))
 	EventBus.blitz_ended.connect(_on_blitz_ended)
 	EventBus.class_evolved.connect(_on_class_evolved)
 	EventBus.boss_ability.connect(func(id: String) -> void: _notify(tr("boss_ability.%s.name" % id), true))
@@ -101,11 +102,14 @@ func _build_floor_card() -> void:
 	_region = UiTheme.label("", 13, UiTheme.TEXT_DIM)
 	_region.clip_text = true
 	v.add_child(_region)
+	var row := HBoxContainer.new()   # the badge sits beside the floor number so the region name keeps the full width
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
 	_floor = UiTheme.label("", 24, UiTheme.TEXT, "title")
-	v.add_child(_floor)
+	row.add_child(_floor)
 	_zone = UiTheme.pill("", UiTheme.BLITZ, 14, true)
 	_zone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(_zone)
+	row.add_child(_zone)
 
 
 ## Wave label, rage badge and progress segments.
@@ -212,6 +216,7 @@ func _build_notice() -> void:
 	_notice_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(_notice_label)
 	_notice.visible = false
+	UiTheme.click_to_close(_notice, func() -> void: _notice_t = 0.0)
 
 
 ## Select Card tile with its waiting badge (top right of the field, under the buttons), the Auto-pick notice in the
@@ -270,6 +275,7 @@ func _build_select_card() -> void:
 	_auto_label.clip_text = true
 	h.add_child(_auto_label)
 	_auto_card.visible = false
+	UiTheme.click_to_close(_auto_card, func() -> void: _auto_t = 0.0)
 	_hint = HintBubble.make(Vector2(_select.position.x - 236, 110), 220)
 	add_child(_hint)
 

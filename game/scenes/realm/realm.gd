@@ -37,7 +37,7 @@ func _ready() -> void:
 	vp.handle_input_locally = true
 	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	world_container.add_child(vp)
-	vp.canvas_transform = Transform2D.IDENTITY.scaled(Vector2(rs, rs))
+	vp.canvas_transform = Transform2D.IDENTITY.scaled(Vector2(rs, rs))   # world_view.gd updates it with the camera zoom
 	var wv := Node2D.new()
 	wv.set_script(load("res://scenes/realm/world_view.gd"))
 	vp.add_child(wv)
@@ -67,6 +67,19 @@ func open_cards() -> void:
 		_picker = null
 		layer.queue_free())
 	layer.add_child(_picker)
+
+
+## The run ended: shows the run end banner over the whole screen and returns it (main.gd goes on at its "finished").
+func show_run_end(reason: StringName, floor_num: int) -> Control:
+	var layer := CanvasLayer.new()
+	layer.layer = 7   # over the HUD, the right panel and every overlay
+	add_child(layer)
+	var banner: Control = load("res://scenes/ui/run_end_banner.gd").new()
+	banner.theme = theme
+	banner.set("reason", reason)
+	banner.set("floor_num", floor_num)
+	layer.add_child(banner)
+	return banner
 
 
 ## The Pause overlay follows RunManager.paused (Pause key, HUD button, Esc); it closes when the run ends.

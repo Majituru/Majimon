@@ -20,6 +20,7 @@ var state_t := 0.0                   # time spent in the current state
 var continuous_wave := true          # player switch; works only with the Continuous Wave node
 var cursor := Vector2(-9999, -9999)  # mouse position in world pixels
 var cursor_inside := false
+var dev_cursor := Vector2.INF        # developer: a fixed cursor position in world pixels (screenshots)
 var click_at := Vector2.ZERO         # world point of the last manual click
 var click_left := 0.0                # seconds the last manual click still waits for the cooldown (input buffer)
 var bolts: Array[Dictionary] = []    # Mouse spells in flight: {at, e (followed enemy or empty), single, radius, left, total}
@@ -37,6 +38,7 @@ var frenzy_t := 0.0                  # Soul Siphon: damage window after an execu
 var overheal := 0.0                  # Circle of Rebirth: overflow heal, fading over overheal_window_s
 var chain_n := 0                     # Chain Strike: Mouse strikes counted
 var heal_acc := 0.0                  # integer rule: fraction of healing waiting to become a whole point
+var intro_left := 0.0               # Revive intro: real seconds the run still waits before its first step (display only)
 var floor_snapshot: Dictionary = {}  # run state at the start of the current floor (save resumes from it; GDD 14.3)
 var _stats_dirty := true
 
@@ -44,6 +46,9 @@ var _stats_dirty := true
 ## Runs combat steps at the fixed rate, speed times per frame.
 func _physics_process(_delta: float) -> void:
 	if run == null or paused or card_open or state == State.IDLE or state == State.END:
+		return
+	if intro_left > 0.0:   # the hero's Revive clip plays; nothing moves and no Stamina is spent
+		intro_left -= _delta
 		return
 	for i in speed:
 		combat_step(DT)
@@ -68,6 +73,13 @@ func start_run() -> void:
 	_begin_floor()
 
 
+## Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the
+## simulation and its clocks do not move). kind: revive, or get_up after a death.
+func begin_intro(kind: StringName) -> void:
+	intro_left = float(GameData.P["revive_pause_s"])
+	EventBus.run_intro.emit(kind, intro_left)
+
+
 ## Clears the per-run helpers of RunManager (combat, army, card timers).
 func _reset_run_side() -> void:
 	combat.clear()
@@ -81,6 +93,7 @@ func _reset_run_side() -> void:
 	heal_acc = 0.0
 	card_open = false
 	paused = false
+	intro_left = 0.0
 	floor_snapshot = {}
 
 
@@ -256,6 +269,8 @@ func _boss_kit_tick(dt: float) -> float:
 ## A manual click at a world point. It strikes at once when the cooldown is over; otherwise it waits at most
 ## mouse_click_buffer_s and is then dropped, so a fast double click never turns into a late strike (GDD 3.7).
 func click(at: Vector2) -> void:
+	if run == null or paused or card_open or state == State.IDLE or state == State.END:
+		return
 	click_at = at
 	click_left = float(GameData.P["mouse_click_buffer_s"])
 
@@ -308,6 +323,7 @@ func _cast(target: Vector2) -> void:
 		"at": target, "e": aimed, "single": single, "radius": base * StatSystem.mult("mouse_area_pct"),
 		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]),
 	})
+	EventBus.mouse_cast.emit(target)
 
 
 ## Moves the spells in flight (a single-target spell follows its enemy) and lands those that arrive.
@@ -475,6 +491,7 @@ func _collect_dead() -> void:
 			_heal(vamp * run.max_hp)   # Vampiric Harvest
 			EventBus.card_effect.emit(&"vampiric", CombatSim.HERO_POS, 0.0)
 		var mc := _pay(units * lucky)
+		EventBus.enemy_fell.emit(CombatSim.pos_of(e), StringName(str(e["role"])), bool(e["boss"]))
 		EventBus.enemy_killed.emit(StringName(str(e["role"])), mc, bool(e["boss"]))
 		if bool(e["boss"]):
 			combat.dismiss_adds()
@@ -738,13 +755,16 @@ func _on_boss_killed() -> void:
 	refresh_max_stamina()   # a new Record Boss may add a Max Stamina step
 	_refill_stamina()
 	EventBus.boss_killed.emit(F, first)
-	if F == int(GameData.P["act2_last_floor"]) and not Profile.crown:
+	if F == int(GameData.P["act2_last_floor"]) and not Profile.crown:   # end of Act 2: rights still waiting are applied, no reset
+		Profile.grant_rebirth_steps(Profile.rebirth_rights())
 		Profile.take_relic()
 		_end(&"crown")
 		return
-	if F >= Formulas.gate_floor(Profile.rebirths) and not Profile.crown:
+	if Profile.rebirths == 0 and F >= Formulas.gate_floor(0) and not Profile.crown:   # end of Act 1: the run ends, Rebirth waits
 		_end(&"gate")
 		return
+	if first and not Profile.crown and F >= Formulas.gate_floor(Profile.rebirths) and F < int(GameData.P["act2_last_floor"]):
+		EventBus.rebirth_right_earned.emit(Profile.rebirth_rights())   # Act 2 step boss: a right is banked, the run goes on
 	if F == int(GameData.P["endless_last_floor"]):
 		Profile.eternity_complete = true
 		_end(&"f999")
@@ -774,6 +794,7 @@ func _end(reason: StringName) -> void:
 	run.death_floor = run.floor_num
 	run.cards_unpicked = run.pending_cards()
 	card_open = false
+	intro_left = 0.0
 	if Profile.runs == 0 and Profile.node_level("awakening") == 0:
 		var root_cost := float(GameData.node_by_id["awakening"]["costs"][0])
 		if Profile.nodecoin < root_cost:

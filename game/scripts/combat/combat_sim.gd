@@ -15,22 +15,29 @@ const SWARM_OFFSET := 10.0
 ## Members of one Swarm slot start this far apart along the approach (world px); each also takes its own lane, so
 ## one strike never catches the whole group (GDD 2.3).
 const SWARM_GAP := 34.0
-## Up to this distance from the hero positions are drawn true to scale; beyond it the approach is stretched by
-## far_stretch (the melee zone, knockback and Chilling Field stay true).
-const NEAR_DIST := 120.0
 ## Slack around a body for the single-target Mouse pick, as a share of its hit radius.
 const PICK_SLACK := 1.15
+## Single-target pick: how much a body's size counts against it (share of its hit radius added to the distance).
+const PICK_SIZE_BIAS := 0.2
 ## Share of a body's hit radius that an area strike may reach beyond its own circle.
-const AREA_BODY := 0.6
-## Display stretch of the approach beyond NEAR_DIST. The camera sets it when it pulls back, so enemies still enter at
-## the right edge of a wider view; distances and timing in the simulation do not change (GDD 13.1).
-static var far_stretch := 1.0
+const AREA_BODY := 0.35
+## Outer lanes stand this much further from the hero per lane (world px, display only), so a crowd closes in as an
+## arc instead of a column.
+const LANE_ARC := 8.0
+## A body that shares a lane with earlier ones stops this much further back per rank, up to RANK_MAX ranks.
+const RANK_GAP := 24.0
+const RANK_MAX := 3
+## Display stretch of the approach: a distance d to the hero is drawn as d * (1 + far_stretch * d), so it is true to
+## scale next to the hero and longer far away. The camera sets it when it pulls back, so enemies still enter at the
+## right edge of a wider view; distances and timing in the simulation do not change (GDD 13.1).
+static var far_stretch := 0.0
 ## Status fields every enemy record carries (GDD 3.8); timers count down in seconds.
 ## "dots": form key -> [damage per second per stack, stacks, seconds left] (Burn = 1 stack, Poison up to poison_max_stacks).
+## "struck": it has landed a hit (display only).
 const STATUS := {
 	"dots": {}, "thorn_dps": 0.0, "mark": 0.0, "mark_t": 0.0, "shred": 0.0, "shred_t": 0.0, "slow": 0.0, "atk_slow": 0.0, "slow_t": 0.0,
 	"root_t": 0.0, "stun_t": 0.0, "cc_immune_t": 0.0, "engaged": false, "crit_hit": false, "frozen": false,
-	"dot_acc": 0.0,
+	"dot_acc": 0.0, "struck": false,
 }
 ## Above this size a value is left as it is (the display shortens it; the integer rule matters for small numbers).
 const WHOLE_LIMIT := 1.0e6
@@ -77,11 +84,12 @@ func add_wave(F: int, w: int, density: int, speed_mult: float, spawn_at: float, 
 		for k in cnt:
 			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]))
 			var lane := lane_y(first + body, lanes)
+			var rank := mini((first + body) / lanes, RANK_MAX)   # the lane is taken: queue behind
 			body += 1
 			var e := {
 				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]),
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult,
-				"stop": float(r["stop"]) + k * SWARM_OFFSET * 0.5, "resist": float(r["resist"]),
+				"stop": float(r["stop"]) + k * SWARM_OFFSET * 0.5 + rank * RANK_GAP, "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
 				"dist": float(P["spawn_distance_px"]) + k * SWARM_GAP, "y": lane,
 				"spawn": spawn_at + i * float(P["slot_stagger_s"]), "atk": RNG.combat_rng.randf() * float(r["interval"]),
@@ -129,12 +137,12 @@ func dismiss_adds() -> void:
 	enemies = enemies.filter(func(e: Dictionary) -> bool: return not bool(e.get("add", false)))
 
 
-## World position of an enemy record (the approach beyond NEAR_DIST is stretched by far_stretch).
+## World position of an enemy record (the approach is stretched by far_stretch, outer lanes stand back by LANE_ARC).
 static func pos_of(e: Dictionary) -> Vector2:
 	var d := float(e["dist"])
-	if d > NEAR_DIST:
-		d = NEAR_DIST + (d - NEAR_DIST) * far_stretch
-	return Vector2(HERO_POS.x + d, float(e["y"]))
+	d *= 1.0 + far_stretch * d
+	var y := float(e["y"])
+	return Vector2(HERO_POS.x + d + absf(y - HERO_POS.y) / LANE_SPREAD * LANE_ARC, y)
 
 
 ## Mouse hit radius of an enemy in world px: half its sprite height, fixed per role (it does not depend on the art file).
@@ -151,17 +159,18 @@ func holds(e: Dictionary) -> bool:
 
 
 ## The enemy under a point (single-target Mouse strike, GDD 3.7): among the bodies that contain the point, the one
-## whose centre is nearest relative to its size; an empty record when nothing is there.
+## whose centre is nearest; a smaller body wins against a larger one behind it. Empty when nothing is there.
 func pick(point: Vector2) -> Dictionary:
 	var best: Dictionary = {}
-	var best_k := PICK_SLACK
+	var best_score := INF
 	for e in active():
 		if float(e["hp"]) <= 0.0:
 			continue
-		var k := pos_of(e).distance_to(point) / hit_radius(e)
-		if k <= best_k:
+		var r := hit_radius(e)
+		var d := pos_of(e).distance_to(point)
+		if d <= r * PICK_SLACK and d + r * PICK_SIZE_BIAS < best_score:
 			best = e
-			best_k = k
+			best_score = d + r * PICK_SIZE_BIAS
 	return best
 
 
@@ -399,6 +408,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 		if float(e["atk"]) < float(e["interval"]):
 			continue
 		e["atk"] = float(e["atk"]) - float(e["interval"])
+		e["struck"] = true   # display: the follow-through of its attack clip may play
 		var per := float(e["dmg"]) * (1.0 - dr) * rage
 		if bool(e["ranged"]):
 			per *= ranged_mult

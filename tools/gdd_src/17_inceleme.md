@@ -23,7 +23,7 @@
 | 19 | Kritik tavanı mı taban mı (s.6) | Sınıf kritiği tabandır; tek ortak tavan %100'dür. | §3.6 |
 | 20 | Armor yüzde puan mı (s.6) | Armor toplamsal puandır (0.01 = %1), tavanı %80'dir. Minimum hasar 1'dir. | §3.5 |
 | 21 | Boss'ta root, stun, knockback, infaz, Max HP %; Fusion bölge avantajı (s.6) | Stagger kuralı, infaz bağışıklığı, Max HP % /6. Avantaj Fusion'a bir kez uygulanır. | §3.4, §4.5 |
-| 22 | 10. Rebirth F190 koşulu, F200 Relic (s.7) | `Gate(R) = 100 + 10R`. F200 = Crown. | §7.1 |
+| 22 | 10. Rebirth F190 koşulu, F200 Relic (s.7) | `Gate(R) = 100 + 10R` Rebirth hakkı veren Boss'tur (9 Aralık 2026: Act 2'de run'ı durdurmaz). F200 = Crown. | §7.1 |
 | 23 | Endless RC ödülü (s.7) | Yeni 10'luk eşik başına 1 RC. Tekrar, kayıt veya respec ödül vermez. | §8.1 |
 | 24 | Act 2 düşümlerinde Rebirth çarpanları (s.7) | Excel'de taban ve oyuncu düşümü yan yana verilir (Kat_Tablosu). | Excel |
 | 25 | Node Overflow 1.18 → 1.22, ~760 kat (s.7) | Karar: 1.18 → 1.19 (F200'de ~×5.3). | §7.3, §18 |

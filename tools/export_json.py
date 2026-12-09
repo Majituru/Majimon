@@ -328,6 +328,10 @@ for F in [1, 50, 100, 101, 150, 200, 201, 999]:
     tv("fusion_fee", [F], S.fusion_fee(F))
 for rb in [1, 2, 5, 10]:
     tv("remembered_path_floor", [rb], S.remembered_path_floor(rb))
+# Biriken Rebirth haklari (GDD 7.1): yapilmis Rebirth, bu dongunun Rekor Boss'u
+for rb, rec in [(0, 0), (0, 90), (0, 100), (1, 50), (1, 100), (1, 110), (1, 119), (1, 130), (2, 110), (4, 170), (4, 190),
+                (3, 200), (9, 190), (10, 190), (10, 200)]:
+    tv("rebirth_rights", [rb, rec], S.rebirth_rights(rb, rec))
 # Endless (GDD §8.1–8.2): RC esikleri, Ascension yuku, Upgrade tavaninin esnemesi
 for F, rew in [(190, 0), (200, 200), (210, 200), (230, 200), (230, 230), (240, 230), (500, 340), (990, 980),
                (999, 990), (999, 999)]:

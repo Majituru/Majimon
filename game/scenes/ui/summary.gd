@@ -34,6 +34,8 @@ func _ready() -> void:
 		cause = "ui.summary.cause_retreat"
 	elif run.death_reason == &"exhausted":
 		cause = "ui.summary.cause_exhausted"
+	elif run.death_reason == &"cap":
+		cause = "ui.summary.cause_cap"
 	var cp := UiTheme.pill(tr("ui.summary.cause").format({"cause": tr(cause)}), Color("#FF8FA0"), 15)
 	cp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(cp)
@@ -55,6 +57,8 @@ func _ready() -> void:
 	var afford := _affordable_nodes()
 	if afford > 0:
 		chips.add_child(UiTheme.pill(tr("ui.summary.affordable").format({"count": afford}), UiTheme.READY, 15, true))
+	if Profile.rebirth_ready():   # Act 2: rights banked by this cycle's step bosses (GDD 7.1)
+		chips.add_child(UiTheme.pill(tr("ui.summary.rebirth_rights").format({"count": Profile.rebirth_rights()}), UiTheme.REBIRTHCOIN, 15))
 	if run.cards_unpicked > 0:
 		chips.add_child(UiTheme.pill(tr("ui.summary.cards_unpicked").format({"count": run.cards_unpicked}), UiTheme.GOLD, 15))
 	if run.death_reason == &"exhausted" or run.death_reason == &"death":   # what to buy next (GDD 12.4)

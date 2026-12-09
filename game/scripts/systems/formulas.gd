@@ -318,15 +318,29 @@ static func endless_cap_bonus(F: int) -> int:
 	return int(P["endless_upgrade_cap_per_floor"]) * maxi(0, F - int(P["act2_last_floor"]))
 
 
-## Floor whose boss opens the next Rebirth (gate).
+## Next Rebirth step: the floor whose boss gives one Rebirth right (100 + 10 R). Only the first one (F100, the end of
+## Act 1) ends the run; in Act 2 the run goes on (GDD 7.1).
 static func gate_floor(rebirths: int) -> int:
 	var P := _p()
 	return int(P["act1_last_floor"]) + int(P["boss_every"]) * rebirths
 
 
-## Highest reachable floor in this cycle.
+## Highest reachable floor: the end of Act 1 until the first Rebirth, then the end of Act 2, F999 with the Crown.
+## Act 2 has no floor limit per Rebirth.
 static func max_floor(rebirths: int, crown: bool) -> int:
 	var P := _p()
 	if crown:
 		return int(P["endless_last_floor"])
-	return mini(int(P["act2_last_floor"]), gate_floor(rebirths))
+	return int(P["act1_last_floor"]) if rebirths == 0 else int(P["act2_last_floor"])
+
+
+## Rebirth rights waiting (GDD 7.1): Rebirth step bosses (F100, F110 ... F190) killed in this cycle minus the Rebirths
+## already made. A Rebirth uses all of them at once.
+static func rebirth_rights(rebirths: int, record_boss: int) -> int:
+	var P := _p()
+	var first := int(P["act1_last_floor"])
+	var step := int(P["boss_every"])
+	if record_boss < first:
+		return 0
+	var steps := (int(P["act2_last_floor"]) - first) / step
+	return maxi(0, mini(steps, (record_boss - first) / step + 1) - rebirths)

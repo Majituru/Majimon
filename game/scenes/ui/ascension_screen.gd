@@ -173,6 +173,9 @@ func _build_progress() -> void:
 		var w := l.get_combined_minimum_size().x
 		var x := clampf(24.0 + bar_w * float(m[0]) - w * 0.5, 24.0, 24.0 + bar_w - w)
 		var r := 0 if x >= float(row_end[0]) + 12.0 else 1   # a label that would overlap drops to the second row
+		if r == 1 and x < float(row_end[1]) + 12.0:   # both rows taken: slide right on the row that frees up first
+			r = 0 if float(row_end[0]) <= float(row_end[1]) else 1
+			x = minf(float(row_end[r]) + 12.0, 24.0 + bar_w - w)
 		row_end[r] = x + w
 		l.position = Vector2(x, 92 + r * 20)
 	_build_thresholds(sec, a2, last)
