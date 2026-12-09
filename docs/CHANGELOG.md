@@ -5,6 +5,46 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-09 (11) — Vuruş / skill efektleri ve Node ağacında ayırt edilebilir durumlar
+
+**Neden (kullanıcı):** Majimon'lar vuruyor ama canavarın üstünde efekt çıkmıyor; her skill'e uygun, canavarın üstünde ya da vurulan alanda efekt olmalı. Node ağacında hangi Node alınabilir, hangisi fullenmiş belli olmuyor; coin yetmeyen, alınabilir, fullenmiş ve seçili Node birbirinden farklı görünmeli.
+
+**Ne değişti:**
+- **18 efekt** (9 sınıf × vuruş + skill) PixelLab VFX aracıyla kuruldu ve hesaba **My effects** olarak kaydedildi ("Majimon Hit - …", "Majimon Skill - …"); üretim hakkı harcanmadı. Tarif `tools/art_vfx.json`, ham dışa aktarım `tools/art_raw/vfx/`, oyun sayfaları `game/art/vfx/` + `index.json`.
+- **Hat:** `art_import.py vfx-fetch` (indir) ve `vfx` (şerit + index; grupsuz `process` de çağırır).
+- **Oyun:** yeni sinyal `EventBus.majimon_hit`; `Army._attack` vurduğu her düşmanı bildirir. `world_view.gd` yeni efekt katmanı (`_fx_layer`): vuruş efekti mermi varınca canavarın üstünde oynar ve onu izler; skill efekti ana hedefin alanında oynar (Fusion iki elementi art arda); Evolved / Fusion ve Boss'ta bir boy büyük; VFX ayarı Minimal'de yalnızca skill, Balanced'da ikincil vuruşlar yok. Skill'in eski halkası yalnızca görsel yoksa çizilir.
+- **Node ağacı:** karo durumları yeniden çizildi (`look`): alınabilir = parlak mavi / mor çerçeve, nabız parıltısı, ok balonu, renkli fiyat; coin yetmiyor = gri karo, soluk simge, kırmızı fiyat; fullenmiş = altın karo, onay balonu, "MAX" rozeti; kilitli = kilit; seçili = beyaz halka + büyüme. Sahip olunan seviyeler karonun içinde altın çubukla, fiyat karonun altında görünür. Açıklama kutusu altı durumu gösterir.
+- **Metinler:** `ui.nodes.legend_buy`, `legend_short`, `legend_maxed`, `legend_selected`, `ui.nodes.max` eklendi; `legend_owned`, `legend_affordable` kaldırıldı.
+- **Geliştirici:** `--dev-forms=sınıf:adet,…`, `--dev-skill=saniye`, `--dev-nc=bakiye`.
+- **Test:** yeni süitler `vfx` (13) ve `tree` (8).
+
+**Dosyalar:** `tools/art_vfx.json`, `tools/art_import.py`, `tools/art_raw/vfx/`, `game/art/vfx/`, `game/autoload/event_bus.gd`, `game/scripts/combat/army.gd`, `game/scripts/systems/visuals.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/scenes/main.gd`, `game/tests/run_tests.gd`, `tools/content.py`, `tools/gdd_src/12_ui.md`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
+## 2026-12-09 (10) — Arayüz düzenlemesi: oyun menüsü (Esc), dişli, Node Tree'ye dönüş, yeni sekme çubuğu
+
+**Neden (kullanıcı):** Node Tree'de Ana Menü'ye dönüş yok; Esc doğrudan Ayarlar'ı açıyor, onun yerine Pause benzeri bir menü gelmeli; Node Tree'de ayarlara götüren simge olmalı; sağ paneldeki MajiMon sekmesini açmak zor; "Upgrade 1, MajiMon 2" yazısındaki sayılar anlamsız; arayüz türe göre incelenip düzenlenmeli (referans birebir şart değil).
+
+**Araştırma (web):** bu türde oyunun büyük kısmı arayüzden okunur, sadelik önce gelir; oyuncular neredeyse boş sekmeler arasında gidip gelmekten ve geri bildirimsiz alımdan şikâyet eder; ayarlar köşede küçük bir simgedir; skill tree'de her dönüşte sıfırlanan yakınlaştırma bilinen bir şikâyettir; tıklama hedefi en az 44–48 px önerilir.
+
+**Ne değişti:**
+- **Esc = oyun menüsü.** Run'da Pause kartı (Resume / Settings / Retreat / Main Menu), run dışındaki ekranlarda aynı kart (Back / Settings / Main Menu). Ayarlar açıkken Esc önce onu kapatır. Ana Menü'de Esc Ayarlar'ı açar. Karar işlevi `main.gd::esc_action`.
+- **Dişli düğmesi:** Node Tree üst çubuğunda; Özet, Rebirth ve Ascension'da sağ üst köşede. Oyun menüsünü açar.
+- **Ana Menü'de Node Tree düğmesi** (bir run bitirmiş, bekleyen run'ı olmayan profilde).
+- **Sekme çubuğu:** elmaslar yerine tek şeritte üç geniş bölme (simge + ad), basınca değişir, üstüne gelince parlar; tuş numarası yazmaz (tuş ipucunda); bekleyen alım için altın nokta. Sayfalar 40 px yukarı taşındı (daha uzun liste).
+- **Alım parlaması:** oyuncunun kendi alımında satır / kart bir an parlar.
+- **HUD:** Retreat iki tıklama ister; Continuous Wave ve Pause ipuçlarında tuş yazar (Pause ipucu "Paused" diyordu).
+- **Ayarlar:** Controls kartı ekranın altına taşıyordu (Reset to Default kesikti); satırlar sıkıştırıldı. Esc satırı "Menu" oldu.
+- **Node Tree:** kaydırma ve yakınlaştırma oturum boyunca hatırlanır.
+- **Metinler:** `ui.menu.nodes`, `ui.menu.main_menu`, `ui.menu.menu`, `ui.menu.back`, `ui.menu.saved_note`, `ui.menu.tip`, `ui.tab.tip`, `ui.tab.locked_tip`, `ui.hud.retreat_confirm`, `ui.hud.retreat_tip`; `ui.settings.key_fixed`, `ui.key.settings`, `ui.pause.quit_note` değişti.
+- **Geliştirici:** `--dev-esc=2,3` (o saniyelerde Esc'e basar).
+- **Test:** yeni süit `menus` (28 kontrol); tüm süit 1753 geçti, 0 kaldı; crosscheck 48/48.
+
+**Dosyalar:** `game/scenes/main.gd`, `game/scenes/ui/pause_menu.gd`, `game/scenes/ui/right_panel.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/scenes/ui/main_menu.gd`, `game/scenes/ui/hud.gd`, `game/scenes/ui/settings_screen.gd`, `game/scenes/realm/realm.gd`, `game/ui/theme/ui_theme.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`, `tools/content.py`, `tools/gdd_src/12_ui.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
 ## 2026-12-09 (9) — Majimon, LunaMon ve Act 1 canavar animasyonları oyuna bağlandı
 
 **Neden (kullanıcı):** "Animasyonları oyuna bağla."

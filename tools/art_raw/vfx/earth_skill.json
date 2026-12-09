@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-skill-tectonic-rupture 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 1.png",
+   "frame": {
+    "x": 114,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 2.png",
+   "frame": {
+    "x": 228,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 3.png",
+   "frame": {
+    "x": 342,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 4.png",
+   "frame": {
+    "x": 456,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 5.png",
+   "frame": {
+    "x": 0,
+    "y": 72,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 6.png",
+   "frame": {
+    "x": 114,
+    "y": 72,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 7.png",
+   "frame": {
+    "x": 228,
+    "y": 72,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 8.png",
+   "frame": {
+    "x": 342,
+    "y": 72,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 9.png",
+   "frame": {
+    "x": 456,
+    "y": 72,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 10.png",
+   "frame": {
+    "x": 0,
+    "y": 144,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 11.png",
+   "frame": {
+    "x": 114,
+    "y": 144,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 12.png",
+   "frame": {
+    "x": 228,
+    "y": 144,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 13.png",
+   "frame": {
+    "x": 342,
+    "y": 144,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 14.png",
+   "frame": {
+    "x": 456,
+    "y": 144,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 15.png",
+   "frame": {
+    "x": 0,
+    "y": 216,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 16.png",
+   "frame": {
+    "x": 114,
+    "y": 216,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-tectonic-rupture 17.png",
+   "frame": {
+    "x": 228,
+    "y": 216,
+    "w": 114,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.6944444444444444
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-skill-tectonic-rupture.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 570,
+   "h": 288
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 57,
+   "y": 50
+  },
+  "frameTags": [
+   {
+    "name": "majimon-skill-tectonic-rupture",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

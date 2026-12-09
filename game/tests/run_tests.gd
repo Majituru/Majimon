@@ -44,7 +44,7 @@ func _ready() -> void:
 				only = a.trim_prefix("--only=")
 		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "blitz_guard", "army",
 				"backline", "volley", "boss", "cards", "card_fx", "save", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "perf", "scenarios"]:
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "vfx", "perf", "scenarios"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
 		if only.split(",").has("playtest"):   # developer: bot playthrough report, never part of the default run
@@ -177,6 +177,312 @@ func _run_anims() -> void:
 	_check(fell.size() == 1 and (fell[0][0] as Vector2).is_equal_approx(at) and fell[0][1] == StringName(str(foe["role"])) and not fell[0][2],
 		"anims: a kill announces the place and role of the fallen monster")
 	Visuals.sheets_now = false
+
+
+## GDD 12.1: a Node tile looks different when it can be bought, when the coin is short, when it is maxed, when it is
+## locked and when it is selected.
+func _run_tree() -> void:
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1}
+	Profile.nodecoin = 0.0
+	var locked_id := ""
+	var hidden_id := ""
+	for n: Dictionary in GameData.nodes:
+		if n["parent"] != null and str(n["parent"]) == "vitality_1" and locked_id == "":
+			locked_id = str(n["id"])
+	for n: Dictionary in GameData.nodes:
+		if n["parent"] != null and str(n["parent"]) == locked_id and hidden_id == "":
+			hidden_id = str(n["id"])
+	var t: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(t)
+	_check(t.call("look", "awakening") == "maxed" and t.call("look", "sharp_click_1") == "short" and t.call("look", "vitality_1") == "short"
+		and t.call("look", locked_id) == "locked" and t.call("look", hidden_id) == "hidden",
+		"tree: maxed, short of coin, locked and hidden Nodes are told apart (%s, %s)" % [locked_id, hidden_id])
+	var tiles: Dictionary = t.get("_tiles")
+	var border := func(id: String) -> Color:
+		return ((tiles[id]["button"] as Button).get_theme_stylebox("normal") as StyleBoxFlat).border_color
+	var fill := func(id: String) -> Color:
+		return ((tiles[id]["button"] as Button).get_theme_stylebox("normal") as StyleBoxFlat).bg_color
+	var short_border: Color = border.call("vitality_1")
+	var short_fill: Color = fill.call("vitality_1")
+	var price_short: Color = (tiles["vitality_1"]["price_text"] as Label).get_theme_color("font_color")
+	_check((tiles["vitality_1"]["price"] as Control).visible and not (tiles["vitality_1"]["mark"] as Control).visible
+		and (tiles["vitality_1"]["price_text"] as Label).text == NumberFormat.fmt(Profile.node_next_cost("vitality_1"))
+		and (t.get("_pulse") as Array).is_empty(), "tree: a Node the coin does not reach shows its price and no buy marker")
+	_check(not (tiles[locked_id]["price"] as Control).visible and (tiles[locked_id]["icon"] as UiIcon).kind == "lock"
+		and (tiles[locked_id]["req"] as Control).visible and not (tiles[hidden_id]["button"] as Control).visible,
+		"tree: a locked Node shows a lock and what it requires; further Nodes stay hidden")
+	_check((tiles["awakening"]["badge"].get_node("Text") as Label).text == tr("ui.nodes.max") and (tiles["awakening"]["mark"] as Control).visible
+		and (tiles["awakening"]["mark_icon"] as UiIcon).kind == "check" and not (tiles["awakening"]["price"] as Control).visible,
+		"tree: a maxed Node shows MAX and a check, no price")
+	Profile.nodecoin = 1.0e9
+	t.call("_refresh")
+	_check(t.call("look", "vitality_1") == "buy" and t.call("look", "sharp_click_1") == "buy" and (tiles["vitality_1"]["mark"] as Control).visible
+		and (tiles["vitality_1"]["mark_icon"] as UiIcon).kind == "chevrons" and (t.get("_pulse") as Array).size() >= 2,
+		"tree: a Node that can be bought shows the buy marker and pulses")
+	var looks := [border.call("vitality_1"), short_border, border.call("awakening"), border.call(locked_id)]
+	var fills := [fill.call("vitality_1"), short_fill, fill.call("awakening"), fill.call(locked_id)]
+	var apart := true
+	for i in looks.size():
+		for j in range(i + 1, looks.size()):
+			apart = apart and not (looks[i] as Color).is_equal_approx(looks[j]) and not (fills[i] as Color).is_equal_approx(fills[j])
+	_check(apart and not ((tiles["vitality_1"]["price_text"] as Label).get_theme_color("font_color")).is_equal_approx(price_short),
+		"tree: buy, short, maxed and locked tiles each have their own border, fill and price colour")
+	t.call("_on_tile", "vitality_1")
+	var rings := 0
+	for id: String in tiles:
+		rings += 1 if (tiles[id]["ring"] as Control).visible else 0
+	_check(rings == 1 and (tiles["vitality_1"]["ring"] as Control).visible and (tiles["vitality_1"]["button"] as Control).scale.x > 1.0,
+		"tree: only the selected Node has the white ring")
+	_check(Profile.buy_node("sharp_click_1") and Profile.node_level("sharp_click_1") == 2, "tree: buying still works")
+	t.queue_free()
+	Profile.reset()
+
+
+## GDD 13.1: every class has a hit and a skill effect sheet; an attack tells the view which monster it struck and the
+## view plays the right effect (hit on the monster after the bolt, skill on the area), within the VFX setting.
+func _run_vfx() -> void:
+	var n := 0
+	for c: Dictionary in GameData.classes:
+		for skill: bool in [false, true]:
+			var key := Visuals.fx_key(str(c["id"]), skill)
+			var spec := Visuals.fx_spec(key)
+			var tex := Visuals.texture("vfx", key)
+			if not spec.is_empty() and tex != null and tex.get_width() == int(spec["frames"]) * int(spec["w"]) and tex.get_height() == int(spec["h"]) \
+					and int(spec["frames"]) >= 4 and Visuals.fx_life(key) > 0.2 and Visuals.fx_life(key) < 1.5:
+				n += 1
+	_check(n == GameData.classes.size() * 2, "vfx: every class has a hit and a skill effect sheet (%d of %d)" % [n, GameData.classes.size() * 2])
+	_check(Visuals.fx_spec("no_such_hit").is_empty() and is_zero_approx(Visuals.fx_life("no_such_hit")), "vfx: a missing effect has no record")
+	_check(Visuals.fx_key("water", true) == "water_skill" and Visuals.fx_key("naji", false) == "naji_hit", "vfx: effect keys follow the class id")
+	# the army reports every struck enemy
+	Profile.reset()
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1}
+	var r := RunState.new()
+	r.base["fire"] = 1
+	StatSystem.rebuild(r)
+	var a := Army.new()
+	a.rebuild(r, 30)
+	var f: Dictionary = a.forms[0]
+	var cs := CombatSim.new()
+	cs.clear()
+	var pool: Array[Dictionary] = []
+	for i in 6:
+		pool.append(_dummy(cs, 50.0 + i * 20.0, 1.0e12))
+	var got: Array = []
+	var on_hit := func(cid: String, evo: bool, e: Dictionary, skill: bool, primary: bool) -> void: got.append([cid, evo, e, skill, primary])
+	EventBus.majimon_hit.connect(on_hit)
+	a._attack(f, pool, cs, false)
+	var firsts := got.filter(func(g: Array) -> bool: return bool(g[4]))
+	_check(got.size() == int(f["targets"]) and firsts.size() == 1 and is_same(firsts[0][2], pool[0]) and str(got[0][0]) == "fire",
+		"vfx: a basic attack reports each struck enemy, the nearest as its main target (%d)" % got.size())
+	got.clear()
+	a._attack(f, pool, cs, true)
+	_check(got.size() == int(f["skill_targets"]) and bool(got[0][3]) and bool(got[0][4]), "vfx: a skill reports its targets too (%d)" % got.size())
+	EventBus.majimon_hit.disconnect(on_hit)
+	# the view
+	var RM: Node = RunManager
+	RM.start_run()
+	var wv: Node2D = load("res://scenes/realm/world_view.gd").new()
+	add_child(wv)
+	var mon := _dummy(RM.combat, 120.0, 100.0)
+	mon["role"] = "front"
+	Profile.settings["vfx"] = "full"
+	wv.call("_on_hit_fx", "fire", false, mon, false, true)
+	var list: Array = wv.get("_fx")
+	_check(list.size() == 1 and str(list[0]["key"]) == "fire_hit" and float(list[0]["t"]) < 0.0 and is_same(list[0]["e"], mon),
+		"vfx: a hit effect waits for the bolt and stays on its monster")
+	mon["dist"] = 90.0
+	wv.call("_tick_fx", 0.3)
+	list = wv.get("_fx")
+	_check(list.size() == 1 and (list[0]["p"] as Vector2).is_equal_approx(CombatSim.pos_of(mon)), "vfx: the hit effect follows the monster")
+	wv.call("_tick_fx", 5.0)
+	_check((wv.get("_fx") as Array).is_empty(), "vfx: a finished effect is dropped")
+	wv.call("_on_hit_fx", "water", true, mon, true, true)
+	wv.call("_on_hit_fx", "water", true, mon, true, false)
+	list = wv.get("_fx")
+	_check(list.size() == 2 and str(list[0]["key"]) == "water_skill" and (list[0]["e"] as Dictionary).is_empty() and is_zero_approx(float(list[0]["t"]))
+		and is_equal_approx(float(list[0]["s"]), Visuals.FX_SKILL_SCALE + Visuals.FX_STEP) and str(list[1]["key"]) == "water_hit",
+		"vfx: a skill plays on the struck area at once (larger when Evolved), a hit on its other targets")
+	(wv.get("_fx") as Array).clear()
+	wv.call("_on_hit_fx", "fire+water", true, mon, true, true)
+	list = wv.get("_fx")
+	_check(list.size() == 2 and str(list[0]["key"]) == "fire_skill" and str(list[1]["key"]) == "water_skill" and float(list[1]["t"]) < float(list[0]["t"]),
+		"vfx: a Fusion skill plays both elements' effects, one after the other")
+	(wv.get("_fx") as Array).clear()
+	Profile.settings["vfx"] = "minimal"
+	wv.call("_on_hit_fx", "fire", false, mon, false, true)
+	wv.call("_on_hit_fx", "fire", false, mon, true, true)
+	_check((wv.get("_fx") as Array).size() == 1 and str((wv.get("_fx") as Array)[0]["key"]) == "fire_skill", "vfx: Minimal VFX keeps the skill effects only")
+	(wv.get("_fx") as Array).clear()
+	Profile.settings["vfx"] = "balanced"
+	wv.call("_on_hit_fx", "fire", false, mon, false, false)
+	wv.call("_on_hit_fx", "fire", false, mon, false, true)
+	_check((wv.get("_fx") as Array).size() == 1, "vfx: Balanced VFX leaves out the hits on secondary targets")
+	for i in 80:
+		wv.call("_on_hit_fx", "fire", false, mon, false, true)
+	_check((wv.get("_fx") as Array).size() == int(wv.get_script().get_script_constant_map()["FX_MAX"]), "vfx: the effect list is capped")
+	Profile.settings["vfx"] = "full"
+	remove_child(wv)
+	wv.free()
+
+
+## Every Button under a node, in tree order.
+func _buttons_in(n: Node) -> Array[Button]:
+	var out: Array[Button] = []
+	for ch in n.get_children():
+		if ch is Button:
+			out.append(ch as Button)
+		out.append_array(_buttons_in(ch))
+	return out
+
+
+## The Button under a node that shows a text, or null.
+func _button_with(n: Node, text: String) -> Button:
+	for b in _buttons_in(n):
+		if b.text == text:
+			return b
+	return null
+
+
+## GDD 12.1-12.3: Esc opens the game menu (Pause in a run, the menu card between runs), the Node Tree has the gear
+## button and the main menu leads to the Node Tree; the right panel's tabs are wide named segments with pips.
+func _run_menus() -> void:
+	var RM: Node = RunManager
+	var Main: Script = load("res://scenes/main.gd")
+	_check(Main.call("esc_action", true, true, true, "realm") == "close_settings", "menus: Esc closes Settings first")
+	_check(Main.call("esc_action", false, true, false, "node_tree_screen") == "close_menu", "menus: Esc closes the open menu")
+	_check(Main.call("esc_action", false, false, true, "realm") == "pause", "menus: Esc in a run toggles the Pause overlay")
+	var between := 0
+	for screen: String in ["node_tree_screen", "summary", "rebirth_screen", "ascension_screen"]:
+		between += 1 if Main.call("esc_action", false, false, false, screen) == "menu" else 0
+	_check(between == 4, "menus: Esc opens the game menu on every screen between runs")
+	_check(Main.call("esc_action", false, false, false, "main_menu") == "settings", "menus: Esc on the main menu opens Settings")
+	_check(Main.call("esc_action", false, false, false, "cutscene") == "" and Main.call("esc_action", false, false, false, "realm") == "",
+		"menus: stories and the run-end moment take no menu")
+	_check(tr("ui.key.settings") == "Menu" and tr("ui.menu.main_menu") == "Main Menu", "menus: the Esc row and the leave row are named")
+	# the menu card: run rows only in a run
+	var paused: Control = load("res://scenes/ui/pause_menu.gd").new()
+	add_child(paused)
+	var rows := _buttons_in(paused)
+	_check(rows.size() == 4 and _button_with(paused, tr("ui.hud.retreat")) != null and _button_with(paused, tr("ui.menu.main_menu")) != null,
+		"menus: the Pause overlay has Resume, Settings, Retreat and Main Menu")
+	paused.queue_free()
+	var card: Control = load("res://scenes/ui/pause_menu.gd").new()
+	card.set("in_run", false)
+	add_child(card)
+	_check(_buttons_in(card).size() == 3 and _button_with(card, tr("ui.hud.retreat")) == null,
+		"menus: the menu between runs has Back, Settings and Main Menu (no Retreat)")
+	var got := {"closed": 0, "settings": 0, "quit": 0}
+	card.connect("closed", func() -> void: got["closed"] += 1)
+	card.connect("settings_requested", func() -> void: got["settings"] += 1)
+	card.connect("quit_requested", func() -> void: got["quit"] += 1)
+	_button_with(card, tr("ui.menu.back")).pressed.emit()
+	_button_with(card, tr("ui.menu.settings")).pressed.emit()
+	_button_with(card, tr("ui.menu.main_menu")).pressed.emit()
+	_check(got == {"closed": 1, "settings": 1, "quit": 1}, "menus: each row of the menu card answers")
+	card.queue_free()
+	# main menu: Node Tree after the first run, never while a run waits
+	Profile.reset()
+	var m0: Control = load("res://scenes/ui/main_menu.gd").new()
+	add_child(m0)
+	_check(_button_with(m0, tr("ui.menu.nodes")) == null, "menus: a new profile has no Node Tree button (first run first)")
+	m0.queue_free()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1}
+	var m1: Control = load("res://scenes/ui/main_menu.gd").new()
+	add_child(m1)
+	var asked := [0]
+	m1.connect("nodes_pressed", func() -> void: asked[0] += 1)
+	var nb := _button_with(m1, tr("ui.menu.nodes"))
+	if nb != null:
+		nb.pressed.emit()
+	_check(nb != null and asked[0] == 1, "menus: the main menu opens the Node Tree once a run has been finished")
+	m1.queue_free()
+	var m2: Control = load("res://scenes/ui/main_menu.gd").new()
+	m2.set("saved_floor", 12)
+	add_child(m2)
+	_check(_button_with(m2, tr("ui.menu.nodes")) == null, "menus: no Node Tree button while a saved run waits")
+	m2.queue_free()
+	# Node Tree: gear button, and the view is kept between visits
+	var t1: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(t1)
+	var want := [0]
+	t1.connect("menu_requested", func() -> void: want[0] += 1)
+	var gear: Button = null
+	for b in _buttons_in(t1):
+		if b.tooltip_text.begins_with(tr("ui.menu.menu")):
+			gear = b
+	if gear != null:
+		gear.pressed.emit()
+	_check(gear != null and want[0] == 1, "menus: the Node Tree has the gear button of the game menu")
+	t1.set("_zoom", 0.55)
+	(t1.get("_world") as Control).position = Vector2(123, 45)
+	remove_child(t1)
+	t1.free()
+	var t2: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(t2)
+	_check(is_equal_approx(float(t2.get("_zoom")), 0.55) and (t2.get("_world") as Control).position.is_equal_approx(Vector2(123, 45)),
+		"menus: the Node Tree keeps its pan and zoom between visits")
+	t2.queue_free()
+	# right panel tabs
+	RM.start_run()
+	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.size = Vector2(380, 720)
+	add_child(panel)
+	var tabs: Array = panel.get("_tab_nodes")
+	var plain := true
+	for t: Dictionary in tabs:
+		var text := (t["label"] as Label).text
+		for d in 10:
+			plain = plain and not text.contains(str(d))
+	_check(tabs.size() == 3 and plain, "menus: tabs show a name, no key number")
+	var b1: Button = tabs[1]["button"]
+	var tab_rect: Rect2 = panel.get_script().get_script_constant_map()["TAB_RECT"]
+	_check(b1.action_mode == BaseButton.ACTION_MODE_BUTTON_PRESS and tab_rect.size.x / 3.0 >= 100.0 and b1.custom_minimum_size.y >= 44.0,
+		"menus: a tab is a wide target that answers the press")
+	b1.pressed.emit()
+	_check(int(panel.get("_tab")) == 1, "menus: pressing the MajiMon tab opens it")
+	(tabs[2]["button"] as Button).pressed.emit()
+	_check(int(panel.get("_tab")) == 1, "menus: the locked Fusion tab stays shut")
+	panel.call("_process", 0.0)
+	_check((tabs[2]["label"] as Label).text == tr("ui.tab.locked") and (tabs[2]["icon"] as UiIcon).kind == "lock"
+		and b1.tooltip_text.contains(GameSettings.key_text("tab_majimon")), "menus: a locked tab shows ??? and a lock; the key is in the tooltip")
+	RM.run.moncoin = 1.0e9
+	_check(panel.call("tab_waiting", 0) and not panel.call("tab_waiting", 1) and not panel.call("tab_waiting", 2),
+		"menus: an affordable upgrade lights the pip of the hidden Upgrade tab only")
+	panel.set("_tab", 0)
+	_check(panel.call("tab_waiting", 1) and not panel.call("tab_waiting", 0), "menus: an affordable unit lights the MajiMon pip")
+	RM.run.moncoin = 0.0
+	_check(not panel.call("tab_waiting", 1), "menus: no pip when nothing can be bought")
+	RM.run.moncoin = 1.0e9
+	panel.set("_tab", 1)
+	Profile.nodes["auto_upgrade"] = 1
+	Profile.automation["upgrades"] = true
+	_check(not panel.call("tab_waiting", 0), "menus: an automated tab shows no pip")
+	Profile.automation["upgrades"] = false
+	# purchase feedback: the row lights up on the player's own buy
+	panel.set("_tab", 0)
+	panel.call("_process", 0.0)
+	var row: Dictionary = (panel.get("_rows") as Dictionary)["mouse_attack"]
+	var lv0: int = RM.run.level("mouse_attack")
+	(row["buy"] as Button).pressed.emit()
+	_check(RM.run.level("mouse_attack") == lv0 + 1 and (row["panel"] as Control).modulate.r > 1.0, "menus: a bought row lights up")
+	panel.queue_free()
+	# HUD Retreat: the first click arms, the second retreats
+	var hud: Control = load("res://scenes/ui/hud.gd").new()
+	hud.size = Vector2(900, 720)
+	add_child(hud)
+	var rb: Button = hud.get("_retreat_button")
+	rb.pressed.emit()
+	_check(RM.state != RM.State.END and float(hud.get("_retreat_arm")) > 0.0 and (hud.get("_notice_label") as Label).text == tr("ui.hud.retreat_confirm"),
+		"menus: the first click on Retreat only asks for a second one")
+	hud.call("_process", 5.0)
+	_check(is_zero_approx(float(hud.get("_retreat_arm"))), "menus: the Retreat button disarms after a moment")
+	rb.pressed.emit()
+	rb.pressed.emit()
+	_check(RM.state == RM.State.END and RM.run.death_reason == &"retreat", "menus: a second click retreats")
+	hud.queue_free()
 
 
 ## Calls every Formulas function listed in the vector file and compares with tolerance.

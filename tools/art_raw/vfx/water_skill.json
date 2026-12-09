@@ -1,0 +1,287 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-skill-tidal-bomb 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 1.png",
+   "frame": {
+    "x": 199,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 2.png",
+   "frame": {
+    "x": 398,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 3.png",
+   "frame": {
+    "x": 597,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 4.png",
+   "frame": {
+    "x": 0,
+    "y": 158,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 5.png",
+   "frame": {
+    "x": 199,
+    "y": 158,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 6.png",
+   "frame": {
+    "x": 398,
+    "y": 158,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 7.png",
+   "frame": {
+    "x": 597,
+    "y": 158,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 8.png",
+   "frame": {
+    "x": 0,
+    "y": 316,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-skill-tidal-bomb 9.png",
+   "frame": {
+    "x": 199,
+    "y": 316,
+    "w": 199,
+    "h": 158
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 158
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 158
+   },
+   "pivot": {
+    "x": 0.5125628140703518,
+    "y": 0.5316455696202531
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-skill-tidal-bomb.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 796,
+   "h": 474
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 102,
+   "y": 84
+  },
+  "frameTags": [
+   {
+    "name": "majimon-skill-tidal-bomb",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -4,6 +4,8 @@ extends Control
 
 ## Player pressed Revive (or Continue).
 signal revive_pressed
+## Node Tree was pressed (shown once a run has been finished and no run waits).
+signal nodes_pressed
 ## Player chose another profile slot.
 signal profile_selected(slot: int)
 ## Player opened Settings.
@@ -33,6 +35,9 @@ func _ready() -> void:
 	revive.pressed.connect(func() -> void: revive_pressed.emit())
 	if saved_floor > 0:
 		v.add_child(UiTheme.label(tr("ui.menu.continue_floor").format({"floor": saved_floor}), 15, UiTheme.TEXT_DIM))
+	if saved_floor == 0 and Profile.runs > 0:   # Nodes are bought between runs only, and never before the first run
+		var nodes := _menu_button(v, "ui.menu.nodes", "tree", 56, false)
+		nodes.pressed.connect(func() -> void: nodes_pressed.emit())
 	var prof := _menu_button(v, "ui.menu.profile", "person", 56, false)
 	prof.pressed.connect(func() -> void: _slots.visible = not _slots.visible)
 	var settings := _menu_button(v, "ui.menu.settings", "sliders", 56, false)

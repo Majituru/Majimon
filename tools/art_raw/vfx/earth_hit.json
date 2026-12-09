@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-hit-venom-stone 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 1.png",
+   "frame": {
+    "x": 41,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 2.png",
+   "frame": {
+    "x": 82,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 3.png",
+   "frame": {
+    "x": 123,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 4.png",
+   "frame": {
+    "x": 0,
+    "y": 39,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 5.png",
+   "frame": {
+    "x": 41,
+    "y": 39,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 6.png",
+   "frame": {
+    "x": 82,
+    "y": 39,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 7.png",
+   "frame": {
+    "x": 123,
+    "y": 39,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 8.png",
+   "frame": {
+    "x": 0,
+    "y": 78,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 9.png",
+   "frame": {
+    "x": 41,
+    "y": 78,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 10.png",
+   "frame": {
+    "x": 82,
+    "y": 78,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-venom-stone 11.png",
+   "frame": {
+    "x": 123,
+    "y": 78,
+    "w": 41,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 39
+   },
+   "pivot": {
+    "x": 0.3902439024390244,
+    "y": 0.38461538461538464
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-hit-venom-stone.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 164,
+   "h": 117
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 16,
+   "y": 15
+  },
+  "frameTags": [
+   {
+    "name": "majimon-hit-venom-stone",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -26,76 +26,81 @@
 | Bölge, canavar, Boss kiti | `tools/content.py::REGIONS` 899–960 · `tools/content.py::BOSS_ABILITIES` 963–974 |
 | Yeni stat tanımı | `tools/content.py::STAT_DEFS` 1007–1094 |
 | Pacing kabul hedefleri | `tools/content.py::TARGETS` 979–995 |
-| Arayüz metni ekle/değiştir | `tools/content.py::UI_STRINGS` 1157–1459 |
-| Hikâye metni | `tools/content.py::STORY_STRINGS` 1462–1481 |
-| Metin anahtarlarının tam listesi | `tools/content.py::game_strings` 1537–1592 |
-| Başarım ekle | `tools/content.py::ACHIEVEMENTS` 1485–1517 |
+| Arayüz metni ekle/değiştir | `tools/content.py::UI_STRINGS` 1157–1472 |
+| Hikâye metni | `tools/content.py::STORY_STRINGS` 1475–1494 |
+| Metin anahtarlarının tam listesi | `tools/content.py::game_strings` 1550–1605 |
+| Başarım ekle | `tools/content.py::ACHIEVEMENTS` 1498–1530 |
 | İzinli ASCII dışı semboller | `tools/content.py::EN_ALLOWED_NON_ASCII` 1105–1105 |
-| Tasarım terimi → İngilizce terim | `tools/content.py::GLOSSARY` 1520–1534 |
+| Tasarım terimi → İngilizce terim | `tools/content.py::GLOSSARY` 1533–1547 |
 | Dil doğrulaması (export) | `tools/export_json.py::§1)` 43–159 |
 | Dil denetimi (crosscheck) | `tools/crosscheck.py::§5)` 244–323 · `tools/crosscheck.py::bad_chars` 251–252 |
 | Düşman HP/hasar eğrisi | `tools/sim.py::hp_base` 36–38 · `tools/sim.py::dmg_base` 40–46 · `tools/sim.py::enemy_floor` 28–34 |
-| Mouse tıklaması, büyü, tek hedef / alan | `tools/sim.py::compute_power` 469–606 · `game/scenes/realm/world_view.gd::_unhandled_input` 235–242 · `game/autoload/run_manager.gd::click` 269–275 · `game/autoload/run_manager.gd::_mouse_tick` 278–300 · `game/autoload/run_manager.gd::_cast` 313–326 · `game/autoload/run_manager.gd::_bolt_tick` 329–343 · `game/autoload/run_manager.gd::_land` 346–375 · `game/autoload/run_manager.gd::mouse_single` 308–310 · `game/scripts/combat/combat_sim.gd::pick` 161–174 · `game/scripts/combat/combat_sim.gd::hit_radius` 148–150 · `game/scripts/combat/combat_sim.gd::in_radius` 267–273 |
+| Mouse tıklaması, büyü, tek hedef / alan | `tools/sim.py::compute_power` 469–606 · `game/scenes/realm/world_view.gd::_unhandled_input` 249–256 · `game/autoload/run_manager.gd::click` 269–275 · `game/autoload/run_manager.gd::_mouse_tick` 278–300 · `game/autoload/run_manager.gd::_cast` 313–326 · `game/autoload/run_manager.gd::_bolt_tick` 329–343 · `game/autoload/run_manager.gd::_land` 346–375 · `game/autoload/run_manager.gd::mouse_single` 308–310 · `game/scripts/combat/combat_sim.gd::pick` 161–174 · `game/scripts/combat/combat_sim.gd::hit_radius` 148–150 · `game/scripts/combat/combat_sim.gd::in_radius` 267–273 |
 | Şeritler, Sürü dağılımı, kalabalık sırası | `game/scripts/combat/combat_sim.gd::add_wave` 69–99 · `game/scripts/combat/combat_sim.gd::lane_count` 427–429 · `game/scripts/combat/combat_sim.gd::lane_y` 432–436 · `game/scripts/combat/combat_sim.gd::pos_of` 140–145 · `game/scripts/combat/combat_sim.gd::lane_extent` 177–182 |
-| Kamera (uzaklaşan görüş) | `game/scenes/realm/world_view.gd::_update_camera` 205–232 · `game/scenes/realm/world_view.gd::zoom_for` 190–194 · `game/scenes/realm/world_view.gd::view_rect` 197–202 · `game/scripts/combat/combat_sim.gd::pos_of` 140–145 |
-| Büyü, imleç geri bildirimi (çizim) | `game/scenes/realm/world_view.gd::_draw_spells` 408–438 · `game/scenes/realm/world_view.gd::_draw_cursor` 387–405 · `game/scenes/realm/world_view.gd::_on_strike` 655–661 |
-| Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | `tools/art_import.py::char_plan` 462–479 · `tools/art_import.py::enemy_plan` 482–499 · `tools/art_import.py::char_ref` 502–515 · `tools/art_import.py::chars_create` 518–555 · `tools/art_import.py::chars_animate` 558–604 · `tools/art_import.py::characters` 409–447 |
-| Tıklayınca kapanan bildirimler | `game/ui/theme/ui_theme.gd::click_to_close` 210–224 · `game/scenes/ui/achievement_toast.gd::_dismiss` 84–88 · `game/scenes/ui/hud.gd::_build_notice` 196–219 |
-| Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` 76–104 · `game/scripts/systems/atmosphere.gd::tick` 107–118 · `game/scripts/systems/atmosphere.gd::draw` 121–142 · `game/scripts/systems/visuals.gd::draw_shadow` 218–229 · `game/scenes/realm/world_view.gd::_draw_shadows` 357–384 · `tools/art_import.py::fx` 698–713 |
-| Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` 652–695 · `game/scripts/systems/unit_anim.gd::tick` 32–43 · `game/scripts/systems/unit_anim.gd::play` 46–57 · `game/scripts/systems/unit_anim.gd::enemy_pose` 76–110 · `game/scripts/systems/visuals.gd::unit_sheet` 279–302 · `game/scripts/systems/visuals.gd::draw_unit` 331–351 · `game/scripts/systems/visuals.gd::drop_unit_sheets` 305–316 · `game/scenes/realm/world_view.gd::_tick_units` 142–173 · `game/scenes/realm/world_view.gd::_on_enemy_fell` 176–187 · `game/scenes/realm/world_view.gd::_on_shot` 633–652 |
-| Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` 25–38 · `game/scripts/systems/hero_anim.gd::end_clip` 81–90 · `game/scripts/systems/visuals.gd::draw_hero` 259–270 · `game/scripts/systems/visuals.gd::hero_frame` 248–256 · `game/scenes/realm/world_view.gd::pace_target` 245–258 · `game/scenes/realm/world_view.gd::_on_hero_hp` 261–266 · `tools/art_import.py::hero_anims` 611–640 |
-| Run bitiş yazısı ve esi | `tools/content.py::PARAMS` 20–256 · `game/scenes/ui/run_end_banner.gd::_draw` 78–109 · `game/scenes/ui/run_end_banner.gd::skip` 64–67 · `game/scenes/realm/realm.gd::show_run_end` 72–82 · `game/scenes/main.gd::_on_run_ended` 329–336 · `game/scenes/main.gd::_after_run_end` 339–356 |
-| Revive esi | `tools/content.py::PARAMS` 20–256 · `game/autoload/run_manager.gd::begin_intro` 76–80 · `game/scenes/main.gd::revive` 240–257 |
-| Oyun imleci | `game/scenes/main.gd::_apply_cursor` 202–215 · `game/scripts/systems/visuals.gd::CURSOR_TIP` 22–23 |
-| Node'da çift tıklama | `game/scenes/ui/node_tree_screen.gd::_on_tile_input` 520–527 · `game/autoload/profile.gd::buy_node` 355–372 |
+| Kamera (uzaklaşan görüş) | `game/scenes/realm/world_view.gd::_update_camera` 219–246 · `game/scenes/realm/world_view.gd::zoom_for` 204–208 · `game/scenes/realm/world_view.gd::view_rect` 211–216 · `game/scripts/combat/combat_sim.gd::pos_of` 140–145 |
+| Büyü, imleç geri bildirimi (çizim) | `game/scenes/realm/world_view.gd::_draw_spells` 423–453 · `game/scenes/realm/world_view.gd::_draw_cursor` 402–420 · `game/scenes/realm/world_view.gd::_on_strike` 713–719 |
+| Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | `tools/art_import.py::char_plan` 464–481 · `tools/art_import.py::enemy_plan` 484–501 · `tools/art_import.py::char_ref` 504–517 · `tools/art_import.py::chars_create` 520–557 · `tools/art_import.py::chars_animate` 560–606 · `tools/art_import.py::characters` 411–449 |
+| Tıklayınca kapanan bildirimler | `game/ui/theme/ui_theme.gd::click_to_close` 225–239 · `game/scenes/ui/achievement_toast.gd::_dismiss` 84–88 · `game/scenes/ui/hud.gd::_build_notice` 215–238 |
+| Vuruş ve skill efektleri (üretim, sinyal, çizim) | `tools/art_import.py::vfx_fetch` 722–737 · `tools/art_import.py::vfx` 740–773 · `game/scripts/combat/army.gd::_attack` 324–381 · `game/scenes/realm/world_view.gd::_on_hit_fx` 670–691 · `game/scenes/realm/world_view.gd::_tick_fx` 694–701 · `game/scenes/realm/world_view.gd::_draw_fx` 704–710 · `game/scripts/systems/visuals.gd::fx_spec` 115–127 · `game/scripts/systems/visuals.gd::fx_scale` 130–132 · `game/scripts/systems/visuals.gd::draw_fx` 146–158 |
+| Node karosu durumları (alınabilir / coin yetmiyor / fullenmiş / kilitli / seçili) | `game/scenes/ui/node_tree_screen.gd::look` 278–290 · `game/scenes/ui/node_tree_screen.gd::_refresh` 298–392 · `game/scenes/ui/node_tree_screen.gd::_make_tile` 191–256 · `game/scenes/ui/node_tree_screen.gd::_draw_level_bar` 259–275 · `game/scenes/ui/node_tree_screen.gd::_legend` 574–584 |
+| Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` 76–104 · `game/scripts/systems/atmosphere.gd::tick` 107–118 · `game/scripts/systems/atmosphere.gd::draw` 121–142 · `game/scripts/systems/visuals.gd::draw_shadow` 274–285 · `game/scenes/realm/world_view.gd::_draw_shadows` 372–399 · `tools/art_import.py::fx` 700–715 |
+| Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` 654–697 · `game/scripts/systems/unit_anim.gd::tick` 32–43 · `game/scripts/systems/unit_anim.gd::play` 46–57 · `game/scripts/systems/unit_anim.gd::enemy_pose` 76–110 · `game/scripts/systems/visuals.gd::unit_sheet` 335–358 · `game/scripts/systems/visuals.gd::draw_unit` 387–407 · `game/scripts/systems/visuals.gd::drop_unit_sheets` 361–372 · `game/scenes/realm/world_view.gd::_tick_units` 156–187 · `game/scenes/realm/world_view.gd::_on_enemy_fell` 190–201 · `game/scenes/realm/world_view.gd::_on_shot` 648–667 |
+| Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` 25–38 · `game/scripts/systems/hero_anim.gd::end_clip` 81–90 · `game/scripts/systems/visuals.gd::draw_hero` 315–326 · `game/scripts/systems/visuals.gd::hero_frame` 304–312 · `game/scenes/realm/world_view.gd::pace_target` 259–272 · `game/scenes/realm/world_view.gd::_on_hero_hp` 275–280 · `tools/art_import.py::hero_anims` 613–642 |
+| Run bitiş yazısı ve esi | `tools/content.py::PARAMS` 20–256 · `game/scenes/ui/run_end_banner.gd::_draw` 78–109 · `game/scenes/ui/run_end_banner.gd::skip` 64–67 · `game/scenes/realm/realm.gd::show_run_end` 72–82 · `game/scenes/main.gd::_on_run_ended` 422–429 · `game/scenes/main.gd::_after_run_end` 432–449 |
+| Revive esi | `tools/content.py::PARAMS` 20–256 · `game/autoload/run_manager.gd::begin_intro` 76–80 · `game/scenes/main.gd::revive` 264–281 |
+| Oyun imleci | `game/scenes/main.gd::_apply_cursor` 226–239 · `game/scripts/systems/visuals.gd::CURSOR_TIP` 22–23 |
+| Node'da çift tıklama | `game/scenes/ui/node_tree_screen.gd::_on_tile_input` 645–652 · `game/autoload/profile.gd::buy_node` 355–372 |
 | Hero canı, öfke (Godot) | `tools/sim.py::fight` 645–753 · `tools/sim.py::compute_power` 469–606 · `game/autoload/run_manager.gd::_hero_tick` 532–546 · `game/autoload/run_manager.gd::_hero_tick` 532–546 · `game/autoload/run_manager.gd::rage_mult` 549–558 · `game/autoload/run_manager.gd::regen_per_s` 526–529 · `game/autoload/run_manager.gd::damage_reduction` 561–563 |
 | Boss HP ve coin çarpanı | `tools/sim.py::boss_hp` 161–164 · `tools/sim.py::boss_coin_mult` 166–168 |
 | MonCoin/NodeCoin düşümü | `tools/sim.py::moncoin_base` 48–50 · `tools/sim.py::nodecoin_base` 52–55 · `tools/sim.py::floor_coin_units` 202–214 |
-| Auto-Pick Cards Node'u ve Realm Auto şeridi | `tools/content.py::NODES` 401–612 · `tools/sim.py::pick_card_auto` 952–958 · `tools/sim.py::grant_card_pick` 961–974 · `tools/sim.py::do_run` 1021–1239 · `game/autoload/run_manager.gd::auto_pick_cards` 873–881 · `game/scripts/systems/card_offer.gd::auto_pick` 122–128 · `game/scenes/ui/right_panel.gd::_build_auto_strip` 506–537 |
-| Kart hakkı (her 10 kat), Select Card, seçim, Double Card, Reroll | `tools/content.py::PARAMS` 20–256 · `tools/sim.py::do_run` 1021–1239 · `tools/sim.py::grant_card_pick` 961–974 · `game/autoload/run_manager.gd::card_offer` 821–832 · `game/autoload/run_manager.gd::pick_card` 835–860 · `game/autoload/run_manager.gd::reroll_cards` 863–870 · `game/scenes/ui/card_picker.gd::_show` 112–147 · `game/scenes/ui/hud.gd::_build_select_card` 222–280 · `game/scenes/realm/realm.gd::open_cards` 55–69 |
+| Auto-Pick Cards Node'u ve Realm Auto şeridi | `tools/content.py::NODES` 401–612 · `tools/sim.py::pick_card_auto` 952–958 · `tools/sim.py::grant_card_pick` 961–974 · `tools/sim.py::do_run` 1021–1239 · `game/autoload/run_manager.gd::auto_pick_cards` 873–881 · `game/scripts/systems/card_offer.gd::auto_pick` 122–128 · `game/scenes/ui/right_panel.gd::_build_auto_strip` 563–594 |
+| Kart hakkı (her 10 kat), Select Card, seçim, Double Card, Reroll | `tools/content.py::PARAMS` 20–256 · `tools/sim.py::do_run` 1021–1239 · `tools/sim.py::grant_card_pick` 961–974 · `game/autoload/run_manager.gd::card_offer` 821–832 · `game/autoload/run_manager.gd::pick_card` 835–860 · `game/autoload/run_manager.gd::reroll_cards` 863–870 · `game/scenes/ui/card_picker.gd::_show` 112–147 · `game/scenes/ui/hud.gd::_build_select_card` 241–299 · `game/scenes/realm/realm.gd::open_cards` 55–69 |
 | Kart mekanikleri (gerçek etki; sim simvalue) | `tools/content.py::CARDS` 809–858 · `tools/sim.py::build_stats` 422–456 · `game/scripts/combat/combat_sim.gd::cond_mult` 253–264 · `game/scripts/combat/combat_sim.gd::spread_burn` 358–375 · `game/scripts/combat/army.gd::card_fx` 140–156 · `game/autoload/run_manager.gd::_card_mods` 450–466 · `game/autoload/run_manager.gd::_chain_strike` 392–410 · `game/autoload/run_manager.gd::_card_tick` 413–424 |
 | Region Boss kiti (yetenekler, hasar bütçesi, Phase 2, mermiler) | `tools/content.py::BOSS_ABILITIES` 963–974 · `tools/sim.py::fight` 645–753 · `game/scripts/combat/boss_ai.gd::tick` 58–82 · `game/scripts/combat/boss_ai.gd::_use` 101–130 · `game/scripts/combat/boss_ai.gd::budget` 90–98 · `game/scripts/combat/boss_ai.gd::mouse_hit` 181–193 · `game/autoload/run_manager.gd::_boss_kit_tick` 253–266 |
 | Momentum Climb (Rekor Boss, Blitz, Cruise, Boss Pass) | `tools/sim.py::Profile.record_boss` 276–278 · `tools/sim.py::blitz_last_floor` 225–227 · `tools/sim.py::blitz_overrun` 620–623 · `tools/sim.py::army_total_dps` 615–617 · `tools/sim.py::trail_waves` 230–233 · `tools/sim.py::trail_coin_scale` 236–240 · `tools/sim.py::do_run` 1021–1239 |
-| Stamina (run saati, bölge tüketimi, dolum, Endurance Node'ları) | `tools/sim.py::stamina_drain` 81–86 · `tools/sim.py::max_stamina` 88–90 · `tools/sim.py::do_run` 1021–1239 · `tools/calibrate.py::stamina_need` 48–51 · `game/autoload/run_manager.gd::_stamina_tick` 176–185 · `game/autoload/run_manager.gd::_refill_stamina` 188–191 · `game/scenes/ui/hud.gd::_update_stamina` 410–427 |
+| Stamina (run saati, bölge tüketimi, dolum, Endurance Node'ları) | `tools/sim.py::stamina_drain` 81–86 · `tools/sim.py::max_stamina` 88–90 · `tools/sim.py::do_run` 1021–1239 · `tools/calibrate.py::stamina_need` 48–51 · `game/autoload/run_manager.gd::_stamina_tick` 176–185 · `game/autoload/run_manager.gd::_refill_stamina` 188–191 · `game/scenes/ui/hud.gd::_update_stamina` 431–448 |
 | Tam Sayı Kuralı (vuruş, düşüm, havuz, fiyat) | `tools/sim.py::roll_int` 67–74 · `tools/sim.py::round_coin` 57–61 · `tools/sim.py::round_stat` 63–65 · `game/scripts/combat/combat_sim.gd::whole` 229–234 · `game/scripts/combat/combat_sim.gd::_dot_damage` 237–244 · `game/autoload/run_manager.gd::_heal` 427–437 |
 | Node fiyat dayanakları ve hedef katlar (kalibrasyon) | `tools/calibrate.py::fit_anchors` 218–239 · `tools/calibrate.py::run_income` 89–101 |
-| LunaMon (savaş dışı yoldaş, yer tutucu) | `game/scripts/systems/visuals.gd::draw_lunamon` 384–396 |
+| LunaMon (savaş dışı yoldaş, yer tutucu) | `game/scripts/systems/visuals.gd::draw_lunamon` 440–452 |
 | Upgrade eğrisi, fiyatı ve tavanı | `tools/sim.py::upg_dmg_mult` 170–172 · `tools/sim.py::upg_hp_mult` 174–176 · `tools/sim.py::upg_passive_mult` 178–180 · `tools/sim.py::upgrade_cost` 182–186 · `tools/sim.py::upgrade_cap` 761–764 · `game/scripts/systems/spending.gd::level_cap` 9–11 · `game/scripts/systems/spending.gd::over_cap` 55–57 · `game/scripts/systems/spending.gd::amount` 48–52 |
 | Birim fiyatı (sınırsız ordu, k² freni, Recruiter indirimi), Evolve şartı | `tools/sim.py::unit_cost` 188–190 · `tools/sim.py::evolve_req` 766–768 · `tools/sim.py::spend` 771–835 · `game/scripts/systems/spending.gd::unit_price` 79–81 · `game/scripts/systems/spending.gd::can_recruit` 84–86 |
 | Stat birleştirme ve pasifler | `tools/sim.py::Stats` 356–387 · `tools/sim.py::is_pct` 351–353 · `tools/sim.py::build_stats` 422–456 · `game/autoload/stat_system.gd::rebuild` 8–26 · `game/autoload/stat_system.gd::_add_passives` 29–45 |
 | Ordu gücü ve kritik | `tools/sim.py::compute_power` 469–606 · `tools/sim.py::crit_factor` 463–466 · `game/scripts/combat/army.gd::form_list` 32–69 · `game/scripts/combat/army.gd::expected` 179–234 |
-| Ordu saldırısı, hedefleme, element etkileri | `tools/sim.py::fight` 645–753 · `game/scripts/combat/army.gd::tick` 237–283 · `game/scripts/combat/army.gd::_attack` 324–379 · `game/scripts/combat/army.gd::volley_shares` 396–407 · `game/scripts/combat/army.gd::_on_hit` 410–414 · `game/scripts/combat/combat_sim.gd::control` 276–293 · `game/scripts/combat/combat_sim.gd::status_tick` 296–340 |
+| Ordu saldırısı, hedefleme, element etkileri | `tools/sim.py::fight` 645–753 · `game/scripts/combat/army.gd::tick` 237–283 · `game/scripts/combat/army.gd::_attack` 324–381 · `game/scripts/combat/army.gd::volley_shares` 398–409 · `game/scripts/combat/army.gd::_on_hit` 412–416 · `game/scripts/combat/combat_sim.gd::control` 276–293 · `game/scripts/combat/combat_sim.gd::status_tick` 296–340 |
 | Dalga üretimi | `tools/sim.py::make_wave` 626–642 |
 | Savaş adımı (dalga/Boss, öfke, ölüm) | `tools/sim.py::fight` 645–753 |
 | Otomatik harcama (Auto-Upgrade) | `tools/sim.py::spend` 771–835 · `game/scripts/systems/spending.gd::auto_spend` 146–160 · `game/scripts/systems/spending.gd::buy_unit` 89–101 · `game/scripts/systems/spending.gd::evolve` 119–137 |
 | Fusion yapma, ücret, otomatik sıra | `tools/sim.py::fuse_all` 838–870 · `tools/sim.py::fusion_fee` 115–117 · `game/scripts/systems/fusion_table.gd::fuse` 45–72 · `game/scripts/systems/fusion_table.gd::auto_choice` 75–100 · `game/scripts/systems/fusion_table.gd::auto_fuse` 112–122 · `game/scripts/systems/formulas.gd::fusion_fee` 282–284 |
-| Fusion gücü ve element vuruşları | `tools/sim.py::compute_power` 469–606 · `game/scripts/combat/army.gd::_fusion_form` 72–111 · `game/scripts/combat/army.gd::_element_hit` 417–464 · `game/scripts/combat/army.gd::_element_skill` 474–494 |
+| Fusion gücü ve element vuruşları | `tools/sim.py::compute_power` 469–606 · `game/scripts/combat/army.gd::_fusion_form` 72–111 · `game/scripts/combat/army.gd::_element_hit` 419–466 · `game/scripts/combat/army.gd::_element_skill` 476–496 |
 | Fusion Reserve kumbarası, Excluded Classes | `game/autoload/run_manager.gd::_pay` 503–523 · `game/scripts/systems/spending.gd::spendable` 140–143 · `game/scripts/systems/spending.gd::_buy_loop` 163–200 · `game/autoload/profile.gd::toggle_exclude` 414–421 |
 | Fusion sekmesi (masa, koleksiyon, favoriler) | `game/scenes/ui/fusion_page.gd::refresh` 660–670 · `game/autoload/profile.gd::discover_fusion` 391–397 · `game/autoload/profile.gd::toggle_favorite` 400–406 |
 | Rebirth (sıfırlama, Remembered Path, RC) ve RC ağacı | `tools/sim.py::do_rebirth` 1420–1443 · `tools/sim.py::remembered_path_floor` 128–130 · `tools/sim.py::boss_mutatecoin` 989–992 · `game/autoload/profile.gd::do_rebirth` 453–481 · `game/autoload/profile.gd::rebirth_ready` 436–438 · `game/autoload/profile.gd::can_buy_rb` 492–504 · `game/autoload/profile.gd::buy_rb` 507–525 · `game/autoload/profile.gd::take_relic` 528–535 · `game/scenes/ui/rebirth_screen.gd::_layout` 254–282 |
 | Endless: Ascension yükü, Endless RC eşikleri, F999, esneyen tavanlar | `tools/sim.py::endless_rc_gain` 132–137 · `tools/sim.py::asc_charge` 139–142 · `tools/sim.py::endless_cap_bonus` 144–146 · `tools/sim.py::do_run` 1021–1239 · `tools/sim.py::finish_run` 1242–1276 · `game/autoload/run_manager.gd::_on_boss_killed` 729–772 · `game/autoload/run_manager.gd::_boss_pass` 714–726 · `game/autoload/run_manager.gd::_end` 791–813 · `game/autoload/run_manager.gd::damage_reduction` 561–563 · `game/autoload/run_manager.gd::regen_per_s` 526–529 · `game/scripts/systems/spending.gd::level_cap` 9–11 · `game/scripts/systems/formulas.gd::enemy_floor` 11–17 |
-| Ascension ekranı, Endless düğmesi, Eternal paleti | `game/scenes/ui/ascension_screen.gd::_build_progress` 129–185 · `game/scenes/ui/ascension_screen.gd::_build_thresholds` 188–206 · `game/scenes/main.gd::show_ascension` 370–372 · `game/scripts/systems/visuals.gd::region_color` 368–373 |
+| Ascension ekranı, Endless düğmesi, Eternal paleti | `game/scenes/ui/ascension_screen.gd::_build_progress` 129–185 · `game/scenes/ui/ascension_screen.gd::_build_thresholds` 188–206 · `game/scenes/main.gd::show_ascension` 463–465 · `game/scripts/systems/visuals.gd::region_color` 424–429 |
 | Geç oyun test profilleri (R1, R5/F150, Crown/F201) | `game/scripts/systems/dev_saves.gd::apply` 10–38 · `game/scripts/systems/dev_saves.gd::climb_nodecoin` 41–50 |
-| Başarımlar: koşullar, açılma, bildirim, Steam | `tools/content.py::ACHIEVEMENTS` 1485–1517 · `game/scripts/systems/achievement_system.gd::met` 26–36 · `game/scripts/systems/achievement_system.gd::counter` 39–78 · `game/scripts/systems/achievement_system.gd::unlock_new` 98–110 · `game/autoload/steam_bridge.gd::queue_check` 38–43 · `game/autoload/steam_bridge.gd::sync_all` 62–70 · `game/scenes/ui/achievement_toast.gd::_next` 62–81 |
-| Geliştirici menüsü (F12) | `game/scenes/ui/dev_menu.gd::_ready` 12–38 · `game/scenes/ui/dev_menu.gd::_load` 51–58 · `game/scenes/main.gd::toggle_dev_menu` 317–326 |
-| Kapı / Crown ekran akışı, ara sahneler | `game/scenes/main.gd::_on_run_ended` 329–336 · `game/scenes/main.gd::_play_cutscene` 359–367 · `game/scenes/main.gd::show_rebirth` 375–377 · `game/autoload/run_manager.gd::_on_boss_killed` 729–772 |
+| Başarımlar: koşullar, açılma, bildirim, Steam | `tools/content.py::ACHIEVEMENTS` 1498–1530 · `game/scripts/systems/achievement_system.gd::met` 26–36 · `game/scripts/systems/achievement_system.gd::counter` 39–78 · `game/scripts/systems/achievement_system.gd::unlock_new` 98–110 · `game/autoload/steam_bridge.gd::queue_check` 38–43 · `game/autoload/steam_bridge.gd::sync_all` 62–70 · `game/scenes/ui/achievement_toast.gd::_next` 62–81 |
+| Geliştirici menüsü (F12) | `game/scenes/ui/dev_menu.gd::_ready` 12–38 · `game/scenes/ui/dev_menu.gd::_load` 51–58 · `game/scenes/main.gd::toggle_dev_menu` 410–419 |
+| Kapı / Crown ekran akışı, ara sahneler | `game/scenes/main.gd::_on_run_ended` 422–429 · `game/scenes/main.gd::_play_cutscene` 452–460 · `game/scenes/main.gd::show_rebirth` 468–470 · `game/autoload/run_manager.gd::_on_boss_killed` 729–772 |
 | Auto-Node Architect (şablonu doldurma) | `game/autoload/profile.gd::fill_template` 538–561 · `game/autoload/run_manager.gd::_end` 791–813 |
 | Kart teklifi | `tools/sim.py::rarity_weights` 877–886 · `tools/sim.py::card_eligible` 889–908 · `tools/sim.py::make_offer` 911–933 · `game/scripts/systems/card_offer.gd::rarity_weights` 12–23 · `game/scripts/systems/card_offer.gd::eligible` 31–52 · `game/scripts/systems/card_offer.gd::generate` 60–94 |
 | Run akışı ve run sonu | `tools/sim.py::do_run` 1021–1239 · `tools/sim.py::finish_run` 1242–1276 |
 | Rebirth basamağı, biriken haklar, son kat | `tools/sim.py::Profile.gate_floor` 291–294 · `tools/sim.py::Profile.max_floor` 284–289 · `tools/sim.py::rebirth_rights` 119–126 · `tools/sim.py::grant_rebirth_steps` 1413–1417 · `tools/sim.py::do_rebirth` 1420–1443 · `game/scripts/systems/formulas.gd::gate_floor` 321–325 · `game/scripts/systems/formulas.gd::max_floor` 328–334 · `game/scripts/systems/formulas.gd::rebirth_rights` 337–346 · `game/autoload/profile.gd::rebirth_rights` 431–433 · `game/autoload/profile.gd::grant_rebirth_steps` 441–450 · `game/autoload/profile.gd::do_rebirth` 453–481 |
 | Node satın alınabilirlik (seviye, mühür, üst Node) | `tools/sim.py::node_available` 1292–1300 |
 | Sınıf/Evolve/pasif kilidi | `tools/sim.py::class_unlocked` 403–407 · `tools/sim.py::evolve_unlocked` 410–414 · `tools/sim.py::passive_active` 417–419 · `game/autoload/profile.gd::class_unlocked` 272–274 · `game/autoload/profile.gd::evolve_unlocked` 277–279 · `game/autoload/profile.gd::passive_active` 282–284 |
-| Sağ panel (Upgrade satırları, MajiMon sekmesi) | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` 190–217 · `game/scenes/ui/right_panel.gd::_make_card` 364–425 |
+| Sağ panel (Upgrade satırları, MajiMon sekmesi) | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` 247–274 · `game/scenes/ui/right_panel.gd::_make_card` 421–482 |
 | Kayıt (atomik yazma, .bak, göç, profil yuvaları) | `game/autoload/save_manager.gd::write_slot` 56–72 · `game/autoload/save_manager.gd::read_slot` 75–87 · `game/autoload/save_manager.gd::migrate` 90–96 · `game/autoload/save_manager.gd::load_slot` 99–111 · `game/autoload/save_manager.gd::request_save` 27–32 · `game/autoload/profile.gd::to_dict` 132–152 · `game/autoload/profile.gd::from_dict` 155–236 |
 | Kat başından devam, NC koruması, kart hakkı tekrarı | `game/autoload/run_manager.gd::resume` 100–120 · `game/autoload/run_manager.gd::save_dict` 123–131 · `game/autoload/run_manager.gd::_begin_floor` 593–620 · `game/autoload/run_manager.gd::_pay` 503–523 · `game/scripts/systems/run_state.gd::pack` 106–112 · `game/scripts/systems/run_state.gd::unpack` 115–146 |
-| Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | `game/autoload/profile.gd::save_template` 239–242 · `game/autoload/profile.gd::apply_template` 245–251 · `game/scenes/ui/node_tree_screen.gd::_build_templates` 367–413 |
-| FTUE ipuçları (ui.hint., profil başına bir kez) | `game/autoload/profile.gd::hint_once` 118–124 · `game/scenes/ui/hint_bubble.gd::show_once` 34–41 · `game/scenes/ui/hud.gd::_ftue` 430–459 |
-| Ayarlar ekranı, tuş atama, ayarların uygulanması | `game/scenes/ui/settings_screen.gd::_build` 34–62 · `game/scenes/ui/settings_screen.gd::_input` 276–287 · `game/scripts/systems/game_settings.gd::apply_all` 17–22 · `game/scripts/systems/game_settings.gd::rebind` 88–100 · `game/scripts/systems/game_settings.gd::pressed` 110–112 · `game/scenes/main.gd::open_settings` 268–281 |
-| Pause katmanı ve menüye dönüş | `game/scenes/ui/pause_menu.gd::_ready` 10–54 · `game/scenes/realm/realm.gd::_process` 85–100 · `game/scenes/main.gd::quit_to_menu` 292–298 · `game/autoload/run_manager.gd::suspend` 134–139 |
-| Ana Menü: Continue, profil seçici, kahraman adı | `game/scenes/ui/main_menu.gd::_build_slots` 124–173 · `game/scenes/main.gd::revive` 240–257 · `game/scenes/main.gd::_select_profile` 260–265 |
+| Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | `game/autoload/profile.gd::save_template` 239–242 · `game/autoload/profile.gd::apply_template` 245–251 · `game/scenes/ui/node_tree_screen.gd::_build_templates` 492–538 |
+| FTUE ipuçları (ui.hint., profil başına bir kez) | `game/autoload/profile.gd::hint_once` 118–124 · `game/scenes/ui/hint_bubble.gd::show_once` 34–41 · `game/scenes/ui/hud.gd::_ftue` 451–480 |
+| Ayarlar ekranı, tuş atama, ayarların uygulanması | `game/scenes/ui/settings_screen.gd::_build` 34–62 · `game/scenes/ui/settings_screen.gd::_input` 278–289 · `game/scripts/systems/game_settings.gd::apply_all` 17–22 · `game/scripts/systems/game_settings.gd::rebind` 88–100 · `game/scripts/systems/game_settings.gd::pressed` 110–112 · `game/scenes/main.gd::open_settings` 335–348 |
+| Oyun menüsü (Esc), dişli düğmesi, Ana Menü'den Node Tree | `game/scenes/main.gd::esc_action` 394–407 · `game/scenes/main.gd::open_menu` 292–313 · `game/scenes/main.gd::close_menu` 316–321 · `game/scenes/main.gd::_set_screen` 488–521 · `game/ui/theme/ui_theme.gd::gear_button` 210–222 · `game/scenes/ui/pause_menu.gd::_ready` 17–67 · `game/scenes/ui/node_tree_screen.gd::_build_top_bar` 121–168 · `game/scenes/ui/main_menu.gd::_ready` 20–59 |
+| Sağ panel sekme çubuğu, bekleyen alım noktası, alım parlaması | `game/scenes/ui/right_panel.gd::_build_tabs` 84–129 · `game/scenes/ui/right_panel.gd::_style_tabs` 156–183 · `game/scenes/ui/right_panel.gd::tab_waiting` 186–218 · `game/scenes/ui/right_panel.gd::_flash` 616–619 |
+| HUD Retreat (iki tıklama) | `game/scenes/ui/hud.gd::_on_retreat_pressed` 171–179 |
+| Pause katmanı ve menüye dönüş | `game/scenes/ui/pause_menu.gd::_ready` 17–67 · `game/scenes/realm/realm.gd::_process` 85–100 · `game/scenes/main.gd::quit_to_menu` 359–365 · `game/autoload/run_manager.gd::suspend` 134–139 |
+| Ana Menü: Continue, profil seçici, kahraman adı | `game/scenes/ui/main_menu.gd::_build_slots` 129–178 · `game/scenes/main.gd::revive` 264–281 · `game/scenes/main.gd::_select_profile` 284–289 |
 | Tam oyun simülasyonu | `tools/sim.py::simulate` 1450–1464 · `tools/sim.py::summarize` 1467–1479 |
 | Simülasyon raporu | `tools/sim_report.py::one` 21–29 · `tools/sim_report.py::endless_probe` 32–56 · `tools/sim_report.py::climb_stats` 82–99 · `tools/sim_report.py::playtest_rows` 63–79 |
-| Oyuncu tipi testi (Node alım alışkanlıkları, alımsız süre) | `tools/playtest.py::play` 22–64 · `tools/sim.py::pick_node` 1326–1355 · `tools/sim.py::buy_nodes` 1378–1410 · `tools/sim.py::buy_mc_nodes` 1358–1375 · `game/tests/run_tests.gd::_run_playtest` 404–531 |
+| Oyuncu tipi testi (Node alım alışkanlıkları, alımsız süre) | `tools/playtest.py::play` 22–64 · `tools/sim.py::pick_node` 1326–1355 · `tools/sim.py::buy_nodes` 1378–1410 · `tools/sim.py::buy_mc_nodes` 1358–1375 · `game/tests/run_tests.gd::_run_playtest` 710–837 |
 | GDD'ye tablo yer tutucusu ekle | `tools/build_gdd.py::TABLES` 640–651 · `tools/build_gdd.py::fill` 657–675 |
 | GDD bölümlerini birleştir | `tools/build_gdd.py::build_md` 678–686 |
 | GDD sayı biçimi (oyunla aynı) | `tools/build_gdd.py::num` 32–55 |
@@ -106,13 +111,13 @@
 | JSON dosyası ekle | `tools/export_json.py::§2)` 160–231 · `tools/export_json.py::dump` 167–172 |
 | Test vektörü ekle | `tools/export_json.py::§3)` 232–473 · `tools/export_json.py::tv` 238–241 |
 | Çapraz kontrol ekle | `tools/crosscheck.py::ok` 33–34 |
-| Yeni görsel ekle (sprite, kart) | `tools/art_import.py::plan` 63–110 · `tools/art_import.py::upload` 343–360 · `tools/art_import.py::unzoom` 172–189 · `tools/art_import.py::fetch` 383–403 · `tools/art_import.py::process` 760–811 · `tools/art_import.py::sheet` 814–839 |
-| Sprite yönünü ya da kesimini düzelt | `tools/art_import.py::process` 760–811 · `tools/art_import.py::cutout` 716–757 |
-| Bölge harita katmanları | `tools/art_maps.py::build` 153–190 · `tools/art_maps.py::seamless_x` 97–109 · `tools/art_maps.py::detect_bands` 136–150 · `game/scenes/realm/world_view.gd::_draw_back` 570–587 · `game/scenes/realm/world_view.gd::_draw_front` 590–600 · `game/scenes/realm/world_view.gd::_draw_strip` 561–567 |
+| Yeni görsel ekle (sprite, kart) | `tools/art_import.py::plan` 65–112 · `tools/art_import.py::upload` 345–362 · `tools/art_import.py::unzoom` 174–191 · `tools/art_import.py::fetch` 385–405 · `tools/art_import.py::process` 820–873 · `tools/art_import.py::sheet` 876–901 |
+| Sprite yönünü ya da kesimini düzelt | `tools/art_import.py::process` 820–873 · `tools/art_import.py::cutout` 776–817 |
+| Bölge harita katmanları | `tools/art_maps.py::build` 153–190 · `tools/art_maps.py::seamless_x` 97–109 · `tools/art_maps.py::detect_bands` 136–150 · `game/scenes/realm/world_view.gd::_draw_back` 585–602 · `game/scenes/realm/world_view.gd::_draw_front` 605–615 · `game/scenes/realm/world_view.gd::_draw_strip` 576–582 |
 | Kart görseli ve yazı kutuları | `tools/art_cards.py::finish` 81–104 · `game/scenes/ui/card_picker.gd::_picture_card` 150–239 · `game/scenes/ui/card_picker.gd::_pic_box` 242–246 |
-| Ana karakter animasyon karelerini indir | `tools/art_import.py::characters` 409–447 |
-| PixelLab kütüphanesine kaydet | `tools/art_import.py::library` 235–340 · `tools/art_import.py::display_name` 201–221 · `tools/art_import.py::mcp_call` 157–169 |
-| Sprite boyutu, dünya çözünürlüğü | `game/scripts/systems/visuals.gd::SPRITE_H` 51–54 · `game/scripts/systems/visuals.gd::RENDER_SCALE` 48–50 · `game/scripts/systems/visuals.gd::draw_sprite` 199–206 · `game/scripts/systems/visuals.gd::draw_art` 180–187 |
+| Ana karakter animasyon karelerini indir | `tools/art_import.py::characters` 411–449 |
+| PixelLab kütüphanesine kaydet | `tools/art_import.py::library` 237–342 · `tools/art_import.py::display_name` 203–223 · `tools/art_import.py::mcp_call` 159–171 |
+| Sprite boyutu, dünya çözünürlüğü | `game/scripts/systems/visuals.gd::SPRITE_H` 51–54 · `game/scripts/systems/visuals.gd::RENDER_SCALE` 48–50 · `game/scripts/systems/visuals.gd::draw_sprite` 255–262 · `game/scripts/systems/visuals.gd::draw_art` 236–243 |
 | Kod haritası (tarayıcılar, referans çözümü) | `tools/build_map.py::scan_python` 109–161 · `tools/build_map.py::scan_gd` 217–248 · `tools/build_map.py::resolve_refs` 308–347 |
 
 ## 2. Dosyalar
@@ -121,20 +126,20 @@
 |---|---|---|
 | `tools/analyze.py` | 89 | Simulasyon raporu: pacing hedeflerini kontrol eder. Kullanim: python analyze.py [seed ...] |
 | `tools/art_cards.py` | 104 | Kart gorsellerinin son islemi (GDD 13.1): yazi kutularini bulur, cerceveye gomulu nadirlik yazisini siler. |
-| `tools/art_import.py` | 882 | Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/. |
+| `tools/art_import.py` | 948 | Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/. |
 | `tools/art_maps.py` | 230 | Bolge konsept gorselini (gercek piksele indirilmis hali) oyunun uc harita katmanina boler (GDD 13.1). |
 | `tools/build_excel.py` | 1080 | build_excel.py — content.py + sim_results.json → "GDD & Balance/Majimon_Balance_v2.0.xlsx" |
 | `tools/build_gdd.py` | 791 | GDD v2.0 ureticisi. |
 | `tools/build_map.py` | 525 | build_map.py — Proje haritasi ureticisi: docs/CODE_MAP.md (yalnizca Python standart kutuphanesi). |
 | `tools/calibrate.py` | 248 | Node seviyelerinin hedef katlarini (tf) GUC KATKISINA gore otomatik dagitir. |
-| `tools/content.py` | 1592 | MAJIMON — TEK VERI KAYNAGI (Single Source of Truth) |
+| `tools/content.py` | 1605 | MAJIMON — TEK VERI KAYNAGI (Single Source of Truth) |
 | `tools/crosscheck.py` | 340 | crosscheck.py — GDD (md/docx) ↔ Balance Excel ↔ godot_data JSON çapraz denetimi + "oyun yalnızca İngilizce" kuralı. |
 | `tools/export_json.py` | 542 | export_json.py — content.py → godot_data/*.json (+ test_vectors.json, achievements.json, i18n/strings.csv) |
 | `tools/md2docx.js` | 219 | tools/md2docx.js — gdd_blocks.json → "GDD & Balance/Majimon_GDD_v2.0.docx" |
 | `tools/playtest.py` | 112 | Oyuncu tipi testi ("tester" raporu): ayni oyunu farkli Node alim aliskanliklariyla oynatir ve nerede tikandigini olcer. |
 | `tools/sim.py` | 1491 | MAJIMON denge simulatoru (referans uygulama). |
 | `tools/sim_report.py` | 130 | Dondurulmus dengenin simulasyon raporu -> tools/sim_results.json |
-| `game/autoload/event_bus.gd` | 70 | extends Node — Global signal hub: game logic emits, UI listens. Holds no state. |
+| `game/autoload/event_bus.gd` | 72 | extends Node — Global signal hub: game logic emits, UI listens. Holds no state. |
 | `game/autoload/game_data.gd` | 126 | extends Node — Read-only game data loaded once from res://data/*.json (generated by tools/export_json.py). |
 | `game/autoload/profile.gd` | 569 | extends Node — Persistent player state (GDD 14.3); the single source of truth outside a run. SaveManager writes it. |
 | `game/autoload/rng.gd` | 25 | extends Node — The only sources of randomness: combat, card offers and Twin Evolution. |
@@ -142,10 +147,10 @@
 | `game/autoload/save_manager.gd` | 143 | extends Node — Save files (GDD 14.3): one JSON per profile slot, atomic write (.tmp -> .bak -> .json), .bak fallback, version migratio… |
 | `game/autoload/stat_system.gd` | 85 | extends Node — Stat aggregation (GDD 3.6 / 15.3): pct stats add within a source and multiply across sources. |
 | `game/autoload/steam_bridge.gd` | 70 | extends Node — Steamworks wrapper (GDD 14.6): uses GodotSteam when its "Steam" singleton exists and Steam starts; otherwise it is |
-| `game/scenes/main.gd` | 434 | extends Control — Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth; Settings opens over any |
+| `game/scenes/main.gd` | 538 | extends Control — Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth. Esc opens the game menu |
 | `game/scenes/main.tscn` | 10 | kök: Main (Control) · 1 node · script: res://scenes/main.gd |
 | `game/scenes/realm/realm.gd` | 116 | extends Control — Realm screen: the world fills the field (left 900 px) under a floating HUD; right purchase panel (380 px). |
-| `game/scenes/realm/world_view.gd` | 670 | extends Node2D — Draws the world (fills the Realm field): region layers, sprites (or placeholder shapes) and effects; forwards mouse |
+| `game/scenes/realm/world_view.gd` | 728 | extends Node2D — Draws the world (fills the Realm field): region layers, sprites (or placeholder shapes) and effects; forwards mouse |
 | `game/scenes/ui/achievement_toast.gd` | 88 | extends CanvasLayer — Achievement toast (GDD 14.6): a card slides in at the top of any screen when an achievement unlocks; several |
 | `game/scenes/ui/ascension_screen.gd` | 247 | extends Control — Eternal Ascension screen (GDD 8, 12.1; UI reference Ascension): Endless level, record, enemy shift, Endless RC |
 | `game/scenes/ui/card_picker.gd` | 384 | extends Control — Card Pick layer (UI reference 07, GDD 9.1 / 12.1): opened from Select Card over the Realm; the game waits while open. |
@@ -153,16 +158,16 @@
 | `game/scenes/ui/dev_menu.gd` | 77 | extends CanvasLayer — Developer menu (GDD 12.5, 14.6): F12 in debug builds only. Loads the late-game test profiles, adds currencies and |
 | `game/scenes/ui/fusion_page.gd` | 670 | extends Control — Fusion tab of the right panel (GDD 4.5, 5.4, 12.2; UI reference RealmFusion): Fusion Table with Inventory and the |
 | `game/scenes/ui/hint_bubble.gd` | 59 | class_name HintBubble · extends PanelContainer — One-time FTUE hint (GDD 12.4): a gold bubble with a short line that fades after a few seconds. |
-| `game/scenes/ui/hud.gd` | 533 | extends Control — Realm HUD floating over the field (UI reference): floor and wave cards, icon buttons, coin pills, notices, HP card. |
-| `game/scenes/ui/main_menu.gd` | 223 | extends Control — Main menu (UI reference): Majimon logo, Revive (no Start/Play, GDD 2.2) or Continue for a saved run (GDD 14.3), |
-| `game/scenes/ui/node_tree_screen.gd` | 569 | extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree from nodes.json grid, detail panel with Buy, free Respec, Reviv… |
-| `game/scenes/ui/pause_menu.gd` | 104 | extends Control — Pause overlay (UI reference "Pause"): shown while the run is paused; Resume, Settings, Retreat, Quit to the menu. |
+| `game/scenes/ui/hud.gd` | 554 | extends Control — Realm HUD floating over the field (UI reference): floor and wave cards, icon buttons, coin pills, notices, HP card. |
+| `game/scenes/ui/main_menu.gd` | 228 | extends Control — Main menu (UI reference): Majimon logo, Revive (no Start/Play, GDD 2.2) or Continue for a saved run (GDD 14.3), |
+| `game/scenes/ui/node_tree_screen.gd` | 698 | extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree from nodes.json grid, detail panel with Buy, free Respec, Reviv… |
+| `game/scenes/ui/pause_menu.gd` | 117 | extends Control — The game menu (Esc; GDD 12.1). In a run it is the Pause overlay: Resume, Settings, Retreat, Main Menu. On the screens |
 | `game/scenes/ui/rebirth_screen.gd` | 428 | extends Control — Rebirth screen (GDD 7, 12.1; UI reference Rebirth): left card offers the Rebirth after the gate boss (Rebirth / |
-| `game/scenes/ui/right_panel.gd` | 665 | extends Panel — Right purchase panel (UI reference): diamond tabs, Upgrade rows (Mouse, Vitality, Majimon Power, Passives), |
+| `game/scenes/ui/right_panel.gd` | 734 | extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (Mouse, Vitality, Majimon Power, Passives), |
 | `game/scenes/ui/run_end_banner.gd` | 109 | extends Control — Run end banner (GDD 2.5): a short beat between the end of a run and what follows (Summary or a cutscene). A dark |
-| `game/scenes/ui/settings_screen.gd` | 287 | extends Control — Settings screen (GDD 12.3, UI reference "Settings"): Display, Audio and Controls columns; every change is saved at |
+| `game/scenes/ui/settings_screen.gd` | 289 | extends Control — Settings screen (GDD 12.3, UI reference "Settings"): Display, Audio and Controls columns; every change is saved at |
 | `game/scenes/ui/summary.gd` | 153 | extends Control — Run Summary (GDD 2.5, UI reference): stat tiles, coins earned, hint chips; Upgrade (Node Tree) or Revive. |
-| `game/scripts/combat/army.gd` | 494 | class_name Army · extends RefCounted — Majimon army in combat: one shooter per form (base / Evolved) with discrete attacks, skills and status effects (GDD 3.1… |
+| `game/scripts/combat/army.gd` | 496 | class_name Army · extends RefCounted — Majimon army in combat: one shooter per form (base / Evolved) with discrete attacks, skills and status effects (GDD 3.1… |
 | `game/scripts/combat/boss_ai.gd` | 230 | class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ability timers with the damage budget, Milestone Phase 2, projectiles, summons, regen. |
 | `game/scripts/combat/combat_sim.gd` | 436 | class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy records, spawning, movement, hits, status effects and enemy attacks (no nodes, no drawing… |
 | `game/scripts/systems/achievement_system.gd` | 118 | class_name AchievementSystem · extends RefCounted — Achievement conditions (GDD 14.6, 21.6): each achievements.json condition is read from the profile and the live run. |
@@ -177,11 +182,11 @@
 | `game/scripts/systems/run_state.gd` | 167 | class_name RunState · extends RefCounted — State of one run (lost on death except what Profile already holds). |
 | `game/scripts/systems/spending.gd` | 200 | class_name Spending · extends RefCounted — Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades, Majimon units and Evolve. |
 | `game/scripts/systems/unit_anim.gd` | 110 | class_name UnitAnim · extends RefCounted — Animation clips of army forms, LunaMon and monsters (display only, GDD 13.2). An army form keeps a small state: a |
-| `game/scripts/systems/visuals.gd` | 490 | class_name Visuals · extends RefCounted — World visuals (GDD 13): the sprite from res://art if the file exists, else a coloured placeholder shape; sizes do not a… |
-| `game/tests/run_tests.gd` | 2399 | extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop, army and combat scenarios. Exit code 0 = all passed. |
+| `game/scripts/systems/visuals.gd` | 546 | class_name Visuals · extends RefCounted — World visuals (GDD 13): the sprite from res://art if the file exists, else a coloured placeholder shape; sizes do not a… |
+| `game/tests/run_tests.gd` | 2705 | extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop, army and combat scenarios. Exit code 0 = all passed. |
 | `game/tests/run_tests.tscn` | 6 | kök: RunTests (Node) · 1 node · script: res://tests/run_tests.gd |
-| `game/ui/ui_icon.gd` | 146 | class_name UiIcon · extends Control — Small vector icon drawn in code (placeholder until icon art exists); kind picks the glyph. |
-| `game/ui/theme/ui_theme.gd` | 224 | class_name UiTheme · extends RefCounted — Builds the single UI theme in code from the UI reference kit (TECHNICAL 4.11): colours, Fredoka/Nunito, rounded boxes. |
+| `game/ui/ui_icon.gd` | 151 | class_name UiIcon · extends Control — Small vector icon drawn in code (placeholder until icon art exists); kind picks the glyph. |
+| `game/ui/theme/ui_theme.gd` | 239 | class_name UiTheme · extends RefCounted — Builds the single UI theme in code from the UI reference kit (TECHNICAL 4.11): colours, Fredoka/Nunito, rounded boxes. |
 
 ## 3. tools/ sembolleri
 
@@ -205,40 +210,42 @@ _Kart gorsellerinin son islemi (GDD 13.1): yazi kutularini bulur, cerceveye gomu
 | 76–78 | `_bbox(mask)` | def |  |
 | 81–104 | `finish(im)` | def | Kesilmis kart gorselini temizler ve buyutur; (gorsel, yerlesim) dondurur. Yerlesim oranlari [x, y, w, h]. |
 
-### tools/art_import.py (882 satır)
+### tools/art_import.py (948 satır)
 
 _Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/._
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
-| 48–50 | `slug(name)` | def | 'Timber Wolf' -> 'timber_wolf' (dosya adi). |
-| 53–55 | `load()` | def | Manifest sozlugu (anahtar -> girdi). |
-| 58–60 | `save(m)` | def | Manifesti yazar. |
-| 63–110 | `plan()` | def | Referans dosyalarini oyun verisindeki kimliklerle esler; var olan girdilerin is bilgisini korur. |
-| 117–154 | `_mcp_post(body, timeout)` | def | PixelLab MCP sunucusuna tek JSON-RPC istegi (anahtar ~/.claude.json'daki bu projenin ayarindan okunur). |
-| 157–169 | `mcp_call(tool, args, timeout)` | def | Bir PixelLab aracini cagirir; donen metni verir. |
-| 172–189 | `unzoom(group)` | def | Gruptaki yuklenmis ama isi baslatilmamis girdiler icin unzoom_image baslatir (0.1 hak / gorsel). |
-| 192–195 | `FOLDERS` | sabit |  |
-| 201–221 | `display_name(k, e)` | def | PixelLab kutuphanesinde gorunen ad (referans dosya adindan). |
-| 224–232 | `_lib_upload(path, state)` | def | Bir dosyayi PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir). |
-| 235–340 | `library(group)` | def | Islenmis gorselleri PixelLab hesabina kaydeder: sprite -> Objects (animate_object ile sonradan canlandirilir), |
-| 343–360 | `upload(group, url)` | def | Gruptaki henuz yuklenmemis referanslari yukler. |
-| 363–369 | `pending(group)` | def | Is baslatilmamis girdileri yazar. |
-| 372–380 | `set_jobs(pairs)` | def | ANAHTAR=JOB ciftlerini kaydeder. |
-| 383–403 | `fetch()` | def | Is kimligi olup ham dosyasi olmayanlari indirir. |
-| 409–447 | `characters(key)` | def | PixelLab Character'larinin (art_library.json "characters") yon ve animasyon karelerini |
-| 462–479 | `char_plan()` | def | Canlandirilacak formlar: anahtar -> {name, sprite (game/art yolu), subject, body, anims: {ad: hareket}}. |
-| 482–499 | `enemy_plan(spec)` | def | Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder. |
-| 502–515 | `char_ref(k, p)` | def | Formun sprite'ini CHAR_CANVAS tuvale oturtur (gerekirse CHAR_FIT'e kucultur) ve tools/art_raw/<k>_character/ |
-| 518–555 | `chars_create(keys)` | def | Oyundaki sprite'tan PixelLab Character kurar (uretim yok: butun yonler bizden, 0,25 hak). Sprite CHAR_CANVAS |
-| 558–604 | `chars_animate(keys, only, redo)` | def | Formlarin animasyonlarini siraya koyar (pixminimax, 8 kare, yalnizca bakis yonu: animasyon basina 1 hak). |
-| 611–640 | `hero_anims()` | def | Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png -> |
-| 647–649 | `_frame_diff(a, b)` | def | Iki karenin ortalama piksel farki (0 = ayni). |
-| 652–695 | `unit_anims(keys)` | def | Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz): |
-| 698–713 | `fx()` | def | Atmosfer partikulleri (GDD 13.1): tools/art_raw/fx/*.png (PixelLab'te uretilen 32 px nesneler, klasor |
-| 716–757 | `cutout(im, keep_pockets, tol, pocket_min)` | def | Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler. |
-| 760–811 | `process(group)` | def | Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + kirpma + ayna; kart: yalniz dis zemin). |
-| 814–839 | `sheet(group, raw, out_dir)` | def | Grup icin etiketli inceleme tablosu (koyu damali zemin; ham ya da islenmis). |
+| 50–52 | `slug(name)` | def | 'Timber Wolf' -> 'timber_wolf' (dosya adi). |
+| 55–57 | `load()` | def | Manifest sozlugu (anahtar -> girdi). |
+| 60–62 | `save(m)` | def | Manifesti yazar. |
+| 65–112 | `plan()` | def | Referans dosyalarini oyun verisindeki kimliklerle esler; var olan girdilerin is bilgisini korur. |
+| 119–156 | `_mcp_post(body, timeout)` | def | PixelLab MCP sunucusuna tek JSON-RPC istegi (anahtar ~/.claude.json'daki bu projenin ayarindan okunur). |
+| 159–171 | `mcp_call(tool, args, timeout)` | def | Bir PixelLab aracini cagirir; donen metni verir. |
+| 174–191 | `unzoom(group)` | def | Gruptaki yuklenmis ama isi baslatilmamis girdiler icin unzoom_image baslatir (0.1 hak / gorsel). |
+| 194–197 | `FOLDERS` | sabit |  |
+| 203–223 | `display_name(k, e)` | def | PixelLab kutuphanesinde gorunen ad (referans dosya adindan). |
+| 226–234 | `_lib_upload(path, state)` | def | Bir dosyayi PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir). |
+| 237–342 | `library(group)` | def | Islenmis gorselleri PixelLab hesabina kaydeder: sprite -> Objects (animate_object ile sonradan canlandirilir), |
+| 345–362 | `upload(group, url)` | def | Gruptaki henuz yuklenmemis referanslari yukler. |
+| 365–371 | `pending(group)` | def | Is baslatilmamis girdileri yazar. |
+| 374–382 | `set_jobs(pairs)` | def | ANAHTAR=JOB ciftlerini kaydeder. |
+| 385–405 | `fetch()` | def | Is kimligi olup ham dosyasi olmayanlari indirir. |
+| 411–449 | `characters(key)` | def | PixelLab Character'larinin (art_library.json "characters") yon ve animasyon karelerini |
+| 464–481 | `char_plan()` | def | Canlandirilacak formlar: anahtar -> {name, sprite (game/art yolu), subject, body, anims: {ad: hareket}}. |
+| 484–501 | `enemy_plan(spec)` | def | Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder. |
+| 504–517 | `char_ref(k, p)` | def | Formun sprite'ini CHAR_CANVAS tuvale oturtur (gerekirse CHAR_FIT'e kucultur) ve tools/art_raw/<k>_character/ |
+| 520–557 | `chars_create(keys)` | def | Oyundaki sprite'tan PixelLab Character kurar (uretim yok: butun yonler bizden, 0,25 hak). Sprite CHAR_CANVAS |
+| 560–606 | `chars_animate(keys, only, redo)` | def | Formlarin animasyonlarini siraya koyar (pixminimax, 8 kare, yalnizca bakis yonu: animasyon basina 1 hak). |
+| 613–642 | `hero_anims()` | def | Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png -> |
+| 649–651 | `_frame_diff(a, b)` | def | Iki karenin ortalama piksel farki (0 = ayni). |
+| 654–697 | `unit_anims(keys)` | def | Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz): |
+| 700–715 | `fx()` | def | Atmosfer partikulleri (GDD 13.1): tools/art_raw/fx/*.png (PixelLab'te uretilen 32 px nesneler, klasor |
+| 722–737 | `vfx_fetch()` | def | Vurus ve skill efektleri (GDD 13.1): PixelLab VFX aracinda kurulup "My effects"e kaydedilen efektlerin |
+| 740–773 | `vfx()` | def | Efekt sayfalari -> game/art/vfx/<anahtar>.png (kareler tek sirada) ve index.json (kare sayisi, hucre |
+| 776–817 | `cutout(im, keep_pockets, tol, pocket_min)` | def | Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler. |
+| 820–873 | `process(group)` | def | Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + kirpma + ayna; kart: yalniz dis zemin). |
+| 876–901 | `sheet(group, raw, out_dir)` | def | Grup icin etiketli inceleme tablosu (koyu damali zemin; ham ya da islenmis). |
 
 ### tools/art_maps.py (230 satır)
 
@@ -410,7 +417,7 @@ _Node seviyelerinin hedef katlarini (tf) GUC KATKISINA gore otomatik dagitir._
 | 207–215 | `act1(seed, max_hours)` | def | Act 1 simulasyonu (ilk Rebirth'e ya da sure sinirina kadar). |
 | 218–239 | `fit_anchors(rounds, verbose)` | def | Fiyat dayanaklarini hesaplar: fiyat(tf) = COST_FRACTION x run_income(tf). Seviye sirasi fiyata bagli oldugu icin |
 
-### tools/content.py (1592 satır)
+### tools/content.py (1605 satır)
 
 _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 
@@ -462,7 +469,7 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | 979–995 | `TARGETS` | sabit |  |
 | 997–1096 | **§ 10) STAT SOZLUGU (Godot StatSystem bunu okur)** | bolum |  |
 | 1007–1094 | `STAT_DEFS` | sabit | kind: |
-| 1097–1592 | **§ 11) OYUN DILI ve OYUN ICI METINLER — OYUN TAMAMEN INGILIZCEDIR** | bolum |  |
+| 1097–1605 | **§ 11) OYUN DILI ve OYUN ICI METINLER — OYUN TAMAMEN INGILIZCEDIR** | bolum |  |
 | 1103–1103 | `GAME_LANGUAGE` | sabit | Kullanici karari (2026-12-07): oyuncunun gordugu HER metin Ingilizcedir (UI, hikaye, aciklamalar, basarimlar, |
 | 1105–1105 | `EN_ALLOWED_NON_ASCII` | sabit | Ingilizce metinlerde ASCII disinda izin verilen semboller (pixel font bunlari da icermeli; GDD §13.1) |
 | 1107–1116 | `PASSIVE_TEXT_EN` | sabit |  |
@@ -472,11 +479,11 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | 1145–1147 | `CLASS_HIT_TYPE_EN` | sabit |  |
 | 1151–1152 | `ELEMENT_NAME_EN` | sabit |  |
 | 1153–1154 | `RARITY_NAME_EN` | sabit |  |
-| 1157–1459 | `UI_STRINGS` | sabit | Oyuncuya gorunen arayuz metinleri. {ad} = calisma zamaninda doldurulan deger (Godot: tr(key).format({...})). |
-| 1462–1481 | `STORY_STRINGS` | sabit | Hikaye metinleri (GDD §11). Ara sahne panelleri bu satirlari altyazi olarak kullanir. |
-| 1485–1517 | `ACHIEVEMENTS` | sabit | Steam basarimlari (31). condition: GameData/AchievementSystem'in okudugu kosul (kayit alanlari §14.3). |
-| 1520–1534 | `GLOSSARY` | sabit | Tasarim terimi (GDD, Turkce) -> oyundaki Ingilizce terim. Oyun metinleri bu terimleri kullanir. |
-| 1537–1592 | `game_strings()` | def | Oyuncuya gorunen TUM metinler, Godot anahtar sirasiyla: [(anahtar, Ingilizce metin, kategori)]. |
+| 1157–1472 | `UI_STRINGS` | sabit | Oyuncuya gorunen arayuz metinleri. {ad} = calisma zamaninda doldurulan deger (Godot: tr(key).format({...})). |
+| 1475–1494 | `STORY_STRINGS` | sabit | Hikaye metinleri (GDD §11). Ara sahne panelleri bu satirlari altyazi olarak kullanir. |
+| 1498–1530 | `ACHIEVEMENTS` | sabit | Steam basarimlari (31). condition: GameData/AchievementSystem'in okudugu kosul (kayit alanlari §14.3). |
+| 1533–1547 | `GLOSSARY` | sabit | Tasarim terimi (GDD, Turkce) -> oyundaki Ingilizce terim. Oyun metinleri bu terimleri kullanir. |
+| 1550–1605 | `game_strings()` | def | Oyuncuya gorunen TUM metinler, Godot anahtar sirasiyla: [(anahtar, Ingilizce metin, kategori)]. |
 
 ### tools/crosscheck.py (340 satır)
 
@@ -665,7 +672,7 @@ _Dondurulmus dengenin simulasyon raporu -> tools/sim_results.json_
 
 ## 4. game/ (Godot projesi)
 
-### game/autoload/event_bus.gd (70 satır)
+### game/autoload/event_bus.gd (72 satır)
 
 _extends Node — Global signal hub: game logic emits, UI listens. Holds no state._
 
@@ -693,17 +700,18 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | 42–43 | `damage_dealt(pos: Vector2, amount: float, crit: bool)` | signal | Damage was dealt to an enemy (world position) for floating numbers. |
 | 44–45 | `blitz_ended(floor_num: int)` | signal | The Blitz guard fired on a floor: leftovers come as normal waves. |
 | 46–47 | `majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)` | signal | A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot. |
-| 48–49 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
-| 50–51 | `projectile_destroyed(pos: Vector2)` | signal | A Mouse strike shot down a boss projectile (world position). |
-| 52–53 | `boss_phase()` | signal | A Milestone Boss entered Phase 2 (GDD 3.4). |
-| 54–56 | `card_effect(kind: StringName, pos: Vector2, radius: float)` | signal | A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world |
-| 57–58 | `card_picked(card_id: String, auto: bool)` | signal | A card was added to the run (auto = Auto-Pick). |
-| 59–60 | `army_changed()` | signal | Units were bought or a class evolved; stats and the army rebuild. |
-| 61–62 | `class_evolved(cid: String, stars: int)` | signal | A class evolved (stars gained this time). |
-| 63–64 | `fusion_made(fid: String, stars: int, discovered: bool)` | signal | A Fusion was made (GDD 4.5): recipe id, its stars now, first time in the collection. |
-| 65–66 | `rb_bought(id: String)` | signal | A Rebirth node was bought (or an Eternal Power level). |
-| 67–68 | `achievement_unlocked(id: String)` | signal | An achievement was unlocked (GDD 14.6); SteamBridge reports it, the toast shows it. |
-| 69–70 | `profile_loaded()` | signal | A profile slot was loaded (or started fresh). |
+| 48–49 | `majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)` | signal | A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect). |
+| 50–51 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
+| 52–53 | `projectile_destroyed(pos: Vector2)` | signal | A Mouse strike shot down a boss projectile (world position). |
+| 54–55 | `boss_phase()` | signal | A Milestone Boss entered Phase 2 (GDD 3.4). |
+| 56–58 | `card_effect(kind: StringName, pos: Vector2, radius: float)` | signal | A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world |
+| 59–60 | `card_picked(card_id: String, auto: bool)` | signal | A card was added to the run (auto = Auto-Pick). |
+| 61–62 | `army_changed()` | signal | Units were bought or a class evolved; stats and the army rebuild. |
+| 63–64 | `class_evolved(cid: String, stars: int)` | signal | A class evolved (stars gained this time). |
+| 65–66 | `fusion_made(fid: String, stars: int, discovered: bool)` | signal | A Fusion was made (GDD 4.5): recipe id, its stars now, first time in the collection. |
+| 67–68 | `rb_bought(id: String)` | signal | A Rebirth node was bought (or an Eternal Power level). |
+| 69–70 | `achievement_unlocked(id: String)` | signal | An achievement was unlocked (GDD 14.6); SteamBridge reports it, the toast shows it. |
+| 71–72 | `profile_loaded()` | signal | A profile slot was loaded (or started fresh). |
 
 ### game/autoload/game_data.gd (126 satır)
 
@@ -902,35 +910,40 @@ _extends Node — Steamworks wrapper (GDD 14.6): uses GodotSteam when its "Steam
 | 52–59 | `_report(id: String)` | func | Reports one unlocked achievement to Steam. |
 | 62–70 | `sync_all()` | func | Re-sends every achievement of the loaded profile (Steam ignores ones already set), then checks for new ones. |
 
-### game/scenes/main.gd (434 satır)
+### game/scenes/main.gd (538 satır)
 
-_extends Control — Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth; Settings opens over any_
+_extends Control — Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth. Esc opens the game menu_
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
-| 11–173 | `_ready()` | func | Sets locale and theme, loads the last profile slot (developer flags use a throwaway profile) and opens the menu. |
-| 176–193 | `_dev_click(arg: String)` | func | Developer: sends a left click at window position "x,y[,seconds[,double]]" and prints where it landed in the world. |
-| 196–199 | `_exit_tree()` | func | Releases the custom cursor textures before the engine shuts down. |
-| 202–215 | `_apply_cursor()` | func | Sets the game's mouse cursor (art/ui/cursor.png, made with PixelLab): drawn at a whole multiple of its pixels that |
-| 218–221 | `_dev_endurance(n: int)` | func | Developer profiles: the first n Endurance Nodes at full level, so the Stamina matches the profile's Record Boss. |
-| 224–229 | `_dev_args(args: PackedStringArray)` | func | True when the command line asks for a developer run (it must not touch the player's save). |
-| 232–237 | `show_menu()` | func | Opens the main menu (Continue when a saved run waits). |
-| 240–257 | `revive()` | func | Revive: starts a run from F1 and opens the Realm; a saved run continues from the start of its floor instead. |
-| 260–265 | `_select_profile(slot: int)` | func | Switches the active profile slot: the current one is saved, the chosen one loaded. |
-| 268–281 | `open_settings()` | func | Opens Settings over the current screen; in a run the game pauses first (the Pause overlay waits under it). |
-| 284–289 | `close_settings()` | func | Closes the Settings layer. |
-| 292–298 | `quit_to_menu()` | func | Pause → Quit: saves, stops the run and opens the menu, where Continue resumes from the start of the floor. |
-| 301–314 | `_unhandled_key_input(event: InputEvent)` | func | Esc always opens Settings (and closes it again); it cannot be rebound. F12 opens the developer menu (debug builds). |
-| 317–326 | `toggle_dev_menu()` | func | Developer menu (F12, debug builds only; GDD 12.5): opens or closes it; a test profile rebuilds the main menu. |
-| 329–336 | `_on_run_ended(reason: StringName, floor_num: int)` | func | A run ended: the Realm shows the run end banner for a short beat (the hero's ending clip and one word; a click |
-| 339–356 | `_after_run_end(reason: StringName)` | func | After the run end banner: the gate boss opens the Rebirth screen (the first time after the Act 1 ending); the F200 |
-| 359–367 | `_play_cutscene(keys: Array, title_key: String, label_key: String, after: Callable)` | func | Plays a panel cutscene (empty keys = the Prologue's own), then `after` (Node Tree when not valid). |
-| 370–372 | `show_ascension()` | func | Opens the Eternal Ascension screen (Endless; from the Node Tree or after the F999 Final Boss). |
-| 375–377 | `show_rebirth()` | func | Opens the Rebirth screen (offer after the gate boss, or the Rebirth Tree from the Node Tree). |
-| 380–387 | `_on_screen_finished()` | func | A screen's "finished": a cutscene goes where it was told, every other screen to the Node Tree. |
-| 390–392 | `show_nodes()` | func | Opens the Node Tree. |
-| 395–417 | `_set_screen(c: Control)` | func | Replaces the current screen. |
-| 420–434 | `_shot_later(arg: String)` | func | Developer screenshot: waits (optional "path:seconds"), saves the viewport as PNG and quits. "path:seconds:count:gap" |
+| 12–197 | `_ready()` | func | Sets locale and theme, loads the last profile slot (developer flags use a throwaway profile) and opens the menu. |
+| 200–217 | `_dev_click(arg: String)` | func | Developer: sends a left click at window position "x,y[,seconds[,double]]" and prints where it landed in the world. |
+| 220–223 | `_exit_tree()` | func | Releases the custom cursor textures before the engine shuts down. |
+| 226–239 | `_apply_cursor()` | func | Sets the game's mouse cursor (art/ui/cursor.png, made with PixelLab): drawn at a whole multiple of its pixels that |
+| 242–245 | `_dev_endurance(n: int)` | func | Developer profiles: the first n Endurance Nodes at full level, so the Stamina matches the profile's Record Boss. |
+| 248–253 | `_dev_args(args: PackedStringArray)` | func | True when the command line asks for a developer run (it must not touch the player's save). |
+| 256–261 | `show_menu()` | func | Opens the main menu (Continue when a saved run waits). |
+| 264–281 | `revive()` | func | Revive: starts a run from F1 and opens the Realm; a saved run continues from the start of its floor instead. |
+| 284–289 | `_select_profile(slot: int)` | func | Switches the active profile slot: the current one is saved, the chosen one loaded. |
+| 292–313 | `open_menu()` | func | Opens the game menu (Esc, the gear button): in a run the game pauses and the Realm shows the Pause overlay; on the |
+| 316–321 | `close_menu()` | func | Closes the menu between runs. |
+| 324–327 | `_in_run()` | func | A run is being played (not ended, not suspended). |
+| 330–332 | `_screen_is(name: String)` | func | The current screen's script is res://.../<name>.gd. |
+| 335–348 | `open_settings()` | func | Opens Settings over the current screen; in a run the game pauses first (the Pause overlay waits under it). |
+| 351–356 | `close_settings()` | func | Closes the Settings layer. |
+| 359–365 | `quit_to_menu()` | func | Pause → Quit: saves, stops the run and opens the menu, where Continue resumes from the start of the floor. |
+| 368–391 | `_unhandled_key_input(event: InputEvent)` | func | Esc is the menu key and cannot be rebound (GDD 12.3): it closes Settings when open, else toggles the game menu (the |
+| 394–407 | `esc_action(settings_open: bool, menu_open: bool, in_run: bool, screen: String)` | static func | What Esc does: "close_settings", "close_menu", "pause" (toggles the Pause overlay of a run), "settings" (the main |
+| 410–419 | `toggle_dev_menu()` | func | Developer menu (F12, debug builds only; GDD 12.5): opens or closes it; a test profile rebuilds the main menu. |
+| 422–429 | `_on_run_ended(reason: StringName, floor_num: int)` | func | A run ended: the Realm shows the run end banner for a short beat (the hero's ending clip and one word; a click |
+| 432–449 | `_after_run_end(reason: StringName)` | func | After the run end banner: the gate boss opens the Rebirth screen (the first time after the Act 1 ending); the F200 |
+| 452–460 | `_play_cutscene(keys: Array, title_key: String, label_key: String, after: Callable)` | func | Plays a panel cutscene (empty keys = the Prologue's own), then `after` (Node Tree when not valid). |
+| 463–465 | `show_ascension()` | func | Opens the Eternal Ascension screen (Endless; from the Node Tree or after the F999 Final Boss). |
+| 468–470 | `show_rebirth()` | func | Opens the Rebirth screen (offer after the gate boss, or the Rebirth Tree from the Node Tree). |
+| 473–480 | `_on_screen_finished()` | func | A screen's "finished": a cutscene goes where it was told, every other screen to the Node Tree. |
+| 483–485 | `show_nodes()` | func | Opens the Node Tree. |
+| 488–521 | `_set_screen(c: Control)` | func | Replaces the current screen. Screens between runs get the gear button that opens the game menu: the Node Tree has |
+| 524–538 | `_shot_later(arg: String)` | func | Developer screenshot: waits (optional "path:seconds"), saves the viewport as PNG and quits. "path:seconds:count:gap" |
 
 ### game/scenes/main.tscn (10 satır)
 
@@ -950,7 +963,7 @@ _extends Control — Realm screen: the world fills the field (left 900 px) under
 | 85–100 | `_process(_delta: float)` | func | The Pause overlay follows RunManager.paused (Pause key, HUD button, Esc); it closes when the run ends. |
 | 103–116 | `_unhandled_key_input(event: InputEvent)` | func | Keyboard shortcuts (GDD 12.3, rebindable in Settings): Pause, Continuous Wave, Select Card; F5 cycles game speed |
 
-### game/scenes/realm/world_view.gd (670 satır)
+### game/scenes/realm/world_view.gd (728 satır)
 
 _extends Node2D — Draws the world (fills the Realm field): region layers, sprites (or placeholder shapes) and effects; forwards mouse_
 
@@ -980,35 +993,41 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | 45–45 | `SPELL_HEAD` | const |  |
 | 46–47 | `SPARK_LIFE` | const | Impact spark lifetime in seconds. |
 | 48–49 | `CORPSE_MAX` | const | Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first). |
-| 74–75 | `BG_BASE` | const | Dark base mixed with the region colour for the ground. |
-| 78–100 | `_ready()` | func | Subscribes to combat feedback signals. |
-| 103–139 | `_process(delta: float)` | func | Updates camera, cursor and effects, and redraws every frame. |
-| 142–173 | `_tick_units(step: float)` | func | Advances the clips of the army, LunaMon, the boss skill and the fallen monsters (they stay on the ground the hero |
-| 176–187 | `_on_enemy_fell(pos: Vector2, role: StringName, is_boss: bool)` | func | A monster fell: its death clip plays where it stood (monsters without a clip just vanish). |
-| 190–194 | `zoom_for(ext: float)` | static func | Zoom that frames `ext` lanes on each side of the hero line (1 = normal view). |
-| 197–202 | `view_rect()` | func | The part of the world the camera shows, in view coordinates (before world_origin). The view scales around the left |
-| 205–232 | `_update_camera(delta: float)` | func | Camera (GDD 13.1): follows the lanes in use, sets the SubViewport transform and the approach stretch that keeps |
-| 235–242 | `_unhandled_input(event: InputEvent)` | func | A left click inside the world is one manual Mouse strike at that point. |
-| 245–258 | `pace_target()` | static func | Walking pace the hero wants now: 0 while it fights or waits, a walk between waves, a run between floors and through |
-| 261–266 | `_on_hero_hp(hp: float, _max_hp: float)` | func | Hero HP changed: a drop flashes the sprite and may play the hurt clip. |
-| 269–354 | `_draw()` | func | Draws hero, army, enemies, shots, rings and numbers (the region layers are drawn by _draw_back / _draw_front). |
-| 357–384 | `_draw_shadows(foes: Array, hero_at: Vector2, hero_h: float)` | func | Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body. |
-| 387–405 | `_draw_cursor()` | func | Cursor feedback in the world: the strike circle once the Mouse hits an area, a bracket on the enemy a single-target |
-| 408–438 | `_draw_spells()` | func | Mouse spells in flight (GDD 3.7): each leaves the hero's hand and bends to a random side on its way to the target. |
-| 441–469 | `_draw_boss_kit()` | func | Boss kit effects (GDD 3.4): Heavy Strike warning ring on the hero, Flame Breath cone, projectiles (shootable), |
-| 472–514 | `_draw_army()` | func | One sprite per form on the field (xN counter or ★), at most visible_army_max, then a "+N" badge (GDD 13.2). |
-| 517–522 | `_draw_tag(p: Vector2, tag: String, gold: bool)` | func | The xN / ★N counter under a form. |
-| 525–545 | `_draw_bolt(sh: Dictionary, k: float, c: Color)` | func | Bolts in flight to one target; x3 volley = several bolts (Focus: all to one enemy, Spread: one per enemy), |
-| 548–552 | `_slot_pos(i: int)` | func | Formation slot i: columns from the hero outward, rows centre / up / down. |
-| 555–558 | `_ground_tex()` | func | Ground layer of the current region, or null (no run, or the art does not exist yet). |
-| 561–567 | `_draw_strip(ci: CanvasItem, tex: Texture2D, y: float, view_w: float)` | func | One horizontally repeating strip of a region layer at world y, scrolled left by the walk distance. |
-| 570–587 | `_draw_back()` | func | Back layers (GDD 13.1): the scenery strip along the top edge of the view, then the ground tile repeated below it |
-| 590–600 | `_draw_front()` | func | Front layer (GDD 13.1): the foreground strip along the bottom edge of the view, over the sprites (its ground part |
-| 603–620 | `_draw_ground(col: Color)` | func | Checkered placeholder ground tinted by the region element (UI reference look), scrolling while walking. |
-| 623–630 | `_on_damage(pos: Vector2, amount: float, crit: bool)` | func | Adds a floating damage number. |
-| 633–652 | `_on_shot(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)` | func | A Majimon form fired at one target: bolts from its formation slot (or a ring for skills); the form plays its |
-| 655–661 | `_on_strike(pos: Vector2, radius: float)` | func | A Mouse spell landed: a ring of its radius and an impact spark. |
-| 664–670 | `_on_card_effect(kind: StringName, pos: Vector2, radius: float)` | func | A card mechanic fired: a ring in the card's colour (radius 0 = the kind's default size). |
+| 50–52 | `FX_MAX` | const | Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's |
+| 53–53 | `FX_STAGGER` | const |  |
+| 54–54 | `FX_FEET` | const |  |
+| 81–82 | `BG_BASE` | const | Dark base mixed with the region colour for the ground. |
+| 85–112 | `_ready()` | func | Subscribes to combat feedback signals. |
+| 115–153 | `_process(delta: float)` | func | Updates camera, cursor and effects, and redraws every frame. |
+| 156–187 | `_tick_units(step: float)` | func | Advances the clips of the army, LunaMon, the boss skill and the fallen monsters (they stay on the ground the hero |
+| 190–201 | `_on_enemy_fell(pos: Vector2, role: StringName, is_boss: bool)` | func | A monster fell: its death clip plays where it stood (monsters without a clip just vanish). |
+| 204–208 | `zoom_for(ext: float)` | static func | Zoom that frames `ext` lanes on each side of the hero line (1 = normal view). |
+| 211–216 | `view_rect()` | func | The part of the world the camera shows, in view coordinates (before world_origin). The view scales around the left |
+| 219–246 | `_update_camera(delta: float)` | func | Camera (GDD 13.1): follows the lanes in use, sets the SubViewport transform and the approach stretch that keeps |
+| 249–256 | `_unhandled_input(event: InputEvent)` | func | A left click inside the world is one manual Mouse strike at that point. |
+| 259–272 | `pace_target()` | static func | Walking pace the hero wants now: 0 while it fights or waits, a walk between waves, a run between floors and through |
+| 275–280 | `_on_hero_hp(hp: float, _max_hp: float)` | func | Hero HP changed: a drop flashes the sprite and may play the hurt clip. |
+| 283–369 | `_draw()` | func | Draws hero, army, enemies, shots, rings and numbers (the region layers are drawn by _draw_back / _draw_front). |
+| 372–399 | `_draw_shadows(foes: Array, hero_at: Vector2, hero_h: float)` | func | Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body. |
+| 402–420 | `_draw_cursor()` | func | Cursor feedback in the world: the strike circle once the Mouse hits an area, a bracket on the enemy a single-target |
+| 423–453 | `_draw_spells()` | func | Mouse spells in flight (GDD 3.7): each leaves the hero's hand and bends to a random side on its way to the target. |
+| 456–484 | `_draw_boss_kit()` | func | Boss kit effects (GDD 3.4): Heavy Strike warning ring on the hero, Flame Breath cone, projectiles (shootable), |
+| 487–529 | `_draw_army()` | func | One sprite per form on the field (xN counter or ★), at most visible_army_max, then a "+N" badge (GDD 13.2). |
+| 532–537 | `_draw_tag(p: Vector2, tag: String, gold: bool)` | func | The xN / ★N counter under a form. |
+| 540–560 | `_draw_bolt(sh: Dictionary, k: float, c: Color)` | func | Bolts in flight to one target; x3 volley = several bolts (Focus: all to one enemy, Spread: one per enemy), |
+| 563–567 | `_slot_pos(i: int)` | func | Formation slot i: columns from the hero outward, rows centre / up / down. |
+| 570–573 | `_ground_tex()` | func | Ground layer of the current region, or null (no run, or the art does not exist yet). |
+| 576–582 | `_draw_strip(ci: CanvasItem, tex: Texture2D, y: float, view_w: float)` | func | One horizontally repeating strip of a region layer at world y, scrolled left by the walk distance. |
+| 585–602 | `_draw_back()` | func | Back layers (GDD 13.1): the scenery strip along the top edge of the view, then the ground tile repeated below it |
+| 605–615 | `_draw_front()` | func | Front layer (GDD 13.1): the foreground strip along the bottom edge of the view, over the sprites (its ground part |
+| 618–635 | `_draw_ground(col: Color)` | func | Checkered placeholder ground tinted by the region element (UI reference look), scrolling while walking. |
+| 638–645 | `_on_damage(pos: Vector2, amount: float, crit: bool)` | func | Adds a floating damage number. |
+| 648–667 | `_on_shot(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)` | func | A Majimon form fired at one target: bolts from its formation slot (or a ring for skills); the form plays its |
+| 670–691 | `_on_hit_fx(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)` | func | A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster once the |
+| 694–701 | `_tick_fx(step: float)` | func | Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives. |
+| 704–710 | `_draw_fx()` | func | Draws the hit and skill effects (their own layer: over the bodies, sharp pixels). |
+| 713–719 | `_on_strike(pos: Vector2, radius: float)` | func | A Mouse spell landed: a ring of its radius and an impact spark. |
+| 722–728 | `_on_card_effect(kind: StringName, pos: Vector2, radius: float)` | func | A card mechanic fired: a ring in the card's colour (radius 0 = the kind's default size). |
 
 ### game/scenes/ui/achievement_toast.gd (88 satır)
 
@@ -1147,103 +1166,118 @@ _class_name HintBubble · extends PanelContainer — One-time FTUE hint (GDD 12.
 | 50–52 | `showing()` | func | True while the bubble is on screen. |
 | 55–59 | `_process(delta: float)` | func | Counts down and hides. |
 
-### game/scenes/ui/hud.gd (533 satır)
+### game/scenes/ui/hud.gd (554 satır)
 
 _extends Control — Realm HUD floating over the field (UI reference): floor and wave cards, icon buttons, coin pills, notices, HP card._
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
 | 4–5 | `cards_requested` | signal | Select Card was pressed (the Realm opens the Card Pick layer). |
-| 47–72 | `_ready()` | func | Builds the HUD widgets. |
-| 75–83 | `_card(pos: Vector2, sz: Vector2)` | func | A floating card at a rect. |
-| 86–112 | `_build_floor_card()` | func | Region swatch, region name, floor number and zone badge. |
-| 115–132 | `_build_wave_card()` | func | Wave label, rage badge and progress segments. |
-| 135–160 | `_build_buttons()` | func | Continuous Wave, Retreat and Pause buttons (top right). |
-| 163–193 | `_build_coins()` | func | MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills. |
-| 196–219 | `_build_notice()` | func | Toast card for Boss Pass and Blitz guard notices. |
-| 222–280 | `_build_select_card()` | func | Select Card tile with its waiting badge (top right of the field, under the buttons), the Auto-pick notice in the |
-| 283–287 | `_on_card_earned(_pending: int)` | func | A right arrived: the badge bounces once; the first right of the profile shows the hint (GDD 9.1). |
-| 290–297 | `_on_card_picked(id: String, auto: bool)` | func | Auto-Pick notice for 2 s in the Select Card corner, tinted with the card's rarity. |
-| 300–354 | `_build_hp_card()` | func | Bottom card: Stamina row (run clock, GDD 2.6) and HP row (heart, HP text, regen, armor), each with its bar. |
-| 357–407 | `_process(delta: float)` | func | Refreshes texts from the run each frame (UI only reads state). |
-| 410–427 | `_update_stamina(run: RunState)` | func | Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz and Boss fights), the bar, |
-| 430–459 | `_ftue(run: RunState, st: int)` | func | FTUE hints that wait for a moment in play (GDD 12.4); each shows once per profile, one at a time. |
-| 462–465 | `_blitz_to()` | func | Last Blitz floor of this run. |
-| 468–484 | `_update_zone()` | func | Zone badge: BLITZ / CRUISE / New Ground, only once a Record Boss exists. |
-| 487–505 | `_draw_segments()` | func | Wave (or Blitz floor) progress segments. |
-| 508–515 | `_notify(text: String, warn := false)` | func | Shows a short notice toast; warn = boss threat style (red tile, bolt icon). |
-| 518–521 | `_on_boss_passed(f: int)` | func | Boss Pass notice. |
-| 524–526 | `_on_blitz_ended(_f: int)` | func | Blitz guard notice. |
-| 529–533 | `_on_class_evolved(cid: String, _stars: int)` | func | Evolve notice with the class's total stars. |
+| 7–8 | `RETREAT_ARM_S` | const | Seconds the Retreat button stays armed after its first click. |
+| 52–77 | `_ready()` | func | Builds the HUD widgets. |
+| 80–88 | `_card(pos: Vector2, sz: Vector2)` | func | A floating card at a rect. |
+| 91–117 | `_build_floor_card()` | func | Region swatch, region name, floor number and zone badge. |
+| 120–137 | `_build_wave_card()` | func | Wave label, rage badge and progress segments. |
+| 140–168 | `_build_buttons()` | func | Continuous Wave, Retreat and Pause buttons (top right). |
+| 171–179 | `_on_retreat_pressed()` | func | Retreat ends the run, and its button sits beside Pause: the first click arms it (a notice asks for a second one), |
+| 182–212 | `_build_coins()` | func | MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills. |
+| 215–238 | `_build_notice()` | func | Toast card for Boss Pass and Blitz guard notices. |
+| 241–299 | `_build_select_card()` | func | Select Card tile with its waiting badge (top right of the field, under the buttons), the Auto-pick notice in the |
+| 302–306 | `_on_card_earned(_pending: int)` | func | A right arrived: the badge bounces once; the first right of the profile shows the hint (GDD 9.1). |
+| 309–316 | `_on_card_picked(id: String, auto: bool)` | func | Auto-Pick notice for 2 s in the Select Card corner, tinted with the card's rarity. |
+| 319–373 | `_build_hp_card()` | func | Bottom card: Stamina row (run clock, GDD 2.6) and HP row (heart, HP text, regen, armor), each with its bar. |
+| 376–428 | `_process(delta: float)` | func | Refreshes texts from the run each frame (UI only reads state). |
+| 431–448 | `_update_stamina(run: RunState)` | func | Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz and Boss fights), the bar, |
+| 451–480 | `_ftue(run: RunState, st: int)` | func | FTUE hints that wait for a moment in play (GDD 12.4); each shows once per profile, one at a time. |
+| 483–486 | `_blitz_to()` | func | Last Blitz floor of this run. |
+| 489–505 | `_update_zone()` | func | Zone badge: BLITZ / CRUISE / New Ground, only once a Record Boss exists. |
+| 508–526 | `_draw_segments()` | func | Wave (or Blitz floor) progress segments. |
+| 529–536 | `_notify(text: String, warn := false)` | func | Shows a short notice toast; warn = boss threat style (red tile, bolt icon). |
+| 539–542 | `_on_boss_passed(f: int)` | func | Boss Pass notice. |
+| 545–547 | `_on_blitz_ended(_f: int)` | func | Blitz guard notice. |
+| 550–554 | `_on_class_evolved(cid: String, _stars: int)` | func | Evolve notice with the class's total stars. |
 
-### game/scenes/ui/main_menu.gd (223 satır)
+### game/scenes/ui/main_menu.gd (228 satır)
 
 _extends Control — Main menu (UI reference): Majimon logo, Revive (no Start/Play, GDD 2.2) or Continue for a saved run (GDD 14.3),_
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
 | 5–6 | `revive_pressed` | signal | Player pressed Revive (or Continue). |
-| 7–8 | `profile_selected(slot: int)` | signal | Player chose another profile slot. |
-| 9–10 | `settings_requested` | signal | Player opened Settings. |
-| 18–54 | `_ready()` | func | Builds the menu. |
-| 57–75 | `_menu_button(parent: Node, key: String, icon: String, h: float, gold: bool)` | func | One menu button with an icon on the left. |
-| 78–111 | `_build_profile_card()` | func | Profile card: best floor, record boss, rebirths, NodeCoin. |
-| 114–116 | `show_slots()` | func | Opens the profile slot picker. |
-| 119–121 | `_display_name()` | func | Hero name, or "Profile N" while unnamed. |
-| 124–173 | `_build_slots()` | func | Profile slot picker (hidden until Profile is pressed): three save slots and the active hero's name. |
-| 176–198 | `_stat_row(parent: Node, key: String, value: String, col: Color, icon: String)` | func | One inset "label ... value" row; returns the value label. |
-| 201–215 | `_draw_stage()` | func | Centre stage: spotlight with the hero, LunaMon and two Majimon (their sprites, or shapes when the art is missing). |
-| 218–223 | `_unhandled_key_input(event: InputEvent)` | func | Enter starts a run (GDD 12.3 shortcut). |
+| 7–8 | `nodes_pressed` | signal | Node Tree was pressed (shown once a run has been finished and no run waits). |
+| 9–10 | `profile_selected(slot: int)` | signal | Player chose another profile slot. |
+| 11–12 | `settings_requested` | signal | Player opened Settings. |
+| 20–59 | `_ready()` | func | Builds the menu. |
+| 62–80 | `_menu_button(parent: Node, key: String, icon: String, h: float, gold: bool)` | func | One menu button with an icon on the left. |
+| 83–116 | `_build_profile_card()` | func | Profile card: best floor, record boss, rebirths, NodeCoin. |
+| 119–121 | `show_slots()` | func | Opens the profile slot picker. |
+| 124–126 | `_display_name()` | func | Hero name, or "Profile N" while unnamed. |
+| 129–178 | `_build_slots()` | func | Profile slot picker (hidden until Profile is pressed): three save slots and the active hero's name. |
+| 181–203 | `_stat_row(parent: Node, key: String, value: String, col: Color, icon: String)` | func | One inset "label ... value" row; returns the value label. |
+| 206–220 | `_draw_stage()` | func | Centre stage: spotlight with the hero, LunaMon and two Majimon (their sprites, or shapes when the art is missing). |
+| 223–228 | `_unhandled_key_input(event: InputEvent)` | func | Enter starts a run (GDD 12.3 shortcut). |
 
-### game/scenes/ui/node_tree_screen.gd (569 satır)
+### game/scenes/ui/node_tree_screen.gd (698 satır)
 
 _extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree from nodes.json grid, detail panel with Buy, free Respec, Reviv…_
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
 | 4–5 | `revive_pressed` | signal | Player chose Revive. |
-| 6–7 | `rebirth_pressed` | signal | Player opened the Rebirth screen (offer or Rebirth Tree; Act 2). |
-| 8–9 | `ascension_pressed` | signal | Player opened the Eternal Ascension screen (Endless). |
-| 11–12 | `CELL` | const | Grid cell size in pixels at zoom 1. |
-| 13–14 | `TILE` | const | Node tile size at zoom 1. |
-| 15–16 | `VIEW_RECT` | const | Tree canvas rect on screen. |
-| 17–21 | `BRANCH` | const | Branch colour and placeholder icon. |
-| 23–24 | `OWNED` | const | Tile border colours by state (legend). |
-| 25–25 | `AFFORDABLE` | const |  |
-| 26–26 | `LOCKED` | const |  |
-| 44–92 | `_ready()` | func | Builds the top bar, tree canvas, detail panel and dialogs. |
-| 95–139 | `_build_top_bar()` | func | Title, coin pills, Respec and Revive. |
-| 142–159 | `_coin_pill(parent: Node, icon: String, col: Color)` | func | Inset pill with a coin icon; returns its value label. |
-| 162–191 | `_make_tile(n: Dictionary)` | func | One node tile (button) with icon, level badge, name and requirement label. |
-| 194–203 | `_state(id: String)` | func | Tile state: "owned", "affordable", "open", "locked" or "hidden". |
-| 206–208 | `_sealed(id: String)` | func | True for a node sealed until the first Rebirth (no Act 1 spoilers). |
-| 211–269 | `_refresh()` | func | Restyles every tile and the detail panel. |
-| 272–279 | `_badge_box(col: Color)` | func | Badge style: dark pill with a coloured border. |
-| 282–298 | `_draw_links()` | func | Links between visible nodes; owned links take the branch colour. |
-| 301–364 | `_build_detail()` | func | Right-hand detail panel: icon, branch, name, level, description, next costs, Buy, legend. |
-| 367–413 | `_build_templates(v: VBoxContainer)` | func | Node Template block (GDD 6.1): five slot chips, Save Template and Load Template (respec + cheapest-first rebuy). |
-| 416–426 | `_refresh_templates()` | func | Highlights the selected template slot; Load works only on a saved slot. |
-| 429–446 | `_cost_row(parent: Node)` | func | Inset row "Next: Lv N ... Cost: X"; returns {panel, a, b}. |
-| 449–459 | `_legend(parent: Node, key: String, col: Color, dashed: bool)` | func | One legend entry: outlined square swatch and label. |
-| 462–509 | `_update_detail()` | func | Fills the detail panel for the selected node. |
-| 512–517 | `_on_tile(id: String)` | func | Selects a node on click (ignored after a drag). |
-| 520–527 | `_on_tile_input(id: String, event: InputEvent)` | func | A double click on a node tile buys one level of it (the same purchase as the Buy button; ignored after a drag). |
-| 530–535 | `_first_affordable()` | func | First node the player can buy now (default selection), else the Root. |
-| 538–547 | `_view_input(event: InputEvent)` | func | Zoom with the wheel around the cursor. |
-| 550–563 | `_input(event: InputEvent)` | func | Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. |
-| 566–569 | `_process(_delta: float)` | func | Refreshes the coin pills. |
+| 6–7 | `menu_requested` | signal | The gear button was pressed (the game menu: Settings, Main Menu). |
+| 8–9 | `rebirth_pressed` | signal | Player opened the Rebirth screen (offer or Rebirth Tree; Act 2). |
+| 10–11 | `ascension_pressed` | signal | Player opened the Eternal Ascension screen (Endless). |
+| 13–14 | `CELL` | const | Grid cell size in pixels at zoom 1. |
+| 15–16 | `TILE` | const | Node tile size at zoom 1. |
+| 17–18 | `VIEW_RECT` | const | Tree canvas rect on screen. |
+| 19–23 | `BRANCH` | const | Branch colour and placeholder icon. |
+| 25–29 | `BUY` | const | Tile looks (GDD 12.1, legend): every state has its own border, fill and marker. Can buy: bright border |
+| 30–30 | `SHORT` | const |  |
+| 31–31 | `MAXED` | const |  |
+| 32–32 | `LOCKED` | const |  |
+| 33–33 | `SELECTED` | const |  |
+| 34–34 | `LEVEL` | const |  |
+| 35–35 | `TILE_FILL` | const |  |
+| 36–36 | `TILE_FILL_SHORT` | const |  |
+| 37–37 | `MAXED_INK` | const |  |
+| 38–39 | `PULSE_HZ` | const | Pulses per second of the glow on the tiles that can be bought, and the most level-bar segments drawn one by one. |
+| 40–40 | `BAR_SEGMENTS_MAX` | const |  |
+| 61–112 | `_ready()` | func | Builds the top bar, tree canvas, detail panel and dialogs. |
+| 115–118 | `_exit_tree()` | func | Remembers the view (pan and zoom) for the next visit. |
+| 121–168 | `_build_top_bar()` | func | Title, coin pills, Respec, Revive and the gear button of the game menu. |
+| 171–188 | `_coin_pill(parent: Node, icon: String, col: Color)` | func | Inset pill with a coin icon; returns its value label. |
+| 191–256 | `_make_tile(n: Dictionary)` | func | One node tile (button) with icon, level badge, name and requirement label. |
+| 259–275 | `_draw_level_bar(bar: Control, id: String)` | func | Level bar of a tile: one gold segment per owned level (a plain share bar for long Nodes); drawn only while the |
+| 278–290 | `look(id: String)` | func | What a tile looks like: "maxed", "buy" (the next level can be bought now), "short" (open, not enough coin), |
+| 293–295 | `_sealed(id: String)` | func | True for a node sealed until the first Rebirth (no Act 1 spoilers). |
+| 298–392 | `_refresh()` | func | Restyles every tile and the detail panel. |
+| 395–402 | `_badge_box(col: Color, fill := Color("#121A31")` | func | Badge style: dark pill with a coloured border. |
+| 405–421 | `_draw_links()` | func | Links between visible nodes; owned links take the branch colour. |
+| 424–489 | `_build_detail()` | func | Right-hand detail panel: icon, branch, name, level, description, next costs, Buy, legend. |
+| 492–538 | `_build_templates(v: VBoxContainer)` | func | Node Template block (GDD 6.1): five slot chips, Save Template and Load Template (respec + cheapest-first rebuy). |
+| 541–551 | `_refresh_templates()` | func | Highlights the selected template slot; Load works only on a saved slot. |
+| 554–571 | `_cost_row(parent: Node)` | func | Inset row "Next: Lv N ... Cost: X"; returns {panel, a, b}. |
+| 574–584 | `_legend(parent: Node, key: String, fill: Color, border: Color, width: int)` | func | One legend entry: outlined square swatch and label. |
+| 587–634 | `_update_detail()` | func | Fills the detail panel for the selected node. |
+| 637–642 | `_on_tile(id: String)` | func | Selects a node on click (ignored after a drag). |
+| 645–652 | `_on_tile_input(id: String, event: InputEvent)` | func | A double click on a node tile buys one level of it (the same purchase as the Buy button; ignored after a drag). |
+| 655–660 | `_first_affordable()` | func | First node the player can buy now (default selection), else the Root. |
+| 663–672 | `_view_input(event: InputEvent)` | func | Zoom with the wheel around the cursor. |
+| 675–688 | `_input(event: InputEvent)` | func | Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. |
+| 691–698 | `_process(_delta: float)` | func | Refreshes the coin pills and pulses the glow of the tiles that can be bought. |
 
-### game/scenes/ui/pause_menu.gd (104 satır)
+### game/scenes/ui/pause_menu.gd (117 satır)
 
-_extends Control — Pause overlay (UI reference "Pause"): shown while the run is paused; Resume, Settings, Retreat, Quit to the menu._
+_extends Control — The game menu (Esc; GDD 12.1). In a run it is the Pause overlay: Resume, Settings, Retreat, Main Menu. On the screens_
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
-| 4–5 | `settings_requested` | signal | Settings was chosen. |
-| 6–7 | `quit_requested` | signal | Quit to the main menu was chosen (the run resumes later from the start of the floor). |
-| 10–54 | `_ready()` | func | Dims the screen and builds the centred card. |
-| 57–97 | `_row(v: VBoxContainer, text: String, icon: String, hint: String, style: String)` | func | One wide button: icon, text and a dim hint on the right (style "gold", "red" or plain). |
-| 100–104 | `_unhandled_key_input(event: InputEvent)` | func | The pause key resumes. |
+| 6–7 | `settings_requested` | signal | Settings was chosen. |
+| 8–9 | `quit_requested` | signal | Main Menu was chosen (a run resumes later from the start of its floor). |
+| 10–11 | `closed` | signal | Back was chosen on the menu between runs. |
+| 17–67 | `_ready()` | func | Dims the screen and builds the centred card. |
+| 70–110 | `_row(v: VBoxContainer, text: String, icon: String, hint: String, style: String)` | func | One wide button: icon, text and a dim hint on the right (style "gold", "red" or plain). |
+| 113–117 | `_unhandled_key_input(event: InputEvent)` | func | The pause key resumes a run (Esc is handled by main.gd). |
 
 ### game/scenes/ui/rebirth_screen.gd (428 satır)
 
@@ -1276,49 +1310,54 @@ _extends Control — Rebirth screen (GDD 7, 12.1; UI reference Rebirth): left ca
 | 366–398 | `_refresh()` | func | Tile looks, subtitle, connectors and the detail box. |
 | 401–428 | `_update_detail()` | func | Name, effect, state line and Buy for the selected node. |
 
-### game/scenes/ui/right_panel.gd (665 satır)
+### game/scenes/ui/right_panel.gd (734 satır)
 
-_extends Panel — Right purchase panel (UI reference): diamond tabs, Upgrade rows (Mouse, Vitality, Majimon Power, Passives),_
+_extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (Mouse, Vitality, Majimon Power, Passives),_
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
 | 5–6 | `MODES` | const | Buy modes: 1, 10, -1 = Max. |
 | 7–10 | `LINES` | const | Fixed upgrade lines: line id, icon, icon tile colour, icon colour, detail key, multiplier function. |
-| 12–13 | `TABS` | const | Tabs: label key, icon. Tab 3 (Fusion) shows "???" and a lock until Elemental Fusion (Root) is bought. |
-| 14–18 | `AUTO` | const | Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it. |
-| 20–21 | `ROW_BG` | const | Row background and the blue Evolve button colour. |
-| 22–22 | `EVOLVE_BLUE` | const |  |
-| 43–61 | `_ready()` | func | Builds the panel. |
-| 64–74 | `_unhandled_key_input(event: InputEvent)` | func | Tab keys (default 1/2/3, rebindable) switch tabs (GDD 12.3); the Fusion tab stays locked in Act 1. |
-| 77–105 | `_build_tabs()` | func | Diamond tabs with labels under them; each is a flat button over the diamond. |
-| 108–111 | `_select_tab(i: int)` | func | Switches tab when it is open. |
-| 114–121 | `_tab_open(i: int)` | func | A tab can be opened: Upgrade always, MajiMon with the first class, Fusion with Elemental Fusion (Root). |
-| 124–129 | `_majimon_open()` | func | The MajiMon tab opens with the first unlocked class (NajiMon comes with the Root). |
-| 132–161 | `_style_tabs()` | func | Restyles tabs after a switch or an unlock. |
-| 164–178 | `_build_upgrade_page()` | func | Upgrade tab: x1/x10/Max and a scrolling list of rows. |
-| 181–187 | `_scroll(pos: Vector2, sz: Vector2)` | func | A vertical scroll area without a visible horizontal bar. |
-| 190–217 | `_sync_upgrade_rows()` | func | Rebuilds the Upgrade rows when the set of lines changes (classes join, passives open). |
-| 220–225 | `_section(text: String)` | func | Small section heading inside a list. |
-| 228–250 | `_build_modes()` | func | Segmented x1 / x10 / Max control. |
-| 253–262 | `_icon_tile_shape(icon: String, tile_col: Color, icon_col: Color)` | func | Icon tile with a vector icon. |
-| 265–275 | `_icon_tile_majimon(cid: String, sz := 42.0)` | func | Icon tile with the class's placeholder Majimon (Evolved look once it has stars). |
-| 278–305 | `_make_row(line: String, tile: Control, title: String, detail_key: String, fn: String)` | func | One upgrade row: icon tile, name, level detail and the gold buy button. |
-| 308–321 | `_gold_button(min_size: Vector2)` | func | Gold buy button with a MonCoin icon on its left. |
-| 324–344 | `_build_majimon_page()` | func | MajiMon tab: army header and a card per unlocked class. |
-| 347–361 | `_sync_cards()` | func | Rebuilds class cards when the unlocked set changes. |
-| 364–425 | `_make_card(cid: String)` | func | One class card: icon, name, kit line, status, Evolve progress segments, Buy and Evolve buttons. |
-| 428–440 | `_draw_segments(c: Control, cid: String)` | func | Evolve progress: one segment per required unit, filled by base units on the field. |
-| 443–486 | `_refresh_card(cid: String)` | func | Refreshes one class card. |
-| 489–503 | `_refresh_mode(b: Button, cid: String, has_volley: bool)` | func | Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden before the first volley. |
-| 506–537 | `_build_auto_strip()` | func | Realm Auto strip: three switch tiles at the bottom. |
-| 540–547 | `_draw_switch(c: Control, key: String)` | func | Draws an on/off switch. |
-| 550–555 | `_buy(line: String)` | func | Buys the current mode amount of a line. |
-| 558–568 | `_style_modes()` | func | Restyles the x1/x10/Max buttons after a mode change. |
-| 571–593 | `_process(_delta: float)` | func | Refreshes tabs, prices, levels, cards and switch states. |
-| 596–627 | `_refresh_rows()` | func | Upgrade rows: level detail and the buy button for the current mode. |
-| 630–653 | `_refresh_auto()` | func | Auto strip tiles: lock state, switch and tooltip. |
-| 656–660 | `_unlocked(id: String)` | func | True when the node (or rebirth node) behind a switch is owned. |
-| 663–665 | `_unlock_name_key(id: String)` | func | String key of the unlocking node's name. |
+| 12–14 | `TABS` | const | Tabs: label key, icon, key action. Tab 3 (Fusion) shows "???" and a lock until Elemental Fusion (Root) is bought. |
+| 15–16 | `TAB_RECT` | const | The tab bar and the top of the pages under it (panel px). |
+| 17–17 | `PAGE_TOP` | const |  |
+| 18–19 | `PIP_EVERY` | const | Seconds between two checks of the tab pips. |
+| 20–24 | `AUTO` | const | Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it. |
+| 26–27 | `ROW_BG` | const | Row background and the blue Evolve button colour. |
+| 28–28 | `EVOLVE_BLUE` | const |  |
+| 50–68 | `_ready()` | func | Builds the panel. |
+| 71–81 | `_unhandled_key_input(event: InputEvent)` | func | Tab keys (default 1/2/3, rebindable) switch tabs (GDD 12.3); the Fusion tab stays locked in Act 1. |
+| 84–129 | `_build_tabs()` | func | The tab bar: three wide segments (icon and name) in one inset strip. A tab switches on the press itself, glows on |
+| 132–135 | `_select_tab(i: int)` | func | Switches tab when it is open. |
+| 138–145 | `_tab_open(i: int)` | func | A tab can be opened: Upgrade always, MajiMon with the first class, Fusion with Elemental Fusion (Root). |
+| 148–153 | `_majimon_open()` | func | The MajiMon tab opens with the first unlocked class (NajiMon comes with the Root). |
+| 156–183 | `_style_tabs()` | func | Restyles tabs after a switch or an unlock. |
+| 186–218 | `tab_waiting(i: int)` | func | True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable unit |
+| 221–235 | `_build_upgrade_page()` | func | Upgrade tab: x1/x10/Max and a scrolling list of rows. |
+| 238–244 | `_scroll(pos: Vector2, sz: Vector2)` | func | A vertical scroll area without a visible horizontal bar. |
+| 247–274 | `_sync_upgrade_rows()` | func | Rebuilds the Upgrade rows when the set of lines changes (classes join, passives open). |
+| 277–282 | `_section(text: String)` | func | Small section heading inside a list. |
+| 285–307 | `_build_modes()` | func | Segmented x1 / x10 / Max control. |
+| 310–319 | `_icon_tile_shape(icon: String, tile_col: Color, icon_col: Color)` | func | Icon tile with a vector icon. |
+| 322–332 | `_icon_tile_majimon(cid: String, sz := 42.0)` | func | Icon tile with the class's placeholder Majimon (Evolved look once it has stars). |
+| 335–362 | `_make_row(line: String, tile: Control, title: String, detail_key: String, fn: String)` | func | One upgrade row: icon tile, name, level detail and the gold buy button. |
+| 365–378 | `_gold_button(min_size: Vector2)` | func | Gold buy button with a MonCoin icon on its left. |
+| 381–401 | `_build_majimon_page()` | func | MajiMon tab: army header and a card per unlocked class. |
+| 404–418 | `_sync_cards()` | func | Rebuilds class cards when the unlocked set changes. |
+| 421–482 | `_make_card(cid: String)` | func | One class card: icon, name, kit line, status, Evolve progress segments, Buy and Evolve buttons. |
+| 485–497 | `_draw_segments(c: Control, cid: String)` | func | Evolve progress: one segment per required unit, filled by base units on the field. |
+| 500–543 | `_refresh_card(cid: String)` | func | Refreshes one class card. |
+| 546–560 | `_refresh_mode(b: Button, cid: String, has_volley: bool)` | func | Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden before the first volley. |
+| 563–594 | `_build_auto_strip()` | func | Realm Auto strip: three switch tiles at the bottom. |
+| 597–604 | `_draw_switch(c: Control, key: String)` | func | Draws an on/off switch. |
+| 607–613 | `_buy(line: String)` | func | Buys the current mode amount of a line. |
+| 616–619 | `_flash(c: Control)` | func | Purchase feedback: the row or card just bought from lights up for a moment (only for the player's own clicks). |
+| 622–632 | `_style_modes()` | func | Restyles the x1/x10/Max buttons after a mode change. |
+| 635–662 | `_process(delta: float)` | func | Refreshes tabs, prices, levels, cards and switch states. |
+| 665–696 | `_refresh_rows()` | func | Upgrade rows: level detail and the buy button for the current mode. |
+| 699–722 | `_refresh_auto()` | func | Auto strip tiles: lock state, switch and tooltip. |
+| 725–729 | `_unlocked(id: String)` | func | True when the node (or rebirth node) behind a switch is owned. |
+| 732–734 | `_unlock_name_key(id: String)` | func | String key of the unlocking node's name. |
 
 ### game/scenes/ui/run_end_banner.gd (109 satır)
 
@@ -1344,7 +1383,7 @@ _extends Control — Run end banner (GDD 2.5): a short beat between the end of a
 | 70–75 | `_finish()` | func | Emits "finished" once. |
 | 78–109 | `_draw()` | func | Dim, band, the hero's ending clip and the word with the floor under it. |
 
-### game/scenes/ui/settings_screen.gd (287 satır)
+### game/scenes/ui/settings_screen.gd (289 satır)
 
 _extends Control — Settings screen (GDD 12.3, UI reference "Settings"): Display, Audio and Controls columns; every change is saved at_
 
@@ -1364,8 +1403,8 @@ _extends Control — Settings screen (GDD 12.3, UI reference "Settings"): Displa
 | 147–153 | `_set_value(key: String, val: Variant, redraw: bool)` | func | Stores a setting, applies it, saves and (for segments) redraws the choices. |
 | 156–188 | `_build_audio(v: VBoxContainer)` | func | Audio: Master, Music and Sound Effects sliders (0–100) with their value. |
 | 191–258 | `_build_controls(v: VBoxContainer)` | func | Controls: one row per action with its key (click, then press a key), the fixed Esc row, note and Reset to Default. |
-| 261–273 | `_key_row(parent: Node, waiting: bool)` | func | Inset row for one key binding (gold-tinted while it waits for a key); returns the row with its HBox. |
-| 276–287 | `_input(event: InputEvent)` | func | While a row waits, the next key press is bound to it (Esc cancels); nothing else sees that press. |
+| 261–275 | `_key_row(parent: Node, waiting: bool)` | func | Inset row for one key binding (gold-tinted while it waits for a key); returns the row with its HBox. |
+| 278–289 | `_input(event: InputEvent)` | func | While a row waits, the next key press is bound to it (Esc cancels); nothing else sees that press. |
 
 ### game/scenes/ui/summary.gd (153 satır)
 
@@ -1382,7 +1421,7 @@ _extends Control — Run Summary (GDD 2.5, UI reference): stat tiles, coins earn
 | 138–144 | `_affordable_nodes()` | func | Number of Nodes the player can buy right now (encourages the Upgrade path, GDD 2.5). |
 | 147–153 | `_unhandled_key_input(event: InputEvent)` | func | The Revive key (default R) = quick Revive on the Summary (GDD 12.3 shortcut). |
 
-### game/scripts/combat/army.gd (494 satır)
+### game/scripts/combat/army.gd (496 satır)
 
 _class_name Army · extends RefCounted — Majimon army in combat: one shooter per form (base / Evolved) with discrete attacks, skills and status effects (GDD 3.1…_
 
@@ -1404,13 +1443,13 @@ _class_name Army · extends RefCounted — Majimon army in combat: one shooter p
 | 305–308 | `delay_front_skills(seconds: float)` | func | Wave Blast: the front formation column (first FRONT_SLOTS forms) waits longer for its skills (GDD 3.4). |
 | 311–312 | `FRONT_SLOTS` | const | Forms in the front formation column (world_view draws three per column). |
 | 315–321 | `_alive(list: Array[Dictionary])` | static func | Enemies of a list that are still alive. |
-| 324–379 | `_attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool, power := 1.0)` | func | One attack or skill: primary takes full damage, extra targets (nearest to the primary) take sec (skills: full). |
-| 382–393 | `_kinetic_burst(src: Dictionary, cs: CombatSim, raw: float)` | func | Kinetic Burst: a Naji crit sends a ripple around its target (damage share of the hit, small knockback). |
-| 396–407 | `volley_shares(pool: Array[Dictionary], bolts: int, spread: bool)` | static func | Primary damage shares [enemy, weight]: Focus (or a single bolt) puts it all on the nearest enemy; Spread deals the |
-| 410–414 | `_on_hit(f: Dictionary, e: Dictionary, cs: CombatSim, dps: float, primary: bool, share := 1.0)` | func | Hit effects of the form's elements (GDD 3.8; a Fusion applies both, GDD 4.5). dps: the form's hit DPS on this |
-| 417–464 | `_element_hit(f: Dictionary, el: String, e: Dictionary, cs: CombatSim, dps: float, primary: bool, share: float)` | func | One element's hit effect. Control on hit (Knockback, Soak, Root) triggers with chance = the element's cc, its |
-| 467–471 | `_on_skill(f: Dictionary, targets: Array[Dictionary], cs: CombatSim, base: float)` | func | Skill side effects: Earth stuns, Air pulls toward the primary target (Astral Storm: icicles on everyone in the vortex). |
-| 474–494 | `_element_skill(f: Dictionary, el: String, targets: Array[Dictionary], cs: CombatSim, base: float)` | func | One element's skill side effect. |
+| 324–381 | `_attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool, power := 1.0)` | func | One attack or skill: primary takes full damage, extra targets (nearest to the primary) take sec (skills: full). |
+| 384–395 | `_kinetic_burst(src: Dictionary, cs: CombatSim, raw: float)` | func | Kinetic Burst: a Naji crit sends a ripple around its target (damage share of the hit, small knockback). |
+| 398–409 | `volley_shares(pool: Array[Dictionary], bolts: int, spread: bool)` | static func | Primary damage shares [enemy, weight]: Focus (or a single bolt) puts it all on the nearest enemy; Spread deals the |
+| 412–416 | `_on_hit(f: Dictionary, e: Dictionary, cs: CombatSim, dps: float, primary: bool, share := 1.0)` | func | Hit effects of the form's elements (GDD 3.8; a Fusion applies both, GDD 4.5). dps: the form's hit DPS on this |
+| 419–466 | `_element_hit(f: Dictionary, el: String, e: Dictionary, cs: CombatSim, dps: float, primary: bool, share: float)` | func | One element's hit effect. Control on hit (Knockback, Soak, Root) triggers with chance = the element's cc, its |
+| 469–473 | `_on_skill(f: Dictionary, targets: Array[Dictionary], cs: CombatSim, base: float)` | func | Skill side effects: Earth stuns, Air pulls toward the primary target (Astral Storm: icicles on everyone in the vortex). |
+| 476–496 | `_element_skill(f: Dictionary, el: String, targets: Array[Dictionary], cs: CombatSim, base: float)` | func | One element's skill side effect. |
 
 ### game/scripts/combat/boss_ai.gd (230 satır)
 
@@ -1744,7 +1783,7 @@ _class_name UnitAnim · extends RefCounted — Animation clips of army forms, Lu
 | 65–73 | `frame()` | func | Frame of the clip shown right now. |
 | 76–110 | `enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0)` | static func | Pose of a monster from its combat record: [clip, frame], or ["", 0] when it has no sheet (the still sprite is |
 
-### game/scripts/systems/visuals.gd (490 satır)
+### game/scripts/systems/visuals.gd (546 satır)
 
 _class_name Visuals · extends RefCounted — World visuals (GDD 13): the sprite from res://art if the file exists, else a coloured placeholder shape; sizes do not a…_
 
@@ -1781,48 +1820,56 @@ _class_name Visuals · extends RefCounted — World visuals (GDD 13): the sprite
 | 85–87 | `world_view_size()` | static func | World SubViewport size in world pixels for the current scale. |
 | 90–92 | `world_origin()` | static func | Offset from world-view pixels to CombatSim coordinates (combat band centred vertically). |
 | 97–102 | `texture(kind: String, id: String)` | static func | Texture for res://art/<kind>/<id>.png, or null when no art exists yet. |
-| 105–117 | `slug(display_name: String)` | static func | File name of a display name: "Timber Wolf" -> "timber_wolf" (tools/art_import.py uses the same rule). |
-| 123–132 | `enemy_id(F: int, role: String)` | static func | Art id of the monster that plays a role in the region of floor F (regions.json monsters), "" when there is none. |
-| 135–140 | `region_enemy_ids(F: int)` | static func | Art ids of every monster of the region of floor F. |
-| 143–146 | `enemy_texture(F: int, role: String)` | static func | Sprite of the monster that plays a role in the region of floor F, or null. |
-| 149–151 | `form_id(cid: String, evo: bool)` | static func | Art id of a base class or its Evolved form ("fire", "fire_evo"). |
-| 154–158 | `form_texture(cid: String, evo: bool, fusion := false)` | static func | Sprite of an army form: base class, Evolved form or Fusion recipe ("a+b"), or null. |
-| 161–164 | `region_layer(F: int, layer: String)` | static func | The three layers of a region (GDD 13.1): "ground" (tiles both ways), "top" (scenery strip) and "front" (foreground |
-| 170–177 | `card_layout(card_id: String)` | static func | Text boxes of a card picture as fractions of it: {"rarity", "name", "desc"} -> [x, y, w, h] (res://art/cards/ |
-| 180–187 | `draw_art(ci: CanvasItem, kind: String, id: String, p: Vector2, h: float)` | static func | Draws the sprite res://art/<kind>/<id>.png centred at p with height h and returns true, or returns false when it |
-| 190–196 | `sprite_size(tex: Texture2D, h: float)` | static func | Size a sprite is drawn at for the height h (width capped by SPRITE_MAX_ASPECT). |
-| 199–206 | `draw_sprite(ci: CanvasItem, tex: Texture2D, p: Vector2, h: float, tint := Color.WHITE)` | static func | Draws a sprite centred at p with the given height in the caller's units (width capped by SPRITE_MAX_ASPECT); |
-| 209–211 | `SHADOW_COLOR` | const | Ground shadow under every body (GDD 13.1): colour, width as a share of the body width, height as a share of the |
-| 212–212 | `SHADOW_WIDTH` | const |  |
-| 213–213 | `SHADOW_FLAT` | const |  |
-| 214–214 | `SHADOW_SINK` | const |  |
-| 215–215 | `SHADOW_POINTS` | const |  |
-| 218–229 | `draw_shadow(ci: CanvasItem, foot: Vector2, body_w: float)` | static func | Draws a soft flat ellipse on the ground for a body whose feet are at `foot` and whose drawn width is `body_w` |
-| 232–235 | `hero_frames(clip: String)` | static func | Frames in a hero animation clip (0 = no sheet, the still sprite is drawn instead). |
-| 238–240 | `hero_clip_fps(clip: String)` | static func | Frames per second of a hero animation clip. |
-| 243–245 | `hero_clip_length(clip: String)` | static func | Seconds a hero animation clip takes to play once. |
-| 248–256 | `hero_frame(clip: String, t: float, n: int)` | static func | Frame shown `t` seconds into a clip of `n` frames: a looping clip wraps to its loop frame, the others hold the last. |
-| 259–270 | `draw_hero(ci: CanvasItem, clip: String, t: float, p: Vector2, h: float, tint := Color.WHITE)` | static func | Draws the hero's animation frame with the standing figure `h` world px tall, centred on p (the same point and size |
-| 279–302 | `unit_sheet(kind: String, id: String, clip: String)` | static func | Animation sheet of a unit clip, or null: the clip does not exist, or the sheet is still loading. Sheets load in the |
-| 305–316 | `drop_unit_sheets(kind: String, keep: Array[String])` | static func | Forgets the loaded unit sheets of a kind, except those of the ids to keep (the monsters of a region left behind |
-| 319–322 | `unit_frames(kind: String, id: String, clip: String)` | static func | Frames in a unit clip (0 = no sheet yet: the still sprite is drawn instead). |
-| 325–328 | `unit_frame(clip: String, t: float, n: int, loop: bool)` | static func | Frame shown `t` seconds into a unit clip of `n` frames: a loop wraps, a one-shot holds its last frame. |
-| 331–351 | `draw_unit` | static func | Draws one frame of a unit clip so that the standing figure is `h` world px tall and centred on p: the same point |
-| 354–356 | `body_radius(role: String)` | static func | Placeholder body radius of a role (also used for mouse hit tolerance). |
-| 359–361 | `element_color(el: String)` | static func | Colour of an element id. |
-| 364–365 | `ETERNAL_TINT` | const | Tint the "Eternal" palette mixes into Endless regions (GDD 8.1). |
-| 368–373 | `region_color(F: int)` | static func | Region colour of a floor: its element, shifted toward the Eternal palette on Endless floors (F201+). |
-| 376–377 | `LUNAMON_COLOR` | const | LunaMon's warm light (GDD 13.2). |
-| 378–379 | `LUNAMON_OFFSET` | const | LunaMon floats at the hero's shoulder (world px offset from the hero). |
-| 380–381 | `LUNAMON_HEEL` | const | With its sprite LunaMon stands at the hero's heel instead (world px offset from the hero). |
-| 384–396 | `draw_lunamon(ci: CanvasItem, hero: Vector2, clock: float)` | static func | Draws LunaMon, the hero's non-combat companion (GDD 3.1, 13.2): its sprite if the file exists, else a small |
-| 399–420 | `draw_shape(ci: CanvasItem, role: String, p: Vector2, col: Color)` | static func | Draws one role shape centred at p on a CanvasItem. |
-| 423–427 | `stack_tier(n: int)` | static func | Stack tier of a base form with n units (GDD 4.2): 0 single bolt, 1 volley (x3), 2 big bolts with trail (x6). |
-| 430–449 | `draw_majimon(ci: CanvasItem, cid: String, evo: bool, p: Vector2, scale := 1.0)` | static func | Draws a Majimon icon centred at p: its sprite, or the placeholder (colour = element, a rounded body with eyes; |
-| 452–454 | `class_color(cid: String)` | static func | Colour of a class's element. |
-| 457–490 | `draw_fusion(ci: CanvasItem, fid: String, p: Vector2, scale := 1.0)` | static func | Draws a Fusion icon centred at p: its sprite, or the placeholder (GDD 4.5: a larger body split into its two |
+| 105–108 | `FX_HIT_SCALE` | const | World px per art px of an effect (res://art/vfx, made by tools/art_import.py vfx): a hit on a monster and a skill |
+| 109–109 | `FX_SKILL_SCALE` | const |  |
+| 110–110 | `FX_STEP` | const |  |
+| 115–127 | `fx_spec(key: String)` | static func | Sheet record of an effect ("fire_hit", "air_skill"): {frames, w, h, px, py (pivot), fps, ground}; empty when the |
+| 130–132 | `fx_scale(skill: bool, evolved: bool, on_boss: bool)` | static func | Drawn scale of an effect: by kind, larger for an Evolved or Fusion form and for a hit on a Boss. |
+| 135–137 | `fx_key(cid: String, skill: bool)` | static func | Effect key of a class's basic hit or skill ("water", true -> "water_skill"). |
+| 140–143 | `fx_life(key: String)` | static func | Seconds an effect plays (0 when the art is missing). |
+| 146–158 | `draw_fx(ci: CanvasItem, key: String, t: float, p: Vector2, scale: float)` | static func | Draws the frame of an effect t seconds in, its pivot at p (world px), scale world px per art px. False when the |
+| 161–173 | `slug(display_name: String)` | static func | File name of a display name: "Timber Wolf" -> "timber_wolf" (tools/art_import.py uses the same rule). |
+| 179–188 | `enemy_id(F: int, role: String)` | static func | Art id of the monster that plays a role in the region of floor F (regions.json monsters), "" when there is none. |
+| 191–196 | `region_enemy_ids(F: int)` | static func | Art ids of every monster of the region of floor F. |
+| 199–202 | `enemy_texture(F: int, role: String)` | static func | Sprite of the monster that plays a role in the region of floor F, or null. |
+| 205–207 | `form_id(cid: String, evo: bool)` | static func | Art id of a base class or its Evolved form ("fire", "fire_evo"). |
+| 210–214 | `form_texture(cid: String, evo: bool, fusion := false)` | static func | Sprite of an army form: base class, Evolved form or Fusion recipe ("a+b"), or null. |
+| 217–220 | `region_layer(F: int, layer: String)` | static func | The three layers of a region (GDD 13.1): "ground" (tiles both ways), "top" (scenery strip) and "front" (foreground |
+| 226–233 | `card_layout(card_id: String)` | static func | Text boxes of a card picture as fractions of it: {"rarity", "name", "desc"} -> [x, y, w, h] (res://art/cards/ |
+| 236–243 | `draw_art(ci: CanvasItem, kind: String, id: String, p: Vector2, h: float)` | static func | Draws the sprite res://art/<kind>/<id>.png centred at p with height h and returns true, or returns false when it |
+| 246–252 | `sprite_size(tex: Texture2D, h: float)` | static func | Size a sprite is drawn at for the height h (width capped by SPRITE_MAX_ASPECT). |
+| 255–262 | `draw_sprite(ci: CanvasItem, tex: Texture2D, p: Vector2, h: float, tint := Color.WHITE)` | static func | Draws a sprite centred at p with the given height in the caller's units (width capped by SPRITE_MAX_ASPECT); |
+| 265–267 | `SHADOW_COLOR` | const | Ground shadow under every body (GDD 13.1): colour, width as a share of the body width, height as a share of the |
+| 268–268 | `SHADOW_WIDTH` | const |  |
+| 269–269 | `SHADOW_FLAT` | const |  |
+| 270–270 | `SHADOW_SINK` | const |  |
+| 271–271 | `SHADOW_POINTS` | const |  |
+| 274–285 | `draw_shadow(ci: CanvasItem, foot: Vector2, body_w: float)` | static func | Draws a soft flat ellipse on the ground for a body whose feet are at `foot` and whose drawn width is `body_w` |
+| 288–291 | `hero_frames(clip: String)` | static func | Frames in a hero animation clip (0 = no sheet, the still sprite is drawn instead). |
+| 294–296 | `hero_clip_fps(clip: String)` | static func | Frames per second of a hero animation clip. |
+| 299–301 | `hero_clip_length(clip: String)` | static func | Seconds a hero animation clip takes to play once. |
+| 304–312 | `hero_frame(clip: String, t: float, n: int)` | static func | Frame shown `t` seconds into a clip of `n` frames: a looping clip wraps to its loop frame, the others hold the last. |
+| 315–326 | `draw_hero(ci: CanvasItem, clip: String, t: float, p: Vector2, h: float, tint := Color.WHITE)` | static func | Draws the hero's animation frame with the standing figure `h` world px tall, centred on p (the same point and size |
+| 335–358 | `unit_sheet(kind: String, id: String, clip: String)` | static func | Animation sheet of a unit clip, or null: the clip does not exist, or the sheet is still loading. Sheets load in the |
+| 361–372 | `drop_unit_sheets(kind: String, keep: Array[String])` | static func | Forgets the loaded unit sheets of a kind, except those of the ids to keep (the monsters of a region left behind |
+| 375–378 | `unit_frames(kind: String, id: String, clip: String)` | static func | Frames in a unit clip (0 = no sheet yet: the still sprite is drawn instead). |
+| 381–384 | `unit_frame(clip: String, t: float, n: int, loop: bool)` | static func | Frame shown `t` seconds into a unit clip of `n` frames: a loop wraps, a one-shot holds its last frame. |
+| 387–407 | `draw_unit` | static func | Draws one frame of a unit clip so that the standing figure is `h` world px tall and centred on p: the same point |
+| 410–412 | `body_radius(role: String)` | static func | Placeholder body radius of a role (also used for mouse hit tolerance). |
+| 415–417 | `element_color(el: String)` | static func | Colour of an element id. |
+| 420–421 | `ETERNAL_TINT` | const | Tint the "Eternal" palette mixes into Endless regions (GDD 8.1). |
+| 424–429 | `region_color(F: int)` | static func | Region colour of a floor: its element, shifted toward the Eternal palette on Endless floors (F201+). |
+| 432–433 | `LUNAMON_COLOR` | const | LunaMon's warm light (GDD 13.2). |
+| 434–435 | `LUNAMON_OFFSET` | const | LunaMon floats at the hero's shoulder (world px offset from the hero). |
+| 436–437 | `LUNAMON_HEEL` | const | With its sprite LunaMon stands at the hero's heel instead (world px offset from the hero). |
+| 440–452 | `draw_lunamon(ci: CanvasItem, hero: Vector2, clock: float)` | static func | Draws LunaMon, the hero's non-combat companion (GDD 3.1, 13.2): its sprite if the file exists, else a small |
+| 455–476 | `draw_shape(ci: CanvasItem, role: String, p: Vector2, col: Color)` | static func | Draws one role shape centred at p on a CanvasItem. |
+| 479–483 | `stack_tier(n: int)` | static func | Stack tier of a base form with n units (GDD 4.2): 0 single bolt, 1 volley (x3), 2 big bolts with trail (x6). |
+| 486–505 | `draw_majimon(ci: CanvasItem, cid: String, evo: bool, p: Vector2, scale := 1.0)` | static func | Draws a Majimon icon centred at p: its sprite, or the placeholder (colour = element, a rounded body with eyes; |
+| 508–510 | `class_color(cid: String)` | static func | Colour of a class's element. |
+| 513–546 | `draw_fusion(ci: CanvasItem, fid: String, p: Vector2, scale := 1.0)` | static func | Draws a Fusion icon centred at p: its sprite, or the placeholder (GDD 4.5: a larger body split into its two |
 
-### game/tests/run_tests.gd (2399 satır)
+### game/tests/run_tests.gd (2705 satır)
 
 _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop, army and combat scenarios. Exit code 0 = all passed._
 
@@ -1835,66 +1882,71 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | 22–25 | `FORMAT_CASES` | const | Number format examples from GDD 14.4. |
 | 32–53 | `_ready()` | func | Runs every suite, prints a summary and quits with the result code. |
 | 56–179 | `_run_anims()` | func | GDD 13.2: Majimon forms, LunaMon and the Act 1 monsters are animated. Every sheet exists, an army form picks its |
-| 182–209 | `_run_vectors()` | func | Calls every Formulas function listed in the vector file and compares with tolerance. |
-| 212–219 | `_run_format()` | func | Checks NumberFormat against the documented examples. |
-| 222–246 | `_run_loop()` | func | Plays one run from F1 with auto-strike and auto-spend until death (step 2 loop). |
-| 249–258 | `_step_until(pred: Callable, max_steps: int)` | func | Steps the run until a predicate holds or the step budget runs out; returns true if the predicate held. |
-| 261–298 | `_run_first_run()` | func | GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after about 20 s, |
-| 301–386 | `_run_stamina()` | func | GDD 2.6: Stamina drains by region rate in waves, gaps and transitions; not in Blitz or Boss fights; a Boss kill and |
-| 389–391 | `_whole(x: float)` | func | True when x is a whole number. |
-| 394–397 | `BOT_MC_ORDER` | const | Order in which the playtest bot spends MutateCoin and Rebirth Coin (the simulator's player uses the same order). |
-| 398–401 | `BOT_RC_ORDER` | const |  |
-| 404–531 | `_run_playtest()` | func | Bot playthrough in the real game loop (developer report, never part of the default run): |
-| 534–541 | `_purchase_count(run: RunState)` | func | Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter). |
-| 544–589 | `_playtest_buy_nodes(policy: String, rng: RandomNumberGenerator)` | func | Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns |
-| 592–637 | `_run_soft_cap()` | func | GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use. |
-| 640–692 | `_run_integers()` | func | GDD 3.9 integer rule: enemy HP, hero HP, Stamina maximum, hits, coins and prices are whole numbers. |
-| 695–735 | `_run_climb()` | func | GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-30 Blitz (harmless), F31-50 Cruise, 5 Boss Passes, 5 card rights. |
-| 738–758 | `_run_blitz_guard()` | func | GDD 15.6-B #3 (guard): a Blitz floor not cleared in blitz_guard_s sends its leftovers as harmful waves. |
-| 761–830 | `_run_army()` | func | GDD 4.2-4.4 / 5.4: unit prices and cap, Evolve rules, passives, auto-spend order and automation gating. |
-| 833–863 | `_run_backline()` | func | GDD 3.1: Majimon skip the back row while a front enemy is up; Backline Focus classes aim at it first. |
-| 866–916 | `_run_volley()` | func | Focus / Spread volley (GDD 4.2): shares always sum to 1; Focus hits one enemy, Spread splits over the nearest, |
-| 919–995 | `_run_boss()` | func | Boss kit (GDD 3.4): the damage budget keeps the average boss DPS, Phase 2, regen, Armor Stance, summons, projectiles. |
-| 998–1103 | `_run_cards()` | func | GDD 15.6-B #8: 10 000 offers from one seed - first-slot rarity within 1% of its weight share, no duplicate and no |
-| 1106–1230 | `_run_mouse()` | func | Mouse strike (GDD 3.7): single target until the first area bonus, the short click buffer, the spell's flight, the |
-| 1233–1241 | `_click(button := MOUSE_BUTTON_LEFT, pressed := true)` | func | Atmosphere particles and ground shadows (GDD 13.1): every region has a particle set whose sprites exist; the VFX |
-| 1244–1298 | `_run_toasts()` | func | Toasts close on a click (user decision): the shared helper, the achievement toast queue and the two HUD notices. |
-| 1301–1357 | `_run_atmosphere()` | func |  |
-| 1360–1468 | `_run_hero()` | func | Hero animation (GDD 13) and the two short beats around a run (GDD 2.5): every clip has its sheet; the clip follows |
-| 1471–1480 | `_dummy(cs: CombatSim, dist: float, hp: float, y := 0.0)` | func | A plain test enemy (status fields included) at a distance from the hero and a lane offset. |
-| 1483–1593 | `_run_card_fx()` | func | Card mechanics (GDD 9.5): conditional damage, Chilling Field, Permafrost, Tremor Echo, Wildfire, Magma Tempest, |
-| 1596–1664 | `_run_scenarios()` | func | GDD 15.6-B #7: fixed armies at F30/F60/F100 - Army.expected equals sim.compute_power (1e-9); |
-| 1667–1709 | `_run_power()` | func | Act 2 power vectors (GDD 4.5, 7.3): Fusion forms, Star Resonance, Fusion Overdrive, Passive Mastery, advantage once, |
-| 1712–1832 | `_run_fusion()` | func | GDD 4.5 / 5.4: Fusion Table (stars, unit power, fee, Collection), weighted stars, auto order, Reserve, Excluded |
-| 1835–1957 | `_run_rebirth()` | func | GDD 7.1-7.4: gate and Rebirth resets, RC tree rules, Remembered Path, Mutate Abundance, Keep Merge, Eternal Power, |
-| 1960–1965 | `_kill_boss(F: int)` | func | Kills the boss of floor F at once (dev jump, enemies cleared, reward order of a real kill). |
-| 1968–2096 | `_run_endless()` | func | GDD 8 + test 6 (15.6-B): R10 gate -> F200 -> Crown; Endless RC thresholds paid once; Ascension charges, band and |
-| 2099–2152 | `_run_achievements()` | func | GDD 14.6 / 21.6: every achievement condition is valid; each unlocks once when its condition holds; Steam is off |
-| 2155–2189 | `_run_perf()` | func | GDD 14.1 / 19 (F200+ stress): one combat step with 100+ enemies, a full Endless army and every card hook stays well |
-| 2192–2194 | `_disk(d: Dictionary)` | func | A save document after a trip through JSON text (as on disk). |
-| 2197–2252 | `_run_save()` | func | GDD 14.3: profile round trip at full precision, atomic write with .bak fallback, migration, templates, hints. |
-| 2255–2312 | `_run_resume()` | func | GDD 15.6-B test 9: leave with an offer open -> same offer and rights after loading; leave mid-floor -> the floor |
-| 2315–2349 | `_fight_waves(r: RunState, count: int)` | func | Plays waves 0..count-1 (w = k mod 10) at full HP with the wave gap reload before each; returns [time sum, |
-| 2352–2385 | `_run_settings()` | func | GDD 12.3 Settings: key rebinding (duplicate key moves, Esc refused, reset), scientific numbers, settings merge, |
-| 2388–2393 | `_check(ok: bool, name: String)` | func | Counts one named assertion. |
-| 2396–2399 | `_err(msg: String)` | func | Records and prints one failure. |
+| 182–240 | `_run_tree()` | func | GDD 12.1: a Node tile looks different when it can be bought, when the coin is short, when it is maxed, when it is |
+| 243–327 | `_run_vfx()` | func | GDD 13.1: every class has a hit and a skill effect sheet; an attack tells the view which monster it struck and the |
+| 330–337 | `_buttons_in(n: Node)` | func | Every Button under a node, in tree order. |
+| 340–345 | `_button_with(n: Node, text: String)` | func | The Button under a node that shows a text, or null. |
+| 348–485 | `_run_menus()` | func | GDD 12.1-12.3: Esc opens the game menu (Pause in a run, the menu card between runs), the Node Tree has the gear |
+| 488–515 | `_run_vectors()` | func | Calls every Formulas function listed in the vector file and compares with tolerance. |
+| 518–525 | `_run_format()` | func | Checks NumberFormat against the documented examples. |
+| 528–552 | `_run_loop()` | func | Plays one run from F1 with auto-strike and auto-spend until death (step 2 loop). |
+| 555–564 | `_step_until(pred: Callable, max_steps: int)` | func | Steps the run until a predicate holds or the step budget runs out; returns true if the predicate held. |
+| 567–604 | `_run_first_run()` | func | GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after about 20 s, |
+| 607–692 | `_run_stamina()` | func | GDD 2.6: Stamina drains by region rate in waves, gaps and transitions; not in Blitz or Boss fights; a Boss kill and |
+| 695–697 | `_whole(x: float)` | func | True when x is a whole number. |
+| 700–703 | `BOT_MC_ORDER` | const | Order in which the playtest bot spends MutateCoin and Rebirth Coin (the simulator's player uses the same order). |
+| 704–707 | `BOT_RC_ORDER` | const |  |
+| 710–837 | `_run_playtest()` | func | Bot playthrough in the real game loop (developer report, never part of the default run): |
+| 840–847 | `_purchase_count(run: RunState)` | func | Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter). |
+| 850–895 | `_playtest_buy_nodes(policy: String, rng: RandomNumberGenerator)` | func | Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns |
+| 898–943 | `_run_soft_cap()` | func | GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use. |
+| 946–998 | `_run_integers()` | func | GDD 3.9 integer rule: enemy HP, hero HP, Stamina maximum, hits, coins and prices are whole numbers. |
+| 1001–1041 | `_run_climb()` | func | GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-30 Blitz (harmless), F31-50 Cruise, 5 Boss Passes, 5 card rights. |
+| 1044–1064 | `_run_blitz_guard()` | func | GDD 15.6-B #3 (guard): a Blitz floor not cleared in blitz_guard_s sends its leftovers as harmful waves. |
+| 1067–1136 | `_run_army()` | func | GDD 4.2-4.4 / 5.4: unit prices and cap, Evolve rules, passives, auto-spend order and automation gating. |
+| 1139–1169 | `_run_backline()` | func | GDD 3.1: Majimon skip the back row while a front enemy is up; Backline Focus classes aim at it first. |
+| 1172–1222 | `_run_volley()` | func | Focus / Spread volley (GDD 4.2): shares always sum to 1; Focus hits one enemy, Spread splits over the nearest, |
+| 1225–1301 | `_run_boss()` | func | Boss kit (GDD 3.4): the damage budget keeps the average boss DPS, Phase 2, regen, Armor Stance, summons, projectiles. |
+| 1304–1409 | `_run_cards()` | func | GDD 15.6-B #8: 10 000 offers from one seed - first-slot rarity within 1% of its weight share, no duplicate and no |
+| 1412–1536 | `_run_mouse()` | func | Mouse strike (GDD 3.7): single target until the first area bonus, the short click buffer, the spell's flight, the |
+| 1539–1547 | `_click(button := MOUSE_BUTTON_LEFT, pressed := true)` | func | Atmosphere particles and ground shadows (GDD 13.1): every region has a particle set whose sprites exist; the VFX |
+| 1550–1604 | `_run_toasts()` | func | Toasts close on a click (user decision): the shared helper, the achievement toast queue and the two HUD notices. |
+| 1607–1663 | `_run_atmosphere()` | func |  |
+| 1666–1774 | `_run_hero()` | func | Hero animation (GDD 13) and the two short beats around a run (GDD 2.5): every clip has its sheet; the clip follows |
+| 1777–1786 | `_dummy(cs: CombatSim, dist: float, hp: float, y := 0.0)` | func | A plain test enemy (status fields included) at a distance from the hero and a lane offset. |
+| 1789–1899 | `_run_card_fx()` | func | Card mechanics (GDD 9.5): conditional damage, Chilling Field, Permafrost, Tremor Echo, Wildfire, Magma Tempest, |
+| 1902–1970 | `_run_scenarios()` | func | GDD 15.6-B #7: fixed armies at F30/F60/F100 - Army.expected equals sim.compute_power (1e-9); |
+| 1973–2015 | `_run_power()` | func | Act 2 power vectors (GDD 4.5, 7.3): Fusion forms, Star Resonance, Fusion Overdrive, Passive Mastery, advantage once, |
+| 2018–2138 | `_run_fusion()` | func | GDD 4.5 / 5.4: Fusion Table (stars, unit power, fee, Collection), weighted stars, auto order, Reserve, Excluded |
+| 2141–2263 | `_run_rebirth()` | func | GDD 7.1-7.4: gate and Rebirth resets, RC tree rules, Remembered Path, Mutate Abundance, Keep Merge, Eternal Power, |
+| 2266–2271 | `_kill_boss(F: int)` | func | Kills the boss of floor F at once (dev jump, enemies cleared, reward order of a real kill). |
+| 2274–2402 | `_run_endless()` | func | GDD 8 + test 6 (15.6-B): R10 gate -> F200 -> Crown; Endless RC thresholds paid once; Ascension charges, band and |
+| 2405–2458 | `_run_achievements()` | func | GDD 14.6 / 21.6: every achievement condition is valid; each unlocks once when its condition holds; Steam is off |
+| 2461–2495 | `_run_perf()` | func | GDD 14.1 / 19 (F200+ stress): one combat step with 100+ enemies, a full Endless army and every card hook stays well |
+| 2498–2500 | `_disk(d: Dictionary)` | func | A save document after a trip through JSON text (as on disk). |
+| 2503–2558 | `_run_save()` | func | GDD 14.3: profile round trip at full precision, atomic write with .bak fallback, migration, templates, hints. |
+| 2561–2618 | `_run_resume()` | func | GDD 15.6-B test 9: leave with an offer open -> same offer and rights after loading; leave mid-floor -> the floor |
+| 2621–2655 | `_fight_waves(r: RunState, count: int)` | func | Plays waves 0..count-1 (w = k mod 10) at full HP with the wave gap reload before each; returns [time sum, |
+| 2658–2691 | `_run_settings()` | func | GDD 12.3 Settings: key rebinding (duplicate key moves, Esc refused, reset), scientific numbers, settings merge, |
+| 2694–2699 | `_check(ok: bool, name: String)` | func | Counts one named assertion. |
+| 2702–2705 | `_err(msg: String)` | func | Records and prints one failure. |
 
 ### game/tests/run_tests.tscn (6 satır)
 
 _kök: RunTests (Node) · 1 node · script: res://tests/run_tests.gd_
 
-### game/ui/ui_icon.gd (146 satır)
+### game/ui/ui_icon.gd (151 satır)
 
 _class_name UiIcon · extends Control — Small vector icon drawn in code (placeholder until icon art exists); kind picks the glyph._
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
 | 11–19 | `make(k: String, col: Color, s: float = 20.0)` | static func | Creates an icon of a kind, colour and size. |
-| 22–136 | `_draw()` | func | Draws the glyph inside the control rect. |
-| 139–141 | `_poly(pts: Array, col: Color)` | func | Filled polygon in the icon colour. |
-| 144–146 | `_line(pts: Array, w: float)` | func | Open polyline in the icon colour. |
+| 22–141 | `_draw()` | func | Draws the glyph inside the control rect. |
+| 144–146 | `_poly(pts: Array, col: Color)` | func | Filled polygon in the icon colour. |
+| 149–151 | `_line(pts: Array, w: float)` | func | Open polyline in the icon colour. |
 
-### game/ui/theme/ui_theme.gd (224 satır)
+### game/ui/theme/ui_theme.gd (239 satır)
 
 _class_name UiTheme · extends RefCounted — Builds the single UI theme in code from the UI reference kit (TECHNICAL 4.11): colours, Fredoka/Nunito, rounded boxes._
 
@@ -1939,11 +1991,12 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 148–169 | `make_gold(b: Button, radius: int = 14)` | static func | Gold primary button style set on one button. |
 | 172–177 | `make_icon_button(b: Button, col: Color, border: Color)` | static func | Tinted square icon button (HUD: continuous wave, retreat, pause). |
 | 180–207 | `_build()` | static func | Builds the theme: dark rounded tiles, light text, Fredoka buttons, Nunito body. |
-| 210–224 | `click_to_close(card: Control, close: Callable)` | static func | Makes a toast card close on a left click: the card takes the click (it never reaches the world), every child lets |
+| 210–222 | `gear_button(side: float)` | static func | The square gear button that opens the game menu (Settings, Main Menu); the tooltip names the key. |
+| 225–239 | `click_to_close(card: Control, close: Callable)` | static func | Makes a toast card close on a left click: the card takes the click (it never reaches the world), every child lets |
 
 ## 5. Belge bölümleri
 
-### CLAUDE.md (108 satır)
+### CLAUDE.md (109 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -1951,11 +2004,11 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 42–50 | Belge sistemi |
 | 51–57 | Bir şey yapmadan ÖNCE |
 | 58–65 | Bir şey yaptıktan SONRA |
-| 66–93 | Komutlar (ayrıntı: TECHNICAL §2.2, §9) |
-| 94–103 | Kesin kurallar |
-| 104–108 | Ortam |
+| 66–94 | Komutlar (ayrıntı: TECHNICAL §2.2, §9) |
+| 95–104 | Kesin kurallar |
+| 105–109 | Ortam |
 
-### docs/TECHNICAL.md (814 satır)
+### docs/TECHNICAL.md (843 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -1966,7 +2019,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 100–122 | ↳ 2.2. Komutlar |
 | 123–134 | ↳ 2.3. Değişiklik türüne göre etki |
 | 135–158 | 3. tools/ modülleri |
-| 159–513 | 4. Godot mimarisi |
+| 159–537 | 4. Godot mimarisi |
 | 164–184 | ↳ 4.1. Proje yerleşimi (`game/` = `res://`) |
 | 185–203 | ↳ 4.2. Autoload'lar ve statik sınıflar |
 | 204–226 | ↳ 4.3. Savaş döngüsü (sabit 60 Hz) |
@@ -1977,26 +2030,27 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 320–326 | ↳ 4.8. Yerelleştirme (yalnızca İngilizce) |
 | 327–338 | ↳ 4.9. Kodlama sırası (GDD §15.7) |
 | 339–360 | ↳ 4.10. Görseller: sprite varsa sprite, yoksa yer tutucu (GDD §13, §18) |
-| 361–379 | ↳ 4.11. UI/UX referans tasarımları |
-| 380–416 | ↳ 4.12. Görsel üretim hattı: konsept → PixelLab → oyun (GDD §13, §18) |
-| 417–444 | ↳ 4.13. Mouse vuruşu, şeritler ve kamera (GDD §2.3, §3.7, §13.1, §18) |
-| 445–468 | ↳ 4.14. Ana karakter animasyonu, run bitiş yazısı ve Revive esi (GDD §2.5, §13, §18) |
-| 469–513 | ↳ 4.15. Majimon, LunaMon ve canavar animasyonları (GDD §13, §18.2) |
-| 514–556 | 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri) |
-| 557–581 | 6. Veri sözleşmeleri (`godot_data` → `res://`) |
-| 582–712 | 7. Eylem dizini |
-| 587–607 | ↳ 7.1. Veri ve denge (değişiklik her zaman `content.py`'de) |
-| 608–620 | ↳ 7.2. Oyun metni (yalnızca İngilizce) |
-| 621–685 | ↳ 7.3. Oyun mantığı (referans uygulama → Godot karşılığı) |
-| 686–712 | ↳ 7.4. Üretim hattı ve belgeler |
-| 713–739 | 8. Kodlama kuralları |
-| 740–762 | 9. Test ve doğrulama |
-| 742–751 | ↳ 9.1. Python tarafı (şimdi çalışıyor) |
-| 752–762 | ↳ 9.2. Godot tarafı (proje kurulunca) |
-| 763–790 | 10. Belge bakımı (zorunlu iş akışı) |
-| 791–814 | 11. Açık işler |
+| 361–382 | ↳ 4.11. UI/UX referans tasarımları |
+| 383–419 | ↳ 4.12. Görsel üretim hattı: konsept → PixelLab → oyun (GDD §13, §18) |
+| 420–447 | ↳ 4.13. Mouse vuruşu, şeritler ve kamera (GDD §2.3, §3.7, §13.1, §18) |
+| 448–471 | ↳ 4.14. Ana karakter animasyonu, run bitiş yazısı ve Revive esi (GDD §2.5, §13, §18) |
+| 472–516 | ↳ 4.15. Majimon, LunaMon ve canavar animasyonları (GDD §13, §18.2) |
+| 517–537 | ↳ 4.16. Vuruş ve skill efektleri (GDD §13.2, §18) |
+| 538–580 | 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri) |
+| 581–605 | 6. Veri sözleşmeleri (`godot_data` → `res://`) |
+| 606–741 | 7. Eylem dizini |
+| 611–631 | ↳ 7.1. Veri ve denge (değişiklik her zaman `content.py`'de) |
+| 632–644 | ↳ 7.2. Oyun metni (yalnızca İngilizce) |
+| 645–714 | ↳ 7.3. Oyun mantığı (referans uygulama → Godot karşılığı) |
+| 715–741 | ↳ 7.4. Üretim hattı ve belgeler |
+| 742–768 | 8. Kodlama kuralları |
+| 769–791 | 9. Test ve doğrulama |
+| 771–780 | ↳ 9.1. Python tarafı (şimdi çalışıyor) |
+| 781–791 | ↳ 9.2. Godot tarafı (proje kurulunca) |
+| 792–819 | 10. Belge bakımı (zorunlu iş akışı) |
+| 820–843 | 11. Açık işler |
 
-### GDD & Balance/Majimon_GDD_v2.0.md (3476 satır)
+### GDD & Balance/Majimon_GDD_v2.0.md (3539 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -2074,59 +2128,59 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 1828–1832 | ↳ 11.2. Ana Karakter ve Yoldaş: LunaMon |
 | 1833–1847 | ↳ 11.3. İki Perdelik Hikaye Akışı ve Sürprizler |
 | 1848–1863 | ↳ 11.4. v2.0 Anlatım Eklemeleri |
-| 1864–1986 | 12. UI / UX, Kontroller ve FTUE |
+| 1864–2002 | 12. UI / UX, Kontroller ve FTUE |
 | 1868–1889 | ↳ 12.1. Ekran Akış Haritası |
 | 1890–1910 | ↳ 12.2. Realm HUD ve Panel Yerleşimi |
-| 1911–1923 | ↳ 12.2.1. Arayüz Stili (karar, 7 Aralık 2026) |
-| 1924–1960 | ↳ 12.3. Kontroller, Kısayollar ve QoL |
-| 1961–1981 | ↳ 12.4. İlk Kullanıcı Deneyimi (FTUE) |
-| 1982–1986 | ↳ 12.5. Demo ve Test Kayıtları |
-| 1987–2061 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
-| 2002–2042 | ↳ 13.1. 2D Pixel Art Standartları |
-| 2043–2053 | ↳ 13.2. Animasyon ve VFX |
-| 2054–2061 | ↳ 13.3. Müzik ve Ses |
-| 2062–2185 | 14. Teknik Mimari, Kayıt ve Steam |
-| 2064–2082 | ↳ 14.1. Motor ve Proje Yapısı |
-| 2083–2095 | ↳ 14.2. Autoload'lar (Global Tekiller) ve Statik Sınıflar |
-| 2096–2145 | ↳ 14.3. Kayıt Sistemi |
-| 2146–2160 | ↳ 14.4. Sayı Hassasiyeti ve Biçim |
-| 2161–2167 | ↳ 14.5. Performans |
-| 2168–2185 | ↳ 14.6. Steam ve Yerelleştirme |
-| 2186–2440 | 15. Godot Uygulama Rehberi |
-| 2190–2213 | ↳ 15.1. Veri Dosyaları (`res://data/`) |
-| 2214–2303 | ↳ 15.2. Çekirdek Formüller (`Formulas.gd`) |
-| 2304–2354 | ↳ 15.3. StatSystem |
-| 2355–2372 | ↳ 15.4. Savaş Döngüsü (sabit 60 Hz) |
-| 2373–2400 | ↳ 15.5. Run Akışı (`RunManager` durum makinesi) |
-| 2401–2428 | ↳ 15.6. Prototip Ölçümleri ve Kabul Testleri |
-| 2429–2440 | ↳ 15.7. Önerilen Kodlama Sırası |
-| 2441–2634 | 16. Simülasyon Doğrulaması |
-| 2443–2456 | ↳ 16.1. Yöntem |
-| 2457–2481 | ↳ 16.2. Kabul Ölçütleri |
-| 2482–2551 | ↳ 16.3. Boss Başına Run Sayısı |
-| 2552–2569 | ↳ 16.4. Rebirth Döngüleri |
-| 2570–2586 | ↳ 16.5. Endless İlerlemesi (tohum 1) |
-| 2587–2598 | ↳ 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı) |
-| 2599–2607 | ↳ 16.7. Bilinen Yaklaşımlar |
-| 2608–2634 | ↳ 16.8. Oyuncu Tipi Testi (Denge v3.1) |
-| 2635–2675 | 17. v1.0 İncelemesinin Karşılanması |
-| 2676–2827 | 18. Karar Kaydı |
-| 2678–2733 | ↳ 18.1. Kullanıcı Kararları (7 Aralık 2026) |
-| 2734–2815 | ↳ 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı) |
-| 2816–2827 | ↳ 18.3. Denge v3'ün Araştırma Dayanağı (8 Aralık 2026) |
-| 2828–2864 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
-| 2830–2847 | ↳ 19.1. Üretim Aşamaları |
-| 2848–2855 | ↳ 19.2. Çıkış Sonrası Genişletme |
-| 2856–2864 | ↳ 19.3. Belge Sürüm Geçmişi |
-| 2865–2883 | 20. Kaynaklar |
-| 2884–3476 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |
-| 2888–3176 | ↳ 21.1. Arayüz Metinleri (`ui.*`, 284 anahtar) |
-| 3177–3199 | ↳ 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar) |
-| 3200–3296 | ↳ 21.3. Node Açıklamaları (`node.<id>.desc`) |
-| 3297–3319 | ↳ 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`) |
-| 3320–3366 | ↳ 21.5. Kart Açıklamaları (`card.<id>.desc`) |
-| 3367–3404 | ↳ 21.6. Steam Başarımları (31) |
-| 3405–3476 | ↳ 21.7. Diğer Oyun Metinleri |
+| 1911–1924 | ↳ 12.2.1. Arayüz Stili (karar, 7 Aralık 2026) |
+| 1925–1976 | ↳ 12.3. Kontroller, Kısayollar ve QoL |
+| 1977–1997 | ↳ 12.4. İlk Kullanıcı Deneyimi (FTUE) |
+| 1998–2002 | ↳ 12.5. Demo ve Test Kayıtları |
+| 2003–2097 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
+| 2018–2058 | ↳ 13.1. 2D Pixel Art Standartları |
+| 2059–2089 | ↳ 13.2. Animasyon ve VFX |
+| 2090–2097 | ↳ 13.3. Müzik ve Ses |
+| 2098–2221 | 14. Teknik Mimari, Kayıt ve Steam |
+| 2100–2118 | ↳ 14.1. Motor ve Proje Yapısı |
+| 2119–2131 | ↳ 14.2. Autoload'lar (Global Tekiller) ve Statik Sınıflar |
+| 2132–2181 | ↳ 14.3. Kayıt Sistemi |
+| 2182–2196 | ↳ 14.4. Sayı Hassasiyeti ve Biçim |
+| 2197–2203 | ↳ 14.5. Performans |
+| 2204–2221 | ↳ 14.6. Steam ve Yerelleştirme |
+| 2222–2476 | 15. Godot Uygulama Rehberi |
+| 2226–2249 | ↳ 15.1. Veri Dosyaları (`res://data/`) |
+| 2250–2339 | ↳ 15.2. Çekirdek Formüller (`Formulas.gd`) |
+| 2340–2390 | ↳ 15.3. StatSystem |
+| 2391–2408 | ↳ 15.4. Savaş Döngüsü (sabit 60 Hz) |
+| 2409–2436 | ↳ 15.5. Run Akışı (`RunManager` durum makinesi) |
+| 2437–2464 | ↳ 15.6. Prototip Ölçümleri ve Kabul Testleri |
+| 2465–2476 | ↳ 15.7. Önerilen Kodlama Sırası |
+| 2477–2670 | 16. Simülasyon Doğrulaması |
+| 2479–2492 | ↳ 16.1. Yöntem |
+| 2493–2517 | ↳ 16.2. Kabul Ölçütleri |
+| 2518–2587 | ↳ 16.3. Boss Başına Run Sayısı |
+| 2588–2605 | ↳ 16.4. Rebirth Döngüleri |
+| 2606–2622 | ↳ 16.5. Endless İlerlemesi (tohum 1) |
+| 2623–2634 | ↳ 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı) |
+| 2635–2643 | ↳ 16.7. Bilinen Yaklaşımlar |
+| 2644–2670 | ↳ 16.8. Oyuncu Tipi Testi (Denge v3.1) |
+| 2671–2711 | 17. v1.0 İncelemesinin Karşılanması |
+| 2712–2877 | 18. Karar Kaydı |
+| 2714–2774 | ↳ 18.1. Kullanıcı Kararları (7 Aralık 2026) |
+| 2775–2865 | ↳ 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı) |
+| 2866–2877 | ↳ 18.3. Denge v3'ün Araştırma Dayanağı (8 Aralık 2026) |
+| 2878–2914 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
+| 2880–2897 | ↳ 19.1. Üretim Aşamaları |
+| 2898–2905 | ↳ 19.2. Çıkış Sonrası Genişletme |
+| 2906–2914 | ↳ 19.3. Belge Sürüm Geçmişi |
+| 2915–2933 | 20. Kaynaklar |
+| 2934–3539 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |
+| 2938–3239 | ↳ 21.1. Arayüz Metinleri (`ui.*`, 297 anahtar) |
+| 3240–3262 | ↳ 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar) |
+| 3263–3359 | ↳ 21.3. Node Açıklamaları (`node.<id>.desc`) |
+| 3360–3382 | ↳ 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`) |
+| 3383–3429 | ↳ 21.5. Kart Açıklamaları (`card.<id>.desc`) |
+| 3430–3467 | ↳ 21.6. Steam Başarımları (31) |
+| 3468–3539 | ↳ 21.7. Diğer Oyun Metinleri |
 
 ### tools/gdd_src (GDD v2 kaynakları → bölüm)
 
@@ -2144,13 +2198,13 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `tools/gdd_src/09_kartlar.md` | 51 | 9. Roguelite Kart Sistemi (42 Kart) |
 | `tools/gdd_src/10_dunya.md` | 278 | 10. Dünya, 20 Bölge ve Bestiary |
 | `tools/gdd_src/11_hikaye.md` | 45 | 11. Hikaye, Anlatım ve Karakterler |
-| `tools/gdd_src/12_ui.md` | 122 | 12. UI / UX, Kontroller ve FTUE |
-| `tools/gdd_src/13_sanat.md` | 74 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
+| `tools/gdd_src/12_ui.md` | 138 | 12. UI / UX, Kontroller ve FTUE |
+| `tools/gdd_src/13_sanat.md` | 94 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
 | `tools/gdd_src/14_teknik.md` | 123 | 14. Teknik Mimari, Kayıt ve Steam |
 | `tools/gdd_src/15_godot.md` | 254 | 15. Godot Uygulama Rehberi |
 | `tools/gdd_src/16_sim.md` | 74 | 16. Simülasyon Doğrulaması |
 | `tools/gdd_src/17_inceleme.md` | 40 | 17. v1.0 İncelemesinin Karşılanması |
-| `tools/gdd_src/18_kararlar.md` | 151 | 18. Karar Kaydı |
+| `tools/gdd_src/18_kararlar.md` | 165 | 18. Karar Kaydı |
 | `tools/gdd_src/19_yol.md` | 36 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
 | `tools/gdd_src/20_kaynak.md` | 18 | 20. Kaynaklar |
 | `tools/gdd_src/21_metinler.md` | 33 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |
@@ -2174,5 +2228,5 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/stats.json` | 4418 | nesne, 79 anahtar: mouse_dmg_pct, mouse_dmg_add, majimon_dmg_pct, class_dmg_pct, class_speed_pct, speed_all_pct, … |
 | `godot_data/test_vectors.json` | 130955 | nesne, 6 anahtar: version, tolerance_rel, note, vectors, combat, power |
 | `godot_data/upgrade_lines.json` | 239 | nesne, 4 anahtar: mouse_attack, hero_vitality, class_power, passive |
-| `godot_data/i18n/strings.csv` | 45051 | CSV, 1027 satır (başlık dahil) |
+| `godot_data/i18n/strings.csv` | 45487 | CSV, 1040 satır (başlık dahil) |
 

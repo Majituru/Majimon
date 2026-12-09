@@ -102,6 +102,62 @@ static func texture(kind: String, id: String) -> Texture2D:
 	return _tex_cache[path]
 
 
+## World px per art px of an effect (res://art/vfx, made by tools/art_import.py vfx): a hit on a monster and a skill
+## on its area; FX_STEP more for an Evolved or Fusion form, and again for a hit on a Boss. With RENDER_SCALE every
+## sum gives whole pixels.
+const FX_HIT_SCALE := 1.5
+const FX_SKILL_SCALE := 1.0
+const FX_STEP := 0.5
+static var _fx_index: Dictionary = {}
+static var _fx_loaded := false
+
+
+## Sheet record of an effect ("fire_hit", "air_skill"): {frames, w, h, px, py (pivot), fps, ground}; empty when the
+## art is missing (the view then keeps its drawn ring).
+static func fx_spec(key: String) -> Dictionary:
+	if not _fx_loaded:
+		_fx_loaded = true
+		var path := "res://art/vfx/index.json"
+		if FileAccess.file_exists(path):
+			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if d is Dictionary:
+				_fx_index = d
+	if not _fx_index.has(key) or texture("vfx", key) == null:
+		return {}
+	return _fx_index[key]
+
+
+## Drawn scale of an effect: by kind, larger for an Evolved or Fusion form and for a hit on a Boss.
+static func fx_scale(skill: bool, evolved: bool, on_boss: bool) -> float:
+	return (FX_SKILL_SCALE if skill else FX_HIT_SCALE) + (FX_STEP if evolved else 0.0) + (FX_STEP if on_boss and not skill else 0.0)
+
+
+## Effect key of a class's basic hit or skill ("water", true -> "water_skill").
+static func fx_key(cid: String, skill: bool) -> String:
+	return "%s_%s" % [cid, "skill" if skill else "hit"]
+
+
+## Seconds an effect plays (0 when the art is missing).
+static func fx_life(key: String) -> float:
+	var spec := fx_spec(key)
+	return 0.0 if spec.is_empty() else float(spec["frames"]) / float(spec["fps"])
+
+
+## Draws the frame of an effect t seconds in, its pivot at p (world px), scale world px per art px. False when the
+## art is missing or the effect is over.
+static func draw_fx(ci: CanvasItem, key: String, t: float, p: Vector2, scale: float) -> bool:
+	var spec := fx_spec(key)
+	if spec.is_empty() or t < 0.0:
+		return false
+	var fr := int(t * float(spec["fps"]))
+	if fr >= int(spec["frames"]):
+		return false
+	var cell := Vector2(float(spec["w"]), float(spec["h"]))
+	var at := (p - Vector2(float(spec["px"]), float(spec["py"])) * scale).round()
+	ci.draw_texture_rect_region(texture("vfx", key), Rect2(at, cell * scale), Rect2(Vector2(fr * cell.x, 0.0), cell))
+	return true
+
+
 ## File name of a display name: "Timber Wolf" -> "timber_wolf" (tools/art_import.py uses the same rule).
 static func slug(display_name: String) -> String:
 	var out := ""

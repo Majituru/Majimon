@@ -4,6 +4,9 @@ extends Control
 ## Select Card was pressed (the Realm opens the Card Pick layer).
 signal cards_requested
 
+## Seconds the Retreat button stays armed after its first click.
+const RETREAT_ARM_S := 3.0
+
 var _region_swatch: Panel
 var _region: Label
 var _floor: Label
@@ -12,6 +15,8 @@ var _wave: Label
 var _rage: PanelContainer
 var _segments: Control
 var _cw_button: Button
+var _retreat_button: Button
+var _retreat_arm := 0.0   # seconds the Retreat button stays armed after its first click
 var _coins: Dictionary = {}          # currency -> Label
 var _mc_pill: Control
 var _rc_pill: Control
@@ -144,7 +149,9 @@ func _build_buttons() -> void:
 		var b := Button.new()
 		b.position = Vector2(724 + i * 56, 16)
 		b.size = Vector2(48, 48)
-		b.tooltip_text = tr(str(sp[3]))
+		b.tooltip_text = [tr("ui.tab.tip").format({"name": tr("ui.hud.continuous_wave"), "key": GameSettings.key_text("continuous_wave")}),
+			tr("ui.hud.retreat_tip"),
+			tr("ui.tab.tip").format({"name": tr("ui.key.pause"), "key": GameSettings.key_text("pause")})][i]
 		UiTheme.make_icon_button(b, sp[1], sp[2])
 		var ic := UiIcon.make(str(sp[0]), Color("#FF9DB0") if i == 1 else UiTheme.TEXT, 22)
 		ic.position = Vector2(13, 13)
@@ -155,9 +162,21 @@ func _build_buttons() -> void:
 				_cw_button = b
 				b.pressed.connect(func() -> void: RunManager.continuous_wave = not RunManager.continuous_wave)
 			1:
-				b.pressed.connect(RunManager.retreat)
+				_retreat_button = b
+				b.pressed.connect(_on_retreat_pressed)
 			2:
 				b.pressed.connect(func() -> void: RunManager.paused = not RunManager.paused)
+
+
+## Retreat ends the run, and its button sits beside Pause: the first click arms it (a notice asks for a second one),
+## a second click within RETREAT_ARM_S retreats.
+func _on_retreat_pressed() -> void:
+	if _retreat_arm > 0.0:
+		_retreat_arm = 0.0
+		RunManager.retreat()
+		return
+	_retreat_arm = RETREAT_ARM_S
+	_notify(tr("ui.hud.retreat_confirm"), true)
 
 
 ## MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills.
@@ -374,6 +393,8 @@ func _process(delta: float) -> void:
 	_segments.queue_redraw()
 	var cw_on := RunManager.continuous_wave and StatSystem.flag("continuous_wave")
 	_cw_button.modulate = Color.WHITE if cw_on else Color(1, 1, 1, 0.45)
+	_retreat_arm = maxf(0.0, _retreat_arm - delta)
+	_retreat_button.modulate = Color.WHITE if _retreat_arm <= 0.0 else Color(1.0, 1.0, 1.0).lerp(Color(1.7, 1.2, 1.2), 0.5 + 0.5 * sin(_retreat_arm * 12.0))
 	(_coins["moncoin"] as Label).text = NumberFormat.fmt(run.moncoin)
 	(_coins["nodecoin"] as Label).text = NumberFormat.fmt(Profile.nodecoin)
 	(_coins["mutatecoin"] as Label).text = str(Profile.mutatecoin)

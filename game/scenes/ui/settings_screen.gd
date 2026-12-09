@@ -265,6 +265,8 @@ func _key_row(parent: Node, waiting: bool) -> PanelContainer:
 		else UiTheme.box(UiTheme.INSET, 12)
 	sb.content_margin_left = 12
 	sb.content_margin_right = 6
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
 	pc.add_theme_stylebox_override("panel", sb)
 	pc.custom_minimum_size = Vector2(0, 40)
 	parent.add_child(pc)

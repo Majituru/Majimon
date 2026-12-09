@@ -1,9 +1,10 @@
-## Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth; Settings opens over any
-## screen (Esc, GDD 12.3).
+## Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth. Esc opens the game menu
+## over a run (Pause) and over the screens between runs; Settings opens from it (GDD 12.1, 12.3).
 extends Control
 
 var _screen: Control = null
 var _settings: Control = null    # Settings layer while open
+var _menu: Control = null       # the game menu between runs (Back, Settings, Main Menu)
 var _saved_run: Variant = null   # run in progress read from the save (Continue resumes it; GDD 14.3)
 var _after_cutscene := Callable()  # where a cutscene's "finished" leads (Node Tree when empty)
 
@@ -115,8 +116,18 @@ func _ready() -> void:
 			Profile.nodes[id] = 1
 		Profile.focus["fire"] = false  # show both volley modes
 	for a: String in args:
+		if a.begins_with("--dev-nc="):   # developer: NodeCoin balance (Node Tree looks: some Nodes affordable, some not)
+			Profile.nodecoin = float(a.get_slice("=", 1))
+			EventBus.nodes_changed.emit()
 		if a.begins_with("--dev-click="):   # developer: a left click at window position x,y after t s (input mapping check)
 			_dev_click(a.get_slice("=", 1))
+		if a.begins_with("--dev-esc="):   # developer: press Esc after each of the listed seconds, e.g. --dev-esc=2,3 (menu flow)
+			for t: String in a.get_slice("=", 1).split(","):
+				get_tree().create_timer(float(t)).timeout.connect(func() -> void:
+					var ev := InputEventKey.new()
+					ev.keycode = KEY_ESCAPE
+					ev.pressed = true
+					Input.parse_input_event(ev))
 		if a.begins_with("--dev-cursor="):   # developer: fixed cursor at world position x,y (cursor feedback screenshots)
 			RunManager.dev_cursor = Vector2(float(a.get_slice("=", 1).get_slice(",", 0)), float(a.get_slice(",", 1)))
 		if a.begins_with("--dev-end="):   # developer: end the run as reason after t s, e.g. --dev-end=exhausted:3 (run end banner)
@@ -146,6 +157,19 @@ func _ready() -> void:
 					r.moncoin += Spending.unit_price(r, c)
 					Spending.buy_unit(r, c)
 			Spending.evolve(r, "fire")
+		for a: String in args:
+			if a.begins_with("--dev-skill="):   # developer: every class skill recharges in that many seconds (effect checks)
+				for c: Dictionary in GameData.classes:
+					c["skill_cd"] = float(a.get_slice("=", 1))
+			if a.begins_with("--dev-forms="):   # developer: units of the listed classes, e.g. --dev-forms=earth:3,air:1 (effect checks)
+				for part: String in a.get_slice("=", 1).split(","):
+					var cid := part.get_slice(":", 0)
+					if cid != "naji":
+						Profile.nodes["unlock_" + cid] = 1
+					RunManager.run.base[cid] = int(part.get_slice(":", 1))
+					RunManager.run.purchased[cid] = int(part.get_slice(":", 1))
+				StatSystem.rebuild(RunManager.run)
+				EventBus.army_changed.emit()
 		if args.has("--dev-act2"):   # Evolved stars ready for the Fusion Table, one Fusion on the field
 			var r := RunManager.run
 			r.moncoin = 1.0e6
@@ -265,6 +289,49 @@ func _select_profile(slot: int) -> void:
 	show_menu()
 
 
+## Opens the game menu (Esc, the gear button): in a run the game pauses and the Realm shows the Pause overlay; on the
+## screens between runs the same card opens with Back, Settings and Main Menu. The main menu and stories have none.
+func open_menu() -> void:
+	if _menu != null or _settings != null:
+		return
+	if _in_run():
+		RunManager.paused = true
+		return
+	if _screen == null or _screen_is("main_menu") or _screen_is("cutscene") or _screen_is("realm"):
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 6   # under Settings (7)
+	add_child(layer)
+	_menu = load("res://scenes/ui/pause_menu.gd").new()
+	_menu.set("in_run", false)
+	_menu.theme = theme
+	_menu.connect("settings_requested", open_settings)
+	_menu.connect("quit_requested", func() -> void:
+		SaveManager.save_now()
+		show_menu())
+	_menu.connect("closed", close_menu)
+	layer.add_child(_menu)
+
+
+## Closes the menu between runs.
+func close_menu() -> void:
+	if _menu == null:
+		return
+	_menu.get_parent().queue_free()
+	_menu = null
+
+
+## A run is being played (not ended, not suspended).
+func _in_run() -> bool:
+	var st := RunManager.state
+	return RunManager.run != null and st != RunManager.State.END and st != RunManager.State.IDLE and _screen_is("realm")
+
+
+## The current screen's script is res://.../<name>.gd.
+func _screen_is(name: String) -> bool:
+	return _screen != null and (_screen.get_script() as Script).resource_path.get_file() == name + ".gd"
+
+
 ## Opens Settings over the current screen; in a run the game pauses first (the Pause overlay waits under it).
 func open_settings() -> void:
 	if _settings != null:
@@ -298,7 +365,9 @@ func quit_to_menu() -> void:
 	show_menu()
 
 
-## Esc always opens Settings (and closes it again); it cannot be rebound. F12 opens the developer menu (debug builds).
+## Esc is the menu key and cannot be rebound (GDD 12.3): it closes Settings when open, else toggles the game menu (the
+## Pause overlay in a run, the menu card between runs). On the main menu it opens Settings.
+## F12 opens the developer menu (debug builds).
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k != null and k.pressed and not k.echo and k.keycode == KEY_F12 and OS.is_debug_build():
@@ -307,11 +376,35 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if k == null or not k.pressed or k.echo or k.keycode != KEY_ESCAPE:
 		return
-	if _settings != null:
-		close_settings()
-	else:
-		open_settings()
+	var screen := "" if _screen == null else (_screen.get_script() as Script).resource_path.get_file().get_basename()
+	match esc_action(_settings != null, _menu != null, _in_run(), screen):
+		"close_settings":
+			close_settings()
+		"close_menu":
+			close_menu()
+		"pause":
+			RunManager.paused = not RunManager.paused
+		"settings":
+			open_settings()
+		"menu":
+			open_menu()
 	get_viewport().set_input_as_handled()
+
+
+## What Esc does: "close_settings", "close_menu", "pause" (toggles the Pause overlay of a run), "settings" (the main
+## menu has no game menu), "menu" (the game menu between runs) or "" (stories and the run-end moment take no menu).
+static func esc_action(settings_open: bool, menu_open: bool, in_run: bool, screen: String) -> String:
+	if settings_open:
+		return "close_settings"
+	if menu_open:
+		return "close_menu"
+	if in_run:
+		return "pause"
+	if screen == "main_menu":
+		return "settings"
+	if screen == "" or screen == "cutscene" or screen == "realm":
+		return ""
+	return "menu"
 
 
 ## Developer menu (F12, debug builds only; GDD 12.5): opens or closes it; a test profile rebuilds the main menu.
@@ -392,13 +485,24 @@ func show_nodes() -> void:
 	_set_screen(load("res://scenes/ui/node_tree_screen.gd").new())
 
 
-## Replaces the current screen.
+## Replaces the current screen. Screens between runs get the gear button that opens the game menu: the Node Tree has
+## it in its top bar ("menu_requested"), the others get it in the top right corner.
 func _set_screen(c: Control) -> void:
+	close_menu()
 	if _screen != null:
 		_screen.queue_free()
 	_screen = c
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(c)
+	if c.has_signal("menu_requested"):
+		c.connect("menu_requested", open_menu)
+	elif _screen_is("summary") or _screen_is("rebirth_screen") or _screen_is("ascension_screen"):
+		var gear := UiTheme.gear_button(40.0)
+		gear.position = Vector2(1232, 4)
+		gear.pressed.connect(open_menu)
+		c.add_child(gear)
+	if c.has_signal("nodes_pressed"):
+		c.connect("nodes_pressed", show_nodes)
 	if c.has_signal("revive_pressed"):
 		c.connect("revive_pressed", revive)
 	if c.has_signal("profile_selected"):

@@ -362,12 +362,14 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		if not skill:
 			_on_hit(f, e, cs, dps * w * boss, true, w)
 		EventBus.majimon_attacked.emit(cid, bool(f["evo"]), CombatSim.pos_of(e), skill, roundi(w * bolts))
+		EventBus.majimon_hit.emit(cid, bool(f["evo"]), e, skill, true)
 	var ramp := float(fx.get("pierce_ramp", 0.0)) if has_elem(f, "air") and not skill else 0.0
 	for i in range(1, targets.size()):
 		var e := targets[i]
 		var w := (1.0 if skill else float(f["sec"])) * (1.0 + ramp * i)
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
 		var d := cs.hit(e, base * w * boss, false, true, crit)
+		EventBus.majimon_hit.emit(cid, bool(f["evo"]), e, skill, false)
 		if skill:
 			EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
 		else:

@@ -45,6 +45,8 @@ signal damage_dealt(pos: Vector2, amount: float, crit: bool)
 signal blitz_ended(floor_num: int)
 ## A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot.
 signal majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)
+## A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect).
+signal majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)
 ## The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects.
 signal boss_ability(id: String)
 ## A Mouse strike shot down a boss projectile (world position).

@@ -366,11 +366,14 @@ Oyun mantığı UI'ya hiç dokunmaz; UI yalnızca bu sinyalleri dinler. Listedek
 - **Select Card:** HUD'un sağ üstünde, bekleyen kart hakkı varken görünen altın çerçeveli karo; rozet bekleyen sayıyı gösterir, kısayol `K`. Card Pick ekranı yalnızca buradan açılır, oyunu durdurur; "Later" kapatır ve haklar bekler (§4.4, GDD §9.1).
 - **Realm Auto şeridi (GDD §5.4, §12):** sağ panelin altında, her sekmede aynı yerde üç anahtar: Auto-buy Upgrades (Auto-Upgrade Node'u), Auto-buy Majimon (Auto-Recruit Majimon; Auto-Evolve varsa Evolve de), Auto-pick Cards (Auto-Pick Cards Node'u). Kilitli anahtar kesikli çerçeve + kilit simgesiyle gösterilir, ipucu `ui.auto.locked` ("Unlock: {node}"). Durum `profile.automation` içinde saklanır ve Rebirth'te korunur; anahtar Node ilk alındığında açık gelir.
 - **Fusion sekmesinin altı:** Fusion Reserve kaydırıcısı (%0–50, `ui.fusion.reserve`) ve Excluded Classes çipleri (`ui.fusion.exclude`). Bu harcama kuralları artık Ayarlar'da değildir.
-- **Settings (adım 6 sonrası uygulandı):** `settings_screen.gd`, `GameSettings`. Ayarlar ekranı Ana Menü'den, Esc'den (her ekranda; `game/scenes/main.gd::_unhandled_key_input`) ve Pause katmanından açılır.
+- **Settings (adım 6 sonrası uygulandı):** `settings_screen.gd`, `GameSettings`. Ayarlar ekranı Ana Menü'den ve oyun menüsünden (Esc ya da dişli; aşağıda) açılır.
   - Tuşlar `GameSettings.ACTIONS` InputMap eylemleridir; kod `GameSettings.pressed(event, eylem)` ile okur, sabit `KEY_*` kullanılmaz. İstisnalar: Esc, Card Pick'te 1–4 ve geliştirici F5.
   - Hasar sayıları ve VFX düzeyi `world_view.gd`'de okunur. Minimal: tek mermi, iz yok, kart halkası yok. Balanced: yarım iz. x3 halesi yalnızca Full'da.
   - Sayı biçimi `NumberFormat.scientific` ile uygulanır. Görülen ara sahneler `hints_seen["cutscene.<id>"]` içinde tutulur.
   - Ses kanalları (Master / Music / SFX) yoksa oluşturulur; ses dosyaları henüz yok.
+  - **Oyun menüsü (Esc; GDD §12.1):** tek kart, iki kip (`game/scenes/ui/pause_menu.gd`, `in_run`). Run'da Realm onu Pause katmanı olarak açar (`RunManager.paused`); run dışında `game/scenes/main.gd::open_menu` katman 6'da açar (Back / Settings / Main Menu). Esc'in ne yapacağı saf bir işlevdir: `game/scenes/main.gd::esc_action` (Ayarlar açıksa kapat → menü açıksa kapat → run'da Pause aç/kapat → Ana Menü'de Ayarlar → öteki ekranlarda menü; hikâye ve run bitişinde hiçbiri). Dişli düğmesi `UiTheme.gear_button`: Node Tree üst çubuğunda (`menu_requested`), Özet / Rebirth / Ascension'da `game/scenes/main.gd::_set_screen` sağ üst köşeye ekler. Ana Menü'deki Node Tree düğmesi `nodes_pressed` sinyaliyle `show_nodes` açar.
+  - **Sekme çubuğu** (`game/scenes/ui/right_panel.gd::_build_tabs`, `_style_tabs`): `TAB_RECT` içinde üç `Button` (basınca tetiklenir), sayfalar `PAGE_TOP`'tan başlar; bekleyen alım noktası `game/scenes/ui/right_panel.gd::tab_waiting` ile `PIP_EVERY` saniyede bir hesaplanır. Alım parlaması `game/scenes/ui/right_panel.gd::_flash`. HUD Retreat düğmesi iki tıklamalıdır (`game/scenes/ui/hud.gd::_on_retreat_pressed`, `RETREAT_ARM_S`). Node Tree görünümü statik `_kept_zoom` / `_kept_pos` ile saklanır.
+  - **Node karosu durumları (GDD §12.2):** `game/scenes/ui/node_tree_screen.gd::look` beş durumdan birini verir (`maxed`, `buy`, `short`, `locked`, `hidden`); `_refresh` her durumu kendi çerçevesi, dolgusu, simge rengi, köşe balonu (`mark`), rozeti ve fiyat satırıyla çizer; seçili karo beyaz halka (`ring`) alır ve büyür. Seviye çubuğu `_draw_level_bar`; alınabilir karoların parıltısı `_process` içinde atar (`_pulse`, `PULSE_HZ`). Geliştirici: `--dev-nc=70` (NodeCoin bakiyesi).
   - Pause katmanı `RunManager.paused`'ı izler. Quit: `game/scenes/main.gd::quit_to_menu` önce kaydeder, sonra `RunManager.suspend` ile run'ı durdurur ve menüyü açar; menüde Continue çıkar.
 - **Settings kuralı:** yalnızca oyunu etkilemeyen seçenekler: Display (Window Mode, Damage Numbers, VFX, Number Format, Auto-skip Seen Cutscenes), Audio (Master, Music, SFX), Controls (tuş atama: 1/2/3 sekmeler, Space Pause, C Continuous Wave, R Revive, K Select Card; Esc sabit; "Reset to Default"). Değişiklikler kendiliğinden kaydedilir.
 - Godot sahneleri (`scenes/ui/*`) bu tuvaldeki yerleşime göre kurulur. Kullanıcı tuvalde değişiklik yaparsa geçerli referans tuvalin son halidir.
@@ -511,6 +514,27 @@ LunaMon yalnızca taban klipleri oynar.
 
 
 
+### 4.16. Vuruş ve skill efektleri (GDD §13.2, §18)
+
+**Üretim.** 18 efekt (9 sınıf × vuruş + skill) PixelLab'in VFX aracıyla (`vfx_workbench`: hazır parçalar + renk rampaları) kurulur ve hesaptaki **My effects** listesine kaydedilir; üretim hakkı harcamaz. Tarif `tools/art_vfx.json`: anahtar (`<sınıf>_hit`, `<sınıf>_skill`), My effects kimliği, dışa aktarım kimliği, oyundaki hız (`fps`), kullanılan son kare (`last`), zemine oturma (`ground`). Renk rampaları koyudan açığa verilir.
+
+```bash
+python3 art_import.py vfx-fetch   # dışa aktarımları indirir: tools/art_raw/vfx/<anahtar>.png + .json
+python3 art_import.py vfx         # game/art/vfx/<anahtar>.png (kareler tek sırada) + index.json (grupsuz process de çağırır)
+```
+
+`index.json` her efekt için `{frames, w, h, px, py, fps, ground}` tutar (pivot = efektin kendi çıpası). Sondaki boş kareler atılır.
+
+**Oyun.** `Army._attack` vurduğu her düşman için `EventBus.majimon_hit(cid, evolved, enemy, skill, primary)` yayar (düşman kaydının kendisi gider; simülasyon etkilenmez). `game/scenes/realm/world_view.gd::_on_hit_fx` bunu efekt listesine (`_fx`, en çok `FX_MAX`) çevirir:
+
+- **Vuruş** (`<sınıf>_hit`): `SHOT_LIFE` kadar bekler (mermi varır), canavar yaşadıkça onu izler (`_tick_fx`).
+- **Skill, ana hedef** (`<sınıf>_skill`): hemen, alanda sabit oynar; Fusion iki elementin efektini `FX_STAGGER` arayla oynatır. Skill'in öteki hedeflerinde vuruş efekti oynar.
+- `ground` efektler gövdenin ayağına oturur (`FX_FEET`).
+- Ölçek `Visuals.fx_scale`: vuruş `FX_HIT_SCALE`, skill `FX_SKILL_SCALE`, Evolved / Fusion ve Boss'taki vuruş için `FX_STEP` eklenir (hepsi `RENDER_SCALE` ile tam piksel verir).
+- VFX ayarı: Minimal yalnızca skill, Balanced ikincil vuruşlar hariç.
+
+Efektler kendi katmanında çizilir (`_fx_layer`: gövdelerin üstünde, ön plan şeridinin altında, `TEXTURE_FILTER_NEAREST`); oyun zamanıyla ilerler, duraklatınca durur. Kayıt `Visuals.fx_spec`, çizim `Visuals.draw_fx`. Görsel yoksa skill'in eski halkası çizilir. Geliştirici: `--dev-forms=earth:2,air:2` (o sınıflardan birim), `--dev-skill=2` (skill bekleme süresi).
+
 ## 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri)
 
 Godot formülleri simülatörün **aynısıdır**. Test vektörleri `export_json.py` §3'te doğrudan bu sim fonksiyonları çağrılarak üretilir.
@@ -629,6 +653,8 @@ Godot sütunundaki dosyalar **planlanandır**. Dosya yazılınca referans `` `ga
 | Büyü, imleç geri bildirimi (çizim) | — | `game/scenes/realm/world_view.gd::_draw_spells` `game/scenes/realm/world_view.gd::_draw_cursor` `game/scenes/realm/world_view.gd::_on_strike` | §13.1 |
 | Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | — | `tools/art_import.py::char_plan` `tools/art_import.py::enemy_plan` `tools/art_import.py::char_ref` `tools/art_import.py::chars_create` `tools/art_import.py::chars_animate` `tools/art_import.py::characters` | §13.1 |
 | Tıklayınca kapanan bildirimler | — | `game/ui/theme/ui_theme.gd::click_to_close` `game/scenes/ui/achievement_toast.gd::_dismiss` `game/scenes/ui/hud.gd::_build_notice` | §12 |
+| Vuruş ve skill efektleri (üretim, sinyal, çizim) | — | `tools/art_import.py::vfx_fetch` `tools/art_import.py::vfx` `game/scripts/combat/army.gd::_attack` `game/scenes/realm/world_view.gd::_on_hit_fx` `game/scenes/realm/world_view.gd::_tick_fx` `game/scenes/realm/world_view.gd::_draw_fx` `game/scripts/systems/visuals.gd::fx_spec` `game/scripts/systems/visuals.gd::fx_scale` `game/scripts/systems/visuals.gd::draw_fx` | §13.2 |
+| Node karosu durumları (alınabilir / coin yetmiyor / fullenmiş / kilitli / seçili) | — | `game/scenes/ui/node_tree_screen.gd::look` `game/scenes/ui/node_tree_screen.gd::_refresh` `game/scenes/ui/node_tree_screen.gd::_make_tile` `game/scenes/ui/node_tree_screen.gd::_draw_level_bar` `game/scenes/ui/node_tree_screen.gd::_legend` | §12.2 |
 | Atmosfer partikülü, yer gölgesi | — | `game/scripts/systems/atmosphere.gd::set_region` `game/scripts/systems/atmosphere.gd::tick` `game/scripts/systems/atmosphere.gd::draw` `game/scripts/systems/visuals.gd::draw_shadow` `game/scenes/realm/world_view.gd::_draw_shadows` `tools/art_import.py::fx` | §13.1 |
 | Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | — | `tools/art_import.py::unit_anims` `game/scripts/systems/unit_anim.gd::tick` `game/scripts/systems/unit_anim.gd::play` `game/scripts/systems/unit_anim.gd::enemy_pose` `game/scripts/systems/visuals.gd::unit_sheet` `game/scripts/systems/visuals.gd::draw_unit` `game/scripts/systems/visuals.gd::drop_unit_sheets` `game/scenes/realm/world_view.gd::_tick_units` `game/scenes/realm/world_view.gd::_on_enemy_fell` `game/scenes/realm/world_view.gd::_on_shot` | §13 |
 | Ana karakter animasyonu (klip seçimi, çizim) | — | `game/scripts/systems/hero_anim.gd::tick` `game/scripts/systems/hero_anim.gd::end_clip` `game/scripts/systems/visuals.gd::draw_hero` `game/scripts/systems/visuals.gd::hero_frame` `game/scenes/realm/world_view.gd::pace_target` `game/scenes/realm/world_view.gd::_on_hero_hp` `tools/art_import.py::hero_anims` | §13 |
@@ -679,6 +705,9 @@ Godot sütunundaki dosyalar **planlanandır**. Dosya yazılınca referans `` `ga
 | Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | — | `game/autoload/profile.gd::save_template` `game/autoload/profile.gd::apply_template` `game/scenes/ui/node_tree_screen.gd::_build_templates` | §6.1 |
 | FTUE ipuçları (`ui.hint.*`, profil başına bir kez) | — | `game/autoload/profile.gd::hint_once` `game/scenes/ui/hint_bubble.gd::show_once` `game/scenes/ui/hud.gd::_ftue` | §12.4 |
 | Ayarlar ekranı, tuş atama, ayarların uygulanması | — | `game/scenes/ui/settings_screen.gd::_build` `game/scenes/ui/settings_screen.gd::_input` `game/scripts/systems/game_settings.gd::apply_all` `game/scripts/systems/game_settings.gd::rebind` `game/scripts/systems/game_settings.gd::pressed` `game/scenes/main.gd::open_settings` | §12.3 |
+| Oyun menüsü (Esc), dişli düğmesi, Ana Menü'den Node Tree | — | `game/scenes/main.gd::esc_action` `game/scenes/main.gd::open_menu` `game/scenes/main.gd::close_menu` `game/scenes/main.gd::_set_screen` `game/ui/theme/ui_theme.gd::gear_button` `game/scenes/ui/pause_menu.gd::_ready` `game/scenes/ui/node_tree_screen.gd::_build_top_bar` `game/scenes/ui/main_menu.gd::_ready` | §12 |
+| Sağ panel sekme çubuğu, bekleyen alım noktası, alım parlaması | — | `game/scenes/ui/right_panel.gd::_build_tabs` `game/scenes/ui/right_panel.gd::_style_tabs` `game/scenes/ui/right_panel.gd::tab_waiting` `game/scenes/ui/right_panel.gd::_flash` | §12.2 |
+| HUD Retreat (iki tıklama) | — | `game/scenes/ui/hud.gd::_on_retreat_pressed` | §12 |
 | Pause katmanı ve menüye dönüş | — | `game/scenes/ui/pause_menu.gd::_ready` `game/scenes/realm/realm.gd::_process` `game/scenes/main.gd::quit_to_menu` `game/autoload/run_manager.gd::suspend` | §12.3, §14.3 |
 | Ana Menü: Continue, profil seçici, kahraman adı | — | `game/scenes/ui/main_menu.gd::_build_slots` `game/scenes/main.gd::revive` `game/scenes/main.gd::_select_profile` | §12.1, §14.3 |
 | Tam oyun simülasyonu | `tools/sim.py::simulate` `tools/sim.py::summarize` | — | §16 |

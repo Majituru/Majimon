@@ -3,6 +3,8 @@ extends Control
 
 ## Player chose Revive.
 signal revive_pressed
+## The gear button was pressed (the game menu: Settings, Main Menu).
+signal menu_requested
 ## Player opened the Rebirth screen (offer or Rebirth Tree; Act 2).
 signal rebirth_pressed
 ## Player opened the Eternal Ascension screen (Endless).
@@ -20,18 +22,33 @@ const BRANCH := {
 	"attack": [Color("#FF9F43"), "cursor"], "utility": [Color("#7EE0C3"), "chevrons"], "chance": [Color("#4FC3F7"), "star"],
 	"stamina": [Color("#B9F27C"), "bolt"],
 }
-## Tile border colours by state (legend).
-const OWNED := Color("#F2C94C")
-const AFFORDABLE := Color("#4FC3F7")
+## Tile looks (GDD 12.1, legend): every state has its own border, fill and marker. Can buy: bright border
+## (MutateCoin Nodes violet), pulsing glow, arrow bubble, price in the same colour. Not enough coin: grey border,
+## dimmed icon, red price. Maxed: gold tile, dark icon, check bubble, MAX badge. Locked: dim tile with a lock.
+## Selected: a white ring around the tile, whatever its state. Owned levels show as a gold bar inside the tile.
+const BUY := Color("#4FC3F7")
+const SHORT := Color("#FF8A8A")
+const MAXED := Color("#F2C94C")
 const LOCKED := Color(1, 1, 1, 0.28)
+const SELECTED := Color.WHITE
+const LEVEL := Color("#F2C94C")
+const TILE_FILL := Color("#26365A")
+const TILE_FILL_SHORT := Color("#202B49")
+const MAXED_INK := Color("#2B2200")
+## Pulses per second of the glow on the tiles that can be bought, and the most level-bar segments drawn one by one.
+const PULSE_HZ := 0.7
+const BAR_SEGMENTS_MAX := 8
 
 var _zoom := 0.8
+static var _kept_zoom := 0.0          # zoom of the last visit (0 = none yet)
+static var _kept_pos := Vector2.ZERO  # pan of the last visit
 var _drag := false
 var _drag_moved := 0.0
 var _selected := "awakening"
 var _view: Control
 var _world: Control
-var _tiles: Dictionary = {}         # id -> {button, icon, badge, name, req}
+var _tiles: Dictionary = {}         # id -> {button, icon, badge, name, req, ring, bar, mark, mark_icon, price, price_icon, price_text, center}
+var _pulse: Array[Dictionary] = []  # tiles that can be bought now: {box (their style), mark (their bubble)}
 var _nc: Label
 var _mc: Label
 var _confirm: ConfirmationDialog
@@ -87,12 +104,21 @@ func _ready() -> void:
 	add_child(_confirm)
 	EventBus.nodes_changed.connect(_refresh)
 	_world.position = VIEW_RECT.size * 0.5
+	if _kept_zoom > 0.0:   # the view of the last visit (pan and zoom) is kept for the session
+		_zoom = _kept_zoom
+		_world.position = _kept_pos
 	_world.scale = Vector2(_zoom, _zoom)
 	_selected = _first_affordable()
 	_refresh()
 
 
-## Title, coin pills, Respec and Revive.
+## Remembers the view (pan and zoom) for the next visit.
+func _exit_tree() -> void:
+	_kept_zoom = _zoom
+	_kept_pos = _world.position
+
+
+## Title, coin pills, Respec, Revive and the gear button of the game menu.
 func _build_top_bar() -> void:
 	var bar := HBoxContainer.new()
 	bar.position = Vector2(28, 18)
@@ -137,6 +163,9 @@ func _build_top_bar() -> void:
 	UiTheme.make_gold(revive)
 	revive.pressed.connect(func() -> void: revive_pressed.emit())
 	bar.add_child(revive)
+	var gear := UiTheme.gear_button(46.0)
+	gear.pressed.connect(func() -> void: menu_requested.emit())
+	bar.add_child(gear)
 
 
 ## Inset pill with a coin icon; returns its value label.
@@ -166,18 +195,41 @@ func _make_tile(n: Dictionary) -> void:
 	var b := Button.new()
 	b.size = Vector2(TILE, TILE)
 	b.position = center - b.size * 0.5
+	b.pivot_offset = b.size * 0.5
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(func() -> void: _on_tile(id))
 	b.gui_input.connect(func(ev: InputEvent) -> void: _on_tile_input(id, ev))
 	_world.add_child(b)
+	var ring := Panel.new()   # selection ring, just outside the tile
+	ring.position = Vector2(-7, -7)
+	ring.size = Vector2(TILE + 14, TILE + 14)
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.add_theme_stylebox_override("panel", UiTheme.box(Color(0, 0, 0, 0), 24, SELECTED, 3))
+	ring.visible = false
+	b.add_child(ring)
 	var br: Array = BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])
 	var ic := UiIcon.make(str(br[1]), br[0], 32)
 	ic.position = (b.size - ic.size) * 0.5
 	b.add_child(ic)
+	var bar := Control.new()   # owned levels
+	bar.position = Vector2(9, TILE - 13)
+	bar.size = Vector2(TILE - 18, 5)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.draw.connect(func() -> void: _draw_level_bar(bar, id))
+	b.add_child(bar)
 	var badge := UiTheme.pill("", UiTheme.TEXT, 12, false)
 	badge.position = Vector2(TILE - 30, -12)
 	b.add_child(badge)
+	var mark := Panel.new()   # corner bubble: an arrow when it can be bought, a check when maxed
+	mark.size = Vector2(24, 24)
+	mark.position = Vector2(-10, -10)
+	mark.pivot_offset = mark.size * 0.5
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mark_icon := UiIcon.make("chevrons", UiTheme.BG_DEEP, 14)
+	mark_icon.position = Vector2(5, 5)
+	mark.add_child(mark_icon)
+	b.add_child(mark)
 	var name := UiTheme.label(tr("node.%s.name" % id), 14, UiTheme.TEXT, "button")
 	name.position = Vector2(TILE * 0.5 - 80, TILE + 6)
 	name.size = Vector2(160, 20)
@@ -188,16 +240,51 @@ func _make_tile(n: Dictionary) -> void:
 	req.size = Vector2(180, 18)
 	req.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(req)
-	_tiles[id] = {"button": b, "icon": ic, "badge": badge, "name": name, "req": req, "center": center}
+	var price := HBoxContainer.new()   # price of the next level, under the name
+	price.position = Vector2(TILE * 0.5 - 70, TILE + 25)
+	price.size = Vector2(140, 16)
+	price.alignment = BoxContainer.ALIGNMENT_CENTER
+	price.add_theme_constant_override("separation", 4)
+	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var price_icon := UiIcon.make("mutatecoin" if n["currency"] == "mc" else "nodecoin", BUY, 12)
+	price_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	price.add_child(price_icon)
+	var price_text := UiTheme.label("", 13, BUY, "button")
+	price.add_child(price_text)
+	b.add_child(price)
+	_tiles[id] = {"button": b, "icon": ic, "badge": badge, "name": name, "req": req, "center": center, "ring": ring, "bar": bar,
+		"mark": mark, "mark_icon": mark_icon, "price": price, "price_icon": price_icon, "price_text": price_text}
 
 
-## Tile state: "owned", "affordable", "open", "locked" or "hidden".
-func _state(id: String) -> String:
+## Level bar of a tile: one gold segment per owned level (a plain share bar for long Nodes); drawn only while the
+## Node is owned and not maxed.
+func _draw_level_bar(bar: Control, id: String) -> void:
+	var mx := int(GameData.node_by_id[id]["max_lv"])
+	var lv := Profile.node_level(id)
+	if lv <= 0 or lv >= mx:
+		return
+	var w := bar.size.x
+	var h := bar.size.y
+	if mx > BAR_SEGMENTS_MAX:
+		bar.draw_rect(Rect2(0, 0, w, h), Color(0, 0, 0, 0.45))
+		bar.draw_rect(Rect2(0, 0, w * float(lv) / mx, h), LEVEL)
+		return
+	var gap := 2.0
+	var sw := (w - gap * (mx - 1)) / mx
+	for i in mx:
+		bar.draw_rect(Rect2(i * (sw + gap), 0, sw, h), LEVEL if i < lv else Color(0, 0, 0, 0.45))
+
+
+## What a tile looks like: "maxed", "buy" (the next level can be bought now), "short" (open, not enough coin),
+## "locked" (its parent is not owned, or it is sealed) or "hidden" (further out).
+func look(id: String) -> String:
 	var n: Dictionary = GameData.node_by_id[id]
-	if Profile.node_level(id) > 0:
-		return "owned"
+	if Profile.node_level(id) >= int(n["max_lv"]):
+		return "maxed"
 	if Profile.node_parent_ok(id):
-		return "affordable" if Profile.can_buy_node(id) else "open"
+		if _sealed(id):
+			return "locked"
+		return "buy" if Profile.can_buy_node(id) else "short"
 	if n["parent"] != null and Profile.node_parent_ok(str(n["parent"])):
 		return "locked"
 	return "hidden"
@@ -210,68 +297,104 @@ func _sealed(id: String) -> bool:
 
 ## Restyles every tile and the detail panel.
 func _refresh() -> void:
+	_pulse.clear()
 	for id: String in _tiles:
 		var t: Dictionary = _tiles[id]
 		var n: Dictionary = GameData.node_by_id[id]
-		var st := _state(id)
+		var lk := look(id)
 		var b: Button = t["button"]
-		b.visible = st != "hidden"
+		b.visible = lk != "hidden"
 		var mc: bool = n["currency"] == "mc"
 		var lv := Profile.node_level(id)
-		var border := Color(1, 1, 1, 0.12)
-		var fill := Color("#26365A")
+		var mx := int(n["max_lv"])
+		var accent := UiTheme.MUTATECOIN if mc else BUY
+		var branch_col: Color = BRANCH.get(str(n["branch"]), [Color.WHITE])[0]
+		var border := Color(1, 1, 1, 0.2)
+		var fill := TILE_FILL_SHORT
+		var icon_col := Color(branch_col.lerp(Color("#8892AA"), 0.55), 0.7)
 		var bw := 2
-		match st:
-			"owned":
-				border = OWNED
+		match lk:
+			"maxed":
+				fill = MAXED.darkened(0.06)
+				border = MAXED.lightened(0.45)
+				icon_col = MAXED_INK
+			"buy":
+				fill = TILE_FILL.lerp(accent, 0.16)
+				border = accent
+				icon_col = branch_col
 				bw = 3
-				if id == "awakening":
-					fill = UiTheme.TILE_ACTIVE
-			"affordable":
-				border = UiTheme.MUTATECOIN if mc else AFFORDABLE
-				bw = 3
-			"open":
-				border = Color(UiTheme.MUTATECOIN, 0.6) if mc else Color(1, 1, 1, 0.16)
+			"short":
+				if lv > 0:
+					border = Color(LEVEL, 0.5)
 			"locked":
 				fill = Color("#1A2440", 0.6)
 				border = LOCKED
+				icon_col = UiTheme.TEXT_DIM
+				bw = 1
 		var sb := UiTheme.box(fill, 18, border, bw)
-		if id == _selected:
-			sb.shadow_color = Color(border, 0.45)
-			sb.shadow_size = 12
-		elif st == "affordable":
-			sb.shadow_color = Color(border, 0.25)
+		if lk == "buy":
+			sb.shadow_color = Color(accent, 0.5)
 			sb.shadow_size = 8
+			_pulse.append({"box": sb, "mark": t["mark"]})
 		for k: String in ["normal", "pressed", "disabled", "focus"]:
 			b.add_theme_stylebox_override(k, sb)
 		var hv := sb.duplicate() as StyleBoxFlat
 		hv.bg_color = fill.lightened(0.12)
 		b.add_theme_stylebox_override("hover", hv)
+		var selected := id == _selected
+		(t["ring"] as Control).visible = selected
+		b.scale = Vector2.ONE * (1.08 if selected else 1.0)
+		b.z_index = 1 if selected else 0
 		var ic: UiIcon = t["icon"]
-		var locked := st == "locked" or _sealed(id)
-		ic.kind = "lock" if locked else str(BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])[1])
-		ic.color = UiTheme.TEXT_DIM if locked else BRANCH.get(str(n["branch"]), [Color.WHITE])[0]
+		ic.kind = "lock" if lk == "locked" else str(BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])[1])
+		ic.color = icon_col
 		ic.queue_redraw()
+		(t["bar"] as Control).queue_redraw()
+		var mark: Panel = t["mark"]
+		mark.visible = lk == "buy" or lk == "maxed"
+		mark.scale = Vector2.ONE
+		if mark.visible:
+			var mcol := MAXED.lightened(0.45) if lk == "maxed" else accent
+			mark.add_theme_stylebox_override("panel", UiTheme.box(mcol, 12, UiTheme.BG_DEEP, 2))
+			var mi: UiIcon = t["mark_icon"]
+			mi.kind = "check" if lk == "maxed" else "chevrons"
+			mi.queue_redraw()
 		var badge: PanelContainer = t["badge"]
-		badge.visible = not locked
-		(badge.get_node("Text") as Label).text = "%d/%d" % [lv, int(n["max_lv"])]
-		var bcol := OWNED if lv > 0 else (UiTheme.MUTATECOIN if mc else UiTheme.TEXT_DIM)
-		badge.add_theme_stylebox_override("panel", _badge_box(bcol))
-		(badge.get_node("Text") as Label).add_theme_color_override("font_color", bcol.lightened(0.2))
+		var btext: Label = badge.get_node("Text")
+		badge.visible = lk != "locked"
+		if lk == "maxed":
+			btext.text = tr("ui.nodes.max")
+			badge.add_theme_stylebox_override("panel", _badge_box(MAXED.lightened(0.45), MAXED_INK))
+			btext.add_theme_color_override("font_color", MAXED.lightened(0.45))
+		else:
+			btext.text = "%d/%d" % [lv, mx]
+			var bcol := LEVEL if lv > 0 else (accent if lk == "buy" else UiTheme.TEXT_DIM)
+			badge.add_theme_stylebox_override("panel", _badge_box(bcol))
+			btext.add_theme_color_override("font_color", bcol.lightened(0.2))
 		var name: Label = t["name"]
 		name.text = tr("ui.nodes.sealed") if _sealed(id) else tr("node.%s.name" % id)
-		name.add_theme_color_override("font_color", UiTheme.TEXT_DIM if locked else UiTheme.TEXT)
+		name.add_theme_color_override("font_color", UiTheme.TEXT_DIM if lk == "locked" else (MAXED.lightened(0.3) if lk == "maxed" else UiTheme.TEXT))
 		var req: Label = t["req"]
-		req.visible = st == "locked"
-		if st == "locked":
+		req.visible = lk == "locked" and not Profile.node_parent_ok(id)
+		if req.visible:
 			req.text = tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+		var price: Control = t["price"]
+		price.visible = lk == "buy" or lk == "short"
+		if price.visible:
+			var pcol := accent if lk == "buy" else SHORT
+			var pi: UiIcon = t["price_icon"]
+			pi.color = pcol
+			pi.queue_redraw()
+			var pt: Label = t["price_text"]
+			pt.text = NumberFormat.fmt(Profile.node_next_cost(id))
+			pt.add_theme_color_override("font_color", pcol)
 	_world.queue_redraw()
 	_update_detail()
 
 
 ## Badge style: dark pill with a coloured border.
-func _badge_box(col: Color) -> StyleBoxFlat:
-	var sb := UiTheme.box(Color("#121A31"), 999, col, 2)
+func _badge_box(col: Color, fill := Color("#121A31")) -> StyleBoxFlat:
+	var sb := UiTheme.box(fill, 999, col, 2)
 	sb.content_margin_left = 7
 	sb.content_margin_right = 7
 	sb.content_margin_top = 1
@@ -285,14 +408,14 @@ func _draw_links() -> void:
 		if n["parent"] == null:
 			continue
 		var id := str(n["id"])
-		var st := _state(id)
-		if st == "hidden":
+		var lk := look(id)
+		if lk == "hidden":
 			continue
 		var a: Vector2 = _tiles[str(n["parent"])]["center"]
 		var b: Vector2 = _tiles[id]["center"]
-		if st == "locked":
+		if lk == "locked":
 			_world.draw_dashed_line(a, b, Color(1, 1, 1, 0.18), 3.0, 8.0)
-		elif st == "owned":
+		elif Profile.node_level(id) > 0:
 			_world.draw_line(a, b, Color(BRANCH.get(str(n["branch"]), [Color.WHITE])[0], 0.85), 4.0, true)
 		else:
 			_world.draw_line(a, b, Color(1, 1, 1, 0.22), 3.0, true)
@@ -357,10 +480,12 @@ func _build_detail() -> void:
 	legend.add_theme_constant_override("h_separation", 30)
 	legend.add_theme_constant_override("v_separation", 8)
 	v.add_child(legend)
-	_legend(legend, "ui.nodes.legend_owned", OWNED, false)
-	_legend(legend, "ui.nodes.legend_affordable", AFFORDABLE, false)
-	_legend(legend, "ui.currency.mutatecoin", UiTheme.MUTATECOIN, false)
-	_legend(legend, "ui.nodes.legend_locked", LOCKED, true)
+	_legend(legend, "ui.nodes.legend_buy", TILE_FILL.lerp(BUY, 0.16), BUY, 2)
+	_legend(legend, "ui.nodes.legend_short", TILE_FILL_SHORT, Color(1, 1, 1, 0.3), 2)
+	_legend(legend, "ui.nodes.legend_maxed", MAXED.darkened(0.06), MAXED.lightened(0.45), 2)
+	_legend(legend, "ui.nodes.legend_locked", Color("#1A2440", 0.6), LOCKED, 1)
+	_legend(legend, "ui.nodes.legend_selected", Color(0, 0, 0, 0), SELECTED, 2)
+	_legend(legend, "ui.currency.mutatecoin", TILE_FILL.lerp(UiTheme.MUTATECOIN, 0.16), UiTheme.MUTATECOIN, 2)
 	_d = {"tile": tile, "icon": ic, "branch": branch, "name": name, "lvl": lvl, "desc": desc, "next": next, "then": then, "buy": buy}
 
 
@@ -447,14 +572,14 @@ func _cost_row(parent: Node) -> Dictionary:
 
 
 ## One legend entry: outlined square swatch and label.
-func _legend(parent: Node, key: String, col: Color, dashed: bool) -> void:
+func _legend(parent: Node, key: String, fill: Color, border: Color, width: int) -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
 	parent.add_child(h)
 	var sw := Panel.new()
 	sw.custom_minimum_size = Vector2(16, 16)
 	sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sw.add_theme_stylebox_override("panel", UiTheme.box(Color(0, 0, 0, 0), 4, col, 1 if dashed else 2))
+	sw.add_theme_stylebox_override("panel", UiTheme.box(fill, 5, border, width))
 	h.add_child(sw)
 	h.add_child(UiTheme.label(tr(key), 14, UiTheme.TEXT_DIM))
 
@@ -499,7 +624,7 @@ func _update_detail() -> void:
 	var can := Profile.can_buy_node(id)
 	(next["a"] as Label).text = tr("ui.nodes.next").format({"level": lv + 1})
 	(next["b"] as Label).text = tr("ui.nodes.cost").format({"cost": "%s %s" % [NumberFormat.fmt(cost), cur]})
-	(next["b"] as Label).add_theme_color_override("font_color", AFFORDABLE if can else UiTheme.TEXT_DIM)
+	(next["b"] as Label).add_theme_color_override("font_color", (UiTheme.MUTATECOIN if mc else BUY) if can else SHORT)
 	var costs: Array = n["costs"]
 	if lv + 1 < mx and lv + 1 < costs.size():
 		(then["panel"] as Control).visible = true
@@ -563,7 +688,11 @@ func _input(event: InputEvent) -> void:
 		_drag_moved += mm.relative.length()
 
 
-## Refreshes the coin pills.
+## Refreshes the coin pills and pulses the glow of the tiles that can be bought.
 func _process(_delta: float) -> void:
+	var k := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * PULSE_HZ)
+	for p in _pulse:
+		(p["box"] as StyleBoxFlat).shadow_size = roundi(5.0 + 9.0 * k)
+		(p["mark"] as Control).scale = Vector2.ONE * (1.0 + 0.14 * k)
 	_nc.text = "%s %s" % [NumberFormat.fmt(Profile.nodecoin), tr("ui.currency.nodecoin")]
 	_mc.text = "%d %s" % [Profile.mutatecoin, tr("ui.currency.mutatecoin")]

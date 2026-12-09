@@ -1,0 +1,23 @@
+{
+  "_doc": "Vurus ve skill efektleri (GDD 13.1): PixelLab VFX araci (My effects). key = <sinif>_<hit|skill>; effect = My effects kimligi; image = disa aktarim kimligi (indirme); fps = oyundaki hiz; last = kullanilan son kare (0 = hepsi); ground = efekt hedefin ayagina oturur.",
+  "effects": [
+    {"key": "naji_hit", "name": "Majimon Hit - Kinetic", "effect": "140633ac-c90d-43c7-a8cc-1ff4ed390b2c", "image": "4b68e589-2637-44a2-8dae-f419cde3fcb2", "slug": "majimon-hit-kinetic", "fps": 18, "last": 0, "ground": false},
+    {"key": "naji_skill", "name": "Majimon Skill - Kinetic Shockwave", "effect": "963de760-2068-413d-8550-8f137827b9f5", "image": "1c9b3f00-68c5-4585-aa89-854fc0e74a2f", "slug": "majimon-skill-kinetic-shockwave", "fps": 14, "last": 0, "ground": true},
+    {"key": "fire_hit", "name": "Majimon Hit - Ember", "effect": "b81952cc-d882-4090-9203-2b1603c1db71", "image": "103ab453-65e7-457e-b270-751d4818bead", "slug": "majimon-hit-ember", "fps": 20, "last": 10, "ground": false},
+    {"key": "fire_skill", "name": "Majimon Skill - Magma Eruption", "effect": "9d681eb1-96fc-47d5-814d-24a8f7e9decc", "image": "052ee872-bdea-44a3-b66b-02048f4e9265", "slug": "majimon-skill-magma-eruption", "fps": 13, "last": 0, "ground": true},
+    {"key": "water_hit", "name": "Majimon Hit - Aqua", "effect": "5e0ce3b9-820a-4e5b-a390-9ac7e87746b1", "image": "6cad914a-e1f9-4e4d-8c0e-c13938ba0ca3", "slug": "majimon-hit-aqua", "fps": 18, "last": 0, "ground": true},
+    {"key": "water_skill", "name": "Majimon Skill - Tidal Bomb", "effect": "288cfe6c-0d0d-4a68-8637-3c496520cc44", "image": "d662e8b8-cc16-4161-87c6-df9b98d059a9", "slug": "majimon-skill-tidal-bomb", "fps": 13, "last": 0, "ground": true},
+    {"key": "earth_hit", "name": "Majimon Hit - Venom Stone", "effect": "5aaee90d-22d8-45b4-a78b-cf7cc78cb47d", "image": "e4cfcea9-de5d-457e-aa1e-90606639c8a2", "slug": "majimon-hit-venom-stone", "fps": 20, "last": 0, "ground": false},
+    {"key": "earth_skill", "name": "Majimon Skill - Tectonic Rupture", "effect": "f25053e3-b853-484c-aa87-776bd2979587", "image": "8625ad00-4cfc-448d-a249-af130287f628", "slug": "majimon-skill-tectonic-rupture", "fps": 16, "last": 0, "ground": true},
+    {"key": "air_hit", "name": "Majimon Hit - Gale Blade", "effect": "460ee34d-0f47-4262-9b40-6f1e3c41dcc6", "image": "1f6fc893-05bc-4d3b-aaf3-23d1ad9d336f", "slug": "majimon-hit-gale-blade", "fps": 18, "last": 0, "ground": false},
+    {"key": "air_skill", "name": "Majimon Skill - Tempest Vortex", "effect": "734baf8b-4c7c-4621-9f39-223c37c4506a", "image": "b7a04249-8d06-46bc-943e-14552e6c666b", "slug": "majimon-skill-tempest-vortex", "fps": 15, "last": 0, "ground": false},
+    {"key": "light_hit", "name": "Majimon Hit - Radiant", "effect": "8473e60c-61fc-49d0-98b2-7c3a8cb622ea", "image": "6f1aefc5-cccb-4b3a-9b68-d909c3b35d70", "slug": "majimon-hit-radiant", "fps": 18, "last": 0, "ground": false},
+    {"key": "light_skill", "name": "Majimon Skill - Solar Pillar", "effect": "ade3bb19-59b0-4e0c-9ffe-9488fd760091", "image": "d7c5e723-0d57-4a84-ab4d-cf4245fe938e", "slug": "majimon-skill-solar-pillar", "fps": 14, "last": 0, "ground": true},
+    {"key": "void_hit", "name": "Majimon Hit - Null Orb", "effect": "7f63dabd-4bb1-4cb5-b15c-dccdf4419742", "image": "bf55e96c-3f5d-4b1e-ba64-8a67f703fc9f", "slug": "majimon-hit-null-orb", "fps": 18, "last": 0, "ground": false},
+    {"key": "void_skill", "name": "Majimon Skill - Singularity", "effect": "011b4e34-9ebe-4826-94fc-94bb81b628b0", "image": "b5ee2884-230b-4231-be15-58954d57f11b", "slug": "majimon-skill-singularity", "fps": 13, "last": 0, "ground": false},
+    {"key": "life_hit", "name": "Majimon Hit - Thorn Dart", "effect": "d5005c58-8f3d-417d-aaed-6d27aa932279", "image": "8abb4175-78e4-428a-9880-c1052def2ff0", "slug": "majimon-hit-thorn-dart", "fps": 18, "last": 0, "ground": false},
+    {"key": "life_skill", "name": "Majimon Skill - Overgrowth", "effect": "af71b3c5-b753-4717-94c9-53c5acdc8bdc", "image": "44855fb1-017a-496d-a00a-dac5a52669c8", "slug": "majimon-skill-overgrowth", "fps": 15, "last": 0, "ground": true},
+    {"key": "death_hit", "name": "Majimon Hit - Soul Scythe", "effect": "dcf77b50-73f0-4a90-a93f-c489d0c033a3", "image": "de48f844-ca32-4474-9ff7-86faff71b9bb", "slug": "majimon-hit-soul-scythe", "fps": 18, "last": 0, "ground": false},
+    {"key": "death_skill", "name": "Majimon Skill - Reaper's Harvest", "effect": "115f8e25-fc9f-43c3-bc9f-df72056e3f70", "image": "4abbfec7-0438-42c4-9638-ddfb1f348579", "slug": "majimon-skill-reaper-s-harvest", "fps": 16, "last": 14, "ground": false}
+  ]
+}

@@ -123,6 +123,11 @@ func _draw() -> void:
 		"person":
 			draw_arc(c + Vector2(0, -r * 0.35), r * 0.32, 0, TAU, 16, color, w, true)
 			draw_arc(c + Vector2(0, r * 0.75), r * 0.65, PI * 1.15, PI * 1.85, 16, color, w, true)
+		"gear":
+			for i in 8:
+				var d := Vector2.from_angle(TAU * float(i) / 8.0)
+				draw_line(c + d * r * 0.5, c + d * r * 0.95, color, w * 1.7)
+			draw_arc(c, r * 0.5, 0.0, TAU, 28, color, w * 1.5, true)
 		"sliders":
 			for k in 2:
 				var y := (k - 0.5) * r * 0.8

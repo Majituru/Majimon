@@ -1,4 +1,4 @@
-## Right purchase panel (UI reference): diamond tabs, Upgrade rows (Mouse, Vitality, Majimon Power, Passives),
+## Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (Mouse, Vitality, Majimon Power, Passives),
 ## the MajiMon tab (units and Evolve), the Fusion tab (Act 2) and the Realm Auto strip.
 extends Panel
 
@@ -9,8 +9,14 @@ const LINES := [
 	["mouse_attack", "cursor", Color("#F7C33C"), Color("#3B2A06"), "ui.buy.detail_dmg", "M"],
 	["hero_vitality", "heart", Color("#FF5C6C"), Color("#FFFFFF"), "ui.buy.detail_hp", "V"],
 ]
-## Tabs: label key, icon. Tab 3 (Fusion) shows "???" and a lock until Elemental Fusion (Root) is bought.
-const TABS := [["ui.tab.upgrade", "chevrons"], ["ui.tab.majimon", "person"], ["ui.tab.fusion", "fusion"]]
+## Tabs: label key, icon, key action. Tab 3 (Fusion) shows "???" and a lock until Elemental Fusion (Root) is bought.
+const TABS := [["ui.tab.upgrade", "chevrons", "tab_upgrade"], ["ui.tab.majimon", "person", "tab_majimon"],
+	["ui.tab.fusion", "fusion", "tab_fusion"]]
+## The tab bar and the top of the pages under it (panel px).
+const TAB_RECT := Rect2(18, 16, 344, 58)
+const PAGE_TOP := 88.0
+## Seconds between two checks of the tab pips.
+const PIP_EVERY := 0.25
 ## Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it.
 const AUTO := [
 	["upgrades", "ui.auto.buy", "ui.auto.upgrades", "ui.auto.upgrades_tip", "auto_upgrade"],
@@ -26,7 +32,8 @@ var _shown_tab := -1
 var _mode := 1
 var _shown_mode := 0
 var _mode_buttons: Array[Button] = []
-var _tab_nodes: Array[Dictionary] = []   # per tab: {dia: Panel, icon: UiIcon, label: Label}
+var _tab_nodes: Array[Dictionary] = []   # per tab: {button, icon, label, pip}
+var _pip_t := 0.0
 var _rows: Dictionary = {}               # upgrade line -> {detail, buy, fn, key}
 var _row_sig := ""
 var _upgrade_box: VBoxContainer
@@ -50,8 +57,8 @@ func _ready() -> void:
 	_build_upgrade_page()
 	_build_majimon_page()
 	_fusion_page = load("res://scenes/ui/fusion_page.gd").new()
-	_fusion_page.position = Vector2(18, 128)
-	_fusion_page.size = Vector2(size.x - 36, size.y - 128 - 84)
+	_fusion_page.position = Vector2(18, PAGE_TOP)
+	_fusion_page.size = Vector2(size.x - 36, size.y - PAGE_TOP - 84)
 	_fusion_page.visible = false
 	add_child(_fusion_page)
 	_build_auto_strip()
@@ -74,35 +81,52 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_tab = 2
 
 
-## Diamond tabs with labels under them; each is a flat button over the diamond.
+## The tab bar: three wide segments (icon and name) in one inset strip. A tab switches on the press itself, glows on
+## hover and shows a gold pip when something waits on it; a locked tab shows a lock and "???". The key of a tab is
+## named in its tooltip, not on the tab.
 func _build_tabs() -> void:
-	var cw := (size.x - 36.0) / TABS.size()
+	var strip := PanelContainer.new()
+	strip.position = TAB_RECT.position
+	strip.size = TAB_RECT.size
+	var sb := UiTheme.box(UiTheme.INSET, 18)
+	sb.set_content_margin_all(5)
+	strip.add_theme_stylebox_override("panel", sb)
+	add_child(strip)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 5)
+	strip.add_child(h)
 	for i in TABS.size():
 		var spec: Array = TABS[i]
-		var cx := 18.0 + cw * (i + 0.5)
-		var dia := Panel.new()
-		dia.size = Vector2(46, 46)
-		dia.pivot_offset = dia.size * 0.5
-		dia.position = Vector2(cx, 52) - dia.size * 0.5
-		dia.rotation_degrees = 45.0
-		dia.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(dia)
-		var ic := UiIcon.make(str(spec[1]), UiTheme.TEXT_DIM, 22)
-		ic.position = Vector2(cx - 11, 41)
-		add_child(ic)
-		var l := UiTheme.label("%s  %d" % [tr(str(spec[0])), i + 1], 15, UiTheme.TEXT_DIM, "button")
-		l.position = Vector2(cx - cw * 0.5, 92)
-		l.size = Vector2(cw, 22)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		add_child(l)
-		var hit := Button.new()
-		hit.flat = true
-		hit.focus_mode = Control.FOCUS_NONE
-		hit.position = Vector2(cx - cw * 0.5, 20)
-		hit.size = Vector2(cw, 96)
-		hit.pressed.connect(func() -> void: _select_tab(i))
-		add_child(hit)
-		_tab_nodes.append({"dia": dia, "icon": ic, "label": l, "hit": hit})
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(0, TAB_RECT.size.y - 10.0)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS   # a tab answers the press, not the release
+		b.pressed.connect(func() -> void: _select_tab(i))
+		h.add_child(b)
+		var row := HBoxContainer.new()
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 7)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(row)
+		var ic := UiIcon.make(str(spec[1]), UiTheme.TEXT_DIM, 18)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(ic)
+		var l := UiTheme.label(tr(str(spec[0])), 16, UiTheme.TEXT_DIM, "button")
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(l)
+		var pip := Panel.new()
+		pip.size = Vector2(10, 10)
+		pip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		pip.position = Vector2(-16, 6)
+		pip.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.BUTTON_GOLD, 5, UiTheme.INSET, 2))
+		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pip.visible = false
+		b.add_child(pip)
+		_tab_nodes.append({"button": b, "icon": ic, "label": l, "pip": pip})
 
 
 ## Switches tab when it is open.
@@ -135,37 +159,70 @@ func _style_tabs() -> void:
 		var t: Dictionary = _tab_nodes[i]
 		var active := i == _tab
 		var open := _tab_open(i)
-		var d := 46.0 if active else 40.0
-		var dia: Panel = t["dia"]
-		dia.size = Vector2(d, d)
-		dia.pivot_offset = dia.size * 0.5
-		var cx: float = (t["label"] as Label).position.x + (t["label"] as Label).size.x * 0.5
-		dia.position = Vector2(cx, 52) - dia.size * 0.5
-		var sb: StyleBoxFlat
+		var b: Button = t["button"]
+		var fill := UiTheme.box(UiTheme.TILE_ACTIVE, 14, UiTheme.GOLD, 0) if active else UiTheme.box(Color(1, 1, 1, 0.0), 14)
 		if active:
-			sb = UiTheme.box(UiTheme.TILE_ACTIVE, 12, UiTheme.GOLD, 3)
-		elif open:
-			sb = UiTheme.box(UiTheme.TILE, 12, Color(1, 1, 1, 0.12), 1)
-		else:
-			sb = UiTheme.box(Color(UiTheme.TILE_DARK, 0.5), 12, Color(1, 1, 1, 0.12), 1)
-		dia.add_theme_stylebox_override("panel", sb)
-		(t["icon"] as UiIcon).color = UiTheme.TEXT if active else UiTheme.TEXT_DIM
-		if i == 2:   # Fusion: "???" and a lock until it opens (GDD 12.2)
-			(t["icon"] as UiIcon).kind = "fusion" if open else "lock"
-			(t["label"] as Label).text = "%s  %d" % [tr("ui.tab.fusion" if open else "ui.tab.locked"), i + 1]
-		(t["icon"] as UiIcon).queue_redraw()
-		(t["label"] as Label).add_theme_color_override("font_color", UiTheme.TEXT if active else UiTheme.TEXT_DIM)
-		(t["hit"] as Button).mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_ARROW
+			fill.border_width_bottom = 3
+		var hover := fill if active or not open else UiTheme.box(Color(1, 1, 1, 0.08), 14)
+		b.add_theme_stylebox_override("normal", fill)
+		b.add_theme_stylebox_override("hover", hover)
+		b.add_theme_stylebox_override("pressed", hover)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open and not active else Control.CURSOR_ARROW
+		var col := UiTheme.TEXT if active else (UiTheme.TEXT_DIM if open else Color(UiTheme.TEXT_DIM, 0.55))
+		var ic: UiIcon = t["icon"]
+		ic.kind = str(TABS[i][1]) if open else "lock"
+		ic.color = UiTheme.GOLD if active else col
+		ic.queue_redraw()
+		var l: Label = t["label"]
+		l.text = tr(str(TABS[i][0])) if open or i < 2 else tr("ui.tab.locked")
+		l.add_theme_color_override("font_color", col)
+		b.tooltip_text = tr("ui.tab.tip").format({"name": tr(str(TABS[i][0])), "key": GameSettings.key_text(str(TABS[i][2]))}) \
+			if open else tr("ui.tab.locked_tip")
 	_upgrade_page.visible = _tab == 0
 	_majimon_page.visible = _tab == 1
 	_fusion_page.visible = _tab == 2
 
 
+## True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable unit
+## or a ready Evolve (MajiMon), a Fusion that can be made (Fusion). A tab whose buying is automated shows no pip.
+func tab_waiting(i: int) -> bool:
+	var run := RunManager.run
+	if run == null or i == _tab or not _tab_open(i) or RunManager.state == RunManager.State.END:
+		return false
+	match i:
+		0:
+			if _unlocked("auto_upgrade") and bool(Profile.automation["upgrades"]):
+				return false
+			var lines: Array[String] = []
+			for spec: Array in LINES:
+				lines.append(str(spec[0]))
+			lines.append_array(Spending.class_lines(run))
+			for line in lines:
+				if Formulas.can_afford(run.moncoin, Spending.price(run, line, 1)):
+					return true
+			return false
+		1:
+			var auto := _unlocked("rb_auto_recruit") and bool(Profile.automation["units"])
+			for c: Dictionary in GameData.classes:
+				var cid := str(c["id"])
+				if not Profile.class_unlocked(cid):
+					continue
+				if Spending.evolve_ready(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_fee(run, cid)):
+					return true
+				if not auto and Formulas.can_afford(run.moncoin, Spending.unit_price(run, cid)):
+					return true
+			return false
+	for f: Dictionary in GameData.fusions:
+		if FusionTable.can_fuse(run, str(f["id"])):
+			return true
+	return false
+
+
 ## Upgrade tab: x1/x10/Max and a scrolling list of rows.
 func _build_upgrade_page() -> void:
 	_upgrade_page = Control.new()
-	_upgrade_page.position = Vector2(18, 132)
-	_upgrade_page.size = Vector2(size.x - 36, size.y - 132 - 84)
+	_upgrade_page.position = Vector2(18, PAGE_TOP)
+	_upgrade_page.size = Vector2(size.x - 36, size.y - PAGE_TOP - 84)
 	add_child(_upgrade_page)
 	var modes := _build_modes()
 	modes.size = Vector2(_upgrade_page.size.x, 44)
@@ -301,7 +358,7 @@ func _make_row(line: String, tile: Control, title: String, detail_key: String, f
 	var buy := _gold_button(Vector2(104, 40))
 	buy.pressed.connect(func() -> void: _buy(line))
 	h.add_child(buy)
-	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key}
+	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key, "panel": pc}
 	return pc
 
 
@@ -324,8 +381,8 @@ func _gold_button(min_size: Vector2) -> Button:
 ## MajiMon tab: army header and a card per unlocked class.
 func _build_majimon_page() -> void:
 	_majimon_page = Control.new()
-	_majimon_page.position = Vector2(18, 128)
-	_majimon_page.size = Vector2(size.x - 36, size.y - 128 - 84)
+	_majimon_page.position = Vector2(18, PAGE_TOP)
+	_majimon_page.size = Vector2(size.x - 36, size.y - PAGE_TOP - 84)
 	_majimon_page.visible = false
 	add_child(_majimon_page)
 	_army_label = UiTheme.label("", 16, UiTheme.TEXT, "button")
@@ -408,8 +465,8 @@ func _make_card(cid: String) -> Control:
 	var buy := _gold_button(Vector2(0, 40))
 	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.pressed.connect(func() -> void:
-		if RunManager.run != null and RunManager.state != RunManager.State.END:
-			Spending.buy_unit(RunManager.run, cid))
+		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_unit(RunManager.run, cid):
+			_flash(pc))
 	btns.add_child(buy)
 	var evo := Button.new()
 	evo.custom_minimum_size = Vector2(0, 40)
@@ -417,8 +474,8 @@ func _make_card(cid: String) -> Control:
 	evo.focus_mode = Control.FOCUS_NONE
 	evo.add_theme_font_size_override("font_size", 15)
 	evo.pressed.connect(func() -> void:
-		if RunManager.run != null and RunManager.state != RunManager.State.END:
-			Spending.evolve(RunManager.run, cid))
+		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.evolve(RunManager.run, cid):
+			_flash(pc))
 	btns.add_child(evo)
 	_cards[cid] = {"panel": pc, "sub": sub, "status": status, "mode": mode, "segs": segs, "buy": buy, "evo": evo,
 		"tile": tile}
@@ -552,7 +609,14 @@ func _buy(line: String) -> void:
 	var run := RunManager.run
 	if run == null or RunManager.state == RunManager.State.END:
 		return
-	Spending.buy_upgrade(run, line, Spending.amount(run, line, _mode))
+	if Spending.buy_upgrade(run, line, Spending.amount(run, line, _mode)):
+		_flash(_rows[line]["panel"])
+
+
+## Purchase feedback: the row or card just bought from lights up for a moment (only for the player's own clicks).
+func _flash(c: Control) -> void:
+	c.modulate = Color(1.45, 1.35, 1.1)
+	c.create_tween().tween_property(c, "modulate", Color.WHITE, 0.22)
 
 
 ## Restyles the x1/x10/Max buttons after a mode change.
@@ -569,9 +633,14 @@ func _style_modes() -> void:
 
 
 ## Refreshes tabs, prices, levels, cards and switch states.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not _tab_open(_tab):
 		_tab = 0
+	_pip_t -= delta
+	if _pip_t <= 0.0:
+		_pip_t = PIP_EVERY
+		for i in _tab_nodes.size():
+			(_tab_nodes[i]["pip"] as Control).visible = tab_waiting(i)
 	var sig_tab := _tab * 4 + (1 if _majimon_open() else 0) + (2 if FusionTable.unlocked() else 0)
 	if sig_tab != _shown_tab:
 		_shown_tab = sig_tab

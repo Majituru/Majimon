@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-skill-tempest-vortex 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 1.png",
+   "frame": {
+    "x": 148,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 2.png",
+   "frame": {
+    "x": 296,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 3.png",
+   "frame": {
+    "x": 444,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 4.png",
+   "frame": {
+    "x": 0,
+    "y": 74,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 5.png",
+   "frame": {
+    "x": 148,
+    "y": 74,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 6.png",
+   "frame": {
+    "x": 296,
+    "y": 74,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 7.png",
+   "frame": {
+    "x": 444,
+    "y": 74,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 8.png",
+   "frame": {
+    "x": 0,
+    "y": 148,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 9.png",
+   "frame": {
+    "x": 148,
+    "y": 148,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 10.png",
+   "frame": {
+    "x": 296,
+    "y": 148,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-skill-tempest-vortex 11.png",
+   "frame": {
+    "x": 444,
+    "y": 148,
+    "w": 148,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.4864864864864865,
+    "y": 0.4594594594594595
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-skill-tempest-vortex.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 592,
+   "h": 222
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 72,
+   "y": 34
+  },
+  "frameTags": [
+   {
+    "name": "majimon-skill-tempest-vortex",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

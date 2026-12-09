@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-skill-magma-eruption 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 1.png",
+   "frame": {
+    "x": 99,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 2.png",
+   "frame": {
+    "x": 198,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 3.png",
+   "frame": {
+    "x": 297,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 4.png",
+   "frame": {
+    "x": 0,
+    "y": 87,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 5.png",
+   "frame": {
+    "x": 99,
+    "y": 87,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 6.png",
+   "frame": {
+    "x": 198,
+    "y": 87,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 7.png",
+   "frame": {
+    "x": 297,
+    "y": 87,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 8.png",
+   "frame": {
+    "x": 0,
+    "y": 174,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 9.png",
+   "frame": {
+    "x": 99,
+    "y": 174,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 10.png",
+   "frame": {
+    "x": 198,
+    "y": 174,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  },
+  {
+   "filename": "majimon-skill-magma-eruption 11.png",
+   "frame": {
+    "x": 297,
+    "y": 174,
+    "w": 99,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 99,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.494949494949495,
+    "y": 0.6091954022988506
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-skill-magma-eruption.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 396,
+   "h": 261
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 49,
+   "y": 53
+  },
+  "frameTags": [
+   {
+    "name": "majimon-skill-magma-eruption",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

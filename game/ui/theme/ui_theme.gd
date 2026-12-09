@@ -207,6 +207,21 @@ static func _build() -> Theme:
 	return t
 
 
+## The square gear button that opens the game menu (Settings, Main Menu); the tooltip names the key.
+static func gear_button(side: float) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(side, side)
+	b.size = Vector2(side, side)
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = TranslationServer.translate("ui.menu.tip").format({"key": OS.get_keycode_string(KEY_ESCAPE)})
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var ic := UiIcon.make("gear", TEXT, side * 0.48)
+	ic.position = Vector2(side, side) * 0.26
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(ic)
+	return b
+
+
 ## Makes a toast card close on a left click: the card takes the click (it never reaches the world), every child lets
 ## it through, and close runs once. Call after the card's children are built.
 static func click_to_close(card: Control, close: Callable) -> void:

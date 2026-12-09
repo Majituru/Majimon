@@ -1,0 +1,183 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-hit-kinetic 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-hit-kinetic 1.png",
+   "frame": {
+    "x": 51,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-hit-kinetic 2.png",
+   "frame": {
+    "x": 102,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-hit-kinetic 3.png",
+   "frame": {
+    "x": 0,
+    "y": 43,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-hit-kinetic 4.png",
+   "frame": {
+    "x": 51,
+    "y": 43,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  },
+  {
+   "filename": "majimon-hit-kinetic 5.png",
+   "frame": {
+    "x": 102,
+    "y": 43,
+    "w": 51,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 43
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5116279069767442
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-hit-kinetic.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 153,
+   "h": 86
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 26,
+   "y": 22
+  },
+  "frameTags": [
+   {
+    "name": "majimon-hit-kinetic",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   }
+  ]
+ }
+}

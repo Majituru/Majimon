@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-hit-ember 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 1.png",
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 2.png",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 3.png",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 4.png",
+   "frame": {
+    "x": 0,
+    "y": 57,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 5.png",
+   "frame": {
+    "x": 60,
+    "y": 57,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 6.png",
+   "frame": {
+    "x": 120,
+    "y": 57,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 7.png",
+   "frame": {
+    "x": 180,
+    "y": 57,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 8.png",
+   "frame": {
+    "x": 0,
+    "y": 114,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 9.png",
+   "frame": {
+    "x": 60,
+    "y": 114,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 10.png",
+   "frame": {
+    "x": 120,
+    "y": 114,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-ember 11.png",
+   "frame": {
+    "x": 180,
+    "y": 114,
+    "w": 60,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 57
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 0.38596491228070173
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-hit-ember.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 240,
+   "h": 171
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 35,
+   "y": 22
+  },
+  "frameTags": [
+   {
+    "name": "majimon-hit-ember",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

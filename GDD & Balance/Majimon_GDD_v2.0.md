@@ -1914,7 +1914,8 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 
 - **Şekil dili:** yuvarlak köşeli kareler (1280×720'de köşe yarıçapı 14–22 px). Yüzeyde yukarıdan aşağı hafif gradyan (üst açık, alt koyu), üst kenarda 1 px iç parlama ve yumuşak alt gölge. Düz, keskin pixel çerçeve kullanılmaz.
 - **Seçili / aktif öğe:** 3 px altın kenar (`#F2C94C`) ve sağ üstte küçük onay rozeti. Sayaç rozeti: koyu lacivert daire, beyaz rakam.
-- **Sekmeler:** elmas (45° döndürülmüş yuvarlak kare) butonlar. Aktif sekme bir boy büyük ve hafifçe yukarıda durur.
+- **Sekmeler (karar 9 Aralık 2026):** sağ panelin üstünde tek bir şerit içinde üç geniş bölme: simge + ad (Upgrade, MajiMon, Fusion). Bölmenin tamamı tıklanır ve sekme tuşa basıldığı anda değişir (bırakmayı beklemez); üstüne gelince parlar. Aktif sekme dolgulu ve altı altın çizgilidir. Sekme adında tuş numarası yazmaz; tuş, ipucunda görünür ("MajiMon (2)"). Kilitli sekme kilit simgesi ve "???" gösterir. **Bekleyen alım noktası:** açık olmayan bir sekmede alınabilecek bir şey varsa (Upgrade: alınabilir bir seviye; MajiMon: alınabilir birim ya da hazır Evolve; Fusion: yapılabilir Fusion) sekmenin köşesinde altın nokta yanar; alımı otomasyona bağlı sekmede nokta yanmaz.
+- **Alım geri bildirimi:** oyuncunun kendi tıklamasıyla alınan satır ya da kart bir an parlar (otomatik alımlarda parlamaz).
 - **Renkler:** zemin lacivert radyal gradyan (`#2A3A6E` → `#141C33` → `#0B1020`); panel `#18223B` → `#10172B`; karo `#26365A` → `#1C2846`; etkin karo `#3E5DA8` → `#2B4380`; ince kenar beyaz %6–12; metin `#EEF2FF`, ikincil metin `#A3B0CF`; vurgu altın `#F2C94C`; birincil buton `#FFD966` → `#F0B429`; açık anahtar `#3FAE96`. Para birimi ve nadirlik renkleri değişmez (`cards.json → rarity_colors`).
 - **Yazı tipi:** başlık, buton ve sayılar için **Fredoka** (yuvarlak, kalın); gövde metni için **Nunito**. İkisi de SIL Open Font License'tır. Hasar sayıları Fredoka Bold ile koyu konturlu çizilir.
 - **İlerleme çubukları:** yuvarlak uçlu; bölümlü çubuk (ör. 6/10) açık mavi `#8FD3FF` dolgu, koyu boşluk.
@@ -1925,8 +1926,19 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 
 - **Temel Kontrol:** Sol Tık (Mouse Attack — Auto-Strike açıldıktan sonra yalnızca imleci hedef bölge üzerinde gezdirmek yeterlidir). Tıklama kuralları (tek hedef / alan, bekleme, büyü) §3.7'dedir.
 - **Node ağacında çift tıklama (kullanıcı kararı, §18):** bir Node'a tek tıklama onu seçer ve ayrıntı panelini açar; **çift tıklama bir seviye satın alır** (Buy butonuyla aynı alım; alınamıyorsa yalnızca seçer). Sürükleme ağacı kaydırır, tekerlek yakınlaştırır.
+- **Node durumları (karar 9 Aralık 2026):** bir Node'un durumu tek bakışta anlaşılır; her durumun kendi çerçevesi, dolgusu ve işareti vardır.
+
+| Durum | Karo | İşaret | Altındaki yazı |
+|---|---|---|---|
+| **Alınabilir** | parlak mavi çerçeve (MutateCoin Node'unda mor), nabız gibi atan parıltı, renkli simge | sol üstte ok balonu | fiyat, çerçeveyle aynı renkte |
+| **Coin yetmiyor** | gri çerçeve, koyu dolgu, soluk simge | yok | fiyat kırmızı |
+| **Fullenmiş** | altın dolgu, koyu simge | sol üstte onay balonu, rozet "MAX" | fiyat yok, ad altın |
+| **Kilitli** | soluk karo, kilit simgesi, kesik çizgili bağlantı | yok | "Requires …" |
+| **Seçili** | karonun çevresinde beyaz halka, karo biraz büyür (durumu ne olursa olsun) | — | — |
+
+Sahip olunan ama fullenmemiş Node'un içinde altın **seviye çubuğu** (seviye başına bir bölme) ve "2/5" rozeti görünür; çerçevesi alınabilirse mavi, coin yetmiyorsa soluk altındır. Sağ paneldeki açıklama kutusu altı durumu da gösterir (Can buy / Not enough coin / Maxed / Locked / Selected / MutateCoin).
 - **İmleç (kullanıcı kararı, §18):** oyunun kendi imleci vardır: PixelLab ile üretilen, mavi-mor kristalden altın kenarlı bir ok (`art/ui/cursor.png`). Ucu tıklama noktasıdır; pencere büyüdükçe tam sayı katla büyür. Savaş alanında imlecin yanında şunlar görünür: tek hedef modunda vurulacak düşmanın çevresinde köşe işaretleri, alan modunda vuruş çemberi, vuruş beklemesi sürerken dolan küçük bir halka.
-- **Önerilen Klavye Kısayolları:** 1 / 2 / 3 (Sağ menü sekmeleri), Space (Duraklat), C (Continuous Wave toggle), R (Özet ekranında hızlı Revive), Esc (Ayarlar).
+- **Önerilen Klavye Kısayolları:** 1 / 2 / 3 (Sağ menü sekmeleri), Space (Duraklat), C (Continuous Wave toggle), R (Özet ekranında hızlı Revive), Esc (oyun menüsü).
 - **Erişilebilirlik ve Performans Ayarları:**
 - Hasar Sayıları: Açık / Sadece Kritik / Kapalı.
 - VFX Yoğunluğu: Tam / Dengeli / Minimal (yüksek hız ve 10+ Majimon efektinde göz yorgunluğunu önler).
@@ -1939,17 +1951,21 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 
 - **Display:** Window Mode (Fullscreen / Windowed), Damage Numbers, VFX Intensity, Number Format, Auto-skip Seen Cutscenes.
 - **Audio:** Master Volume, Music, Sound Effects.
-- **Controls (tuş atama):** her eylem bir satırdır (`ui.key.*`). Satıra tıklanınca "Press a key…" yazar ve basılan tuş atanır; aynı tuş başka eylemdeyse oradan kaldırılır. "Reset to Default" varsayılanlara döner. Varsayılanlar: 1 / 2 / 3 sekmeler, Space duraklat, C Continuous Wave, R Revive, K Select Card. Esc sabittir ve her zaman Ayarlar'ı açar (`ui.settings.key_fixed`).
+- **Controls (tuş atama):** her eylem bir satırdır (`ui.key.*`). Satıra tıklanınca "Press a key…" yazar ve basılan tuş atanır; aynı tuş başka eylemdeyse oradan kaldırılır. "Reset to Default" varsayılanlara döner. Varsayılanlar: 1 / 2 / 3 sekmeler, Space duraklat, C Continuous Wave, R Revive, K Select Card. Esc sabittir: oyun menüsünü açar ve kapatır (`ui.settings.key_fixed`).
 - Değişiklikler anında kaydedilir (`ui.settings.saved`); Kaydet butonu yoktur.
 
-**Duraklatma katmanı:** Pause tuşu (varsayılan Space) ya da HUD'daki Pause düğmesi Realm'in üstünde Pause katmanını açar. Katmanda şu seçenekler vardır:
+**Oyun menüsü (karar 9 Aralık 2026):** Esc her ekranda aynı kartı açar ve kapatır; Ayarlar'a ve Ana Menü'ye buradan gidilir.
 
-- **Resume** (Pause tuşu).
-- **Settings** (Esc).
-- **Retreat:** run'ı bitirir.
-- **Quit:** Ana Menü'ye döner; run, `Continue` ile katın başından sürer (§14.3).
+- **Run sırasında (Pause katmanı):** Esc, Pause tuşu (varsayılan Space) ya da HUD'daki Pause düğmesi oyunu duraklatır ve kartı açar: **Resume**, **Settings**, **Retreat** (run'ı bitirir), **Main Menu** (run, `Continue` ile katın başından sürer; §14.3).
+- **Run dışında (Node Tree, Özet, Rebirth, Ascension):** Esc ya da ekrandaki **dişli düğmesi** aynı kartı run satırları olmadan açar: **Back**, **Settings**, **Main Menu**. Node Tree'de dişli üst çubuğun sağ ucundadır; öteki ekranlarda sağ üst köşededir.
+- **Ayarlar açıkken** Esc önce Ayarlar'ı kapatır; kart altında bekler.
+- **Ana Menü'de** Esc doğrudan Ayarlar'ı açar (orada oyun menüsü yoktur). Hikâye sahnelerinde ve run bitiş yazısında menü açılmaz.
 
-Esc, run sırasında da oyunu duraklatıp Ayarlar'ı açar; Ayarlar kapanınca Pause katmanı görünür.
+**Ana Menü → Node Tree:** en az bir run bitirmiş ve bekleyen run'ı olmayan profilde Ana Menü'de **Node Tree** düğmesi görünür; böylece Node Tree'den Ana Menü'ye dönen oyuncu yeni bir run başlatmadan geri gidebilir. Yeni profilde düğme yoktur (önce ilk run; §6.2).
+
+**Retreat düğmesi (HUD):** run'ı bitirdiği ve Pause düğmesinin yanında durduğu için iki tıklama ister: ilk tıklama düğmeyi kurar ve "Click again to Retreat" bildirimini gösterir, birkaç saniye içindeki ikinci tıklama run'ı bitirir. Pause kartındaki Retreat satırı tek tıklamadır (zaten bilinçli açılmış bir menüdedir).
+
+**Node Tree görünümü:** kaydırma ve yakınlaştırma oturum boyunca hatırlanır; ekrana her dönüşte ağaç bırakıldığı yerde açılır.
 
 **Sayı gösterimi (karar):**
 
@@ -2045,6 +2061,26 @@ Esc, run sırasında da oyunu duraklatıp Ayarlar'ı açar; Ayarlar kapanınca P
 - **Ana Karakter:** Yürüyüş döngüsü, Mouse saldırı/komut tepkisi, hasar alma (hit-flash), ölüm, Revive parlama.
 - **Majimon (Temel / Evolve / Fusion):** Bekleme/yürüyüş, düz vuruş, skill hazırlığı ve atışı, **Öz Birikimi** (enerji küresi emilimi + zıplama/parlama), x10 hazır halkası, Evolve dönüşüm efekti.
 - **Monster & Boss:** Yürüyüş, saldırı, durum efektleri (Burn alevi, Soak mavi ton, Poison yeşil kabarcık, Stun yıldızı, Root sarmaşığı, Mark ışık ikonu, Armor Shred kırık kalkan), ölüm/infaz patlaması.
+
+- **Vuruş ve skill efektleri (karar 9 Aralık 2026):** her sınıfın iki efekti vardır; ikisi de elementine uyar ve canavarın üstünde ya da vurulan alanda oynar.
+  - **Vuruş efekti:** temel saldırı canavara değdiği anda (mermi varınca) canavarın üstünde oynar ve canavar yürürken onu izler. İkincil hedeflerde de oynar.
+  - **Skill efekti:** skill'in ana hedefinin olduğu alanda oynar (yerinde kalır); skill'in öteki hedeflerinde vuruş efekti görünür. Fusion formu iki elementinin skill efektini art arda oynatır.
+  - **Boyut:** Evolved ve Fusion formlarının efektleri bir boy büyüktür; Boss'un üstündeki vuruş efekti de bir boy büyüktür.
+  - **VFX ayarı:** Minimal yalnızca skill efektlerini, Balanced ikincil hedeflerdeki vuruşlar hariç hepsini, Full hepsini gösterir.
+
+| Sınıf | Vuruş efekti | Skill efekti |
+|---|---|---|
+| NajiMon | beyaz yıldız kıvılcımı | yerde yayılan şok halkası (Kinetic Shockwave) |
+| Fire | soğuyan kor kıvılcımları | çatlayan zemin ve alev patlaması (Magma Eruption) |
+| Water | su sıçraması ve halkalar | büyük su sütunu, damlalar ve dalga halkası (Tidal Bomb) |
+| Earth | taş parçaları ve zehir damlaları | yerden fırlayan kaya dikenleri, toz ve yeşil çatlaklar (Tectonic Rupture) |
+| Air | rüzgâr hilali | dönen rüzgâr girdabı (Tempest Vortex) |
+| Light | altın parıltı | gökten inen ışık sütunu (Solar Pillar) |
+| Void | mor duman pofu | dönen boşluk kapısı ve içe çöken parlama (Singularity) |
+| Life | yaprak ve diken saçılması | yerden çıkan dikenler ve sarmaşıklar (Overgrowth) |
+| Death | soluk tırpan hilali ve ruh dumanı | tırpan savruluşu, yükselen kafatasları ve ruh dumanı (Reaper's Harvest) |
+
+Efektler PixelLab'in VFX aracıyla kurulur ve hesaptaki **My effects** listesine "Majimon Hit - …" / "Majimon Skill - …" adlarıyla kaydedilir (üretim hakkı harcamaz); tarif `tools/art_vfx.json`'dadır. Efekt görseli yoksa eski çizim (halka) kullanılır.
 
 **Sahne yoğunluğu testi:** "her türden tek büyük sprite" kuralı toplam tür sayısını sınırlamaz. Ordu 9 temel + 9 Evolved + 28 Fusion türüne kadar çıkabilir.
 
@@ -2720,7 +2756,12 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Majimon ve LunaMon animasyonları (9 Aralık 2026) | 9 temel + 9 Evolved form için Idle, Walk, Run, Attack, Skill; LunaMon için Idle, Walk, Run (kullanıcı listeyi onayladı). Yalnızca bakış yönü; PixelLab Characters bölümünde (§13). |
 | Yer gölgesi ve atmosfer partikülü (9 Aralık 2026) | Karakterler havada duruyor gibiydi: her gövdenin altına hafif, küçük bir gölge eklendi. Ortamı yansıtmak için bölgeye özel atmosfer partikülleri eklendi (§13.1). |
 | Bildirimler tıklayınca kapanır (9 Aralık 2026) | Başarım ve bildirim kutuları yerinde kalır (üst şeridi kısa süre kapatmaları sorun değil), ama tıklanınca hemen kapanır (§12). |
+| Esc oyun menüsünü açar (9 Aralık 2026) | Esc doğrudan Ayarlar'ı değil, Pause benzeri bir menüyü açar; oradan Ayarlar'a ya da Ana Menü'ye gidilir. Node Tree'de Ana Menü'ye dönüş ve ayarlara götüren bir simge vardır (§12). |
+| Sekmelerde tuş numarası yazmaz (9 Aralık 2026) | "Upgrade 1, MajiMon 2" yerine yalnızca ad; sekmeler kolay tıklanır olmalı (§12.2). |
+| Arayüz türe göre düzenlenir (9 Aralık 2026) | Referans tasarım birebir izlenmek zorunda değildir; arayüz, bu türdeki oyunlarda beklenen düzene göre kurulur (§12). |
 | Act 1 canavar animasyonları (9 Aralık 2026) | Act 1'in 50 canavarı (40 normal + 10 Region Boss) canlandırılır; yalnızca bakış yönü (§13). |
+| Vuruş ve skill efektleri (9 Aralık 2026) | Majimon'lar vurduğunda canavarın üstünde ya da vurulan alanda, her skill'e uygun bir efekt çıkar (§13.2). |
+| Node durumları ayırt edilir (9 Aralık 2026) | Node ağacında coin yetmeyen, alınabilir, fullenmiş ve seçili Node birbirinden açıkça farklı görünür (§12.2). |
 | Partiküller mantıklı olmalı (9 Aralık 2026) | Havada uçuşan kemik gibi şeyler olmaz. Earth'te yaprak, Water'da su, Fire'da kül; öteki bölgelerde de o ortamda gerçekten uçuşabilecek parçacıklar (§13.1). |
 | Act 2'de en uzun run hedefi (9 Aralık 2026) | Kat sınırı kalkınca Act 2'nin büyük tırmanış run'ları uzadı. Kullanıcı öneriyi kabul etti: en uzun run hedefi Act 2'de 36 dk (`run_minutes_max_act2`), Act 1 ve Endless'ta 30 dk kalır. Boss'un Stamina dolumu kısılmaz ("çıkabildiği kadar çıksın"). |
 | Biriken Rebirth hakları (9 Aralık 2026) | Act 2'de F110 … F190 Boss'ları ilk kesimde birer Rebirth hakkı kazandırır, run durmaz. Oyuncu istediği zaman Rebirth yapar ve biriken hakların hepsini birden alır (ör. F130'a çıktıysa 3 RC ve 3 basamak çarpan). Güçlü oynayan Act 2'yi daha az döngüyle bitirir (§7.1). |
@@ -2800,6 +2841,15 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Esler oyun saatini etkilemez | Bitiş esi run bittikten sonradır; Revive esinde run saati ve Stamina işlemez, düşmanlar es bitince görünür (uygulama) | Denge ve pacing ölçümleri değişmez. |
 | Revive klibi | Önceki run ölümle bittiyse yerden kalkma, öteki durumlarda (yorulma, Retreat, ilk run) çömelip alevi parlatma (uygulama) | Yerden kalkma yalnızca düşmüş karaktere yakışır. |
 | Majimon Character'larında öteki yönler | Üretilmedi: sağa bakan yönlere aynı sprite, sola bakanlara aynası kondu (uygulama) | Kullanıcı kuralı "yalnızca bakış yönü"; form başına ~6 üretim hakkı korundu. Ana karakterin yönleri gerçek çizimdir. |
+| Sekme çubuğu | Tek şerit içinde üç geniş bölme (simge + ad), basınca değişir, üstüne gelince parlar; bekleyen alım için altın nokta (uygulama) | Küçük elmas ve görünmeyen tıklama alanı sekmeyi zor buldurtuyordu; nokta, sekme değiştirmeden nerede alım olduğunu gösterir. |
+| Dişli düğmesi oyun menüsünü açar | Dişli doğrudan Ayarlar'ı değil, Esc ile aynı kartı açar (Back / Settings / Main Menu) (uygulama) | Tek simge, tek kavram: ayarlar ve ana menü aynı yerde; Esc ile aynı sonuç. |
+| Ana Menü'de Node Tree düğmesi | Bir run bitirmiş, bekleyen run'ı olmayan profilde görünür (uygulama) | Node Tree'den Ana Menü'ye dönülebildiği için geri yol da gerekir; Node'lar yalnızca run dışında alınır. |
+| Retreat iki tıklama ister (HUD) | İlk tıklama kurar, ikinci tıklama bitirir (uygulama) | Run'ı bitiren düğme Pause'un hemen yanında; yanlış tıklama run'ı kaybettirir. |
+| Node Tree görünümü hatırlanır | Kaydırma ve yakınlaştırma oturum boyunca kalır (uygulama) | Her dönüşte sıfırlanan görünüm bu türde bilinen bir şikâyettir. |
+| Efekt üretimi | 18 efekt (sınıf başına vuruş + skill) PixelLab VFX aracıyla kuruldu, "My effects"e kaydedildi (uygulama) | Araç ücretsizdir (üretim hakkı harcamaz), efektler hesapta görünür ve kaydırıcılarla yeniden ayarlanabilir. |
+| Efekt kuralları | Vuruş efekti canavarı izler, skill efekti alanda kalır; Evolved / Fusion ve Boss'ta bir boy büyük; Evolved skill'i aynı efektin büyüğünü kullanır (uygulama) | Hangi canavarın vurulduğu ve hangi alanın etkilendiği okunur; 36 ayrı efekt yerine 18 efekt yeterlidir. |
+| Node karosu ayrıntıları | Fiyat karonun altında yazar (alınabilirse renkli, yetmiyorsa kırmızı); seviye çubuğu; ok / onay balonu; nabız parıltısı (uygulama) | Renk tek başına yetmez: durum hem renkle hem işaretle hem yazıyla anlatılır. |
+| Alım parlaması | Oyuncunun kendi alımında satır bir an parlar (uygulama) | Alımın işlendiği görülür; otomatik alımda ekran titremez. |
 | Canavar animasyon seti | Normal canavar: Walk, Attack, Death. Region Boss: Idle, Walk, Attack, Skill, Death (uygulama) | Canavar ya yürür ya vurur; durma ve hasar alma klibi gerekmez (hasar parlaması kodla). Ölüm en sık görülen an olduğu için klibi vardır. Boss sahnede uzun kalır ve yetenek kullanır. |
 | Canavar ölümü | Yere yıkılır, parçacıklara dağılıp kaybolur; vuruş efekti çizilmez (uygulama) | Klip bitince gövde kendiliğinden kaybolur, ayrı silme efekti gerekmez. |
 | Ölüm klibinin ilk üç karesi oyuna girmez | Oyundaki ölüm, yıkılmanın başladığı kareden başlar (`UNIT_DEATH_FROM`) (uygulama) | İlk kare duran pozdur; sonraki ikisinde çoğu klipte tuvalden taşan, kenarı kesik bir vuruş izi vardır. Öldüren darbe zaten oyundaki mermi ya da büyüdür. Kareler PixelLab'te durur; sabit değişirse geri gelir. |
@@ -2885,7 +2935,7 @@ Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozm
 
 Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.csv` dosyasından okunur (§0.2, §14.6). Bu bölüm o dosyanın okunabilir özetidir ve aynı kaynaktan (`content.py`) üretilir. `{ad}` biçimindeki parçalar çalışma zamanında doldurulur. Sınıf, Fusion, bölge ve canavar adları zaten İngilizcedir; ilgili tablolarda (§4, §10) oldukları gibi kullanılır.
 
-### 21.1. Arayüz Metinleri (`ui.*`, 284 anahtar)
+### 21.1. Arayüz Metinleri (`ui.*`, 297 anahtar)
 
 | Anahtar | Oyundaki metin (EN) |
 |---|---|
@@ -2896,6 +2946,12 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.menu.profile` | Profile |
 | `ui.menu.hero_name` | Hero Name |
 | `ui.menu.quit` | Quit |
+| `ui.menu.nodes` | Node Tree |
+| `ui.menu.main_menu` | Main Menu |
+| `ui.menu.menu` | Menu |
+| `ui.menu.back` | Back |
+| `ui.menu.saved_note` | Your progress is saved automatically. |
+| `ui.menu.tip` | Menu ({key}) |
 | `ui.menu.best_floor` | Best Floor |
 | `ui.menu.record_boss` | Record Boss |
 | `ui.menu.rebirth` | Rebirth |
@@ -2929,14 +2985,18 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.hud.boss_phase` | Phase 2! The Boss attacks faster. |
 | `ui.hud.continuous_wave` | Continuous Wave |
 | `ui.hud.retreat` | Retreat |
+| `ui.hud.retreat_confirm` | Click again to Retreat |
+| `ui.hud.retreat_tip` | Retreat: ends the run safely (click twice) |
 | `ui.hud.paused` | Paused |
 | `ui.pause.resume` | Resume |
 | `ui.pause.retreat_note` | ends the run |
-| `ui.pause.quit_note` | Quitting mid-run resumes from the start of this floor. |
+| `ui.pause.quit_note` | A run you leave resumes from the start of this floor. |
 | `ui.tab.upgrade` | Upgrade |
 | `ui.tab.majimon` | MajiMon |
 | `ui.tab.fusion` | Fusion |
 | `ui.tab.locked` | ??? |
+| `ui.tab.tip` | {name} ({key}) |
+| `ui.tab.locked_tip` | Unlocks later |
 | `ui.buy.x1` | x1 |
 | `ui.buy.x10` | x10 |
 | `ui.buy.max` | Max |
@@ -3058,8 +3118,11 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.nodes.then` | Then: Lv {level} |
 | `ui.nodes.maxed` | Max level |
 | `ui.nodes.hint` | Drag to pan · wheel to zoom · double-click to buy |
-| `ui.nodes.legend_owned` | Owned |
-| `ui.nodes.legend_affordable` | Affordable |
+| `ui.nodes.legend_buy` | Can buy |
+| `ui.nodes.legend_short` | Not enough coin |
+| `ui.nodes.legend_maxed` | Maxed |
+| `ui.nodes.legend_selected` | Selected |
+| `ui.nodes.max` | MAX |
 | `ui.nodes.legend_locked` | Locked |
 | `ui.nodes.branch.root` | Root |
 | `ui.nodes.branch.naji` | NajiMon trunk |
@@ -3129,7 +3192,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.settings.saved` | Changes save automatically |
 | `ui.settings.rebind` | Press a key… |
 | `ui.settings.reset_keys` | Reset to Default |
-| `ui.settings.key_fixed` | Esc always opens Settings. |
+| `ui.settings.key_fixed` | Esc opens the menu and closes it again. |
 | `ui.settings.dmg_numbers` | Damage Numbers |
 | `ui.settings.vfx` | VFX Intensity |
 | `ui.settings.numbers` | Number Format |
@@ -3155,7 +3218,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.key.continuous_wave` | Continuous Wave |
 | `ui.key.revive` | Revive |
 | `ui.key.select_card` | Select Card |
-| `ui.key.settings` | Settings |
+| `ui.key.settings` | Menu |
 | `ui.hint.click` | Click monsters to attack! |
 | `ui.hint.stamina` | Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin. |
 | `ui.hint.stamina_region` | A new region drains Stamina faster. Endurance Nodes take you deeper. |

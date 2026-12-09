@@ -1,0 +1,164 @@
+{
+ "air_hit": {
+  "fps": 18,
+  "frames": 7,
+  "ground": false,
+  "h": 36,
+  "px": 20,
+  "py": 18,
+  "w": 40
+ },
+ "air_skill": {
+  "fps": 15,
+  "frames": 12,
+  "ground": false,
+  "h": 74,
+  "px": 72,
+  "py": 34,
+  "w": 148
+ },
+ "death_hit": {
+  "fps": 18,
+  "frames": 9,
+  "ground": false,
+  "h": 41,
+  "px": 13,
+  "py": 20,
+  "w": 36
+ },
+ "death_skill": {
+  "fps": 16,
+  "frames": 14,
+  "ground": false,
+  "h": 78,
+  "px": 67,
+  "py": 45,
+  "w": 139
+ },
+ "earth_hit": {
+  "fps": 20,
+  "frames": 11,
+  "ground": false,
+  "h": 39,
+  "px": 16,
+  "py": 15,
+  "w": 41
+ },
+ "earth_skill": {
+  "fps": 16,
+  "frames": 17,
+  "ground": true,
+  "h": 72,
+  "px": 57,
+  "py": 50,
+  "w": 114
+ },
+ "fire_hit": {
+  "fps": 20,
+  "frames": 10,
+  "ground": false,
+  "h": 57,
+  "px": 35,
+  "py": 22,
+  "w": 60
+ },
+ "fire_skill": {
+  "fps": 13,
+  "frames": 12,
+  "ground": true,
+  "h": 87,
+  "px": 49,
+  "py": 53,
+  "w": 99
+ },
+ "life_hit": {
+  "fps": 18,
+  "frames": 9,
+  "ground": false,
+  "h": 39,
+  "px": 26,
+  "py": 26,
+  "w": 52
+ },
+ "life_skill": {
+  "fps": 15,
+  "frames": 15,
+  "ground": true,
+  "h": 90,
+  "px": 50,
+  "py": 52,
+  "w": 97
+ },
+ "light_hit": {
+  "fps": 18,
+  "frames": 6,
+  "ground": false,
+  "h": 43,
+  "px": 22,
+  "py": 22,
+  "w": 46
+ },
+ "light_skill": {
+  "fps": 14,
+  "frames": 11,
+  "ground": true,
+  "h": 110,
+  "px": 33,
+  "py": 95,
+  "w": 66
+ },
+ "naji_hit": {
+  "fps": 18,
+  "frames": 5,
+  "ground": false,
+  "h": 43,
+  "px": 26,
+  "py": 22,
+  "w": 51
+ },
+ "naji_skill": {
+  "fps": 14,
+  "frames": 7,
+  "ground": true,
+  "h": 70,
+  "px": 72,
+  "py": 40,
+  "w": 144
+ },
+ "void_hit": {
+  "fps": 18,
+  "frames": 9,
+  "ground": false,
+  "h": 41,
+  "px": 23,
+  "py": 21,
+  "w": 46
+ },
+ "void_skill": {
+  "fps": 13,
+  "frames": 11,
+  "ground": false,
+  "h": 108,
+  "px": 42,
+  "py": 53,
+  "w": 86
+ },
+ "water_hit": {
+  "fps": 18,
+  "frames": 9,
+  "ground": true,
+  "h": 47,
+  "px": 28,
+  "py": 25,
+  "w": 55
+ },
+ "water_skill": {
+  "fps": 13,
+  "frames": 9,
+  "ground": true,
+  "h": 158,
+  "px": 102,
+  "py": 84,
+  "w": 199
+ }
+}

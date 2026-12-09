@@ -47,6 +47,11 @@ const SPELL_HEAD := 3.2
 const SPARK_LIFE := 0.22
 ## Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first).
 const CORPSE_MAX := 48
+## Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's
+## two elements, and how far below a body's centre its feet are (share of the sprite height; ground effects sit there).
+const FX_MAX := 56
+const FX_STAGGER := 0.12
+const FX_FEET := 0.4
 
 var _numbers: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
@@ -62,6 +67,8 @@ var _hero := HeroAnim.new()
 var _units: Dictionary = {}     # army form id ("fire", "fire_evo") -> UnitAnim
 var _luna := UnitAnim.new("companion", "lunamon")
 var _corpses: Array[Dictionary] = []   # death clips of fallen monsters: {id, role, p, t}
+var _fx: Array[Dictionary] = []        # hit and skill effects: {key, e (enemy followed, or {}), p, t (negative = waits), s}
+var _fx_layer: Node2D   # hit and skill effects: over the bodies, under the foreground strip, sharp pixels
 var _boss_skill := -1.0   # seconds into the boss's skill clip (-1 = not playing)
 var _unit_clock := 0.0    # game-time clock of the looping monster clips
 var _sheet_region := 0    # region whose monster sheets are kept in memory
@@ -82,6 +89,10 @@ func _ready() -> void:
 	_back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_back.draw.connect(_draw_back)
 	add_child(_back)
+	_fx_layer = Node2D.new()
+	_fx_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_fx_layer.draw.connect(_draw_fx)
+	add_child(_fx_layer)
 	_front = Node2D.new()
 	_front.z_index = 1
 	_front.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -90,6 +101,7 @@ func _ready() -> void:
 	EventBus.damage_dealt.connect(_on_damage)
 	EventBus.mouse_struck.connect(_on_strike)
 	EventBus.majimon_attacked.connect(_on_shot)
+	EventBus.majimon_hit.connect(_on_hit_fx)
 	EventBus.projectile_destroyed.connect(func(p: Vector2) -> void: _on_strike(p, BossAI.PROJECTILE_RADIUS * 2.0))
 	EventBus.card_effect.connect(_on_card_effect)
 	EventBus.mouse_cast.connect(func(_target: Vector2) -> void: _hero.cast())
@@ -119,6 +131,7 @@ func _process(delta: float) -> void:
 			_atmo.tick(delta, step * _pace, view_rect().size)
 		_hero.tick(step, _pace)
 		_tick_units(step)
+		_tick_fx(step)
 		_hero_flash = maxf(0.0, _hero_flash - delta)
 	_clock += delta
 	for n in _numbers:
@@ -136,6 +149,7 @@ func _process(delta: float) -> void:
 	_shots = _shots.filter(func(sh: Dictionary) -> bool: return float(sh["t"]) < SHOT_LIFE * (2.0 if sh["skill"] else 1.0))
 	queue_redraw()
 	_back.queue_redraw()
+	_fx_layer.queue_redraw()
 	_front.queue_redraw()
 
 
@@ -344,7 +358,8 @@ func _draw() -> void:
 		var k := clampf(float(sh["t"]) / SHOT_LIFE, 0.0, 1.0)
 		var c: Color = sh["col"]
 		if sh["skill"]:
-			draw_arc(sh["to"], 10.0 + 14.0 * k, 0.0, TAU, 20, Color(c, 1.0 - k * 0.5), 2.5)
+			if sh["ring"]:   # no skill effect art: the drawn ring stands in
+				draw_arc(sh["to"], 10.0 + 14.0 * k, 0.0, TAU, 20, Color(c, 1.0 - k * 0.5), 2.5)
 		else:
 			_draw_bolt(sh, k, c)
 	for n in _numbers:
@@ -649,7 +664,50 @@ func _on_shot(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: i
 	var run := RunManager.run
 	var tier := 2 if evolved else (0 if run == null else Visuals.stack_tier(int(run.base[cid])))
 	_shots.append({"from": _slot_pos(idx), "to": target, "t": 0.0, "col": col, "skill": skill, "big": tier >= 2,
-		"bolts": bolts})
+		"bolts": bolts, "ring": skill and Visuals.fx_spec(Visuals.fx_key(cid.get_slice("+", 0), true)).is_empty()})
+
+
+## A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster once the
+## bolt lands, and the effect follows the monster. A skill plays its own effect on the struck area (at its main
+## target; a Fusion plays both elements' skills) and the hit effect on its other targets. VFX setting: Minimal shows
+## skill effects only, Balanced leaves out the hits on secondary targets.
+func _on_hit_fx(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool) -> void:
+	var vfx := GameSettings.vfx_level()
+	var area := skill and primary
+	if not area and (vfx == 0 or (vfx == 1 and not primary)):
+		return
+	var elems := cid.split("+")
+	var kind := "boss" if bool(enemy.get("boss", false)) else str(enemy.get("role", "front"))
+	var scale := Visuals.fx_scale(area, evolved or elems.size() > 1, kind == "boss")
+	for i in (elems.size() if area else 1):
+		var key := Visuals.fx_key(elems[i], area)
+		var spec := Visuals.fx_spec(key)
+		if spec.is_empty():
+			continue
+		if _fx.size() >= FX_MAX:
+			_fx.pop_front()
+		var feet := Vector2(0.0, float(Visuals.SPRITE_H[kind]) * FX_FEET) if bool(spec["ground"]) else Vector2.ZERO
+		_fx.append({"key": key, "e": {} if area else enemy, "p": CombatSim.pos_of(enemy), "off": feet,
+			"t": -(0.0 if skill else SHOT_LIFE) - i * FX_STAGGER, "s": scale})
+
+
+## Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives.
+func _tick_fx(step: float) -> void:
+	for fx in _fx:
+		fx["t"] = float(fx["t"]) + step
+		var e: Dictionary = fx["e"]
+		if not e.is_empty() and float(e["hp"]) > 0.0:
+			fx["p"] = CombatSim.pos_of(e)
+	_fx = _fx.filter(func(fx: Dictionary) -> bool: return float(fx["t"]) < Visuals.fx_life(str(fx["key"])))
+
+
+## Draws the hit and skill effects (their own layer: over the bodies, sharp pixels).
+func _draw_fx() -> void:
+	_fx_layer.draw_set_transform(Visuals.world_origin())
+	if RunManager.run == null or RunManager.intro_left > 0.0:
+		return
+	for fx in _fx:
+		Visuals.draw_fx(_fx_layer, str(fx["key"]), float(fx["t"]), (fx["p"] as Vector2) + (fx["off"] as Vector2), float(fx["s"]))
 
 
 ## A Mouse spell landed: a ring of its radius and an impact spark.

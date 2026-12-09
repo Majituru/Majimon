@@ -1,10 +1,17 @@
-## Pause overlay (UI reference "Pause"): shown while the run is paused; Resume, Settings, Retreat, Quit to the menu.
+## The game menu (Esc; GDD 12.1). In a run it is the Pause overlay: Resume, Settings, Retreat, Main Menu. On the screens
+## between runs (Node Tree, Summary, Rebirth, Ascension) it is the same card without the run rows: Back, Settings,
+## Main Menu.
 extends Control
 
 ## Settings was chosen.
 signal settings_requested
-## Quit to the main menu was chosen (the run resumes later from the start of the floor).
+## Main Menu was chosen (a run resumes later from the start of its floor).
 signal quit_requested
+## Back was chosen on the menu between runs.
+signal closed
+
+## True = the Pause overlay of a run; false = the menu between runs. Set before the node enters the tree.
+var in_run := true
 
 
 ## Dims the screen and builds the centred card.
@@ -32,22 +39,28 @@ func _ready() -> void:
 	tile.custom_minimum_size = Vector2(56, 56)
 	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.TILE_ACTIVE, 18, Color(1, 1, 1, 0.14), 1))
-	var pi := UiIcon.make("pause", UiTheme.TEXT, 24)
+	var pi := UiIcon.make("pause" if in_run else "gear", UiTheme.TEXT, 24)
 	pi.position = Vector2(16, 16)
 	tile.add_child(pi)
 	v.add_child(tile)
-	var title := UiTheme.title_label(tr("ui.hud.paused"), 42)
+	var title := UiTheme.title_label(tr("ui.hud.paused" if in_run else "ui.menu.menu"), 42)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(title)
-	var resume := _row(v, tr("ui.pause.resume"), "play", GameSettings.key_text("pause"), "gold")
-	resume.pressed.connect(func() -> void: RunManager.paused = false)
-	var settings := _row(v, tr("ui.menu.settings"), "sliders", OS.get_keycode_string(KEY_ESCAPE), "")
+	var esc := OS.get_keycode_string(KEY_ESCAPE)
+	var resume := _row(v, tr("ui.pause.resume" if in_run else "ui.menu.back"), "play" if in_run else "back", esc, "gold")
+	resume.pressed.connect(func() -> void:
+		if in_run:
+			RunManager.paused = false
+		else:
+			closed.emit())
+	var settings := _row(v, tr("ui.menu.settings"), "gear", "", "")
 	settings.pressed.connect(func() -> void: settings_requested.emit())
-	var retreat := _row(v, tr("ui.hud.retreat"), "flag", tr("ui.pause.retreat_note"), "red")
-	retreat.pressed.connect(func() -> void: RunManager.retreat())
-	var quit := _row(v, tr("ui.menu.quit"), "exit", "", "")
+	if in_run:
+		var retreat := _row(v, tr("ui.hud.retreat"), "flag", tr("ui.pause.retreat_note"), "red")
+		retreat.pressed.connect(func() -> void: RunManager.retreat())
+	var quit := _row(v, tr("ui.menu.main_menu"), "exit", "", "")
 	quit.pressed.connect(func() -> void: quit_requested.emit())
-	var note := UiTheme.label(tr("ui.pause.quit_note"), 14, UiTheme.TEXT_DIM, "body_heavy")
+	var note := UiTheme.label(tr("ui.pause.quit_note" if in_run else "ui.menu.saved_note"), 14, UiTheme.TEXT_DIM, "body_heavy")
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(360, 0)
@@ -97,8 +110,8 @@ func _row(v: VBoxContainer, text: String, icon: String, hint: String, style: Str
 	return b
 
 
-## The pause key resumes.
+## The pause key resumes a run (Esc is handled by main.gd).
 func _unhandled_key_input(event: InputEvent) -> void:
-	if GameSettings.pressed(event, "pause"):
+	if in_run and GameSettings.pressed(event, "pause"):
 		RunManager.paused = false
 		get_viewport().set_input_as_handled()

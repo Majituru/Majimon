@@ -1,0 +1,287 @@
+{
+ "frames": [
+  {
+   "filename": "majimon-hit-aqua 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 1.png",
+   "frame": {
+    "x": 55,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 2.png",
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 3.png",
+   "frame": {
+    "x": 165,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 4.png",
+   "frame": {
+    "x": 0,
+    "y": 47,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 5.png",
+   "frame": {
+    "x": 55,
+    "y": 47,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 6.png",
+   "frame": {
+    "x": 110,
+    "y": 47,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 7.png",
+   "frame": {
+    "x": 165,
+    "y": 47,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 8.png",
+   "frame": {
+    "x": 0,
+    "y": 94,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  },
+  {
+   "filename": "majimon-hit-aqua 9.png",
+   "frame": {
+    "x": 55,
+    "y": 94,
+    "w": 55,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 47
+   },
+   "pivot": {
+    "x": 0.509090909090909,
+    "y": 0.5319148936170213
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "majimon-hit-aqua.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 220,
+   "h": 141
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 28,
+   "y": 25
+  },
+  "frameTags": [
+   {
+    "name": "majimon-hit-aqua",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ]
+ }
+}

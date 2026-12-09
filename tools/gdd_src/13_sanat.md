@@ -60,6 +60,26 @@
 - **Majimon (Temel / Evolve / Fusion):** Bekleme/yürüyüş, düz vuruş, skill hazırlığı ve atışı, **Öz Birikimi** (enerji küresi emilimi + zıplama/parlama), x10 hazır halkası, Evolve dönüşüm efekti.
 - **Monster & Boss:** Yürüyüş, saldırı, durum efektleri (Burn alevi, Soak mavi ton, Poison yeşil kabarcık, Stun yıldızı, Root sarmaşığı, Mark ışık ikonu, Armor Shred kırık kalkan), ölüm/infaz patlaması.
 
+- **Vuruş ve skill efektleri (karar 9 Aralık 2026):** her sınıfın iki efekti vardır; ikisi de elementine uyar ve canavarın üstünde ya da vurulan alanda oynar.
+  - **Vuruş efekti:** temel saldırı canavara değdiği anda (mermi varınca) canavarın üstünde oynar ve canavar yürürken onu izler. İkincil hedeflerde de oynar.
+  - **Skill efekti:** skill'in ana hedefinin olduğu alanda oynar (yerinde kalır); skill'in öteki hedeflerinde vuruş efekti görünür. Fusion formu iki elementinin skill efektini art arda oynatır.
+  - **Boyut:** Evolved ve Fusion formlarının efektleri bir boy büyüktür; Boss'un üstündeki vuruş efekti de bir boy büyüktür.
+  - **VFX ayarı:** Minimal yalnızca skill efektlerini, Balanced ikincil hedeflerdeki vuruşlar hariç hepsini, Full hepsini gösterir.
+
+| Sınıf | Vuruş efekti | Skill efekti |
+|---|---|---|
+| NajiMon | beyaz yıldız kıvılcımı | yerde yayılan şok halkası (Kinetic Shockwave) |
+| Fire | soğuyan kor kıvılcımları | çatlayan zemin ve alev patlaması (Magma Eruption) |
+| Water | su sıçraması ve halkalar | büyük su sütunu, damlalar ve dalga halkası (Tidal Bomb) |
+| Earth | taş parçaları ve zehir damlaları | yerden fırlayan kaya dikenleri, toz ve yeşil çatlaklar (Tectonic Rupture) |
+| Air | rüzgâr hilali | dönen rüzgâr girdabı (Tempest Vortex) |
+| Light | altın parıltı | gökten inen ışık sütunu (Solar Pillar) |
+| Void | mor duman pofu | dönen boşluk kapısı ve içe çöken parlama (Singularity) |
+| Life | yaprak ve diken saçılması | yerden çıkan dikenler ve sarmaşıklar (Overgrowth) |
+| Death | soluk tırpan hilali ve ruh dumanı | tırpan savruluşu, yükselen kafatasları ve ruh dumanı (Reaper's Harvest) |
+
+Efektler PixelLab'in VFX aracıyla kurulur ve hesaptaki **My effects** listesine "Majimon Hit - …" / "Majimon Skill - …" adlarıyla kaydedilir (üretim hakkı harcamaz); tarif `tools/art_vfx.json`'dadır. Efekt görseli yoksa eski çizim (halka) kullanılır.
+
 **Sahne yoğunluğu testi:** "her türden tek büyük sprite" kuralı toplam tür sayısını sınırlamaz. Ordu 9 temel + 9 Evolved + 28 Fusion türüne kadar çıkabilir.
 
 - **Görünür ordu:** en fazla **{{P:visible_army_max}} sprite** gösterilir. Fazlası formasyonun arka sırasında "+N" rozetiyle birleştirilir; hasar hesabı tüm türleri kapsar.

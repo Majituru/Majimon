@@ -17,6 +17,8 @@ PixelLab uretimi MCP araclariyla yapilir (unzoom_image vb.); bu betik onun onces
   python3 art_import.py chars-animate [ANAHTAR ...] [--only=Ad] [--redo]  # animasyonlari siraya koyar (1 hak / animasyon)
   python3 art_import.py anims [ANAHTAR ...]  # Character kareleri -> game/art/<tur>/anim/<kimlik>_<klip>.png sayfalari (hak harcamaz)
   python3 art_import.py fx                   # atmosfer partikulleri: tools/art_raw/fx -> game/art/fx (hak harcamaz)
+  python3 art_import.py vfx-fetch            # vurus / skill efektlerinin sayfalarini indirir (art_vfx.json; hak harcamaz)
+  python3 art_import.py vfx                  # efekt sayfalari -> game/art/vfx/<anahtar>.png seritleri + index.json
 Ham ciktilar saklanir: son islem (kesme, ayna) uretim hakki harcamadan yeniden yapilabilir.
 """
 import glob
@@ -713,6 +715,64 @@ def fx():
     print(n, "partikul islendi")
 
 
+VFX = os.path.join(ROOT, "tools", "art_vfx.json")
+VFX_URL = "https://api.pixellab.ai/mcp/pixel-tools/%s/%s.%s"
+
+
+def vfx_fetch():
+    """Vurus ve skill efektleri (GDD 13.1): PixelLab VFX aracinda kurulup "My effects"e kaydedilen efektlerin
+    disa aktarimini (sayfa PNG + kare JSON) tools/art_raw/vfx/ altina indirir. Tarif: tools/art_vfx.json."""
+    out = os.path.join(RAW, "vfx")
+    os.makedirs(out, exist_ok=True)
+    n = 0
+    for e in json.load(open(VFX, encoding="utf-8"))["effects"]:
+        for ext in ("png", "json"):
+            dst = os.path.join(out, "%s.%s" % (e["key"], ext))
+            r = subprocess.run(["curl", "-sS", "-f", "--max-time", "60", "-o", dst, VFX_URL % (e["image"], e["slug"], ext)],
+                               capture_output=True, text=True)
+            if r.returncode:
+                print("  indirilemedi:", e["key"], ext, r.stderr.strip()[:120])
+            else:
+                n += 1
+    print(n, "dosya indirildi")
+
+
+def vfx():
+    """Efekt sayfalari -> game/art/vfx/<anahtar>.png (kareler tek sirada) ve index.json (kare sayisi, hucre
+    boyutu, pivot, hiz, zemine oturma). Sondaki bos kareler atilir; `last` verilmisse o kareden sonrasi
+    kullanilmaz. Piksel degismez."""
+    src = os.path.join(RAW, "vfx")
+    dst = os.path.join(ART, "vfx")
+    os.makedirs(dst, exist_ok=True)
+    index = {}
+    for e in json.load(open(VFX, encoding="utf-8"))["effects"]:
+        k = e["key"]
+        png, meta = os.path.join(src, k + ".png"), os.path.join(src, k + ".json")
+        if not (os.path.exists(png) and os.path.exists(meta)):
+            print("  eksik:", k)
+            continue
+        im = Image.open(png).convert("RGBA")
+        frames = json.load(open(meta, encoding="utf-8"))["frames"]
+        cells = [im.crop((f["frame"]["x"], f["frame"]["y"], f["frame"]["x"] + f["frame"]["w"],
+                          f["frame"]["y"] + f["frame"]["h"])) for f in frames]
+        if int(e.get("last", 0)) > 0:
+            cells = cells[:int(e["last"])]
+        while len(cells) > 1 and cells[-1].getbbox() is None:
+            cells.pop()
+        w, h = cells[0].size
+        strip = Image.new("RGBA", (w * len(cells), h), (0, 0, 0, 0))
+        for i, c in enumerate(cells):
+            strip.paste(c, (i * w, 0))
+        strip.save(os.path.join(dst, k + ".png"))
+        pv = frames[0].get("pivot", {"x": 0.5, "y": 0.5})
+        index[k] = {"frames": len(cells), "w": w, "h": h, "px": round(pv["x"] * w), "py": round(pv["y"] * h),
+                    "fps": e["fps"], "ground": bool(e.get("ground", False))}
+    with open(os.path.join(dst, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=1, sort_keys=True)
+        f.write("\n")
+    print(len(index), "efekt islendi")
+
+
 def cutout(im, keep_pockets=False, tol=14, pocket_min=10):
     """Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler."""
     im = im.convert("RGBA")
@@ -809,6 +869,8 @@ def process(group=None):
         unit_anims()
     if group in (None, "9_fx"):
         fx()
+    if group is None:
+        vfx()
 
 
 def sheet(group, raw=False, out_dir="/private/tmp/claude-501/s/861880102722/scratchpad/px"):
@@ -874,6 +936,10 @@ if __name__ == "__main__":
                       only=[a[7:] for a in sys.argv[2:] if a.startswith("--only=")] or None, redo="--redo" in sys.argv)
     elif cmd == "anims":
         unit_anims(sys.argv[2:] or None)
+    elif cmd == "vfx-fetch":
+        vfx_fetch()
+    elif cmd == "vfx":
+        vfx()
     elif cmd == "fx":
         fx()
     elif cmd == "sheet":

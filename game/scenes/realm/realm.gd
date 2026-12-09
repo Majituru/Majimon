@@ -101,7 +101,7 @@ func _process(_delta: float) -> void:
 
 
 ## Keyboard shortcuts (GDD 12.3, rebindable in Settings): Pause, Continuous Wave, Select Card; F5 cycles game speed
-## (developer only). Esc (Settings) is handled by main.gd.
+## (developer only). Esc (the game menu = this Pause overlay) is handled by main.gd.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
