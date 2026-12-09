@@ -87,37 +87,37 @@
   "body": "quad",
   "subject": "a small tan and cream fox pup with big ears and a bushy tail, on four legs"
  },
- "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death.",
+ "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death. Olum duz olumdur (karar 9 Aralik 2026): vurus, kesik ya da carpma efekti cizilmez, nasil oldurulecegi sprite'a bagli degildir. death_from: uretilmis klipte vurus izi tasiyan ilk karelerin sayisi (varsayilan UNIT_DEATH_FROM); death-trim bu kareleri PixelLab'teki klipten de atar.",
  "enemy_moves": {
   "quad": {
    "Idle": "idle in place: breathing heavily, the chest rises and falls, the head shifts slightly and the tail sways; all four feet stay planted; it ends in exactly the pose it started in",
    "Walk": "walking forward in place with a steady four-legged walk cycle: the legs step one after another, the head bobs slightly and the tail sways",
-   "Death": "defeated: it flinches back as if struck hard (no slash, weapon or impact effect is drawn), its legs give way and it collapses onto its side on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its legs give way and it collapses onto its side on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
   },
   "biped": {
    "Idle": "idle in place: breathing heavily, the chest rises and falls and the arms shift slightly; the feet stay planted; it ends in exactly the pose it started in",
    "Walk": "walking forward in place on its two legs: the legs step one after the other with heavy steps and the arms swing",
-   "Death": "defeated: it staggers back as if struck hard (no slash, weapon or impact effect is drawn), drops to its knees and collapses forward onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, drops to its knees and collapses forward onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
   },
   "float": {
    "Idle": "hovering in place: the body bobs gently up and down while the wings beat slowly; it ends in exactly the pose it started in",
    "Walk": "flying forward in place: steady beats of its wings, the body bobs slightly with each beat",
-   "Death": "defeated: it jolts as if struck hard (no slash, weapon or impact effect is drawn), loses its lift, tumbles down to the ground and lies still, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, loses its lift, tumbles down to the ground and lies still, then its body breaks apart into small drifting particles that fade away until nothing is left"
   },
   "crawl": {
    "Idle": "idle in place: its raised head sways slowly from side to side and its body shifts; it ends in exactly the pose it started in",
    "Walk": "slithering forward in place: its long body ripples in smooth S-shaped waves along the ground while the head stays raised",
-   "Death": "defeated: it rears back as if struck hard (no slash, weapon or impact effect is drawn), goes limp and drops flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, goes limp and drops flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
   },
   "bug": {
    "Idle": "idle in place: its legs shift, its feelers twitch and the body rises and falls slightly; it ends in exactly the pose it started in",
    "Walk": "scuttling forward in place: its thin legs step quickly one after another, the body stays low and steady",
-   "Death": "defeated: it flinches back as if struck hard (no slash, weapon or impact effect is drawn), its legs curl in and it drops onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its legs curl in and it drops onto the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
   },
   "plant": {
    "Idle": "idle in place: its leaves rustle and its vines sway slowly; the roots stay planted; it ends in exactly the pose it started in",
    "Walk": "shuffling forward in place on its root feet: the roots step one after another and the leafy body sways from side to side",
-   "Death": "defeated: it shudders as if struck hard (no slash, weapon or impact effect is drawn), its leaves wither and droop and it collapses into a heap on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its leaves wither and droop and it collapses into a heap on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left"
   }
  },
  "enemies": {
@@ -159,6 +159,7 @@
    "Walk": "plodding slowly forward in place: its four thick legs take heavy slow steps one after another, the boulder shell rocks slightly; it stays a tortoise with the same shell and head"
   },
   "spore_pod": {
+   "death_from": 4,
    "body": "plant",
    "subject": "a carnivorous plant creature with a wide open fanged mouth, green purple-spotted skin and clusters of purple spore berries on its back, standing on root feet",
    "Attack": "attacking: it leans back, its mouth swells and it spits a ball of purple poison spores forward, then returns to its ready stance"
@@ -202,15 +203,17 @@
    "Attack": "attacking: it lifts two thick tentacles high and whips them down hard in front of it one after the other, then returns to its ready stance",
    "Idle": "idle in place: its big head pulses slowly and the tips of its tentacles curl and uncurl; it ends in exactly the pose it started in",
    "Walk": "crawling forward in place on its tentacles: the tentacles reach forward and pull in rolling waves while the big head bobs",
-   "Death": "defeated: it recoils as if struck hard (no slash, weapon or impact effect is drawn), its tentacles go limp and it slumps flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left",
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its tentacles go limp and it slumps flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left",
    "Skill": "special attack: it lifts several tentacles up, its crown glows and glowing blue orbs of water form above it and are hurled forward, then returns to its ready stance"
   },
   "talon_harpy": {
+   "death_from": 4,
    "body": "biped",
    "subject": "a white and grey feathered harpy bird creature with wild spiky feathers, long clawed wing arms and big taloned feet, standing upright",
    "Attack": "attacking: it hops up a little and rakes forward with its clawed wing arms in two quick slashes, then returns to its ready stance"
   },
   "cumulus_ram": {
+   "death_from": 4,
    "body": "quad",
    "subject": "a huge ram with big curled horns and a thick fleece of grey storm cloud with small sparks of lightning, on four hooved legs",
    "Attack": "attacking: it lowers its horned head, charges a short step and butts forward hard with a gust of wind, then returns to its ready stance"
@@ -219,14 +222,15 @@
    "body": "float",
    "subject": "a blue and white hawk in flight with its wings spread wide and teal wind trails on the wing tips",
    "Attack": "attacking: it beats both wings forward in one sharp stroke and throws a curved teal blade of wind forward, then returns to its ready stance",
-   "Death": "defeated: it jolts as if struck hard, its wings fold and it drops to the ground, then the whole body breaks apart into small drifting feathers and particles that fade away; the last frames are completely empty, nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its wings fold and it drops to the ground, then the whole body breaks apart into small drifting feathers and particles that fade away; the last frames are completely empty, nothing is left"
   },
   "zephyr_wisp": {
+   "death_from": 4,
    "body": "float",
    "subject": "a small spinning white and blue whirlwind with two glowing eyes",
    "Attack": "attacking: it spins faster, stretches forward and lashes out with a whip of wind, then shrinks back to its normal spin, then returns to its ready stance",
    "Walk": "spinning forward in place: the funnel of wind whirls round and round quickly and sways from side to side",
-   "Death": "defeated: it wobbles as if struck hard (no slash, weapon or impact effect is drawn), its spin slows and the funnel unravels into loose wisps of air that drift apart until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its spin slows and the funnel unravels into loose wisps of air that drift apart until nothing is left"
   },
   "tempest_roc": {
    "body": "biped",
@@ -252,6 +256,7 @@
    "Attack": "attacking: it rears its head back, then spits a glowing ball of embers forward from its mouth, then returns to its ready stance"
   },
   "ember_beetle": {
+   "death_from": 4,
    "body": "bug",
    "subject": "a small round beetle with a glowing orange lava shell and dark legs",
    "Attack": "attacking: it hops forward and rams with its glowing shell in a small burst of sparks, then hops back, then returns to its ready stance",
@@ -310,6 +315,7 @@
    "Death": "defeated: it wails, its misty body thins and tears apart into wisps of purple smoke that drift upward until nothing is left"
   },
   "dusk_bat": {
+   "death_from": 4,
    "body": "float",
    "subject": "a large dark purple bat with red eyes and bony wings spread wide, flying",
    "Attack": "attacking: it folds its wings and dives forward in a quick swooping bite, then flaps back up, then returns to its ready stance"
@@ -334,6 +340,7 @@
    "Attack": "attacking: its body stays exactly where it is, looking toward the left side of the image; it only dips its head down and jabs its golden horn upward in a short hard thrust, a small flash of light at the horn tip, then lifts its head back to its ready stance; the horn stays on the left side of the body in every frame"
   },
   "prism_owl": {
+   "death_from": 4,
    "body": "float",
    "subject": "a white and gold owl with crystal feathers in pale rainbow colours and its wings spread wide, hovering",
    "Attack": "attacking: its eyes glow bright and it fires a thin piercing beam of golden light forward, then returns to its ready stance"
@@ -351,6 +358,7 @@
    "Skill": "light wave: it spreads its golden wings wide, its halo blazes and a wide crescent wave of golden light sweeps forward from its wings, then it folds them back to its ready stance"
   },
   "rift_panther": {
+   "death_from": 4,
    "body": "quad",
    "subject": "a sleek black-purple panther with tiny stars in its fur and a long curled tail, crouching low on four legs",
    "Attack": "attacking: it pounces a short step forward and slashes with one front paw, leaving a streak of purple shadow, then returns to its ready stance"

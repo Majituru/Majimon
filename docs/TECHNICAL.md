@@ -64,6 +64,8 @@ MajiMon-Planing/
 │   ├── gdd_blocks.json        ÜRETİLİR (build_gdd.py → md2docx.js ara dosyası)
 │   ├── PROGRESS.md            v2.0 teslim özeti ve dondurulmuş denge sonuçları
 │   ├── art_import.py, art_maps.py, art_cards.py   Görsel hattı: konsept → PixelLab → game/art (§4.12)
+│   ├── art_hero.py            Ana karakterin göz düzeltmesi: boş göz akı doldurulur, gözler yeşil (§4.12)
+│   ├── art_outline.py, art_outline.json   Dış çizgi düzeltmesi (kural) ve kaydı: anahtar → renk, PixelLab'e kaydedilen hedefler (§4.12)
 │   ├── art_manifest.json      Görsel hattının durumu: konsept, PixelLab işi, ham ve işlenmiş dosya (art_import.py yazar)
 │   ├── art_library.json       PixelLab hesabındaki karşılıklar: nesne, galeri görseli, harita kimlikleri
 │   ├── art_flip.json, art_opts.json, art_maps.json   Elle: çevrilecek sprite'lar, kesme ve harita ayarları
@@ -390,7 +392,10 @@ python3 art_import.py plan                 # konsept klasörünü tarar, manifes
 python3 art_import.py upload GRUP          # konseptleri PixelLab'e yükler
 python3 art_import.py unzoom GRUP          # PixelLab unzoom_image işlerini başlatır (görsel başına 0.1 hak)
 python3 art_import.py fetch                # biten işleri tools/art_raw/ altına indirir
-python3 art_import.py process [GRUP]       # keser, kırpar, çevirir, game/art'a yazar (kart: art_cards.py)
+python3 art_import.py process [GRUP]       # keser, dış çizgiyi düzeltir, kırpar, çevirir, game/art'a yazar (kart: art_cards.py)
+python3 art_import.py death-trim [ANAHTAR ...]      # PixelLab'teki ölüm kliplerinden vuruş izi taşıyan kareleri atar (hak harcamaz)
+python3 art_import.py outline-push [ANAHTAR ...]    # dış çizgi düzeltmesini PixelLab'teki Character / Object'lere kaydeder (hak harcamaz)
+python3 art_import.py outline-check [ANAHTAR ...] [--table=DOSYA]   # hesaptaki Character'ları yeniden indirir, kontrol tablosu
 python3 art_import.py maps [GRUP|ANAHTAR]  # bölgeleri üç katmana böler (art_maps.py)
 python3 art_import.py sheet GRUP           # gözle denetim sayfası (yön, kesim)
 python3 art_import.py library [GRUP]       # işlenmiş görselleri PixelLab hesabına kaydeder
@@ -404,7 +409,7 @@ python3 art_import.py balance              # kalan üretim hakkı
 
 - **Gruplar ve sıra:** `1_core` (ana karakter, LunaMon, 9 temel, 9 Evolved), `2_act1_maps`, `3_act1_monsters`, `4_cards`, `5_fusion`, `6_act2_monsters`, `7_act2_maps`.
 - **PixelLab çağrıları:** araç, MCP sunucusunu doğrudan çağırır (`tools/art_import.py::mcp_call`); anahtar `~/.claude.json` içindeki bu projenin MCP ayarından okunur ve depoya hiç yazılmaz. Çevirme `unzoom_image`'dır: konseptin piksel ızgarasını bulur ve görseli o ızgaraya indirir.
-- **İşleme (`tools/art_import.py::process`):** kenardan başlayan beyaza yakın zemin silinir (`tools/art_import.py::cutout`), görsel içeriğine kırpılır, `tools/art_flip.json`'daki anahtarlar yatay çevrilir. Görsele özel kesme ayarı `tools/art_opts.json`'dadır.
+- **İşleme (`tools/art_import.py::process`):** kenardan başlayan beyaza yakın zemin silinir (`tools/art_import.py::cutout`), sprite'a dış çizgi düzeltmesi uygulanır (aşağıda), görsel içeriğine kırpılır, `tools/art_flip.json`'daki anahtarlar yatay çevrilir. Görsele özel kesme ayarı `tools/art_opts.json`'dadır.
 - **Yön kuralı:** ordu (ana karakter, LunaMon, Majimon, Fusion) sağa, düşmanlar sola bakar. Yeni parti işlendikten sonra `sheet` çıktısına bakılır; ters bakanların anahtarı `art_flip.json`'a eklenir ve `process` yeniden çalıştırılır.
 - **Haritalar (`tools/art_maps.py::build`):** (1) konsept, sol ve sağ kenarı bindirilip en az farklı dikişle yatay kesintisiz yapılır (`tools/art_maps.py::seamless_x`); (2) zemin bandı kendisinin yarım periyot kaydırılmış kopyasıyla dikilir ve dikey periyodik yapılır (`tools/art_maps.py::stack_y`, `tools/art_maps.py::periodic_y`); (3) alt şerit, oyunda altına gelecek zemine karşı dikilir ve dikişin üstü saydam olur. Zemin bandının satırları `tools/art_maps.py::detect_bands` ile bulunur; bölgeye özel değerler `tools/art_maps.json`'a yazılır. `VIEW_H` ve `FRONT_TOP` sabitleri `Visuals.world_view_size` ve `Visuals.MAP_FRONT_TOP / MAP_SCALE` ile aynı olmalıdır.
 - **Kartlar (`tools/art_cards.py::finish`):** nadirlik plakası, isim plakası ve açıklama kutusu renk ve ölçü sınamasıyla bulunur; plakadaki gömülü yazı silinir; kart, oyunda küçültülürken pikselleri eşit kalsın diye tam sayı katla büyütülür. Kutu oranları `game/art/cards/layout.json`'a yazılır. Bu dosya dışa aktarımda `*.json` süzgecine dahil edilmelidir (§11).
@@ -416,6 +421,14 @@ python3 art_import.py balance              # kalan üretim hakkı
 - **Ana karakter = PixelLab Character (`tools/art_import.py::characters`):** animasyon yalnızca **Characters** bölümündeki karakterlere yapılabildiği için ana karakter ayrıca Character olarak kurulur. Yol: oyundaki sprite 192×240 tuvale oturtulur → `rotate_image` öteki 7 yönü çizer (6 hak) → `create_character` (v3, tüm yönler bizden: içe aktarma, 0,25 hak) → `animate_character`. Oyundaki sprite PixelLab'in **south-east** yönüdür (sağa bakan 3/4 görünüm); animasyonlar **yalnızca bu yönde** üretilir, çünkü ana karakter sahnede hiç dönmez. Animasyonlar (256×256 tuval, karakter ölçeği oyundaki sprite ile aynı): Idle 8, Walk 8, Run 8, Cast 9, Hurt 5, Death 9, Revive 9 (çömelip alevi parlatır; run başı), Get Up 9 (Death'in son karesinden başlar). Şablon ve serbest hareketlerde `pixminimax` kipi kullanılır (yön başına 1 hak); Cast `v3` ile yapıldı (8 hak). `python3 art_import.py characters` kareleri `tools/art_raw/hero_character/` altına indirir (`rotations/<yön>.png`, `anim/<ad>/NN.png`; hak harcamaz). Sonradan eklenen bitişler: Exhausted 9 (tek dize), Retreat 9 (büyü girdabı), Victory 9. Kimlikler `art_library.json` → `characters.hero`. `characters` ve `process` komutları kareleri oyun sayfalarına da çevirir (`tools/art_import.py::hero_anims` → `game/art/hero/anim/`); oyundaki kullanım §4.14'tedir.
 - **PixelLab kütüphanesi (`tools/art_import.py::library`):** sprite'lar tek yönlü **Object** olarak içe aktarılır (en çok 256×256; daha büyükleri Creator galerisine gider), kartlar ve harita katmanları **Creator galerisine**, her bölgenin birleşik sahnesi 64 px karolara bölünüp **Map** olarak kaydedilir (`tools/art_maps.py::scene`). Hepsi `Majimon 1–7` klasörlerine dosyalanır; kimlikler `tools/art_library.json`'dadır. Bu adım üretim hakkı harcamaz.
 - **Godot'a alma:** yeni dosyalardan sonra `Godot --headless --path game --import` çalıştırılır.
+
+**Dış çizgi düzeltmesi (GDD §13, karar 9 Aralık 2026).** Kural `tools/art_outline.py`'dedir (kullanıcının `outline_v2` betiğiyle piksel piksel aynı sonucu verir; numpy ile hızlandırılmıştır): `clear_soft` (yarı saydamları sil) → `strip_stuck` (koyu çizginin dışına yapışmış açık kenar piksellerini tek turda sil) → kenarı yerinde tek renge boya (`fix`); renk `pick` ile koyu kenar piksellerinin en sık rengi; `check` kenar rengi sayısını ve yarı saydam sayısını verir. Tek dosya için: `python3 art_outline.py giris.png cikis.png "#0a1121"`.
+
+- **Oyun dosyaları:** `tools/art_import.py::outlined` düzeltmeyi her üretimde uygular: `process` içinde sprite'lara (kesmeden sonra, kırpmadan önce), `unit_anims` ve `hero_anims` içinde her kareye (ana karakterde hücreye kaydırıldıktan sonra). Renk `outline_color`: Character'ı olan anahtarda `art_raw/<anahtar>_character/rotations/` altındaki 8 yönden, olmayanda (Fusion, Act 2 canavarı) sprite'ın kendisinden. Kartlar, haritalar, `fx` ve `vfx` dokunulmaz. Düzeltme yinelenebilir: düzeltilmiş görsele yeniden uygulanınca hiçbir şey değişmez.
+- **PixelLab hesabı (`outline_push`):** Character ZIP'i indirilir, 8 yön PNG olarak, her animasyon kayıpsız GIF olarak (`_gif`: kare başına renk tablosu, aynı kareler birleştirilmez, çözülüp doğrulanır) `save_to_asset` ile yerine kaydedilir (`character:<id>:<yön>[:<grup>]`); sprite Object / galeri görselleri depodaki düzeltme öncesi sürümden (`SPRITE_REV`, aynı tuval) düzeltilip `object:<id>` / `gallery:<id>` hedefine kaydedilir. Zaten düzgün görsel yeniden kaydedilmez; kayıt `tools/art_outline.json` (anahtar → renk + kaydedilen hedefler). PixelLab'in görsel araçları kullanılmaz, hiçbir şey silinmez; PixelLab değiştirilen kareleri saklar.
+- **Ana karakterin gözleri (`tools/art_hero.py::fix_eyes`, GDD §13):** `outlined` ana karakterde önce bunu uygular. Yüz = ten rengindeki en büyük bağlı bölge (`face_box`); yüzün göz bandındaki gri kümeler (en az `EYE_MIN` piksel), kutularındaki kahverengi iris pikselleri ve onlara değen camgöbeği artıklar parlaklığa göre yeşile çevrilir (`IRIS_RAMP`); yüzün içindeki kapalı küçük saydam bölgeler göz akıyla doldurulur. Oyunda kullanılmayan yön görsellerinde (south, east, south-west, west) iris kahverengidir; kutular elle verilir (`ROTATION_EYES`). Yinelenebilir. Hesaba kayıt bir kez, düzeltme öncesi karelerden yapıldı (dış çizgisi düzeltilmiş karelerde boşlukların çevresi koyuya boyanmıştı).
+- **Ölüm kırpması (`death_trim`, GDD §13):** PixelLab'teki canavar ölüm kliplerinden vuruş izi taşıyan kareleri atar (klip = duran poz + `death_start` sonrası kareler); `art_library.json` kare sayısını günceller. Kırpılmış klip yeniden kırpılmaz.
+- **Kontrol (`outline_check`):** hesaptan yeniden indirir; her yön ve animasyon için kenar rengi sayısı 1 (boş karede 0), yarı saydam 0, karakterin bütün görsellerinde tek renk.
 
 ### 4.13. Mouse vuruşu, şeritler ve kamera (GDD §2.3, §3.7, §13.1, §18)
 
@@ -477,7 +490,7 @@ python3 art_import.py balance              # kalan üretim hakkı
 |---|---|
 | Kapalı klip (Idle, Walk, Attack, Skill; son kare = ilk kare) | son kare atılır (8 kare) |
 | Açık koşu (Run) | ilk kareler duran pozdan koşuya geçiştir: son karenin en çok benzediği kareden sonrası alınır, sayfa temiz bir döngüdür (4–8 kare) |
-| Ölüm (Death) | `UNIT_DEATH_FROM` (3) karesinden başlar; son kare boştur |
+| Ölüm (Death) | Düz ölüm (GDD §13): vuruş izi taşıyan ilk kareler oyuna girmez (`tools/art_import.py::death_start`: üretilmiş 9 karelik klipte `art_anims.json` `death_from`, yoksa `UNIT_DEATH_FROM` (3); `death-trim` ile PixelLab'te kırpılmış klipte yalnızca duran poz atılır); son kare boştur |
 
 Toplam 263 sayfa (90 Majimon, 3 LunaMon, 170 canavar). Godot tarafında tablo yoktur: kare sayısı sayfa genişliğinden, figürün hücredeki yeri durağan sprite'ın boyundan hesaplanır (`Visuals.UNIT_CELL`, `UNIT_FOOT`, `UNIT_FIT` = araçtaki `CHAR_CANVAS`, `CHAR_FOOT`, `CHAR_FIT`). Klip süreleri `Visuals.UNIT_CLIP_S` (saniye; kare sayısından bağımsız).
 
@@ -729,6 +742,9 @@ Godot sütunundaki dosyalar **planlanandır**. Dosya yazılınca referans `` `ga
 | Test vektörü ekle | `tools/export_json.py::§3)` `tools/export_json.py::tv` | §15.6-A |
 | Çapraz kontrol ekle | `tools/crosscheck.py::ok` | — |
 | Yeni görsel ekle (sprite, kart) | `tools/art_import.py::plan` `tools/art_import.py::upload` `tools/art_import.py::unzoom` `tools/art_import.py::fetch` `tools/art_import.py::process` `tools/art_import.py::sheet` | §13 |
+| Dış çizgi düzeltmesi (açık noktaları temizle; oyun + PixelLab hesabı) | — | `tools/art_outline.py::fix` `tools/art_outline.py::pick` `tools/art_outline.py::check` `tools/art_import.py::outlined` `tools/art_import.py::outline_color` `tools/art_import.py::outline_push` `tools/art_import.py::outline_check` | §13 |
+| Ana karakterin gözleri (yeşil, boşluk doldurma) | — | `tools/art_hero.py::fix_eyes` `tools/art_hero.py::face_box` `tools/art_import.py::outlined` | §13 |
+| Düz ölüm: ölüm klibinden vuruş karelerini at | — | `tools/art_import.py::death_start` `tools/art_import.py::death_trim` `tools/art_import.py::unit_anims` | §13 |
 | Sprite yönünü ya da kesimini düzelt | `tools/art_flip.json`, `tools/art_opts.json` → `tools/art_import.py::process` `tools/art_import.py::cutout` | §13 |
 | Bölge harita katmanları | `tools/art_maps.py::build` `tools/art_maps.py::seamless_x` `tools/art_maps.py::detect_bands` · Godot: `game/scenes/realm/world_view.gd::_draw_back` `game/scenes/realm/world_view.gd::_draw_front` `game/scenes/realm/world_view.gd::_draw_strip` | §13.1 |
 | Kart görseli ve yazı kutuları | `tools/art_cards.py::finish` · Godot: `game/scenes/ui/card_picker.gd::_picture_card` `game/scenes/ui/card_picker.gd::_pic_box` | §13.1 |

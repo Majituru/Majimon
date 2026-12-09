@@ -19,6 +19,10 @@ PixelLab uretimi MCP araclariyla yapilir (unzoom_image vb.); bu betik onun onces
   python3 art_import.py fx                   # atmosfer partikulleri: tools/art_raw/fx -> game/art/fx (hak harcamaz)
   python3 art_import.py vfx-fetch            # vurus / skill efektlerinin sayfalarini indirir (art_vfx.json; hak harcamaz)
   python3 art_import.py vfx                  # efekt sayfalari -> game/art/vfx/<anahtar>.png seritleri + index.json
+  python3 art_import.py death-trim [ANAHTAR ...]     # PixelLab'teki olum kliplerinden vurus izi tasiyan kareleri atar
+  python3 art_import.py outline-push [ANAHTAR ...]   # dis cizgi duzeltmesini PixelLab hesabindaki Character / Object'lere kaydeder
+  python3 art_import.py outline-check [ANAHTAR ...]  # hesaptaki Character'lari yeniden indirir, kontrol tablosunu yazar
+Dis cizgi duzeltmesi (art_outline.py): sprite ve Character kareleri oyuna girerken her zaman uygulanir (process, anims).
 Ham ciktilar saklanir: son islem (kesme, ayna) uretim hakki harcamadan yeniden yapilabilir.
 """
 import glob
@@ -30,6 +34,10 @@ import sys
 from collections import deque
 
 from PIL import Image, ImageChops, ImageDraw, ImageStat
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -I ile calisirken de kardes moduller bulunsun
+import art_outline
+import art_hero
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Majimon Character & Maps")
@@ -224,13 +232,14 @@ def display_name(k, e):
 
 
 def _lib_upload(path, state):
-    """Bir dosyayi PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir)."""
+    """Bir dosyayi (PNG ya da GIF) PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir)."""
     import time
     if time.time() - state.get("t", 0) > 600:
         state["url"] = re.search(r"https://api\.pixellab\.ai/v2/uploads/\S+", mcp_call("get_upload_url", {})).group(0)
         state["t"] = time.time()
+    name = "upload.gif" if path.endswith(".gif") else "upload.png"
     with open(path, "rb") as fh:
-        out = subprocess.run(["curl", "-sS", "-F", "file=@-;filename=upload.png", state["url"]], stdin=fh, capture_output=True, text=True).stdout
+        out = subprocess.run(["curl", "-sS", "-F", "file=@-;filename=" + name, state["url"]], stdin=fh, capture_output=True, text=True).stdout
     return json.loads(out)["ref"]
 
 
@@ -449,6 +458,228 @@ def characters(key=None):
     unit_anims([key] if key else None)
 
 
+OUTLINE_FILE = os.path.join(ROOT, "tools", "art_outline.json")   # dis cizgi kaydi: anahtar -> {color, saved: [hedef, ...]}
+OUTLINE_WORKERS = 6      # outline-push'un ayni anda yaptigi kayit sayisi
+SPRITE_REV = "c85fcf1"   # hesaba Object / galeri olarak yuklenen sprite'larin (duzeltme oncesi) depo surumu
+
+
+def _char_zip(cid, tmp):
+    """Bir Character'in ZIP'ini indirir ve acar: (rotations {yon: Image}, anims {klasor adi: {yon: [Image, ...]}}).
+    ZIP guvenilmez veridir: kendi gecici klasorunde kalir, yalnizca PNG'ler PIL ile okunur."""
+    import io
+    import zipfile
+    z = os.path.join(tmp, "c.zip")
+    code = subprocess.run(["curl", "-sS", "-L", "-A", "majimon-art-import/1.0", "-o", z, "-w", "%{http_code}", CHAR_DOWNLOAD % cid],
+                          capture_output=True, text=True).stdout
+    if code != "200":
+        raise RuntimeError("indirme %s" % code)
+    rot, anims = {}, {}
+    with zipfile.ZipFile(z) as zf:
+        for name in sorted(zf.namelist()):
+            part = name.split("/")
+            if not name.endswith(".png") or ".." in part:
+                continue
+            if len(part) == 3 and part[1] == "rotations":
+                rot[part[2][:-4]] = Image.open(io.BytesIO(zf.read(name))).convert("RGBA")
+            elif len(part) == 5 and part[1] == "animations":
+                anims.setdefault(part[2], {}).setdefault(part[3], []).append(Image.open(io.BytesIO(zf.read(name))).convert("RGBA"))
+    return rot, anims
+
+
+def _same(a, b):
+    """Iki gorselin gorunen pikselleri ayni mi (saydam piksellerin altindaki renk sayilmaz)."""
+    if a.size != b.size:
+        return False
+    x, y = a.convert("RGBA"), b.convert("RGBA")
+    return x.getchannel("A").tobytes() == y.getchannel("A").tobytes() and not ImageChops.difference(
+        Image.composite(x, Image.new("RGBA", x.size), x.getchannel("A")), Image.composite(y, Image.new("RGBA", y.size), y.getchannel("A"))).getbbox()
+
+
+def _gif(frames):
+    """Kareleri kayipsiz bir GIF'e cevirir (save_to_asset bir animasyonu boyle alir): her kare kendi renk tablosuyla,
+    tam tuval, onceki kare silinerek. Ayni kareler birlestirilmez (kare sayisi korunur); sonuc cozulup karelerle
+    piksel piksel karsilastirilir."""
+    import io
+    import struct
+    w, h = frames[0].size
+    out = bytearray(b"GIF89a" + struct.pack("<HHBBB", w, h, 0x70, 0, 0) + b"\x21\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00")
+    for im in frames:
+        rgba = im.convert("RGBA")
+        px = rgba.load()
+        cols = sorted({c[:3] for _n, c in rgba.getcolors(w * h) if c[3]})
+        if len(cols) > 255:
+            raise RuntimeError("karede 255'ten cok renk var: %d" % len(cols))
+        index = {c: i for i, c in enumerate(cols)}
+        data = bytes(index[px[x, y][:3]] if px[x, y][3] else 255 for y in range(h) for x in range(w))
+        pal = Image.frombytes("P", (w, h), data)
+        flat = [v for c in cols for v in c]
+        pal.putpalette(flat + [0] * (768 - len(flat)))
+        buf = io.BytesIO()
+        pal.save(buf, "GIF", transparency=255, optimize=False, interlace=False)
+        g = buf.getvalue()
+        # tek karelik GIF'i ayristir: renk tablosu, saydam indeks, kare verisi
+        flags = g[10]
+        n = 3 * (2 << (flags & 7)) if flags & 0x80 else 0
+        table, i, transp = g[13:13 + n], 13 + n, 255
+        while g[i] != 0x2C:
+            if g[i] != 0x21:
+                raise RuntimeError("beklenmeyen GIF blogu")
+            if g[i + 1] == 0xF9 and g[i + 3] & 1:
+                transp = g[i + 6]
+            i += 2
+            while g[i]:
+                i += g[i] + 1
+            i += 1
+        desc = g[i:i + 10]
+        if desc[9] or struct.unpack("<HHHH", desc[1:9]) != (0, 0, w, h):
+            raise RuntimeError("beklenmeyen GIF karesi")
+        j = i + 11
+        while g[j]:
+            j += g[j] + 1
+        bits = (len(table) // 3).bit_length() - 2
+        out += b"\x21\xF9\x04" + bytes([0x09]) + struct.pack("<H", 10) + bytes([transp, 0])
+        out += desc[:9] + bytes([0x80 | bits]) + table + g[i + 10:j + 1]
+    out += b"\x3B"
+    back = Image.open(io.BytesIO(bytes(out)))
+    if back.n_frames != len(frames):
+        raise RuntimeError("GIF kare sayisi tutmuyor")
+    for k, im in enumerate(frames):
+        back.seek(k)
+        if not _same(back.convert("RGBA"), im):
+            raise RuntimeError("GIF karesi kaynakla ayni degil: %d" % k)
+    return bytes(out)
+
+
+def outline_push(keys=None):
+    """Dis cizgi duzeltmesini (art_outline.py) PixelLab hesabina kaydeder; uretim hakki harcamaz, hicbir sey silmez:
+    - Character: ZIP indirilir, renk 8 yonden secilir, 8 yon ve her animasyon (kareleri GIF olarak) duzeltilip
+      save_to_asset ile yerine kaydedilir (character:<id>:<yon>[:<grup>]).
+    - Sprite Object / galeri gorseli: depodaki duzeltme oncesi sprite (SPRITE_REV; hesaptakiyle ayni tuval) duzeltilip
+      object:<id> / gallery:<id> hedefine kaydedilir.
+    Zaten duzgun olan gorsel yeniden kaydedilmez; kayit art_outline.json'a yazilir (yarida kalirsa kaldigi yerden surer).
+    Kayitlar OUTLINE_WORKERS is parcasiyla yapilir (her kayit bir yukleme + bir save_to_asset cagrisidir)."""
+    import io
+    import tempfile
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lib = json.load(open(LIB_FILE))
+    log = json.load(open(OUTLINE_FILE)) if os.path.exists(OUTLINE_FILE) else {}
+    state = {}
+    lock = threading.Lock()
+    mcp_call("get_balance", {})   # oturum is parcaciklarindan once acilir
+
+    def keep():
+        with lock:
+            with open(OUTLINE_FILE, "w") as fh:
+                json.dump(log, fh, indent=1, sort_keys=True)
+
+    def send(entry, target, payload, ext):
+        if target in entry["saved"]:
+            return
+        with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tf:
+            tf.write(payload)
+        try:
+            text = mcp_call("save_to_asset", {"image": _lib_upload(tf.name, state), "target": target})
+        finally:
+            os.remove(tf.name)
+        if "error" in text.lower()[:40]:
+            raise RuntimeError(text[:200])
+        with lock:
+            entry["saved"].append(target)
+        keep()
+
+    def png(im):
+        buf = io.BytesIO()
+        im.save(buf, "PNG")
+        return buf.getvalue()
+
+    def one_char(k):
+        c = lib["characters"][k]
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                rot, anims = _char_zip(c["id"], tmp)
+            col = art_outline.pick(rot.values())
+            with lock:
+                entry = log.setdefault(k, {"saved": []})
+            entry["color"] = art_outline.to_hex(col)
+            group = {slug(name): a["group"] for name, a in c["animations"].items()}
+            n = 0
+            for d, im in sorted(rot.items()):
+                fixed = art_outline.fix(im, col)[0]
+                if not _same(fixed, im):
+                    send(entry, "character:%s:%s" % (c["id"], d), png(fixed), ".png")
+                    n += 1
+            for name, dirs in sorted(anims.items()):
+                for d, frames in sorted(dirs.items()):
+                    fixed = [art_outline.fix(im, col)[0] for im in frames]
+                    if not all(_same(a, b) for a, b in zip(fixed, frames)):
+                        send(entry, "character:%s:%s:%s" % (c["id"], d, group[slug(name)]), _gif(fixed), ".gif")
+                        n += 1
+            keep()
+            print("character", k, entry["color"], "kaydedilen", n, flush=True)
+        except Exception as ex:
+            print("HATA", k, str(ex)[:300], flush=True)
+    m = load()
+
+    def one_sprite(k):
+        e = m[k]
+        a = lib["assets"][k]
+        try:
+            old = subprocess.run(["git", "-C", ROOT, "show", "%s:game/art/%s" % (SPRITE_REV, e["out"])], capture_output=True).stdout
+            im = Image.open(io.BytesIO(old)).convert("RGBA")
+            with lock:
+                col = outline_color(k, [im])
+                entry = log.setdefault(k, {"saved": []})
+            entry["color"] = art_outline.to_hex(col)
+            send(entry, "%s:%s" % (a["kind"], a["id"]), png(art_outline.fix(im, col)[0]), ".png")
+            print(a["kind"], k, entry["color"], flush=True)
+        except Exception as ex:
+            print("HATA", k, str(ex)[:300], flush=True)
+
+    with ThreadPoolExecutor(OUTLINE_WORKERS) as pool:
+        list(pool.map(one_char, [k for k in sorted(lib.get("characters", {})) if not keys or k in keys]))
+        list(pool.map(one_sprite, [k for k in sorted(m) if m[k]["kind"] == "sprite" and k in lib["assets"] and (not keys or k in keys)]))
+
+
+def outline_check(keys=None, table=None):
+    """Kontrol: hesaptaki Character'lari yeniden indirir; her yon ve her animasyon icin kenardaki farkli renk sayisini
+    (tam 1 olmali; bos karede 0) ve yari saydam piksel sayisini (0 olmali) yazar. table verilirse tam tablo oraya yazilir.
+    Kurala uymayan satir sayisini dondurur."""
+    import tempfile
+    import numpy as np
+    lib = json.load(open(LIB_FILE))
+    rows, bad = [], 0
+    for k, c in sorted(lib.get("characters", {}).items()):
+        if keys and k not in keys:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            rot, anims = _char_zip(c["id"], tmp)
+        sets = [(d, [im]) for d, im in sorted(rot.items())]
+        sets += [("%s / %s" % (name, d), frames) for name, dirs in sorted(anims.items()) for d, frames in sorted(dirs.items())]
+        colors = set()
+        for label, frames in sets:
+            cols, soft = set(), 0
+            for im in frames:
+                cols |= set(art_outline.edge_colors(np.array(im)))
+                soft += art_outline.check(im)[1]
+            colors |= cols
+            ok = len(cols) == 1 and soft == 0
+            bad += not ok
+            rows.append((k, label, len(frames), len(cols), soft, "tamam" if ok else "HATA"))
+        if len(colors) != 1:
+            bad += 1
+            rows.append((k, "(butun gorseller)", 0, len(colors), 0, "HATA: tek renk degil"))
+    text = "\n".join("%-28s %-24s %3d kare  kenar rengi %d  yari saydam %d  %s" % r for r in rows)
+    if table:
+        with open(table, "w") as fh:
+            fh.write(text + "\n")
+    for r in rows:
+        if r[5] != "tamam":
+            print("%-28s %-24s %3d kare  kenar rengi %d  yari saydam %d  %s" % r)
+    print(len(rows), "satir denetlendi; kurala uymayan:", bad)
+    return bad
+
+
 ANIM_FILE = os.path.join(ROOT, "tools", "art_anims.json")
 CHAR_CANVAS = 256    # Character tuvali (PixelLab animasyon tuvaliyle ayni; en cok 256)
 CHAR_FIT = 232       # figurun en uzun kenari bundan buyukse tuvale sigmasi icin kucultulur (hareket payi kalir)
@@ -610,6 +841,29 @@ HERO_CELL = 256      # animasyon karesinin kenari (PixelLab tuvali); game/script
 HERO_ANCHOR = "cast"  # ilk karesi duran poz olan (ozel) animasyon: figurun yeri ve boyu bundan olculur
 
 
+_outline = {}
+
+
+def outline_color(key, images=()):
+    """Bir anahtarin dis cizgi rengi (art_outline.pick): Character'i varsa 8 yon gorselinden, yoksa verilen gorsellerden
+    secilir; anahtarin butun gorsellerinde (duran sprite, animasyon kareleri) bu tek renk kullanilir."""
+    if key not in _outline:
+        rot = sorted(glob.glob(os.path.join(RAW, key + "_character", "rotations", "*.png")))
+        _outline[key] = art_outline.pick([Image.open(f) for f in rot] or images)
+        if _outline[key] is None:
+            print("UYARI: koyu kenar yok, dis cizgi duzeltmesi atlandi:", key)
+    return _outline[key]
+
+
+def outlined(key, im):
+    """Dis cizgi duzeltmesi uygulanmis gorsel (renk secilemediyse gorselin kendisi). Ana karakterde once goz duzeltmesi
+    (art_hero.fix_eyes: bos goz aki doldurulur, gozler yesil) yapilir."""
+    if key == "hero":
+        im = art_hero.fix_eyes(im)[0]
+    col = outline_color(key, [im])
+    return art_outline.fix(im, col)[0] if col else im
+
+
 def hero_anims():
     """Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png ->
     game/art/hero/anim/<ad>.png (yan yana HERO_CELL karelik hucreler). Duran figurun merkezi hucre merkezine kaydirilir;
@@ -617,7 +871,7 @@ def hero_anims():
     src = os.path.join(RAW, "hero_character", "anim")
     if not os.path.isdir(src):
         return
-    ref = Image.open(os.path.join(src, HERO_ANCHOR, "00.png")).convert("RGBA")
+    ref = outlined("hero", Image.open(os.path.join(src, HERO_ANCHOR, "00.png")))
     box = ref.getbbox()
     dx = HERO_CELL // 2 - (box[0] + box[2]) // 2
     dy = HERO_CELL // 2 - (box[1] + box[3]) // 2
@@ -637,12 +891,13 @@ def hero_anims():
                 print("UYARI: beklenmeyen kare boyu", f, im.size)
             cell = Image.new("RGBA", (HERO_CELL, HERO_CELL), (0, 0, 0, 0))
             cell.paste(im, (dx, dy))
-            sheet_im.paste(cell, (i * HERO_CELL, 0))
+            # dis cizgi duzeltmesi kaydirmadan sonra: hucreden tasan kare kesilirse yeni kenari da boyanir
+            sheet_im.paste(outlined("hero", cell), (i * HERO_CELL, 0))
         sheet_im.save(os.path.join(out_dir, name + ".png"))
     print("hero animasyon sayfalari:", os.path.relpath(out_dir, ROOT), "figur boyu", box[3] - box[1], "kaydirma", (dx, dy))
 
 
-UNIT_DEATH_FROM = 3   # olum klibinin oyuna giren ilk karesi: ilk kareler duran poz ve (cogu klipte) tuvalden tasan vurus izi
+UNIT_DEATH_FROM = 3   # uretilmis olum klibinde vurus izi tasiyan ilk karelerin sayisi (duran poz dahil); art_anims.json "death_from" bunu ezer
 UNIT_LOOP_SEARCH = 4  # acik kosu klibinde son karenin eslestigi kare ilk bu kadar kare icinde aranir
 
 
@@ -659,7 +914,7 @@ def unit_anims(keys=None):
     - Kapali klip (son kare = ilk kare): son kare atilir; sayfa bastan sona dongudur.
     - Acik kosu (Run): ilk kareler duran pozdan kosuya gecistir; son karenin en cok benzedigi kareden sonrasi alinir,
       boylece sayfa temiz bir dongudur.
-    - Olum (Death): UNIT_DEATH_FROM karesinden baslar, son kare bostur."""
+    - Olum (Death): duz olumdur, vurus izi tasiyan ilk kareler oyuna girmez (death_start); son kare bostur."""
     plan = char_plan()
     n = 0
     for k in sorted(plan):
@@ -680,7 +935,7 @@ def unit_anims(keys=None):
                 print("UYARI: beklenmeyen kare boyu", k, clip)
             step = sum(_frame_diff(frames[i], frames[i + 1]) for i in range(len(frames) - 1)) / (len(frames) - 1)
             if clip == "death":
-                use = frames[UNIT_DEATH_FROM:]
+                use = frames[death_start(k, len(frames)):]
             elif _frame_diff(frames[0], frames[-1]) <= max(1.5, 0.5 * step):
                 use = frames[:-1]
             elif clip == "run":
@@ -690,11 +945,56 @@ def unit_anims(keys=None):
                 print("UYARI: kapanmayan klip (son kare atildi)", k, clip, round(_frame_diff(frames[0], frames[-1]), 1))
                 use = frames[:-1]
             sheet_im = Image.new("RGBA", (CHAR_CANVAS * len(use), CHAR_CANVAS), (0, 0, 0, 0))
-            for i, im in enumerate(use):
-                sheet_im.paste(im, (i * CHAR_CANVAS, 0))
+            for i, im in enumerate(use):   # klip secimi ham karelerle yapilir, dis cizgi duzeltmesi sayfaya girerken
+                sheet_im.paste(outlined(k, im), (i * CHAR_CANVAS, 0))
             sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, clip)))
             n += 1
     print("birim animasyon sayfalari:", n)
+
+
+DEATH_FULL = 9   # uretilmis (kirpilmamis) olum klibinin kare sayisi
+
+
+def death_start(key, count):
+    """Olum klibinin oyuna giren ilk karesi. Uretilmis klipte (DEATH_FULL kare) ilk kareler duran poz ve vurus izidir:
+    art_anims.json "death_from" (yoksa UNIT_DEATH_FROM) kadar kare atilir. death-trim ile kirpilmis klipte yalnizca ilk
+    kare (duran poz) atilir."""
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    return int(spec.get("death_from", UNIT_DEATH_FROM)) if count >= DEATH_FULL else 1
+
+
+def death_trim(keys=None):
+    """PixelLab'teki olum animasyonlarindan vurus izi tasiyan kareleri atar (karar 9 Aralik 2026: duz olum; uretim hakki
+    harcamaz, hicbir sey silmez): klip = duran poz + yikilma ve dagilma kareleri. Kirpilmis klip yeniden kirpilmaz."""
+    import tempfile
+    lib = json.load(open(LIB_FILE))
+    state = {}
+    for k, c in sorted(lib.get("characters", {}).items()):
+        if (keys and k not in keys) or "Death" not in c["animations"] or not k.startswith("enemy_"):
+            continue
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                _rot, anims = _char_zip(c["id"], tmp)
+            frames = next(v for n, v in anims.items() if slug(n) == "death")[c["facing"]]
+            if len(frames) < DEATH_FULL:
+                print("zaten kirpilmis", k, len(frames))
+                continue
+            keep = [frames[0]] + frames[death_start(k, len(frames)):]
+            with tempfile.NamedTemporaryFile(suffix=".gif", delete=False) as tf:
+                tf.write(_gif(keep))
+            try:
+                text = mcp_call("save_to_asset", {"image": _lib_upload(tf.name, state),
+                                                  "target": "character:%s:%s:%s" % (c["id"], c["facing"], c["animations"]["Death"]["group"])})
+            finally:
+                os.remove(tf.name)
+            if not text.strip().startswith("saved"):
+                raise RuntimeError(text[:200])
+            c["animations"]["Death"]["frames"] = len(keep)
+            with open(LIB_FILE, "w") as fh:
+                json.dump(lib, fh, indent=1, sort_keys=True)
+            print("kirpildi", k, len(frames), "->", len(keep), flush=True)
+        except Exception as ex:
+            print("HATA", k, str(ex)[:300], flush=True)
 
 
 def fx():
@@ -818,7 +1118,7 @@ def cutout(im, keep_pockets=False, tol=14, pocket_min=10):
 
 
 def process(group=None):
-    """Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + kirpma + ayna; kart: yalniz dis zemin)."""
+    """Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + dis cizgi duzeltmesi + kirpma + ayna; kart: yalniz dis zemin)."""
     m = load()
     flip = set(json.load(open(FLIP_FILE))) if os.path.exists(FLIP_FILE) else set()
     opts = json.load(open(os.path.join(ROOT, "tools", "art_opts.json"))) if os.path.exists(os.path.join(ROOT, "tools", "art_opts.json")) else {}
@@ -833,6 +1133,8 @@ def process(group=None):
         o = opts.get(k, {})
         im = cutout(im, keep_pockets=e["kind"] == "card" or o.get("keep_pockets", False), tol=o.get("tol", 14),
                     pocket_min=o.get("pocket_min", 10))
+        if e["kind"] == "sprite":
+            im = outlined(k, im)
         box = im.getbbox()
         if box:
             im = im.crop(box)
@@ -940,6 +1242,13 @@ if __name__ == "__main__":
         vfx_fetch()
     elif cmd == "vfx":
         vfx()
+    elif cmd == "death-trim":
+        death_trim(sys.argv[2:] or None)
+    elif cmd == "outline-push":
+        outline_push(sys.argv[2:] or None)
+    elif cmd == "outline-check":
+        sys.exit(1 if outline_check([a for a in sys.argv[2:] if not a.startswith("--table=")] or None,
+                                    next((a.split("=", 1)[1] for a in sys.argv[2:] if a.startswith("--table=")), None)) else 0)
     elif cmd == "fx":
         fx()
     elif cmd == "sheet":

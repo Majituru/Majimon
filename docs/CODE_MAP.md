@@ -39,13 +39,13 @@
 | Şeritler, Sürü dağılımı, kalabalık sırası | `game/scripts/combat/combat_sim.gd::add_wave` 69–99 · `game/scripts/combat/combat_sim.gd::lane_count` 427–429 · `game/scripts/combat/combat_sim.gd::lane_y` 432–436 · `game/scripts/combat/combat_sim.gd::pos_of` 140–145 · `game/scripts/combat/combat_sim.gd::lane_extent` 177–182 |
 | Kamera (uzaklaşan görüş) | `game/scenes/realm/world_view.gd::_update_camera` 219–246 · `game/scenes/realm/world_view.gd::zoom_for` 204–208 · `game/scenes/realm/world_view.gd::view_rect` 211–216 · `game/scripts/combat/combat_sim.gd::pos_of` 140–145 |
 | Büyü, imleç geri bildirimi (çizim) | `game/scenes/realm/world_view.gd::_draw_spells` 423–453 · `game/scenes/realm/world_view.gd::_draw_cursor` 402–420 · `game/scenes/realm/world_view.gd::_on_strike` 713–719 |
-| Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | `tools/art_import.py::char_plan` 464–481 · `tools/art_import.py::enemy_plan` 484–501 · `tools/art_import.py::char_ref` 504–517 · `tools/art_import.py::chars_create` 520–557 · `tools/art_import.py::chars_animate` 560–606 · `tools/art_import.py::characters` 411–449 |
+| Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | `tools/art_import.py::char_plan` 695–712 · `tools/art_import.py::enemy_plan` 715–732 · `tools/art_import.py::char_ref` 735–748 · `tools/art_import.py::chars_create` 751–788 · `tools/art_import.py::chars_animate` 791–837 · `tools/art_import.py::characters` 420–458 |
 | Tıklayınca kapanan bildirimler | `game/ui/theme/ui_theme.gd::click_to_close` 225–239 · `game/scenes/ui/achievement_toast.gd::_dismiss` 84–88 · `game/scenes/ui/hud.gd::_build_notice` 215–238 |
-| Vuruş ve skill efektleri (üretim, sinyal, çizim) | `tools/art_import.py::vfx_fetch` 722–737 · `tools/art_import.py::vfx` 740–773 · `game/scripts/combat/army.gd::_attack` 324–381 · `game/scenes/realm/world_view.gd::_on_hit_fx` 670–691 · `game/scenes/realm/world_view.gd::_tick_fx` 694–701 · `game/scenes/realm/world_view.gd::_draw_fx` 704–710 · `game/scripts/systems/visuals.gd::fx_spec` 115–127 · `game/scripts/systems/visuals.gd::fx_scale` 130–132 · `game/scripts/systems/visuals.gd::draw_fx` 146–158 |
+| Vuruş ve skill efektleri (üretim, sinyal, çizim) | `tools/art_import.py::vfx_fetch` 1022–1037 · `tools/art_import.py::vfx` 1040–1073 · `game/scripts/combat/army.gd::_attack` 324–381 · `game/scenes/realm/world_view.gd::_on_hit_fx` 670–691 · `game/scenes/realm/world_view.gd::_tick_fx` 694–701 · `game/scenes/realm/world_view.gd::_draw_fx` 704–710 · `game/scripts/systems/visuals.gd::fx_spec` 115–127 · `game/scripts/systems/visuals.gd::fx_scale` 130–132 · `game/scripts/systems/visuals.gd::draw_fx` 146–158 |
 | Node karosu durumları (alınabilir / coin yetmiyor / fullenmiş / kilitli / seçili) | `game/scenes/ui/node_tree_screen.gd::look` 278–290 · `game/scenes/ui/node_tree_screen.gd::_refresh` 298–392 · `game/scenes/ui/node_tree_screen.gd::_make_tile` 191–256 · `game/scenes/ui/node_tree_screen.gd::_draw_level_bar` 259–275 · `game/scenes/ui/node_tree_screen.gd::_legend` 574–584 |
-| Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` 76–104 · `game/scripts/systems/atmosphere.gd::tick` 107–118 · `game/scripts/systems/atmosphere.gd::draw` 121–142 · `game/scripts/systems/visuals.gd::draw_shadow` 274–285 · `game/scenes/realm/world_view.gd::_draw_shadows` 372–399 · `tools/art_import.py::fx` 700–715 |
-| Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` 654–697 · `game/scripts/systems/unit_anim.gd::tick` 32–43 · `game/scripts/systems/unit_anim.gd::play` 46–57 · `game/scripts/systems/unit_anim.gd::enemy_pose` 76–110 · `game/scripts/systems/visuals.gd::unit_sheet` 335–358 · `game/scripts/systems/visuals.gd::draw_unit` 387–407 · `game/scripts/systems/visuals.gd::drop_unit_sheets` 361–372 · `game/scenes/realm/world_view.gd::_tick_units` 156–187 · `game/scenes/realm/world_view.gd::_on_enemy_fell` 190–201 · `game/scenes/realm/world_view.gd::_on_shot` 648–667 |
-| Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` 25–38 · `game/scripts/systems/hero_anim.gd::end_clip` 81–90 · `game/scripts/systems/visuals.gd::draw_hero` 315–326 · `game/scripts/systems/visuals.gd::hero_frame` 304–312 · `game/scenes/realm/world_view.gd::pace_target` 259–272 · `game/scenes/realm/world_view.gd::_on_hero_hp` 275–280 · `tools/art_import.py::hero_anims` 613–642 |
+| Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` 76–104 · `game/scripts/systems/atmosphere.gd::tick` 107–118 · `game/scripts/systems/atmosphere.gd::draw` 121–142 · `game/scripts/systems/visuals.gd::draw_shadow` 274–285 · `game/scenes/realm/world_view.gd::_draw_shadows` 372–399 · `tools/art_import.py::fx` 1000–1015 |
+| Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` 909–952 · `game/scripts/systems/unit_anim.gd::tick` 32–43 · `game/scripts/systems/unit_anim.gd::play` 46–57 · `game/scripts/systems/unit_anim.gd::enemy_pose` 76–110 · `game/scripts/systems/visuals.gd::unit_sheet` 335–358 · `game/scripts/systems/visuals.gd::draw_unit` 387–407 · `game/scripts/systems/visuals.gd::drop_unit_sheets` 361–372 · `game/scenes/realm/world_view.gd::_tick_units` 156–187 · `game/scenes/realm/world_view.gd::_on_enemy_fell` 190–201 · `game/scenes/realm/world_view.gd::_on_shot` 648–667 |
+| Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` 25–38 · `game/scripts/systems/hero_anim.gd::end_clip` 81–90 · `game/scripts/systems/visuals.gd::draw_hero` 315–326 · `game/scripts/systems/visuals.gd::hero_frame` 304–312 · `game/scenes/realm/world_view.gd::pace_target` 259–272 · `game/scenes/realm/world_view.gd::_on_hero_hp` 275–280 · `tools/art_import.py::hero_anims` 867–897 |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` 20–256 · `game/scenes/ui/run_end_banner.gd::_draw` 78–109 · `game/scenes/ui/run_end_banner.gd::skip` 64–67 · `game/scenes/realm/realm.gd::show_run_end` 72–82 · `game/scenes/main.gd::_on_run_ended` 422–429 · `game/scenes/main.gd::_after_run_end` 432–449 |
 | Revive esi | `tools/content.py::PARAMS` 20–256 · `game/autoload/run_manager.gd::begin_intro` 76–80 · `game/scenes/main.gd::revive` 264–281 |
 | Oyun imleci | `game/scenes/main.gd::_apply_cursor` 226–239 · `game/scripts/systems/visuals.gd::CURSOR_TIP` 22–23 |
@@ -111,12 +111,15 @@
 | JSON dosyası ekle | `tools/export_json.py::§2)` 160–231 · `tools/export_json.py::dump` 167–172 |
 | Test vektörü ekle | `tools/export_json.py::§3)` 232–473 · `tools/export_json.py::tv` 238–241 |
 | Çapraz kontrol ekle | `tools/crosscheck.py::ok` 33–34 |
-| Yeni görsel ekle (sprite, kart) | `tools/art_import.py::plan` 65–112 · `tools/art_import.py::upload` 345–362 · `tools/art_import.py::unzoom` 174–191 · `tools/art_import.py::fetch` 385–405 · `tools/art_import.py::process` 820–873 · `tools/art_import.py::sheet` 876–901 |
-| Sprite yönünü ya da kesimini düzelt | `tools/art_import.py::process` 820–873 · `tools/art_import.py::cutout` 776–817 |
+| Yeni görsel ekle (sprite, kart) | `tools/art_import.py::plan` 73–120 · `tools/art_import.py::upload` 354–371 · `tools/art_import.py::unzoom` 182–199 · `tools/art_import.py::fetch` 394–414 · `tools/art_import.py::process` 1120–1175 · `tools/art_import.py::sheet` 1178–1203 |
+| Dış çizgi düzeltmesi (açık noktaları temizle; oyun + PixelLab hesabı) | `tools/art_outline.py::fix` 95–102 · `tools/art_outline.py::pick` 84–92 · `tools/art_outline.py::check` 105–110 · `tools/art_import.py::outlined` 858–864 · `tools/art_import.py::outline_color` 847–855 · `tools/art_import.py::outline_push` 553–641 · `tools/art_import.py::outline_check` 644–680 |
+| Ana karakterin gözleri (yeşil, boşluk doldurma) | `tools/art_hero.py::fix_eyes` 112–188 · `tools/art_hero.py::face_box` 98–109 · `tools/art_import.py::outlined` 858–864 |
+| Düz ölüm: ölüm klibinden vuruş karelerini at | `tools/art_import.py::death_start` 958–963 · `tools/art_import.py::death_trim` 966–997 · `tools/art_import.py::unit_anims` 909–952 |
+| Sprite yönünü ya da kesimini düzelt | `tools/art_import.py::process` 1120–1175 · `tools/art_import.py::cutout` 1076–1117 |
 | Bölge harita katmanları | `tools/art_maps.py::build` 153–190 · `tools/art_maps.py::seamless_x` 97–109 · `tools/art_maps.py::detect_bands` 136–150 · `game/scenes/realm/world_view.gd::_draw_back` 585–602 · `game/scenes/realm/world_view.gd::_draw_front` 605–615 · `game/scenes/realm/world_view.gd::_draw_strip` 576–582 |
 | Kart görseli ve yazı kutuları | `tools/art_cards.py::finish` 81–104 · `game/scenes/ui/card_picker.gd::_picture_card` 150–239 · `game/scenes/ui/card_picker.gd::_pic_box` 242–246 |
-| Ana karakter animasyon karelerini indir | `tools/art_import.py::characters` 411–449 |
-| PixelLab kütüphanesine kaydet | `tools/art_import.py::library` 237–342 · `tools/art_import.py::display_name` 203–223 · `tools/art_import.py::mcp_call` 159–171 |
+| Ana karakter animasyon karelerini indir | `tools/art_import.py::characters` 420–458 |
+| PixelLab kütüphanesine kaydet | `tools/art_import.py::library` 246–351 · `tools/art_import.py::display_name` 211–231 · `tools/art_import.py::mcp_call` 167–179 |
 | Sprite boyutu, dünya çözünürlüğü | `game/scripts/systems/visuals.gd::SPRITE_H` 51–54 · `game/scripts/systems/visuals.gd::RENDER_SCALE` 48–50 · `game/scripts/systems/visuals.gd::draw_sprite` 255–262 · `game/scripts/systems/visuals.gd::draw_art` 236–243 |
 | Kod haritası (tarayıcılar, referans çözümü) | `tools/build_map.py::scan_python` 109–161 · `tools/build_map.py::scan_gd` 217–248 · `tools/build_map.py::resolve_refs` 308–347 |
 
@@ -126,8 +129,10 @@
 |---|---|---|
 | `tools/analyze.py` | 89 | Simulasyon raporu: pacing hedeflerini kontrol eder. Kullanim: python analyze.py [seed ...] |
 | `tools/art_cards.py` | 104 | Kart gorsellerinin son islemi (GDD 13.1): yazi kutularini bulur, cerceveye gomulu nadirlik yazisini siler. |
-| `tools/art_import.py` | 948 | Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/. |
+| `tools/art_hero.py` | 194 | Ana karakterin goz duzeltmesi (GDD §13, karar 9 Aralik 2026): gozun ici bos (saydam) kalan kareleri doldurur ve gozleri |
+| `tools/art_import.py` | 1257 | Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/. |
 | `tools/art_maps.py` | 230 | Bolge konsept gorselini (gercek piksele indirilmis hali) oyunun uc harita katmanina boler (GDD 13.1). |
+| `tools/art_outline.py` | 128 | Dis cizgi duzeltmesi (GDD §13, karar 9 Aralik 2026): PixelLab ciktilarinin cevresinde kalan acik renkli noktalari temiz… |
 | `tools/build_excel.py` | 1080 | build_excel.py — content.py + sim_results.json → "GDD & Balance/Majimon_Balance_v2.0.xlsx" |
 | `tools/build_gdd.py` | 791 | GDD v2.0 ureticisi. |
 | `tools/build_map.py` | 525 | build_map.py — Proje haritasi ureticisi: docs/CODE_MAP.md (yalnizca Python standart kutuphanesi). |
@@ -210,42 +215,65 @@ _Kart gorsellerinin son islemi (GDD 13.1): yazi kutularini bulur, cerceveye gomu
 | 76–78 | `_bbox(mask)` | def |  |
 | 81–104 | `finish(im)` | def | Kesilmis kart gorselini temizler ve buyutur; (gorsel, yerlesim) dondurur. Yerlesim oranlari [x, y, w, h]. |
 
-### tools/art_import.py (948 satır)
+### tools/art_hero.py (194 satır)
+
+_Ana karakterin goz duzeltmesi (GDD §13, karar 9 Aralik 2026): gozun ici bos (saydam) kalan kareleri doldurur ve gozleri_
+
+| Satır | Sembol | Tür | Açıklama |
+|---|---|---|---|
+| 37–42 | `ROTATION_EYES` | sabit | Elle verilen goz kutulari (x0, y0, x1, y1; uclar dahil), 192x240 yon tuvalinde |
+| 45–54 | `_hsv(a)` | def | (hue derece, saturation, value) dizileri. |
+| 57–77 | `_components(mask, diag)` | def | Bagli bolgeler: [(piksel listesi), ...]. |
+| 80–88 | `_near(mask, r)` | def | Maskenin r piksel cevresi (capraz dahil). |
+| 91–95 | `_green(v)` | def |  |
+| 98–109 | `face_box(a)` | def | Yuz kutusu (x0, y0, x1, y1) ya da None: ten rengindeki en buyuk bagli bolge. |
+| 112–188 | `fix_eyes(im, boxes)` | def | Gozleri duzeltir. (yeni gorsel, {filled, green}) dondurur. boxes verilirse (ROTATION_EYES) iris o kutularda |
+
+### tools/art_import.py (1257 satır)
 
 _Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> game/art/._
 
 | Satır | Sembol | Tür | Açıklama |
 |---|---|---|---|
-| 50–52 | `slug(name)` | def | 'Timber Wolf' -> 'timber_wolf' (dosya adi). |
-| 55–57 | `load()` | def | Manifest sozlugu (anahtar -> girdi). |
-| 60–62 | `save(m)` | def | Manifesti yazar. |
-| 65–112 | `plan()` | def | Referans dosyalarini oyun verisindeki kimliklerle esler; var olan girdilerin is bilgisini korur. |
-| 119–156 | `_mcp_post(body, timeout)` | def | PixelLab MCP sunucusuna tek JSON-RPC istegi (anahtar ~/.claude.json'daki bu projenin ayarindan okunur). |
-| 159–171 | `mcp_call(tool, args, timeout)` | def | Bir PixelLab aracini cagirir; donen metni verir. |
-| 174–191 | `unzoom(group)` | def | Gruptaki yuklenmis ama isi baslatilmamis girdiler icin unzoom_image baslatir (0.1 hak / gorsel). |
-| 194–197 | `FOLDERS` | sabit |  |
-| 203–223 | `display_name(k, e)` | def | PixelLab kutuphanesinde gorunen ad (referans dosya adindan). |
-| 226–234 | `_lib_upload(path, state)` | def | Bir dosyayi PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir). |
-| 237–342 | `library(group)` | def | Islenmis gorselleri PixelLab hesabina kaydeder: sprite -> Objects (animate_object ile sonradan canlandirilir), |
-| 345–362 | `upload(group, url)` | def | Gruptaki henuz yuklenmemis referanslari yukler. |
-| 365–371 | `pending(group)` | def | Is baslatilmamis girdileri yazar. |
-| 374–382 | `set_jobs(pairs)` | def | ANAHTAR=JOB ciftlerini kaydeder. |
-| 385–405 | `fetch()` | def | Is kimligi olup ham dosyasi olmayanlari indirir. |
-| 411–449 | `characters(key)` | def | PixelLab Character'larinin (art_library.json "characters") yon ve animasyon karelerini |
-| 464–481 | `char_plan()` | def | Canlandirilacak formlar: anahtar -> {name, sprite (game/art yolu), subject, body, anims: {ad: hareket}}. |
-| 484–501 | `enemy_plan(spec)` | def | Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder. |
-| 504–517 | `char_ref(k, p)` | def | Formun sprite'ini CHAR_CANVAS tuvale oturtur (gerekirse CHAR_FIT'e kucultur) ve tools/art_raw/<k>_character/ |
-| 520–557 | `chars_create(keys)` | def | Oyundaki sprite'tan PixelLab Character kurar (uretim yok: butun yonler bizden, 0,25 hak). Sprite CHAR_CANVAS |
-| 560–606 | `chars_animate(keys, only, redo)` | def | Formlarin animasyonlarini siraya koyar (pixminimax, 8 kare, yalnizca bakis yonu: animasyon basina 1 hak). |
-| 613–642 | `hero_anims()` | def | Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png -> |
-| 649–651 | `_frame_diff(a, b)` | def | Iki karenin ortalama piksel farki (0 = ayni). |
-| 654–697 | `unit_anims(keys)` | def | Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz): |
-| 700–715 | `fx()` | def | Atmosfer partikulleri (GDD 13.1): tools/art_raw/fx/*.png (PixelLab'te uretilen 32 px nesneler, klasor |
-| 722–737 | `vfx_fetch()` | def | Vurus ve skill efektleri (GDD 13.1): PixelLab VFX aracinda kurulup "My effects"e kaydedilen efektlerin |
-| 740–773 | `vfx()` | def | Efekt sayfalari -> game/art/vfx/<anahtar>.png (kareler tek sirada) ve index.json (kare sayisi, hucre |
-| 776–817 | `cutout(im, keep_pockets, tol, pocket_min)` | def | Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler. |
-| 820–873 | `process(group)` | def | Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + kirpma + ayna; kart: yalniz dis zemin). |
-| 876–901 | `sheet(group, raw, out_dir)` | def | Grup icin etiketli inceleme tablosu (koyu damali zemin; ham ya da islenmis). |
+| 58–60 | `slug(name)` | def | 'Timber Wolf' -> 'timber_wolf' (dosya adi). |
+| 63–65 | `load()` | def | Manifest sozlugu (anahtar -> girdi). |
+| 68–70 | `save(m)` | def | Manifesti yazar. |
+| 73–120 | `plan()` | def | Referans dosyalarini oyun verisindeki kimliklerle esler; var olan girdilerin is bilgisini korur. |
+| 127–164 | `_mcp_post(body, timeout)` | def | PixelLab MCP sunucusuna tek JSON-RPC istegi (anahtar ~/.claude.json'daki bu projenin ayarindan okunur). |
+| 167–179 | `mcp_call(tool, args, timeout)` | def | Bir PixelLab aracini cagirir; donen metni verir. |
+| 182–199 | `unzoom(group)` | def | Gruptaki yuklenmis ama isi baslatilmamis girdiler icin unzoom_image baslatir (0.1 hak / gorsel). |
+| 202–205 | `FOLDERS` | sabit |  |
+| 211–231 | `display_name(k, e)` | def | PixelLab kutuphanesinde gorunen ad (referans dosya adindan). |
+| 234–243 | `_lib_upload(path, state)` | def | Bir dosyayi (PNG ya da GIF) PixelLab'e yukler; upload:<id> dondurur (yukleme adresi 10 dakikada bir yenilenir). |
+| 246–351 | `library(group)` | def | Islenmis gorselleri PixelLab hesabina kaydeder: sprite -> Objects (animate_object ile sonradan canlandirilir), |
+| 354–371 | `upload(group, url)` | def | Gruptaki henuz yuklenmemis referanslari yukler. |
+| 374–380 | `pending(group)` | def | Is baslatilmamis girdileri yazar. |
+| 383–391 | `set_jobs(pairs)` | def | ANAHTAR=JOB ciftlerini kaydeder. |
+| 394–414 | `fetch()` | def | Is kimligi olup ham dosyasi olmayanlari indirir. |
+| 420–458 | `characters(key)` | def | PixelLab Character'larinin (art_library.json "characters") yon ve animasyon karelerini |
+| 466–486 | `_char_zip(cid, tmp)` | def | Bir Character'in ZIP'ini indirir ve acar: (rotations {yon: Image}, anims {klasor adi: {yon: [Image, ...]}}). |
+| 489–495 | `_same(a, b)` | def | Iki gorselin gorunen pikselleri ayni mi (saydam piksellerin altindaki renk sayilmaz). |
+| 498–550 | `_gif(frames)` | def | Kareleri kayipsiz bir GIF'e cevirir (save_to_asset bir animasyonu boyle alir): her kare kendi renk tablosuyla, |
+| 553–641 | `outline_push(keys)` | def | Dis cizgi duzeltmesini (art_outline.py) PixelLab hesabina kaydeder; uretim hakki harcamaz, hicbir sey silmez: |
+| 644–680 | `outline_check(keys, table)` | def | Kontrol: hesaptaki Character'lari yeniden indirir; her yon ve her animasyon icin kenardaki farkli renk sayisini |
+| 695–712 | `char_plan()` | def | Canlandirilacak formlar: anahtar -> {name, sprite (game/art yolu), subject, body, anims: {ad: hareket}}. |
+| 715–732 | `enemy_plan(spec)` | def | Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder. |
+| 735–748 | `char_ref(k, p)` | def | Formun sprite'ini CHAR_CANVAS tuvale oturtur (gerekirse CHAR_FIT'e kucultur) ve tools/art_raw/<k>_character/ |
+| 751–788 | `chars_create(keys)` | def | Oyundaki sprite'tan PixelLab Character kurar (uretim yok: butun yonler bizden, 0,25 hak). Sprite CHAR_CANVAS |
+| 791–837 | `chars_animate(keys, only, redo)` | def | Formlarin animasyonlarini siraya koyar (pixminimax, 8 kare, yalnizca bakis yonu: animasyon basina 1 hak). |
+| 847–855 | `outline_color(key, images)` | def | Bir anahtarin dis cizgi rengi (art_outline.pick): Character'i varsa 8 yon gorselinden, yoksa verilen gorsellerden |
+| 858–864 | `outlined(key, im)` | def | Dis cizgi duzeltmesi uygulanmis gorsel (renk secilemediyse gorselin kendisi). Ana karakterde once goz duzeltmesi |
+| 867–897 | `hero_anims()` | def | Ana karakterin animasyon karelerini oyun sayfalarina cevirir: tools/art_raw/hero_character/anim/<ad>/NN.png -> |
+| 904–906 | `_frame_diff(a, b)` | def | Iki karenin ortalama piksel farki (0 = ayni). |
+| 909–952 | `unit_anims(keys)` | def | Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz): |
+| 958–963 | `death_start(key, count)` | def | Olum klibinin oyuna giren ilk karesi. Uretilmis klipte (DEATH_FULL kare) ilk kareler duran poz ve vurus izidir: |
+| 966–997 | `death_trim(keys)` | def | PixelLab'teki olum animasyonlarindan vurus izi tasiyan kareleri atar (karar 9 Aralik 2026: duz olum; uretim hakki |
+| 1000–1015 | `fx()` | def | Atmosfer partikulleri (GDD 13.1): tools/art_raw/fx/*.png (PixelLab'te uretilen 32 px nesneler, klasor |
+| 1022–1037 | `vfx_fetch()` | def | Vurus ve skill efektleri (GDD 13.1): PixelLab VFX aracinda kurulup "My effects"e kaydedilen efektlerin |
+| 1040–1073 | `vfx()` | def | Efekt sayfalari -> game/art/vfx/<anahtar>.png (kareler tek sirada) ve index.json (kare sayisi, hucre |
+| 1076–1117 | `cutout(im, keep_pockets, tol, pocket_min)` | def | Kenardan baslayan beyaz zemini seffaf yapar; kapali beyaz cepleri (>= pocket_min piksel) de temizler. |
+| 1120–1175 | `process(group)` | def | Ham ciktilari oyun dosyalarina cevirir (sprite: kesme + dis cizgi duzeltmesi + kirpma + ayna; kart: yalniz dis zemin). |
+| 1178–1203 | `sheet(group, raw, out_dir)` | def | Grup icin etiketli inceleme tablosu (koyu damali zemin; ham ya da islenmis). |
 
 ### tools/art_maps.py (230 satır)
 
@@ -264,6 +292,26 @@ _Bolge konsept gorselini (gercek piksele indirilmis hali) oyunun uc harita katma
 | 153–190 | `build(key, debug_dir)` | def | Bir bolgenin uc katmanini uretir; olculeri dondurur. |
 | 193–208 | `scene(key, view_w)` | def | Uc katmani oyundaki yerlesimle birlestirir (view_w x VIEW_H); PixelLab haritasi ve onizleme icin. |
 | 211–230 | `preview(key, out_dir, view_w, shift)` | def | Oyundaki yerlesimle iki periyotluk onizleme uretir (dikisleri gozle denetlemek icin). |
+
+### tools/art_outline.py (128 satır)
+
+_Dis cizgi duzeltmesi (GDD §13, karar 9 Aralik 2026): PixelLab ciktilarinin cevresinde kalan acik renkli noktalari temiz…_
+
+| Satır | Sembol | Tür | Açıklama |
+|---|---|---|---|
+| 30–31 | `_visible(a)` | def |  |
+| 34–37 | `_open_side(vis)` | def | Her piksel icin: dort komsusundan en az biri saydam mi (tuvalin disi saydam sayilir). |
+| 40–43 | `edge(a)` | def | Kenar pikseli maskesi. |
+| 46–49 | `dark(a)` | def | Koyu piksel maskesi (parlaklik < LUM_DARK). |
+| 52–56 | `clear_soft(a)` | def | Adim a: yari saydam pikselleri siler. Silinen piksel sayisini dondurur. |
+| 59–62 | `_count4(mask)` | def | Her piksel icin: dort komsusundan kaci maskede. |
+| 65–72 | `strip_stuck(a)` | def | Adim b (tek tur): koyu cizginin disina yapismis acik kenar piksellerini siler. Silinen piksel sayisini dondurur. |
+| 75–81 | `edge_colors(a, only_dark)` | def | Kenar piksellerinin renk sayimi. |
+| 84–92 | `pick(images)` | def | Dis cizgi rengi: gorsellerdeki (yari saydamlar silindikten sonra) koyu kenar pikselleri arasinda en sik gorulen |
+| 95–102 | `fix(im, color)` | def | Uc adimi uygular. (yeni gorsel, {soft, erased, painted}) dondurur. color = (r, g, b). |
+| 105–110 | `check(im)` | def | Kontrol: (kenardaki farkli renk sayisi, yari saydam piksel sayisi). Duzeltilmis gorselde (1, 0) olmalidir; |
+| 113–114 | `to_hex(c)` | def |  |
+| 117–118 | `from_hex(s)` | def |  |
 
 ### tools/build_excel.py (1080 satır)
 
@@ -1996,7 +2044,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 
 ## 5. Belge bölümleri
 
-### CLAUDE.md (109 satır)
+### CLAUDE.md (110 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -2004,53 +2052,53 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 42–50 | Belge sistemi |
 | 51–57 | Bir şey yapmadan ÖNCE |
 | 58–65 | Bir şey yaptıktan SONRA |
-| 66–94 | Komutlar (ayrıntı: TECHNICAL §2.2, §9) |
-| 95–104 | Kesin kurallar |
-| 105–109 | Ortam |
+| 66–95 | Komutlar (ayrıntı: TECHNICAL §2.2, §9) |
+| 96–105 | Kesin kurallar |
+| 106–110 | Ortam |
 
-### docs/TECHNICAL.md (843 satır)
+### docs/TECHNICAL.md (859 satır)
 
 | Satır | Başlık |
 |---|---|
 | 14–40 | 0. Hızlı bakış |
-| 41–77 | 1. Depo düzeni |
-| 78–134 | 2. Tek veri kaynağı ve üretim hattı |
-| 83–99 | ↳ 2.1. Kim neyi üretir |
-| 100–122 | ↳ 2.2. Komutlar |
-| 123–134 | ↳ 2.3. Değişiklik türüne göre etki |
-| 135–158 | 3. tools/ modülleri |
-| 159–537 | 4. Godot mimarisi |
-| 164–184 | ↳ 4.1. Proje yerleşimi (`game/` = `res://`) |
-| 185–203 | ↳ 4.2. Autoload'lar ve statik sınıflar |
-| 204–226 | ↳ 4.3. Savaş döngüsü (sabit 60 Hz) |
-| 227–255 | ↳ 4.4. Run durum makinesi (`RunManager`) |
-| 256–286 | ↳ 4.5. EventBus sinyalleri |
-| 287–298 | ↳ 4.6. Sayılar |
-| 299–319 | ↳ 4.7. Kayıt (GDD §14.3) |
-| 320–326 | ↳ 4.8. Yerelleştirme (yalnızca İngilizce) |
-| 327–338 | ↳ 4.9. Kodlama sırası (GDD §15.7) |
-| 339–360 | ↳ 4.10. Görseller: sprite varsa sprite, yoksa yer tutucu (GDD §13, §18) |
-| 361–382 | ↳ 4.11. UI/UX referans tasarımları |
-| 383–419 | ↳ 4.12. Görsel üretim hattı: konsept → PixelLab → oyun (GDD §13, §18) |
-| 420–447 | ↳ 4.13. Mouse vuruşu, şeritler ve kamera (GDD §2.3, §3.7, §13.1, §18) |
-| 448–471 | ↳ 4.14. Ana karakter animasyonu, run bitiş yazısı ve Revive esi (GDD §2.5, §13, §18) |
-| 472–516 | ↳ 4.15. Majimon, LunaMon ve canavar animasyonları (GDD §13, §18.2) |
-| 517–537 | ↳ 4.16. Vuruş ve skill efektleri (GDD §13.2, §18) |
-| 538–580 | 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri) |
-| 581–605 | 6. Veri sözleşmeleri (`godot_data` → `res://`) |
-| 606–741 | 7. Eylem dizini |
-| 611–631 | ↳ 7.1. Veri ve denge (değişiklik her zaman `content.py`'de) |
-| 632–644 | ↳ 7.2. Oyun metni (yalnızca İngilizce) |
-| 645–714 | ↳ 7.3. Oyun mantığı (referans uygulama → Godot karşılığı) |
-| 715–741 | ↳ 7.4. Üretim hattı ve belgeler |
-| 742–768 | 8. Kodlama kuralları |
-| 769–791 | 9. Test ve doğrulama |
-| 771–780 | ↳ 9.1. Python tarafı (şimdi çalışıyor) |
-| 781–791 | ↳ 9.2. Godot tarafı (proje kurulunca) |
-| 792–819 | 10. Belge bakımı (zorunlu iş akışı) |
-| 820–843 | 11. Açık işler |
+| 41–79 | 1. Depo düzeni |
+| 80–136 | 2. Tek veri kaynağı ve üretim hattı |
+| 85–101 | ↳ 2.1. Kim neyi üretir |
+| 102–124 | ↳ 2.2. Komutlar |
+| 125–136 | ↳ 2.3. Değişiklik türüne göre etki |
+| 137–160 | 3. tools/ modülleri |
+| 161–550 | 4. Godot mimarisi |
+| 166–186 | ↳ 4.1. Proje yerleşimi (`game/` = `res://`) |
+| 187–205 | ↳ 4.2. Autoload'lar ve statik sınıflar |
+| 206–228 | ↳ 4.3. Savaş döngüsü (sabit 60 Hz) |
+| 229–257 | ↳ 4.4. Run durum makinesi (`RunManager`) |
+| 258–288 | ↳ 4.5. EventBus sinyalleri |
+| 289–300 | ↳ 4.6. Sayılar |
+| 301–321 | ↳ 4.7. Kayıt (GDD §14.3) |
+| 322–328 | ↳ 4.8. Yerelleştirme (yalnızca İngilizce) |
+| 329–340 | ↳ 4.9. Kodlama sırası (GDD §15.7) |
+| 341–362 | ↳ 4.10. Görseller: sprite varsa sprite, yoksa yer tutucu (GDD §13, §18) |
+| 363–384 | ↳ 4.11. UI/UX referans tasarımları |
+| 385–432 | ↳ 4.12. Görsel üretim hattı: konsept → PixelLab → oyun (GDD §13, §18) |
+| 433–460 | ↳ 4.13. Mouse vuruşu, şeritler ve kamera (GDD §2.3, §3.7, §13.1, §18) |
+| 461–484 | ↳ 4.14. Ana karakter animasyonu, run bitiş yazısı ve Revive esi (GDD §2.5, §13, §18) |
+| 485–529 | ↳ 4.15. Majimon, LunaMon ve canavar animasyonları (GDD §13, §18.2) |
+| 530–550 | ↳ 4.16. Vuruş ve skill efektleri (GDD §13.2, §18) |
+| 551–593 | 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri) |
+| 594–618 | 6. Veri sözleşmeleri (`godot_data` → `res://`) |
+| 619–757 | 7. Eylem dizini |
+| 624–644 | ↳ 7.1. Veri ve denge (değişiklik her zaman `content.py`'de) |
+| 645–657 | ↳ 7.2. Oyun metni (yalnızca İngilizce) |
+| 658–727 | ↳ 7.3. Oyun mantığı (referans uygulama → Godot karşılığı) |
+| 728–757 | ↳ 7.4. Üretim hattı ve belgeler |
+| 758–784 | 8. Kodlama kuralları |
+| 785–807 | 9. Test ve doğrulama |
+| 787–796 | ↳ 9.1. Python tarafı (şimdi çalışıyor) |
+| 797–807 | ↳ 9.2. Godot tarafı (proje kurulunca) |
+| 808–835 | 10. Belge bakımı (zorunlu iş akışı) |
+| 836–859 | 11. Açık işler |
 
-### GDD & Balance/Majimon_GDD_v2.0.md (3539 satır)
+### GDD & Balance/Majimon_GDD_v2.0.md (3553 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -2135,52 +2183,52 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 1925–1976 | ↳ 12.3. Kontroller, Kısayollar ve QoL |
 | 1977–1997 | ↳ 12.4. İlk Kullanıcı Deneyimi (FTUE) |
 | 1998–2002 | ↳ 12.5. Demo ve Test Kayıtları |
-| 2003–2097 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
-| 2018–2058 | ↳ 13.1. 2D Pixel Art Standartları |
-| 2059–2089 | ↳ 13.2. Animasyon ve VFX |
-| 2090–2097 | ↳ 13.3. Müzik ve Ses |
-| 2098–2221 | 14. Teknik Mimari, Kayıt ve Steam |
-| 2100–2118 | ↳ 14.1. Motor ve Proje Yapısı |
-| 2119–2131 | ↳ 14.2. Autoload'lar (Global Tekiller) ve Statik Sınıflar |
-| 2132–2181 | ↳ 14.3. Kayıt Sistemi |
-| 2182–2196 | ↳ 14.4. Sayı Hassasiyeti ve Biçim |
-| 2197–2203 | ↳ 14.5. Performans |
-| 2204–2221 | ↳ 14.6. Steam ve Yerelleştirme |
-| 2222–2476 | 15. Godot Uygulama Rehberi |
-| 2226–2249 | ↳ 15.1. Veri Dosyaları (`res://data/`) |
-| 2250–2339 | ↳ 15.2. Çekirdek Formüller (`Formulas.gd`) |
-| 2340–2390 | ↳ 15.3. StatSystem |
-| 2391–2408 | ↳ 15.4. Savaş Döngüsü (sabit 60 Hz) |
-| 2409–2436 | ↳ 15.5. Run Akışı (`RunManager` durum makinesi) |
-| 2437–2464 | ↳ 15.6. Prototip Ölçümleri ve Kabul Testleri |
-| 2465–2476 | ↳ 15.7. Önerilen Kodlama Sırası |
-| 2477–2670 | 16. Simülasyon Doğrulaması |
-| 2479–2492 | ↳ 16.1. Yöntem |
-| 2493–2517 | ↳ 16.2. Kabul Ölçütleri |
-| 2518–2587 | ↳ 16.3. Boss Başına Run Sayısı |
-| 2588–2605 | ↳ 16.4. Rebirth Döngüleri |
-| 2606–2622 | ↳ 16.5. Endless İlerlemesi (tohum 1) |
-| 2623–2634 | ↳ 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı) |
-| 2635–2643 | ↳ 16.7. Bilinen Yaklaşımlar |
-| 2644–2670 | ↳ 16.8. Oyuncu Tipi Testi (Denge v3.1) |
-| 2671–2711 | 17. v1.0 İncelemesinin Karşılanması |
-| 2712–2877 | 18. Karar Kaydı |
-| 2714–2774 | ↳ 18.1. Kullanıcı Kararları (7 Aralık 2026) |
-| 2775–2865 | ↳ 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı) |
-| 2866–2877 | ↳ 18.3. Denge v3'ün Araştırma Dayanağı (8 Aralık 2026) |
-| 2878–2914 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
-| 2880–2897 | ↳ 19.1. Üretim Aşamaları |
-| 2898–2905 | ↳ 19.2. Çıkış Sonrası Genişletme |
-| 2906–2914 | ↳ 19.3. Belge Sürüm Geçmişi |
-| 2915–2933 | 20. Kaynaklar |
-| 2934–3539 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |
-| 2938–3239 | ↳ 21.1. Arayüz Metinleri (`ui.*`, 297 anahtar) |
-| 3240–3262 | ↳ 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar) |
-| 3263–3359 | ↳ 21.3. Node Açıklamaları (`node.<id>.desc`) |
-| 3360–3382 | ↳ 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`) |
-| 3383–3429 | ↳ 21.5. Kart Açıklamaları (`card.<id>.desc`) |
-| 3430–3467 | ↳ 21.6. Steam Başarımları (31) |
-| 3468–3539 | ↳ 21.7. Diğer Oyun Metinleri |
+| 2003–2106 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
+| 2027–2067 | ↳ 13.1. 2D Pixel Art Standartları |
+| 2068–2098 | ↳ 13.2. Animasyon ve VFX |
+| 2099–2106 | ↳ 13.3. Müzik ve Ses |
+| 2107–2230 | 14. Teknik Mimari, Kayıt ve Steam |
+| 2109–2127 | ↳ 14.1. Motor ve Proje Yapısı |
+| 2128–2140 | ↳ 14.2. Autoload'lar (Global Tekiller) ve Statik Sınıflar |
+| 2141–2190 | ↳ 14.3. Kayıt Sistemi |
+| 2191–2205 | ↳ 14.4. Sayı Hassasiyeti ve Biçim |
+| 2206–2212 | ↳ 14.5. Performans |
+| 2213–2230 | ↳ 14.6. Steam ve Yerelleştirme |
+| 2231–2485 | 15. Godot Uygulama Rehberi |
+| 2235–2258 | ↳ 15.1. Veri Dosyaları (`res://data/`) |
+| 2259–2348 | ↳ 15.2. Çekirdek Formüller (`Formulas.gd`) |
+| 2349–2399 | ↳ 15.3. StatSystem |
+| 2400–2417 | ↳ 15.4. Savaş Döngüsü (sabit 60 Hz) |
+| 2418–2445 | ↳ 15.5. Run Akışı (`RunManager` durum makinesi) |
+| 2446–2473 | ↳ 15.6. Prototip Ölçümleri ve Kabul Testleri |
+| 2474–2485 | ↳ 15.7. Önerilen Kodlama Sırası |
+| 2486–2679 | 16. Simülasyon Doğrulaması |
+| 2488–2501 | ↳ 16.1. Yöntem |
+| 2502–2526 | ↳ 16.2. Kabul Ölçütleri |
+| 2527–2596 | ↳ 16.3. Boss Başına Run Sayısı |
+| 2597–2614 | ↳ 16.4. Rebirth Döngüleri |
+| 2615–2631 | ↳ 16.5. Endless İlerlemesi (tohum 1) |
+| 2632–2643 | ↳ 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı) |
+| 2644–2652 | ↳ 16.7. Bilinen Yaklaşımlar |
+| 2653–2679 | ↳ 16.8. Oyuncu Tipi Testi (Denge v3.1) |
+| 2680–2720 | 17. v1.0 İncelemesinin Karşılanması |
+| 2721–2891 | 18. Karar Kaydı |
+| 2723–2786 | ↳ 18.1. Kullanıcı Kararları (7 Aralık 2026) |
+| 2787–2879 | ↳ 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı) |
+| 2880–2891 | ↳ 18.3. Denge v3'ün Araştırma Dayanağı (8 Aralık 2026) |
+| 2892–2928 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
+| 2894–2911 | ↳ 19.1. Üretim Aşamaları |
+| 2912–2919 | ↳ 19.2. Çıkış Sonrası Genişletme |
+| 2920–2928 | ↳ 19.3. Belge Sürüm Geçmişi |
+| 2929–2947 | 20. Kaynaklar |
+| 2948–3553 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |
+| 2952–3253 | ↳ 21.1. Arayüz Metinleri (`ui.*`, 297 anahtar) |
+| 3254–3276 | ↳ 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar) |
+| 3277–3373 | ↳ 21.3. Node Açıklamaları (`node.<id>.desc`) |
+| 3374–3396 | ↳ 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`) |
+| 3397–3443 | ↳ 21.5. Kart Açıklamaları (`card.<id>.desc`) |
+| 3444–3481 | ↳ 21.6. Steam Başarımları (31) |
+| 3482–3553 | ↳ 21.7. Diğer Oyun Metinleri |
 
 ### tools/gdd_src (GDD v2 kaynakları → bölüm)
 
@@ -2199,12 +2247,12 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `tools/gdd_src/10_dunya.md` | 278 | 10. Dünya, 20 Bölge ve Bestiary |
 | `tools/gdd_src/11_hikaye.md` | 45 | 11. Hikaye, Anlatım ve Karakterler |
 | `tools/gdd_src/12_ui.md` | 138 | 12. UI / UX, Kontroller ve FTUE |
-| `tools/gdd_src/13_sanat.md` | 94 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
+| `tools/gdd_src/13_sanat.md` | 103 | 13. Görsel Sanat Yönü ve Ses Tasarımı |
 | `tools/gdd_src/14_teknik.md` | 123 | 14. Teknik Mimari, Kayıt ve Steam |
 | `tools/gdd_src/15_godot.md` | 254 | 15. Godot Uygulama Rehberi |
 | `tools/gdd_src/16_sim.md` | 74 | 16. Simülasyon Doğrulaması |
 | `tools/gdd_src/17_inceleme.md` | 40 | 17. v1.0 İncelemesinin Karşılanması |
-| `tools/gdd_src/18_kararlar.md` | 165 | 18. Karar Kaydı |
+| `tools/gdd_src/18_kararlar.md` | 170 | 18. Karar Kaydı |
 | `tools/gdd_src/19_yol.md` | 36 | 19. Üretim Yol Haritası ve Sürüm Geçmişi |
 | `tools/gdd_src/20_kaynak.md` | 18 | 20. Kaynaklar |
 | `tools/gdd_src/21_metinler.md` | 33 | 21. Ek: Oyun İçi İngilizce Metin Kataloğu |

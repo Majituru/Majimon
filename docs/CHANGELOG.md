@@ -5,6 +5,33 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-09 (13) — Ana karakterin gözleri yeşil, düz ölüm animasyonları
+
+**Neden (kullanıcı):** ana karakterin bazı karelerinde gözün içi boş görünüyordu ve gözler yeşil olmalı. Canavarların ölüm animasyonunda üstlerine bir vuruş geliyordu; hangi skill'in öldürdüğü belli olmadığı için ölüm sprite'a bağlanmamalı, canavar yalnızca düz ölmeli.
+
+**Ne değişti:**
+- **Gözler:** `tools/art_hero.py::fix_eyes` (yeni). Boş göz akı 11 görselde dolduruldu (9 animasyon karesi: kliplerin duran poz karesi; duran sprite; south-east yönü; sebep: kesme adımının kapalı beyaz bölgeyi saydam yapması), iris bütün açık gözlü karelerde yeşile çevrildi (92 animasyon karesi, 5 yön, duran sprite). Hat ana karakterde bunu her üretimde uygular; PixelLab'teki Character (5 yön + 11 animasyon) ve Object güncellendi.
+- **Düz ölüm:** 50 canavarın ölüm klibinden vuruş izi taşıyan kareler atıldı. Oyunda sekiz klipte bir kare daha sızıyordu (dusk_bat, ember_beetle, rift_panther, prism_owl, spore_pod, cumulus_ram, zephyr_wisp, talon_harpy: `death_from` 4). PixelLab'teki ölüm animasyonları da kırpıldı (9 → 7 ya da 6 kare: duran poz + yıkılma + dağılma). Gelecekteki üretimler için `art_anims.json` ölüm tarifleri vuruşsuz yazıldı. Yeniden üretim yapılmadı, hak harcanmadı.
+- Yeni komut: `art_import.py death-trim`.
+
+**Dosyalar:** `tools/art_hero.py`, `tools/art_import.py`, `tools/art_anims.json`, `tools/art_library.json`, `tools/art_raw/`, `game/art/hero/`, `game/art/enemy/anim/*_death.png`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
+## 2026-12-09 (12) — Dış çizgi düzeltmesi: karakterlerin çevresindeki açık noktalar temizlendi
+
+**Neden (kullanıcı):** PixelLab'te üretilen bütün işlerin çevresinde beyaz noktalar kalıyordu. Kullanıcı kuralı ve betiği (`outline_v2`) verdi: yarı saydam pikselleri sil, koyu çizginin dışına yapışmış açık pikselleri sil, kenarı yerinde tek dış çizgi rengine boya; kontrol: kenarda tam 1 renk, 0 yarı saydam.
+
+**Ne değişti:**
+- **Kural:** `tools/art_outline.py` (kullanıcının betiğiyle 126 görselde piksel piksel aynı sonuç; numpy ile hızlı). Renk karakter başına tektir: 8 yön görselindeki en sık koyu kenar rengi.
+- **Oyun:** hat düzeltmeyi her üretimde uygular (`art_import.py::outlined`; `process`, `unit_anims`, `hero_anims`). 148 sprite ve 274 animasyon sayfası (2217 kare) yeniden üretildi; hepsi kontrolden geçiyor. Kartlar, haritalar, partiküller ve efektler dokunulmadı.
+- **PixelLab hesabı:** `outline-push` 70 Character'ın 8 yönünü ve bütün animasyonlarını, ayrıca 148 sprite Object / galeri görselini düzeltilmiş hâliyle yerine kaydeder (üretim hakkı harcamaz, hiçbir şey silinmez; animasyonlar kayıpsız GIF ile gider). `outline-check` yeniden indirip kontrol tablosunu yazar. Kayıt `tools/art_outline.json`.
+- **Yeni karakter akışı (karar):** referans değiştirilmeden yüklenir, `create_character` v3 + 8 yön + low top-down, sonra düzeltme; PixelLab'in görsel araçları kullanılmaz; hiçbir karakter sorulmadan silinmez.
+
+**Dosyalar:** `tools/art_outline.py`, `tools/art_outline.json`, `tools/art_import.py`, `tools/art_manifest.json`, `tools/art_raw/*_character/`, `game/art/{hero,majimon,companion,enemy,fusion}/`, `tools/gdd_src/13_sanat.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+---
+
 ## 2026-12-09 (11) — Vuruş / skill efektleri ve Node ağacında ayırt edilebilir durumlar
 
 **Neden (kullanıcı):** Majimon'lar vuruyor ama canavarın üstünde efekt çıkmıyor; her skill'e uygun, canavarın üstünde ya da vurulan alanda efekt olmalı. Node ağacında hangi Node alınabilir, hangisi fullenmiş belli olmuyor; coin yetmeyen, alınabilir, fullenmiş ve seçili Node birbirinden farklı görünmeli.

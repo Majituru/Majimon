@@ -1,0 +1,834 @@
+base_air                     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_air                     Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_death                   Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_earth                   Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_fire                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_life                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_light                   Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_naji                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_void                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+base_water                   Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_alabaster_rhino        Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ash_juggernaut         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_astral_leviathan       Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_basalt_shell           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_blight_ravager         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_bramblefang_alpha      Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_briar_viper            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_brine_spitter          Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_canopy_hopper          Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_salamander      Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cinder_wolf            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_coral_hulk             Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_cumulus_ram            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dread_revenant         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_dusk_bat               Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ember_beetle           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_gale_hawk              Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_granite_tortoise       Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_halo_firefly           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_heartwood_bull         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_hex_crow               Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ironbark_colossus      Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_magma_jackal           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_marrow_ripper          Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_mossback_brute         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nebula_crab            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_nectar_moth            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ossuary_hulk           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_pebble_gremlin         Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_prism_owl              Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_reef_ripper            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_rift_panther           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_ruinbringer_beast      Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sap_mantis             Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_skim_fin               Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_solar_griffin          Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_spore_pod              Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_star_beholder          Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_sunmane_lion           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_talon_harpy            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tempest_roc            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_thorn_lasher           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tidebreaker_kraken     Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_timber_wolf            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_tusker_cub             Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_verdant_stag           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_void_leech             Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            Idle / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            Skill / south-west         9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_vulcan_wyrm            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           Death / south-west         7 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_wail_specter           Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            Attack / south-west        9 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            Death / south-west         6 kare  kenar rengi 1  yari saydam 0  tamam
+enemy_zephyr_wisp            Walk / south-west          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_air                      Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_death                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_earth                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_fire                     Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_life                     Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_light                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_naji                     Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_void                     Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    Attack / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    Skill / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+evo_water                    Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Cast / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Death / south-east         9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Exhausted / south-east     9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Get_Up / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Hurt / south-east          5 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Idle / south-east          8 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Retreat / south-east       9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Revive / south-east        9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Run / south-east           8 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Victory / south-east       9 kare  kenar rengi 1  yari saydam 0  tamam
+hero                         Walk / south-east          8 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      east                       1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      north                      1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      north-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      north-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      south                      1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      south-east                 1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      south-west                 1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      west                       1 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      Idle / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      Run / south-east           9 kare  kenar rengi 1  yari saydam 0  tamam
+lunamon                      Walk / south-east          9 kare  kenar rengi 1  yari saydam 0  tamam
