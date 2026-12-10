@@ -40,7 +40,8 @@ PARAMS = {
     #     Endless'ta sadece tavan esnemesiyle ~1.07/kat buyudugu icin; boylece hasar ve dayaniklilik duvari ayni yere denk gelir)
     "endless_dmg_growth": 1.23,         # DMG(F>200) = DMG(200) * 1.23^(dusman_kati - 200)
     "endless_upgrade_cap_per_floor": 1, # Endless'ta Upgrade tavani = normal tavan + 1 x (F - 200)  ("tavanlar esner")
-    "endless_asc_floors": 4,            # Eternal Ascension: her seviye Endless dusmanlarini 4 kat ASAGIDAKI degerlerle hesaplatir
+    "endless_asc_floors": 3,            # Eternal Ascension: her seviye Endless dusmanlarini 3 kat ASAGIDAKI degerlerle hesaplatir
+                                        #   (Denge v4 son ayar: 4 -> 3; yeni guc kaynaklari Endless'i 1.3 saate indirmisti)
                                         #   dusman_kati(F) = F - 4*L  (sadece F>200; coin'ler GERCEK kattan)
     "endless_enemy_floor_min": 186,     # Ascension, Endless dusmanini en fazla bu katin statlarina kadar geri ceker
     "crown_ascension": 5,               # Crown odulu: Endless'a bu kadar Eternal Ascension seviyesiyle girilir (ilk Endless Boss duvar olmasin)
@@ -108,12 +109,14 @@ PARAMS = {
     "second_wind_hp": 0.30,
 
     # --- Mouse ---
-    "mouse_base_damage": 3.0,          # + mouse_dmg_add (Sharp Click I: duz +hasar); sonra M(L) ve yuzde carpanlari
-    "mouse_strike_rate": 2.0,          # vurus/sn (Attack Speed ile carpilir)
-    "manual_click_efficiency": 0.75,   # sim: Auto-Strike oncesi oyuncunun tutturdugu oran
+    "mouse_base_damage": 2.0,          # + mouse_dmg_add (Sharp Click I: duz +hasar); sonra M(L) ve yuzde carpanlari. 3 -> 2: tiklama hizi serbest (10 Aralik 2026 (2))
+    "mouse_normal_cps": 3.0,           # "normal oyuncu" tiklama hizi (tik/sn): sim'in elle vurus varsayimi ve Auto-Strike tavaninin olcusu
+    "manual_click_efficiency": 0.75,   # sim: elle tiklayan oyuncunun tutturdugu oran
+    "mouse_click_cap_cps": 10.0,       # elle vurus tavani (tik/sn): daha hizli gelen tiklamalar yok sayilir (otomatik tiklayiciya karsi)
+    "auto_strike_step": 0.5,           # Auto-Strike hizi = adim x (1 + Node seviyesi) x Attack Speed (sv1 1.0/sn ... sv5 3.0/sn)
+    "auto_strike_max_mult": 2.0,       # Auto-Strike tavani = mouse_normal_cps x bu (6/sn)
     "mouse_base_radius_px": 18,        # alan vurusunun taban yaricapi; mouse_area_pct yokken vurus TEK hedeflidir (imlecin altindaki dusman)
     "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
-    "mouse_click_buffer_s": 0.15,      # bekleme suresi bitmeden yapilan tiklama en cok bu kadar saklanir (sonra yok sayilir)
     "mouse_crit_base": 0.05,
 
     # --- Realm Upgrade menusu (MonCoin) ---
@@ -126,6 +129,15 @@ PARAMS = {
     "upg_hp_linear": 0.10,             # V(L) = (1+0.10L) * 2^(L/10)
     "upg_hp_step": 2.0,
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
+    # ---- Denge v4 adim 5: MonCoin'e anlamli harcama (9 Aralik 2026 (7))
+    "node_cost_stretch": 0.9,          # Node fiyat egrisine tf 10'dan sonra eklenen log10 (tf 100'de bu kadar; sonra ayni egimle surer)
+    "skill_mastery_bonus": 0.10,       # Skill Mastery (sk:<sinif>): seviye basina o sinifin skill hasari +%10 (pahali: fiyat x4 / seviye)
+    "shop_every_floors": 10,           # Tuccar: savasilan katlarda, kat no'su shop_floor_offset ile biten her katta (F5, F15, ...)
+    "shop_floor_offset": 5,            #   (kart haklari 10'larda gelir; boylece her 5 katta bir karar var)
+    "shop_choices": 3,                 # uc maldan biri alinir; teklif alinana ya da siradaki tuccara kadar bekler
+    "shop_price_floors": 3.0,          # fiyat = mal.price x bu kadar katin toplam MonCoin'i (teklifin geldigi katin geliriyle)
+    "shop_price_growth": 1.5,          # ayni mal bu run'da her alindiginda fiyati x1.5
+    "sim_shop_save": 0.3,              # sim oyuncusu teklif acikken gelirinin %30'unu mal icin biriktirir
 
     # --- Majimon satin alma ---
     "unit_cost_base": 20.0,
@@ -159,10 +171,11 @@ PARAMS = {
     "stamina_base": 20.0,
     "stamina_drain_base": 1.0,
     "stamina_drain_r2": 5.0,
-    "stamina_drain_growth": 3.0,
+    "stamina_drain_growth": 2.0,        # Denge v5: bolge basina x2 (onceden x3; savaslar uzadi, run Boss duvarinda biter)
     "stamina_drain_min_mult": 0.4,
     "boss_kill_stamina_pct": 1.0,
-    "stamina_step_mult": 3.0,          # Rekor Boss basamagi: F100'den itibaren kesilen her Region Boss Max Stamina'yi x3 yapar
+    "stamina_step_mult": 1.4,          # Rekor Boss basamagi: F100'den itibaren kesilen her Region Boss Max Stamina'yi x1.4 yapar
+                                       #   (Denge v5: tuketimden yavas buyur, Rebirth sonrasi run'lar 36 dk'yi asmaz)
                                        #   (= stamina_drain_growth: siradaki bolgenin tuketim artisini tam karsilar; Rebirth carpani YOK)
     "stamina_step_from_boss": 100,     #   ilk basamak F100 Boss'u (Act 1'de carpan yok: yalnizca Node'lar)
     "stamina_step_max": 10,            #   en cok 10 basamak (F190 Boss'u); Endless tuketimi F191-200 oraninda sabit oldugu icin butce de sabit kalir
@@ -174,22 +187,67 @@ PARAMS = {
 
     # --- Momentum Climb (Revive): her run F1'den, 0 Majimon / 0 MonCoin ile baslar ---
     #   Rekor Boss (B) = bu dongude kesilen en yuksek Boss. Boss Pass: kesilmis Boss'lar tekrar cikmaz, odulleri verilir.
-    #   Blitz: F1..B-cruise katlarinda katin tum dalgalari tek seferde gelir (Blitz Path Node seviyesi).
+    #   Blitz (kullanici karari 2026-12-09 (7)): F1..B-cruise katlari SAVASILMADAN tek kisa sahnede gecilir; katlarin
+    #     coin'i, Boss Pass odulleri ve kart haklari toplu verilir; Stamina azalmaz. Oyuncu Cruise'un ilk katinda savasa girer.
+    #   Overrun (ayni karar): Blitz'ten sonraki HER katta (Cruise ya da yeni kat) ordunun toplam DPS'i katin toplam canini
+    #     overrun_s icinde eritiyorsa kat aninda duser (odul tam, Stamina azalmaz): oyuncu "her sey aninda oluyor" izlemez.
     #   Trail Memory: Blitz disindaki gecilmis katlarda (F<=B) daha az dalga; katin toplam coin'i korunur.
     "blitz_cruise_floors": [6, 5, 4, 3, 2, 2],  # Blitz Path seviyesi 0..5 -> Blitz, Rekor Boss'un bu kadar kat altinda biter
     "blitz_min_cruise": 2,              # Swift Return ile Cruise bolgesi en az 2 kat kalir
     "cruise_wave_gap_s": 0.4,           # Cruise (gecilmis kat): dalga arasi bekleme 1.0 -> 0.4 sn
-    "cruise_floor_transition_s": 1.0,   # Cruise: kat gecisi 2.0 -> 1.0 sn
-    "blitz_wave_stagger_s": 0.15,       # Blitz: ardisik dalgalarin dogma araligi (normalde dalga bitimi + 2.0 sn)
-    "blitz_enemy_speed_mult": 2.5,      # Blitz: dusman yurume hizi carpani
-    "blitz_floor_transition_s": 0.2,    # Blitz: kat gecisi 2.0 sn -> 0.2 sn
-    "blitz_overrun_s": 1.0,             # Ezici guc: ordunun toplam DPS'i katin toplam canini bu surede eritiyorsa
-    "blitz_overrun_floor_s": 0.15,      #   kat aninda duser (bu kadar surer; gorselde dusmanlar dogar dogmaz patlar)
-    "blitz_guard_s": 8.0,               # Blitz dusmanlari hasar vermez (gecilmis katin "yanki"lari). Bir Blitz kati 8 sn'de
-                                        #   temizlenemezse Blitz o run icin biter: katin kalan dusmanlari normal dalgalar olarak gelir.
+    "cruise_floor_transition_s": 1.0,   # Cruise: kat gecisi 2.0 sn -> 1.0 sn
+    "overrun_s": 5.0,                   # Ezici guc: ordunun toplam DPS'i katin toplam canini bu surede eritiyorsa
+    "overrun_floor_s": 0.3,             #   kat aninda duser (bu kadar surer; gorselde dusmanlar dogar dogmaz patlar)
     "trail_thin_cap": 0.30,             # Trail Memory dalga azaltma tavani (10 dalga -> 7)
     "swift_return_reach": 2,            # RC Swift Return: Blitz 2 kat daha ileri gider
-    "swift_return_speed_mult": 1.5,     # RC Swift Return: Blitz dusmanlari ek x1.5 hizli gelir
+
+    # --- Ana karakterin yetenekleri (kullanici karari 2026-12-09 (7), Denge v4 adim 3: "oyuncuya el ver") ---
+    #   Uc yetenek, oyuncu ELLE basar (tus ya da HUD dugmesi); otomatik kullanim yoktur. Bekleme sureleri uzun,
+    #   pencereler genistir: refleks istemez, dogru ani secmek yeter. Acilis: skill_unlock_boss[i] katinin Boss'u bir kez
+    #   kesilince kalici acilir (0 = Root Node'u ile).
+    "skill_unlock_boss": [10, 30, 50],  # Nova, Rally, Guard: Boss odulu olarak acilir (ilk Boss -> ilk yetenek)
+    "skill_nova_cd": 18.0,              # Nova: sahnedeki HER dusmana, Mouse'un skill_nova_seconds saniyelik hasari kadar vurur
+    "skill_nova_seconds": 4.0,
+    "skill_rally_cd": 40.0,             # Rally: skill_rally_s boyunca Majimon hasari x(1 + skill_rally_bonus)
+    "skill_rally_s": 8.0,
+    "skill_rally_bonus": 1.0,
+    "skill_guard_cd": 45.0,             # Guard: skill_guard_s boyunca alinan hasar -%75 (Boss'un yuklu saldirisi dahil)
+    "skill_guard_s": 5.0,               #   ve basildigi an Max HP'nin skill_guard_heal kadari iyilesir
+    "skill_guard_dr": 0.75,
+    "skill_guard_heal": 0.15,
+    "sim_skill_use": 0.7,               # sim oyuncusu yetenekleri bekleme surelerinin %70'i verimle kullanir
+
+    # --- Boss'un yuklu saldirisi (ayni karar): Boss'lar can yakar, oyuncu keser ---
+    #   Her Region Boss savasin boss_charge_first_s saniyesinde, sonra her boss_charge_every_s'de bir saldiri YUKLER
+    #   (boss_charge_s surer; ekranda uyari ve Boss'un yaninda parlayan bir "zayif nokta"). Oyuncu zayif noktaya ELLE
+    #   tiklarsa saldiri kesilir: Boss boss_stagger_s boyunca sersemler (saldirmaz) ve +boss_stagger_bonus hasar alir.
+    #   Kesilmezse ana karakter Max HP'sinin boss_charge_hp_pct'i kadar hasar alir (zirh islemez, Guard azaltir) ve
+    #   bir sonraki yuklu saldiri x boss_charge_growth guclenir. Otomatik vurus kesmez.
+    "boss_charge_first_s": 8.0,
+    "boss_charge_every_s": 14.0,
+    "boss_charge_s": 4.0,
+    "boss_charge_hp_pct": 0.35,
+    "boss_charge_growth": 1.5,
+    "boss_stagger_s": 4.0,
+    "boss_stagger_bonus": 0.5,
+    "boss_weak_radius_px": 30.0,        # zayif noktanin tiklama yaricapi (genis: refleks degil, dikkat ister)
+    "sim_interrupt": 0.75,              # sim oyuncusu yuklu saldirilarin %75'ini keser
+
+    # --- Sandik (ayni karar): savasilan katlarda sahneye dusen, tiklaninca acilan odul ---
+    #   Savasilan (Overrun / Blitz olmayan) her katin son dalgasi bitince chest_chance olasilikla bir sandik duser;
+    #   chest_life_s boyunca yerde kalir. ELLE tiklaninca katin toplam MonCoin + NodeCoin'inin chest_floor_share kadarini verir.
+    "chest_chance": 0.3,
+    "chest_floor_share": 0.5,
+    "chest_life_s": 12.0,
+    "chest_radius_px": 26.0,
+    "sim_chest_collect": 0.8,           # sim oyuncusu sandiklarin %80'ini toplar
+
+    # --- Resolve (kullanici karari 2026-12-09 (7): oyun hicbir yerde kilitlenmemeli) ---
+    #   Yeni bir Region Boss kesilmeden biten her run (olum, yorulma, Boss yenilgisi) 1 Resolve yuku verir; yuk basina
+    #   tum hasar, Max HP ve Max Stamina +resolve_per_stack (tek kaynak, toplanir). Yeni Region Boss kesilince ve
+    #   Rebirth'te sifirlanir. Retreat yuk vermez.
+    "resolve_per_stack": 0.03,
+    "resolve_max": 30,
 
     # --- Bolge element avantaji ---
     #   Avantaj(F) = region_advantage_bonus + region_advantage_step x ((bolge-1) // region_advantage_tier), bolge en fazla 20
@@ -221,7 +279,11 @@ PARAMS = {
     "convergence_nova_mult": 5.0,      # Cataclysmic Convergence: nova = o skill'in 5 kati
 
     # --- Rebirth ---
-    "rebirth_moncoin_mult": 10.0,
+    "rebirth_moncoin_mult": 8.0,       # Denge v4 (2026-12-09 (7)): 10 -> 8. Daha dusugu (2-3 denendi) Act 2'nin sonunu kilitliyor
+    "rebirth_enemy_dmg_mult": 1.5,     # Rebirth basina dusman HASARI x1.5 (can ayni): MonCoin carpani ana karakteri devlestirir,
+                                       #   dusman hasari da buyumezse Act 2'de hicbir sey can yakmaz (1.75 ve ustu F200'u kilitler)
+    "boss_act2_growth": 1.15,          # Act 2 Boss cani: F100'un ustundeki her bolge icin x1.15 (F110 x1.15 ... F200 x4.05; Denge v5)
+    "boss_act2_steps_max": 10,         #   Endless'ta F200 degerinde kalir
     "rebirth_nodecoin_mult": 3.0,
     "rebirth_rc_per_rebirth": 1,
     "endless_rc_per_threshold": 1,     # F200 ustu her yeni 10'luk Boss ilk kesimde 1 RC
@@ -240,6 +302,12 @@ PARAMS = {
     "revive_pause_s": 0.9,             # Revive: ilk dalgadan once ana karakterin dogus animasyonu (yalniz goruntu)
     "continuous_wave_gap_s": 0.4,      # Continuous Wave Node'u: dalga arasi bekleme 1.0 -> 0.4 sn
     "swarm_group_size": 3,
+    "horde_per_region": 1,             # Suru (karar 10 Aralik 2026 (3)): her dalga yuvasi bir paket; paket boyu bolge basina +1
+    "horde_max": 20,                   # paket boyu tavani (F191+ 20 canavar); paketin hasari ve coin'i tek canavarinki kadar
+    "horde_member_hp": 0.5,            # Denge v5: paketin cani = tek canavar x max(1, paket boyu x bu deger) (coin ayni)
+    "act2_wave_growth": 1.15,          # Denge v5: Act 2'de F100 ustundeki her bolge icin dalga dusmanlarinin cani x bu deger
+    "act2_ward_per_region": 0.1,       # Denge v5 Elemental Ward: Act 2'de F100 ustundeki her bolge, Fusion olmayan Majimon hasari -bu kadar
+    "act2_ward_max": 0.9,              #   en cok bu kadar (Fusion ve Mouse tam vurur)
     "wave_base_slots": 2,              # dalga basina temel dusman yuvasi (Wave Density ile +1/seviye)
     "boss_kill_heal_pct": 1.0,         # Region Boss kesilince ana karakter Max HP'nin %100'une iyilesir
 
@@ -279,7 +347,7 @@ ROLE_UNLOCK_FLOOR = {"front": 1, "swarm": 2, "back": 4, "tank": 6}
 # targets: bir vurusun etkiledigi hedef sayisi (birincil dahil), sec: ikincil hedeflere hasar orani
 # dot: zamanla hasarin vurus DPS'ine orani (sim yaklasimi), skill_*: aktif yetenek
 CLASSES = [
-    dict(id="naji", element="normal", base="NajiMon", evo="NovajiMon", dmg=10, rate=1.20, crit=0.30,
+    dict(id="naji", element="normal", base="NajiMon", evo="NovajiMon", price=1.00, price_step=1.00, dmg=10, rate=1.20, crit=0.30,
          targets=1, sec=0.0, dot=0.0, mark=0.0, shred=0.0, execute=0.0, cc=0.03,
          skill_mult=4.0, skill_targets=4, skill_cd=8.0,
          evo_targets=2, evo_sec=0.6, evo_dot=0.0, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.05,
@@ -287,7 +355,7 @@ CLASSES = [
          hit_type_tr="Tekli / Ricochet", passive=None,
          basic="Kinetic Bolt", basic_fx="Precision Crit", skill="Kinetic Shockwave",
          evo_basic="Hyper Pulse", evo_fx="Overcrit", evo_skill="Astral Shockwave"),
-    dict(id="fire", element="fire", base="FajiMon", evo="InfajiMon", dmg=16, rate=0.75, crit=0.15,
+    dict(id="fire", element="fire", base="FajiMon", evo="InfajiMon", price=1.50, price_step=0.99, dmg=16, rate=0.75, crit=0.15,
          targets=3, sec=0.5, dot=0.33, mark=0.0, shred=0.0, execute=0.0, cc=0.0,
          skill_mult=5.0, skill_targets=5, skill_cd=10.0,
          evo_targets=4, evo_sec=0.6, evo_dot=0.75, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.0,
@@ -295,7 +363,7 @@ CLASSES = [
          hit_type_tr="Alan (AoE)", passive="fire",
          basic="Ember Bolt", basic_fx="Burn", skill="Magma Eruption",
          evo_basic="Blaze Orb", evo_fx="Intense Burn", evo_skill="Supernova"),
-    dict(id="water", element="water", base="WajiMon", evo="TsujiMon", dmg=11, rate=1.10, crit=0.15,
+    dict(id="water", element="water", base="WajiMon", evo="TsujiMon", price=1.10, price_step=1.01, dmg=11, rate=1.10, crit=0.15,
          targets=2, sec=0.4, dot=0.0, mark=0.0, shred=0.0, execute=0.0, cc=0.08,
          skill_mult=4.0, skill_targets=5, skill_cd=9.0,
          evo_targets=3, evo_sec=0.5, evo_dot=0.0, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.15,
@@ -303,7 +371,7 @@ CLASSES = [
          hit_type_tr="Tekli / Dalga", passive="water",
          basic="Aqua Jet", basic_fx="Soak", skill="Tidal Bomb",
          evo_basic="Hydro Spear", evo_fx="Deep Soak", evo_skill="Abyssal Tsunami"),
-    dict(id="earth", element="earth", base="EajiMon", evo="QuajiMon", dmg=15, rate=0.70, crit=0.10,
+    dict(id="earth", element="earth", base="EajiMon", evo="QuajiMon", price=1.40, price_step=0.99, dmg=15, rate=0.70, crit=0.10,
          targets=3, sec=0.5, dot=0.24, mark=0.0, shred=0.0, execute=0.0, cc=0.08,
          skill_mult=3.5, skill_targets=5, skill_cd=11.0,
          evo_targets=4, evo_sec=0.6, evo_dot=0.48, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.14,
@@ -311,7 +379,7 @@ CLASSES = [
          hit_type_tr="Alan (AoE)", passive="earth",
          basic="Venom Stone", basic_fx="Poison", skill="Tectonic Rupture",
          evo_basic="Blight Boulder", evo_fx="Corrosive Poison", evo_skill="Cataclysmic Quake"),
-    dict(id="air", element="air", base="AajiMon", evo="HurjiMon", dmg=9, rate=1.50, crit=0.20,
+    dict(id="air", element="air", base="AajiMon", evo="HurjiMon", price=0.80, price_step=1.03, dmg=9, rate=1.50, crit=0.20,
          targets=3, sec=0.6, dot=0.0, mark=0.0, shred=0.0, execute=0.0, cc=0.05,
          skill_mult=3.0, skill_targets=6, skill_cd=10.0,
          evo_targets=5, evo_sec=1.0, evo_dot=0.0, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.10,
@@ -319,7 +387,7 @@ CLASSES = [
          hit_type_tr="Delici (Pierce)", passive="air",
          basic="Gale Blade", basic_fx="Pierce", skill="Tempest Vortex",
          evo_basic="Cyclone Crescent", evo_fx="Multi-Pierce", evo_skill="Eye of the Hurricane"),
-    dict(id="light", element="light", base="LajiMon", evo="RadjiMon", dmg=12, rate=1.05, crit=0.30,
+    dict(id="light", element="light", base="LajiMon", evo="RadjiMon", price=1.25, price_step=1.00, dmg=12, rate=1.05, crit=0.30,
          targets=1, sec=0.0, dot=0.0, mark=0.15, shred=0.0, execute=0.0, cc=0.0,
          skill_mult=5.0, skill_targets=3, skill_cd=9.0,
          evo_targets=1, evo_sec=0.0, evo_dot=0.0, evo_mark=0.30, evo_shred=0.0, evo_execute=0.0, evo_cc=0.0,
@@ -327,7 +395,7 @@ CLASSES = [
          hit_type_tr="Tekli / Sütun", passive="light",
          basic="Radiant Bolt", basic_fx="Mark", skill="Solar Pillar",
          evo_basic="Solar Lance", evo_fx="Radiant Mark", evo_skill="Heavenly Convergence"),
-    dict(id="void", element="void", base="VajiMon", evo="SinjiMon", dmg=14, rate=0.85, crit=0.15,
+    dict(id="void", element="void", base="VajiMon", evo="SinjiMon", price=1.60, price_step=0.98, dmg=14, rate=0.85, crit=0.15,
          targets=2, sec=0.5, dot=0.0, mark=0.0, shred=0.30, execute=0.0, cc=0.04,
          skill_mult=6.0, skill_targets=5, skill_cd=12.0,
          evo_targets=3, evo_sec=0.6, evo_dot=0.0, evo_mark=0.0, evo_shred=0.60, evo_execute=0.0, evo_cc=0.06,
@@ -335,7 +403,7 @@ CLASSES = [
          hit_type_tr="Temas / Kara Delik", passive="void",
          basic="Null Orb", basic_fx="Armor Shred", skill="Singularity",
          evo_basic="Abyssal Sphere", evo_fx="Total Shred", evo_skill="Supermassive Collapse"),
-    dict(id="life", element="life", base="LiajiMon", evo="VerjiMon", dmg=10, rate=1.15, crit=0.10,
+    dict(id="life", element="life", base="LiajiMon", evo="VerjiMon", price=0.90, price_step=1.02, dmg=10, rate=1.15, crit=0.10,
          targets=2, sec=0.5, dot=0.0, mark=0.0, shred=0.0, execute=0.0, cc=0.08,
          skill_mult=3.0, skill_targets=5, skill_cd=10.0,
          evo_targets=3, evo_sec=0.6, evo_dot=0.12, evo_mark=0.0, evo_shred=0.0, evo_execute=0.0, evo_cc=0.15,
@@ -343,7 +411,7 @@ CLASSES = [
          hit_type_tr="Çoklu Ok / Alan", passive="life",
          basic="Thorn Dart", basic_fx="Root", skill="Overgrowth",
          evo_basic="Briar Volley", evo_fx="Entangle", evo_skill="World Tree's Embrace"),
-    dict(id="death", element="death", base="DajiMon", evo="ReajiMon", dmg=13, rate=1.00, crit=0.25,
+    dict(id="death", element="death", base="DajiMon", evo="ReajiMon", price=1.75, price_step=0.97, dmg=13, rate=1.00, crit=0.25,
          targets=1, sec=0.0, dot=0.0, mark=0.0, shred=0.0, execute=0.08, cc=0.0,
          skill_mult=4.0, skill_targets=5, skill_cd=10.0,
          evo_targets=2, evo_sec=0.8, evo_dot=0.0, evo_mark=0.0, evo_shred=0.0, evo_execute=0.15, evo_cc=0.0,
@@ -379,7 +447,27 @@ UPGRADE_LINES = {
     "hero_vitality": dict(base_cost=5.0,  kind="hp",      name_tr="Hero Vitality", name_en="Hero Vitality"),
     "class_power":   dict(base_cost=12.0, kind="dmg",     name_tr="{class} Gücü", name_en="{class} Power"),
     "passive":       dict(base_cost=50.0, kind="passive", name_tr="{class} Pasifi", name_en="{class} Passive"),
+    # Denge v4 adim 5: sinifa ozel, pahali skill yukseltmesi. Kendi fiyat carpani vardir (growth), seviye tavani yoktur.
+    "skill_mastery": dict(base_cost=2000.0, kind="skill", growth=4.0, name_tr="{class} Skill Ustalığı", name_en="{class} Skill Mastery"),
 }
+
+# Tuccarin mallari (Denge v4 adim 5): run boyu suren bonuslar; ayni mal ust uste alinirsa bonus TOPLANIR (tek kaynak "shop").
+# price: shop_price_floors x katin geliri uzerine carpan. sim_rank: sim oyuncusunun tercih sirasi (kucuk = once).
+WARES = [
+    dict(id="whetstone",    stats=[("majimon_dmg_pct", 0.10)], price=1.0, sim_rank=1, name="Whetstone",
+         desc_tr="Bu run'da Majimon hasarı +%10.", desc_en="Majimon damage +10% for this run."),
+    dict(id="focus_lens",   stats=[("mouse_dmg_pct", 0.15)],   price=0.8, sim_rank=6, name="Focus Lens",
+         desc_tr="Bu run'da Mouse hasarı +%15.", desc_en="Mouse damage +15% for this run."),
+    dict(id="heart_tonic",  stats=[("hero_hp_pct", 0.15)],     price=0.8, sim_rank=3, name="Heart Tonic",
+         desc_tr="Bu run'da Max HP +%15.", desc_en="Max HP +15% for this run."),
+    dict(id="trail_ration", stats=[("stamina_pct", 0.10)],     price=0.8, sim_rank=4, name="Trail Ration",
+         desc_tr="Bu run'da Max Stamina +%10.", desc_en="Max Stamina +10% for this run."),
+    dict(id="coin_purse",   stats=[("moncoin_pct", 0.10)],     price=1.2, sim_rank=2, name="Coin Purse",
+         desc_tr="Bu run'da MonCoin kazancı +%10.", desc_en="MonCoin gain +10% for this run."),
+    dict(id="node_ledger",  stats=[("nodecoin_pct", 0.06)],    price=1.5, sim_rank=5, name="Node Ledger",
+         desc_tr="Bu run'da NodeCoin kazancı +%6.", desc_en="NodeCoin gain +6% for this run."),
+]
+WARE_BY_ID = {w["id"]: w for w in WARES}
 
 # ---------------------------------------------------------------------------
 # 4) NORMAL NODE AGACI (92 Node)
@@ -390,11 +478,20 @@ UPGRADE_LINES = {
 # cost: 1. seviye fiyati; r: seviye fiyat carpani (fiyat(L)=round(cost*r^(L-1)), L=1..max)
 # effects: [(stat, deger_seviye_basi)]  -> ayni Node'un seviyeleri TOPLANIR; farkli Node'lar CARPILIR.
 # sim_w: simulasyondaki satin alma onceligi agirligi (oyunla ilgisi yok)
+# Denge v4 adim 6 alanlari:
+#   excludes   : bu Node alinmissa listedekiler ALINAMAZ (birbirini dislayan yollar; respec ucretsiz oldugu icin geri donulur)
+#   needs      : etkiler yalnizca listedeki siniflarin HEPSI sahnedeyken calisir (sinif bagi)
+#   per_class  : etkiler sahnedeki FARKLI sinif sayisiyla carpilir (Kinship)
+#   req_rebirth: bu kadar Rebirth'ten once gorunmez / muhurludur (Rebirth dali; Act 1'de spoiler yok)
+#   grid       : agac ekraninda sabit izgara konumu (pact ve echo dallari)
 def N(id, branch, tier, d, l, parent, max_lv, cost, r, effects, name, desc_tr, desc_en, currency="nc",
-      sim_w=1.0, sealed_until_rebirth=False, unlocks=None):
+      sim_w=1.0, sealed_until_rebirth=False, unlocks=None, excludes=None, needs=None, per_class=False, req_rebirth=0,
+      grid=None):
     return dict(id=id, branch=branch, tier=tier, d=d, l=l, parent=parent, max_lv=max_lv, cost=cost, r=r,
                 effects=effects, name=name, desc_tr=desc_tr, desc_en=desc_en, currency=currency,
-                sim_w=sim_w, sealed_until_rebirth=sealed_until_rebirth, unlocks=unlocks or [])
+                sim_w=sim_w, sealed_until_rebirth=sealed_until_rebirth, unlocks=unlocks or [],
+                excludes=excludes or [], needs=needs or [], per_class=per_class,
+                req_rebirth=max(req_rebirth, 1 if sealed_until_rebirth else 0), grid=grid)
 
 R_STD, R_ECO = 1.35, 1.50
 
@@ -480,8 +577,9 @@ NODES = [
     # ---------------- ATTACK (Dogu) ----------------
     N("sharp_click_1", "attack", 1, 1, 0, "awakening", 5, 5, R_STD, [("mouse_dmg_add", 1)], "Sharp Click I",
       "Mouse Attack hasarı +1 (seviye başına).", "Mouse Attack damage +1 per level."),
-    N("auto_strike", "attack", 1, 2, -1, "sharp_click_1", 1, 20, 1.0, [("auto_strike", 1)], "Auto-Strike",
-      "İmlecin altındaki alana otomatik vurur; tıklama zorunluluğu kalkar.", "Automatically strikes under the cursor; no clicking needed.", sim_w=5),
+    N("auto_strike", "attack", 1, 2, -1, "sharp_click_1", 5, 20, 3.0, [("auto_strike", 1)], "Auto-Strike",
+      "İmlecin altına kendiliğinden vurur: 1. seviyede saniyede 1 vuruş, her seviye +0,5 (Attack Speed ile hızlanır). Elle tıklamak her zaman ek vuruştur.",
+      "Strikes under the cursor by itself: 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more.", sim_w=5),
     N("swift_strike_1", "attack", 1, 2, 0, "sharp_click_1", 5, 35, R_STD, [("speed_all_pct", 0.10)], "Swift Strike I",
       "Mouse ve tüm Majimon Attack Speed +%10 (seviye başına).", "Mouse and all Majimon Attack Speed +10% per level."),
     N("unlock_fire", "attack", 1, 2, 1, "sharp_click_1", 1, 1, 1.0, [], "Unlock: FajiMon",
@@ -523,9 +621,17 @@ NODES = [
       "Dalga başına gelen düşman yuvası +1 (seviye başına).", "Enemy slots per wave +1 per level."),
     N("blast_radius_1", "utility", 1, 2, 1, "coin_gain_1", 5, 30, R_STD, [("mouse_area_pct", 0.15)], "Blast Radius I",
       "Mouse Attack tek hedef yerine alana vurur. Alan +%15 (seviye başına).", "Mouse Attack strikes an area instead of one target. Area +15% per level."),
+    N("head_start", "utility", 1, 3, -2, "auto_upgrade", 5, 1, R_STD, [("head_start", 1.0)], "Head Start",
+      "Her run, başlangıç katının 1 katlık MonCoin geliriyle başlar (seviye başına). Revive'dan sonra ordunu kurup Start Wave'e basarsın.",
+      "Every run starts with one floor's MonCoin income of its start floor per level. After Revive, build your army, then press Start Wave.",
+      grid=(-3, -2)),
+    N("auto_wave_start", "utility", 2, 4, -2, "head_start", 1, 1, 1.0, [("auto_wave_start", 1)], "Auto Wave Start",
+      "Revive'dan sonra, otomatik alım harcayınca ilk dalga kendiliğinden başlar (Auto şeridinden aç/kapa).",
+      "After Revive the first wave starts by itself once auto-buy has spent (switch on the Auto strip).",
+      grid=(-4, -2)),
     N("auto_upgrade", "utility", 1, 3, -1, "armor_1", 1, 150, 1.0, [("auto_upgrade", 1)], "Auto-Upgrade",
-      "Realm Upgrade menüsünü MonCoin oldukça en ucuzdan başlayarak otomatik alır (aç/kapa).",
-      "Automatically buys Realm Upgrades cheapest-first while MonCoin allows (toggle).", sim_w=3),
+      "Geçilmiş katlarda Realm Upgrade menüsünü MonCoin oldukça en ucuzdan başlayarak otomatik alır (aç/kapa). Yeni katlarda alımı oyuncu yapar.",
+      "On floors you have already cleared, buys Realm Upgrades cheapest-first while MonCoin allows (toggle). On new floors you buy by hand.", sim_w=3),
     N("coin_gain_2", "utility", 2, 3, 0, "wave_density_1", 5, 1200, R_ECO, [("moncoin_pct", 0.35)], "Coin Gain II",
       "MonCoin kazanımı +%35 (seviye başına).", "MonCoin gain +35% per level."),
     N("unlock_earth", "utility", 1, 3, 1, "blast_radius_1", 1, 1, 1.0, [], "Unlock: EajiMon",
@@ -537,8 +643,8 @@ NODES = [
     N("earth_passive", "utility", 1, 4, 1, "unlock_earth", 1, 200, 1.0, [], "EajiMon Passive",
       "EajiMon Armor pasifini açar.", "Activates the EajiMon Armor passive.", unlocks=["passive:earth"]),
     N("blitz_path_1", "utility", 2, 5, -1, "upgrade_cap_1", 3, 4000, R_ECO, [("blitz_level", 1)], "Blitz Path I",
-      "Blitz, Rekor Boss'un 5 / 4 / 3 kat altına kadar uzanır (Blitz katları Stamina tüketmez).",
-      "Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors cost no Stamina).", sim_w=1.2),
+      "Blitz, Rekor Boss'un 5 / 4 / 3 kat altına kadar uzanır (Blitz katları savaşılmadan geçilir, Stamina tüketmez).",
+      "Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors are crossed without a fight and cost no Stamina).", sim_w=1.2),
     N("continuous_wave", "utility", 3, 5, 0, "node_harvester_1", 1, 80000, 1.0, [("continuous_wave", 1)], "Continuous Wave",
       "Dalgalar arası bekleme 1.0 sn → 0.4 sn olur (Realm ekranında aç/kapa).", "Wave gap 1.0 s → 0.4 s (toggle in Realm).", sim_w=0.8),
     N("evolve_earth", "utility", 2, 5, 1, "earth_passive", 1, 1, 1.0, [], "Evolve: QuajiMon",
@@ -607,10 +713,148 @@ NODES = [
       "Card rarity weights: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 per level.", sim_w=0.6),
     N("evolve_death", "chance", 3, 6, 2, "death_passive", 1, 1, 1.0, [], "Evolve: ReajiMon",
       "DajiMon → ReajiMon Evolve'unu açar.", "Unlocks DajiMon → ReajiMon evolution.", currency="mc", unlocks=["evolve:death"]),
+    # Element Affinity (karar 10 Aralik 2026 (3)): Evolve Node'unun yaninda; Fusion iki elementin bonusunu carparak alir
+    N("fire_affinity", "attack", 3, 0, 0, "evolve_fire", 5, 1, R_STD, [("element_dmg_pct:fire", 0.40)], "Fire Affinity",
+      "Ateş elementinin hasarı +%40 (seviye başına): FajiMon, Evolved formu ve Ateş içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Fire damage +40% per level: FajiMon, its Evolved form and every Fusion with Fire. A Fusion multiplies the bonuses of both its elements.",
+      grid=(5, 1)),
+    N("air_affinity", "attack", 3, 0, 0, "evolve_air", 5, 1, R_STD, [("element_dmg_pct:air", 0.40)], "Air Affinity",
+      "Hava elementinin hasarı +%40 (seviye başına): AajiMon, Evolved formu ve Hava içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Air damage +40% per level: AajiMon, its Evolved form and every Fusion with Air. A Fusion multiplies the bonuses of both its elements.",
+      grid=(7, 2)),
+    N("water_affinity", "health", 3, 0, 0, "evolve_water", 5, 1, R_STD, [("element_dmg_pct:water", 0.40)], "Water Affinity",
+      "Su elementinin hasarı +%40 (seviye başına): WajiMon, Evolved formu ve Su içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Water damage +40% per level: WajiMon, its Evolved form and every Fusion with Water. A Fusion multiplies the bonuses of both its elements.",
+      grid=(1, -5)),
+    N("life_affinity", "health", 3, 0, 0, "evolve_life", 5, 1, R_STD, [("element_dmg_pct:life", 0.40)], "Life Affinity",
+      "Yaşam elementinin hasarı +%40 (seviye başına): LiajiMon, Evolved formu ve Yaşam içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Life damage +40% per level: LiajiMon, its Evolved form and every Fusion with Life. A Fusion multiplies the bonuses of both its elements.",
+      grid=(-1, -7)),
+    N("earth_affinity", "utility", 3, 0, 0, "evolve_earth", 5, 1, R_STD, [("element_dmg_pct:earth", 0.40)], "Earth Affinity",
+      "Toprak elementinin hasarı +%40 (seviye başına): EajiMon, Evolved formu ve Toprak içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Earth damage +40% per level: EajiMon, its Evolved form and every Fusion with Earth. A Fusion multiplies the bonuses of both its elements.",
+      grid=(-6, 1)),
+    N("void_affinity", "utility", 3, 0, 0, "evolve_void", 5, 1, R_STD, [("element_dmg_pct:void", 0.40)], "Void Affinity",
+      "Boşluk elementinin hasarı +%40 (seviye başına): VajiMon, Evolved formu ve Boşluk içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Void damage +40% per level: VajiMon, its Evolved form and every Fusion with Void. A Fusion multiplies the bonuses of both its elements.",
+      grid=(-8, 2)),
+    N("light_affinity", "chance", 3, 0, 0, "evolve_light", 5, 1, R_STD, [("element_dmg_pct:light", 0.40)], "Light Affinity",
+      "Işık elementinin hasarı +%40 (seviye başına): LajiMon, Evolved formu ve Işık içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Light damage +40% per level: LajiMon, its Evolved form and every Fusion with Light. A Fusion multiplies the bonuses of both its elements.",
+      grid=(1, 5)),
+    N("death_affinity", "chance", 3, 0, 0, "evolve_death", 5, 1, R_STD, [("element_dmg_pct:death", 0.40)], "Death Affinity",
+      "Ölüm elementinin hasarı +%40 (seviye başına): DajiMon, Evolved formu ve Ölüm içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır.",
+      "Death damage +40% per level: DajiMon, its Evolved form and every Fusion with Death. A Fusion multiplies the bonuses of both its elements.",
+      grid=(2, 7)),
     N("double_card", "chance", 4, 7, -1, "card_luck_2", 1, 80000000, 1.0, [("double_card", 1)], "Double Card",
       "Boss kesince %20 şansla aynı tekliften 2. bir kart seçme hakkı.", "20% chance to pick a 2nd card from the same offer after a boss.", sim_w=0.8),
+
+    # ---------------- PACT (Guney-Dogu diyagonali; Denge v4 adim 6): sinif baglari + odunlesimli, birbirini dislayan yollar ----
+    N("kinship", "pact", 1, 1, 0, "awakening", 5, 100, R_STD, [("majimon_dmg_pct", 0.02)], "Kinship",
+      "Sahnedeki her FARKLI Majimon sınıfı için Majimon hasarı +%2 (seviye başına).",
+      "Majimon damage +2% per level for every different Majimon class on the field.", per_class=True, grid=(1, 1), sim_w=1.2),
+    N("bond_radiant", "pact", 2, 2, 0, "kinship", 3, 1000, R_STD, [("class_dmg_pct:fire", 0.20), ("class_dmg_pct:light", 0.20)],
+      "Radiant Bond", "FajiMon ve LajiMon sınıfları birlikte sahnedeyken ikisinin hasarı +%20 (seviye başına).",
+      "While the FajiMon and LajiMon classes are both on the field, both deal +20% damage per level.",
+      needs=["fire", "light"], grid=(2, 2)),
+    N("glass_cannon", "pact", 2, 2, 1, "bond_radiant", 1, 5000, 1.0, [("dmg_all_pct", 0.35), ("hero_hp_pct", -0.30)],
+      "Glass Cannon", "Tüm hasar +%35, Max HP −%30. Iron Hide ile birlikte alınamaz.",
+      "All damage +35%, Max HP -30%. Cannot be taken with Iron Hide.", excludes=["iron_hide"], grid=(3, 2), sim_w=0.5),
+    N("iron_hide", "pact", 2, 2, -1, "bond_radiant", 1, 5000, 1.0, [("hero_hp_pct", 0.50), ("dmg_all_pct", -0.15)],
+      "Iron Hide", "Max HP +%50, tüm hasar −%15. Glass Cannon ile birlikte alınamaz.",
+      "Max HP +50%, all damage -15%. Cannot be taken with Glass Cannon.", excludes=["glass_cannon"], grid=(2, 3), sim_w=0.4),
+    N("bond_wraith", "pact", 3, 3, 0, "bond_radiant", 3, 100000, R_STD, [("class_dmg_pct:death", 0.20), ("class_dmg_pct:air", 0.20)],
+      "Wraith Bond", "DajiMon ve AajiMon sınıfları birlikte sahnedeyken ikisinin hasarı +%20 (seviye başına).",
+      "While the DajiMon and AajiMon classes are both on the field, both deal +20% damage per level.",
+      needs=["death", "air"], grid=(3, 3)),
+    N("spellblade", "pact", 3, 3, 1, "bond_wraith", 1, 500000, 1.0, [("mouse_dmg_pct", 1.00), ("majimon_dmg_pct", -0.25)],
+      "Spellblade", "Mouse hasarı +%100, Majimon hasarı −%25. Beastmaster ile birlikte alınamaz.",
+      "Mouse damage +100%, Majimon damage -25%. Cannot be taken with Beastmaster.", excludes=["beastmaster"], grid=(4, 3), sim_w=0.3),
+    N("beastmaster", "pact", 3, 3, -1, "bond_wraith", 1, 500000, 1.0, [("majimon_dmg_pct", 0.30), ("mouse_dmg_pct", -0.50)],
+      "Beastmaster", "Majimon hasarı +%30, Mouse hasarı −%50. Spellblade ile birlikte alınamaz.",
+      "Majimon damage +30%, Mouse damage -50%. Cannot be taken with Spellblade.", excludes=["spellblade"], grid=(3, 4), sim_w=0.6),
+    N("bond_mire", "pact", 4, 4, 0, "bond_wraith", 3, 10000000, R_STD, [("class_dmg_pct:water", 0.20), ("class_dmg_pct:earth", 0.20)],
+      "Mire Bond", "WajiMon ve EajiMon sınıfları birlikte sahnedeyken ikisinin hasarı +%20 (seviye başına).",
+      "While the WajiMon and EajiMon classes are both on the field, both deal +20% damage per level.",
+      needs=["water", "earth"], grid=(4, 4)),
+    N("marathoner", "pact", 4, 4, 1, "bond_mire", 1, 50000000, 1.0, [("stamina_pct", 0.30), ("moncoin_pct", -0.15)],
+      "Marathoner", "Max Stamina +%30, MonCoin kazancı −%15. Plunderer ile birlikte alınamaz.",
+      "Max Stamina +30%, MonCoin gain -15%. Cannot be taken with Plunderer.", excludes=["plunderer"], grid=(5, 4), sim_w=0.5),
+    N("plunderer", "pact", 4, 4, -1, "bond_mire", 1, 50000000, 1.0, [("moncoin_pct", 0.30), ("stamina_pct", -0.15)],
+      "Plunderer", "MonCoin kazancı +%30, Max Stamina −%15. Marathoner ile birlikte alınamaz.",
+      "MonCoin gain +30%, Max Stamina -15%. Cannot be taken with Marathoner.", excludes=["marathoner"], grid=(4, 5), sim_w=0.4),
+    N("bond_cycle", "pact", 5, 5, 0, "bond_mire", 3, 1000000000, R_STD, [("class_dmg_pct:void", 0.20), ("class_dmg_pct:life", 0.20)],
+      "Cycle Bond", "VajiMon ve LiajiMon sınıfları birlikte sahnedeyken ikisinin hasarı +%20 (seviye başına).",
+      "While the VajiMon and LiajiMon classes are both on the field, both deal +20% damage per level.",
+      needs=["void", "life"], grid=(5, 5)),
+
+    # ---------------- ECHO (Guney-Bati diyagonali; Denge v4 adim 6): her Rebirth yeni bir Node acar ----------------
+    N("echo_might", "echo", 1, 1, 0, "awakening", 5, 1000000, R_STD, [("dmg_all_pct", 0.08)], "Echo of Might",
+      "Tüm hasar +%8 (seviye başına). 1. Rebirth'te açılır.", "All damage +8% per level. Opens with Rebirth 1.",
+      req_rebirth=1, grid=(-1, 1)),
+    N("echo_vigor", "echo", 2, 2, 0, "echo_might", 5, 1000000, R_STD, [("hero_hp_pct", 0.10)], "Echo of Vigor",
+      "Max HP +%10 (seviye başına). 2. Rebirth'te açılır.", "Max HP +10% per level. Opens with Rebirth 2.",
+      req_rebirth=2, grid=(-2, 2)),
+    N("echo_fortune", "echo", 3, 3, 0, "echo_vigor", 5, 1000000, R_STD, [("moncoin_pct", 0.08)], "Echo of Fortune",
+      "MonCoin kazancı +%8 (seviye başına). 3. Rebirth'te açılır.", "MonCoin gain +8% per level. Opens with Rebirth 3.",
+      req_rebirth=3, grid=(-3, 3)),
+    N("echo_tempo", "echo", 4, 4, 0, "echo_fortune", 5, 1000000, R_STD, [("speed_all_pct", 0.03)], "Echo of Tempo",
+      "Tüm saldırı hızı +%3 (seviye başına). 4. Rebirth'te açılır.", "All attack speed +3% per level. Opens with Rebirth 4.",
+      req_rebirth=4, grid=(-4, 4)),
+    N("echo_endurance", "echo", 5, 5, 0, "echo_tempo", 5, 1000000, R_STD, [("stamina_pct", 0.06)], "Echo of Endurance",
+      "Max Stamina +%6 (seviye başına). 6. Rebirth'te açılır.", "Max Stamina +6% per level. Opens with Rebirth 6.",
+      req_rebirth=6, grid=(-5, 5)),
+    N("echo_legacy", "echo", 6, 6, 0, "echo_endurance", 5, 1000000, R_STD, [("nodecoin_pct", 0.08)], "Echo of Legacy",
+      "NodeCoin kazancı +%8 (seviye başına). 8. Rebirth'te açılır.", "NodeCoin gain +8% per level. Opens with Rebirth 8.",
+      req_rebirth=8, grid=(-6, 6)),
 ]
 NODE_BY_ID = {n["id"]: n for n in NODES}
+
+# Node simgeleri (GDD 13, karar 10 Aralik 2026): simge Node'un DALINA gore degil VERDIGI OZELLIGE gore secilir.
+# Anahtar = tools/art_raw/icons/<anahtar>.png (PixelLab, tools/art_icons.json) -> game/art/icons/<anahtar>.png.
+# "majimon:<sinif>" / "majimon_evo:<sinif>" o formun kendi sprite'idir (Unlock ve Evolve Node'lari).
+NODE_ICON_BY_STAT = {
+    "stamina_add": "stamina", "stamina_pct": "stamina", "stamina_drain_pct": "pace",
+    "hero_hp_add": "heart", "hero_hp_pct": "heart_b", "regen_pct": "regen", "regen_mult_pct": "regen_b",
+    "unit_cost_pct": "recruit", "second_wind": "second_wind",
+    "mouse_dmg_add": "mouse_dmg", "mouse_dmg_pct": "mouse_dmg_b", "auto_strike": "auto_strike", "speed_all_pct": "speed",
+    "majimon_dmg_pct": "majimon_dmg", "backline_focus": "backline", "skill_haste": "skill_haste", "dmg_all_pct": "might",
+    "moncoin_pct": "coin", "armor_pts": "armor", "wave_density": "wave_density", "mouse_area_pct": "blast_radius",
+    "auto_upgrade": "auto_upgrade", "head_start": "ware_coin_purse", "auto_wave_start": "auto_upgrade_b", "upgrade_cap": "upgrade_cap", "nodecoin_pct": "nodecoin", "blitz_level": "blitz",
+    "continuous_wave": "continuous", "enemy_speed_pct": "wave_rush_b", "evolve_req": "merge_b", "fusion_transfer": "fusion",
+    "crit_chance_add": "crit_chance", "crit_damage_add": "crit_damage", "card_luck_1": "card_luck", "card_luck_2": "card_luck_b",
+    "lucky_drop": "lucky_drop", "card_rerolls": "reroll_b", "auto_pick_cards": "auto_pick", "trail_thin": "trail",
+    "card_choices": "card_choice", "double_card": "double_card", "class_dmg_pct:naji": "naji_mastery",
+}
+NODE_ICON_BY_ID = {   # ozel simgeler: takaslar, baglar ve ayni ozelligin ust basamaklari
+    "awakening": "awakening", "naji_mastery_2": "naji_mastery_b", "deep_breath": "pace_b",
+    "swift_strike_2": "speed_b", "majimon_might_2": "majimon_dmg_b", "skill_haste_2": "skill_haste_b",
+    "coin_gain_2": "coin_b", "upgrade_cap_2": "upgrade_cap_b", "node_harvester_2": "nodecoin_b", "blitz_path_2": "blitz_b",
+    "crit_chance_2": "crit_chance_b",
+    "kinship": "kinship_b", "bond_radiant": "bond_radiant_b", "bond_wraith": "bond_wraith_b", "bond_mire": "bond_mire",
+    "bond_cycle": "bond_cycle_b", "glass_cannon": "glass_cannon", "iron_hide": "iron_hide", "spellblade": "spellblade_b",
+    "beastmaster": "beastmaster", "marathoner": "marathoner", "plunderer": "plunderer_b",
+    "echo_endurance": "stamina_b", "echo_fortune": "lucky_drop_b",
+}
+
+
+def node_icon(n):
+    """Node'un simge anahtari: ozel kayit -> sinif Node'lari (Unlock = temel sprite, Evolve = Evolved sprite,
+    Passive = element amblemi) -> ilk etkinin stat'i."""
+    i = n["id"]
+    if i in NODE_ICON_BY_ID:
+        return NODE_ICON_BY_ID[i]
+    if i == "novaji_evolve":
+        return "majimon_evo:naji"
+    if i.startswith("unlock_"):
+        return "majimon:" + i[7:]
+    if i.startswith("evolve_"):
+        return "majimon_evo:" + i[7:]
+    if i.endswith("_passive"):
+        return "elem_" + i[:-8]
+    if i.endswith("_affinity"):
+        return "elem_" + i[:-9] + "_b"   # the second PixelLab emblem of the element (the Passive has the first)
+    return NODE_ICON_BY_STAT[n["effects"][0][0]]
 
 
 def round_price(x):
@@ -628,6 +872,10 @@ def round_price(x):
 # Act 1 (Rebirth yok) icin tf = gercek kat. tf > 100 olanlar Act 2 icerigidir:
 # efektif kat = gercek kat + 6.64 x Rebirth sayisi (x3 NodeCoin carpani 1.18 tabaninda ~6.64 kata esittir).
 NODE_TF = {
+    # Denge v4 adim 6: Pact (sinif baglari, odunlesimli yollar) ve Echo (Rebirth dali; tf = gercek kat + 6.64 x Rebirth)
+    "kinship": 28, "bond_radiant": 42, "glass_cannon": 50, "iron_hide": 50, "bond_wraith": 58, "spellblade": 64, "beastmaster": 64,
+    "bond_mire": 74, "marathoner": 80, "plunderer": 80, "bond_cycle": 90,
+    "echo_might": 70, "echo_vigor": 80, "echo_fortune": 90, "echo_tempo": 100, "echo_endurance": 115, "echo_legacy": 130,
     "naji_mastery_1": 3, "naji_mastery_2": 60,
     "vitality_1": 2, "regen_1": 8, "recruit_1": 8, "water_passive": 22, "regen_2": 40, "vitality_2": 30,
     "life_passive": 55, "recruit_2": 50, "vitality_3": 75, "second_wind": 92, "vitality_4": 125, "recruit_3": 140,
@@ -638,12 +886,33 @@ NODE_TF = {
     "fire_passive": 12, "backline_focus": 45, "majimon_might_2": 58, "air_passive": 48, "swift_strike_2": 70,
     "skill_haste_1": 80, "majimon_might_3": 115, "skill_haste_2": 150,
     "coin_gain_1": 3, "armor_1": 5, "wave_density_1": 9, "blast_radius_1": 6, "auto_upgrade": 14, "coin_gain_2": 28,
+    "head_start": 10, "auto_wave_start": 20,
     "upgrade_cap_1": 15, "node_harvester_1": 35, "earth_passive": 26, "blitz_path_1": 30, "continuous_wave": 50,
     "wave_rush": 62, "node_harvester_2": 70, "void_passive": 58, "merge_mastery": 78, "coin_gain_3": 110,
     "blitz_path_2": 85, "fusion_synergy": 130, "upgrade_cap_2": 105,
     "crit_chance_1": 4, "crit_power_1": 10, "card_luck_1": 16, "auto_pick_cards": 24, "lucky_drop_1": 32, "card_reroll": 38,
     "light_passive": 18, "crit_chance_2": 64, "trail_memory": 40, "crit_power_2": 72, "card_choice": 85,
     "death_passive": 62, "crit_power_3": 120, "card_luck_2": 95, "double_card": 160,
+    "fire_affinity": 30, "air_affinity": 55, "water_affinity": 38, "life_affinity": 60, "earth_affinity": 42, "void_affinity": 64, "light_affinity": 34, "death_affinity": 68,
+}
+
+
+# Yeni Node'larin (Denge v4 adim 6) seviye hedef katlari: content_levels.json'da (calibrate.py) kaydi olmayan Node'lar icin.
+NODE_LEVEL_TF = {
+    "kinship": [28, 34, 40, 46, 52], "bond_radiant": [42, 47, 52], "bond_wraith": [58, 63, 68], "bond_mire": [74, 79, 84],
+    "bond_cycle": [90, 94, 98],
+    "head_start": [10, 17, 26, 38, 52],
+    "fire_affinity": [30, 45, 62, 82, 105],
+    "air_affinity": [55, 70, 87, 107, 130],
+    "water_affinity": [38, 53, 70, 90, 113],
+    "life_affinity": [60, 75, 92, 112, 135],
+    "earth_affinity": [42, 57, 74, 94, 117],
+    "void_affinity": [64, 79, 96, 116, 139],
+    "light_affinity": [34, 49, 66, 86, 109],
+    "death_affinity": [68, 83, 100, 120, 143],
+
+    "echo_might": [70, 76, 82, 88, 94], "echo_vigor": [80, 86, 92, 98, 104], "echo_fortune": [90, 96, 102, 108, 114],
+    "echo_tempo": [100, 106, 112, 118, 124], "echo_endurance": [115, 121, 127, 133, 139], "echo_legacy": [130, 136, 142, 148, 154],
 }
 
 
@@ -658,7 +927,8 @@ def node_cost_log10(tf):
             if x0 <= tf <= x1:
                 c = y0 + (y1 - y0) * (tf - x0) / (x1 - x0)
                 break
-    return c + PARAMS["node_cost_scale"]
+    # Denge v4 son ayar: tf 10'un ustundeki fiyatlar gerilir (ilk Node'lar 1-2 NC kalir; ileri Node'lar pahalanir)
+    return c + PARAMS["node_cost_scale"] + PARAMS["node_cost_stretch"] * max(0.0, tf - 10.0) / 90.0
 
 
 def node_cost_from_tf(tf):
@@ -685,7 +955,7 @@ def apply_level_costs():
             n["costs"] = [1] * n["max_lv"]
             n["level_tf"] = [None] * n["max_lv"]
             continue
-        tfs = list(lv.get(n["id"], []))
+        tfs = list(lv.get(n["id"], NODE_LEVEL_TF.get(n["id"], [])))
         if n["id"] == "awakening":
             tfs = [1]
         base_tf = tfs[0] if tfs else n["tf"]
@@ -708,13 +978,53 @@ def apply_level_costs():
         n["cost"] = costs[0]
 
 
+CHAIN_MAX_GAP = 40.0   # ust basamagin ilk fiyati alt basamagin ilk fiyatinin en cok bu kati ise zincir kurali uygulanir
+
+
+def node_chain_child(n):
+    """Ayni ailenin bir ust basamagi (endurance_1 -> endurance_2), yalnizca dogrudan cocugu ise; yoksa None."""
+    import re
+    m = re.match(r"(.+)_(\d+)$", n["id"])
+    if not m:
+        return None
+    c = NODE_BY_ID_EARLY.get("%s_%d" % (m.group(1), int(m.group(2)) + 1))
+    return c if c and c["parent"] == n["id"] and c["currency"] == "nc" and n["currency"] == "nc" else None
+
+
+def apply_chain_prices():
+    """Kullanici karari (10 Aralik 2026 (2)): ust basamagin ilk seviyesi, alt basamagin SON IKI seviyesinin fiyatlari
+    arasinda olur (5 seviyeli Node'da 4. ile 5. seviye arasi). Alt basamagin ilk fiyati ve ust basamagin ilk fiyati
+    (ikisi de hedef kattan gelir) korunur; aradaki seviyeler sabit oranla dizilir: oran = (ust / alt)^(1 / (max_lv - 1.5)).
+    Aralarinda CHAIN_MAX_GAP kattan fazla fark olan aileler (agacin uzak yerlerindeki basamaklar) kapsam disidir:
+    orada ust basamak zaten cok daha pahalidir."""
+    for n in NODES:
+        c = node_chain_child(n)
+        if c is None or n["max_lv"] < 3:
+            continue
+        c1, target = n["costs"][0], c["costs"][0]
+        if target <= c1 or target / c1 > CHAIN_MAX_GAP:
+            continue
+        m = n["max_lv"]
+        r = (target / c1) ** (1.0 / (m - 1.5))
+        costs = [c1]
+        for k in range(1, m):
+            costs.append(max(round_price(c1 * r ** k), costs[-1] + 1))
+        # (Excel ayni formulu kurar; yuvarlama kurali bozarsa veri duzeltilmelidir: assert yakalar)
+        assert all(a < b for a, b in zip(costs, costs[1:])) and costs[-2] < target < costs[-1], (n["id"], costs, target)
+        n["costs"] = costs
+
+
+NODE_BY_ID_EARLY = {n["id"]: n for n in NODES}
 apply_node_tf()
 apply_level_costs()
+apply_chain_prices()
 
 
 def node_grid_pos(n):
     """Dal-yerel (d,l) -> Godot agac ekraninda izgara (x,y). 1 izgara = 96 px onerilir."""
     d, l, b = n["d"], n["l"], n["branch"]
+    if n.get("grid"):
+        return tuple(n["grid"])     # pact (GD diyagonali) ve echo (GB diyagonali): sabit konum
     if b == "root":
         return (0, 0)
     if b == "naji":
@@ -740,16 +1050,17 @@ REBIRTH_NODES = [
          desc_tr="Fusion menüsünü, 3'lü Birleşim Masası'nı ve Fusion Koleksiyonu'nu açar. 1. Rebirth'te zorunlu ilk adım.",
          desc_en="Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick."),
     dict(id="rb_auto_recruit", path="automation", cost=1, parent="rb_elemental_fusion", name="Auto-Recruit Majimon",
-         desc_tr="MonCoin oldukça açık Majimon'ları otomatik satın alır (harcama önceliği ayarından).",
-         desc_en="Automatically buys unlocked Majimon while MonCoin allows (follows spend priority)."),
+         desc_tr="Geçilmiş katlarda MonCoin oldukça açık Majimon'ları otomatik satın alır. Yeni katlarda alımı oyuncu yapar.",
+         desc_en="On floors you have already cleared, buys unlocked Majimon while MonCoin allows. On new floors you buy by hand."),
     dict(id="rb_auto_evolve", path="automation", cost=1, parent="rb_auto_recruit", name="Auto-Evolve",
-         desc_tr="Gerekli sayıya ulaşan Majimon'ları otomatik Evolve eder.", desc_en="Automatically evolves Majimon that reach the required count."),
+         desc_tr="Geçilmiş katlarda gerekli sayıya ulaşan Majimon'ları otomatik Evolve eder.",
+         desc_en="On floors you have already cleared, evolves Majimon that reach the required count."),
     dict(id="rb_swift_return", path="automation", cost=1, parent="rb_auto_recruit", name="Swift Return",
-         desc_tr="Blitz 2 kat daha ileri uzanır (Cruise en az 3 kat kalır) ve Blitz düşmanları %50 daha hızlı gelir.",
-         desc_en="Blitz reaches 2 floors further (at least 3 Cruise floors remain) and Blitz enemies arrive 50% faster."),
+         desc_tr="Blitz 2 kat daha ileri uzanır (Cruise en az 2 kat kalır).",
+         desc_en="Blitz reaches 2 floors further (at least 2 Cruise floors remain)."),
     dict(id="rb_auto_fusion", path="automation", cost=2, parent="rb_auto_evolve", name="Auto-Fusion Favorite",
-         desc_tr="Favori Fusion tarifleri için stok ve MonCoin hazır olunca otomatik birleştirir.",
-         desc_en="Auto-fuses favourite recipes when stars and MonCoin are ready."),
+         desc_tr="Geçilmiş katlarda favori Fusion tarifleri için stok ve MonCoin hazır olunca otomatik birleştirir.",
+         desc_en="On floors you have already cleared, auto-fuses favourite recipes when stars and MonCoin are ready."),
     dict(id="rb_auto_node", path="automation", cost=2, parent="rb_swift_return", name="Auto-Node Architect",
          desc_tr="Seçili Node Template'ini run sonunda en ucuzdan başlayarak otomatik satın alır.",
          desc_en="At run end, auto-buys the selected Node Template cheapest-first."),
@@ -980,14 +1291,16 @@ TARGETS = {
     # Karar (2026-12-08, Denge v3): oyun basi zorlar, run'lar kisadir (Stamina), ilk Node'lar 1-2 NodeCoin'dir.
     # "Boss basina en fazla 3 run" kurali kalkti: bolge basina birkac run beklenir; her run'da Node alinir.
     # Sim oyuncusu (aninda karar, optimal satin alma) ile olculen araliklar; gercek oyuncu tahmini ~x1.3-1.5.
-    "act1_hours": (4.5, 7.5),
-    "f200_hours": (10.0, 16.0),       # Denge v3.1: Act 2 surunmeleri (alimsiz, 20-70 dk'lik run'lar) kalkti
+    # Denge v4 ARA DURUM (2026-12-09 (7)): gecilmis katlari izleme suresi kalkti (Blitz sahnesi + Overrun), oyun kisaldi.
+    #   Alt sinirlar gecici olarak indirildi (eski: Act 1 4.5, F200 10, Endless 7); son sure ayari adim 5-6'dan sonra yapilir.
+    "act1_hours": (2.5, 7.5),         #   adim 3 (yetenekler, sandik) oyuncuyu guclendirdi: 3.0 -> 2.5
+    "f200_hours": (3.5, 16.0),        #   adim 5-6 sonrasi: 4.5 -> 3.5; kullanici karari 10 Aralik 2026: "simdilik kisa kalsin"
     "nodes_per_run_min": 1,           # alinabilir Node varken biten run'larin >=%90'inda en az 1 Node seviyesi
     "first_run_seconds": (15.0, 30.0),  # ilk run: Stamina 20 -> ~20 sn
     "first_boss_minutes": (12.0, 35.0), # F10 Boss'un ilk kesimi
     "runs_per_normal_boss": (1, 12),  # bolgeye ilk giristen boss kesilene kadar (Act 1 ortalamasi ~4-6)
     "runs_per_milestone_boss": (1, 14),
-    "endless_hours": (7.0, 14.0),       # Crown'dan F999'a
+    "endless_hours": (1.5, 14.0),       # Crown'dan F999'a (alt sinir 7 -> 1.5; kullanici karari 10 Aralik 2026: simdilik kisa)
     "idle_seconds_max": 120.0,          # kullanici kurali: run icinde 2 dk'dan uzun alimsiz sure olmamali (playtest.py olcer)
     "run_minutes_max": 30.0,            # hicbir run bundan uzun surmemeli (Act 1 / Endless)
     "run_minutes_max_act2": 36.0,       # Act 2'de kat siniri yok: tek run'da 60-80 kat cikilan buyuk tirmanislar biraz daha uzun olabilir
@@ -1009,6 +1322,7 @@ STAT_DEFS = {
     "mouse_dmg_pct":        ("pct", None, "Mouse Attack hasarı çarpanı"),
     "mouse_dmg_add":        ("add", None, "Mouse Attack taban hasarına düz eklenir (taban 3; Sharp Click I)"),
     "majimon_dmg_pct":      ("pct", None, "Tüm Majimon (temel/evolved/fusion) hasar çarpanı"),
+    "element_dmg_pct":      ("pct", None, "element_dmg_pct:<element> — o elementin sınıfı (temel ve Evolved) ve onu içeren her Fusion; Fusion iki elementin çarpanını da alır"),
     "class_dmg_pct":        ("pct", None, "class_dmg_pct:<sınıf> — o sınıfın tüm formlarının (ve onu içeren Fusion'ların) hasarı"),
     "class_speed_pct":      ("pct", None, "class_speed_pct:<sınıf> — o sınıfın saldırı hızı"),
     "speed_all_pct":        ("pct", None, "Mouse + tüm Majimon saldırı hızı"),
@@ -1046,8 +1360,10 @@ STAT_DEFS = {
     "blitz_level":          ("count", 5, "Blitz Path seviyesi (0 = Blitz yok; 1..5 -> blitz_cruise_floors)"),
     "trail_thin":           ("add", 0.30, "Geçilmiş katlarda dalga azaltma oranı (Trail Memory; tavan 0.30)"),
     # --- otomasyon / bayraklar ---
-    "auto_strike":          ("flag", None, "İmlecin altına otomatik Mouse vuruşu"),
+    "auto_strike":          ("count", None, "Auto-Strike seviyesi: imlecin altına otomatik Mouse vuruşu (hız `Formulas.auto_strike_rate`)"),
     "auto_upgrade":         ("flag", None, "Realm Upgrade otomatik alım (aç/kapa)"),
+    "head_start":           ("add", None, "Run başı MonCoin: başlangıç katının bu kadar katlık geliri (Formulas.head_start_moncoin)"),
+    "auto_wave_start":      ("flag", None, "Revive durağında ilk dalga kendiliğinden başlar (aç/kapa)"),
     "continuous_wave":      ("flag", None, "Dalga arası 1.0 sn → 0.4 sn (aç/kapa)"),
     "auto_pick_cards":      ("flag", None, "Kart hakkı otomatik seçimi: en yüksek nadirlik, eşitlikte en soldaki (aç/kapa)"),
     "backline_focus":       ("count", None, "Arka sıraya doğrudan hedef alabilen sınıf sayısı (oyuncu seçer)"),
@@ -1163,10 +1479,26 @@ UI_STRINGS = {
     "ui.menu.profile": "Profile",
     "ui.menu.hero_name": "Hero Name",
     "ui.menu.quit": "Quit",
-    "ui.menu.nodes": "Node Tree",
     "ui.menu.main_menu": "Main Menu",
     "ui.menu.menu": "Menu",
-    "ui.menu.back": "Back",
+    "ui.menu.back_to": "Back to {screen}",
+    "ui.screen.realm": "Realm",
+    "ui.screen.node_tree_screen": "Node Tree",
+    "ui.screen.summary": "Summary",
+    "ui.screen.rebirth_screen": "Rebirth",
+    "ui.screen.ascension_screen": "Ascension",
+    "ui.screen.main_menu": "Main Menu",
+    "ui.menu.continue_nodes": "Your Node Tree is waiting",
+    "ui.ach.title": "Achievements",
+    "ui.ach.count": "{done} / {total} unlocked",
+    "ui.ach.steam": "Steam",
+    "ui.ach.hidden_name": "???",
+    "ui.ach.hidden_desc": "Keep playing to reveal this one.",
+    "ui.ach.progress": "{have} / {need}",
+    "ui.ach.done": "Unlocked",
+    "ui.ach.filter_all": "All",
+    "ui.ach.filter_done": "Unlocked",
+    "ui.ach.filter_todo": "Locked",
     "ui.menu.saved_note": "Your progress is saved automatically.",
     "ui.menu.tip": "Menu ({key})",
     "ui.menu.best_floor": "Best Floor",
@@ -1201,13 +1533,33 @@ UI_STRINGS = {
     "ui.hud.armor": "Armor {value}%",
     "ui.hud.wave_rage": "WAVE RAGE",
     "ui.hud.boss_rage": "BOSS RAGE",
+    "ui.hud.boss_charge": "CHARGING: click the weak point!",
+    "ui.hud.boss_broken": "Charge broken! The Boss is staggered",
+    "ui.hud.boss_charge_hit": "The charged attack hit!",
+    "ui.hud.chest": "Chest: +{moncoin} MonCoin · +{nodecoin} NodeCoin",
+    "ui.skill.nova.name": "Nova",
+    "ui.skill.nova.desc": "Hits every enemy on the field for {seconds} seconds of your Mouse damage.",
+    "ui.skill.rally.name": "Rally",
+    "ui.skill.rally.desc": "Your Majimon deal +{pct}% damage for {seconds} seconds.",
+    "ui.skill.guard.name": "Guard",
+    "ui.skill.guard.desc": "Heal {heal}% of Max HP and take {pct}% less damage for {seconds} seconds. Softens a Boss's charged attack.",
+    "ui.skill.tip": "{name} ({key}) · {cd}s cooldown\n{desc}",
+    "ui.skill.locked": "Unlocks when you beat the Floor {floor} Boss",
+    "ui.skill.locked_root": "Unlocks with MajiMon Awakening",
     "ui.hud.boss_phase": "Phase 2! The Boss attacks faster.",
     "ui.hud.continuous_wave": "Continuous Wave",
     "ui.hud.retreat": "Retreat",
     "ui.hud.retreat_confirm": "Click again to Retreat",
     "ui.hud.retreat_tip": "Retreat: ends the run safely (click twice)",
     "ui.hud.paused": "Paused",
-    "ui.pause.resume": "Resume",
+    "ui.dps.tip": "Damage meter: who deals the damage in this run",
+    "ui.dps.title": "Damage",
+    "ui.dps.col_rate": "DPS",
+    "ui.dps.col_share": "Run",
+    "ui.dps.mouse": "Mouse",
+    "ui.dps.cards": "Card effects",
+    "ui.dps.execute": "Execute",
+    "ui.dps.empty": "No damage yet",
     "ui.pause.retreat_note": "ends the run",
     "ui.pause.quit_note": "A run you leave resumes from the start of this floor.",
     # Sag panel
@@ -1226,6 +1578,7 @@ UI_STRINGS = {
     "ui.buy.detail_hp": "Lv {level} · HP ×{mult}",
     "ui.buy.overcap": "Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes raise the cap.",
     "ui.buy.detail_cap": "{detail} · cap {cap}",
+    "ui.buy.detail_overcap": "{detail} · over cap",
     "ui.majimon.owned": "Owned: {count}",
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.evolve_ready": "Evolve ready!",
@@ -1242,6 +1595,8 @@ UI_STRINGS = {
     "ui.upgrade.power": "Majimon Power",
     "ui.upgrade.passives": "Passives",
     "ui.buy.detail_passive": "Lv {level} · power ×{mult}",
+    "ui.buy.detail_skill": "Lv {level} · skill ×{mult}",
+    "ui.upgrade.skills": "Skill Mastery",
     "ui.fusion.inventory": "Inventory",
     "ui.fusion.table": "Fusion Table",
     "ui.fusion.collection": "Collection",
@@ -1283,12 +1638,21 @@ UI_STRINGS = {
     # Realm Auto seridi (sag panelin alti; her sekmede gorunur)
     "ui.auto.buy": "Auto-buy",
     "ui.auto.pick": "Auto-pick",
+    "ui.auto.auto": "Auto",
+    "ui.auto.strike": "Strike",
+    "ui.auto.strike_tip": "Strikes under the cursor by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off.",
+    "ui.hud.auto_strike_on": "Auto-Strike on",
+    "ui.hud.auto_strike_off": "Auto-Strike off",
     "ui.auto.upgrades": "Upgrades",
     "ui.auto.units": "Majimon",
     "ui.auto.cards": "Cards",
-    "ui.auto.upgrades_tip": "Buys Realm Upgrades, cheapest first.",
-    "ui.auto.units_tip": "Buys and evolves Majimon. Skips Excluded Classes.",
+    "ui.auto.upgrades_tip": "Buys Realm Upgrades, cheapest first, on floors you have already cleared.",
+    "ui.auto.units_tip": "Buys and evolves Majimon on floors you have already cleared. Skips Excluded Classes.",
+    "ui.auto.rest": "By hand",
+    "ui.auto.rest_tip": "This floor is new to you, so you buy by hand here. Auto-buy shops again on floors you have already cleared.",
     "ui.auto.cards_tip": "Takes the highest-rarity card for you.",
+    "ui.auto.wave": "Wave",
+    "ui.auto.wave_tip": "After Revive, starts the first wave by itself once auto-buy has spent.",
     "ui.auto.locked": "Unlock: {node}",
     # Ara sahne
     "ui.cutscene.skip": "Skip",
@@ -1356,14 +1720,23 @@ UI_STRINGS = {
     "ui.nodes.branch.utility": "Utility branch",
     "ui.nodes.branch.chance": "Chance branch",
     "ui.nodes.branch.stamina": "Stamina branch",
-    # Momentum Climb (Revive her zaman F1'den)
-    "ui.climb.blitz": "BLITZ",
+    "ui.nodes.branch.pact": "Pact branch",
+    "ui.nodes.branch.echo": "Echo branch",
+    "ui.nodes.barred": "Barred by {node}",
+    "ui.nodes.needs_rebirth": "Rebirth {count}",
+    # Momentum Climb (Revive: oyuncunun sectigi baslangic kati; alttaki gecilmis katlar aninda odenir)
     "ui.climb.cruise": "CRUISE",
     "ui.climb.frontier": "New Ground",
     "ui.climb.record_boss": "Record Boss: Floor {floor}",
     "ui.climb.boss_pass": "Boss Pass: Floor {floor} cleared",
-    "ui.climb.blitz_ended": "Blitz ended: the army needs to catch up",
-    "ui.climb.blitz_progress": "Floor {floor} → {to}",
+    "ui.climb.overrun": "OVERRUN",
+    "ui.climb.blitz_reward": "Floors 1–{to} skipped: +{moncoin} MonCoin · +{nodecoin} NodeCoin",
+    "ui.climb.prep": "Spend your MonCoin, then start the wave.",
+    "ui.hud.start_wave": "Start Wave",
+    "ui.nodes.start_floor": "Start: Floor {floor}",
+    "ui.nodes.start_floor_tip": "The floor your next run starts on. Every cleared floor below it pays its coins and cards at once, without a fight.",
+    "ui.climb.resolve": "Resolve x{count}",
+    "ui.climb.resolve_tip": "Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it.",
     # Rebirth
     "ui.rebirth.title": "Rebirth",
     "ui.rebirth.gain": "Gain {rc} Rebirth Coin",
@@ -1449,20 +1822,55 @@ UI_STRINGS = {
     "ui.key.continuous_wave": "Continuous Wave",
     "ui.key.revive": "Revive",
     "ui.key.select_card": "Select Card",
+    "ui.key.skill_nova": "Skill: Nova",
+    "ui.key.skill_rally": "Skill: Rally",
+    "ui.key.skill_guard": "Skill: Guard",
     "ui.key.settings": "Menu",
     # FTUE ipuclari
     "ui.hint.click": "Click monsters to attack!",
     "ui.hint.stamina": "Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.",
     "ui.hint.stamina_region": "A new region drains Stamina faster. Endurance Nodes take you deeper.",
     "ui.hint.awakening": "Spend NodeCoin to awaken your first MajiMon.",
-    "ui.hint.buy_majimon": "Buy NajiMon. They fight at your side.",
-    "ui.hint.upgrades": "Upgrades make you stronger for this run.",
-    "ui.hint.card_ready": "A card is ready! Open Select Card whenever you like.",
+    "ui.guide.ok": "Got it",
+    "ui.guide.skip": "Skip",
+    "ui.guide.upgrades.title": "Spend your MonCoin",
+    "ui.guide.upgrades": "You have enough MonCoin for an Upgrade. Click the price button of Mouse Attack: every level makes your strikes hit harder for this run.",
+    "ui.guide.buy_majimon.title": "Your first Majimon",
+    "ui.guide.buy_majimon": "You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.",
+    "ui.guide.card_ready.title": "A card is waiting",
+    "ui.guide.card_ready": "Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.",
+    "ui.guide.skill.title": "Hero skill ready",
+    "ui.guide.skill": "Skills never fire by themselves. Click the button or press {key} when the moment is right, then wait for it to recharge.",
+    "ui.guide.evolve.title": "Ready to Evolve",
+    "ui.guide.evolve": "You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.",
+    "ui.guide.fusion.title": "Fusion is possible",
+    "ui.guide.fusion": "NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe.",
+    "ui.guide.chest.title": "A chest dropped!",
+    "ui.guide.chest": "Click the chest before it fades. It holds extra MonCoin and NodeCoin of this floor. Nothing opens it for you.",
+    "ui.guide.charge.title": "The Boss is charging!",
+    "ui.guide.charge": "Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard.",
+    "ui.guide.shop.title": "The Merchant is here",
+    "ui.guide.shop": "Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.",
+    "ui.guide.auto_strike.title": "Auto-Strike",
+    "ui.guide.auto_strike": "Keep the cursor over the monsters and it strikes by itself. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off.",
+    "ui.guide.start_wave.title": "Ready when you are",
+    "ui.guide.start_wave": "Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Wave to begin.",
+    "ui.guide.auto_rest.title": "New floors are yours",
+    "ui.guide.auto_rest": "Auto-buy only shops on floors you have already cleared. This floor is new, so it shows By hand: spend your MonCoin yourself until the next run.",
+    "ui.settings.guides": "Guides",
+    "ui.settings.guides_tip": "Pause the game and show how a new feature works the first time you can use it.",
     "ui.hint.mutatecoin": "Region Bosses drop MutateCoin. Use it on special Nodes.",
     "ui.hint.boss_pass": "Bosses you have beaten step aside. Their rewards are still yours.",
-    "ui.hint.blitz": "Blitz! Cleared floors rush in all at once.",
-    "ui.hint.evolve": "Your Majimon is ready to Evolve!",
-    "ui.hint.fusion": "Combine NovajiMon with two Evolved Majimon.",
+    "ui.hint.blitz": "The floors below your start floor are already cleared: their coins and cards are yours. Spend them, then press Start Wave.",
+    "ui.hint.overrun": "Overrun! Floors your army melts at once are crossed in a flash.",
+    "ui.shop.button": "Merchant",
+    "ui.shop.title": "Merchant",
+    "ui.shop.subtitle": "Buy one ware. It lasts for this run.",
+    "ui.shop.buy": "Buy · {cost}",
+    "ui.shop.owned": "Owned x{count}",
+    "ui.shop.leave": "Later",
+    "ui.shop.bought": "Bought: {ware}",
+    "ui.hint.resolve": "Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.",
     # Genel
     "ui.common.confirm": "Confirm",
     "ui.common.cancel": "Cancel",
@@ -1528,6 +1936,74 @@ ACHIEVEMENTS = [
     ("three_quarters", "Three Quarters", "Reach Floor 750.", "floor_reached >= 750"),
     ("eternity_complete", "Eternity Complete", "Defeat the Floor 999 Final Boss.", "boss:999"),
 ]
+
+# Yalnizca oyun ici basarimlar (kullanici karari 10 Aralik 2026 (2)): Steam'e gitmez, Ana Menu > Achievements ekraninda
+# Steam basarimlariyla birlikte listelenir. Ayni kosul dili.
+GAME_ACHIEVEMENTS = [
+    ("first_blood", "First Blood", "Defeat 100 monsters.", "kills >= 100"),
+    ("slayer", "Slayer", "Defeat 10,000 monsters.", "kills >= 10000"),
+    ("ten_runs", "Getting Started", "Finish 10 runs.", "runs >= 10"),
+    ("hundred_runs", "Never Give Up", "Finish 100 runs.", "runs >= 100"),
+    ("play_1h", "One More Run", "Play for 1 hour.", "play_seconds >= 3600"),
+    ("play_10h", "Devoted", "Play for 10 hours.", "play_seconds >= 36000"),
+    ("second_region", "Second Region", "Defeat the Floor 20 Boss.", "boss:20"),
+    ("deep_delver", "Deep Delver", "Defeat the Floor 30 Boss.", "boss:30"),
+    ("seven_down", "Seven Down", "Defeat the Floor 70 Boss.", "boss:70"),
+    ("act2_veteran", "Act 2 Veteran", "Defeat the Floor 150 Boss.", "boss:150"),
+    ("boss_hunter", "Boss Hunter", "Defeat 25 different Bosses.", "bosses_killed >= 25"),
+    ("fast_hands", "Fast Hands", "Defeat a Region Boss within 30 seconds.", "boss_kill_seconds <= 30"),
+    ("first_pick", "First Pick", "Pick your first card.", "cards_picked >= 1"),
+    ("card_shark", "Card Shark", "Pick 500 cards.", "cards_picked >= 500"),
+    ("treasure", "Treasure!", "Open a chest.", "chests_opened >= 1"),
+    ("treasure_hunter", "Treasure Hunter", "Open 25 chests.", "chests_opened >= 25"),
+    ("hoarder", "Hoarder", "Open 200 chests.", "chests_opened >= 200"),
+    ("breaker", "Breaker", "Break a Boss's charged attack.", "charges_broken >= 1"),
+    ("unbreakable", "Unbreakable", "Break 50 charged attacks.", "charges_broken >= 50"),
+    ("spellcaster", "Spellcaster", "Use a hero skill.", "skills_used >= 1"),
+    ("archmage", "Archmage", "Use hero skills 500 times.", "skills_used >= 500"),
+    ("good_customer", "Good Customer", "Buy a ware from the Merchant.", "wares_bought >= 1"),
+    ("best_customer", "Best Customer", "Buy 50 wares from the Merchant.", "wares_bought >= 50"),
+    ("small_squad", "Small Squad", "Unlock 3 Majimon classes.", "classes_unlocked >= 3"),
+    ("big_family", "Big Family", "Unlock 6 Majimon classes.", "classes_unlocked >= 6"),
+    ("platoon", "Platoon", "Own 25 units of a single class in one run.", "run_class_units >= 25"),
+    ("evolution_expert", "Evolution Expert", "Evolve Majimon 25 times.", "evolves >= 25"),
+    ("sprouting", "Sprouting", "Own 25 Node levels.", "node_levels >= 25"),
+    ("great_canopy", "Great Canopy", "Own 250 Node levels.", "node_levels >= 250"),
+    ("quick_feet", "Quick Feet", "Blitz through 10 floors in a single run.", "best_run_blitz_floors >= 10"),
+    ("third_life", "Third Life", "Reach Rebirth 3.", "rebirths >= 3"),
+    ("fifth_life", "Fifth Life", "Reach Rebirth 5.", "rebirths >= 5"),
+    ("alchemist", "Alchemist", "Discover 5 Fusions.", "fusion_collection >= 5"),
+    ("half_the_table", "Half the Table", "Discover 14 Fusions.", "fusion_collection >= 14"),
+    ("rising", "Rising", "Reach Eternal Ascension 10.", "ascension >= 10"),
+]
+# Basarim simgesi (tools/art_icons.json anahtari) ve ne zaman gorunur oldugu. reveal: "" her zaman; "rebirth" ilk
+# Rebirth'ten sonra; "crown" Crown'dan sonra (Act 1'de Rebirth / Fusion / Endless spoiler'i yok, GDD 1).
+ACH_ICON = {
+    "first_steps": "trail", "awakening": "awakening_b", "first_boss": "might_b", "first_evolve": "evolve",
+    "hands_free": "auto_strike_b", "blitz": "blitz", "halfway_wild": "wave_rush", "full_roster": "kinship",
+    "hearthwood_saved": "bond_cycle", "reborn": "continuous_b", "first_fusion": "fusion_b", "fully_evolved": "novaji",
+    "deep_roots": "elem_life_b", "mythic_draw": "double_card_b", "legion": "wave_density_b", "card_collector": "card_choice_b",
+    "swift_justice": "speed", "master_of_elements": "fusion", "tenfold": "novaji_b", "rebirth_architect": "upgrade_cap",
+    "the_capital": "elem_light_b", "chancellor_falls": "glass_cannon_b", "crown_of_eternity": "naji_mastery_b",
+    "tree_of_life": "elem_life", "beyond_the_crown": "blitz_b", "half_a_thousand": "marathoner_b", "ascendant": "upgrade_cap_b",
+    "eternal_power": "stamina_b", "monster_hunter": "elem_death", "three_quarters": "marathoner", "eternity_complete": "elem_light",
+    "first_blood": "mouse_dmg", "slayer": "elem_death_b", "ten_runs": "pace", "hundred_runs": "pace_b",
+    "play_1h": "skill_haste_b", "play_10h": "skill_haste", "second_region": "might", "deep_delver": "iron_hide_b",
+    "seven_down": "bond_wraith", "act2_veteran": "glass_cannon", "boss_hunter": "beastmaster_b", "fast_hands": "speed_b",
+    "first_pick": "card_luck", "card_shark": "card_luck_b", "treasure": "chest", "treasure_hunter": "chest_open",
+    "hoarder": "chest_iron", "breaker": "weak_point", "unbreakable": "weak_point_crack", "spellcaster": "skill_nova",
+    "archmage": "spellblade", "good_customer": "merchant_bag", "best_customer": "merchant_face", "small_squad": "kinship_b",
+    "big_family": "recruit_b", "platoon": "wave_density", "evolution_expert": "merge", "sprouting": "regen",
+    "great_canopy": "bond_cycle_b", "quick_feet": "second_wind_b", "third_life": "continuous", "fifth_life": "bond_radiant",
+    "alchemist": "bond_mire_b", "half_the_table": "bond_radiant_b", "rising": "armor_b",
+}
+ACH_REVEAL = {
+    "reborn": "rebirth", "first_fusion": "rebirth", "fully_evolved": "", "master_of_elements": "rebirth", "tenfold": "rebirth",
+    "rebirth_architect": "rebirth", "the_capital": "rebirth", "chancellor_falls": "rebirth", "act2_veteran": "rebirth",
+    "third_life": "rebirth", "fifth_life": "rebirth", "alchemist": "rebirth", "half_the_table": "rebirth",
+    "crown_of_eternity": "crown", "beyond_the_crown": "crown", "half_a_thousand": "crown", "ascendant": "crown",
+    "eternal_power": "crown", "three_quarters": "crown", "eternity_complete": "crown", "rising": "crown",
+}
 
 # Tasarim terimi (GDD, Turkce) -> oyundaki Ingilizce terim. Oyun metinleri bu terimleri kullanir.
 GLOSSARY = [
@@ -1599,7 +2075,10 @@ def game_strings():
         s("passive.%s.text" % el, p["text_en"], "Passive")
     for k, u in UPGRADE_LINES.items():
         s("upgrade.%s.name" % k, u["name_en"], "Upgrade")
-    for aid, an, ad, _cond in ACHIEVEMENTS:
+    for w in WARES:
+        s("ware.%s.name" % w["id"], w["name"], "Merchant")
+        s("ware.%s.desc" % w["id"], w["desc_en"], "Merchant")
+    for aid, an, ad, _cond in ACHIEVEMENTS + GAME_ACHIEVEMENTS:
         s("ach.%s.name" % aid, an, "Achievement")
         s("ach.%s.desc" % aid, ad, "Achievement")
     return out

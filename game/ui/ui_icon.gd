@@ -2,10 +2,16 @@
 class_name UiIcon
 extends Control
 
-## Glyph id: moncoin, nodecoin, mutatecoin, rebirthcoin, fusion, heart, shield, flag, pause, cycle, cursor, lock, check, play, star, chevrons, bolt, waves, card, tree, person, sliders, exit, back, down, infinity, trophy.
+## Glyph id: moncoin, nodecoin, mutatecoin, rebirthcoin, fusion, heart, shield, flag, pause, cycle, cursor, lock, check, play, star, chevrons, bolt, waves, card, tree, person, sliders, exit, back, down, infinity, trophy, bars.
 var kind := "moncoin"
 ## Main colour.
 var color := Color.WHITE
+## Icon art drawn instead of the glyph when set (res://art/icons, or a form's sprite); null draws the glyph.
+var texture: Texture2D = null
+## Art up to this size is pixel art: it is drawn at a whole multiple of its size; bigger pictures are fitted.
+const PIXEL_ART_MAX := 64.0
+## Side of the glyph when the control is bigger than the glyph should be (0 = fill the control).
+var glyph_size := 0.0
 
 
 ## Creates an icon of a kind, colour and size.
@@ -21,7 +27,10 @@ static func make(k: String, col: Color, s: float = 20.0) -> UiIcon:
 
 ## Draws the glyph inside the control rect.
 func _draw() -> void:
-	var s := minf(size.x, size.y)
+	if texture != null:
+		_draw_art()
+		return
+	var s := minf(size.x, size.y) if glyph_size <= 0.0 else minf(glyph_size, minf(size.x, size.y))
 	var c := size * 0.5
 	var r := s * 0.5
 	var w := maxf(1.5, s * 0.11)
@@ -100,6 +109,10 @@ func _draw() -> void:
 		"chevrons":
 			_line([c + Vector2(-r * 0.5, -r * 0.05), c + Vector2(0, -r * 0.5), c + Vector2(r * 0.5, -r * 0.05)], w * 1.2)
 			_line([c + Vector2(-r * 0.5, r * 0.45), c + Vector2(0, 0), c + Vector2(r * 0.5, r * 0.45)], w * 1.2)
+		"bars":
+			for k in 3:
+				var bh := r * float([0.7, 1.5, 1.1][k])
+				draw_rect(Rect2(c + Vector2((k - 1) * r * 0.62 - r * 0.2, r * 0.8 - bh), Vector2(r * 0.4, bh)), color)
 		"bolt":
 			_poly([c + Vector2(r * 0.15, -r * 0.9), c + Vector2(-r * 0.5, r * 0.1), c + Vector2(-r * 0.02, r * 0.1),
 				c + Vector2(-r * 0.15, r * 0.9), c + Vector2(r * 0.5, -r * 0.1), c + Vector2(r * 0.02, -r * 0.1)], color)
@@ -133,6 +146,9 @@ func _draw() -> void:
 				var y := (k - 0.5) * r * 0.8
 				draw_line(c + Vector2(-r * 0.75, y), c + Vector2(r * 0.75, y), color, w, true)
 				draw_circle(c + Vector2((0.35 if k == 0 else -0.3) * r, y), r * 0.2, color)
+		"menu":
+			for dy: float in [-0.55, 0.0, 0.55]:
+				draw_line(c + Vector2(-r * 0.75, r * dy), c + Vector2(r * 0.75, r * dy), color, w * 1.3, true)
 		"back":
 			_line([c + Vector2(r * 0.25, -r * 0.6), c + Vector2(-r * 0.35, 0), c + Vector2(r * 0.25, r * 0.6)], w * 1.3)
 		"exit":
@@ -149,3 +165,17 @@ func _poly(pts: Array, col: Color) -> void:
 ## Open polyline in the icon colour.
 func _line(pts: Array, w: float) -> void:
 	draw_polyline(PackedVector2Array(pts), color, w, true)
+
+
+## Draws the icon art centred in the control: pixel icons at a whole multiple (sharp), bigger sprites fitted smoothly.
+func _draw_art() -> void:
+	var ts := texture.get_size()
+	var big := maxf(ts.x, ts.y)
+	var k := minf(size.x / ts.x, size.y / ts.y)
+	if big <= PIXEL_ART_MAX:
+		k = maxf(1.0, floorf(minf(size.x, size.y) / 28.0))   # icon art is drawn on a 32 px canvas and trimmed: one step for all
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	else:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var ds := ts * k
+	draw_texture_rect(texture, Rect2(((size - ds) * 0.5).round(), ds), false)

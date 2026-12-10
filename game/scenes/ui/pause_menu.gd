@@ -12,6 +12,9 @@ signal closed
 
 ## True = the Pause overlay of a run; false = the menu between runs. Set before the node enters the tree.
 var in_run := true
+## Script name of the screen under the menu between runs ("node_tree_screen", "summary", ...): the first row names
+## it ("Back to Node Tree"), so Back is never mistaken for the way to the main menu.
+var screen := "realm"
 
 
 ## Dims the screen and builds the centred card.
@@ -39,7 +42,7 @@ func _ready() -> void:
 	tile.custom_minimum_size = Vector2(56, 56)
 	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.TILE_ACTIVE, 18, Color(1, 1, 1, 0.14), 1))
-	var pi := UiIcon.make("pause" if in_run else "gear", UiTheme.TEXT, 24)
+	var pi := UiIcon.make("pause" if in_run else "menu", UiTheme.TEXT, 24)
 	pi.position = Vector2(16, 16)
 	tile.add_child(pi)
 	v.add_child(tile)
@@ -47,7 +50,7 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(title)
 	var esc := OS.get_keycode_string(KEY_ESCAPE)
-	var resume := _row(v, tr("ui.pause.resume" if in_run else "ui.menu.back"), "play" if in_run else "back", esc, "gold")
+	var resume := _row(v, PauseMenuText.back("realm" if in_run else screen), "play" if in_run else "back", esc, "gold")
 	resume.pressed.connect(func() -> void:
 		if in_run:
 			RunManager.paused = false

@@ -1225,6 +1225,864 @@
    "kind": "object",
    "name": "Hero"
   },
+  "icon_armor": {
+   "filed": true,
+   "id": "7537e35c-6c9a-4884-9827-25997516b239",
+   "kind": "object",
+   "name": "Icon - Armor"
+  },
+  "icon_armor_b": {
+   "filed": true,
+   "id": "040efe3c-a484-42e1-b052-88df5f2432cc",
+   "kind": "object",
+   "name": "Icon - Armor B"
+  },
+  "icon_auto_pick": {
+   "filed": true,
+   "id": "a8b9e0a8-01ad-4a93-88ef-63ca34f7fa8f",
+   "kind": "object",
+   "name": "Icon - Auto Pick"
+  },
+  "icon_auto_pick_b": {
+   "filed": true,
+   "id": "97e009e0-d3ab-4e2a-ac1e-316c28eea65f",
+   "kind": "object",
+   "name": "Icon - Auto Pick B"
+  },
+  "icon_auto_strike": {
+   "filed": true,
+   "id": "2fdd3b6c-d76a-4b8b-9e3f-e62806631b57",
+   "kind": "object",
+   "name": "Icon - Auto Strike"
+  },
+  "icon_auto_strike_b": {
+   "filed": true,
+   "id": "71ec028e-9692-4099-bdd6-3c187a39491b",
+   "kind": "object",
+   "name": "Icon - Auto Strike B"
+  },
+  "icon_auto_upgrade": {
+   "filed": true,
+   "id": "6f5a03a7-0f6c-499e-837c-b5b244877861",
+   "kind": "object",
+   "name": "Icon - Auto Upgrade"
+  },
+  "icon_auto_upgrade_b": {
+   "filed": true,
+   "id": "8b0bf96d-65a8-48a2-a16f-87b381ee735a",
+   "kind": "object",
+   "name": "Icon - Auto Upgrade B"
+  },
+  "icon_awakening": {
+   "filed": true,
+   "id": "07a08576-42f7-46cb-8d51-9d53904e79e4",
+   "kind": "object",
+   "name": "Icon - Awakening"
+  },
+  "icon_awakening_b": {
+   "filed": true,
+   "id": "8bb7d6a9-b6b2-4a69-be26-95153deaffc4",
+   "kind": "object",
+   "name": "Icon - Awakening B"
+  },
+  "icon_backline": {
+   "filed": true,
+   "id": "e2af21a5-240c-4cfa-81b1-c88acd0e3eb2",
+   "kind": "object",
+   "name": "Icon - Backline"
+  },
+  "icon_backline_b": {
+   "filed": true,
+   "id": "b34f0150-d120-4ed7-9c65-9ae8625d870e",
+   "kind": "object",
+   "name": "Icon - Backline B"
+  },
+  "icon_beastmaster": {
+   "filed": true,
+   "id": "97f835c5-230d-4b83-ab92-867e4dd20e65",
+   "kind": "object",
+   "name": "Icon - Beastmaster"
+  },
+  "icon_beastmaster_b": {
+   "filed": true,
+   "id": "36e8e08f-5522-455d-aaff-fa9a9c6f8dce",
+   "kind": "object",
+   "name": "Icon - Beastmaster B"
+  },
+  "icon_blast_radius": {
+   "filed": true,
+   "id": "489fb2f9-db46-4e86-a8d2-2fef1faf5f03",
+   "kind": "object",
+   "name": "Icon - Blast Radius"
+  },
+  "icon_blast_radius_b": {
+   "filed": true,
+   "id": "658aaa75-dffa-48e9-80bf-d105e39749af",
+   "kind": "object",
+   "name": "Icon - Blast Radius B"
+  },
+  "icon_blitz": {
+   "filed": true,
+   "id": "1d9e3777-a1dd-40fe-aac0-30de063f84f2",
+   "kind": "object",
+   "name": "Icon - Blitz"
+  },
+  "icon_blitz_b": {
+   "filed": true,
+   "id": "e146af49-d457-4348-9143-590840f3e623",
+   "kind": "object",
+   "name": "Icon - Blitz B"
+  },
+  "icon_bond_cycle": {
+   "filed": true,
+   "id": "1abfee6a-e2f1-4eba-ad16-f1b6ac3e60c3",
+   "kind": "object",
+   "name": "Icon - Bond Cycle"
+  },
+  "icon_bond_cycle_b": {
+   "filed": true,
+   "id": "fa0f76fc-ecdf-4583-8d11-79d9021db172",
+   "kind": "object",
+   "name": "Icon - Bond Cycle B"
+  },
+  "icon_bond_mire": {
+   "filed": true,
+   "id": "b34570fe-ab99-40bd-b313-c0bf8a6c7df0",
+   "kind": "object",
+   "name": "Icon - Bond Mire"
+  },
+  "icon_bond_mire_b": {
+   "filed": true,
+   "id": "27c10b51-f7b0-4667-803a-0393a62a32e3",
+   "kind": "object",
+   "name": "Icon - Bond Mire B"
+  },
+  "icon_bond_radiant": {
+   "filed": true,
+   "id": "c11c42c1-91a7-461f-9b58-88b5d82d1d01",
+   "kind": "object",
+   "name": "Icon - Bond Radiant"
+  },
+  "icon_bond_radiant_b": {
+   "filed": true,
+   "id": "91b20d8f-2ccd-4daf-be80-8f04762de22b",
+   "kind": "object",
+   "name": "Icon - Bond Radiant B"
+  },
+  "icon_bond_wraith": {
+   "filed": true,
+   "id": "b03ed1ac-211d-454f-9eaf-5f9996602af5",
+   "kind": "object",
+   "name": "Icon - Bond Wraith"
+  },
+  "icon_bond_wraith_b": {
+   "filed": true,
+   "id": "72683ce4-609b-49e9-aa33-a62d841f4aaa",
+   "kind": "object",
+   "name": "Icon - Bond Wraith B"
+  },
+  "icon_card_choice": {
+   "filed": true,
+   "id": "87aef2a8-5025-448e-ae25-51a815ac3f67",
+   "kind": "object",
+   "name": "Icon - Card Choice"
+  },
+  "icon_card_choice_b": {
+   "filed": true,
+   "id": "576cb226-f6cc-4c2f-82b5-ade483764aa6",
+   "kind": "object",
+   "name": "Icon - Card Choice B"
+  },
+  "icon_card_luck": {
+   "filed": true,
+   "id": "8d03ab41-b14f-493e-ac91-71c0b4414ef1",
+   "kind": "object",
+   "name": "Icon - Card Luck"
+  },
+  "icon_card_luck_b": {
+   "filed": true,
+   "id": "0c734c3a-f3db-4f4f-8144-99c1c756c68b",
+   "kind": "object",
+   "name": "Icon - Card Luck B"
+  },
+  "icon_chest": {
+   "filed": true,
+   "id": "f14bdee3-3a2c-4b59-ae48-94b99244816a",
+   "kind": "object",
+   "name": "Icon - Chest"
+  },
+  "icon_chest_iron": {
+   "filed": true,
+   "id": "03cfa9b4-d154-471f-92f4-222387757240",
+   "kind": "object",
+   "name": "UI - Chest Iron"
+  },
+  "icon_chest_l": {
+   "filed": true,
+   "id": "e6fc8fd0-d03e-419e-a320-f146a308c6b4",
+   "kind": "object",
+   "name": "UI - Chest L"
+  },
+  "icon_chest_open": {
+   "filed": true,
+   "id": "2e46423f-40e1-48f7-8fc2-ace82e009185",
+   "kind": "object",
+   "name": "Icon - Chest Open"
+  },
+  "icon_chest_open_l": {
+   "filed": true,
+   "id": "8fc13e0a-5537-4835-887b-5fe013eca56a",
+   "kind": "object",
+   "name": "UI - Chest Open L"
+  },
+  "icon_coin": {
+   "filed": true,
+   "id": "1f1bc18d-af74-4f28-8abe-61798c07d80a",
+   "kind": "object",
+   "name": "Icon - Coin"
+  },
+  "icon_coin_b": {
+   "filed": true,
+   "id": "4a9db7ff-8bda-4635-8c14-5df36f51f659",
+   "kind": "object",
+   "name": "Icon - Coin B"
+  },
+  "icon_continuous": {
+   "filed": true,
+   "id": "759a9578-95de-4a2d-a472-18819f975d84",
+   "kind": "object",
+   "name": "Icon - Continuous"
+  },
+  "icon_continuous_b": {
+   "filed": true,
+   "id": "b61ac358-6308-4cfa-8056-9f5980302940",
+   "kind": "object",
+   "name": "Icon - Continuous B"
+  },
+  "icon_crit_chance": {
+   "filed": true,
+   "id": "cc8ff530-afcd-42f7-b0c7-ba406138a46f",
+   "kind": "object",
+   "name": "Icon - Crit Chance"
+  },
+  "icon_crit_chance_b": {
+   "filed": true,
+   "id": "c1efe3e9-26cb-40c6-9677-4a3cebc2b8c8",
+   "kind": "object",
+   "name": "Icon - Crit Chance B"
+  },
+  "icon_crit_damage": {
+   "filed": true,
+   "id": "5f5c0873-72df-4432-9875-e5d1599d6f64",
+   "kind": "object",
+   "name": "Icon - Crit Damage"
+  },
+  "icon_crit_damage_b": {
+   "filed": true,
+   "id": "7c4a871a-c9c9-4ae4-b107-87fe91228add",
+   "kind": "object",
+   "name": "Icon - Crit Damage B"
+  },
+  "icon_double_card": {
+   "filed": true,
+   "id": "e0074977-39c6-4abb-83b4-060aae2ed2e1",
+   "kind": "object",
+   "name": "Icon - Double Card"
+  },
+  "icon_double_card_b": {
+   "filed": true,
+   "id": "00a1e7c4-fd62-4bb9-9569-fd9b0d88b08b",
+   "kind": "object",
+   "name": "Icon - Double Card B"
+  },
+  "icon_elem_air": {
+   "filed": true,
+   "id": "7224c7b0-d769-4032-8726-00ab1b27ace4",
+   "kind": "object",
+   "name": "Icon - Elem Air"
+  },
+  "icon_elem_air_b": {
+   "filed": true,
+   "id": "20ca696d-ea14-46dc-9fed-a3dde06ef0a4",
+   "kind": "object",
+   "name": "Icon - Elem Air B"
+  },
+  "icon_elem_death": {
+   "filed": true,
+   "id": "b738c402-18c5-4e0f-8dcb-d7afe1a40ce1",
+   "kind": "object",
+   "name": "Icon - Elem Death"
+  },
+  "icon_elem_death_b": {
+   "filed": true,
+   "id": "94f3dd91-d88e-4da6-b693-a2ea0923a332",
+   "kind": "object",
+   "name": "Icon - Elem Death B"
+  },
+  "icon_elem_earth": {
+   "filed": true,
+   "id": "cf7eebb9-15ec-44aa-b3e4-f505df534720",
+   "kind": "object",
+   "name": "Icon - Elem Earth"
+  },
+  "icon_elem_earth_b": {
+   "filed": true,
+   "id": "82defb26-2672-49c4-8ebd-674b955ce337",
+   "kind": "object",
+   "name": "Icon - Elem Earth B"
+  },
+  "icon_elem_fire": {
+   "filed": true,
+   "id": "dd1cd077-1a4d-4d7c-ab39-078830d852e7",
+   "kind": "object",
+   "name": "Icon - Elem Fire"
+  },
+  "icon_elem_fire_b": {
+   "filed": true,
+   "id": "cd41f75e-92bd-4bc1-9555-1809afdbaf8d",
+   "kind": "object",
+   "name": "Icon - Elem Fire B"
+  },
+  "icon_elem_life": {
+   "filed": true,
+   "id": "8f02a9f3-5729-4ebe-a6a9-3f382174c8f7",
+   "kind": "object",
+   "name": "Icon - Elem Life"
+  },
+  "icon_elem_life_b": {
+   "filed": true,
+   "id": "3d2bf0bd-e23e-4e95-955b-20db11f98da8",
+   "kind": "object",
+   "name": "Icon - Elem Life B"
+  },
+  "icon_elem_light": {
+   "filed": true,
+   "id": "d253a664-07bb-4e2d-8492-0acceaba44cd",
+   "kind": "object",
+   "name": "Icon - Elem Light"
+  },
+  "icon_elem_light_b": {
+   "filed": true,
+   "id": "6ea3252f-0f24-4109-a3f2-6baec65d94c5",
+   "kind": "object",
+   "name": "Icon - Elem Light B"
+  },
+  "icon_elem_void": {
+   "filed": true,
+   "id": "5293e687-c1de-4728-a67d-1d19da08dc2e",
+   "kind": "object",
+   "name": "Icon - Elem Void"
+  },
+  "icon_elem_void_b": {
+   "filed": true,
+   "id": "689808f3-ff87-4cf9-bd22-0d48288d9292",
+   "kind": "object",
+   "name": "Icon - Elem Void B"
+  },
+  "icon_elem_water": {
+   "filed": true,
+   "id": "ee462dee-a153-47c0-b133-b5c7efa32be5",
+   "kind": "object",
+   "name": "Icon - Elem Water"
+  },
+  "icon_elem_water_b": {
+   "filed": true,
+   "id": "35253fda-c4f1-419c-88c7-1743e041cf9c",
+   "kind": "object",
+   "name": "Icon - Elem Water B"
+  },
+  "icon_evolve": {
+   "filed": true,
+   "id": "fcd41684-2984-4fd3-968a-83e0d58363b1",
+   "kind": "object",
+   "name": "Icon - Evolve"
+  },
+  "icon_fusion": {
+   "filed": true,
+   "id": "ce5ab697-f2a3-4cbb-a68e-45db6d98741d",
+   "kind": "object",
+   "name": "Icon - Fusion"
+  },
+  "icon_fusion_b": {
+   "filed": true,
+   "id": "575aaccf-2f32-4454-b4a9-eb0c21f7d3d5",
+   "kind": "object",
+   "name": "Icon - Fusion B"
+  },
+  "icon_glass_cannon": {
+   "filed": true,
+   "id": "7292188c-c5fc-48d5-a8ea-ce9d76b8f68e",
+   "kind": "object",
+   "name": "Icon - Glass Cannon"
+  },
+  "icon_glass_cannon_b": {
+   "filed": true,
+   "id": "055ca6c9-7283-4614-8e6a-d8abddd70900",
+   "kind": "object",
+   "name": "Icon - Glass Cannon B"
+  },
+  "icon_heart": {
+   "filed": true,
+   "id": "80784d9a-6a7e-471a-b0be-8e333bb0c174",
+   "kind": "object",
+   "name": "Icon - Heart"
+  },
+  "icon_heart_b": {
+   "filed": true,
+   "id": "9d0a17dc-97dc-4bbb-936b-e492d72cfa02",
+   "kind": "object",
+   "name": "Icon - Heart B"
+  },
+  "icon_iron_hide": {
+   "filed": true,
+   "id": "0b94246e-1ce9-455a-b3ac-46a5977a1d1e",
+   "kind": "object",
+   "name": "Icon - Iron Hide"
+  },
+  "icon_iron_hide_b": {
+   "filed": true,
+   "id": "2c883b48-5614-48b7-9b7c-76e421f7f198",
+   "kind": "object",
+   "name": "Icon - Iron Hide B"
+  },
+  "icon_kinship": {
+   "filed": true,
+   "id": "4bc77066-d659-4abc-b13c-390a11b2c879",
+   "kind": "object",
+   "name": "Icon - Kinship"
+  },
+  "icon_kinship_b": {
+   "filed": true,
+   "id": "3394af86-a314-4dee-a17c-075aa4b47efb",
+   "kind": "object",
+   "name": "Icon - Kinship B"
+  },
+  "icon_lucky_drop": {
+   "filed": true,
+   "id": "1cb32dd8-3e9d-4116-8c25-7ceba96adc04",
+   "kind": "object",
+   "name": "Icon - Lucky Drop"
+  },
+  "icon_lucky_drop_b": {
+   "filed": true,
+   "id": "2143dd06-6ec1-40ef-a44c-2ac915da1b66",
+   "kind": "object",
+   "name": "Icon - Lucky Drop B"
+  },
+  "icon_majimon_dmg": {
+   "filed": true,
+   "id": "c163c210-472f-40c0-96aa-72304799237c",
+   "kind": "object",
+   "name": "Icon - Majimon Dmg"
+  },
+  "icon_majimon_dmg_b": {
+   "filed": true,
+   "id": "254e5ba0-0f36-4b3f-b9fa-35f430e0760c",
+   "kind": "object",
+   "name": "Icon - Majimon Dmg B"
+  },
+  "icon_marathoner": {
+   "filed": true,
+   "id": "6468c5b1-1ba7-4818-afaf-755cd87db8e0",
+   "kind": "object",
+   "name": "Icon - Marathoner"
+  },
+  "icon_marathoner_b": {
+   "filed": true,
+   "id": "2be6c8e2-b265-4dde-8f11-31dda201c655",
+   "kind": "object",
+   "name": "Icon - Marathoner B"
+  },
+  "icon_merchant": {
+   "filed": true,
+   "id": "6fc0205d-82e6-4bdd-ae9f-dcea324b0e48",
+   "kind": "object",
+   "name": "UI - Merchant"
+  },
+  "icon_merchant_bag": {
+   "filed": true,
+   "id": "da2f05a1-7a2d-47cf-9d16-013d6551d51a",
+   "kind": "object",
+   "name": "Icon - Merchant Bag"
+  },
+  "icon_merchant_face": {
+   "filed": true,
+   "id": "cbff37c6-da45-4a7c-9f87-cfbbf345e9f2",
+   "kind": "object",
+   "name": "Icon - Merchant Face"
+  },
+  "icon_merchant_human": {
+   "filed": true,
+   "id": "3c049514-4f85-43e2-b1e2-12eaab453243",
+   "kind": "object",
+   "name": "UI - Merchant Human"
+  },
+  "icon_merge": {
+   "filed": true,
+   "id": "274d5dc9-efb0-4dec-9691-edd453042878",
+   "kind": "object",
+   "name": "Icon - Merge"
+  },
+  "icon_merge_b": {
+   "filed": true,
+   "id": "10a2bd58-5a17-4451-b762-ec3b2d0ca4e3",
+   "kind": "object",
+   "name": "Icon - Merge B"
+  },
+  "icon_might": {
+   "filed": true,
+   "id": "26676f4d-cc32-4729-a5dc-b6f4c10a13f0",
+   "kind": "object",
+   "name": "Icon - Might"
+  },
+  "icon_might_b": {
+   "filed": true,
+   "id": "df79c114-f7fb-4dab-b5eb-2b28c2f23582",
+   "kind": "object",
+   "name": "Icon - Might B"
+  },
+  "icon_mouse_dmg": {
+   "filed": true,
+   "id": "7f5dff07-0c9e-4fc7-a1d0-5e5d1c51f992",
+   "kind": "object",
+   "name": "Icon - Mouse Dmg"
+  },
+  "icon_mouse_dmg_b": {
+   "filed": true,
+   "id": "27918eeb-9288-4b15-9dd9-7bc490a0c820",
+   "kind": "object",
+   "name": "Icon - Mouse Dmg B"
+  },
+  "icon_naji_mastery": {
+   "filed": true,
+   "id": "1bc733f2-5b58-4311-86ed-da2489f127e0",
+   "kind": "object",
+   "name": "Icon - Naji Mastery"
+  },
+  "icon_naji_mastery_b": {
+   "filed": true,
+   "id": "de12abe9-35ea-49e2-ae74-b7e496f68f76",
+   "kind": "object",
+   "name": "Icon - Naji Mastery B"
+  },
+  "icon_nodecoin": {
+   "filed": true,
+   "id": "fc1ea927-8394-423c-bc13-674cf4db26c5",
+   "kind": "object",
+   "name": "Icon - Nodecoin"
+  },
+  "icon_nodecoin_b": {
+   "filed": true,
+   "id": "2f6fdef7-98b3-4473-9b22-59a9c391731a",
+   "kind": "object",
+   "name": "Icon - Nodecoin B"
+  },
+  "icon_novaji": {
+   "filed": true,
+   "id": "73d06daf-2e5d-4f6a-a7c8-f21c0d6bef91",
+   "kind": "object",
+   "name": "Icon - Novaji"
+  },
+  "icon_novaji_b": {
+   "filed": true,
+   "id": "fa314ece-dae2-4b32-8cbd-1e74db273d50",
+   "kind": "object",
+   "name": "Icon - Novaji B"
+  },
+  "icon_pace": {
+   "filed": true,
+   "id": "0418a09e-0dfd-4581-84b4-47d29a2e4266",
+   "kind": "object",
+   "name": "Icon - Pace"
+  },
+  "icon_pace_b": {
+   "filed": true,
+   "id": "9542eecb-7128-48e6-a9c9-c20a44efe3d6",
+   "kind": "object",
+   "name": "Icon - Pace B"
+  },
+  "icon_passive": {
+   "filed": true,
+   "id": "2c3282ee-5129-484c-a168-aac574231e9e",
+   "kind": "object",
+   "name": "Icon - Passive"
+  },
+  "icon_plunderer": {
+   "filed": true,
+   "id": "739a99af-880d-48cc-9756-863fad1024b5",
+   "kind": "object",
+   "name": "Icon - Plunderer"
+  },
+  "icon_plunderer_b": {
+   "filed": true,
+   "id": "3fbafa39-7544-47f5-808f-abf5e81ebe9c",
+   "kind": "object",
+   "name": "Icon - Plunderer B"
+  },
+  "icon_recruit": {
+   "filed": true,
+   "id": "b98575e1-afb9-448c-9fe0-e8a90021b66c",
+   "kind": "object",
+   "name": "Icon - Recruit"
+  },
+  "icon_recruit_b": {
+   "filed": true,
+   "id": "0c92bd13-0e25-40aa-98ed-9984167b7636",
+   "kind": "object",
+   "name": "Icon - Recruit B"
+  },
+  "icon_regen": {
+   "filed": true,
+   "id": "f63cc557-458d-4af5-a655-d905a1f6bed7",
+   "kind": "object",
+   "name": "Icon - Regen"
+  },
+  "icon_regen_b": {
+   "filed": true,
+   "id": "cfeafb78-30b9-47ff-ba0a-3aca597172c7",
+   "kind": "object",
+   "name": "Icon - Regen B"
+  },
+  "icon_reroll": {
+   "filed": true,
+   "id": "4d89ee09-1511-45bf-93cb-30c2b0281170",
+   "kind": "object",
+   "name": "Icon - Reroll"
+  },
+  "icon_reroll_b": {
+   "filed": true,
+   "id": "e27d1d2f-1ab3-41f5-8b60-2cb817f2600c",
+   "kind": "object",
+   "name": "Icon - Reroll B"
+  },
+  "icon_second_wind": {
+   "filed": true,
+   "id": "a48f81d5-644c-444e-8d6a-c4f600a4454a",
+   "kind": "object",
+   "name": "Icon - Second Wind"
+  },
+  "icon_second_wind_b": {
+   "filed": true,
+   "id": "7b2e945a-8a1e-46d4-b43a-669fdf11a3df",
+   "kind": "object",
+   "name": "Icon - Second Wind B"
+  },
+  "icon_skill_guard": {
+   "filed": true,
+   "id": "10e94b21-a61b-423e-a3e7-617815309676",
+   "kind": "object",
+   "name": "Icon - Skill Guard"
+  },
+  "icon_skill_guard_l": {
+   "filed": true,
+   "id": "983c6b72-feee-49eb-9a2b-748b98503f6c",
+   "kind": "object",
+   "name": "UI - Skill Guard L"
+  },
+  "icon_skill_haste": {
+   "filed": true,
+   "id": "7f53c64a-e082-4b4a-be5a-d0e97498bc1b",
+   "kind": "object",
+   "name": "Icon - Skill Haste"
+  },
+  "icon_skill_haste_b": {
+   "filed": true,
+   "id": "a9f64e59-5666-444b-b4dc-9004cd662344",
+   "kind": "object",
+   "name": "Icon - Skill Haste B"
+  },
+  "icon_skill_nova": {
+   "filed": true,
+   "id": "7b7f7ffb-5660-4c10-b8a8-fcf015785b7a",
+   "kind": "object",
+   "name": "Icon - Skill Nova"
+  },
+  "icon_skill_nova_l": {
+   "filed": true,
+   "id": "a899f255-8119-4f24-a3c7-ba597c070537",
+   "kind": "object",
+   "name": "UI - Skill Nova L"
+  },
+  "icon_skill_rally": {
+   "filed": true,
+   "id": "14d051a8-93df-4e01-ab11-50684d3a3f5b",
+   "kind": "object",
+   "name": "Icon - Skill Rally"
+  },
+  "icon_skill_rally_l": {
+   "filed": true,
+   "id": "aa6173cc-cf07-45a9-bd30-06066f178e4f",
+   "kind": "object",
+   "name": "UI - Skill Rally L"
+  },
+  "icon_speed": {
+   "filed": true,
+   "id": "3ab8c7a9-f286-4704-8319-b84ab2490e08",
+   "kind": "object",
+   "name": "Icon - Speed"
+  },
+  "icon_speed_b": {
+   "filed": true,
+   "id": "906a3f82-5649-475d-a1a2-052cffb3de72",
+   "kind": "object",
+   "name": "Icon - Speed B"
+  },
+  "icon_spellblade": {
+   "filed": true,
+   "id": "65297cc6-c8fd-47d7-ad40-6b01687f5d35",
+   "kind": "object",
+   "name": "Icon - Spellblade"
+  },
+  "icon_spellblade_b": {
+   "filed": true,
+   "id": "6a460e84-43a4-4b20-bb99-95682fbf8505",
+   "kind": "object",
+   "name": "Icon - Spellblade B"
+  },
+  "icon_stamina": {
+   "filed": true,
+   "id": "00256288-96eb-44f0-acc3-e325fcd63ab1",
+   "kind": "object",
+   "name": "Icon - Stamina"
+  },
+  "icon_stamina_b": {
+   "filed": true,
+   "id": "8bad1a08-4fff-4565-b631-f9f59fda6ddc",
+   "kind": "object",
+   "name": "Icon - Stamina B"
+  },
+  "icon_trail": {
+   "filed": true,
+   "id": "b166d1a5-d4d2-4495-8078-74b2cf285809",
+   "kind": "object",
+   "name": "Icon - Trail"
+  },
+  "icon_upgrade_cap": {
+   "filed": true,
+   "id": "04b20b82-f277-409d-8461-19e7ddb95a8f",
+   "kind": "object",
+   "name": "Icon - Upgrade Cap"
+  },
+  "icon_upgrade_cap_b": {
+   "filed": true,
+   "id": "b5f9e2bc-20da-4d2a-96db-17e6afb8ef1f",
+   "kind": "object",
+   "name": "Icon - Upgrade Cap B"
+  },
+  "icon_ware_coin_purse": {
+   "filed": true,
+   "id": "7596109a-6fa1-4831-84dd-86d1a414961f",
+   "kind": "object",
+   "name": "Icon - Ware Coin Purse"
+  },
+  "icon_ware_coin_purse_l": {
+   "filed": true,
+   "id": "7990e49b-ca9a-4f83-b621-46db0605e5ea",
+   "kind": "object",
+   "name": "UI - Ware Coin Purse L"
+  },
+  "icon_ware_focus_lens": {
+   "filed": true,
+   "id": "82966e16-5b3f-4cf6-ab9e-2790dfbe9c31",
+   "kind": "object",
+   "name": "Icon - Ware Focus Lens"
+  },
+  "icon_ware_focus_lens_l": {
+   "filed": true,
+   "id": "c977f32a-4c31-4d7e-a92e-f4ec202a2d5b",
+   "kind": "object",
+   "name": "UI - Ware Focus Lens L"
+  },
+  "icon_ware_heart_tonic": {
+   "filed": true,
+   "id": "416b0f4e-8bd3-42d9-b616-8aafb0ffe117",
+   "kind": "object",
+   "name": "Icon - Ware Heart Tonic"
+  },
+  "icon_ware_heart_tonic_l": {
+   "filed": true,
+   "id": "7bddb4d2-a745-48b5-9fb4-ef6f1aa2eed9",
+   "kind": "object",
+   "name": "UI - Ware Heart Tonic L"
+  },
+  "icon_ware_node_ledger": {
+   "filed": true,
+   "id": "0deb2b6f-edc9-43d2-a87b-e7469ea15bf0",
+   "kind": "object",
+   "name": "Icon - Ware Node Ledger"
+  },
+  "icon_ware_node_ledger_l": {
+   "filed": true,
+   "id": "9e51019d-310d-4999-aba9-fa0e476cb4b0",
+   "kind": "object",
+   "name": "UI - Ware Node Ledger L"
+  },
+  "icon_ware_trail_ration": {
+   "filed": true,
+   "id": "4c0ded96-1f01-4a64-874e-1c9c317a6885",
+   "kind": "object",
+   "name": "Icon - Ware Trail Ration"
+  },
+  "icon_ware_trail_ration_l": {
+   "filed": true,
+   "id": "3ddef8a0-f943-454c-bb57-0da4b892f56e",
+   "kind": "object",
+   "name": "UI - Ware Trail Ration L"
+  },
+  "icon_ware_whetstone": {
+   "filed": true,
+   "id": "8edd4968-82de-4040-93ff-6516aa5901da",
+   "kind": "object",
+   "name": "Icon - Ware Whetstone"
+  },
+  "icon_ware_whetstone_l": {
+   "filed": true,
+   "id": "95d53292-2f94-4b1e-ab94-67be826471b2",
+   "kind": "object",
+   "name": "UI - Ware Whetstone L"
+  },
+  "icon_wave_density": {
+   "filed": true,
+   "id": "13ddebac-7db5-4e3e-8fb7-78c6295e10a1",
+   "kind": "object",
+   "name": "Icon - Wave Density"
+  },
+  "icon_wave_density_b": {
+   "filed": true,
+   "id": "05f20a4f-204e-4b75-8bef-a85057bf324a",
+   "kind": "object",
+   "name": "Icon - Wave Density B"
+  },
+  "icon_wave_rush": {
+   "filed": true,
+   "id": "805a4cd0-a425-4960-ba76-ac48c22c68fb",
+   "kind": "object",
+   "name": "Icon - Wave Rush"
+  },
+  "icon_wave_rush_b": {
+   "filed": true,
+   "id": "b753f8b5-40f1-4f9a-8301-9c7a62974553",
+   "kind": "object",
+   "name": "Icon - Wave Rush B"
+  },
+  "icon_weak_point": {
+   "filed": true,
+   "id": "8d291a6a-9d62-4b74-85e4-1b363503d042",
+   "kind": "object",
+   "name": "Icon - Weak Point"
+  },
+  "icon_weak_point_crack": {
+   "filed": true,
+   "id": "f3971ff2-841a-464c-8c46-7436747ee3b2",
+   "kind": "object",
+   "name": "UI - Weak Point Crack"
+  },
+  "icon_weak_point_l": {
+   "filed": true,
+   "id": "17800119-6b49-4545-bf87-d2ef02f7f967",
+   "kind": "object",
+   "name": "UI - Weak Point L"
+  },
   "lunamon": {
    "id": "f5e25fe7-361a-4c0e-a7a0-c4869cadd129",
    "kind": "object",
@@ -4224,6 +5082,7 @@
   }
  },
  "folders": {
+  "10_icons": "99d6e02b-f3e2-46d1-956a-bf3164aa4ce9",
   "1_core": "960942f4-8f3c-46dc-8a7c-72e2f5394469",
   "2_act1_maps": "18b53fad-1320-40e7-94c9-324dfb3bc3d8",
   "3_act1_monsters": "95586e70-334e-4cee-aef7-b2e984f14373",

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "whetstone",
+  "name": "Whetstone",
+  "price": 1.0,
+  "stats": [
+   [
+    "majimon_dmg_pct",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "focus_lens",
+  "name": "Focus Lens",
+  "price": 0.8,
+  "stats": [
+   [
+    "mouse_dmg_pct",
+    0.15
+   ]
+  ]
+ },
+ {
+  "id": "heart_tonic",
+  "name": "Heart Tonic",
+  "price": 0.8,
+  "stats": [
+   [
+    "hero_hp_pct",
+    0.15
+   ]
+  ]
+ },
+ {
+  "id": "trail_ration",
+  "name": "Trail Ration",
+  "price": 0.8,
+  "stats": [
+   [
+    "stamina_pct",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "coin_purse",
+  "name": "Coin Purse",
+  "price": 1.2,
+  "stats": [
+   [
+    "moncoin_pct",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "node_ledger",
+  "name": "Node Ledger",
+  "price": 1.5,
+  "stats": [
+   [
+    "nodecoin_pct",
+    0.06
+   ]
+  ]
+ }
+]

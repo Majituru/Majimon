@@ -102,7 +102,7 @@
 - **Object pooling:** düşmanlar, mermiler, hasar sayıları ve partiküller havuzdan gelir. Varsayılan havuz boyutları: düşman 64, mermi 128, sayı 96, partikül 256.
 - **Toplu hasar sayıları:** aynı karede aynı düşmana gelen vuruşlar tek sayıda toplanır. Ayar "Sadece kritik" ise kritik olmayanlar çizilmez.
 - **Savaş mantığı ayrıdır:** savaş hesabı `_physics_process` içinde sabit 60 Hz adımla yapılır; görsel ara değerleme `_process` ile yapılır. Hızlandırma (×2/×4) yalnızca adım sayısını artırır.
-- **Ses kısıtlama:** aynı SFX için en fazla 4 eşzamanlı ses, 50 ms pencere, ±%5 perde (v1 §11.3).
+- **Ses kısıtlama:** ses başına kopya sınırı ve bekleme, savaş dokusu en çok 7, toplam en çok 14 ses, öncelikle çalma, savaş dokusunda ±%5–10 perde (§13.3; `Audio`).
 
 ### 14.6. Steam ve Yerelleştirme
 

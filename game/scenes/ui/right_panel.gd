@@ -19,9 +19,11 @@ const PAGE_TOP := 88.0
 const PIP_EVERY := 0.25
 ## Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it.
 const AUTO := [
-	["upgrades", "ui.auto.buy", "ui.auto.upgrades", "ui.auto.upgrades_tip", "auto_upgrade"],
-	["units", "ui.auto.buy", "ui.auto.units", "ui.auto.units_tip", "rb_auto_recruit"],
-	["cards", "ui.auto.pick", "ui.auto.cards", "ui.auto.cards_tip", "auto_pick_cards"],
+	["strike", "ui.auto.auto", "ui.auto.strike", "ui.auto.strike_tip", "auto_strike"],
+	["upgrades", "ui.auto.auto", "ui.auto.upgrades", "ui.auto.upgrades_tip", "auto_upgrade"],
+	["units", "ui.auto.auto", "ui.auto.units", "ui.auto.units_tip", "rb_auto_recruit"],
+	["cards", "ui.auto.auto", "ui.auto.cards", "ui.auto.cards_tip", "auto_pick_cards"],
+	["wave", "ui.auto.auto", "ui.auto.wave", "ui.auto.wave_tip", "auto_wave_start"],
 ]
 ## Row background and the blue Evolve button colour.
 const ROW_BG := Color("#22305A")
@@ -133,6 +135,45 @@ func _build_tabs() -> void:
 func _select_tab(i: int) -> void:
 	if _tab_open(i):
 		_tab = i
+
+
+## Opens the tab a guide points into (GDD 12.4).
+func guide_prepare(id: String) -> void:
+	match id:
+		"upgrades":
+			_select_tab(0)
+		"buy_majimon", "evolve":
+			_select_tab(1)
+
+
+## Screen rectangle of the control a guide points at (empty while it is not on screen yet).
+func guide_rect(id: String) -> Rect2:
+	var c: Control = null
+	match id:
+		"upgrades":
+			if _rows.has("mouse_attack"):
+				c = _rows["mouse_attack"]["panel"]   # the whole row: what it is and its price button
+		"buy_majimon":
+			if _cards.has("naji"):
+				c = _cards["naji"]["panel"]
+		"evolve":
+			var cid := Guide.evolve_class(RunManager.run)
+			if _cards.has(cid):
+				c = _cards[cid]["evo"]
+		"fusion":
+			c = _tab_nodes[2]["button"]
+		"auto_strike":
+			c = _auto["strike"]["button"]
+		"auto_rest":
+			c = _auto["upgrades" if Profile.node_level("auto_upgrade") > 0 else "units"]["button"]
+	if c == null or not c.is_visible_in_tree():
+		return Rect2()
+	var p := c.get_parent()
+	while p != null and not (p is ScrollContainer):
+		p = p.get_parent()
+	if p is ScrollContainer:
+		(p as ScrollContainer).ensure_control_visible(c)
+	return c.get_global_rect()
 
 
 ## A tab can be opened: Upgrade always, MajiMon with the first class, Fusion with Elemental Fusion (Root).
@@ -260,12 +301,19 @@ func _sync_upgrade_rows() -> void:
 			tr("upgrade.%s.name" % spec[0]), str(spec[4]), str(spec[5])))
 	var power := extra.filter(func(l: String) -> bool: return l.begins_with("cp:"))
 	var pas := extra.filter(func(l: String) -> bool: return l.begins_with("pas:"))
+	var skl := extra.filter(func(l: String) -> bool: return l.begins_with("sk:"))
 	if not power.is_empty():
 		_upgrade_box.add_child(_section(tr("ui.upgrade.power")))
 		for line: String in power:
 			var cid := line.substr(3)
 			_upgrade_box.add_child(_make_row(line, _icon_tile_majimon(cid),
 				tr("upgrade.class_power.name").format({"class": tr("class.%s.base" % cid)}), "ui.buy.detail_dmg", "M"))
+	if not skl.is_empty():   # Skill Mastery (GDD 5.4.1): a costly, class-specific sink
+		_upgrade_box.add_child(_section(tr("ui.upgrade.skills")))
+		for line: String in skl:
+			var cid := line.substr(3)
+			_upgrade_box.add_child(_make_row(line, _icon_tile_majimon(cid),
+				tr("upgrade.skill_mastery.name").format({"class": tr("class.%s.base" % cid)}), "ui.buy.detail_skill", "S"))
 	if not pas.is_empty():
 		_upgrade_box.add_child(_section(tr("ui.upgrade.passives")))
 		for line: String in pas:
@@ -560,9 +608,9 @@ func _refresh_mode(b: Button, cid: String, has_volley: bool) -> void:
 		b.add_theme_color_override(k, UiTheme.TEXT)
 
 
-## Realm Auto strip: three switch tiles at the bottom.
+## Realm Auto strip: one switch tile per AUTO row at the bottom.
 func _build_auto_strip() -> void:
-	var w := (size.x - 36.0 - 12.0) / 3.0
+	var w := (size.x - 36.0 - 6.0 * (AUTO.size() - 1)) / AUTO.size()
 	for i in AUTO.size():
 		var a: Array = AUTO[i]
 		var key: String = a[0]
@@ -571,32 +619,35 @@ func _build_auto_strip() -> void:
 		b.size = Vector2(w, 52)
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void:
+			if key == "strike":
+				RunManager.toggle_auto_strike()   # the same switch as a right click in the field
+				return
 			Profile.automation[key] = not bool(Profile.automation[key])
 			SaveManager.request_save()
 			if key == "cards":
 				RunManager.auto_pick_cards())
 		add_child(b)
 		var small := UiTheme.label(tr(a[1]), 11, UiTheme.TEXT_DIM)
-		small.position = Vector2(10, 7)
+		small.position = Vector2(8, 6)
 		b.add_child(small)
-		var big := UiTheme.label(tr(a[2]), 14, UiTheme.TEXT, "body_heavy")
-		big.position = Vector2(10, 23)
+		var big := UiTheme.label(tr(a[2]), 13, UiTheme.TEXT, "body_heavy")
+		big.position = Vector2(8, 26)
 		b.add_child(big)
-		var knob := Control.new()
-		knob.position = Vector2(w - 36, 19)
-		knob.size = Vector2(26, 15)
+		var knob := Control.new()   # switch in the top right corner; the name has the whole second line
+		knob.position = Vector2(w - 32, 7)
+		knob.size = Vector2(24, 13)
 		knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		knob.draw.connect(func() -> void: _draw_switch(knob, key))
 		b.add_child(knob)
 		var lock := UiIcon.make("lock", UiTheme.TEXT_DIM, 13)
-		lock.position = Vector2(w - 26, 20)
+		lock.position = Vector2(w - 22, 7)
 		b.add_child(lock)
 		_auto[key] = {"button": b, "knob": knob, "lock": lock, "small": small, "big": big}
 
 
 ## Draws an on/off switch.
 func _draw_switch(c: Control, key: String) -> void:
-	var on := bool(Profile.automation[key])
+	var on := bool(Profile.automation.get(key, true))
 	var track := UiTheme.box(Color("#3FB98F") if on else Color("#3A4566"), 8)
 	c.draw_style_box(track, Rect2(Vector2.ZERO, c.size))
 	var r := c.size.y * 0.5 - 2.0
@@ -615,6 +666,7 @@ func _buy(line: String) -> void:
 
 ## Purchase feedback: the row or card just bought from lights up for a moment (only for the player's own clicks).
 func _flash(c: Control) -> void:
+	Audio.play(&"buy")
 	c.modulate = Color(1.45, 1.35, 1.1)
 	c.create_tween().tween_property(c, "modulate", Color.WHITE, 0.22)
 
@@ -676,6 +728,8 @@ func _refresh_rows() -> void:
 				mult = Formulas.V(lv)
 			"P":
 				mult = Formulas.passive_mult(lv)
+			"S":
+				mult = Formulas.skill_mastery_mult(lv)
 		var detail := tr(str(r["key"])).format({"level": lv, "mult": NumberFormat.fmt(mult)}) \
 			if lv > 0 else tr("ui.buy.level").format({"level": lv})
 		var b: Button = r["buy"]
@@ -686,7 +740,7 @@ func _refresh_rows() -> void:
 		# soft cap: the row shows the cap once it is close; above it the detail turns gold and the price tooltip explains
 		var cap := Spending.level_cap(run)
 		var over := Spending.over_cap(run, line)
-		(r["detail"] as Label).text = tr("ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap else detail
+		(r["detail"] as Label).text = tr("ui.buy.detail_overcap" if over else "ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap and not line.begins_with("sk:") else detail
 		var n := Spending.amount(run, line, _mode)
 		var cost := Spending.price(run, line, n)
 		b.text = NumberFormat.fmt(cost)
@@ -704,10 +758,13 @@ func _refresh_auto() -> void:
 		var b: Button = d["button"]
 		var unlocked := _unlocked(str(a[4]))
 		b.disabled = not unlocked
-		var on := unlocked and bool(Profile.automation[key])
+		var on := unlocked and bool(Profile.automation.get(key, true))
+		var resting := on and (key == "upgrades" or key == "units") and Spending.auto_resting()   # auto-buy rests on new floors (GDD 5.4)
 		var sb: StyleBoxFlat
 		if not unlocked:
 			sb = UiTheme.box(Color(UiTheme.INSET, 0.4), 12, Color(1, 1, 1, 0.14), 1)
+		elif resting:
+			sb = UiTheme.box(Color("#3A2F1C"), 12, Color(UiTheme.BLITZ, 0.7), 1)
 		elif on:
 			sb = UiTheme.box(Color("#1E4442"), 12, UiTheme.TEAL_BORDER, 1)
 		else:
@@ -718,8 +775,14 @@ func _refresh_auto() -> void:
 		(d["knob"] as Control).queue_redraw()
 		(d["lock"] as Control).visible = not unlocked
 		(d["big"] as Label).add_theme_color_override("font_color", UiTheme.TEXT if unlocked else UiTheme.TEXT_DIM)
-		(d["small"] as Label).add_theme_color_override("font_color", Color("#7FE3C9") if on else UiTheme.TEXT_DIM)
-		b.tooltip_text = tr(a[3]) if unlocked else tr("ui.auto.locked").format({"node": tr(_unlock_name_key(str(a[4])))})
+		(d["small"] as Label).text = tr("ui.auto.rest") if resting else tr(str(a[1]))
+		(d["small"] as Label).add_theme_color_override("font_color", UiTheme.BLITZ if resting else (Color("#7FE3C9") if on else UiTheme.TEXT_DIM))
+		var tip := tr(a[3])
+		if key == "strike":
+			tip = tip.format({"rate": NumberFormat.fmt(RunManager.auto_strike_rate() if RunManager.run != null
+				else Formulas.auto_strike_rate(Profile.node_level("auto_strike")))})
+		b.tooltip_text = (tr("ui.auto.rest_tip") if resting else tip) if unlocked \
+			else tr("ui.auto.locked").format({"node": tr(_unlock_name_key(str(a[4])))})
 
 
 ## True when the node (or rebirth node) behind a switch is owned.

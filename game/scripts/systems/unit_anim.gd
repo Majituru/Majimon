@@ -77,7 +77,8 @@ func frame() -> int:
 ## drawn). Walking: the frame follows the distance walked, so the feet match the ground and a rooted or stunned body
 ## stands still. In reach: the attack clip is timed so that its middle is the moment the hit lands. Between attacks a
 ## boss plays its idle clip, the others hold their standing pose. `skill_t` >= 0 is a boss's skill clip being played.
-static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0) -> Array:
+## phase (0..1): a pack member's own step and swing, so a horde does not move in lockstep (0 = the enemy itself).
+static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0, phase := 0.0) -> Array:
 	if enemy_id == "":
 		return ["", 0]
 	if skill_t >= 0.0:
@@ -89,17 +90,17 @@ static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t :=
 		if nw == 0:
 			return ["", 0]
 		var stride := float(GameData.roles[str(e["role"])]["speed"]) * float(Visuals.UNIT_CLIP_S["walk"])
-		return ["walk", int(fposmod(-float(e["dist"]) / stride, 1.0) * nw) % nw]
+		return ["walk", int(fposmod(-float(e["dist"]) / stride + phase, 1.0) * nw) % nw]
 	var na := Visuals.unit_frames("enemy", enemy_id, "attack")
 	if na > 0 and bool(e["engaged"]) and not bool(e["harmless"]):
 		var interval := float(e["interval"])
-		var atk := float(e["atk"])
+		var atk := float(e["atk"]) if phase == 0.0 else fposmod(float(e["atk"]) + phase * interval, interval)
 		var length := minf(float(Visuals.UNIT_CLIP_S["attack"]), interval * ATTACK_SHARE)
 		var before := HIT_AT * length
 		var u := -1.0
 		if interval - atk <= before:
 			u = before - (interval - atk)       # winding up: the hit lands when the timer fills
-		elif bool(e.get("struck", false)) and atk >= 0.0 and atk < length - before:
+		elif (bool(e.get("struck", false)) or phase != 0.0) and atk >= 0.0 and atk < length - before:
 			u = before + atk                    # following through after the hit
 		if u >= 0.0:
 			return ["attack", mini(int(u / length * na), na - 1)]

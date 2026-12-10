@@ -79,14 +79,17 @@ Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve beli
 
 - **Açılış:** NajiMon Awakening (Root) ile, diğer 8 sınıf **Unlock** Node'larıyla (1 MutateCoin) açılır.
 - **Birim fiyatı:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)`. `k` = bu run'da o sınıftan **satın alınmış** birim sayısıdır (Evolve ile harcananlar dahil). Recruiter I/II/III Node'ları fiyatı (Evolve ücreti dahil) yüzdeyle düşürür.
+- **Sınıf fiyatı (kullanıcı kararı 10 Aralık 2026 (2), §18):** her sınıfın fiyatı farklıdır. Ödenen fiyat = `UnitCost(k)` × sınıfın **taban çarpanı** × **adım**^k (`Formulas.class_cost_mult`; `classes.json` `price`, `price_step`). Ucuz başlayıp her birimde biraz daha hızlı pahalanan sınıflar da, pahalı başlayıp daha yumuşak artan sınıflar da vardır; Evolve ücreti aynı çarpanı kullanır. NajiMon ölçüdür (çarpan 1, adım 1).
+
+{{T:class_prices}}
 - **Ordu sınırı yoktur** (kullanıcı kararı, §18). Fiyattaki `k²` terimi coin katlanarak büyüse de birim sayısını kendiliğinden x20–x40 aralığında tutar; "ordu dolu" durumu oluşmaz.
 - **Güç:** temel formun DPS'i `n × dmg × hız × CM × ORT`. `n` = sahnedeki temel birim sayısıdır (§3.7).
 
 Oyuncu bir temel sınıfı ilk kez satın aldığında Majimon sahneye iner (x1). Aynı sınıftan yeni alımlar yapıldıkça sahneye kopya eklenmez; menüden sahnedeki tek Majimon'un içine element renginde bir enerji küresi uçar. Karakter anlık parlar/zıplar, altındaki sayaç (x2, x3...) artar ve belirli eşiklerde saldırı görseli ile gücü doğrudan büyür (FajiMon örneği — tüm sınıflar kendi efektleriyle aynı eşikleri izler):
 
-- **x1 FajiMon:** Tek bir küçük Ember Bolt atar.
-- **x3 FajiMon:** Aynı anda 2–3 Ember Bolt saçmaya başlar.
-- **x6 FajiMon:** Atışlar büyür, arkasında alev izi bırakır.
+- **x1 FajiMon:** Saldırısı tek parçadır; vuruş efekti canavarın üstünde oynar (sahnede uçan ışın çizilmez, §13.2).
+- **x3 FajiMon:** Saldırı yaylım olur (Focus / Spread anahtarı açılır, §3.1).
+- **x6 FajiMon:** Gövdenin çevresinde element rengiyle hale yanar.
 - **x10 FajiMon:** Karakterin etrafı altın/alev halkasıyla parlar (**"Evolve Hazır!"** görsel sinyali).
 - **x10+ FajiMon:** Görsel animasyon x10 seviyesinde sabit kalır; ancak hasar ve statlar toplam satın alma adediyle orantılı olarak artmaya devam eder. Sayaç x20, x30 ve ötesine gider.
 - Eşikler veridedir: `stack_tier_volley` = {{P:stack_tier_volley}}, `stack_tier_trail` = {{P:stack_tier_trail}}; halka Evolve hazır olunca (`gerekli` birim) yanar. Eşikler görseldir; güç her birimle doğrusal artar (`n × dmg …`), böylece sim ile oyun aynı kalır.

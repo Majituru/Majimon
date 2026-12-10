@@ -1,0 +1,590 @@
+{
+ "sfx": {
+  "cast": {
+   "file": "res://audio/sfx/cast.wav",
+   "db": -15,
+   "voices": 3,
+   "cooldown": 0.06,
+   "pitch": 0.07,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.45
+  },
+  "hit": {
+   "file": "res://audio/sfx/hit.wav",
+   "db": -14,
+   "voices": 3,
+   "cooldown": 0.07,
+   "pitch": 0.08,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.286
+  },
+  "crit": {
+   "file": "res://audio/sfx/crit.wav",
+   "db": -12,
+   "voices": 2,
+   "cooldown": 0.12,
+   "pitch": 0.05,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.6
+  },
+  "enemy_die": {
+   "file": "res://audio/sfx/enemy_die.wav",
+   "db": -16,
+   "voices": 3,
+   "cooldown": 0.1,
+   "pitch": 0.1,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.45
+  },
+  "hero_hurt": {
+   "file": "res://audio/sfx/hero_hurt.wav",
+   "db": -13,
+   "voices": 1,
+   "cooldown": 0.35,
+   "pitch": 0.06,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.35
+  },
+  "skill_normal": {
+   "file": "res://audio/sfx/skill_normal.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_fire": {
+   "file": "res://audio/sfx/skill_fire.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_water": {
+   "file": "res://audio/sfx/skill_water.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_air": {
+   "file": "res://audio/sfx/skill_air.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_earth": {
+   "file": "res://audio/sfx/skill_earth.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_life": {
+   "file": "res://audio/sfx/skill_life.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_death": {
+   "file": "res://audio/sfx/skill_death.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_light": {
+   "file": "res://audio/sfx/skill_light.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "skill_void": {
+   "file": "res://audio/sfx/skill_void.wav",
+   "db": -15,
+   "voices": 2,
+   "cooldown": 0.25,
+   "pitch": 0.05,
+   "prio": 1,
+   "duck": 0,
+   "len": 0.7
+  },
+  "boss_appear": {
+   "file": "res://audio/sfx/boss_appear.wav",
+   "db": -6,
+   "voices": 1,
+   "cooldown": 2.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 7,
+   "len": 2.2
+  },
+  "boss_charge": {
+   "file": "res://audio/sfx/boss_charge.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 4,
+   "len": 1.8
+  },
+  "boss_stagger": {
+   "file": "res://audio/sfx/boss_stagger.wav",
+   "db": -7,
+   "voices": 1,
+   "cooldown": 0.5,
+   "pitch": 0.03,
+   "prio": 3,
+   "duck": 4,
+   "len": 0.9
+  },
+  "boss_slam": {
+   "file": "res://audio/sfx/boss_slam.wav",
+   "db": -7,
+   "voices": 1,
+   "cooldown": 0.5,
+   "pitch": 0.03,
+   "prio": 3,
+   "duck": 5,
+   "len": 1.0
+  },
+  "boss_skill": {
+   "file": "res://audio/sfx/boss_skill.wav",
+   "db": -10,
+   "voices": 1,
+   "cooldown": 0.8,
+   "pitch": 0.04,
+   "prio": 2,
+   "duck": 0,
+   "len": 1.0
+  },
+  "boss_die": {
+   "file": "res://audio/sfx/boss_die.wav",
+   "db": -5,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 7,
+   "len": 2.2
+  },
+  "skill_nova": {
+   "file": "res://audio/sfx/skill_nova.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.02,
+   "prio": 2,
+   "duck": 3,
+   "len": 1.3
+  },
+  "skill_rally": {
+   "file": "res://audio/sfx/skill_rally.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 3,
+   "len": 1.3
+  },
+  "skill_guard": {
+   "file": "res://audio/sfx/skill_guard.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 3,
+   "len": 1.1
+  },
+  "chest_drop": {
+   "file": "res://audio/sfx/chest_drop.wav",
+   "db": -9,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.03,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.7
+  },
+  "chest_open": {
+   "file": "res://audio/sfx/chest_open.wav",
+   "db": -7,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 3,
+   "len": 1.142
+  },
+  "floor_clear": {
+   "file": "res://audio/sfx/floor_clear.wav",
+   "db": -13,
+   "voices": 1,
+   "cooldown": 1.5,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.8
+  },
+  "wave_start": {
+   "file": "res://audio/sfx/wave_start.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 3,
+   "len": 1.1
+  },
+  "notify": {
+   "file": "res://audio/sfx/notify.wav",
+   "db": -11,
+   "voices": 1,
+   "cooldown": 0.6,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.525
+  },
+  "card_flip": {
+   "file": "res://audio/sfx/card_flip.wav",
+   "db": -10,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.664
+  },
+  "card_pick": {
+   "file": "res://audio/sfx/card_pick.wav",
+   "db": -9,
+   "voices": 1,
+   "cooldown": 0.3,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.7
+  },
+  "merchant": {
+   "file": "res://audio/sfx/merchant.wav",
+   "db": -10,
+   "voices": 1,
+   "cooldown": 2.0,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.9
+  },
+  "buy": {
+   "file": "res://audio/sfx/buy.wav",
+   "db": -12,
+   "voices": 2,
+   "cooldown": 0.06,
+   "pitch": 0.04,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.4
+  },
+  "deny": {
+   "file": "res://audio/sfx/deny.wav",
+   "db": -14,
+   "voices": 1,
+   "cooldown": 0.2,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.3
+  },
+  "evolve": {
+   "file": "res://audio/sfx/evolve.wav",
+   "db": -7,
+   "voices": 1,
+   "cooldown": 0.8,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 4,
+   "len": 1.8
+  },
+  "fusion": {
+   "file": "res://audio/sfx/fusion.wav",
+   "db": -6,
+   "voices": 1,
+   "cooldown": 0.8,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 5,
+   "len": 1.948
+  },
+  "node_buy": {
+   "file": "res://audio/sfx/node_buy.wav",
+   "db": -9,
+   "voices": 2,
+   "cooldown": 0.08,
+   "pitch": 0.03,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.9
+  },
+  "revive": {
+   "file": "res://audio/sfx/revive.wav",
+   "db": -8,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 3,
+   "len": 1.516
+  },
+  "defeat": {
+   "file": "res://audio/sfx/defeat.wav",
+   "db": -7,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 9,
+   "len": 2.0
+  },
+  "victory": {
+   "file": "res://audio/sfx/victory.wav",
+   "db": -6,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 9,
+   "len": 2.217
+  },
+  "achievement": {
+   "file": "res://audio/sfx/achievement.wav",
+   "db": -10,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 2,
+   "len": 1.1
+  },
+  "ui_click": {
+   "file": "res://audio/sfx/ui_click.wav",
+   "db": -14,
+   "voices": 2,
+   "cooldown": 0.05,
+   "pitch": 0.03,
+   "prio": 2,
+   "duck": 0,
+   "len": 0.061
+  },
+  "rebirth": {
+   "file": "res://audio/sfx/rebirth.wav",
+   "db": -5,
+   "voices": 1,
+   "cooldown": 2.0,
+   "pitch": 0.0,
+   "prio": 3,
+   "duck": 10,
+   "len": 2.796
+  },
+  "coin_lump": {
+   "file": "res://audio/sfx/coin_lump.wav",
+   "db": -9,
+   "voices": 1,
+   "cooldown": 1.0,
+   "pitch": 0.0,
+   "prio": 2,
+   "duck": 2,
+   "len": 1.1
+  }
+ },
+ "music": {
+  "menu": {
+   "file": "res://audio/music/menu.mp3",
+   "loop_start": 37.616,
+   "loop_end": 115.028,
+   "gain_db": -5.54,
+   "len": 115.06,
+   "seam": 0.934
+  },
+  "nodes": {
+   "file": "res://audio/music/nodes.mp3",
+   "loop_start": 40.101,
+   "loop_end": 124.107,
+   "gain_db": -6.75,
+   "len": 124.15,
+   "seam": 0.533
+  },
+  "village": {
+   "file": "res://audio/music/village.mp3",
+   "loop_start": 45.813,
+   "loop_end": 118.499,
+   "gain_db": -6.98,
+   "len": 118.54,
+   "seam": 1.036
+  },
+  "earth": {
+   "file": "res://audio/music/earth.mp3",
+   "loop_start": 52.106,
+   "loop_end": 103.496,
+   "gain_db": -5.46,
+   "len": 103.54,
+   "seam": 0.485
+  },
+  "water": {
+   "file": "res://audio/music/water.mp3",
+   "loop_start": 45.813,
+   "loop_end": 122.625,
+   "gain_db": -6.78,
+   "len": 122.66,
+   "seam": 0.407
+  },
+  "air": {
+   "file": "res://audio/music/air.mp3",
+   "loop_start": 45.372,
+   "loop_end": 126.035,
+   "gain_db": -5.77,
+   "len": 126.07,
+   "seam": 0.926
+  },
+  "fire": {
+   "file": "res://audio/music/fire.mp3",
+   "loop_start": 35.712,
+   "loop_end": 92.432,
+   "gain_db": -6.75,
+   "len": 92.47,
+   "seam": 0.465
+  },
+  "life": {
+   "file": "res://audio/music/life.mp3",
+   "loop_start": 41.262,
+   "loop_end": 116.526,
+   "gain_db": -5.8,
+   "len": 116.57,
+   "seam": 0.576
+  },
+  "death": {
+   "file": "res://audio/music/death.mp3",
+   "loop_start": 40.821,
+   "loop_end": 118.274,
+   "gain_db": -6.67,
+   "len": 118.32,
+   "seam": 0.468
+  },
+  "light": {
+   "file": "res://audio/music/light.mp3",
+   "loop_start": 47.926,
+   "loop_end": 107.603,
+   "gain_db": -4.67,
+   "len": 107.64,
+   "seam": 0.825
+  },
+  "void": {
+   "file": "res://audio/music/void.mp3",
+   "loop_start": 44.234,
+   "loop_end": 108.153,
+   "gain_db": -6.56,
+   "len": 108.19,
+   "seam": 0.62
+  },
+  "ruins": {
+   "file": "res://audio/music/ruins.mp3",
+   "loop_start": 44.838,
+   "loop_end": 123.067,
+   "gain_db": -6.22,
+   "len": 123.1,
+   "seam": 0.96
+  },
+  "fortress": {
+   "file": "res://audio/music/fortress.mp3",
+   "loop_start": 43.909,
+   "loop_end": 121.222,
+   "gain_db": -5.24,
+   "len": 121.25,
+   "seam": 0.58
+  },
+  "boss": {
+   "file": "res://audio/music/boss.mp3",
+   "loop_start": 39.056,
+   "loop_end": 105.766,
+   "gain_db": -5.63,
+   "len": 105.79,
+   "seam": 0.617
+  }
+ },
+ "region_music": [
+  "village",
+  "earth",
+  "water",
+  "air",
+  "fire",
+  "life",
+  "death",
+  "light",
+  "void",
+  "ruins",
+  "fortress",
+  "earth",
+  "water",
+  "air",
+  "fire",
+  "life",
+  "death",
+  "light",
+  "void",
+  "fortress"
+ ],
+ "screen_music": {
+  "menu": "menu",
+  "story": "menu",
+  "nodes": "nodes",
+  "summary": "nodes",
+  "rebirth": "nodes",
+  "achievements": "menu",
+  "settings": ""
+ },
+ "boss_music": "boss",
+ "mixer": {
+  "max_voices": 14,
+  "max_combat": 7,
+  "crossfade_s": 1.6,
+  "duck_attack_s": 0.08,
+  "duck_release_s": 0.9,
+  "pause_duck_db": 9,
+  "resume_window_s": 90,
+  "combat_duck_db": 4
+ }
+}

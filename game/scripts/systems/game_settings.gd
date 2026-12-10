@@ -4,7 +4,8 @@ class_name GameSettings
 extends RefCounted
 
 ## Rebindable actions, in the order of the Controls column (labels: ui.key.<action>). Esc is fixed (Settings).
-const ACTIONS := ["tab_upgrade", "tab_majimon", "tab_fusion", "pause", "continuous_wave", "revive", "select_card"]
+const ACTIONS := ["tab_upgrade", "tab_majimon", "tab_fusion", "pause", "continuous_wave", "revive", "select_card",
+	"skill_nova", "skill_rally", "skill_guard"]
 ## Audio buses and their settings.audio keys.
 const BUSES := [["Master", "master"], ["Music", "music"], ["SFX", "sfx"]]
 ## Keys that cannot be bound alone.
@@ -47,6 +48,24 @@ static func apply_audio() -> void:
 		var v := clampf(float(a.get(b[1], 1.0)), 0.0, 1.0)
 		AudioServer.set_bus_mute(i, v <= 0.0)
 		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)))
+
+
+## Makes the Music and SFX buses and the mix effects once (GDD 13.3): a gentle compressor on SFX keeps a crowd of
+## hits one layer, a limiter on Master keeps peaks below clipping.
+static func ensure_buses() -> void:
+	var sfx := _bus("SFX")
+	_bus("Music")
+	if AudioServer.get_bus_effect_count(sfx) == 0:
+		var c := AudioEffectCompressor.new()
+		c.threshold = -16.0
+		c.ratio = 3.0
+		c.attack_us = 2000.0
+		c.release_ms = 180.0
+		AudioServer.add_bus_effect(sfx, c)
+	if AudioServer.get_bus_effect_count(0) == 0:
+		var lim := AudioEffectHardLimiter.new()
+		lim.ceiling_db = -1.0
+		AudioServer.add_bus_effect(0, lim)
 
 
 ## Index of a bus, adding it (sent to Master) when it does not exist yet.

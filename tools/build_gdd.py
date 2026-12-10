@@ -88,7 +88,8 @@ ROLE_TR = {k: v["name_tr"] for k, v in C.ENEMY_ROLES.items()}
 ROLE_SHORT = {"front": "Ön", "tank": "Tank", "back": "Arka", "swarm": "Sürü", "boss": "Boss"}
 EL_TR = {"normal": "Normal", "neutral": "Nötr", "fire": "Fire", "water": "Water", "earth": "Earth", "air": "Air",
          "light": "Light", "void": "Void", "life": "Life", "death": "Death"}
-BRANCH_TR = {"root": "Root", "naji": "NajiMon", "stamina": "Stamina", "health": "Health", "attack": "Attack", "utility": "Utility", "chance": "Chance"}
+BRANCH_TR = {"root": "Root", "naji": "NajiMon", "stamina": "Stamina", "health": "Health", "attack": "Attack", "utility": "Utility", "chance": "Chance",
+             "pact": "Pact", "echo": "Echo"}
 RARITY_TR = {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "mythic": "Mythic"}
 agg = SIM["aggregate"]
 END = SIM["endless_probe"]
@@ -135,6 +136,21 @@ X = {
     "endless_asc": str(END["ascension"]),
     "eternal_power": str(END["eternal_power"]),
     "boss_heal_pct": pct(P["boss_kill_heal_pct"]),
+    "resolve_pct": pct(P["resolve_per_stack"]),
+    "ward_pct": pct(P["act2_ward_per_region"]),
+    "ward_max_pct": pct(P["act2_ward_max"]),
+    "skill_mastery_pct": pct(P["skill_mastery_bonus"]),
+    "skill_mastery_growth": num(C.UPGRADE_LINES["skill_mastery"]["growth"]),
+    "sim_shop_save_pct": pct(P["sim_shop_save"]),
+    "guard_heal_pct": pct(P["skill_guard_heal"]),
+    "guard_dr_pct": pct(P["skill_guard_dr"]),
+    "stagger_pct": pct(P["boss_stagger_bonus"]),
+    "charge_pct": pct(P["boss_charge_hp_pct"]),
+    "chest_pct": pct(P["chest_chance"]),
+    "chest_share_pct": pct(P["chest_floor_share"]),
+    "sim_skill_pct": pct(P["sim_skill_use"]),
+    "sim_interrupt_pct": pct(P["sim_interrupt"]),
+    "sim_chest_pct": pct(P["sim_chest_collect"]),
     "floor_coin_units": num(sim.floor_coin_units(0)),
     "reclimb_min": num(agg["reclimb_min_median"]["mean"]),
     "endless_reclimb": num(END["reclimb_minutes_median"]),
@@ -184,6 +200,7 @@ X = {
     "ui_count": str(len(C.UI_STRINGS)),
     "story_count": str(len(C.STORY_STRINGS)),
     "ach_count": str(len(C.ACHIEVEMENTS)),
+    "game_ach_count": str(len(C.GAME_ACHIEVEMENTS)),
 }
 
 
@@ -214,9 +231,9 @@ def T_climb():
     for r in SIM["climb"]:
         rows.append([r["band"], r["runs"], "—" if r["reclimb_min_median"] is None else num(r["reclimb_min_median"]),
                      "—" if r["reclimb_min_max"] is None else num(r["reclimb_min_max"]), num(r["blitz_floors_median"]),
-                     num(r["blitz_s_per_floor"]), "%%%s" % num(r["guard_pct"]), num(r["passed_median"]), "%%%s" % num(r["reached_pct"])])
+                     num(r["overrun_floors_median"]), num(r["passed_median"]), "%%%s" % num(r["reached_pct"])])
     return md_table(["Rekor Boss", "Run", "Tırmanış (dk, medyan)", "Tırmanış (dk, en çok)", "Blitz kat (medyan)",
-                     "Blitz sn/kat", "Koruma devreye giren run", "Boss Pass (medyan)", "Rekoru aşan run"], rows)
+                     "Overrun kat (medyan)", "Boss Pass (medyan)", "Rekoru aşan run"], rows)
 
 
 def T_climb_zones():
@@ -369,9 +386,10 @@ def T_fusions():
 
 
 def T_upgrade_lines():
-    kind_tr = {"dmg": "hasar × M(L)", "hp": "Max HP × V(L)", "passive": "pasif × P(L)"}
+    kind_tr = {"dmg": "hasar × M(L)", "hp": "Max HP × V(L)", "passive": "pasif × P(L)", "skill": "skill hasarı × (1 + %s·L); fiyat ×%s / seviye"
+               % (num(P["skill_mastery_bonus"]), num(C.UPGRADE_LINES["skill_mastery"]["growth"]))}
     vis = {"mouse_attack": "her zaman", "hero_vitality": "her zaman", "class_power": "sınıf sahnedeyken",
-           "passive": "pasif Node'u alınmış ve sınıf sahnedeyken"}
+           "passive": "pasif Node'u alınmış ve sınıf sahnedeyken", "skill_mastery": "sınıf sahnedeyken (tavansız)"}
     rows = [[v["name_tr"], num(v["base_cost"]), kind_tr[v["kind"]], vis[k], "`%s`" % k] for k, v in C.UPGRADE_LINES.items()]
     return md_table(["Satır", "Taban fiyat (MonCoin)", "Etki", "Görünürlük", "id"], rows)
 
@@ -391,9 +409,14 @@ def T_unit_cost():
     return md_table(["k (alınmış birim)", "Birim fiyatı", "0..k toplamı"], rows)
 
 
+def T_wares():
+    rows = [[w["name"], "`%s`" % w["id"], w["desc_tr"], num(w["price"])] for w in C.WARES]
+    return md_table(["Mal", "id", "Etki (run boyu; üst üste alınırsa toplanır)", "Fiyat çarpanı"], rows)
+
+
 def T_node_summary():
     rows = []
-    for b in ("root", "naji", "stamina", "health", "attack", "utility", "chance"):
+    for b in ("root", "naji", "stamina", "health", "attack", "utility", "chance", "pact", "echo"):
         ns = [n for n in C.NODES if n["branch"] == b]
         mc = [n for n in ns if n["currency"] == "mc"]
         nc = [n for n in ns if n["currency"] == "nc"]
@@ -425,6 +448,10 @@ def T_nodes(branches):
             par = C.NODE_BY_ID[n["parent"]]["name"] if n["parent"] else "—"
             gx, gy = C.node_grid_pos(n)
             name = n["name"] + (" (Act 1'de mühürlü)" if n["sealed_until_rebirth"] else "")
+            if n["req_rebirth"] > 0 and not n["sealed_until_rebirth"]:
+                name += " (R%d)" % n["req_rebirth"]
+            if n["excludes"]:
+                name += " (dışlar: %s)" % ", ".join(C.NODE_BY_ID[x]["name"] for x in n["excludes"])
             rows.append([name, "`%s`" % n["id"], par, n["max_lv"], n["currency"].upper(), costs, tfs, n["desc_tr"],
                          "(%d,%d)" % (gx, gy)])
     return md_table(["Node", "id", "üst", "sv", "para", "fiyatlar (L1…)", "hedef kat", "etki", "ızgara"], rows)
@@ -605,6 +632,19 @@ def T_achievements():
                     [[i, "`%s`" % a[0], a[1], a[2], "`%s`" % a[3]] for i, a in enumerate(C.ACHIEVEMENTS, start=1)])
 
 
+def T_class_prices():
+    rows = []
+    for c in C.CLASSES:
+        pr = [num(sim.unit_price(k, sim.class_price_mult(c["id"], k))) for k in (0, 5, 10, 20)]
+        rows.append([c["base"], "×%.2f" % c["price"], "×%.2f" % c["price_step"]] + pr)
+    return md_table(["Sınıf", "Taban çarpan", "Adım (birim başına)", "1. birim", "6. birim", "11. birim", "21. birim"], rows)
+
+
+def T_game_achievements():
+    return md_table(["#", "id", "Ad (EN)", "Açıklama (EN)", "Koşul"],
+                    [[i, "`%s`" % a[0], a[1], a[2], "`%s`" % a[3]] for i, a in enumerate(C.GAME_ACHIEVEMENTS, start=1)])
+
+
 def T_strings_nodes():
     return md_table(["Node", "Açıklama (EN)"], [[n["name"], n["desc_en"]] for n in C.NODES])
 
@@ -637,16 +677,61 @@ def T_strings_misc():
     return md_table(["Anahtar", "Oyundaki metin (EN)"], rows)
 
 
+AUDIO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio.json")))
+# Sesin ne zaman caldigi (game/autoload/audio.gd::_connect_events ile ayni; belge metni)
+SFX_WHEN = {
+    "cast": "Oyuncunun tıklamasıyla Mouse büyüsü ana karakterden çıkar (Auto-Strike'ınki sessiz)",
+    "hit": "Büyü hedefe değer (Auto-Strike'ınki 6 dB kısık)",
+    "crit": "Mouse büyüsü kritik vurur (vuruş sesinin yerine; ordunun kritikleri sessiz)", "enemy_die": "Bir canavar (ya da paket üyesi) düşer", "hero_hurt": "Ana karakter hasar alır",
+    "skill_normal": "NajiMon yeteneği ana hedefe değer", "skill_fire": "Fire Majimon yeteneği", "skill_water": "Water Majimon yeteneği",
+    "skill_air": "Air Majimon yeteneği", "skill_earth": "Earth Majimon yeteneği", "skill_life": "Life Majimon yeteneği",
+    "skill_death": "Death Majimon yeteneği", "skill_light": "Light Majimon yeteneği", "skill_void": "Void Majimon yeteneği",
+    "boss_appear": "Boss savaşı başlar", "boss_charge": "Boss yüklü saldırıya başlar", "boss_stagger": "Oyuncu zayıf noktayı vurur, yükleme kırılır",
+    "boss_slam": "Yüklü saldırı kırılmadan iner", "boss_skill": "Boss bir yeteneğini kullanır", "boss_die": "Boss ölür",
+    "skill_nova": "Nova (Q)", "skill_rally": "Rally (W)", "skill_guard": "Guard (E)", "chest_drop": "Sandık düşer",
+    "chest_open": "Sandık açılır", "floor_clear": "Kat temizlenir", "wave_start": "Revive durağında Start Wave",
+    "notify": "Kart hakkı ya da Rebirth hakkı gelir", "card_flip": "Kart ekranı açılır", "card_pick": "Oyuncu kart seçer (otomatik seçim sessiz)",
+    "merchant": "Tüccar gelir", "buy": "Oyuncunun kendi alımı (Upgrade, birim, Evolve, mal; otomatik alım sessiz)",
+    "deny": "Alınamayan Node'a tıklama", "evolve": "Bir sınıf Evolve olur", "fusion": "Fusion yapılır", "node_buy": "Node alınır",
+    "revive": "Revive / yerden kalkma", "defeat": "Run ölüm, yorulma ya da Boss yenilgisiyle biter", "victory": "F100 kapısı ya da Crown",
+    "achievement": "Başarım açılır", "ui_click": "Herhangi bir düğme (daha anlamlı bir ses çalmadıysa)", "rebirth": "Rebirth yapılır",
+    "coin_lump": "Revive'da atlanan katların coin'i gelir",
+}
+PRIO_NAME = {1: "1 savaş dokusu", 2: "2 geri bildirim", 3: "3 önemli an"}
+
+
+def T_sfx():
+    rows = []
+    for k, v in sorted(AUDIO["sfx"].items(), key=lambda kv: (-kv[1]["prio"], kv[0])):
+        rows.append(["`%s`" % k, SFX_WHEN.get(k, ""), PRIO_NAME[v["prio"]], "%d dB" % v["db"], str(v["voices"]),
+                     "%d ms" % round(v["cooldown"] * 1000), "±%d%%" % round(v["pitch"] * 100) if v["pitch"] else "—",
+                     "−%d dB" % v["duck"] if v["duck"] else "—"])
+    return md_table(["Ses", "Ne zaman", "Katman", "Seviye", "Kopya", "Bekleme", "Perde", "Müziği kısar"], rows)
+
+
+def T_music():
+    rows = []
+    for k, v in AUDIO["music"].items():
+        regs = [C.REGIONS[i]["name"] for i, t in enumerate(AUDIO["region_music"]) if t == k]
+        names = {"menu": "Ana Menü", "story": "ara sahneler", "nodes": "Node ağacı", "summary": "Özet", "rebirth": "Rebirth",
+                 "achievements": "Achievements", "settings": "Ayarlar"}
+        scr = [names.get(s, s) for s, t in AUDIO["screen_music"].items() if t == k]
+        where = ", ".join(regs) if regs else ("Boss savaşları" if k == AUDIO["boss_music"] else ", ".join(scr))
+        rows.append(["`%s`" % k, where, str(v["bpm"]), v["style"]])
+    return md_table(["Parça", "Nerede", "BPM", "Tarif (PixelLab)"], rows)
+
+
 TABLES = {
     "identity": T_identity, "climb": T_climb, "climb_zones": T_climb_zones, "enemy_roles": T_enemy_roles,
     "wave_pattern": T_wave_pattern, "floor_table": T_floor_table, "boss_abilities": T_boss_abilities, "stats": T_stats,
     "classes": T_classes, "passives": T_passives, "fusions": T_fusions, "upgrade_lines": T_upgrade_lines,
-    "upgrade_curve": T_upgrade_curve, "unit_cost": T_unit_cost, "node_summary": T_node_summary,
+    "upgrade_curve": T_upgrade_curve, "unit_cost": T_unit_cost, "node_summary": T_node_summary, "wares": T_wares,
     "rebirth_gates": T_rebirth_gates, "rebirth_nodes": T_rebirth_nodes, "rarity": T_rarity, "cards": T_cards,
     "regions": T_regions, "sim_summary": T_sim_summary, "boss_runs": T_boss_runs, "cycles": T_cycles,
     "endless_progress": T_endless_progress,
     "stamina": T_stamina, "stamina_steps": T_stamina_steps, "playtest": T_playtest,
-    "glossary": T_glossary, "ui_strings": T_ui_strings, "story_strings": T_story_strings, "achievements": T_achievements,
+    "glossary": T_glossary, "ui_strings": T_ui_strings, "story_strings": T_story_strings, "achievements": T_achievements, "game_achievements": T_game_achievements, "class_prices": T_class_prices,
+    "sfx": T_sfx, "music": T_music,
     "strings_nodes": T_strings_nodes, "strings_rb": T_strings_rb, "strings_cards": T_strings_cards, "strings_misc": T_strings_misc,
 }
 

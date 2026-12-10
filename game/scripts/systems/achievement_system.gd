@@ -6,7 +6,8 @@ extends RefCounted
 ## Counters a comparison condition may name.
 const COUNTERS := ["evolves", "best_run_blitz_floors", "classes_unlocked", "rebirths", "fusions_made", "classes_evolved",
 	"node_levels", "mythic_cards", "run_class_units", "cards_picked", "boss_kill_seconds", "fusion_collection",
-	"floor_reached", "ascension", "eternal_power", "kills"]
+	"floor_reached", "ascension", "eternal_power", "kills", "runs", "bosses_killed", "play_seconds", "skills_used",
+	"charges_broken", "chests_opened", "wares_bought"]
 ## Flags a "flag:" condition may name.
 const FLAGS := ["prologue_done", "crown", "rb_tree_complete", "node_tree_complete"]
 
@@ -71,6 +72,10 @@ static func counter(name: String) -> float:
 			return maxi(int(Profile.stats["best_run_blitz_floors"]), run.blitz_floors if live else 0)
 		"rebirths":
 			return Profile.rebirths
+		"runs":
+			return Profile.runs
+		"bosses_killed":
+			return Profile.boss_killed_ever.size()
 		"ascension":
 			return Profile.asc
 		"eternal_power":
@@ -108,6 +113,27 @@ static func unlock_new() -> Array[String]:
 	for id in got:
 		EventBus.achievement_unlocked.emit(id)
 	return got
+
+
+## Progress of a counter condition as [have, need] (">=" only); empty for flags, nodes, bosses and "<=" conditions.
+static func progress(cond: String) -> Array:
+	var p := cond.split(" ")
+	if p.size() != 3 or p[1] != ">=" or not (p[0] in COUNTERS):
+		return []
+	return [minf(counter(p[0]), float(p[2])), float(p[2])]
+
+
+## The achievement may be shown: spoilers of Rebirth / Fusion stay hidden until the first Rebirth, those of Endless
+## until the Crown (GDD 1); an unlocked one always shows.
+static func revealed(a: Dictionary) -> bool:
+	if Profile.achievements.has(str(a["id"])):
+		return true
+	match str(a.get("reveal", "")):
+		"rebirth":
+			return Profile.rebirths > 0 or Profile.crown
+		"crown":
+			return Profile.crown
+	return true
 
 
 ## Steam API name of an achievement ("" when unknown).

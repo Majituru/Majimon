@@ -1,18 +1,27 @@
 {
  "mouse_attack": {
   "base_cost": 4.0,
-  "kind": "dmg"
+  "kind": "dmg",
+  "growth": 0.0
  },
  "hero_vitality": {
   "base_cost": 5.0,
-  "kind": "hp"
+  "kind": "hp",
+  "growth": 0.0
  },
  "class_power": {
   "base_cost": 12.0,
-  "kind": "dmg"
+  "kind": "dmg",
+  "growth": 0.0
  },
  "passive": {
   "base_cost": 50.0,
-  "kind": "passive"
+  "kind": "passive",
+  "growth": 0.0
+ },
+ "skill_mastery": {
+  "base_cost": 2000.0,
+  "kind": "skill",
+  "growth": 4.0
  }
 }

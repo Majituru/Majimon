@@ -1,18 +1,25 @@
 ## Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 15.5).
 extends Node
 
-## Run states; transitions only through _enter(). Boss Pass is instant (no state of its own).
-enum State { IDLE, BLITZ, WAVE, WAVE_GAP, BOSS, FLOOR_TRANSITION, END }
-## Momentum Climb zone of the current floor (GDD 2.4).
-enum Zone { NEW_GROUND, CRUISE, BLITZ }
+## Run states; transitions only through _enter(). Boss Pass is instant (no state of its own). PREP is the Revive stop
+## before the first wave (Start Wave); OVERRUN is a floor the army melts at once (GDD 2.4).
+enum State { IDLE, PREP, WAVE, WAVE_GAP, BOSS, FLOOR_TRANSITION, END, OVERRUN }
+## Momentum Climb zone of the current floor (GDD 2.4); the Blitz floors below the start floor are never played.
+enum Zone { NEW_GROUND, CRUISE }
 
 ## Fixed simulation step (60 Hz physics).
 const DT := 1.0 / 60.0
+## Auto-buy looks at the shop at most this often in a fight (seconds; a step-by-step check costs too much with hordes).
+const SPEND_EVERY_S := 0.1
 
 var state: State = State.IDLE
 var run: RunState = null
 var combat := CombatSim.new()
 var army := Army.new()
+## Damage meter of the current run (DPS meter, GDD 12.2): who dealt how much.
+var meter := DamageMeter.new()
+## Hero skills of the current run (cooldowns and timed effects; GDD 3.10).
+var skills := HeroSkills.new()
 var speed := 1                       # x1 / x2 / x4: steps per physics frame
 var wave := 0                        # current wave index (0-based)
 var waves_this_floor := 0
@@ -21,17 +28,27 @@ var continuous_wave := true          # player switch; works only with the Contin
 var cursor := Vector2(-9999, -9999)  # mouse position in world pixels
 var cursor_inside := false
 var dev_cursor := Vector2.INF        # developer: a fixed cursor position in world pixels (screenshots)
-var click_at := Vector2.ZERO         # world point of the last manual click
-var click_left := 0.0                # seconds the last manual click still waits for the cooldown (input buffer)
+var click_at := Vector2.ZERO         # world point of the last manual click that cast a spell
+var click_cd := 0.0                  # seconds until the next manual click may cast (mouse_click_cap_cps)
+var auto_cd := 0.0                   # seconds until the next Auto-Strike spell
+var guide_open := false              # a guide holds the game: nothing moves until the player does what it shows
+var _clicks: Array[Vector2] = []     # manual clicks waiting for the next combat step
 var bolts: Array[Dictionary] = []    # Mouse spells in flight: {at, e (followed enemy or empty), single, radius, left, total}
 var force_auto_strike := false       # tests: strike the primary target as if Auto-Strike were on
 var stamina_free := false            # tests/developer: Stamina never drains
-var mouse_cd := 0.0
+var force_spend := false             # developer (--autoplay): every spend buys like the sim player, on every floor
+var force_wave_start := false        # tests/developer (--autoplay): the Revive stop ends at once, as with Auto Wave Start
+var no_overrun := false              # tests: every floor is fought, even when the army could overrun it
 var paused := false
 var zone: Zone = Zone.NEW_GROUND
 var coin_scale := 1.0                # Trail Memory per-kill coin scale on Cruise floors
-var blitz_overrun := false           # army melts the whole Blitz floor at once
-var blitz_rest: Array = []           # Blitz guard: leftover enemies grouped by wave, fought as normal waves
+var overrun := false                 # the current floor fell to Overrun: no Stamina cost and no floor transition
+var blitz_to := 0                    # last Blitz floor paid at Revive without a fight (0: the run began on floor 1)
+var charge_next := 0.0               # Boss charged attack: state_t at which the next one starts
+var charge_left := 0.0               # > 0: the Boss is charging, seconds left to break it
+var charge_n := 0                    # charges that landed in this fight (each makes the next one stronger)
+var weak_at := Vector2.ZERO          # world point of the weak point while charging
+var chests: Array[Dictionary] = []   # chests on the field: {pos, left, floor, units}
 var dev_bonus: Dictionary = {}       # tests/developer: extra stat source "dev" {stat: value}
 var card_open := false               # Card Pick screen is open (the game waits)
 var frenzy_t := 0.0                  # Soul Siphon: damage window after an execute
@@ -40,12 +57,13 @@ var chain_n := 0                     # Chain Strike: Mouse strikes counted
 var heal_acc := 0.0                  # integer rule: fraction of healing waiting to become a whole point
 var intro_left := 0.0               # Revive intro: real seconds the run still waits before its first step (display only)
 var floor_snapshot: Dictionary = {}  # run state at the start of the current floor (save resumes from it; GDD 14.3)
+var _spend_t := 0.0                  # seconds since auto-buy last looked at the shop in a fight
 var _stats_dirty := true
 
 
 ## Runs combat steps at the fixed rate, speed times per frame.
 func _physics_process(_delta: float) -> void:
-	if run == null or paused or card_open or state == State.IDLE or state == State.END:
+	if run == null or paused or card_open or guide_open or state == State.IDLE or state == State.END:
 		return
 	if intro_left > 0.0:   # the hero's Revive clip plays; nothing moves and no Stamina is spent
 		intro_left -= _delta
@@ -56,21 +74,103 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
-## Starts a new run from floor 1 with 0 MonCoin (Revive, GDD 2.4).
-func start_run() -> void:
+## Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the Blitz floors below
+## it pay out at once without a fight, Head Start adds MonCoin, and with something to spend the run waits in PREP.
+func start_run(start := 0) -> void:
 	run = RunState.new()
 	run.record_boss = Profile.record_boss()
 	run.record_at_start = Profile.endless_record
 	run.floor_num = 1
+	run.resolve = Profile.resolve
 	_reset_run_side()
+	_stats_dirty = true
+	_refresh_stats()
+	var S := clampi(start if start > 0 else 1 << 30, 1, max_start_floor())
+	run.start_floor = S
+	blitz_to = S - 1
+	zone = Zone.CRUISE   # the Blitz floors were cleared before: auto-buy spends their lump
+	var mc := 0.0
+	var nc := run.nc_earned
+	for F in range(1, S):
+		mc += _blitz_floor(F)
+	run.floor_num = S
+	_stats_dirty = true   # cards and the region advantage of the start floor
+	_refresh_stats()
+	var hs := StatSystem.add("head_start")
+	if hs > 0.0:
+		run.moncoin += CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
+			* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths))
+	run.hero_hp = run.max_hp
+	run.stamina = run.max_stamina
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
+	if S > 1:
+		EventBus.blitz_finished.emit(1, S - 1, mc, run.nc_earned - nc)
+	if run.moncoin > 0.0 or run.pending_cards() > 0:
+		_enter_prep()
+	else:
+		_begin_floor()
+
+
+## Highest floor a run may start on (GDD 2.4): the first floor after the Blitz floors of the Record Boss.
+func max_start_floor() -> int:
+	return mini(Formulas.blitz_last_floor(Profile.record_boss(), int(Profile.node_stat("blitz_level")),
+		Profile.has_rb("rb_swift_return")), Formulas.max_floor(Profile.rebirths, Profile.crown) - 1) + 1
+
+
+## Floors the Node Tree offers as the start (GDD 2.4): F1, the first floor of every region below the highest start, and
+## the highest start itself.
+func start_floors() -> Array[int]:
+	var top := max_start_floor()
+	var out: Array[int] = [1]
+	var f := 11
+	while f < top:
+		out.append(f)
+		f += 10
+	if top > 1:
+		out.append(top)
+	return out
+
+
+## Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Wave or
+## Auto Wave Start. Its own snapshot covers it: a quit resumes here and nothing is paid twice.
+func _enter_prep(snap: Dictionary = {}) -> void:
+	if snap.is_empty():
+		snap = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)},
+			"continuous_wave": continuous_wave, "prep": true}
+		run.nc_floor_paid = 0.0
+		run.nc_floor_seen = 0.0
+		SaveManager.request_save()
+	floor_snapshot = snap
+	zone = Zone.CRUISE if run.floor_num <= run.record_boss else Zone.NEW_GROUND
+	combat.clear()
+	wave = 0
+	waves_this_floor = Formulas.trail_waves(StatSystem.add("trail_thin")) if zone == Zone.CRUISE \
+		else int(GameData.P["waves_per_floor"])
+	_enter(State.PREP)
+	auto_pick_cards()
+	if force_spend or not Spending.auto_resting():
+		Spending.auto_spend(run)
+
+
+## Start Wave (HUD button, Auto Wave Start): the Revive stop ends; the hero enters at full health and Stamina (purchases
+## and cards may have raised both) and the start floor begins.
+func start_wave() -> void:
+	if run == null or state != State.PREP:
+		return
 	_stats_dirty = true
 	_refresh_stats()
 	run.hero_hp = run.max_hp
 	run.stamina = run.max_stamina
-	blitz_rest = []
-	EventBus.currency_changed.emit(&"moncoin", 0.0)
+	EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
+	SaveManager.request_save()
 	_begin_floor()
+
+
+## Auto Wave Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself after auto-buy spent.
+func auto_wave_on() -> bool:
+	return force_wave_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", true)))
 
 
 ## Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the
@@ -84,8 +184,17 @@ func begin_intro(kind: StringName) -> void:
 func _reset_run_side() -> void:
 	combat.clear()
 	army = Army.new()
-	mouse_cd = 0.0
-	click_left = 0.0
+	meter = DamageMeter.new()
+	combat.meter = meter
+	skills = HeroSkills.new()
+	chests.clear()
+	charge_left = 0.0
+	combat.dmg_mult = Formulas.rebirth_enemy_dmg_mult(Profile.rebirths)   # enemies hit harder after every Rebirth
+	overrun = false
+	click_cd = 0.0
+	auto_cd = 0.0
+	_clicks.clear()
+	guide_open = false
 	bolts.clear()
 	frenzy_t = 0.0
 	overheal = 0.0
@@ -116,7 +225,10 @@ func resume(saved: Dictionary) -> void:
 		run.stamina = run.max_stamina
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
-	_begin_floor()
+	if bool(snap.get("prep", false)):
+		_enter_prep(snap)
+	else:
+		_begin_floor()
 	run.nc_floor_paid = float(live.get("nc_floor_paid", 0.0))
 
 
@@ -156,7 +268,8 @@ func refresh_max_stamina() -> void:
 		Formulas.stamina_steps(Profile.record_boss()))
 
 
-## Stamina is draining now: waves, wave gaps and floor transitions cost Stamina; Blitz floors and Boss fights do not.
+## Stamina is draining now: waves, wave gaps and floor transitions cost Stamina; the Revive stop, Overrun floors and
+## Boss fights do not.
 func stamina_draining() -> bool:
 	if run == null or stamina_free:
 		return false
@@ -164,7 +277,7 @@ func stamina_draining() -> bool:
 		State.WAVE, State.WAVE_GAP:
 			return true
 		State.FLOOR_TRANSITION:
-			return zone != Zone.BLITZ and run.floor_num < Formulas.max_floor(Profile.rebirths, Profile.crown)
+			return run.floor_num < Formulas.max_floor(Profile.rebirths, Profile.crown)
 	return false
 
 
@@ -197,6 +310,9 @@ func combat_step(dt: float) -> void:
 	run.time += dt
 	state_t += dt
 	Profile.stats["play_seconds"] = float(Profile.stats["play_seconds"]) + dt
+	skills.tick(dt)
+	combat.mods["rally"] = skills.rally_mult()
+	_chest_tick(dt)
 	if _stamina_tick(dt):
 		return
 	match state:
@@ -204,11 +320,15 @@ func combat_step(dt: float) -> void:
 			army.tick(dt, combat, run.max_hp)   # no enemies: Majimon reload between waves
 			_mouse_tick(dt, false)
 			if state_t >= _wave_gap():
-				if zone == Zone.BLITZ:
-					_next_rest_group()
-				else:
-					_start_wave(wave + 1)
+				_start_wave(wave + 1)
 			_hero_tick(dt, 0.0)
+			return
+		State.PREP:
+			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Wave
+			_mouse_tick(dt, false)
+			if auto_wave_on():
+				Spending.auto_spend(run)
+				start_wave()
 			return
 		State.FLOOR_TRANSITION:
 			army.tick(dt, combat, run.max_hp)
@@ -219,7 +339,8 @@ func combat_step(dt: float) -> void:
 			return
 	# 1-2 spawn and move
 	combat.advance(dt)
-	if state == State.BLITZ and blitz_overrun and state_t >= float(GameData.P["blitz_overrun_floor_s"]):
+	meter.tick(dt)
+	if state == State.OVERRUN and state_t >= float(GameData.P["overrun_floor_s"]):
 		for e in combat.enemies:
 			e["hp"] = 0.0
 	# 3-5 targets, mouse, Majimon attacks and skills
@@ -236,17 +357,14 @@ func combat_step(dt: float) -> void:
 	# 7 deaths and coins
 	_collect_dead()
 	# 8-10 rage, enemy attacks, hero health
-	var incoming := combat.enemy_attacks(dt, rage_mult(), damage_reduction(), StatSystem.mult("ranged_dmg_taken_pct"))
+	var incoming := combat.enemy_attacks(dt, rage_mult(), taken_reduction(), StatSystem.mult("ranged_dmg_taken_pct"))
 	incoming += _boss_kit_tick(dt)
+	incoming += _charge_tick(dt)
 	_hero_tick(dt, incoming)
 	if state == State.END:
 		return
-	# Blitz guard: unfinished Blitz floor sends its leftovers as normal, harmful waves
-	if state == State.BLITZ and not combat.enemies.is_empty() and state_t >= float(GameData.P["blitz_guard_s"]):
-		_blitz_guard()
-		return
 	# 11 wave end (a boss kill already moved the state on)
-	if (state == State.WAVE or state == State.BLITZ) and combat.enemies.is_empty():
+	if (state == State.WAVE or state == State.OVERRUN) and combat.enemies.is_empty():
 		_on_segment_cleared()
 
 
@@ -261,48 +379,77 @@ func _boss_kit_tick(dt: float) -> float:
 		army.delay_front_skills(float(res["skill_delay"]))
 	var total := 0.0
 	for m: float in res["hits"]:
-		var per := float(ai.boss["dmg"]) * m * (1.0 - damage_reduction()) * rage_mult()
+		var per := float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult()
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
 	return total
 
 
-## A manual click at a world point. It strikes at once when the cooldown is over; otherwise it waits at most
-## mouse_click_buffer_s and is then dropped, so a fast double click never turns into a late strike (GDD 3.7).
+## A manual click at a world point: one Mouse strike, at once (GDD 3.7). The player strikes as often as they click;
+## clicks faster than mouse_click_cap_cps are ignored. It also breaks a charging Boss and opens a chest under it.
+## While a guide holds the game only the chest and the weak point answer.
 func click(at: Vector2) -> void:
 	if run == null or paused or card_open or state == State.IDLE or state == State.END:
 		return
-	click_at = at
-	click_left = float(GameData.P["mouse_click_buffer_s"])
-
-
-## Mouse strike (GDD 3.7): a manual click or Auto-Strike under the cursor casts a spell when the cooldown is over, and
-## spells in flight land. fighting = false (between waves): only manual clicks cast.
-func _mouse_tick(dt: float, fighting := true) -> void:
-	var P := GameData.P
-	mouse_cd = maxf(0.0, mouse_cd - dt)
-	_bolt_tick(dt)
-	var fire := click_left > 0.0
-	click_left = maxf(0.0, click_left - dt)
-	var target := click_at
-	if fighting and not fire:
-		if force_auto_strike:
-			var act := combat.active()
-			if not act.is_empty():
-				target = CombatSim.pos_of(_sim_mouse_target(act))
-				fire = true
-		elif StatSystem.flag("auto_strike") and cursor_inside:
-			target = cursor
-			fire = true
-	if mouse_cd > 0.0 or not fire:
+	if charge_left > 0.0 and at.distance_to(weak_at) <= float(GameData.P["boss_weak_radius_px"]):
+		_break_charge()
+	for i in chests.size():
+		if at.distance_to(chests[i]["pos"]) <= float(GameData.P["chest_radius_px"]):
+			_open_chest(i)
+			break
+	if guide_open or click_cd > 1.0e-6:
 		return
-	click_left = 0.0
-	mouse_cd = mouse_interval()
-	_cast(target)
+	click_cd = 1.0 / float(GameData.P["mouse_click_cap_cps"])
+	click_at = at
+	_clicks.append(at)
 
 
-## Seconds between two Mouse strikes right now.
-func mouse_interval() -> float:
-	return 1.0 / (float(GameData.P["mouse_strike_rate"]) * StatSystem.mult("speed_all_pct"))
+## Mouse strikes (GDD 3.7): every manual click casts a spell; Auto-Strike adds its own spells under the cursor at
+## auto_strike_rate while its switch is on; spells in flight land. fighting = false (between waves): only clicks cast.
+func _mouse_tick(dt: float, fighting := true) -> void:
+	click_cd = maxf(0.0, click_cd - dt)
+	_bolt_tick(dt)
+	for at in _clicks:
+		_cast(at, true)
+	_clicks.clear()
+	if not fighting:
+		auto_cd = 0.0
+		return
+	var rate := 0.0
+	var target := cursor
+	if force_auto_strike:   # tests and the bot: the expected rate of the sim, at the primary target
+		var act := combat.active()
+		if not act.is_empty():
+			target = CombatSim.pos_of(_sim_mouse_target(act))
+			rate = Formulas.mouse_rate(int(StatSystem.add("auto_strike")), StatSystem.mult("speed_all_pct"))
+	elif cursor_inside and auto_strike_on():
+		rate = auto_strike_rate()
+	if rate <= 0.0:
+		auto_cd = 0.0
+		return
+	auto_cd = minf(auto_cd, 1.0 / rate) - dt   # a faster rate never waits out the old, longer pause
+	if auto_cd <= 1.0e-6:
+		auto_cd = maxf(auto_cd + 1.0 / rate, 0.0)
+		_cast(target)
+
+
+## Auto-Strike strikes per second right now (0 without the Node).
+func auto_strike_rate() -> float:
+	return Formulas.auto_strike_rate(int(StatSystem.add("auto_strike")), StatSystem.mult("speed_all_pct"))
+
+
+## Auto-Strike is owned and its switch is on (Realm Auto strip; right click in the field toggles it).
+func auto_strike_on() -> bool:
+	return StatSystem.flag("auto_strike") and bool(Profile.automation.get("strike", true))
+
+
+## Turns the Auto-Strike switch on or off (right click, Auto strip); false when the Node is not owned.
+func toggle_auto_strike() -> bool:
+	if not StatSystem.flag("auto_strike") and Profile.node_level("auto_strike") <= 0:
+		return false
+	Profile.automation["strike"] = not bool(Profile.automation.get("strike", true))
+	SaveManager.request_save()
+	EventBus.auto_strike_toggled.emit(bool(Profile.automation["strike"]))
+	return true
 
 
 ## True while the Mouse strike hits one target only: no Mouse area bonus yet (GDD 3.7).
@@ -311,8 +458,8 @@ func mouse_single() -> bool:
 
 
 ## Casts one Mouse strike at a world point: the spell leaves the hero and lands after mouse_bolt_s. A single-target
-## spell follows the enemy under the point; a boss projectile under the point is aimed at first.
-func _cast(target: Vector2) -> void:
+## spell follows the enemy under the point; a boss projectile under the point is aimed at first. manual = a click.
+func _cast(target: Vector2, manual := false) -> void:
 	var P := GameData.P
 	var single := mouse_single()
 	var aimed: Dictionary = {}
@@ -321,9 +468,9 @@ func _cast(target: Vector2) -> void:
 		aimed = combat.pick(target)
 	bolts.append({
 		"at": target, "e": aimed, "single": single, "radius": base * StatSystem.mult("mouse_area_pct"),
-		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]),
+		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]), "manual": manual,
 	})
-	EventBus.mouse_cast.emit(target)
+	EventBus.mouse_cast.emit(target, manual)
 
 
 ## Moves the spells in flight (a single-target spell follows its enemy) and lands those that arrive.
@@ -360,6 +507,7 @@ func _land(b: Dictionary) -> void:
 	else:
 		struck = combat.in_radius(at, radius)
 	EventBus.mouse_struck.emit(at, radius)
+	var any_crit := false
 	for e in struck:
 		var raw := _mouse_damage(bool(e["boss"]))
 		if bool(e["ranged"]):
@@ -367,8 +515,10 @@ func _land(b: Dictionary) -> void:
 		var crit := RNG.combat_rng.randf() < clampf(float(P["mouse_crit_base"]) + StatSystem.add("crit_chance_add"), 0.0, float(P["crit_chance_cap"]))
 		if crit:
 			raw *= float(P["crit_damage_base"]) + StatSystem.add("crit_damage_add")
-		var d := combat.hit(e, raw, true, false, crit)
+		var d := combat.hit(e, raw, true, false, crit, DamageMeter.MOUSE)
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
+		any_crit = any_crit or crit
+	EventBus.mouse_landed.emit(at, bool(b.get("manual", false)), any_crit)
 	_chain_strike(at, struck)
 	if combat.boss_ai != null and not (single and not struck.is_empty()):
 		for p in combat.boss_ai.mouse_hit(at, radius, _mouse_damage(true)):
@@ -405,7 +555,7 @@ func _chain_strike(at: Vector2, struck: Array[Dictionary]) -> void:
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return CombatSim.pos_of(a).distance_squared_to(at) < CombatSim.pos_of(b).distance_squared_to(at))
 	for e in near.slice(0, int(P["chain_strike_targets"])):
-		var d := combat.hit(e, _mouse_damage(bool(e["boss"])) * v, false)
+		var d := combat.hit(e, _mouse_damage(bool(e["boss"])) * v, false, false, false, DamageMeter.MOUSE)
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, false)
 		EventBus.card_effect.emit(&"chain", CombatSim.pos_of(e), 0.0)
 
@@ -475,41 +625,86 @@ func _mouse_damage(vs_boss: bool) -> float:
 	return m
 
 
-## Removes dead enemies and pays coins (NodeCoin goes to the profile at once).
+## Pays the members of packs that fell this step and removes dead enemies (NodeCoin goes to the profile at once).
+## A pack (GDD 2.3) pays each member's share as it falls; Lucky Drop and Golden Crit roll per payment, so the floor pays
+## what one monster per slot would. Vampiric Harvest, Wildfire and the Boss count whole enemies.
 func _collect_dead() -> void:
 	var F := run.floor_num
+	for e: Dictionary in combat.enemies:
+		if bool(e["boss"]):
+			continue
+		var left := CombatSim.alive_members(e)
+		var fell := int(e.get("shown", 1)) - left
+		if fell > 0:
+			_pay_members(e, fell, left == 0)
 	var vamp := StatSystem.raw("heal_per_10_kills")
 	for e in combat.take_dead():
-		run.kills += 1
-		Profile.stats["kills"] = int(Profile.stats["kills"]) + 1
-		var lucky := 2.0 if RNG.combat_rng.randf() < StatSystem.add("lucky_drop") else 1.0
-		var units := float(e["coin"]) * coin_scale if not bool(e["boss"]) else Formulas.boss_coin_mult(F)
-		if bool(e.get("crit_hit", false)):
-			units *= 1.0 + StatSystem.raw("crit_coin_bonus")   # Golden Crit
+		run.packs_killed += 1
 		combat.spread_burn(e, int(StatSystem.raw("burn_spread")))   # Wildfire Spread
-		if vamp > 0.0 and run.kills % int(GameData.P["vampiric_kills"]) == 0:
+		if vamp > 0.0 and run.packs_killed % int(GameData.P["vampiric_kills"]) == 0:
 			_heal(vamp * run.max_hp)   # Vampiric Harvest
 			EventBus.card_effect.emit(&"vampiric", CombatSim.HERO_POS, 0.0)
-		var mc := _pay(units * lucky)
-		EventBus.enemy_fell.emit(CombatSim.pos_of(e), StringName(str(e["role"])), bool(e["boss"]))
-		EventBus.enemy_killed.emit(StringName(str(e["role"])), mc, bool(e["boss"]))
 		if bool(e["boss"]):
+			run.kills += 1
+			Profile.stats["kills"] = int(Profile.stats["kills"]) + 1
+			var mc := _pay(Formulas.boss_coin_mult(F))
+			EventBus.enemy_fell.emit(CombatSim.pos_of(e), StringName(str(e["role"])), true)
+			EventBus.enemy_killed.emit(StringName(str(e["role"])), mc, true)
 			combat.dismiss_adds()
 			combat.boss_ai = null
 			_on_boss_killed()
-	Spending.auto_spend(run)
+	_spend_t += DT
+	if _spend_t >= SPEND_EVERY_S:
+		_spend_t = 0.0
+		Spending.auto_spend(run)
 
 
-## Pays front-equivalent coin units of the current floor; returns the MonCoin paid.
-func _pay(units: float) -> float:
+## n members of enemy e fell: their share of its coin is paid, they count as kills and each leaves a body.
+## last = the whole pack is down (the remainder of its coin is paid with the integer rule's at-least-one).
+func _pay_members(e: Dictionary, n: int, last: bool) -> void:
+	var count := int(e.get("count", 1))
+	var shown := int(e.get("shown", 1))
+	var lucky := 2.0 if RNG.combat_rng.randf() < StatSystem.add("lucky_drop") else 1.0
+	var units := float(e["coin"]) * coin_scale * float(n) / float(count)
+	if bool(e.get("crit_hit", false)):
+		units *= 1.0 + StatSystem.raw("crit_coin_bonus")   # Golden Crit
+	var acc: Dictionary = e.get("coin_acc", {})
+	e["coin_acc"] = acc
+	var mc := _pay(units * lucky, 0, acc, last)
+	var p := CombatSim.pos_of(e)
+	var role := StringName(str(e["role"]))
+	for i in mini(n, 8):   # bodies of the fallen front members (a few per step are enough to read)
+		var at := p if count <= 1 else p + CombatSim.member_offset(count - shown + i, count)
+		EventBus.enemy_fell.emit(at, role, false)
+	e["shown"] = shown - n
+	run.kills += n
+	Profile.stats["kills"] = int(Profile.stats["kills"]) + n
+	EventBus.enemy_killed.emit(role, mc, false)
+
+
+## Pays front-equivalent coin units of the current floor (or of floor `of_floor`, for a chest opened later); returns
+## the MonCoin paid.
+## acc (a pack's purse): shares are collected there and only whole coins are paid until `last`, when the rest is
+## paid with the integer rule (so small shares are not each rounded up to 1).
+func _pay(units: float, of_floor := 0, acc: Dictionary = {}, last := true) -> float:
 	var P := GameData.P
-	var F := run.floor_num
+	var F := of_floor if of_floor > 0 else run.floor_num
 	var mc := Formulas.moncoin(F) * units * StatSystem.mult("moncoin_pct") \
 		* pow(float(P["rebirth_moncoin_mult"]), Profile.rebirths)
 	var nc := Formulas.nodecoin(F, Profile.has_rb("rb_node_overflow")) * units * StatSystem.mult("nodecoin_pct") \
 		* pow(float(P["rebirth_nodecoin_mult"]), Profile.rebirths)
-	mc = CombatSim.whole(mc)   # whole coins (weighted rounding, GDD 3.9)
-	nc = CombatSim.whole(nc)
+	if acc.is_empty() and last:
+		mc = CombatSim.whole(mc)   # whole coins (weighted rounding, GDD 3.9)
+		nc = CombatSim.whole(nc)
+	else:
+		mc += float(acc.get("mc", 0.0))
+		nc += float(acc.get("nc", 0.0))
+		var pay_mc := CombatSim.whole(mc) if last else floorf(mc)
+		var pay_nc := CombatSim.whole(nc) if last else floorf(nc)
+		acc["mc"] = 0.0 if last else mc - pay_mc
+		acc["nc"] = 0.0 if last else nc - pay_nc
+		mc = pay_mc
+		nc = pay_nc
 	run.moncoin += mc
 	if FusionTable.unlocked():   # Fusion Reserve: this share of income is kept for Fusion fees (GDD 5.4)
 		run.fusion_bank += mc * float(Profile.automation["fusion_reserve"])
@@ -549,7 +744,7 @@ func _hero_tick(dt: float, incoming: float) -> void:
 ## Wave or boss rage multiplier for the current segment (GDD 3.4).
 func rage_mult() -> float:
 	var P := GameData.P
-	if state == State.BLITZ:
+	if state == State.OVERRUN or state == State.PREP:
 		return 1.0
 	var pre := "boss" if state == State.BOSS else "wave"
 	var start := float(P[pre + "_rage_start_s"])
@@ -561,6 +756,165 @@ func rage_mult() -> float:
 ## Hero damage reduction from armor (capped); also shown on the HUD.
 func damage_reduction() -> float:
 	return minf(float(GameData.P["armor_cap_endless" if _endless() else "armor_cap"]), StatSystem.raw("armor_pts"))
+
+
+## Share of a normal hit the hero does not take: armor (capped) and, on top of it, the Guard skill while it is up.
+func taken_reduction() -> float:
+	return 1.0 - (1.0 - damage_reduction()) * (1.0 - skills.guard_dr())
+
+
+## The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its waves (not in the
+## Blitz scene, the Revive intro, a pause or the card screen).
+func skill_usable(id: String) -> bool:
+	if run == null or paused or card_open or intro_left > 0.0 or not skills.ready(id):
+		return false
+	return state == State.WAVE or state == State.WAVE_GAP or state == State.BOSS or state == State.FLOOR_TRANSITION \
+		or state == State.OVERRUN
+
+
+## Uses a hero skill by hand (GDD 3.10). Nova hits every enemy on the field for skill_nova_seconds of the expected
+## Mouse DPS; Rally raises Majimon damage for a while; Guard heals and cuts incoming damage for a while.
+func use_skill(id: String) -> bool:
+	if not skill_usable(id):
+		return false
+	var P := GameData.P
+	skills.start(id)
+	match id:
+		"nova":
+			var secs := float(P["skill_nova_seconds"])
+			var dps := float(Army.expected(run, run.floor_num, false, true)["mouse_st"])
+			var dps_boss := float(Army.expected(run, run.floor_num, true, true)["mouse_st"])
+			for e in combat.active():
+				combat.hit(e, (dps_boss if bool(e["boss"]) else dps) * secs, true, false, false, "nova")
+		"guard":
+			_heal(float(P["skill_guard_heal"]) * run.max_hp)
+			EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
+	Profile.bump("skills_used")
+	EventBus.hero_skill_used.emit(StringName(id), float(skills.left.get(id, 0.0)))
+	return true
+
+
+## Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for
+## boss_charge_s and shows a weak point. A manual click on it breaks the charge (click). Left alone it deals a share
+## of the hero's Max HP (armor does not help, Guard does) and the next charge is boss_charge_growth times stronger.
+## Returns the damage landing this step.
+func _charge_tick(dt: float) -> float:
+	var ai := combat.boss_ai
+	if state != State.BOSS or ai == null:
+		charge_left = 0.0
+		return 0.0
+	var P := GameData.P
+	var boss := ai.boss
+	if float(boss.get("stagger_t", 0.0)) > 0.0:
+		boss["stagger_t"] = maxf(0.0, float(boss["stagger_t"]) - dt)
+		return 0.0
+	if charge_left <= 0.0:
+		if state_t < charge_next or float(boss["hp"]) <= 0.0:
+			return 0.0
+		charge_left = float(P["boss_charge_s"])
+		var side := -1.0 if RNG.combat_rng.randf() < 0.5 else 1.0
+		weak_at = CombatSim.pos_of(boss) + Vector2(0.45, 0.85 * side) * CombatSim.hit_radius(boss)   # away from the hero
+		EventBus.boss_charge.emit(&"start", weak_at, charge_left)
+		return 0.0
+	charge_left -= dt
+	if charge_left > 0.0:
+		return 0.0
+	charge_left = 0.0
+	charge_next = state_t + float(P["boss_charge_every_s"])
+	var dmg := CombatSim.whole(float(P["boss_charge_hp_pct"]) * pow(float(P["boss_charge_growth"]), charge_n) * run.max_hp
+		* (1.0 - skills.guard_dr()))
+	charge_n += 1
+	EventBus.boss_charge.emit(&"hit", weak_at, dmg)
+	return dmg
+
+
+## The player clicked the weak point in time: the charge is broken and the Boss is staggered (it does not attack and
+## takes boss_stagger_bonus more damage for boss_stagger_s).
+func _break_charge() -> void:
+	var P := GameData.P
+	charge_left = 0.0
+	charge_next = state_t + float(P["boss_charge_every_s"])
+	if combat.boss_ai != null:
+		combat.boss_ai.boss["stagger_t"] = float(P["boss_stagger_s"])
+	Profile.bump("charges_broken")
+	EventBus.boss_charge.emit(&"broken", weak_at, float(P["boss_stagger_s"]))
+
+
+## Developer: drops a chest now, or opens the first waiting one (screenshots of the chest animations).
+func dev_chest(open := false) -> void:
+	if run == null:
+		return
+	if open:
+		if not chests.is_empty():
+			_open_chest(0)
+		return
+	_drop_chest(true)
+
+
+## Chest (GDD 3.10): a fought floor may drop one when its last wave falls; it waits chest_life_s for a manual click.
+func _drop_chest(force := false) -> void:
+	var P := GameData.P
+	if not force and (overrun or RNG.combat_rng.randf() >= float(P["chest_chance"])):
+		return
+	var pos := CombatSim.HERO_POS + Vector2(RNG.combat_rng.randf_range(130.0, 250.0),
+		RNG.combat_rng.randf_range(-1.6, 1.6) * CombatSim.LANE_SPREAD)
+	var units := Formulas.floor_coin_units(int(StatSystem.add("wave_density")), run.floor_num) * float(P["chest_floor_share"])
+	chests.append({"pos": pos, "left": float(P["chest_life_s"]), "floor": run.floor_num, "units": units})
+	EventBus.chest_dropped.emit(pos, float(P["chest_life_s"]))
+
+
+## Merchant (GDD 5.4.1): at the end of a fought floor F5, F15, ... three wares are offered; one may be bought. The
+## offer waits (the HUD button opens it) until it is used or the next Merchant replaces it. Prices are fixed now, from
+## this floor's whole MonCoin income with the player's current multipliers.
+func _merchant_visit() -> void:
+	if overrun or not Formulas.shop_floor(run.floor_num):
+		return
+	_open_offer()
+
+
+## Rolls the Merchant's offer for the current floor and announces it.
+func _open_offer() -> void:
+	var ids: Array[String] = []
+	for w: Dictionary in GameData.wares:
+		ids.append(str(w["id"]))
+	var pick: Array[String] = []
+	for i in mini(int(GameData.P["shop_choices"]), ids.size()):
+		var j := RNG.card_rng.randi_range(0, ids.size() - 1)
+		pick.append(ids[j])
+		ids.remove_at(j)
+	var F := run.floor_num
+	var unit := Formulas.moncoin(F) * Formulas.floor_coin_units(int(StatSystem.add("wave_density")), F) \
+		* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths)
+	run.shop = {"floor": F, "wares": pick, "unit": unit}
+	EventBus.shop_offered.emit(pick)
+
+
+## Developer: the Merchant comes now, with enough MonCoin for one ware (screenshots).
+func dev_shop() -> void:
+	if run == null:
+		return
+	_open_offer()
+	run.moncoin += Spending.ware_price(run, str(run.shop["wares"][0])) * 1.2
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+
+
+## Chests fade when their time is up.
+func _chest_tick(dt: float) -> void:
+	for i in range(chests.size() - 1, -1, -1):
+		chests[i]["left"] = float(chests[i]["left"]) - dt
+		if float(chests[i]["left"]) <= 0.0:
+			chests.remove_at(i)
+
+
+## Opens chest i: pays its share of the coins of the floor it dropped on.
+func _open_chest(i: int) -> void:
+	var c: Dictionary = chests[i]
+	chests.remove_at(i)
+	var nc := run.nc_earned
+	var mc := _pay(float(c["units"]), int(c["floor"]))
+	Profile.bump("chests_opened")
+	EventBus.chest_opened.emit(c["pos"], mc, run.nc_earned - nc)
+	Spending.auto_spend(run)
 
 
 ## The current floor is an Endless floor (above F200): the caps stretch (GDD 8.1).
@@ -579,14 +933,11 @@ func _wave_gap() -> float:
 	return gap
 
 
-## Floor transition time by zone (Blitz / Cruise / normal).
+## Floor transition time by zone (Cruise / normal); an Overrun floor has none.
 func _transition_time() -> float:
 	var P := GameData.P
-	match zone:
-		Zone.BLITZ:
-			return float(P["blitz_floor_transition_s"])
-		Zone.CRUISE:
-			return float(P["cruise_floor_transition_s"])
+	if zone == Zone.CRUISE:
+		return float(P["cruise_floor_transition_s"])
 	return float(P["floor_transition_s"])
 
 
@@ -604,75 +955,60 @@ func _begin_floor() -> void:
 	_refresh_stats()
 	var density := int(StatSystem.add("wave_density"))
 	coin_scale = 1.0
-	blitz_rest = []
+	overrun = false
 	waves_this_floor = int(P["waves_per_floor"])
-	if F <= Formulas.blitz_last_floor(B, int(StatSystem.add("blitz_level")), Profile.has_rb("rb_swift_return")):
-		zone = Zone.BLITZ
-		run.blitz_floors += 1
-		_start_blitz()
-		return
 	if F <= B:
 		zone = Zone.CRUISE
 		waves_this_floor = Formulas.trail_waves(StatSystem.add("trail_thin"))
 		coin_scale = Formulas.trail_coin_scale(density, F, waves_this_floor)
 	else:
 		zone = Zone.NEW_GROUND
+	if _try_overrun():
+		return
 	_start_wave(0)
 
 
-## Blitz: the floor's waves come together, fast and harmless; overrun if the army melts it at once.
-func _start_blitz() -> void:
+## Pays one Blitz floor at Revive (GDD 2.4): the floor's coins (Lucky Drop as its average), a Boss Pass on a boss
+## floor (coins, Ascension charge; MutateCoin is first-kill only) and the card right. Nothing is fought; returns MonCoin.
+func _blitz_floor(F: int) -> float:
+	run.floor_num = F
+	var units := Formulas.floor_coin_units(int(StatSystem.add("wave_density")), F)
+	if Formulas.is_boss_floor(F):
+		units += Formulas.boss_coin_mult(F)
+		run.asc_charges += Formulas.asc_charge(F, run.record_at_start)
+		run.bosses_passed += 1
+	var mc := _pay(units * (1.0 + StatSystem.add("lucky_drop")))
+	run.blitz_floors += 1
+	EventBus.floor_cleared.emit(F)
+	_card_right(F, false)
+	return mc
+
+
+## Overrun (GDD 2.4): when the army's total DPS melts the floor's whole HP within overrun_s, its waves come together,
+## harmless, and fall after overrun_floor_s. The floor pays in full, costs no Stamina and has no transition; a boss
+## that was never killed is still fought.
+func _try_overrun() -> bool:
 	var P := GameData.P
+	var density := int(StatSystem.add("wave_density"))
+	if no_overrun:
+		return false
+	if army_dps() * float(P["overrun_s"]) < CombatSim.floor_hp(run.floor_num, waves_this_floor, density, Profile.asc):
+		return false
 	combat.clear()
-	var spd := StatSystem.mult("enemy_speed_pct") * float(P["blitz_enemy_speed_mult"]) \
-		* (float(P["swift_return_speed_mult"]) if Profile.has_rb("rb_swift_return") else 1.0)
 	for w in waves_this_floor:
-		combat.add_wave(run.floor_num, w, int(StatSystem.add("wave_density")), spd, w * float(P["blitz_wave_stagger_s"]), true,
-			Profile.asc)
-	blitz_overrun = army_dps() * float(P["blitz_overrun_s"]) >= combat.total_hp()
-	wave = 0
-	_enter(State.BLITZ)
+		combat.add_wave(run.floor_num, w, density, StatSystem.mult("enemy_speed_pct"), 0.0, true, Profile.asc)
+	overrun = true
+	run.overrun_floors += 1
+	wave = waves_this_floor - 1
+	_enter(State.OVERRUN)
+	EventBus.floor_overrun.emit(run.floor_num)
+	return true
 
 
-## Expected total damage per second of Mouse and army (sim.army_total_dps), used for Blitz overrun.
+## Expected total damage per second of Mouse and army (sim.army_total_dps), used for Overrun.
 func army_dps() -> float:
 	var pw := Army.expected(run, run.floor_num, false, force_auto_strike)
 	return float(pw["mouse_st"]) + float(pw["maj_st"]) + float(pw["mouse_aoe_sum"]) + float(pw["maj_aoe_sum"])
-
-
-## Blitz guard fired: group the leftovers by wave and fight them as normal waves.
-func _blitz_guard() -> void:
-	var groups := {}
-	for e in combat.enemies:
-		var w := int(e["wave"])
-		if not groups.has(w):
-			groups[w] = []
-		(groups[w] as Array).append(e)
-	var keys := groups.keys()
-	keys.sort()
-	blitz_rest = []
-	for k: int in keys:
-		blitz_rest.append(groups[k])
-	EventBus.blitz_ended.emit(run.floor_num)
-	_next_rest_group()
-
-
-## Sends the next leftover Blitz group as a normal, harmful wave.
-func _next_rest_group() -> void:
-	var P := GameData.P
-	var g: Array = blitz_rest.pop_front()
-	combat.clear()
-	for j in g.size():
-		var e: Dictionary = g[j]
-		var r: Dictionary = GameData.roles[str(e["role"])]
-		e["dist"] = float(P["spawn_distance_px"])
-		e["spawn"] = j * float(P["slot_stagger_s"])
-		e["speed"] = float(r["speed"]) * StatSystem.mult("enemy_speed_pct")
-		e["harmless"] = false
-		e["atk"] = RNG.combat_rng.randf() * float(r["interval"])
-		combat.enemies.append(e)
-	wave = int(g[0]["wave"])
-	_enter(State.WAVE)
 
 
 ## Spawns wave w of the current floor.
@@ -687,10 +1023,12 @@ func _start_wave(w: int) -> void:
 ## Called when every enemy of the current segment is dead.
 func _on_segment_cleared() -> void:
 	EventBus.wave_cleared.emit(run.floor_num, wave)
-	var more := not blitz_rest.is_empty() if zone == Zone.BLITZ else wave + 1 < waves_this_floor
-	if state == State.WAVE and more:
+	if state == State.WAVE and wave + 1 < waves_this_floor:
 		_enter(State.WAVE_GAP)
 		return
+	if state == State.WAVE:
+		_drop_chest()
+		_merchant_visit()
 	if Formulas.is_boss_floor(run.floor_num):
 		if Profile.boss_killed_cycle.has(run.floor_num):
 			_boss_pass()
@@ -734,6 +1072,7 @@ func _on_boss_killed() -> void:
 	var first := not Profile.boss_killed_cycle.has(F)
 	if first:
 		Profile.boss_killed_cycle.append(F)
+		run.new_boss = true   # a new Region Boss clears Resolve when the run ends
 		var mc := Formulas.boss_mutatecoin(Profile.mutate_tier())
 		Profile.add_mutatecoin(mc)
 		run.mc_earned += mc
@@ -772,20 +1111,33 @@ func _on_boss_killed() -> void:
 	_floor_done()
 
 
-## Floor finished: card right every card_every_floors floors, then the floor transition.
+## Floor finished: card right every card_every_floors floors, then the floor transition (an Overrun floor has none:
+## the next floor begins at once).
 func _floor_done() -> void:
 	EventBus.floor_cleared.emit(run.floor_num)
-	if run.floor_num % int(GameData.P["card_every_floors"]) == 0 and run.floor_num > run.last_card_floor:
-		run.card_floors.append(run.floor_num)
-		run.last_card_floor = run.floor_num   # a floor replayed after a quit grants no second right
-		EventBus.card_earned.emit(run.pending_cards())
-		auto_pick_cards()
-		SaveManager.request_save()
+	_card_right(run.floor_num, true)
 	if run.floor_num >= Formulas.max_floor(Profile.rebirths, Profile.crown):
 		_end(&"cap")
 		return
 	combat.clear()
+	if overrun:
+		run.floor_num += 1
+		_begin_floor()
+		return
 	_enter(State.FLOOR_TRANSITION)
+
+
+## Card Milestone (GDD 9.1): floor F banks a card right every card_every_floors floors; a floor replayed after a quit
+## grants no second right. pick_now = Auto-Pick Cards takes it at once (the Blitz scene picks when it ends).
+func _card_right(F: int, pick_now: bool) -> void:
+	if F % int(GameData.P["card_every_floors"]) != 0 or F <= run.last_card_floor:
+		return
+	run.card_floors.append(F)
+	run.last_card_floor = F
+	EventBus.card_earned.emit(run.pending_cards())
+	if pick_now:
+		auto_pick_cards()
+	SaveManager.request_save()
 
 
 ## Ends the run and updates the profile. The very first run always leaves at least the Root price (GDD 6.2).
@@ -801,6 +1153,7 @@ func _end(reason: StringName) -> void:
 			run.nc_earned += root_cost - Profile.nodecoin
 			Profile.add_nodecoin(root_cost - Profile.nodecoin)
 	Profile.runs += 1
+	Profile.resolve = Formulas.resolve_after_run(Profile.resolve, run.new_boss, reason == &"death" or reason == &"exhausted")
 	Profile.best_floor = maxi(Profile.best_floor, run.floor_num)
 	if Profile.crown and reason != &"crown":   # Endless progress (GDD 8.2)
 		Profile.asc += run.asc_charges
@@ -885,6 +1238,10 @@ func auto_pick_cards() -> void:
 func _enter(s: State) -> void:
 	state = s
 	state_t = 0.0
+	if s == State.BOSS:   # a new fight: the first charge comes after boss_charge_first_s
+		charge_next = float(GameData.P["boss_charge_first_s"])
+		charge_left = 0.0
+		charge_n = 0
 	EventBus.run_state_changed.emit(s)
 
 

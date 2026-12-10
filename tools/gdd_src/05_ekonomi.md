@@ -64,9 +64,29 @@ Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **ayn
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
 
+**Otomatik alım yalnızca geçilmiş katlarda çalışır (karar §18, 9 Aralık 2026 (7), Denge v4 adım 4):** Revive durağında (Blitz katlarının toplu coin'i) ve Cruise katlarında (F ≤ Rekor Boss) Auto-Upgrade, Auto-Recruit, Auto-Evolve ve Auto-Fusion her zamanki gibi harcar. **New Ground'da (F > Rekor Boss) otomatik alım durur**: Auto şeridindeki anahtarlar "Resting" yazar (`ui.auto.rest`), oyuncu MonCoin'ini kendi harcar (x1 / x10 / Max düğmeleri). Auto-Pick Cards bu kuraldan etkilenmez. Amaç: oyunun en önemli anında, yeni katlarda, kararı oyuncu verir; otomasyon yalnızca bilinen yolu yeniden yürümeyi kısaltır. Simülasyon etkilenmez (sim oyuncusu zaten her alımı anında yapar).
+
 Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, dalga sonu) bir kez çalışır.
 
-**Run başı:** run F1'den 0 MonCoin ile başlar; hazırlık adımı yoktur. Ordu, kazanılan her MonCoin'le bu algoritmayla canlı kurulur (§2.4). Blitz katları hasar vermediği için Auto-Recruit'i olmayan oyuncu da güvenle başlar.
+**Run başı:** run F1'den 0 MonCoin ile başlar; hazırlık adımı yoktur. Ordu, kazanılan her MonCoin'le bu algoritmayla canlı kurulur (§2.4). Blitz katları savaşılmadığı ve coin'leri toplu geldiği için oyuncu Cruise'a dolu bir keseyle girer; kısa toparlanma esinde ordusunu kurar.
+
+### 5.4.1. MonCoin'e Anlamlı Harcama: Tüccar ve Skill Mastery
+
+**Karar (§18, 9 Aralık 2026 (7), Denge v4 adım 5):** MonCoin yalnızca "en ucuz satırı al" değildir; oyuncu arada **neye yatıracağını seçer**.
+
+**Tüccar (Merchant):**
+
+- Savaşılan (Blitz ya da Overrun olmayan) katlardan numarası `{{P:shop_floor_offset}}` ile bitenlerin (F5, F15, F25, …) son dalgasından sonra gelir. Kart hakları 10'lu katlarda geldiği için oyuncu **her 5 katta bir** seçim yapar.
+- {{P:shop_choices}} mal sunar; **yalnızca biri** alınır. Teklif, alınana ya da bir sonraki Tüccar gelene kadar bekler (HUD'daki Merchant düğmesi; ekran oyunu durdurur). Oyuncu parası yetene kadar biriktirebilir.
+- Fiyat = `ware_price` = mal çarpanı × {{P:shop_price_floors}} × teklifin geldiği katın toplam MonCoin geliri (oyuncunun o anki çarpanlarıyla) × {{P:shop_price_growth}}^(o maldan bu run'da alınan). Fiyat teklif anında sabitlenir: ilerledikçe gelir büyür, mal ucuzlar; erken almak pahalıdır.
+- Mallar run boyu sürer; aynı mal üst üste alınırsa bonusları **toplanır** (tek kaynak `shop`).
+- Otomasyon Tüccar'dan alım yapmaz.
+
+{{T:wares}}
+
+**Skill Mastery (`sk:<sınıf>`):** MajiMon sekmesinde, sahnedeki her sınıf için üçüncü satır. Seviye başına o sınıfın **skill hasarı** +%{{X:skill_mastery_pct}} (Evolved formu ve içinde olduğu Fusion'lar dahil; Fusion iki sınıfın ortalamasını alır). Fiyatı diğer satırlardan çok daha dik büyür (seviye başına ×{{X:skill_mastery_growth}}) ve seviye tavanı yoktur: geç oyunda biriken MonCoin'in pahalı, sınıfa özel hedefidir.
+
+**Simülasyon:** sim oyuncusu Tüccar teklifi açıkken gelirinin %{{X:sim_shop_save_pct}}'unu mal için biriktirir ve sıradaki tercihini (`sim_rank`) parası yetince alır; Skill Mastery "en ucuz aday" kuralına girer.
 
 ### 5.5. Matematiksel Omurga (neden bu sayılar)
 

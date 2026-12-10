@@ -6,10 +6,26 @@ ui.menu.settings,Settings
 ui.menu.profile,Profile
 ui.menu.hero_name,Hero Name
 ui.menu.quit,Quit
-ui.menu.nodes,Node Tree
 ui.menu.main_menu,Main Menu
 ui.menu.menu,Menu
-ui.menu.back,Back
+ui.menu.back_to,Back to {screen}
+ui.screen.realm,Realm
+ui.screen.node_tree_screen,Node Tree
+ui.screen.summary,Summary
+ui.screen.rebirth_screen,Rebirth
+ui.screen.ascension_screen,Ascension
+ui.screen.main_menu,Main Menu
+ui.menu.continue_nodes,Your Node Tree is waiting
+ui.ach.title,Achievements
+ui.ach.count,{done} / {total} unlocked
+ui.ach.steam,Steam
+ui.ach.hidden_name,???
+ui.ach.hidden_desc,Keep playing to reveal this one.
+ui.ach.progress,{have} / {need}
+ui.ach.done,Unlocked
+ui.ach.filter_all,All
+ui.ach.filter_done,Unlocked
+ui.ach.filter_todo,Locked
 ui.menu.saved_note,Your progress is saved automatically.
 ui.menu.tip,Menu ({key})
 ui.menu.best_floor,Best Floor
@@ -42,13 +58,34 @@ ui.hud.stamina_refill,Stamina restored!
 ui.hud.armor,Armor {value}%
 ui.hud.wave_rage,WAVE RAGE
 ui.hud.boss_rage,BOSS RAGE
+ui.hud.boss_charge,CHARGING: click the weak point!
+ui.hud.boss_broken,Charge broken! The Boss is staggered
+ui.hud.boss_charge_hit,The charged attack hit!
+ui.hud.chest,Chest: +{moncoin} MonCoin · +{nodecoin} NodeCoin
+ui.skill.nova.name,Nova
+ui.skill.nova.desc,Hits every enemy on the field for {seconds} seconds of your Mouse damage.
+ui.skill.rally.name,Rally
+ui.skill.rally.desc,Your Majimon deal +{pct}% damage for {seconds} seconds.
+ui.skill.guard.name,Guard
+ui.skill.guard.desc,Heal {heal}% of Max HP and take {pct}% less damage for {seconds} seconds. Softens a Boss's charged attack.
+ui.skill.tip,"{name} ({key}) · {cd}s cooldown
+{desc}"
+ui.skill.locked,Unlocks when you beat the Floor {floor} Boss
+ui.skill.locked_root,Unlocks with MajiMon Awakening
 ui.hud.boss_phase,Phase 2! The Boss attacks faster.
 ui.hud.continuous_wave,Continuous Wave
 ui.hud.retreat,Retreat
 ui.hud.retreat_confirm,Click again to Retreat
 ui.hud.retreat_tip,Retreat: ends the run safely (click twice)
 ui.hud.paused,Paused
-ui.pause.resume,Resume
+ui.dps.tip,Damage meter: who deals the damage in this run
+ui.dps.title,Damage
+ui.dps.col_rate,DPS
+ui.dps.col_share,Run
+ui.dps.mouse,Mouse
+ui.dps.cards,Card effects
+ui.dps.execute,Execute
+ui.dps.empty,No damage yet
 ui.pause.retreat_note,ends the run
 ui.pause.quit_note,A run you leave resumes from the start of this floor.
 ui.tab.upgrade,Upgrade
@@ -66,6 +103,7 @@ ui.buy.detail_dmg,Lv {level} · dmg ×{mult}
 ui.buy.detail_hp,Lv {level} · HP ×{mult}
 ui.buy.overcap,Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes raise the cap.
 ui.buy.detail_cap,{detail} · cap {cap}
+ui.buy.detail_overcap,{detail} · over cap
 ui.majimon.owned,Owned: {count}
 ui.majimon.evolve,Evolve
 ui.majimon.evolve_ready,Evolve ready!
@@ -82,6 +120,8 @@ ui.majimon.target_tip,Focus: the whole volley hits one enemy. Spread: the bolts 
 ui.upgrade.power,Majimon Power
 ui.upgrade.passives,Passives
 ui.buy.detail_passive,Lv {level} · power ×{mult}
+ui.buy.detail_skill,Lv {level} · skill ×{mult}
+ui.upgrade.skills,Skill Mastery
 ui.fusion.inventory,Inventory
 ui.fusion.table,Fusion Table
 ui.fusion.collection,Collection
@@ -121,12 +161,21 @@ ui.card.later_hint,Later keeps your cards waiting in Select Card.
 ui.card.empty,No card can be offered right now.
 ui.auto.buy,Auto-buy
 ui.auto.pick,Auto-pick
+ui.auto.auto,Auto
+ui.auto.strike,Strike
+ui.auto.strike_tip,"Strikes under the cursor by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off."
+ui.hud.auto_strike_on,Auto-Strike on
+ui.hud.auto_strike_off,Auto-Strike off
 ui.auto.upgrades,Upgrades
 ui.auto.units,Majimon
 ui.auto.cards,Cards
-ui.auto.upgrades_tip,"Buys Realm Upgrades, cheapest first."
-ui.auto.units_tip,Buys and evolves Majimon. Skips Excluded Classes.
+ui.auto.upgrades_tip,"Buys Realm Upgrades, cheapest first, on floors you have already cleared."
+ui.auto.units_tip,Buys and evolves Majimon on floors you have already cleared. Skips Excluded Classes.
+ui.auto.rest,By hand
+ui.auto.rest_tip,"This floor is new to you, so you buy by hand here. Auto-buy shops again on floors you have already cleared."
 ui.auto.cards_tip,Takes the highest-rarity card for you.
+ui.auto.wave,Wave
+ui.auto.wave_tip,"After Revive, starts the first wave by itself once auto-buy has spent."
 ui.auto.locked,Unlock: {node}
 ui.cutscene.skip,Skip
 ui.cutscene.prologue,Prologue
@@ -191,13 +240,22 @@ ui.nodes.branch.attack,Attack branch
 ui.nodes.branch.utility,Utility branch
 ui.nodes.branch.chance,Chance branch
 ui.nodes.branch.stamina,Stamina branch
-ui.climb.blitz,BLITZ
+ui.nodes.branch.pact,Pact branch
+ui.nodes.branch.echo,Echo branch
+ui.nodes.barred,Barred by {node}
+ui.nodes.needs_rebirth,Rebirth {count}
 ui.climb.cruise,CRUISE
 ui.climb.frontier,New Ground
 ui.climb.record_boss,Record Boss: Floor {floor}
 ui.climb.boss_pass,Boss Pass: Floor {floor} cleared
-ui.climb.blitz_ended,Blitz ended: the army needs to catch up
-ui.climb.blitz_progress,Floor {floor} → {to}
+ui.climb.overrun,OVERRUN
+ui.climb.blitz_reward,Floors 1–{to} skipped: +{moncoin} MonCoin · +{nodecoin} NodeCoin
+ui.climb.prep,"Spend your MonCoin, then start the wave."
+ui.hud.start_wave,Start Wave
+ui.nodes.start_floor,Start: Floor {floor}
+ui.nodes.start_floor_tip,"The floor your next run starts on. Every cleared floor below it pays its coins and cards at once, without a fight."
+ui.climb.resolve,Resolve x{count}
+ui.climb.resolve_tip,"Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it."
 ui.rebirth.title,Rebirth
 ui.rebirth.gain,Gain {rc} Rebirth Coin
 ui.rebirth.multipliers,MonCoin x{mc} · NodeCoin x{nc}
@@ -278,19 +336,54 @@ ui.key.pause,Pause
 ui.key.continuous_wave,Continuous Wave
 ui.key.revive,Revive
 ui.key.select_card,Select Card
+ui.key.skill_nova,Skill: Nova
+ui.key.skill_rally,Skill: Rally
+ui.key.skill_guard,Skill: Guard
 ui.key.settings,Menu
 ui.hint.click,Click monsters to attack!
 ui.hint.stamina,Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.
 ui.hint.stamina_region,A new region drains Stamina faster. Endurance Nodes take you deeper.
 ui.hint.awakening,Spend NodeCoin to awaken your first MajiMon.
-ui.hint.buy_majimon,Buy NajiMon. They fight at your side.
-ui.hint.upgrades,Upgrades make you stronger for this run.
-ui.hint.card_ready,A card is ready! Open Select Card whenever you like.
+ui.guide.ok,Got it
+ui.guide.skip,Skip
+ui.guide.upgrades.title,Spend your MonCoin
+ui.guide.upgrades,You have enough MonCoin for an Upgrade. Click the price button of Mouse Attack: every level makes your strikes hit harder for this run.
+ui.guide.buy_majimon.title,Your first Majimon
+ui.guide.buy_majimon,You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.
+ui.guide.card_ready.title,A card is waiting
+ui.guide.card_ready,Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.
+ui.guide.skill.title,Hero skill ready
+ui.guide.skill,"Skills never fire by themselves. Click the button or press {key} when the moment is right, then wait for it to recharge."
+ui.guide.evolve.title,Ready to Evolve
+ui.guide.evolve,You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.
+ui.guide.fusion.title,Fusion is possible
+ui.guide.fusion,NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe.
+ui.guide.chest.title,A chest dropped!
+ui.guide.chest,Click the chest before it fades. It holds extra MonCoin and NodeCoin of this floor. Nothing opens it for you.
+ui.guide.charge.title,The Boss is charging!
+ui.guide.charge,"Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard."
+ui.guide.shop.title,The Merchant is here
+ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
+ui.guide.auto_strike.title,Auto-Strike
+ui.guide.auto_strike,"Keep the cursor over the monsters and it strikes by itself. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
+ui.guide.start_wave.title,Ready when you are
+ui.guide.start_wave,"Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Wave to begin."
+ui.guide.auto_rest.title,New floors are yours
+ui.guide.auto_rest,"Auto-buy only shops on floors you have already cleared. This floor is new, so it shows By hand: spend your MonCoin yourself until the next run."
+ui.settings.guides,Guides
+ui.settings.guides_tip,Pause the game and show how a new feature works the first time you can use it.
 ui.hint.mutatecoin,Region Bosses drop MutateCoin. Use it on special Nodes.
 ui.hint.boss_pass,Bosses you have beaten step aside. Their rewards are still yours.
-ui.hint.blitz,Blitz! Cleared floors rush in all at once.
-ui.hint.evolve,Your Majimon is ready to Evolve!
-ui.hint.fusion,Combine NovajiMon with two Evolved Majimon.
+ui.hint.blitz,"The floors below your start floor are already cleared: their coins and cards are yours. Spend them, then press Start Wave."
+ui.hint.overrun,Overrun! Floors your army melts at once are crossed in a flash.
+ui.shop.button,Merchant
+ui.shop.title,Merchant
+ui.shop.subtitle,Buy one ware. It lasts for this run.
+ui.shop.buy,Buy · {cost}
+ui.shop.owned,Owned x{count}
+ui.shop.leave,Later
+ui.shop.bought,Bought: {ware}
+ui.hint.resolve,Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.
 ui.common.confirm,Confirm
 ui.common.cancel,Cancel
 ui.common.back,Back
@@ -404,7 +497,7 @@ node.recruit_3.desc,Majimon unit price -5% per level.
 node.sharp_click_1.name,Sharp Click I
 node.sharp_click_1.desc,Mouse Attack damage +1 per level.
 node.auto_strike.name,Auto-Strike
-node.auto_strike.desc,Automatically strikes under the cursor; no clicking needed.
+node.auto_strike.desc,"Strikes under the cursor by itself: 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more."
 node.swift_strike_1.name,Swift Strike I
 node.swift_strike_1.desc,Mouse and all Majimon Attack Speed +10% per level.
 node.unlock_fire.name,Unlock: FajiMon
@@ -443,8 +536,12 @@ node.wave_density_1.name,Wave Density I
 node.wave_density_1.desc,Enemy slots per wave +1 per level.
 node.blast_radius_1.name,Blast Radius I
 node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +15% per level.
+node.head_start.name,Head Start
+node.head_start.desc,"Every run starts with one floor's MonCoin income of its start floor per level. After Revive, build your army, then press Start Wave."
+node.auto_wave_start.name,Auto Wave Start
+node.auto_wave_start.desc,After Revive the first wave starts by itself once auto-buy has spent (switch on the Auto strip).
 node.auto_upgrade.name,Auto-Upgrade
-node.auto_upgrade.desc,Automatically buys Realm Upgrades cheapest-first while MonCoin allows (toggle).
+node.auto_upgrade.desc,"On floors you have already cleared, buys Realm Upgrades cheapest-first while MonCoin allows (toggle). On new floors you buy by hand."
 node.coin_gain_2.name,Coin Gain II
 node.coin_gain_2.desc,MonCoin gain +35% per level.
 node.unlock_earth.name,Unlock: EajiMon
@@ -456,7 +553,7 @@ node.node_harvester_1.desc,NodeCoin gain +20% per level.
 node.earth_passive.name,EajiMon Passive
 node.earth_passive.desc,Activates the EajiMon Armor passive.
 node.blitz_path_1.name,Blitz Path I
-node.blitz_path_1.desc,Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors cost no Stamina).
+node.blitz_path_1.desc,Blitz reaches 5 / 4 / 3 floors below your Record Boss (Blitz floors are crossed without a fight and cost no Stamina).
 node.continuous_wave.name,Continuous Wave
 node.continuous_wave.desc,Wave gap 1.0 s → 0.4 s (toggle in Realm).
 node.evolve_earth.name,Evolve: QuajiMon
@@ -517,18 +614,68 @@ node.card_luck_2.name,Card Luck II
 node.card_luck_2.desc,"Card rarity weights: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 per level."
 node.evolve_death.name,Evolve: ReajiMon
 node.evolve_death.desc,Unlocks DajiMon → ReajiMon evolution.
+node.fire_affinity.name,Fire Affinity
+node.fire_affinity.desc,"Fire damage +40% per level: FajiMon, its Evolved form and every Fusion with Fire. A Fusion multiplies the bonuses of both its elements."
+node.air_affinity.name,Air Affinity
+node.air_affinity.desc,"Air damage +40% per level: AajiMon, its Evolved form and every Fusion with Air. A Fusion multiplies the bonuses of both its elements."
+node.water_affinity.name,Water Affinity
+node.water_affinity.desc,"Water damage +40% per level: WajiMon, its Evolved form and every Fusion with Water. A Fusion multiplies the bonuses of both its elements."
+node.life_affinity.name,Life Affinity
+node.life_affinity.desc,"Life damage +40% per level: LiajiMon, its Evolved form and every Fusion with Life. A Fusion multiplies the bonuses of both its elements."
+node.earth_affinity.name,Earth Affinity
+node.earth_affinity.desc,"Earth damage +40% per level: EajiMon, its Evolved form and every Fusion with Earth. A Fusion multiplies the bonuses of both its elements."
+node.void_affinity.name,Void Affinity
+node.void_affinity.desc,"Void damage +40% per level: VajiMon, its Evolved form and every Fusion with Void. A Fusion multiplies the bonuses of both its elements."
+node.light_affinity.name,Light Affinity
+node.light_affinity.desc,"Light damage +40% per level: LajiMon, its Evolved form and every Fusion with Light. A Fusion multiplies the bonuses of both its elements."
+node.death_affinity.name,Death Affinity
+node.death_affinity.desc,"Death damage +40% per level: DajiMon, its Evolved form and every Fusion with Death. A Fusion multiplies the bonuses of both its elements."
 node.double_card.name,Double Card
 node.double_card.desc,20% chance to pick a 2nd card from the same offer after a boss.
+node.kinship.name,Kinship
+node.kinship.desc,Majimon damage +2% per level for every different Majimon class on the field.
+node.bond_radiant.name,Radiant Bond
+node.bond_radiant.desc,"While the FajiMon and LajiMon classes are both on the field, both deal +20% damage per level."
+node.glass_cannon.name,Glass Cannon
+node.glass_cannon.desc,"All damage +35%, Max HP -30%. Cannot be taken with Iron Hide."
+node.iron_hide.name,Iron Hide
+node.iron_hide.desc,"Max HP +50%, all damage -15%. Cannot be taken with Glass Cannon."
+node.bond_wraith.name,Wraith Bond
+node.bond_wraith.desc,"While the DajiMon and AajiMon classes are both on the field, both deal +20% damage per level."
+node.spellblade.name,Spellblade
+node.spellblade.desc,"Mouse damage +100%, Majimon damage -25%. Cannot be taken with Beastmaster."
+node.beastmaster.name,Beastmaster
+node.beastmaster.desc,"Majimon damage +30%, Mouse damage -50%. Cannot be taken with Spellblade."
+node.bond_mire.name,Mire Bond
+node.bond_mire.desc,"While the WajiMon and EajiMon classes are both on the field, both deal +20% damage per level."
+node.marathoner.name,Marathoner
+node.marathoner.desc,"Max Stamina +30%, MonCoin gain -15%. Cannot be taken with Plunderer."
+node.plunderer.name,Plunderer
+node.plunderer.desc,"MonCoin gain +30%, Max Stamina -15%. Cannot be taken with Marathoner."
+node.bond_cycle.name,Cycle Bond
+node.bond_cycle.desc,"While the VajiMon and LiajiMon classes are both on the field, both deal +20% damage per level."
+node.echo_might.name,Echo of Might
+node.echo_might.desc,All damage +8% per level. Opens with Rebirth 1.
+node.echo_vigor.name,Echo of Vigor
+node.echo_vigor.desc,Max HP +10% per level. Opens with Rebirth 2.
+node.echo_fortune.name,Echo of Fortune
+node.echo_fortune.desc,MonCoin gain +8% per level. Opens with Rebirth 3.
+node.echo_tempo.name,Echo of Tempo
+node.echo_tempo.desc,All attack speed +3% per level. Opens with Rebirth 4.
+node.echo_endurance.name,Echo of Endurance
+node.echo_endurance.desc,Max Stamina +6% per level. Opens with Rebirth 6.
+node.echo_legacy.name,Echo of Legacy
+node.echo_legacy.desc,NodeCoin gain +8% per level. Opens with Rebirth 8.
 rb.rb_elemental_fusion.name,Elemental Fusion (Root)
 rb.rb_elemental_fusion.desc,"Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick."
 rb.rb_auto_recruit.name,Auto-Recruit Majimon
-rb.rb_auto_recruit.desc,Automatically buys unlocked Majimon while MonCoin allows (follows spend priority).
+rb.rb_auto_recruit.desc,"On floors you have already cleared, buys unlocked Majimon while MonCoin allows. On new floors you buy by hand."
 rb.rb_auto_evolve.name,Auto-Evolve
-rb.rb_auto_evolve.desc,Automatically evolves Majimon that reach the required count.
+rb.rb_auto_evolve.desc,"On floors you have already cleared, evolves Majimon that reach the required count."
 rb.rb_swift_return.name,Swift Return
-rb.rb_swift_return.desc,Blitz reaches 2 floors further (at least 3 Cruise floors remain) and Blitz enemies arrive 50% faster.
+rb.rb_swift_return.desc,Blitz reaches 2 floors further (at least 2 Cruise floors remain).
 rb.rb_auto_fusion.name,Auto-Fusion Favorite
-rb.rb_auto_fusion.desc,Auto-fuses favourite recipes when stars and MonCoin are ready.
+rb.rb_auto_fusion.desc,"On floors you have already cleared, auto-fuses favourite recipes when stars and MonCoin are ready."
 rb.rb_auto_node.name,Auto-Node Architect
 rb.rb_auto_node.desc,"At run end, auto-buys the selected Node Template cheapest-first."
 rb.rb_mutate_abundance_1.name,Mutate Abundance I
@@ -976,6 +1123,19 @@ upgrade.mouse_attack.name,Mouse Attack
 upgrade.hero_vitality.name,Hero Vitality
 upgrade.class_power.name,{class} Power
 upgrade.passive.name,{class} Passive
+upgrade.skill_mastery.name,{class} Skill Mastery
+ware.whetstone.name,Whetstone
+ware.whetstone.desc,Majimon damage +10% for this run.
+ware.focus_lens.name,Focus Lens
+ware.focus_lens.desc,Mouse damage +15% for this run.
+ware.heart_tonic.name,Heart Tonic
+ware.heart_tonic.desc,Max HP +15% for this run.
+ware.trail_ration.name,Trail Ration
+ware.trail_ration.desc,Max Stamina +10% for this run.
+ware.coin_purse.name,Coin Purse
+ware.coin_purse.desc,MonCoin gain +10% for this run.
+ware.node_ledger.name,Node Ledger
+ware.node_ledger.desc,NodeCoin gain +6% for this run.
 ach.first_steps.name,First Steps
 ach.first_steps.desc,Finish your first run.
 ach.awakening.name,Awakening
@@ -1038,3 +1198,73 @@ ach.three_quarters.name,Three Quarters
 ach.three_quarters.desc,Reach Floor 750.
 ach.eternity_complete.name,Eternity Complete
 ach.eternity_complete.desc,Defeat the Floor 999 Final Boss.
+ach.first_blood.name,First Blood
+ach.first_blood.desc,Defeat 100 monsters.
+ach.slayer.name,Slayer
+ach.slayer.desc,"Defeat 10,000 monsters."
+ach.ten_runs.name,Getting Started
+ach.ten_runs.desc,Finish 10 runs.
+ach.hundred_runs.name,Never Give Up
+ach.hundred_runs.desc,Finish 100 runs.
+ach.play_1h.name,One More Run
+ach.play_1h.desc,Play for 1 hour.
+ach.play_10h.name,Devoted
+ach.play_10h.desc,Play for 10 hours.
+ach.second_region.name,Second Region
+ach.second_region.desc,Defeat the Floor 20 Boss.
+ach.deep_delver.name,Deep Delver
+ach.deep_delver.desc,Defeat the Floor 30 Boss.
+ach.seven_down.name,Seven Down
+ach.seven_down.desc,Defeat the Floor 70 Boss.
+ach.act2_veteran.name,Act 2 Veteran
+ach.act2_veteran.desc,Defeat the Floor 150 Boss.
+ach.boss_hunter.name,Boss Hunter
+ach.boss_hunter.desc,Defeat 25 different Bosses.
+ach.fast_hands.name,Fast Hands
+ach.fast_hands.desc,Defeat a Region Boss within 30 seconds.
+ach.first_pick.name,First Pick
+ach.first_pick.desc,Pick your first card.
+ach.card_shark.name,Card Shark
+ach.card_shark.desc,Pick 500 cards.
+ach.treasure.name,Treasure!
+ach.treasure.desc,Open a chest.
+ach.treasure_hunter.name,Treasure Hunter
+ach.treasure_hunter.desc,Open 25 chests.
+ach.hoarder.name,Hoarder
+ach.hoarder.desc,Open 200 chests.
+ach.breaker.name,Breaker
+ach.breaker.desc,Break a Boss's charged attack.
+ach.unbreakable.name,Unbreakable
+ach.unbreakable.desc,Break 50 charged attacks.
+ach.spellcaster.name,Spellcaster
+ach.spellcaster.desc,Use a hero skill.
+ach.archmage.name,Archmage
+ach.archmage.desc,Use hero skills 500 times.
+ach.good_customer.name,Good Customer
+ach.good_customer.desc,Buy a ware from the Merchant.
+ach.best_customer.name,Best Customer
+ach.best_customer.desc,Buy 50 wares from the Merchant.
+ach.small_squad.name,Small Squad
+ach.small_squad.desc,Unlock 3 Majimon classes.
+ach.big_family.name,Big Family
+ach.big_family.desc,Unlock 6 Majimon classes.
+ach.platoon.name,Platoon
+ach.platoon.desc,Own 25 units of a single class in one run.
+ach.evolution_expert.name,Evolution Expert
+ach.evolution_expert.desc,Evolve Majimon 25 times.
+ach.sprouting.name,Sprouting
+ach.sprouting.desc,Own 25 Node levels.
+ach.great_canopy.name,Great Canopy
+ach.great_canopy.desc,Own 250 Node levels.
+ach.quick_feet.name,Quick Feet
+ach.quick_feet.desc,Blitz through 10 floors in a single run.
+ach.third_life.name,Third Life
+ach.third_life.desc,Reach Rebirth 3.
+ach.fifth_life.name,Fifth Life
+ach.fifth_life.desc,Reach Rebirth 5.
+ach.alchemist.name,Alchemist
+ach.alchemist.desc,Discover 5 Fusions.
+ach.half_the_table.name,Half the Table
+ach.half_the_table.desc,Discover 14 Fusions.
+ach.rising.name,Rising
+ach.rising.desc,Reach Eternal Ascension 10.

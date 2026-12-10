@@ -11,6 +11,10 @@
   "kind": "pct",
   "cap": null
  },
+ "element_dmg_pct": {
+  "kind": "pct",
+  "cap": null
+ },
  "class_dmg_pct": {
   "kind": "pct",
   "cap": null
@@ -144,10 +148,18 @@
   "cap": 0.3
  },
  "auto_strike": {
-  "kind": "flag",
+  "kind": "count",
   "cap": null
  },
  "auto_upgrade": {
+  "kind": "flag",
+  "cap": null
+ },
+ "head_start": {
+  "kind": "add",
+  "cap": null
+ },
+ "auto_wave_start": {
   "kind": "flag",
   "cap": null
  },

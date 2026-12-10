@@ -23,8 +23,8 @@ def one(seed):
     out, rr = analyze.summary(prof)
     log = [dict(run=r["run"], rb=r["rb"], start=r["start"], end=r["end"], reason=r["reason"],
                 minutes=round(r["t"] / 60, 1), nodes=r["nodes"], total_h=r["total_h"], cards=r["cards"],
-                record_boss=r["record_boss"], blitz_floors=r["blitz_floors"], blitz_s=r["blitz_s"],
-                blitz_off=r["blitz_off"], bosses_passed=r["bosses_passed"], reclimb_s=r["reclimb_s"])
+                record_boss=r["record_boss"], blitz_floors=r["blitz_floors"],
+                overrun_floors=r["overrun_floors"], bosses_passed=r["bosses_passed"], reclimb_s=r["reclimb_s"])
            for r in prof.log]
     return seed, out, rr, log
 
@@ -54,6 +54,60 @@ def endless_probe(seed=1):
                 run_minutes_max=max(r["minutes"] for r in rows), idle_max_s=max(r["idle_max"] for r in rows),
                 reclimb_minutes_median=statistics.median([r["reclimb_min"] for r in rows if r["reclimb_min"] is not None] or [0]),
                 all_runs=rows)
+
+
+# F12 test profilleri: (Rebirth sayisi, Rekor Boss alt siniri). r1 = ilk Rebirth'ten hemen sonra; act2 = Act 2'de
+# Rekor Boss'u ilk kez F150'yi gecen run'in sonu, Rebirth'ten hemen once (oyuncunun Act 2 siniri; sim oyuncusu
+# haklari biriktirip R1 -> R4 -> R8 -> R10 diye atladigi icin "Rebirth 5" diye bir an yoktur); crown = F200 kesildigi an.
+DEV_PROFILE_RECORDS = {"f50": (0, 50), "f100": (0, 90), "r1": (1, 0), "act2": (1, 150), "crown": (None, 200)}
+
+
+def _dev_snapshot(prof):
+    """Sim oyuncusunun profili, Godot DevSaves'in yukleyecegi bicimde."""
+    return dict(record=max(prof.boss_killed_cycle, default=0), nodes=dict(prof.nodes), nodecoin=prof.nc,
+                mutatecoin=prof.mc, runs=prof.runs, hours=round(prof.time / 3600, 2), resolve=prof.resolve,
+                rebirths=prof.rebirths, rebirthcoin=prof.rc, rc_earned=prof.rc_earned, rb=sorted(prof.rb),
+                killed=sorted(prof.boss_killed_cycle), killed_ever=sorted(prof.boss_killed_ever), crown=prof.crown)
+
+
+def dev_profiles(seed=1):
+    """F12 test profilleri (GDD §12.5): sim oyuncusunun Rekor Boss'u F50 / F90'a ilk ulastigi, ilk Rebirth'i yaptigi,
+    Act 2'de F150'yi ilk gectigi (Rebirth'ten hemen once) ve Crown'u aldigi run'in sonundaki hali (Node'lar,
+    coin'ler, Rebirth agaci). Godot DevSaves bunu dev_profiles.json'dan yukler; boylece test profili gercek bir
+    oyuncunun o andaki gucundedir, el yapimi bir alim kuralinin degil."""
+    import random
+    rng = random.Random(seed)
+    random.seed(seed)
+    prof = sim.Profile()
+    prof.policy = "planned"
+    prof.policy_rng = random.Random(seed * 7919 + 13)
+    out = {}
+    orig = sim.do_rebirth
+
+    def before_rebirth(profile):
+        rec = max(profile.boss_killed_cycle, default=0)
+        if "act2" not in out and profile.rebirths >= 1 and rec >= DEV_PROFILE_RECORDS["act2"][1]:
+            out["act2"] = _dev_snapshot(profile)
+        return orig(profile)
+    sim.do_rebirth = before_rebirth
+    try:
+        while len(out) < len(DEV_PROFILE_RECORDS) and prof.time < 40 * 3600:
+            sim.do_run(prof, rng)
+            record = max(prof.boss_killed_cycle, default=0)
+            for kind, (R, rec) in DEV_PROFILE_RECORDS.items():
+                if kind in out or kind == "act2":
+                    continue
+                if kind == "crown":
+                    ok = prof.crown
+                elif R == 0:
+                    ok = prof.rebirths == 0 and record >= rec
+                else:
+                    ok = prof.rebirths >= R and record >= rec
+                if ok:
+                    out[kind] = _dev_snapshot(prof)
+    finally:
+        sim.do_rebirth = orig
+    return out
 
 
 CLIMB_BANDS = [(1, 50), (51, 100), (101, 150), (151, 200)]
@@ -92,8 +146,7 @@ def climb_stats(seeds):
                          reclimb_min_median=round(statistics.median([r["reclimb_s"] for r in done]) / 60, 1) if done else None,
                          reclimb_min_max=round(max(r["reclimb_s"] for r in done) / 60, 1) if done else None,
                          blitz_floors_median=statistics.median([r["blitz_floors"] for r in runs]),
-                         blitz_s_per_floor=round(sum(r["blitz_s"] for r in runs) / max(1, sum(r["blitz_floors"] for r in runs)), 2),
-                         guard_pct=round(100.0 * sum(1 for r in runs if r["blitz_off"]) / len(runs), 1),
+                         overrun_floors_median=statistics.median([r["overrun_floors"] for r in runs]),
                          passed_median=statistics.median([r["bosses_passed"] for r in runs]),
                          reached_pct=round(100.0 * len(done) / len(runs), 1)))
     return rows
@@ -102,8 +155,10 @@ def climb_stats(seeds):
 if __name__ == "__main__":
     with Pool(len(SEEDS) + 1) as p:
         fut_end = p.apply_async(endless_probe, (1,))
+        fut_dev = p.apply_async(dev_profiles, (1,))
         res = p.map(one, SEEDS)
         endless = fut_end.get()
+        devp = fut_dev.get()
         ptest = playtest_rows(p)
     seeds = {}
     for seed, out, rr, log in res:
@@ -118,7 +173,8 @@ if __name__ == "__main__":
     mile = [x for s in seeds.values() for x in s["summary"]["milestone_runs"]]
     agg["milestone_runs"] = dict(min=min(mile), max=max(mile), mean=round(statistics.mean(mile), 2))
     out = dict(version=content.VERSION, seeds=SEEDS, aggregate=agg, per_seed=seeds, endless_probe=endless,
-               climb=climb_stats(seeds), playtest=ptest, targets=content.TARGETS)
+               climb=climb_stats(seeds), playtest=ptest, targets=content.TARGETS,
+               dev_profiles=devp)
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim_results.json")
     json.dump(out, open(path, "w"), indent=1, default=str)
     print(json.dumps(agg, indent=1))

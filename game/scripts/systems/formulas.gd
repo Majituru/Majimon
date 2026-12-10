@@ -54,6 +54,13 @@ static func hero_max_hp(hp_add: float, vitality_level: int, hp_mult: float) -> f
 	return round_stat((float(_p()["hero_base_hp"]) + hp_add) * V(vitality_level) * hp_mult)
 
 
+## Horde (GDD 2.3): pack size of one wave slot. Region 1 is 1, then +horde_per_region a region, at most horde_max.
+## A pack has the damage and coin of one monster and pack_hp_mult times its HP; its members carry equal shares.
+static func horde_size(F: int) -> int:
+	var P := _p()
+	return mini(int(P["horde_max"]), 1 + (region_number(F) - 1) * int(P["horde_per_region"]))
+
+
 ## Non-cycling region number 1..20 (Endless stays at 20); drives Stamina drain and the element advantage.
 static func region_number(F: int) -> int:
 	var P := _p()
@@ -143,7 +150,40 @@ static func region_index(F: int) -> int:
 static func boss_hp(F: int, asc: int = 0) -> float:
 	var P := _p()
 	var m: float = float(P["boss_hp_mult"]) * (float(P["milestone_boss_hp_mult"]) if is_milestone_floor(F) else 1.0)
-	return round_stat(hp(F, asc) * m)
+	return round_stat(hp(F, asc) * m * boss_act2_mult(F) * horde_hp_mult(F))
+
+
+## Horde HP multiplier (Balance v5, GDD 2.3): members carry their own HP, max(1, pack size x horde_member_hp); bosses
+## grow with it too. Coins do not change (a pack splits its slot's coin among its members).
+static func horde_hp_mult(F: int) -> float:
+	return maxf(1.0, horde_size(F) * float(_p()["horde_member_hp"]))
+
+
+## HP multiplier of a wave pack: the horde multiplier x act2_wave_growth per region above F100 (bosses: boss_act2_mult).
+static func pack_hp_mult(F: int) -> float:
+	var P := _p()
+	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
+	return horde_hp_mult(F) * pow(float(P["act2_wave_growth"]), steps)
+
+
+## Elemental Ward (Balance v5, GDD 3.1): Act 2 monsters cut the damage of Majimon that are not Fusions by
+## act2_ward_per_region per region above F100 (at most act2_ward_max); Fusions and the Mouse hit in full. 1 in Act 1.
+static func act2_ward(F: int) -> float:
+	var P := _p()
+	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
+	return 1.0 - minf(float(P["act2_ward_max"]), float(P["act2_ward_per_region"]) * steps)
+
+
+## Act 2 Boss HP multiplier (GDD 7.1): boss_act2_growth per region above F100, at most boss_act2_steps_max steps.
+static func boss_act2_mult(F: int) -> float:
+	var P := _p()
+	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
+	return pow(float(P["boss_act2_growth"]), steps)
+
+
+## Enemy damage multiplier after `rebirths` Rebirths (GDD 7.1); enemy HP does not change.
+static func rebirth_enemy_dmg_mult(rebirths: int) -> float:
+	return pow(float(_p()["rebirth_enemy_dmg_mult"]), maxi(0, rebirths))
 
 
 ## Boss coin multiplier on floor F.
@@ -171,30 +211,69 @@ static func passive_mult(L: int) -> float:
 
 ## Price of the next Realm Upgrade level (L = current level). The cap is soft: with cap >= 0 every level above it
 ## multiplies the price by upgrade_overcap_growth once more (cap < 0 = no cap).
-static func upgrade_cost(base_cost: float, L: int, cap: int = -1) -> float:
+## growth > 0 is the line's own price growth (Skill Mastery); otherwise upgrade_cost_growth.
+static func upgrade_cost(base_cost: float, L: int, cap: int = -1, growth: float = 0.0) -> float:
 	var P := _p()
 	var over := 0 if cap < 0 else maxi(0, L - cap + 1)
-	return round_coin(base_cost * pow(float(P["upgrade_cost_growth"]), L) * pow(float(P["upgrade_overcap_growth"]), over))
+	var g := growth if growth > 0.0 else float(P["upgrade_cost_growth"])
+	return round_coin(base_cost * pow(g, L) * pow(float(P["upgrade_overcap_growth"]), over))
+
+
+## Skill Mastery curve (GDD 5.4.1): a class's skill damage x (1 + skill_mastery_bonus x L).
+static func skill_mastery_mult(L: int) -> float:
+	return 1.0 + float(_p()["skill_mastery_bonus"]) * L
+
+
+## The Merchant comes at the end of this floor when it is fought (F5, F15, ...; GDD 5.4.1).
+static func shop_floor(F: int) -> bool:
+	var P := _p()
+	return F % int(P["shop_every_floors"]) == int(P["shop_floor_offset"])
+
+
+## Price of a Merchant ware: unit = the whole MonCoin income of the offer's floor, price = the ware's factor,
+## count = how many of this ware the run already holds.
+static func ware_price(unit: float, price: float, count: int) -> float:
+	var P := _p()
+	return round_coin(unit * float(P["shop_price_floors"]) * price * pow(float(P["shop_price_growth"]), count))
 
 
 ## Price of n consecutive Realm Upgrade levels starting at L (sum of the rounded level prices).
-static func upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1) -> float:
+static func upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1, growth: float = 0.0) -> float:
 	var total := 0.0
 	for i in n:
-		total += upgrade_cost(base_cost, L + i, cap)
+		total += upgrade_cost(base_cost, L + i, cap, growth)
 	return total
 
 
 ## Largest n such that n levels from L are affordable (capped by max_n).
-static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1) -> int:
+static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1, growth: float = 0.0) -> int:
 	var n := 0
 	var total := 0.0
 	while n < max_n:
-		total += upgrade_cost(base_cost, L + n, cap)
+		total += upgrade_cost(base_cost, L + n, cap, growth)
 		if not can_afford(balance, total):
 			break
 		n += 1
 	return n
+
+
+## Price multiplier of a class for its k-th unit: its base price x its step per unit already bought (GDD 4.2).
+static func class_cost_mult(price: float, step: float, k: int) -> float:
+	return price * pow(step, k)
+
+
+## Auto-Strike strikes per second (GDD 3.7): step x (1 + Node level) x Attack Speed, capped at auto_strike_max_mult
+## times a normal player's click rate; 0 without the Node.
+static func auto_strike_rate(level: int, speed_all: float = 1.0) -> float:
+	if level <= 0:
+		return 0.0
+	return minf(float(GameData.P["mouse_normal_cps"]) * float(GameData.P["auto_strike_max_mult"]),
+		float(GameData.P["auto_strike_step"]) * (1 + level) * speed_all)
+
+
+## Expected Mouse strikes per second (sim and bot): the player clicks by hand until Auto-Strike is faster.
+static func mouse_rate(level: int, speed_all: float = 1.0) -> float:
+	return maxf(float(GameData.P["mouse_normal_cps"]) * float(GameData.P["manual_click_efficiency"]), auto_strike_rate(level, speed_all))
 
 
 ## Paid price of the k-th unit: round_coin(unit_cost(k) x Recruiter multiplier).
@@ -230,6 +309,21 @@ static func wave_role(w: int, i: int, F: int) -> String:
 	if F < int(GameData.role_unlock_floor[role]):
 		role = "front"
 	return role
+
+
+## Head Start (GDD 6): base MonCoin a run starts with, `floors` floors' income of its start floor F (before multipliers).
+static func head_start_moncoin(F: int, density: int, floors: float) -> float:
+	return moncoin(F) * floor_coin_units(density, F) * floors
+
+
+## Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it
+## was lost (death, exhaustion); unchanged after a Retreat, a gate, the Crown or the floor cap.
+static func resolve_after_run(resolve: int, new_boss: bool, lost: bool) -> int:
+	if new_boss:
+		return 0
+	if lost:
+		return mini(int(_p()["resolve_max"]), resolve + 1)
+	return resolve
 
 
 ## Last Blitz floor for record boss B (0 means no Blitz zone).

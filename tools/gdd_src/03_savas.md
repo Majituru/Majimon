@@ -9,6 +9,7 @@
 - Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
 - Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
 - **Mouse Attack** (manuel tıklama veya Auto-Strike) ekranın herhangi bir noktasındaki düşmanlara — arka sıra dahil — doğrudan hasar verebilir.
+- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %{{X:ward_pct}} azaltır (en çok %{{X:ward_max_pct}}; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~{{X:f200_h}} sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
 
 **Kesinleşen hedefleme kuralları:**
 
@@ -64,6 +65,7 @@
 | İnfaz (Execute) | Boss'lar infaza bağışıktır. Execute, Boss'a yalnızca kart bonuslarını (Soul Siphon vb.) tetikler. |
 | Max HP yüzdesi hasarı | Boss'ta /6 (Magma Tempest: %3 → %0.5) |
 | Boss mermileri | Projectile Volley mermileri Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i) |
+| Yüklü saldırı | Her Boss düzenli aralıkla bir saldırı yükler; oyuncu zayıf noktaya tıklayıp kesmezse Max HP'nin bir payı kadar can yakar (§3.10) |
 
 **Boss yetenek şablonları:**
 
@@ -102,11 +104,11 @@
 **Mouse Attack**
 
 - **Vuruş hasarı:** `({{P:mouse_base_damage}} + Σmouse_dmg_add) × M(L_mouse) × Π(1+mouse_dmg_pct) × Π(1+dmg_all_pct) × [Boss ise Π(1+boss_dmg_pct)]`
-- **Hız:**
-  - Taban {{P:mouse_strike_rate}} vuruş/sn × Π(1+speed_all_pct).
-  - Manuel modda her tıklama, bekleme süresi (1/hız) dolmuşsa bir vuruştur. Bekleme bitmeden yapılan tıklama en çok {{P:mouse_click_buffer_s}} sn saklanır ve bekleme bu sürede biterse **tıklanan noktaya** vurur; bitmezse yok sayılır (geç gelen "hayalet" vuruş olmaz). İmlecin yanındaki halka beklemeyi gösterir.
-  - Auto-Strike açıkken imleç altına bu hızla otomatik vurulur.
-- **Büyü:** vuruş, ana karakterin elinden çıkan bir büyüdür. Büyü hedefe {{P:mouse_bolt_s}} sn'de uçar; yolu her atışta rastgele yukarıdan ya da aşağıdan kavis çizer. Hasar büyü **varınca** işlenir. Bekleme süresi atış anında başlar.
+- **Hız (kullanıcı kararı 10 Aralık 2026 (2), §18):**
+  - **Elle:** oyuncu **tıkladığı kadar vurur**; her tıklama anında bir vuruştur, tıklamalar arasında bekleme ya da zamanlama yoktur (imlecin yanındaki bekleme halkası kaldırıldı). Tek sınır otomatik tıklayıcılara karşıdır: saniyede {{P:mouse_click_cap_cps}} vuruştan hızlı gelen tıklamalar yok sayılır. Attack Speed elle vuruşu etkilemez.
+  - **Auto-Strike (Node, 5 seviye):** imleç savaş alanındayken imlecin altına kendiliğinden vurur. Hızı `Formulas.auto_strike_rate` = {{P:auto_strike_step}} × (1 + seviye) × Π(1+speed_all_pct): 1. seviyede saniyede 1 vuruşla **yavaş başlar**, 5. seviyede "normal oyuncu" hızına ({{P:mouse_normal_cps}} tık/sn) gelir, Attack Speed ile en çok bunun {{P:auto_strike_max_mult}} katına çıkar. Elle tıklama Auto-Strike'ın **üstüne eklenir**. Savaş alanında **sağ tık** (ya da Realm Auto şeridindeki Strike anahtarı) Auto-Strike'ı açar / kapatır.
+  - **Sim varsayımı:** `Formulas.mouse_rate` = max(normal oyuncu hızı × {{P:manual_click_efficiency}} isabet, Auto-Strike hızı). Oyuncu elle tıklar; Auto-Strike onu geçince o sayılır. Taban hasar bu hıza göre ayarlandı ({{P:mouse_base_damage}}): oyun başı DPS'i önceki dengeyle aynıdır, hızlı tıklayan oyuncu daha çok vurur.
+- **Büyü:** vuruş, ana karakterin elinden çıkan bir büyüdür. Büyü hedefe {{P:mouse_bolt_s}} sn'de uçar; yolu her atışta rastgele yukarıdan ya da aşağıdan kavis çizer. Hasar büyü **varınca** işlenir.
 - **Hedef (kullanıcı kararı, §18):**
   - **Tek hedef (başlangıç):** hiç `mouse_area_pct` bonusu yokken vuruş yalnızca imlecin altındaki düşmana işler (birkaç düşman üst üsteyse merkezi imlece en yakın olan). Büyü o düşmanı izler. İmlecin altında düşman yoksa vuruş boşa gider.
   - **Alan:** ilk alan bonusuyla (Blast Radius, Wide Sweep, Void pasifi…) vuruş alana döner: {{P:mouse_base_radius_px}} px × Π(1+mouse_area_pct) yarıçapındaki **tüm** düşmanlar tam hasar alır. İmleçteki halka bu yarıçapı gösterir.
@@ -161,3 +163,32 @@
 - **Fiyatlar:** {{P:coin_round_below}} altındaki Upgrade, birim, Evolve ve Fusion fiyatları en yakın tam sayıya yuvarlanır (en az 1). Node fiyatları zaten tam sayıdır.
 - **Büyük sayılar:** 10⁶ ve üstündeki vuruşlar yuvarlanmaz; arayüz zaten kısaltılmış gösterir (§14.4).
 - **Rastgelelik:** ağırlıklı yuvarlama `RNG.combat_rng` kullanır (§14).
+
+### 3.10. Oyuncunun Elleri: Yetenekler, Yüklü Saldırı ve Sandık
+
+**Karar (§18, 9 Aralık 2026 (7), Denge v4 adım 3):** oyun kendi kendine oynamaz; savaşın her dakikasında oyuncunun elle yaptığı bir iş vardır. Hiçbiri refleks istemez: pencereler geniştir, doğru anı seçmek yeter. Bu bölümdeki hiçbir şey otomatikleşmez (Auto-Strike zayıf noktayı kesmez, sandığı açmaz, yetenek kullanmaz).
+
+**Ana karakterin yetenekleri** (HUD'da sağ altta düğmeler; tuşlar Ayarlar'dan değişir, varsayılan Q / W / E):
+
+| Yetenek | Açılış | Bekleme | Etki |
+|---|---|---|---|
+| **Nova** | F10 Boss'u (ilk kesim, kalıcı) | {{P:skill_nova_cd}} sn | Sahnedeki her düşmana, Mouse'un {{P:skill_nova_seconds}} saniyelik hasarı kadar vurur (Boss'a Boss çarpanlarıyla). |
+| **Rally** | F30 Boss'u | {{P:skill_rally_cd}} sn | {{P:skill_rally_s}} sn boyunca Majimon hasarı ×2 (`skill_rally_bonus`). |
+| **Guard** | F50 Boss'u | {{P:skill_guard_cd}} sn | Basıldığı an Max HP'nin %{{X:guard_heal_pct}}'i iyileşir; {{P:skill_guard_s}} sn boyunca alınan hasar −%{{X:guard_dr_pct}} (zırh tavanının üstüne; Boss'un yüklü saldırısını da azaltır). |
+
+- Açılış kalıcıdır (`boss_killed_ever`): Rebirth'te geri gitmez. Yetenekler savaşta, dalga arasında ve kat geçişinde kullanılır; Revive durağında kullanılmaz.
+- Nova'nın hasarı DPS metrede ayrı satırdır.
+
+**Boss'un yüklü saldırısı** (her Region Boss; "Boss'lar can yakmalı"):
+
+- Savaşın {{P:boss_charge_first_s}}. saniyesinde, sonra her {{P:boss_charge_every_s}} saniyede bir Boss bir saldırı **yükler**: {{P:boss_charge_s}} sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
+- Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap {{P:boss_weak_radius_px}} px) saldırı kesilir: Boss {{P:boss_stagger_s}} sn sersemler (saldırmaz) ve bu sürede +%{{X:stagger_pct}} hasar alır.
+- Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
+- Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass ve Blitz'te Boss savaşı yoktur.
+
+**Sandık:**
+
+- Savaşılan (Blitz ya da Overrun olmayan) her katın son dalgası bitince %{{X:chest_pct}} olasılıkla sahneye bir sandık düşer ve {{P:chest_life_s}} sn bekler (son 3 saniyede yanıp söner).
+- Elle tıklanınca katın toplam MonCoin + NodeCoin'inin %{{X:chest_share_pct}}'ini verir (`floor_coin_units × chest_floor_share`, düştüğü katın değerleriyle). Tıklanmazsa kaybolur.
+
+**Simülasyon:** sim oyuncusu yetenekleri %{{X:sim_skill_pct}} verimle kullanır, yüklü saldırıların %{{X:sim_interrupt_pct}}'ini keser, sandıkların %{{X:sim_chest_pct}}'ini toplar (`sim.with_hero_skills`, `sim.chest_bonus`; ortalama etki olarak). Elle oynamayan oyuncu bu güçten yoksun kalır: elle oynamak belirgin biçimde kârlıdır.

@@ -7,12 +7,13 @@ const VECTORS := "res://tests/test_vectors.json"
 const INT_ARG_FNS := {
 	"enemy_floor": [0, 1], "hp": [0, 1], "dmg": [0, 1], "moncoin": [0], "nodecoin": [0],
 	"is_boss_floor": [0], "is_milestone_floor": [0], "region_index": [0], "M": [0], "V": [0],
-	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "unit_cost": [0], "floor_coin_units": [0, 1],
+	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "unit_cost": [0], "class_cost_mult": [2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
 	"blitz_last_floor": [0, 1], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
 	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
-	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0],
+	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0], "horde_size": [0],
 	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
+	"boss_act2_mult": [0], "head_start_moncoin": [0, 1], "horde_hp_mult": [0], "pack_hp_mult": [0], "act2_ward": [0], "rebirth_enemy_dmg_mult": [0], "resolve_after_run": [0],
 }
 ## Seeds per combat scenario (test 7): the Godot average over all of them is compared with the sim.
 const SCENARIO_SEEDS := 8
@@ -27,6 +28,8 @@ const FORMAT_CASES := [
 
 var _fail := 0
 var _pass := 0
+var _bot_bank := 0.0   # playtest bot: MonCoin set aside for the open Merchant offer
+var _bot_seen := 0.0   # playtest bot: MonCoin after its last spending step
 
 
 ## Runs every suite, prints a summary and quits with the result code.
@@ -38,18 +41,27 @@ func _ready() -> void:
 		_err("GameData autoload missing")
 	else:
 		RunManager.stamina_free = true       # suites that are not about Stamina run without the run clock
+		RunManager.no_overrun = true         # suites fight every floor; the overrun suite turns Overrun on
+		Guide.enabled = false                # guides hold the game; only the guide suite turns them on
+		RunManager.force_wave_start = true   # runs leave the Revive stop at once; the climb suite tests the stop itself
 		var only := ""
 		for a: String in OS.get_cmdline_user_args():
 			if a.begins_with("--only="):   # developer: run the named suites only, e.g. --only=stamina,scenarios
 				only = a.trim_prefix("--only=")
-		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "blitz_guard", "army",
+		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
 				"backline", "volley", "boss", "cards", "card_fx", "save", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "vfx", "perf", "scenarios"]:
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "vfx", "meter", "field", "audio", "perf", "scenarios"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
+		if only.split(",").has("horde"):   # developer: how a fought floor looks at each stage (enemy lifetimes), never default
+			_horde_probe()
+		if only.split(",").has("dev_dump"):   # developer: what the Act 1 test profiles own, never part of the default run
+			_dev_dump()
 		if only.split(",").has("playtest"):   # developer: bot playthrough report, never part of the default run
 			_run_playtest()
 	print("TESTS: %d passed, %d failed" % [_pass, _fail])
+	Audio.stop_all(true)   # the audio server lets stopped sounds go on its next mix, before quitting
+	await get_tree().create_timer(0.15, true, false, true).timeout
 	get_tree().quit(0 if _fail == 0 else 1)
 
 
@@ -240,6 +252,88 @@ func _run_tree() -> void:
 	Profile.reset()
 
 
+## DPS meter (GDD 12.2): every point of damage is credited to its source (overkill is not), damage over time to the
+## form that applied it; the rate looks back over the last seconds of fighting.
+func _run_meter() -> void:
+	var m := DamageMeter.new()
+	m.add("fire", 30.0)
+	m.add("mouse", 10.0)
+	m.add("", 99.0)
+	m.tick(1.0)
+	m.add("fire", 10.0)
+	m.tick(1.0)
+	var rows := m.rows()
+	_check(rows.size() == 2 and str(rows[0]["src"]) == "fire" and is_equal_approx(float(rows[0]["total"]), 40.0)
+		and is_equal_approx(float(rows[0]["share"]), 0.8) and is_equal_approx(float(rows[0]["dps"]), 20.0)
+		and is_equal_approx(m.rate("mouse"), 5.0), "meter: totals, shares and rates per source, strongest first")
+	for i in DamageMeter.WINDOW_S:
+		m.tick(1.0)
+	_check(is_zero_approx(m.rate("fire")) and is_equal_approx(float(m.total["fire"]), 40.0), "meter: the rate forgets old seconds, the total stays")
+	_check(DamageMeter.dot_source("fire+") == "fire+" and DamageMeter.dot_source("fire+water~fire") == "fire+water"
+		and DamageMeter.dot_source("fire~air+") == "air+", "meter: a damage-over-time key names the form that applied it")
+	var RM: Node = RunManager
+	RM.start_run()
+	var cs: CombatSim = RM.combat
+	cs.clear()
+	var e := _dummy(cs, 120.0, 50.0)
+	var done := cs.hit(e, 80.0, true, true, false, "water")
+	_check(done >= 80.0 and is_equal_approx(float(RM.meter.total["water"]), 50.0), "meter: a hit is credited without its overkill")
+	var e2 := _dummy(cs, 120.0, 1000.0)
+	(e2["dots"] as Dictionary)["fire"] = [30.0, 1, 5.0]
+	(e2["dots"] as Dictionary)["earth+"] = [10.0, 1, 5.0]
+	cs.status_tick(1.0)
+	_check(is_equal_approx(float(RM.meter.total.get("fire", 0.0)), 30.0) and is_equal_approx(float(RM.meter.total.get("earth+", 0.0)), 10.0),
+		"meter: damage over time goes to the forms that applied it (%s)" % str(RM.meter.total))
+	RM.start_run()
+	_check(RM.meter.total.is_empty() and is_same(RM.combat.meter, RM.meter), "meter: a new run starts an empty meter")
+	var ui: Control = load("res://scenes/ui/dps_meter.gd").new()
+	_check(str(ui.get_script().call("source_name", "fire+")) == tr("class.fire.evo") and str(ui.get_script().call("source_name", "mouse")) == tr("ui.dps.mouse")
+		and str(ui.get_script().call("source_name", "fire+water")) == tr("fusion.fire+water.name"), "meter: sources carry their display names")
+	ui.free()
+
+
+## Army on the field (GDD 13.2): one body per class or Fusion, each keeps its slot when others join, nothing flies
+## from the bodies to their targets.
+func _run_field() -> void:
+	var RM: Node = RunManager
+	RM.start_run()
+	var run: RunState = RM.run
+	var wv: Node2D = load("res://scenes/realm/world_view.gd").new()
+	add_child(wv)
+	run.base["water"] = 4
+	RM.army.rebuild(run, 1)
+	wv.call("_sync_army")
+	var army: Array = wv.get("_army")
+	_check(army.size() == 1 and str(army[0]["id"]) == "water" and int(army[0]["slot"]) == 0 and int(army[0]["base"]) == 4, "field: the first class takes the first slot")
+	run.base["naji"] = 2   # an earlier class joins: the list order changes, the slots do not
+	run.evo_stars["water"] = 1
+	run.evo_units["water"] = 10
+	RM.army.rebuild(run, 1)
+	wv.call("_sync_army")
+	army = wv.get("_army")
+	var by := {}
+	for a: Dictionary in army:
+		by[str(a["id"])] = a
+	_check(army.size() == 2 and int(by["water"]["slot"]) == 0 and int(by["naji"]["slot"]) == 1, "field: a body keeps its slot when another joins")
+	_check(bool(by["water"]["evo"]) and int(by["water"]["stars"]) == 1 and int(by["water"]["base"]) == 4,
+		"field: a class shows one body for its base and Evolved forms")
+	run.base["water"] = 0
+	run.evo_stars["water"] = 0
+	RM.army.rebuild(run, 1)
+	wv.call("_sync_army")
+	run.base["fire"] = 1
+	RM.army.rebuild(run, 1)
+	wv.call("_sync_army")
+	by = {}
+	for a: Dictionary in wv.get("_army"):
+		by[str(a["id"])] = a
+	_check(int(by["naji"]["slot"]) == 1 and int(by["fire"]["slot"]) == 0, "field: a freed slot goes to the next newcomer")
+	_check(not wv.has_method("_draw_bolt") and wv.get("_shots") == null, "field: nothing flies from the Majimon to their targets")
+	remove_child(wv)
+	wv.free()
+	RM.start_run()
+
+
 ## GDD 13.1: every class has a hit and a skill effect sheet; an attack tells the view which monster it struck and the
 ## view plays the right effect (hit on the monster after the bolt, skill on the area), within the VFX setting.
 func _run_vfx() -> void:
@@ -290,8 +384,10 @@ func _run_vfx() -> void:
 	Profile.settings["vfx"] = "full"
 	wv.call("_on_hit_fx", "fire", false, mon, false, true)
 	var list: Array = wv.get("_fx")
-	_check(list.size() == 1 and str(list[0]["key"]) == "fire_hit" and float(list[0]["t"]) < 0.0 and is_same(list[0]["e"], mon),
-		"vfx: a hit effect waits for the bolt and stays on its monster")
+	_check(list.size() == 1 and str(list[0]["key"]) == "fire_hit" and is_zero_approx(float(list[0]["t"])) and is_same(list[0]["e"], mon),
+		"vfx: a hit effect plays at once and stays on its monster")
+	wv.call("_on_hit_fx", "water", false, mon, false, true)
+	_check((wv.get("_fx") as Array).size() == 1, "vfx: a monster carries one hit effect at a time")
 	mon["dist"] = 90.0
 	wv.call("_tick_fx", 0.3)
 	list = wv.get("_fx")
@@ -319,9 +415,15 @@ func _run_vfx() -> void:
 	wv.call("_on_hit_fx", "fire", false, mon, false, false)
 	wv.call("_on_hit_fx", "fire", false, mon, false, true)
 	_check((wv.get("_fx") as Array).size() == 1, "vfx: Balanced VFX leaves out the hits on secondary targets")
+	(wv.get("_fx") as Array).clear()
 	for i in 80:
-		wv.call("_on_hit_fx", "fire", false, mon, false, true)
+		wv.call("_on_hit_fx", "fire", false, _dummy(RM.combat, 120.0, 100.0), false, true)
 	_check((wv.get("_fx") as Array).size() == int(wv.get_script().get_script_constant_map()["FX_MAX"]), "vfx: the effect list is capped")
+	(wv.get("_fx") as Array).clear()
+	for el: String in ["fire", "water", "earth", "air", "light", "fire"]:
+		wv.call("_on_hit_fx", el, false, mon, true, true)
+	_check((wv.get("_fx") as Array).size() == int(wv.get_script().get_script_constant_map()["FX_SKILL_MAX"]),
+		"vfx: only a few skill effects play at once, never two of a kind")
 	Profile.settings["vfx"] = "full"
 	remove_child(wv)
 	wv.free()
@@ -335,6 +437,17 @@ func _buttons_in(n: Node) -> Array[Button]:
 			out.append(ch as Button)
 		out.append_array(_buttons_in(ch))
 	return out
+
+
+## First Label under a node whose text is exactly `text` (null when none).
+func _label_with(n: Node, text: String) -> Label:
+	var stack: Array[Node] = [n]
+	while not stack.is_empty():
+		var c: Node = stack.pop_back()
+		if c is Label and (c as Label).text == text and not c.is_queued_for_deletion():
+			return c as Label
+		stack.append_array(c.get_children())
+	return null
 
 
 ## The Button under a node that shows a text, or null.
@@ -365,44 +478,62 @@ func _run_menus() -> void:
 	var paused: Control = load("res://scenes/ui/pause_menu.gd").new()
 	add_child(paused)
 	var rows := _buttons_in(paused)
-	_check(rows.size() == 4 and _button_with(paused, tr("ui.hud.retreat")) != null and _button_with(paused, tr("ui.menu.main_menu")) != null,
-		"menus: the Pause overlay has Resume, Settings, Retreat and Main Menu")
+	_check(rows.size() == 4 and _button_with(paused, tr("ui.hud.retreat")) != null and _button_with(paused, tr("ui.menu.main_menu")) != null
+		and _button_with(paused, "Back to Realm") != null,
+		"menus: the Pause overlay has Back to Realm, Settings, Retreat and Main Menu")
 	paused.queue_free()
 	var card: Control = load("res://scenes/ui/pause_menu.gd").new()
 	card.set("in_run", false)
+	card.set("screen", "node_tree_screen")
 	add_child(card)
 	_check(_buttons_in(card).size() == 3 and _button_with(card, tr("ui.hud.retreat")) == null,
 		"menus: the menu between runs has Back, Settings and Main Menu (no Retreat)")
+	var back_b := _button_with(card, "Back to Node Tree")
+	_check(back_b != null, "menus: the Back row names the screen it returns to (Back to Node Tree)")
+	_check(PauseMenuText.back("summary") == "Back to Summary" and PauseMenuText.back("rebirth_screen") == "Back to Rebirth"
+		and PauseMenuText.back("ascension_screen") == "Back to Ascension", "menus: every screen between runs has its own Back text")
 	var got := {"closed": 0, "settings": 0, "quit": 0}
 	card.connect("closed", func() -> void: got["closed"] += 1)
 	card.connect("settings_requested", func() -> void: got["settings"] += 1)
 	card.connect("quit_requested", func() -> void: got["quit"] += 1)
-	_button_with(card, tr("ui.menu.back")).pressed.emit()
+	if back_b != null:
+		back_b.pressed.emit()
 	_button_with(card, tr("ui.menu.settings")).pressed.emit()
 	_button_with(card, tr("ui.menu.main_menu")).pressed.emit()
 	_check(got == {"closed": 1, "settings": 1, "quit": 1}, "menus: each row of the menu card answers")
 	card.queue_free()
-	# main menu: Node Tree after the first run, never while a run waits
+	# main menu: no Node Tree button; a played profile's Continue opens the Node Tree, a waiting run resumes instead
 	Profile.reset()
 	var m0: Control = load("res://scenes/ui/main_menu.gd").new()
 	add_child(m0)
-	_check(_button_with(m0, tr("ui.menu.nodes")) == null, "menus: a new profile has no Node Tree button (first run first)")
+	var heard := {"revive": 0, "nodes": 0, "ach": 0}
+	m0.connect("revive_pressed", func() -> void: heard["revive"] += 1)
+	m0.connect("achievements_pressed", func() -> void: heard["ach"] += 1)
+	_check(_button_with(m0, "Node Tree") == null and _button_with(m0, tr("ui.menu.revive")) != null,
+		"menus: a new profile has Revive and no Node Tree button")
+	_button_with(m0, tr("ui.menu.revive")).pressed.emit()
+	_button_with(m0, tr("ui.menu.achievements")).pressed.emit()
+	_check(heard["revive"] == 1 and heard["ach"] == 1, "menus: Revive starts the first run; Achievements opens its screen")
 	m0.queue_free()
 	Profile.runs = 3
 	Profile.nodes = {"awakening": 1, "unlock_fire": 1}
 	var m1: Control = load("res://scenes/ui/main_menu.gd").new()
 	add_child(m1)
-	var asked := [0]
-	m1.connect("nodes_pressed", func() -> void: asked[0] += 1)
-	var nb := _button_with(m1, tr("ui.menu.nodes"))
+	m1.connect("nodes_pressed", func() -> void: heard["nodes"] += 1)
+	m1.connect("revive_pressed", func() -> void: heard["revive"] += 1)
+	var nb := _button_with(m1, tr("ui.menu.continue"))
 	if nb != null:
 		nb.pressed.emit()
-	_check(nb != null and asked[0] == 1, "menus: the main menu opens the Node Tree once a run has been finished")
+	_check(nb != null and heard["nodes"] == 1 and heard["revive"] == 1 and _button_with(m1, "Node Tree") == null,
+		"menus: on a played profile Continue opens the Node Tree (no separate Node Tree button)")
 	m1.queue_free()
 	var m2: Control = load("res://scenes/ui/main_menu.gd").new()
 	m2.set("saved_floor", 12)
 	add_child(m2)
-	_check(_button_with(m2, tr("ui.menu.nodes")) == null, "menus: no Node Tree button while a saved run waits")
+	m2.connect("nodes_pressed", func() -> void: heard["nodes"] += 1)
+	m2.connect("revive_pressed", func() -> void: heard["revive"] += 1)
+	_button_with(m2, tr("ui.menu.continue")).pressed.emit()
+	_check(heard["nodes"] == 1 and heard["revive"] == 2, "menus: while a saved run waits Continue resumes that run")
 	m2.queue_free()
 	# Node Tree: gear button, and the view is kept between visits
 	var t1: Control = load("res://scenes/ui/node_tree_screen.gd").new()
@@ -643,12 +774,15 @@ func _run_stamina() -> void:
 	RM._boss_pass()
 	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a Boss Pass refills Stamina")
 	RM.retreat()
-	# Blitz floors cost none
+	# the Revive stop costs none
 	Profile.boss_killed_cycle = [10, 20, 30]
+	RM.force_wave_start = false
 	RM.start_run()
 	var sblitz: float = RM.run.stamina
-	_step_until(func() -> bool: return RM.run.floor_num >= 3, 60 * 60)
-	_check(RM.zone == RM.Zone.BLITZ and is_equal_approx(RM.run.stamina, sblitz), "stamina: Blitz floors cost none")
+	for i in 120:
+		RM.combat_step(RM.DT)
+	_check(RM.state == RM.State.PREP and is_equal_approx(RM.run.stamina, sblitz), "stamina: the Revive stop costs none")
+	RM.force_wave_start = true
 	RM.retreat()
 	# drain Nodes, Rebirth and Crown steps
 	Profile.nodes["steady_pace"] = 5
@@ -732,6 +866,7 @@ func _run_playtest() -> void:
 		elif a == "--runs":
 			per_run = true
 	RM.stamina_free = false
+	RM.no_overrun = false
 	RM.force_auto_strike = true
 	RM.dev_bonus = {}
 	for sd in range(1, seeds + 1):
@@ -764,6 +899,8 @@ func _run_playtest() -> void:
 			var cap_seen := 0
 			var step := 0
 			var had10 := Profile.boss_killed_cycle.has(10) or Profile.rebirths > 0
+			var skill_at := {}        # the bot's hands: when it presses each ready skill (about sim_skill_use efficiency)
+			var charge_seen := false
 			while RM.state != RM.State.END and step < 60 * 60 * 180:
 				RM.combat_step(RM.DT)
 				step += 1
@@ -774,7 +911,18 @@ func _run_playtest() -> void:
 					if offer.is_empty():
 						break
 					RM.pick_card(CardOffer.auto_pick(offer), true)
+				var hold := _playtest_shop(run)   # coin set aside for the Merchant is not spent on the lines
+				run.moncoin -= hold
 				Spending.auto_spend(run, true)
+				run.moncoin += hold
+				_bot_seen = run.moncoin
+				_playtest_hands(rng, skill_at)
+				if RM.charge_left > 0.0 and not charge_seen:   # breaks sim_interrupt of the charged attacks
+					charge_seen = true
+					if rng.randf() < float(GameData.P["sim_interrupt"]):
+						RM.click(RM.weak_at)
+				elif RM.charge_left <= 0.0:
+					charge_seen = false
 				var count := _purchase_count(run)   # the game's own automation buys inside combat_step: compare across steps
 				cap_seen = Spending.level_cap(run)
 				if count != seen:
@@ -835,6 +983,47 @@ func _run_playtest() -> void:
 	RM.force_auto_strike = false
 	RM.stamina_free = true
 	Profile.reset()
+
+
+## Simulator preference order of the Merchant's wares (content.WARES sim_rank).
+const BOT_WARES := ["whetstone", "coin_purse", "heart_tonic", "trail_ration", "node_ledger", "focus_lens"]
+
+
+## The playtest bot at the Merchant (GDD 5.4.1), the simulator's player: while an offer waits it sets sim_shop_save of
+## its income aside and buys its preferred ware when that covers the price. Returns the coin to keep unspent.
+func _playtest_shop(run: RunState) -> float:
+	if run.shop.is_empty():
+		_bot_bank = 0.0
+		return 0.0
+	_bot_bank = minf(run.moncoin, _bot_bank + float(GameData.P["sim_shop_save"]) * maxf(0.0, run.moncoin - _bot_seen))
+	for wid: String in BOT_WARES:
+		if (run.shop["wares"] as Array).has(wid):
+			if _bot_bank >= Spending.ware_price(run, wid) and Spending.buy_ware(run, wid):
+				_bot_bank = 0.0
+			break
+	return _bot_bank
+
+
+## The playtest bot's hands (GDD 3.10): presses each ready skill after a random wait (about sim_skill_use of the ideal
+## uptime) and opens sim_chest_collect of the chests.
+func _playtest_hands(rng: RandomNumberGenerator, skill_at: Dictionary) -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	var wait := 1.0 / float(P["sim_skill_use"]) - 1.0
+	for id: String in HeroSkills.IDS:
+		if not RM.skill_usable(id) or RM.combat.enemies.is_empty():
+			continue
+		if not skill_at.has(id):
+			skill_at[id] = RM.run.time + rng.randf() * 2.0 * wait * HeroSkills.cooldown(id)
+		elif RM.run.time >= float(skill_at[id]):
+			RM.use_skill(id)
+			skill_at.erase(id)
+	for c: Dictionary in RM.chests.duplicate():
+		if c.has("bot"):
+			continue
+		c["bot"] = true
+		if rng.randf() < float(P["sim_chest_collect"]):
+			RM.click(c["pos"])
 
 
 ## Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter).
@@ -998,70 +1187,809 @@ func _run_integers() -> void:
 	RM.dev_bonus = {}
 
 
-## GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-30 Blitz (harmless), F31-50 Cruise, 5 Boss Passes, 5 card rights.
+## GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-44 are crossed by the Blitz scene (no fight, lump rewards, 4 Boss
+## Passes, 4 card rights), F45-50 are Cruise; the F50 Boss Pass and its card right follow.
 func _run_climb() -> void:
 	var RM: Node = RunManager
+	var P := GameData.P
 	Profile.reset()
 	Profile.runs = 3
 	Profile.nodes = {"awakening": 1}
 	Profile.boss_killed_cycle = [10, 20, 30, 40, 50]
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
 	RM.force_auto_strike = true
+	var done := []
+	var cb := func(from: int, to: int, mc: float, nc: float) -> void: done.append([from, to, mc, nc])
+	EventBus.blitz_finished.connect(cb)
+	var nc0 := Profile.nodecoin
+	RM.force_wave_start = false
 	RM.start_run()
-	var zones := {}
-	var hurt_in_blitz := false
+	var blitz_to := Formulas.blitz_last_floor(50, 0, false)
+	_check(RM.state == RM.State.PREP and RM.zone == RM.Zone.CRUISE and RM.blitz_to == blitz_to
+		and RM.run.floor_num == blitz_to + 1 and blitz_to == 50 - int(P["blitz_cruise_floors"][0]),
+		"climb: Revive starts on F%d and waits there (Blitz F1-%d skipped)" % [blitz_to + 1, blitz_to])
+	var want_floors: Array[int] = [1, 11, 21, 31, 41, blitz_to + 1]
+	_check(RM.start_floors() == want_floors, "climb: start floors F1, each region start and F%d (got %s)" % [blitz_to + 1, RM.start_floors()])
+	var hp0: float = RM.run.hero_hp
+	var st0: float = RM.run.stamina
+	for i in 180:
+		RM.combat_step(RM.DT)
+	_check(RM.state == RM.State.PREP and RM.combat.enemies.is_empty() and RM.run.hero_hp >= hp0
+		and is_equal_approx(RM.run.stamina, st0), "climb: nothing spawns and no Stamina is spent before Start Wave")
+	var snap: Variant = RM.save_dict()
+	_check(snap is Dictionary and bool((snap as Dictionary)["snapshot"].get("prep", false)), "climb: a quit in the stop saves the stop")
+	_check(RM.run.blitz_floors == blitz_to and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
+		"climb: Blitz crossed %d floors, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
+		% [blitz_to, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
+	var want_mc := 0.0
+	var want_nc := 0.0
+	for f in range(1, blitz_to + 1):
+		var units := Formulas.floor_coin_units(0, f) + (Formulas.boss_coin_mult(f) if Formulas.is_boss_floor(f) else 0.0)
+		want_mc += Formulas.moncoin(f) * units
+		want_nc += Formulas.nodecoin(f, false) * units
+	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == blitz_to
+		and absf(float(done[0][2]) - want_mc) <= blitz_to and absf(RM.run.moncoin - want_mc) <= blitz_to,
+		"climb: Blitz pays every floor's MonCoin in a lump (%.0f, want %.0f)" % [RM.run.moncoin, want_mc])
+	_check(absf((Profile.nodecoin - nc0) - want_nc) <= blitz_to and absf(float(done[0][3]) - want_nc) <= blitz_to,
+		"climb: Blitz pays every floor's NodeCoin (%.0f, want %.0f)" % [Profile.nodecoin - nc0, want_nc])
+	var mc_stop: float = RM.run.moncoin
+	RM.resume(snap)
+	_check(RM.state == RM.State.PREP and RM.run.floor_num == blitz_to + 1 and is_equal_approx(RM.run.moncoin, mc_stop)
+		and absf((Profile.nodecoin - nc0) - want_nc) <= blitz_to, "climb: resuming the stop pays nothing twice")
+	RM.start_wave()
+	_check(RM.run.floor_num == blitz_to + 1 and RM.zone == RM.Zone.CRUISE and RM.state == RM.State.WAVE,
+		"climb: Start Wave begins F%d (Cruise)" % (blitz_to + 1))
+	var ok_zones := true
 	var last_floor := 0
 	while RM.run.floor_num <= 50 and RM.state != RM.State.END:
 		if RM.run.floor_num != last_floor:
 			last_floor = RM.run.floor_num
-			zones[last_floor] = RM.zone
-		var hp_before: float = RM.run.hero_hp
+			ok_zones = ok_zones and RM.zone == RM.Zone.CRUISE
 		RM.combat_step(RM.DT)
-		if RM.zone == RM.Zone.BLITZ and RM.run.hero_hp < hp_before - 1e-9:
-			hurt_in_blitz = true
-	var ok_zones := true
-	var blitz_to := Formulas.blitz_last_floor(50, 0, false)
-	for f in range(1, 51):
-		var want: int = RM.Zone.BLITZ if f <= blitz_to else RM.Zone.CRUISE
-		if zones.get(f, -1) != want:
-			ok_zones = false
-	_check(ok_zones and blitz_to == 50 - int(GameData.P["blitz_cruise_floors"][0]),
-		"climb: F1-%d Blitz, F%d-50 Cruise" % [blitz_to, blitz_to + 1])
-	_check(not hurt_in_blitz, "climb: Blitz enemies deal no damage")
+	_check(ok_zones, "climb: F%d-50 are Cruise" % (blitz_to + 1))
 	_check(RM.run.bosses_passed == 5, "climb: 5 Boss Passes (got %d)" % RM.run.bosses_passed)
 	_check(RM.run.pending_cards() == 5, "climb: 5 card rights waiting (got %d)" % RM.run.pending_cards())
 	_check(Profile.mutatecoin == 0, "climb: Boss Pass gives no MutateCoin")
 	RM.retreat()
+	RM.start_run(11)
+	_check(RM.run.floor_num == 11 and RM.blitz_to == 10 and RM.run.bosses_passed == 1 and RM.state == RM.State.PREP,
+		"climb: a chosen start floor F11 skips F1-10 only")
+	RM.retreat()
+	RM.start_run(1)
+	_check(RM.run.floor_num == 1 and RM.blitz_to == 0 and RM.state == RM.State.WAVE,
+		"climb: F1 with nothing to spend starts at once (no stop)")
+	RM.retreat()
+	RM.dev_bonus["head_start"] = 2.0
+	RM.start_run(1)
+	var hs_want := Formulas.head_start_moncoin(1, 0, 2.0)
+	_check(RM.state == RM.State.PREP and absf(RM.run.moncoin - hs_want) <= 1.0,
+		"climb: Head Start 2 gives two floors of F1 MonCoin (%.1f, want %.1f)" % [RM.run.moncoin, hs_want])
+	RM.retreat()
+	RM.dev_bonus["auto_wave_start"] = 1.0
+	RM.start_run(1)
+	RM.combat_step(RM.DT)
+	_check(RM.state == RM.State.WAVE, "climb: Auto Wave Start leaves the stop by itself")
+	RM.retreat()
+	RM.force_wave_start = true
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0, "trail_thin": 0.3}
 	RM.start_run()
 	_step_until(func() -> bool: return RM.run.floor_num == blitz_to + 1 and RM.state == RM.State.WAVE, 60 * 60 * 20)
 	_check(RM.waves_this_floor == 7, "climb: Trail Memory 5 gives 7-wave Cruise floors (got %d)" % RM.waves_this_floor)
 	RM.retreat()
+	EventBus.blitz_finished.disconnect(cb)
 	RM.force_auto_strike = false
 	RM.dev_bonus = {}
 
 
-## GDD 15.6-B #3 (guard): a Blitz floor not cleared in blitz_guard_s sends its leftovers as harmful waves.
-func _run_blitz_guard() -> void:
+## GDD 2.4 (Overrun): a floor the army melts within overrun_s falls at once: full coins, no Stamina, no transition;
+## its boss is still fought; a weak army fights the floor. GDD 7.1: enemies hit harder after every Rebirth and Act 2
+## bosses have more HP.
+func _run_overrun() -> void:
 	var RM: Node = RunManager
+	var P := GameData.P
 	Profile.reset()
 	Profile.runs = 3
 	Profile.nodes = {"awakening": 1}
-	Profile.boss_killed_cycle = [10, 20, 30, 40, 50]
-	var fired := [false]
-	var cb := func(_f: int) -> void: fired[0] = true
-	EventBus.blitz_ended.connect(cb)
+	RM.no_overrun = false
+	RM.stamina_free = false
+	RM.force_auto_strike = true
+	RM.start_run()
+	_check(RM.state == RM.State.WAVE and not RM.overrun, "overrun: a weak army fights the floor")
+	RM.retreat()
+	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
+	RM.start_run()
+	_check(RM.state == RM.State.OVERRUN and RM.overrun and not RM.stamina_draining(), "overrun: a strong army overruns F1")
+	var bodies: int = RM.combat.enemies.size()
+	var hp_all := 0.0
+	for e: Dictionary in RM.combat.enemies:
+		hp_all += float(e["max_hp"])
+	_check(is_equal_approx(hp_all, CombatSim.floor_hp(1, int(P["waves_per_floor"]), 0, 0)), "overrun: floor_hp is the HP of every wave")
+	var st0: float = RM.run.stamina
+	var steps := 0
+	var transition := false
+	while RM.run.floor_num < 3 and steps < 600:
+		RM.combat_step(RM.DT)
+		steps += 1
+		transition = transition or RM.state == RM.State.FLOOR_TRANSITION
+		if RM.run.floor_num == 2 and bodies > 0:
+			_check(RM.run.kills == bodies, "overrun: every enemy of the floor pays (%d kills, %d bodies)" % [RM.run.kills, bodies])
+			bodies = 0
+	_check(absf(steps * RM.DT - 2.0 * float(P["overrun_floor_s"])) < 0.1, "overrun: a floor falls in overrun_floor_s (%.2f s for two)" % (steps * RM.DT))
+	_check(not transition and is_equal_approx(RM.run.stamina, st0), "overrun: no transition and no Stamina cost")
+	_check(RM.run.overrun_floors >= 2, "overrun: the run counts its Overrun floors")
+	var saw_boss := [false]
+	_step_until(func() -> bool:
+		saw_boss[0] = saw_boss[0] or (RM.state == RM.State.BOSS and RM.run.floor_num == 10)
+		return RM.run.floor_num >= 11, 60 * 60)
+	_check(saw_boss[0] and Profile.boss_killed_cycle.has(10), "overrun: the boss of an Overrun floor is still fought")
+	RM.retreat()
+	# Rebirth scaling: enemy damage x rebirth_enemy_dmg_mult^R, HP unchanged; Act 2 boss HP grows per region
+	RM.dev_bonus = {}
+	RM.no_overrun = true
+	Profile.boss_killed_cycle = []
+	RM.start_run()
+	var d0 := float(RM.combat.enemies[0]["dmg"])
+	var h0 := float(RM.combat.enemies[0]["max_hp"])
+	RM.retreat()
+	Profile.rebirths = 2
+	RM.start_run()
+	_check(is_equal_approx(float(RM.combat.enemies[0]["dmg"]), d0 * pow(float(P["rebirth_enemy_dmg_mult"]), 2.0))
+		and is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), h0), "overrun: R2 enemies hit x%s^2, same HP" % str(P["rebirth_enemy_dmg_mult"]))
+	RM.dev_boss(120)
+	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.round_stat(Formulas.hp(120, 0) * float(P["boss_hp_mult"])
+		* pow(float(P["boss_act2_growth"]), 2.0) * Formulas.horde_hp_mult(120))), "overrun: the F120 boss has boss_act2_growth^2 HP")
+	RM.retreat()
+	Profile.rebirths = 0
+	RM.stamina_free = true
+	RM.force_auto_strike = false
+
+
+## GDD 2.4 (Resolve): a lost run adds a stack (damage, Max HP and Max Stamina for the next run), a Retreat does not,
+## a new Region Boss and a Rebirth clear it; the stack count is fixed when the run starts.
+func _run_resolve() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	var per := float(P["resolve_per_stack"])
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.start_run()
+	var hp0: float = RM.run.max_hp
+	var st0: float = RM.run.max_stamina
+	_check(RM.run.resolve == 0 and is_equal_approx(StatSystem.mult("dmg_all_pct"), 1.0), "resolve: none on a fresh profile")
+	RM._end(&"exhausted")
+	_check(Profile.resolve == 1, "resolve: a lost run adds a stack")
+	RM.start_run()
+	_check(RM.run.resolve == 1 and is_equal_approx(StatSystem.mult("dmg_all_pct"), 1.0 + per)
+		and is_equal_approx(RM.run.max_hp, Formulas.round_stat(hp0 * (1.0 + per)))
+		and is_equal_approx(RM.run.max_stamina, Formulas.round_stat(st0 * (1.0 + per))),
+		"resolve: one stack gives +%s damage, Max HP and Max Stamina" % str(per))
+	RM.retreat()
+	_check(Profile.resolve == 1, "resolve: a Retreat adds none")
+	Profile.resolve = int(P["resolve_max"])
+	RM.start_run()
+	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), 1.0 + per * int(P["resolve_max"])), "resolve: stacks add up in one source")
+	RM._end(&"death")
+	_check(Profile.resolve == int(P["resolve_max"]), "resolve: capped at resolve_max")
+	var saved := Profile.to_dict()
+	Profile.reset()
+	Profile.from_dict(saved)
+	_check(Profile.resolve == int(P["resolve_max"]), "resolve: saved with the profile")
+	RM.dev_bonus = {"mouse_dmg_pct": 1.0e9, "mouse_area_pct": 20.0}
+	RM.force_auto_strike = true
+	RM.start_run()
+	RM.dev_boss(10)
+	_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30)
+	_check(RM.run.new_boss and RM.run.resolve == int(P["resolve_max"]), "resolve: the stacks hold until the run ends")
+	RM._end(&"exhausted")
+	_check(Profile.resolve == 0, "resolve: a new Region Boss clears it")
+	Profile.resolve = 5
+	Profile.boss_killed_cycle = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+	Profile.do_rebirth()
+	_check(Profile.resolve == 0, "resolve: a Rebirth clears it")
+	RM.force_auto_strike = false
+	RM.dev_bonus = {}
+
+
+## GDD 3.10: hero skills (unlock, effect, cooldown), the Boss's charged attack (break it by a click on the weak point
+## or take a share of Max HP, growing every time) and chests. GDD 5.4: auto-buy rests on New Ground.
+func _run_hands() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "auto_upgrade": 1}
+	_check(not HeroSkills.unlocked("nova") and not HeroSkills.unlocked("guard"), "hands: skills are locked on a fresh profile")
+	for i in HeroSkills.IDS.size():
+		Profile.boss_killed_ever.append(int(P["skill_unlock_boss"][i]))
+	_check(HeroSkills.unlocked("nova") and HeroSkills.unlocked("rally") and HeroSkills.unlocked("guard"),
+		"hands: each skill unlocks with its boss")
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
+	RM.start_run()
+	_step_until(func() -> bool: return RM.combat.active().size() >= 2, 60 * 10)
+	var foes: Array = RM.combat.active()
+	for e: Dictionary in foes:   # enough health to read the whole hit
+		e["hp"] = 1.0e6
+		e["max_hp"] = 1.0e6
+	var hp0 := float(foes[0]["hp"])
+	var want: float = float(Army.expected(RM.run, 1, false, true)["mouse_st"]) * float(P["skill_nova_seconds"]) * (1.0 - RM.combat.effective_resist(foes[0]))
+	_check(RM.use_skill("nova") and absf((hp0 - float(foes[0]["hp"])) - want) <= 1.0 and float(foes[1]["hp"]) < float(foes[1]["max_hp"]),
+		"hands: Nova hits every enemy for %s s of Mouse damage (%.1f, want %.1f)" % [str(P["skill_nova_seconds"]), hp0 - float(foes[0]["hp"]), want])
+	_check(not RM.use_skill("nova") and is_equal_approx(float(RM.skills.cd["nova"]), float(P["skill_nova_cd"]))
+		and RM.meter.total.has(DamageMeter.NOVA), "hands: Nova goes on cooldown and shows on the DPS meter")
+	_check(RM.use_skill("rally"), "hands: Rally can be used")
+	RM.combat_step(RM.DT)
+	_check(is_equal_approx(RM.combat.cond_mult(foes[0], true) / RM.combat.cond_mult(foes[0], false), 1.0 + float(P["skill_rally_bonus"])),
+		"hands: Rally multiplies Majimon damage only")
+	RM.run.hero_hp = RM.run.max_hp * 0.5
+	var armor: float = RM.damage_reduction()
+	_check(RM.use_skill("guard") and absf(RM.run.hero_hp - RM.run.max_hp * (0.5 + float(P["skill_guard_heal"]))) <= 1.5
+		and is_equal_approx(RM.taken_reduction(), 1.0 - (1.0 - armor) * (1.0 - float(P["skill_guard_dr"]))),
+		"hands: Guard heals and cuts incoming damage")
+	for i in int(float(P["skill_rally_s"]) * 60.0) + 2:
+		RM.skills.tick(RM.DT)
+	_check(is_equal_approx(RM.skills.rally_mult(), 1.0) and is_equal_approx(RM.skills.guard_dr(), 0.0), "hands: timed effects end")
+	# Boss charged attack
+	var events := []
+	var cb := func(what: StringName, _pos: Vector2, value: float) -> void: events.append([what, value])
+	EventBus.boss_charge.connect(cb)
+	RM.dev_boss(10)
+	_step_until(func() -> bool: return RM.charge_left > 0.0, 60 * 20)
+	_check(RM.charge_left > 0.0 and absf(RM.state_t - float(P["boss_charge_first_s"])) < 0.1, "hands: the Boss charges after boss_charge_first_s")
+	RM.click(RM.weak_at + Vector2(float(P["boss_weak_radius_px"]) + 5.0, 0.0))
+	_check(RM.charge_left > 0.0, "hands: a click beside the weak point does not break the charge")
+	RM.click(RM.weak_at)
+	var boss: Dictionary = RM.combat.boss_ai.boss
+	_check(RM.charge_left <= 0.0 and float(boss["stagger_t"]) > 0.0 and events.back()[0] == &"broken"
+		and is_equal_approx(RM.combat.cond_mult(boss, false), 1.0 + float(P["boss_stagger_bonus"])),
+		"hands: a click on the weak point breaks the charge and staggers the Boss")
+	events.clear()
+	_step_until(func() -> bool: return events.size() >= 3 or RM.state != RM.State.BOSS, 60 * 60)
+	var hits: Array = events.filter(func(e: Array) -> bool: return e[0] == &"hit")
+	_check(hits.size() >= 1 and absf(float(hits[0][1]) - float(P["boss_charge_hp_pct"]) * RM.run.max_hp) <= 1.0,
+		"hands: a charge left alone deals boss_charge_hp_pct of Max HP")
+	_step_until(func() -> bool:
+		return events.filter(func(e: Array) -> bool: return e[0] == &"hit").size() >= 2 or RM.state != RM.State.BOSS, 60 * 60)
+	hits = events.filter(func(e: Array) -> bool: return e[0] == &"hit")
+	_check(hits.size() >= 2 and absf(float(hits[1][1]) - float(P["boss_charge_hp_pct"]) * float(P["boss_charge_growth"]) * RM.run.max_hp) <= 1.0,
+		"hands: the next charge is boss_charge_growth times stronger")
+	EventBus.boss_charge.disconnect(cb)
+	RM.retreat()
+	# Chests
+	RM.start_run()
+	for i in 200:
+		if not RM.chests.is_empty():
+			break
+		RM._drop_chest()
+	_check(RM.chests.size() == 1, "hands: a fought floor can drop a chest")
+	var coin0: float = RM.run.moncoin
+	var pay := Formulas.moncoin(1) * Formulas.floor_coin_units(0, 1) * float(P["chest_floor_share"])
+	RM.click(RM.chests[0]["pos"])
+	_check(RM.chests.is_empty() and absf((RM.run.moncoin - coin0) - pay) <= 1.0, "hands: a clicked chest pays its share of the floor (%.0f, want %.0f)"
+		% [RM.run.moncoin - coin0, pay])
+	for i in 200:
+		if not RM.chests.is_empty():
+			break
+		RM._drop_chest()
+	for i in int(float(P["chest_life_s"]) * 60.0) + 2:
+		RM._chest_tick(RM.DT)
+	_check(RM.chests.is_empty(), "hands: a chest left alone fades")
+	# Auto-buy rests on New Ground and works on cleared floors
+	RM.run.moncoin = 1000.0
+	RM.zone = RM.Zone.NEW_GROUND
+	Spending.auto_spend(RM.run)
+	_check(Spending.auto_resting() and is_equal_approx(RM.run.moncoin, 1000.0), "hands: auto-buy rests on New Ground")
+	RM.zone = RM.Zone.CRUISE
+	Spending.auto_spend(RM.run)
+	_check(not Spending.auto_resting() and RM.run.moncoin < 1000.0, "hands: auto-buy works on cleared floors")
+	RM.retreat()
+	RM.dev_bonus = {}
+
+
+## GDD 5.4.1 / 6.6: Merchant (offer on fought F5 floors, price, one ware per offer, run-long stat), Skill Mastery
+## GDD 12.4: guides. The first time a feature can be used the game holds and shows how; an action guide ends when the
+## Developer: one run of each test profile (bot buys like the sim player). For fought floors it prints how many
+## bodies a wave has, how long an enemy lives once it is on the field, where it dies (share of the walk from the
+## spawn point to the hero), how many stand on the field at once and how many hit / skill effects fire per second.
+func _horde_probe() -> void:
+	var RM: Node = RunManager
+	RM.stamina_free = false
+	RM.no_overrun = false
+	RM.force_auto_strike = true
+	RM.force_spend = true
+	var fx := [0]
+	var on_fx := func(_a = null, _b = null, _c = null, _d = null, _e = null) -> void: fx[0] += 1
+	EventBus.mouse_struck.connect(on_fx)
+	EventBus.majimon_hit.connect(on_fx)
+	for kind: String in ["f50", "f100", "act2", "crown"]:
+		DevSaves.apply(kind)
+		RNG.seed_run(777)
+		RM.start_run()
+		var run: RunState = RM.run
+		var cs: CombatSim = RM.combat
+		var born := {}     # pid -> [time on field, spawn distance]
+		var life := {"cruise": [] as Array[float], "new": [] as Array[float]}
+		var walk := {"cruise": [] as Array[float], "new": [] as Array[float]}
+		var alive_sum := {"cruise": 0.0, "new": 0.0}
+		var alive_max := {"cruise": 0, "new": 0}
+		var fight_t := {"cruise": 0.0, "new": 0.0}
+		var fx_z := {"cruise": 0, "new": 0}
+		var pid := 0
+		var floors := {}   # floor -> "blitz" / "overrun" / "fought"
+		var bodies := {}   # floor*100+wave -> bodies
+		var roles := {}    # floor*100+wave -> {role: true}
+		fx[0] = 0
+		var step := 0
+		while RM.state != RM.State.END and step < 60 * 60 * 8:
+			var fx0: int = fx[0]
+			RM.combat_step(RM.DT)
+			step += 1
+			while run.pending_cards() > 0 and RM.state != RM.State.END:
+				var offer: Array = RM.card_offer()
+				if offer.is_empty():
+					break
+				RM.pick_card(CardOffer.auto_pick(offer), true)
+			var F := run.floor_num
+			var fighting: bool = RM.state == RM.State.WAVE
+			if F <= RM.blitz_to:
+				floors[F] = "blitz"
+			elif RM.overrun:
+				floors[F] = "overrun"
+			elif fighting and not floors.has(F):
+				floors[F] = "fought"
+			if not fighting or RM.overrun:
+				continue
+			var z := "new" if RM.zone == RM.Zone.NEW_GROUND else "cruise"
+			fight_t[z] += RM.DT
+			fx_z[z] += int(fx[0]) - fx0
+			var now := {}
+			var n := 0
+			for e: Dictionary in cs.enemies:
+				if float(e["spawn"]) > cs.t or bool(e["boss"]) or float(e["hp"]) <= 0.0:
+					continue
+				n += 1
+				if not e.has("_pid"):
+					pid += 1
+					e["_pid"] = pid
+					born[pid] = [cs.t, float(e["dist"]), float(e["dist"]), z]
+					var key := F * 100 + int(e["wave"])
+					bodies[key] = int(bodies.get(key, 0)) + 1
+					roles[key] = roles.get(key, {})
+					roles[key][str(e["role"])] = true
+				now[int(e["_pid"])] = float(e["dist"])
+			alive_sum[z] += n * RM.DT
+			alive_max[z] = maxi(alive_max[z], n)
+			for p: int in born.keys():
+				if not now.has(p):
+					life[born[p][3]].append(cs.t - float(born[p][0]))
+					walk[born[p][3]].append(1.0 - float(born[p][2]) / maxf(1.0, float(born[p][1])))
+					born.erase(p)
+				else:
+					born[p][2] = now[p]
+		var cnt := {"blitz": 0, "overrun": 0, "fought": 0}
+		for f: int in floors:
+			cnt[floors[f]] += 1
+		var bsum := 0
+		var rsum := 0
+		for k: int in bodies:
+			bsum += int(bodies[k])
+			rsum += (roles[k] as Dictionary).size()
+		var nw := maxi(1, bodies.size())
+		var q := func(a: Array[float], f: float) -> float: return a[int(f * (a.size() - 1))] if not a.is_empty() else 0.0
+		print("== %s  floors F%d..F%d  blitz %d  overrun %d  fought %d  run %.0f s  |  wave %.1f bodies, %.1f roles" % [kind,
+			floors.keys().min() if not floors.is_empty() else 0, run.floor_num, cnt["blitz"], cnt["overrun"], cnt["fought"], run.time,
+			float(bsum) / nw, float(rsum) / nw])
+		for z: String in ["cruise", "new"]:
+			var L: Array[float] = life[z]
+			var W: Array[float] = walk[z]
+			L.sort()
+			W.sort()
+			if L.is_empty():
+				continue
+			print("   %-6s fight %4.0f s | life median %.2f s, p90 %.2f s, %3d%% <= 0.5 s | walked %3.0f%% | on field avg %.1f max %d | effects %.0f /s" % [
+				z, fight_t[z], q.call(L, 0.5), q.call(L, 0.9), int(100.0 * L.filter(func(x: float) -> bool: return x <= 0.5).size() / float(L.size())),
+				100.0 * q.call(W, 0.5), alive_sum[z] / maxf(0.01, fight_t[z]), alive_max[z], fx_z[z] / maxf(0.01, fight_t[z])])
+		RM._reset_run_side()
+		RM.run = null
+	RM.force_spend = false
+	Profile.reset()
+
+
+## Developer: prints the Nodes each Act 1 test profile owns, per branch, and its Stamina, HP and damage stats.
+func _dev_dump() -> void:
+	for kind: String in ["f50", "f100"]:
+		DevSaves.apply(kind)
+		var per := {}
+		for id: String in Profile.nodes:
+			var b := str(GameData.node_by_id[id]["branch"])
+			per[b] = per.get(b, []) + ["%s:%d" % [id, int(Profile.nodes[id])]]
+		print("== %s  NC left %s  MC %d" % [kind, NumberFormat.fmt(Profile.nodecoin), Profile.mutatecoin])
+		for b: String in per:
+			print("  %s: %s" % [b, " ".join(per[b])])
+	Profile.reset()
+
+
+## player does the thing, an info guide with "Got it"; each shows once; the switch in Settings turns them off.
+func _run_guide() -> void:
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.runs = 2
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
 	RM.force_auto_strike = false
 	RM.start_run()
-	_check(RM.state == RM.State.BLITZ and not RM.blitz_overrun, "guard: weak army starts F1 as Blitz without overrun")
-	_step_until(func() -> bool: return fired[0], 60 * 20)
-	_check(fired[0] and RM.state == RM.State.WAVE and RM.zone == RM.Zone.BLITZ, "guard: leftovers come as a normal wave")
-	var harmful := false
-	for e: Dictionary in RM.combat.enemies:
-		harmful = harmful or not bool(e["harmless"])
-	_check(harmful, "guard: leftovers deal damage")
-	EventBus.blitz_ended.disconnect(cb)
+	RM.intro_left = 0.0
+	var run: RunState = RM.run
+	run.moncoin = 0.0
+	_check(Guide.due(run, RM.state) == "", "guide: guides are off for tests and the bot")
+	Guide.enabled = true
+	_check(Guide.due(run, RM.state) == "", "guide: nothing to explain while nothing can be bought")
+	run.moncoin = Spending.price(run, "mouse_attack", 1)
+	_check(Guide.due(run, RM.state) == "upgrades", "guide: the first affordable Upgrade opens the Upgrade guide")
+	Guide.begin("upgrades", run)
+	_check(not Guide.done("upgrades", run), "guide: it waits until the player buys")
+	Spending.buy_upgrade(run, "mouse_attack", 1)
+	_check(Guide.done("upgrades", run), "guide: buying the Upgrade ends it")
+	Guide.mark("upgrades")
+	_check(Guide.seen("upgrades") and Guide.due(run, RM.state) != "upgrades", "guide: each guide shows once per profile")
+	run.moncoin = Spending.unit_price(run, "naji")
+	_check(Guide.due(run, RM.state) == "buy_majimon", "guide: the first affordable NajiMon opens its guide")
+	Guide.begin("buy_majimon", run)
+	Spending.buy_unit(run, "naji")
+	_check(Guide.done("buy_majimon", run), "guide: buying the NajiMon ends it")
+	Guide.mark("buy_majimon")
+	# the game holds while a guide is open: time stands still, a click casts no spell but still opens a chest
+	RM.combat.clear()
+	var foe := _dummy(RM.combat, 420.0, 1.0e6)   # far from where chests drop
+	RM.dev_chest()
+	_check(Guide.due(run, RM.state) == "chest", "guide: the first chest opens the chest guide")
+	Guide.begin("chest", run)
+	RM.guide_open = true
+	var t0 := run.time
+	for i in 30:
+		RM._physics_process(RM.DT)
+	_check(is_equal_approx(run.time, t0), "guide: the game holds while a guide is open")
+	RM.click(CombatSim.pos_of(foe))
+	_check(RM._clicks.is_empty(), "guide: a click on the field casts no spell while the game holds")
+	var opened := int(Profile.stats["chests_opened"])
+	RM.click(RM.chests[0]["pos"])
+	_check(int(Profile.stats["chests_opened"]) == opened + 1 and Guide.done("chest", run), "guide: clicking the chest opens it and ends the guide")
+	RM.guide_open = false
+	Guide.mark("chest")
+	# info guides: Auto-Strike after the Node is bought, once the run is under way
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "auto_strike": 1}
+	RM._stats_dirty = true
+	RM.combat_step(RM.DT)
+	run.moncoin = 0.0
+	run.time = 5.0
+	_check(Guide.due(run, RM.state) == "auto_strike" and "auto_strike" in Guide.INFO and not Guide.done("auto_strike", run),
+		"guide: Auto-Strike is explained after the run starts and waits for Got it")
+	# the overlay: holds the game, shows the text, Got it closes it and marks it seen
+	var layer: Control = load("res://scenes/ui/guide_layer.gd").new()
+	layer.set("id", "auto_strike")
+	layer.set("target", func() -> Rect2: return Rect2(900, 600, 80, 50))
+	add_child(layer)
+	_check(RM.guide_open and _label_with(layer, tr("ui.guide.auto_strike.title")) != null and _button_with(layer, tr("ui.guide.ok")) != null,
+		"guide: the overlay holds the game and shows the guide with Got it")
+	var bubble: Control = layer.get("_bubble")
+	var hole: Rect2 = layer.get("_hole")
+	_check(hole.size.x > 80.0 and not bubble.get_rect().intersects(hole), "guide: the bubble never covers the lit place")
+	_button_with(layer, tr("ui.guide.ok")).pressed.emit()
+	_check(not RM.guide_open and Guide.seen("auto_strike"), "guide: Got it lets the game go on")
+	var missing: Array[String] = []
+	for id in Guide.STEPS:
+		if tr("ui.guide." + id) == "ui.guide." + id or tr("ui.guide.%s.title" % id) == "ui.guide.%s.title" % id:
+			missing.append(id)
+	_check(missing.is_empty(), "guide: every guide has a title and a text %s" % [missing])
+	Profile.settings["guides"] = false
+	Profile.hints_seen.clear()
+	run.moncoin = 1.0e6
+	_check(Guide.due(run, RM.state) == "", "guide: the Settings switch turns guides off")
+	Profile.settings["guides"] = true
+	Guide.enabled = false
+	RM.dev_bonus = {}
+	RM._reset_run_side()
+	RM.run = null
+	Profile.reset()
+
+
+## Element Affinity (GDD 6): a class takes its element's bonus, a Fusion takes the bonuses of both elements multiplied.
+## Sound (GDD 13.3): every sound and track of index.json loads, every region has a track, and the mixer keeps its
+## rules: cooldown, voice limit, combat cap, priority stealing, music by screen / region / Boss, ducking.
+func _run_audio() -> void:
+	var A: Node = Audio
+	var idx: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://audio/index.json"))
+	_check(idx is Dictionary, "audio: index.json exists")
+	if not idx is Dictionary:
+		return
+	var sfx_ids: Dictionary = idx["sfx"]
+	var music_ids: Dictionary = idx["music"]
+	_check(sfx_ids.size() >= 40 and A.sfx.size() == sfx_ids.size(),
+		"audio: every sound effect loads (%d of %d)" % [A.sfx.size(), sfx_ids.size()])
+	_check(music_ids.size() >= 14 and A.music.size() == music_ids.size(),
+		"audio: every music track loads (%d of %d)" % [A.music.size(), music_ids.size()])
+	var regions_ok := (idx["region_music"] as Array).size() == GameData.regions.size()
+	for t: Variant in idx["region_music"]:
+		regions_ok = regions_ok and A.music.has(str(t))
+	_check(regions_ok, "audio: each of the %d regions has a track" % GameData.regions.size())
+	var loops_ok := true
+	for id: String in A.music:
+		var s: AudioStream = (A.music[id] as Dictionary)["stream"]
+		loops_ok = loops_ok and s is AudioStreamMP3 and (s as AudioStreamMP3).loop \
+			and absf((s as AudioStreamMP3).loop_offset - float(music_ids[id]["loop_start"])) <= 0.021 \
+			and absf(s.get_length() - float(music_ids[id]["loop_end"])) <= 0.021 \
+			and s.get_length() > float(music_ids[id]["loop_start"]) + 10.0
+	_check(loops_ok, "audio: every track ends at its loop end and loops from its loop start (at least 10 s of loop)")
+	var used := ["cast", "hit", "crit", "enemy_die", "hero_hurt", "boss_appear", "boss_charge", "boss_stagger", "boss_slam",
+		"boss_skill", "boss_die", "skill_nova", "skill_rally", "skill_guard", "chest_drop", "chest_open", "floor_clear",
+		"wave_start", "notify", "card_flip", "card_pick", "merchant", "buy", "deny", "evolve", "fusion", "node_buy", "revive",
+		"defeat", "victory", "achievement", "ui_click", "rebirth", "coin_lump"]
+	for el: String in ["normal", "fire", "water", "air", "earth", "life", "death", "light", "void"]:
+		used.append("skill_" + el)
+	var missing: Array = []
+	for id: String in used:
+		if not A.sfx.has(StringName(id)):
+			missing.append(id)
+	_check(missing.is_empty(), "audio: every sound the game plays exists (missing %s)" % [missing])
+	# cooldown: the same sound twice at once plays once (earlier suites may still be sounding)
+	for p: AudioStreamPlayer in A._players:
+		p.stop()
+	A._last.clear()
+	_check(A.play(&"enemy_die") and not A.play(&"enemy_die"), "audio: a sound in its cooldown does not play again")
+	# voice limit: combat texture past its copies is dropped
+	for p: AudioStreamPlayer in A._players:
+		p.stop()
+	var voices := int((A.sfx[&"cast"] as Dictionary)["voices"])
+	var n := 0
+	for i in voices + 2:
+		A._last.erase(&"cast")
+		if A.play(&"cast"):
+			n += 1
+	_check(n == voices, "audio: at most %d copies of the spell cast at once (%d started)" % [voices, n])
+	# combat cap: combat texture sounds share max_combat
+	for p: AudioStreamPlayer in A._players:
+		p.stop()
+	var started := 0
+	for k in 3:
+		for id: String in ["cast", "hit", "enemy_die", "skill_fire", "skill_water", "skill_air", "skill_earth"]:
+			A._last.erase(StringName(id))
+			if A.play(StringName(id)):
+				started += 1
+	_check(started == int(A.mixer["max_combat"]), "audio: combat sounds stop at max_combat (%d)" % started)
+	# a key moment still plays over a full combat layer, and lowers the music
+	A._last.erase(&"boss_die")
+	_check(A.play(&"boss_die") and A._duck_to > 0.0, "audio: a key moment plays over the crowd and ducks the music")
+	for p: AudioStreamPlayer in A._players:
+		p.stop()
+	# the Mouse: Auto-Strike's spell leaves silently, a click's does not; a crit replaces the hit
+	A._last.clear()
+	A.started.clear()
+	var n0: int = A.started.size()
+	EventBus.mouse_cast.emit(Vector2.ZERO, false)
+	_check(A.started.size() == n0, "audio: Auto-Strike's spell leaves silently")
+	EventBus.mouse_cast.emit(Vector2.ZERO, true)
+	_check(A.started.back() == &"cast", "audio: a click's spell is heard")
+	EventBus.mouse_landed.emit(Vector2.ZERO, false, true)
+	_check(A.started.back() == &"crit" and not A.started.has(&"hit"), "audio: a critical landing plays the crit instead of the hit")
+	for p: AudioStreamPlayer in A._players:
+		p.stop()
+	# music follows the screen, the run's region and the Boss fight
+	var menu: Node = load("res://scenes/ui/achievements_screen.gd").new()
+	A.set_screen(menu)
+	_check(A.wanted_music() == str(idx["screen_music"]["achievements"]), "audio: a screen plays its theme")
+	menu.free()
+	var realm: Node = load("res://scenes/realm/realm.gd").new()
+	A.set_screen(realm)
+	realm.free()
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.nodes = {"awakening": 1}
+	RM.start_run(1)
+	RM.run.floor_num = 25
+	_check(A.wanted_music() == str(idx["region_music"][2]), "audio: F25 plays the third region's track")
+	RM.run.floor_num = 155
+	_check(A.wanted_music() == str(idx["region_music"][15]), "audio: F155 plays the sixteenth region's track")
+	RM.state = RM.State.BOSS
+	_check(A.wanted_music() == str(idx["boss_music"]), "audio: a Boss fight plays the Boss theme")
+	RM._reset_run_side()
+	RM.run = null
+	A.set_screen(null)
+
+
+func _run_affinity() -> void:
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.nodes = {"awakening": 1}
+	RM.start_run(1)
+	var run: RunState = RM.run
+	run.base["fire"] = 3
+	run.base["naji"] = 2
+	run.fusions["fire+water"] = {"stars": 1, "units_naji": 2, "units_a": 3, "units_b": 3}
+	StatSystem.rebuild(run)
+	var before := {}
+	for f: Dictionary in Army.form_list(run, 1):
+		before[str(f["key"])] = float(f["per_hit"])
+	StatSystem.put("dev", "element_dmg_pct:fire", 0.4)
+	StatSystem.put("dev", "element_dmg_pct:water", 0.5)
+	var after := {}
+	for f: Dictionary in Army.form_list(run, 1):
+		after[str(f["key"])] = float(f["per_hit"])
+	_check(before.has("fire") and absf(after["fire"] / before["fire"] - 1.4) < 1e-9,
+		"affinity: Fire Affinity +40% raises FajiMon by x1.4")
+	_check(before.has("naji") and is_equal_approx(after["naji"], before["naji"]), "affinity: NajiMon has no element")
+	_check(before.has("fire+water") and absf(after["fire+water"] / before["fire+water"] - 1.4 * 1.5) < 1e-9,
+		"affinity: a Fire+Water Fusion takes both bonuses multiplied (x2.1)")
 	RM.retreat()
+
+
+## GDD 4.2, 6.5: every class has its own unit price; a higher tier of a Node chain opens between the last two level
+## prices of the tier under it.
+func _run_prices() -> void:
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.runs = 2
+	Profile.nodes = {"awakening": 1}
+	RM.start_run()
+	var run: RunState = RM.run
+	var seen := {}
+	for c: Dictionary in GameData.classes:
+		seen[Spending.unit_price(run, str(c["id"]))] = true
+	_check(seen.size() == GameData.classes.size(), "prices: every class has a different first unit price (%d different)" % seen.size())
+	_check(is_equal_approx(Spending.unit_price(run, "naji"), Formulas.unit_price(0)), "prices: NajiMon is the base price")
+	var air: Dictionary = GameData.class_by_id["air"]
+	var death: Dictionary = GameData.class_by_id["death"]
+	_check(float(air["price"]) < 1.0 and float(air["price_step"]) > 1.0 and float(death["price"]) > 1.0 and float(death["price_step"]) < 1.0,
+		"prices: some classes start cheap and climb faster, some start dear and climb slower")
+	run.purchased["death"] = 7
+	_check(is_equal_approx(Spending.unit_price(run, "death"),
+		Formulas.unit_price(7, Formulas.class_cost_mult(float(death["price"]), float(death["price_step"]), 7))),
+		"prices: the class multiplier follows the units already bought")
+	_check(is_equal_approx(Spending.evolve_fee(run, "death"), Spending.unit_price(run, "death") * float(GameData.P["evolve_fee_units"])),
+		"prices: the Evolve fee uses the class's own price")
+	var chain_ok := true
+	var chains := 0
+	for n: Dictionary in GameData.nodes:
+		var id := str(n["id"])
+		var cut := id.rfind("_")
+		if cut < 0 or not id.substr(cut + 1).is_valid_int():
+			continue
+		var up: Dictionary = GameData.node_by_id.get("%s_%d" % [id.substr(0, cut), int(id.substr(cut + 1)) + 1], {})
+		if up.is_empty() or str(up["parent"]) != id or str(up["currency"]) != "nc":
+			continue
+		var costs: Array = n["costs"]
+		var first := float((up["costs"] as Array)[0])
+		if first / float(costs[0]) > 40.0:
+			continue
+		chains += 1
+		chain_ok = chain_ok and float(costs[costs.size() - 2]) < first and first < float(costs[costs.size() - 1])
+	_check(chain_ok and chains >= 10, "prices: a higher Node tier opens between the last two level prices of the tier under it (%d chains)" % chains)
+	var e1: Array = GameData.node_by_id["endurance_1"]["costs"]
+	var e2: Array = GameData.node_by_id["endurance_2"]["costs"]
+	_check(float(e2[0]) > float(e1[1]) * 2.0, "prices: Endurance II is no longer priced like Endurance I level 2 (%s vs %s)" % [str(e2[0]), str(e1[1])])
+	RM._reset_run_side()
+	RM.run = null
+	Profile.reset()
+
+
+## (own price growth, no cap, skill damage), exclusive Nodes, class Bonds, Kinship and the Echo branch.
+func _run_depth() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
+	RM.start_run()
+	var run: RunState = RM.run
+	# Merchant
+	run.floor_num = 4
+	RM._merchant_visit()
+	_check(run.shop.is_empty(), "depth: no Merchant on a floor that is not F5, F15, ...")
+	run.floor_num = 5
+	RM._merchant_visit()
+	var offer: Array = run.shop.get("wares", [])
+	var unit := Formulas.moncoin(5) * Formulas.floor_coin_units(0, 5) * StatSystem.mult("moncoin_pct")
+	_check(offer.size() == int(P["shop_choices"]) and is_equal_approx(float(run.shop["unit"]), unit),
+		"depth: the Merchant offers %d wares priced from the floor's income" % int(P["shop_choices"]))
+	var wid := str(offer[0])
+	var cost := Spending.ware_price(run, wid)
+	_check(is_equal_approx(cost, Formulas.ware_price(unit, float(GameData.ware_by_id[wid]["price"]), 0)), "depth: ware price follows the formula")
+	run.moncoin = cost - 1.0
+	_check(not Spending.buy_ware(run, wid) and not run.shop.is_empty(), "depth: a ware cannot be bought without the coin")
+	run.moncoin = cost
+	var stat := str(GameData.ware_by_id[wid]["stats"][0][0])
+	var before := StatSystem.mult(stat)
+	_check(Spending.buy_ware(run, wid) and run.shop.is_empty() and int(run.wares[wid]) == 1 and run.moncoin < 1.0,
+		"depth: buying a ware uses the offer up")
+	RM._refresh_stats()
+	_check(is_equal_approx(StatSystem.mult(stat) / before, 1.0 + float(GameData.ware_by_id[wid]["stats"][0][1])),
+		"depth: the ware's bonus lasts for the run (%s)" % stat)
+	run.shop = {"floor": 5, "wares": [wid], "unit": unit}
+	_check(is_equal_approx(Spending.ware_price(run, wid), Formulas.ware_price(unit, float(GameData.ware_by_id[wid]["price"]), 1)),
+		"depth: the same ware costs more the second time")
+	var back := RunState.new()
+	back.unpack(JSON.parse_string(JSON.stringify(run.pack(RunState.SNAPSHOT_KEYS))))
+	_check(int(back.wares[wid]) == 1 and int(back.shop["floor"]) == 5 and (back.shop["wares"] as Array).has(wid)
+		and is_equal_approx(float(back.shop["unit"]), unit), "depth: wares and the open offer survive a save")
+	run.shop = {}
+	# Skill Mastery
+	run.base["naji"] = 5
+	run.purchased["naji"] = 5
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(Spending.class_lines(run).has("sk:naji"), "depth: a class on the field has a Skill Mastery line")
+	var sk := GameData.upgrade_lines["skill_mastery"] as Dictionary
+	_check(is_equal_approx(Spending.price(run, "sk:naji", 1), float(sk["base_cost"]))
+		and is_equal_approx(Formulas.upgrade_cost(float(sk["base_cost"]), 3, -1, float(sk["growth"])), float(sk["base_cost"]) * pow(float(sk["growth"]), 3)),
+		"depth: Skill Mastery has its own price growth")
+	var skill0 := float(Army.form_list(run, 1)[0]["skill_mult"])
+	run.moncoin = Spending.price(run, "sk:naji", 2)
+	_check(Spending.buy_upgrade(run, "sk:naji", 2) and not Spending.over_cap(run, "sk:naji"), "depth: Skill Mastery levels can be bought (no cap)")
+	_check(is_equal_approx(float(Army.form_list(run, 1)[0]["skill_mult"]) / skill0, 1.0 + 2.0 * float(P["skill_mastery_bonus"])),
+		"depth: Skill Mastery raises the class's skill damage")
+	RM.retreat()
+	# Exclusive Nodes
+	Profile.nodes = {"awakening": 1, "kinship": 1, "bond_radiant": 1}
+	Profile.nodecoin = 1.0e12
+	_check(Profile.can_buy_node("glass_cannon") and Profile.can_buy_node("iron_hide"), "depth: both sides of an exclusive pair start open")
+	Profile.buy_node("glass_cannon")
+	_check(Profile.node_level("glass_cannon") == 1 and not Profile.can_buy_node("iron_hide") and Profile.node_barred_by("iron_hide") == "glass_cannon",
+		"depth: owning one side bars the other")
+	# Bonds and Kinship
+	Profile.nodes = {"awakening": 1, "kinship": 2, "bond_radiant": 1, "unlock_fire": 1, "unlock_light": 1}
+	RM.start_run()
+	run = RM.run
+	run.base["naji"] = 1
+	run.base["fire"] = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var kin := float(GameData.node_by_id["kinship"]["effects"][0][1])
+	_check(is_equal_approx(StatSystem.mult("class_dmg_pct:fire"), 1.0) and is_equal_approx(StatSystem.mult("majimon_dmg_pct"), 1.0 + kin * 2 * 2),
+		"depth: a Bond sleeps with one class missing; Kinship counts the classes on the field")
+	run.base["light"] = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var bond := float(GameData.node_by_id["bond_radiant"]["effects"][0][1])
+	_check(is_equal_approx(StatSystem.mult("class_dmg_pct:fire"), 1.0 + bond) and is_equal_approx(StatSystem.mult("class_dmg_pct:light"), 1.0 + bond)
+		and is_equal_approx(StatSystem.mult("majimon_dmg_pct"), 1.0 + kin * 2 * 3), "depth: the Bond wakes when both classes are on the field")
+	RM.retreat()
+	# Echo branch: one node per Rebirth
+	Profile.nodes = {"awakening": 1}
+	Profile.nodecoin = 1.0e18
+	_check(not Profile.can_buy_node("echo_might"), "depth: the Echo branch is closed in Act 1")
+	Profile.rebirths = 1
+	_check(Profile.can_buy_node("echo_might"), "depth: Echo of Might opens with Rebirth 1")
+	Profile.buy_node("echo_might")
+	_check(not Profile.can_buy_node("echo_vigor"), "depth: Echo of Vigor waits for Rebirth 2")
+	Profile.rebirths = 2
+	_check(Profile.can_buy_node("echo_vigor"), "depth: Echo of Vigor opens with Rebirth 2")
+	var tree: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	Profile.rebirths = 0
+	_check(tree.call("look", "echo_might") == "hidden" or Profile.node_level("echo_might") > 0, "depth: Echo tiles are hidden in Act 1")
+	tree.free()
+	# Icon art (GDD 13): every Node has a picture chosen by what it grants; the hands and the Merchant have theirs
+	var missing: Array[String] = []
+	var kinds := {}
+	for n: Dictionary in GameData.nodes:
+		kinds[str(n.get("icon", ""))] = true
+		if Visuals.icon(str(n.get("icon", ""))) == null:
+			missing.append(str(n["id"]))
+	_check(missing.is_empty(), "depth: every Node has icon art (missing: %s)" % ", ".join(missing))
+	_check(kinds.size() >= 80, "depth: Node icons differ by what the Node grants (%d different)" % kinds.size())
+	var health: Dictionary = {}
+	for n: Dictionary in GameData.nodes:
+		if str(n["branch"]) == "health":
+			health[str(n["icon"])] = true
+	_check(health.size() >= 8, "depth: the Health branch is not all hearts (%d different icons)" % health.size())
+	var art_ok := Visuals.texture("ui", "chest") != null and Visuals.texture("ui", "chest_open") != null \
+		and Visuals.texture("ui", "weak_point") != null and Visuals.texture("ui", "merchant") != null and Visuals.icon("merchant") != null
+	for id: String in HeroSkills.IDS:
+		art_ok = art_ok and Visuals.icon("skill_" + id) != null
+	for w: Dictionary in GameData.wares:
+		art_ok = art_ok and Visuals.texture("wares", str(w["id"])) != null
+	_check(art_ok, "depth: skills, chest, weak point, Merchant and wares have their art")
+	RM.dev_bonus = {}
+	Profile.reset()
 
 
 ## GDD 4.2-4.4 / 5.4: unit prices and cap, Evolve rules, passives, auto-spend order and automation gating.
@@ -1123,6 +2051,7 @@ func _run_army() -> void:
 	RM._refresh_stats()
 	var units_before := int(r.purchased["naji"]) + int(r.purchased["fire"])
 	r.moncoin = 5000.0
+	RM.zone = RM.Zone.CRUISE   # auto-buy rests on New Ground (GDD 5.4); these checks are about what it buys
 	Spending.auto_spend(r)
 	_check(int(r.purchased["naji"]) + int(r.purchased["fire"]) == units_before and r.level("cp:naji") > 0,
 		"auto: Act 1 auto-spend buys Power lines, no units")
@@ -1409,7 +2338,7 @@ func _run_cards() -> void:
 	Profile.reset()
 
 
-## Mouse strike (GDD 3.7): single target until the first area bonus, the short click buffer, the spell's flight, the
+## Mouse strike (GDD 3.7): single target until the first area bonus, free clicking, Auto-Strike, the spell's flight, the
 ## sprite-sized hit area; Swarm members and crowds spread over lanes (GDD 2.3); the camera frames the lanes in use
 ## (GDD 13.1); a double click on a node tile buys it (GDD 12).
 func _run_mouse() -> void:
@@ -1434,23 +2363,64 @@ func _run_mouse() -> void:
 		steps += 1
 	_check(absf(steps * RM.DT - float(P["mouse_bolt_s"])) <= RM.DT * 1.5, "mouse: the spell lands after mouse_bolt_s (%d steps)" % steps)
 	_check((float(a["hp"]) < 1.0e6) != (float(b["hp"]) < 1.0e6), "mouse: a single-target strike hits one of two stacked enemies")
-	var hp0 := float(a["hp"]) + float(b["hp"])
-	RM.click(CombatSim.pos_of(a))   # far inside the cooldown: this click must be dropped, not played late
-	for i in 45:
+	# every click strikes at once: no cooldown between manual strikes, only the anti-autoclicker cap
+	var cap_s := 1.0 / float(P["mouse_click_cap_cps"])
+	var casts := [0]
+	var count_cast := func(_t: Vector2, _manual: bool) -> void: casts[0] += 1
+	EventBus.mouse_cast.connect(count_cast)
+	for i in 60:   # one second, a click every other step (30 clicks/s)
+		if i % 2 == 0:
+			RM.click(CombatSim.pos_of(a))
 		RM.combat_step(RM.DT)
-	_check(float(a["hp"]) + float(b["hp"]) == hp0 and RM.bolts.is_empty() and RM.mouse_cd == 0.0,
-		"mouse: a click early in the cooldown is dropped (no late strike)")
-	RM.click(CombatSim.pos_of(a))
-	RM.combat_step(RM.DT)
-	_step_until(func() -> bool: return RM.mouse_cd <= float(P["mouse_click_buffer_s"]) * 0.5, 60)
-	var at := CombatSim.pos_of(a) + Vector2(3, 0)
-	RM.click(at)
-	RM.cursor = Vector2(-500, -500)   # the cursor moves away; the buffered click still strikes where it was made
-	var cast := false
+	_check(casts[0] >= int(P["mouse_click_cap_cps"]) - 1 and casts[0] <= int(P["mouse_click_cap_cps"]) + 1,
+		"mouse: clicks strike at once, capped at mouse_click_cap_cps (%d casts in 1 s of 30 clicks/s)" % casts[0])
 	for i in 12:
 		RM.combat_step(RM.DT)
-		cast = cast or RM.bolts.size() == 1
-	_check(cast, "mouse: a click just before the cooldown ends is kept and strikes at the clicked point")
+	casts[0] = 0
+	for i in 60:   # 4 clicks a second: every one of them strikes
+		if i % 15 == 0:
+			RM.click(CombatSim.pos_of(a))
+		RM.combat_step(RM.DT)
+	_check(casts[0] == 4 and cap_s < 0.25, "mouse: a normal clicking pace loses no click (%d of 4)" % casts[0])
+	# Auto-Strike: its own slow rate under the cursor, more per Node level, switched by the Auto strip / right click
+	casts[0] = 0
+	RM.cursor = CombatSim.pos_of(a)
+	RM.cursor_inside = true
+	for i in 120:
+		RM.combat_step(RM.DT)
+	_check(casts[0] == 0, "auto-strike: nothing strikes by itself without the Node")
+	var per_lv: Array[int] = []
+	for lv: int in [1, 5]:
+		Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "auto_strike": lv}
+		RM._stats_dirty = true
+		RM.combat_step(RM.DT)
+		casts[0] = 0
+		for i in 240:
+			RM.combat_step(RM.DT)
+		per_lv.append(casts[0])
+	var want1 := Formulas.auto_strike_rate(1, 1.0) * 4.0
+	var want5 := Formulas.auto_strike_rate(5, 1.0) * 4.0
+	_check(absf(per_lv[0] - want1) <= 1.0 and absf(per_lv[1] - want5) <= 1.0 and per_lv[1] > per_lv[0],
+		"auto-strike: level 1 is slow, level 5 reaches a normal player's pace (%d and %d casts in 4 s)" % [per_lv[0], per_lv[1]])
+	_check(is_equal_approx(Formulas.auto_strike_rate(5, 99.0), float(P["mouse_normal_cps"]) * float(P["auto_strike_max_mult"])),
+		"auto-strike: the top speed is auto_strike_max_mult x a normal player's clicks")
+	casts[0] = 0
+	for i in 60:
+		if i % 15 == 0:
+			RM.click(CombatSim.pos_of(a))
+		RM.combat_step(RM.DT)
+	_check(casts[0] >= 4 + int(Formulas.auto_strike_rate(5, 1.0)) - 1, "auto-strike: manual clicks add to it (%d casts in 1 s)" % casts[0])
+	_check(RM.toggle_auto_strike() and not RM.auto_strike_on(), "auto-strike: the switch turns it off")
+	casts[0] = 0
+	for i in 120:
+		RM.combat_step(RM.DT)
+	_check(casts[0] == 0, "auto-strike: switched off it does not strike")
+	RM.toggle_auto_strike()
+	_check(RM.auto_strike_on(), "auto-strike: the switch turns it back on")
+	RM.cursor_inside = false
+	EventBus.mouse_cast.disconnect(count_cast)
+	Profile.nodes = {"awakening": 1}
+	RM._stats_dirty = true
 	for i in 40:
 		RM.combat_step(RM.DT)
 	# area: the first area bonus turns the strike into a circle
@@ -1867,7 +2837,7 @@ func _run_card_fx() -> void:
 	RM.heal_acc = 0.0
 	r.floor_num = 150                                                    # big coins: no rounding in the ratio below
 	r.hero_hp = r.max_hp * 0.5
-	r.kills = int(P["vampiric_kills"]) - 1
+	r.packs_killed = int(P["vampiric_kills"]) - 1   # Vampiric Harvest counts whole enemies (a pack once)
 	var k1 := _dummy(RM.combat, 100.0, 1.0)
 	k1["hp"] = 0.0
 	RM._collect_dead()
@@ -2100,6 +3070,7 @@ func _run_fusion() -> void:
 	r.fusion_bank = 0.0
 	var paid: float = RM._pay(1.0e6)
 	_check(is_equal_approx(r.fusion_bank, paid * 0.5), "fusion: Reserve banks its share of income")
+	RM.zone = RM.Zone.CRUISE   # auto-buy rests on New Ground (GDD 5.4)
 	Spending.auto_spend(r)
 	_check(r.moncoin >= r.fusion_bank - 1e-6 and r.moncoin < paid, "fusion: auto-buy spends only above the Reserve")
 	# Excluded Classes: auto-recruit skips them
@@ -2321,8 +3292,9 @@ func _run_endless() -> void:
 	Profile.from_dict(d)
 	_check(Profile.asc == ca + charges and Profile.endless_record == 260 and not Profile.eternity_complete,
 		"endless: Ascension and record survive the save")
-	# second run: band = record at start - endless_asc_band; Boss Pass charges inside it only
-	RM.start_run()
+	# second run: band = record at start - endless_asc_band; Boss Pass charges inside it only (started on F1, so the
+	# skipped floors pay no charge before the checks)
+	RM.start_run(1)
 	RM.run.floor_num = 240
 	RM._boss_pass()
 	_check(RM.run.asc_charges == 0, "endless: a Boss Pass below the band gives no charge")
@@ -2334,7 +3306,7 @@ func _run_endless() -> void:
 	RM._start_wave(0)
 	var e: Dictionary = RM.combat.enemies[0]
 	var role_hp := float(GameData.roles[str(e["role"])]["hp"])
-	_check(is_equal_approx(float(e["max_hp"]), Formulas.enemy_hp(250, Profile.asc, role_hp))
+	_check(is_equal_approx(float(e["max_hp"]), Formulas.enemy_hp(250, Profile.asc, role_hp * Formulas.pack_hp_mult(250)))
 		and Formulas.hp(250, Profile.asc) < Formulas.hp(250, 0), "endless: wave enemies use the Ascension floor")
 	RM.dev_boss(270)
 	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.boss_hp(270, Profile.asc)),
@@ -2368,13 +3340,23 @@ func _run_endless() -> void:
 	_check(Visuals.region_color(250) != Visuals.element_color(str(GameData.region_for_floor(250)["element"]))
 		and Visuals.region_color(150) == Visuals.element_color(str(GameData.region_for_floor(150)["element"])),
 		"endless: Endless regions use the Eternal palette")
-	# late-game test profiles (GDD 12.5)
+	# test profiles (GDD 12.5)
+	DevSaves.apply("f50")
+	var n50 := Profile.nodes.size()
+	_check(Profile.rebirths == 0 and Profile.record_boss() == 50 and Profile.best_floor == 50 and n50 > 5,
+		"test save f50: Act 1, record boss F50, some of the tree (%d Nodes)" % n50)
+	DevSaves.apply("f100")
+	_check(Profile.rebirths == 0 and Profile.record_boss() == 90 and Profile.nodes.size() > n50
+		and Formulas.max_floor(0, false) == int(P["act1_last_floor"]),
+		"test save f100: Act 1 with the F100 gate ahead (record boss F90, a larger tree)")
 	DevSaves.apply("r1")
 	_check(Profile.rebirths == 1 and Profile.has_rb("rb_elemental_fusion") and Profile.record_boss() == 0,
 		"test save r1: R1 start with Elemental Fusion")
-	DevSaves.apply("r5")
-	_check(Profile.rebirths == 5 and Profile.record_boss() == 150 and Profile.nodes.size() > 10
-		and Profile.rc_earned == 5, "test save r5: R5, record boss F150, a bought tree")
+	DevSaves.apply("act2")
+	_check(Profile.rebirths >= 1 and Profile.record_boss() >= 150 and Profile.nodes.size() > 10
+		and Profile.rc_earned == Profile.rebirths and Profile.rebirth_rights() > 0,
+		"test save act2: the sim player's Act 2 frontier (R%d, record boss F%d, %d Nodes, Rebirth waiting)"
+		% [Profile.rebirths, Profile.record_boss(), Profile.nodes.size()])
 	DevSaves.apply("crown")
 	_check(Profile.crown and Profile.rc_tree_complete() and Profile.record_boss() == a2
 		and Formulas.max_floor(Profile.rebirths, Profile.crown) == int(P["endless_last_floor"]),
@@ -2389,10 +3371,10 @@ func _run_endless() -> void:
 	SaveManager.save_now()
 	var slot_before := FileAccess.get_file_as_string(SaveManager.path(SaveManager.slot, "json"))
 	var menu: CanvasLayer = load("res://scenes/ui/dev_menu.gd").new()
-	menu.call("_load", "r5")
+	menu.call("_load", "act2")
 	SaveManager.save_now()
 	Profile.buy_node("awakening")   # any later change asks for a save, which stays off
-	_check(Profile.rebirths == 5 and not SaveManager.autosave and slot_before.length() > 0
+	_check(Profile.rebirths >= 1 and not SaveManager.autosave and slot_before.length() > 0
 		and FileAccess.get_file_as_string(SaveManager.path(SaveManager.slot, "json")) == slot_before,
 		"dev menu: a loaded test profile is never saved over the slot")
 	menu.free()
@@ -2410,10 +3392,41 @@ func _run_achievements() -> void:
 	RM._reset_run_side()
 	RM.run = null
 	var bad: Array[String] = []
+	var steam_n := 0
 	for a: Dictionary in GameData.achievements:
-		if not AchievementSystem.known(str(a["condition"])) or str(a["steam_api_name"]) != "ACH_" + str(a["id"]).to_upper():
+		var api := str(a["steam_api_name"])
+		steam_n += 1 if api != "" else 0
+		if not AchievementSystem.known(str(a["condition"])) or (api != "" and api != "ACH_" + str(a["id"]).to_upper()) \
+				or Visuals.icon(str(a["icon"])) == null:
 			bad.append(str(a["id"]))
-	_check(GameData.achievements.size() == 31 and bad.is_empty(), "achievements: 31 valid conditions and ACH_ names %s" % [bad])
+	_check(steam_n == 31 and bad.is_empty(), "achievements: 31 Steam achievements, valid conditions, ACH_ names and icon art %s" % [bad])
+	_check(GameData.achievements.size() > steam_n + 20, "achievements: the game has more achievements than Steam (%d in all)" % GameData.achievements.size())
+	# Achievements screen: every achievement listed, spoilers hidden, progress shown, filters
+	var scr: Control = load("res://scenes/ui/achievements_screen.gd").new()
+	add_child(scr)
+	_check((scr.call("shown") as Array).size() == GameData.achievements.size(), "achievements screen: lists every achievement")
+	var reborn: Dictionary = {}
+	for a: Dictionary in GameData.achievements:
+		if str(a["id"]) == "reborn":
+			reborn = a
+	_check(not AchievementSystem.revealed(reborn) and _label_with(scr, tr("ach.reborn.name")) == null and _label_with(scr, tr("ui.ach.hidden_name")) != null,
+		"achievements screen: Rebirth achievements stay hidden before the first Rebirth")
+	_check(AchievementSystem.progress("kills >= 100") == [0.0, 100.0] and AchievementSystem.progress("boss:10").is_empty()
+		and AchievementSystem.progress("boss_kill_seconds <= 10").is_empty(), "achievements: counters report progress, the rest do not")
+	Profile.stats["kills"] = 250
+	Profile.achievements.append("first_blood")
+	scr.set("_filter", "done")
+	_check((scr.call("shown") as Array).size() == 1, "achievements screen: the Unlocked filter keeps the unlocked ones")
+	scr.set("_filter", "todo")
+	_check((scr.call("shown") as Array).size() == GameData.achievements.size() - 1, "achievements screen: the Locked filter keeps the rest")
+	Profile.rebirths = 1
+	_check(AchievementSystem.revealed(reborn), "achievements: the first Rebirth reveals its achievements")
+	var went := [0]
+	scr.connect("back_pressed", func() -> void: went[0] += 1)
+	_button_with(scr, "Back to Main Menu").pressed.emit()
+	_check(went[0] == 1, "achievements screen: Back to Main Menu returns")
+	scr.queue_free()
+	Profile.reset()
 	var heard: Array[String] = []
 	var cb := func(id: String) -> void: heard.append(id)
 	EventBus.achievement_unlocked.connect(cb)
@@ -2474,6 +3487,9 @@ func _run_perf() -> void:
 		RM.run.evo_units[cid] = 30.0
 	RM.run.fusions["fire+water"] = {"stars": 2, "units_naji": 20.0, "units_a": 20.0, "units_b": 20.0}
 	RM.mark_dirty()
+	var t_buy := Time.get_ticks_usec()
+	Spending.auto_spend(RM.run)   # the skipped floors' lump is spent once, before the measurement
+	print("  perf: first auto-buy of the Revive lump %.1f ms" % ((Time.get_ticks_usec() - t_buy) / 1000.0))
 	RM._start_wave(0)
 	for w in 12:
 		RM.combat.add_wave(F, w % 10, 6, 1.0, 0.0, true, Profile.asc)
@@ -2644,6 +3660,8 @@ func _fight_waves(r: RunState, count: int) -> Array:
 			RM.combat_step(RM.DT)
 			steps += 1
 		if RM.state == RM.State.END or res[0] < 0.0:
+			print("  fight stopped: wave %d, state %d, reason %s, hp %.0f/%.0f, enemies %d, %.1f s" % [k, RM.state,
+				r.death_reason, r.hero_hp, r.max_hp, RM.combat.enemies.size(), steps * RM.DT])
 			out = []
 			break
 		out[0] += float(res[0])
@@ -2703,3 +3721,4 @@ func _check(ok: bool, name: String) -> void:
 func _err(msg: String) -> void:
 	_fail += 1
 	printerr("FAIL " + msg)
+

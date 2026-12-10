@@ -5,17 +5,20 @@ extends Node
 const TEMPLATE_SLOTS := 5
 ## Lifetime counters kept in the save (achievements read them).
 const STAT_KEYS := ["play_seconds", "kills", "evolves", "fusions_made", "cards_picked", "mythic_cards",
-	"best_boss_kill_seconds", "best_run_blitz_floors"]
+	"best_boss_kill_seconds", "best_run_blitz_floors",
+	"skills_used", "charges_broken", "chests_opened", "wares_bought"]
 ## Automation choices kept in the profile (GDD 5.4): Realm Auto switches, Auto-Fusion Favorite, Fusion Reserve share,
 ## Excluded Classes.
-const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "fusion": true, "fusion_reserve": 0.0,
+const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "strike": true, "wave": true, "fusion": true,
+	"fusion_reserve": 0.0,
 	"exclude": []}
 ## Settings that do not change the game (GDD 12.3); the Settings screen edits them.
 const DEFAULT_SETTINGS := {
-	"window_mode": "fullscreen", "numbers": "short", "dmg_numbers": "all", "vfx": "full", "skip_seen_cutscenes": true,
+	"window_mode": "fullscreen", "numbers": "short", "dmg_numbers": "all", "vfx": "full", "skip_seen_cutscenes": true, "guides": true,
+	"dps_meter": false,
 	"audio": {"master": 0.8, "music": 0.6, "sfx": 0.7},
 	"keys": {"tab_upgrade": "1", "tab_majimon": "2", "tab_fusion": "3", "pause": "Space", "continuous_wave": "C",
-		"revive": "R", "select_card": "K"},
+		"revive": "R", "select_card": "K", "skill_nova": "Q", "skill_rally": "W", "skill_guard": "E"},
 }
 
 var nodes: Dictionary = {}            # node id -> level
@@ -27,11 +30,13 @@ var crown := false
 var boss_killed_cycle: Array[int] = []
 var runs := 0
 var best_floor := 0                    # highest floor reached in any run (main menu)
+var start_floor := 0                   # Revive start floor chosen in the Node Tree (0 = the highest; GDD 2.4)
 var prologue_done := false
 var automation: Dictionary = {}       # Realm Auto switches, Fusion Reserve and Excluded Classes (DEFAULT_AUTOMATION)
 var rb: Dictionary = {}               # Rebirth node id -> true (GDD 7.3)
 var rc_earned := 0                    # Rebirth Coin earned in total
 var eternal_power := 0                # Eternal Power levels (GDD 7.4)
+var resolve := 0                      # Resolve stacks (GDD 2.4): lost runs since the last new Region Boss of this cycle
 var relic := false                    # Aurelia Sovereign Relic (F200 boss)
 var asc := 0                          # Eternal Ascension level (GDD 8.2): Endless enemies use F - endless_asc_floors x asc
 var endless_record := 0               # highest Endless floor reached (act2_last_floor until Endless starts)
@@ -64,11 +69,13 @@ func reset() -> void:
 	boss_killed_cycle = []
 	runs = 0
 	best_floor = 0
+	start_floor = 0
 	prologue_done = false
 	automation = DEFAULT_AUTOMATION.duplicate(true)
 	rb = {}
 	rc_earned = 0
 	eternal_power = 0
+	resolve = 0
 	relic = false
 	asc = 0
 	endless_record = int(GameData.P["act2_last_floor"])
@@ -142,10 +149,11 @@ func to_dict() -> Dictionary:
 		"currencies": {"nc": nodecoin, "mc": mutatecoin, "rc": rebirthcoin, "rc_earned": rc_earned},
 		"nodes": nodes.duplicate(), "templates": templates.duplicate(true), "node_template": node_template,
 		"rebirths": rebirths, "rb_nodes": rb_list, "eternal_power": eternal_power, "relic": relic,
+		"resolve": resolve,
 		"endless": {"asc": asc, "record": endless_record, "rewarded": endless_rewarded, "complete": eternity_complete},
 		"fusion_collection": fusion_collection.duplicate(), "fusion_favorites": fusion_favorites.duplicate(),
 		"boss_killed_cycle": boss_killed_cycle.duplicate(), "boss_killed_ever": boss_killed_ever.duplicate(),
-		"best_floor": best_floor, "crown": crown, "prologue_done": prologue_done,
+		"best_floor": best_floor, "start_floor": start_floor, "crown": crown, "prologue_done": prologue_done,
 		"automation": automation.duplicate(true), "backline": backline.duplicate(), "focus": focus.duplicate(),
 		"hints_seen": hints_seen.duplicate(), "settings": settings.duplicate(true), "stats": st,
 		"achievements": achievements.duplicate(), "evolved_classes": evolved_classes.duplicate(),
@@ -178,6 +186,7 @@ func from_dict(d: Dictionary) -> void:
 		if GameData.rb_by_id.has(str(id)):
 			rb[str(id)] = true
 	eternal_power = int(d.get("eternal_power", 0))
+	resolve = clampi(int(d.get("resolve", 0)), 0, int(GameData.P["resolve_max"]))
 	relic = bool(d.get("relic", false))
 	var en: Dictionary = d.get("endless", {})
 	asc = int(en.get("asc", 0))
@@ -195,6 +204,7 @@ func from_dict(d: Dictionary) -> void:
 	for f in d.get("boss_killed_ever", []):
 		boss_killed_ever.append(int(f))
 	best_floor = int(d.get("best_floor", 0))
+	start_floor = int(d.get("start_floor", 0))
 	crown = bool(d.get("crown", false))
 	prologue_done = bool(d.get("prologue_done", false))
 	var au: Dictionary = d.get("automation", {})
@@ -249,6 +259,17 @@ func apply_template(i: int) -> int:
 		return 0
 	respec()
 	return fill_template(i)
+
+
+## Sum of an "add" or "count" stat over the owned Nodes alone (no run, no cards), capped like StatSystem.add.
+func node_stat(stat: String) -> float:
+	var v := 0.0
+	for id: String in nodes:
+		for e: Array in (GameData.node_by_id[id]["effects"] as Array):
+			if str(e[0]) == stat:
+				v += float(e[1]) * int(nodes[id])
+	var cap: Variant = GameData.stats[stat]["cap"]
+	return v if cap == null else minf(v, float(cap))
 
 
 ## Current level of a Normal Node (0 if not bought).
@@ -328,6 +349,14 @@ func node_parent_ok(id: String) -> bool:
 	return n["parent"] == null or node_level(str(n["parent"])) > 0
 
 
+## Id of an owned node that excludes this one (mutually exclusive paths, GDD 6.6), or "" when none does.
+func node_barred_by(id: String) -> String:
+	for x: String in GameData.node_by_id[id].get("excludes", []):
+		if node_level(x) > 0:
+			return x
+	return ""
+
+
 ## Price of the next level of a node, or -1 when maxed.
 func node_next_cost(id: String) -> float:
 	var n: Dictionary = GameData.node_by_id[id]
@@ -340,7 +369,7 @@ func node_next_cost(id: String) -> float:
 ## True when the next level can be bought now.
 func can_buy_node(id: String) -> bool:
 	var n: Dictionary = GameData.node_by_id[id]
-	if bool(n.get("sealed_until_rebirth", false)) and rebirths == 0:
+	if rebirths < int(n.get("req_rebirth", 0)) or node_barred_by(id) != "":
 		return false
 	if not node_parent_ok(id):
 		return false
@@ -457,6 +486,7 @@ func grant_rebirth_steps(steps: int) -> void:
 func do_rebirth() -> void:
 	var P := GameData.P
 	grant_rebirth_steps(maxi(1, rebirth_rights()))
+	resolve = 0
 	var keep_merge := node_level("merge_mastery") if has_rb("rb_keep_merge") else 0
 	var kept := {}
 	for id: String in nodes:

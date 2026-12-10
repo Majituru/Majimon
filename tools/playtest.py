@@ -16,13 +16,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sim
 
 MAX_HOURS = 40.0
+MAX_RUNS = 2500         # bu kadar run'da bitiremeyen oyuncu tipi takilmis sayilir (rapor suresini de sinirlar)
 IDLE_S = 120.0          # kullanici kurali: oyuncu 2-3 dk boyunca hicbir sey satin almadan kalmamali
 
 
 def play(args):
     """Bir (politika, tohum) oyununu oynatir ve olcumleri dondurur."""
     policy, seed = args
-    prof = sim.simulate(seed=seed, max_hours=MAX_HOURS, policy=policy)
+    prof = sim.simulate(seed=seed, max_hours=MAX_HOURS, policy=policy, max_runs=MAX_RUNS)
     log = prof.log
     out = dict(policy=policy, seed=seed, runs=len(log), hours=prof.time / 3600.0, crown=prof.crown,
                rebirths=prof.rebirths)

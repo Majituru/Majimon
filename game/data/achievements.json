@@ -2,156 +2,463 @@
  {
   "id": "first_steps",
   "steam_api_name": "ACH_FIRST_STEPS",
-  "condition": "flag:prologue_done"
+  "condition": "flag:prologue_done",
+  "icon": "trail",
+  "reveal": ""
  },
  {
   "id": "awakening",
   "steam_api_name": "ACH_AWAKENING",
-  "condition": "node:awakening"
+  "condition": "node:awakening",
+  "icon": "awakening_b",
+  "reveal": ""
  },
  {
   "id": "first_boss",
   "steam_api_name": "ACH_FIRST_BOSS",
-  "condition": "boss:10"
+  "condition": "boss:10",
+  "icon": "might_b",
+  "reveal": ""
  },
  {
   "id": "first_evolve",
   "steam_api_name": "ACH_FIRST_EVOLVE",
-  "condition": "evolves >= 1"
+  "condition": "evolves >= 1",
+  "icon": "evolve",
+  "reveal": ""
  },
  {
   "id": "hands_free",
   "steam_api_name": "ACH_HANDS_FREE",
-  "condition": "node:auto_strike"
+  "condition": "node:auto_strike",
+  "icon": "auto_strike_b",
+  "reveal": ""
  },
  {
   "id": "blitz",
   "steam_api_name": "ACH_BLITZ",
-  "condition": "best_run_blitz_floors >= 50"
+  "condition": "best_run_blitz_floors >= 50",
+  "icon": "blitz",
+  "reveal": ""
  },
  {
   "id": "halfway_wild",
   "steam_api_name": "ACH_HALFWAY_WILD",
-  "condition": "boss:50"
+  "condition": "boss:50",
+  "icon": "wave_rush",
+  "reveal": ""
  },
  {
   "id": "full_roster",
   "steam_api_name": "ACH_FULL_ROSTER",
-  "condition": "classes_unlocked >= 9"
+  "condition": "classes_unlocked >= 9",
+  "icon": "kinship",
+  "reveal": ""
  },
  {
   "id": "hearthwood_saved",
   "steam_api_name": "ACH_HEARTHWOOD_SAVED",
-  "condition": "boss:100"
+  "condition": "boss:100",
+  "icon": "bond_cycle",
+  "reveal": ""
  },
  {
   "id": "reborn",
   "steam_api_name": "ACH_REBORN",
-  "condition": "rebirths >= 1"
+  "condition": "rebirths >= 1",
+  "icon": "continuous_b",
+  "reveal": "rebirth"
  },
  {
   "id": "first_fusion",
   "steam_api_name": "ACH_FIRST_FUSION",
-  "condition": "fusions_made >= 1"
+  "condition": "fusions_made >= 1",
+  "icon": "fusion_b",
+  "reveal": "rebirth"
  },
  {
   "id": "fully_evolved",
   "steam_api_name": "ACH_FULLY_EVOLVED",
-  "condition": "classes_evolved >= 9"
+  "condition": "classes_evolved >= 9",
+  "icon": "novaji",
+  "reveal": ""
  },
  {
   "id": "deep_roots",
   "steam_api_name": "ACH_DEEP_ROOTS",
-  "condition": "node_levels >= 100"
+  "condition": "node_levels >= 100",
+  "icon": "elem_life_b",
+  "reveal": ""
  },
  {
   "id": "mythic_draw",
   "steam_api_name": "ACH_MYTHIC_DRAW",
-  "condition": "mythic_cards >= 1"
+  "condition": "mythic_cards >= 1",
+  "icon": "double_card_b",
+  "reveal": ""
  },
  {
   "id": "legion",
   "steam_api_name": "ACH_LEGION",
-  "condition": "run_class_units >= 100"
+  "condition": "run_class_units >= 100",
+  "icon": "wave_density_b",
+  "reveal": ""
  },
  {
   "id": "card_collector",
   "steam_api_name": "ACH_CARD_COLLECTOR",
-  "condition": "cards_picked >= 100"
+  "condition": "cards_picked >= 100",
+  "icon": "card_choice_b",
+  "reveal": ""
  },
  {
   "id": "swift_justice",
   "steam_api_name": "ACH_SWIFT_JUSTICE",
-  "condition": "boss_kill_seconds <= 10"
+  "condition": "boss_kill_seconds <= 10",
+  "icon": "speed",
+  "reveal": ""
  },
  {
   "id": "master_of_elements",
   "steam_api_name": "ACH_MASTER_OF_ELEMENTS",
-  "condition": "fusion_collection >= 28"
+  "condition": "fusion_collection >= 28",
+  "icon": "fusion",
+  "reveal": "rebirth"
  },
  {
   "id": "tenfold",
   "steam_api_name": "ACH_TENFOLD",
-  "condition": "rebirths >= 10"
+  "condition": "rebirths >= 10",
+  "icon": "novaji_b",
+  "reveal": "rebirth"
  },
  {
   "id": "rebirth_architect",
   "steam_api_name": "ACH_REBIRTH_ARCHITECT",
-  "condition": "flag:rb_tree_complete"
+  "condition": "flag:rb_tree_complete",
+  "icon": "upgrade_cap",
+  "reveal": "rebirth"
  },
  {
   "id": "the_capital",
   "steam_api_name": "ACH_THE_CAPITAL",
-  "condition": "floor_reached >= 191"
+  "condition": "floor_reached >= 191",
+  "icon": "elem_light_b",
+  "reveal": "rebirth"
  },
  {
   "id": "chancellor_falls",
   "steam_api_name": "ACH_CHANCELLOR_FALLS",
-  "condition": "boss:200"
+  "condition": "boss:200",
+  "icon": "glass_cannon_b",
+  "reveal": "rebirth"
  },
  {
   "id": "crown_of_eternity",
   "steam_api_name": "ACH_CROWN_OF_ETERNITY",
-  "condition": "flag:crown"
+  "condition": "flag:crown",
+  "icon": "naji_mastery_b",
+  "reveal": "crown"
  },
  {
   "id": "tree_of_life",
   "steam_api_name": "ACH_TREE_OF_LIFE",
-  "condition": "flag:node_tree_complete"
+  "condition": "flag:node_tree_complete",
+  "icon": "elem_life",
+  "reveal": ""
  },
  {
   "id": "beyond_the_crown",
   "steam_api_name": "ACH_BEYOND_THE_CROWN",
-  "condition": "floor_reached >= 300"
+  "condition": "floor_reached >= 300",
+  "icon": "blitz_b",
+  "reveal": "crown"
  },
  {
   "id": "half_a_thousand",
   "steam_api_name": "ACH_HALF_A_THOUSAND",
-  "condition": "floor_reached >= 500"
+  "condition": "floor_reached >= 500",
+  "icon": "marathoner_b",
+  "reveal": "crown"
  },
  {
   "id": "ascendant",
   "steam_api_name": "ACH_ASCENDANT",
-  "condition": "ascension >= 50"
+  "condition": "ascension >= 50",
+  "icon": "upgrade_cap_b",
+  "reveal": "crown"
  },
  {
   "id": "eternal_power",
   "steam_api_name": "ACH_ETERNAL_POWER",
-  "condition": "eternal_power >= 10"
+  "condition": "eternal_power >= 10",
+  "icon": "stamina_b",
+  "reveal": "crown"
  },
  {
   "id": "monster_hunter",
   "steam_api_name": "ACH_MONSTER_HUNTER",
-  "condition": "kills >= 100000"
+  "condition": "kills >= 100000",
+  "icon": "elem_death",
+  "reveal": ""
  },
  {
   "id": "three_quarters",
   "steam_api_name": "ACH_THREE_QUARTERS",
-  "condition": "floor_reached >= 750"
+  "condition": "floor_reached >= 750",
+  "icon": "marathoner",
+  "reveal": "crown"
  },
  {
   "id": "eternity_complete",
   "steam_api_name": "ACH_ETERNITY_COMPLETE",
-  "condition": "boss:999"
+  "condition": "boss:999",
+  "icon": "elem_light",
+  "reveal": "crown"
+ },
+ {
+  "id": "first_blood",
+  "steam_api_name": "",
+  "condition": "kills >= 100",
+  "icon": "mouse_dmg",
+  "reveal": ""
+ },
+ {
+  "id": "slayer",
+  "steam_api_name": "",
+  "condition": "kills >= 10000",
+  "icon": "elem_death_b",
+  "reveal": ""
+ },
+ {
+  "id": "ten_runs",
+  "steam_api_name": "",
+  "condition": "runs >= 10",
+  "icon": "pace",
+  "reveal": ""
+ },
+ {
+  "id": "hundred_runs",
+  "steam_api_name": "",
+  "condition": "runs >= 100",
+  "icon": "pace_b",
+  "reveal": ""
+ },
+ {
+  "id": "play_1h",
+  "steam_api_name": "",
+  "condition": "play_seconds >= 3600",
+  "icon": "skill_haste_b",
+  "reveal": ""
+ },
+ {
+  "id": "play_10h",
+  "steam_api_name": "",
+  "condition": "play_seconds >= 36000",
+  "icon": "skill_haste",
+  "reveal": ""
+ },
+ {
+  "id": "second_region",
+  "steam_api_name": "",
+  "condition": "boss:20",
+  "icon": "might",
+  "reveal": ""
+ },
+ {
+  "id": "deep_delver",
+  "steam_api_name": "",
+  "condition": "boss:30",
+  "icon": "iron_hide_b",
+  "reveal": ""
+ },
+ {
+  "id": "seven_down",
+  "steam_api_name": "",
+  "condition": "boss:70",
+  "icon": "bond_wraith",
+  "reveal": ""
+ },
+ {
+  "id": "act2_veteran",
+  "steam_api_name": "",
+  "condition": "boss:150",
+  "icon": "glass_cannon",
+  "reveal": "rebirth"
+ },
+ {
+  "id": "boss_hunter",
+  "steam_api_name": "",
+  "condition": "bosses_killed >= 25",
+  "icon": "beastmaster_b",
+  "reveal": ""
+ },
+ {
+  "id": "fast_hands",
+  "steam_api_name": "",
+  "condition": "boss_kill_seconds <= 30",
+  "icon": "speed_b",
+  "reveal": ""
+ },
+ {
+  "id": "first_pick",
+  "steam_api_name": "",
+  "condition": "cards_picked >= 1",
+  "icon": "card_luck",
+  "reveal": ""
+ },
+ {
+  "id": "card_shark",
+  "steam_api_name": "",
+  "condition": "cards_picked >= 500",
+  "icon": "card_luck_b",
+  "reveal": ""
+ },
+ {
+  "id": "treasure",
+  "steam_api_name": "",
+  "condition": "chests_opened >= 1",
+  "icon": "chest",
+  "reveal": ""
+ },
+ {
+  "id": "treasure_hunter",
+  "steam_api_name": "",
+  "condition": "chests_opened >= 25",
+  "icon": "chest_open",
+  "reveal": ""
+ },
+ {
+  "id": "hoarder",
+  "steam_api_name": "",
+  "condition": "chests_opened >= 200",
+  "icon": "chest_iron",
+  "reveal": ""
+ },
+ {
+  "id": "breaker",
+  "steam_api_name": "",
+  "condition": "charges_broken >= 1",
+  "icon": "weak_point",
+  "reveal": ""
+ },
+ {
+  "id": "unbreakable",
+  "steam_api_name": "",
+  "condition": "charges_broken >= 50",
+  "icon": "weak_point_crack",
+  "reveal": ""
+ },
+ {
+  "id": "spellcaster",
+  "steam_api_name": "",
+  "condition": "skills_used >= 1",
+  "icon": "skill_nova",
+  "reveal": ""
+ },
+ {
+  "id": "archmage",
+  "steam_api_name": "",
+  "condition": "skills_used >= 500",
+  "icon": "spellblade",
+  "reveal": ""
+ },
+ {
+  "id": "good_customer",
+  "steam_api_name": "",
+  "condition": "wares_bought >= 1",
+  "icon": "merchant_bag",
+  "reveal": ""
+ },
+ {
+  "id": "best_customer",
+  "steam_api_name": "",
+  "condition": "wares_bought >= 50",
+  "icon": "merchant_face",
+  "reveal": ""
+ },
+ {
+  "id": "small_squad",
+  "steam_api_name": "",
+  "condition": "classes_unlocked >= 3",
+  "icon": "kinship_b",
+  "reveal": ""
+ },
+ {
+  "id": "big_family",
+  "steam_api_name": "",
+  "condition": "classes_unlocked >= 6",
+  "icon": "recruit_b",
+  "reveal": ""
+ },
+ {
+  "id": "platoon",
+  "steam_api_name": "",
+  "condition": "run_class_units >= 25",
+  "icon": "wave_density",
+  "reveal": ""
+ },
+ {
+  "id": "evolution_expert",
+  "steam_api_name": "",
+  "condition": "evolves >= 25",
+  "icon": "merge",
+  "reveal": ""
+ },
+ {
+  "id": "sprouting",
+  "steam_api_name": "",
+  "condition": "node_levels >= 25",
+  "icon": "regen",
+  "reveal": ""
+ },
+ {
+  "id": "great_canopy",
+  "steam_api_name": "",
+  "condition": "node_levels >= 250",
+  "icon": "bond_cycle_b",
+  "reveal": ""
+ },
+ {
+  "id": "quick_feet",
+  "steam_api_name": "",
+  "condition": "best_run_blitz_floors >= 10",
+  "icon": "second_wind_b",
+  "reveal": ""
+ },
+ {
+  "id": "third_life",
+  "steam_api_name": "",
+  "condition": "rebirths >= 3",
+  "icon": "continuous",
+  "reveal": "rebirth"
+ },
+ {
+  "id": "fifth_life",
+  "steam_api_name": "",
+  "condition": "rebirths >= 5",
+  "icon": "bond_radiant",
+  "reveal": "rebirth"
+ },
+ {
+  "id": "alchemist",
+  "steam_api_name": "",
+  "condition": "fusion_collection >= 5",
+  "icon": "bond_mire_b",
+  "reveal": "rebirth"
+ },
+ {
+  "id": "half_the_table",
+  "steam_api_name": "",
+  "condition": "fusion_collection >= 14",
+  "icon": "bond_radiant_b",
+  "reveal": "rebirth"
+ },
+ {
+  "id": "rising",
+  "steam_api_name": "",
+  "condition": "ascension >= 10",
+  "icon": "armor_b",
+  "reveal": "crown"
  }
 ]

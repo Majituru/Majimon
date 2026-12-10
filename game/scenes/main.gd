@@ -73,7 +73,7 @@ func _ready() -> void:
 		_dev_endurance(11)
 		Profile.boss_killed_cycle.assign(range(10, 101, 10))
 	for a: String in args:
-		if a.begins_with("--test-save="):   # developer: late-game test profile (GDD 12.5): r1, r5, crown
+		if a.begins_with("--test-save="):   # developer: test profile (GDD 12.5): f50, f100, r1, act2, crown
 			DevSaves.apply(a.get_slice("=", 1))
 			show_menu()
 	if args.has("--dev-endless"):  # developer: Crown profile deep in Endless (Ascension screen, Eternal palette)
@@ -86,10 +86,20 @@ func _ready() -> void:
 		Profile.best_floor = 340
 		for f in range(210, 341, 10):
 			Profile.boss_killed_cycle.append(f)
+	for a: String in args:
+		if a.begins_with("--dev-nodes="):   # developer: own these Nodes, e.g. --dev-nodes=kinship:2,glass_cannon:1 (Node Tree looks)
+			for part: String in a.get_slice("=", 1).split(","):
+				Profile.nodes[part.get_slice(":", 0)] = int(part.get_slice(":", 1))
+		if a.begins_with("--dev-rebirths="):   # developer: Rebirth count (Echo branch looks)
+			Profile.rebirths = int(a.get_slice("=", 1))
 	if args.has("--screen=nodes"):
 		show_nodes()
 	if args.has("--screen=ascension"):
 		show_ascension()
+	if args.has("--screen=achievements"):
+		show_achievements()
+	if args.has("--menu"):   # developer: open the game menu over the screen (screenshots)
+		open_menu.call_deferred()
 	if args.has("--dev-menu"):   # developer: open the F12 menu (screenshots)
 		toggle_dev_menu()
 	for a: String in args:
@@ -139,8 +149,18 @@ func _ready() -> void:
 			GameData.P[a.get_slice("=", 1).get_slice(":", 0)] = float(a.get_slice(":", 1))
 		if a.begins_with("--dev-stat="):   # developer: extra stat, e.g. --dev-stat=wave_density:6 (screenshots)
 			RunManager.dev_bonus[a.get_slice("=", 1).get_slice(":", 0)] = float(a.get_slice(":", 1))
+	if args.has("--dev-dps"):   # developer: the DPS meter starts open (screenshots)
+		Profile.settings["dps_meter"] = true
 	if OS.get_cmdline_user_args().has("--autoplay"):  # developer: start a run with auto strike
 		RunManager.force_auto_strike = not OS.get_cmdline_user_args().has("--nostrike")
+		RunManager.force_spend = not args.has("--nobuy")   # the bot buys units and Upgrades like the sim player (--nobuy: only the profile's automation)
+		RunManager.force_wave_start = not args.has("--prep")   # the bot presses Start Wave at once (--prep: it waits there)
+		if args.has("--prep"):   # ... and Auto Wave Start stays off, so the Revive stop can be seen
+			Profile.automation["wave"] = false
+		for a: String in args:
+			if a.begins_with("--start="):   # developer: the start floor of the run (default: the highest)
+				Profile.start_floor = a.trim_prefix("--start=").to_int()
+		Guide.enabled = OS.get_cmdline_user_args().has("--guides")   # screenshots are not held by guides
 		if args.has("--skip-story"):  # developer: a fresh profile goes straight to its first run
 			Profile.prologue_done = true
 		revive()
@@ -158,6 +178,31 @@ func _ready() -> void:
 					Spending.buy_unit(r, c)
 			Spending.evolve(r, "fire")
 		for a: String in args:
+			if a.begins_with("--dev-boss="):   # developer: after t s jump to the boss of floor F with every hero skill unlocked and a chest on the field; optional third number: seconds later every skill is used, e.g. --dev-boss=10:2:9
+				var boss_floor := int(a.get_slice("=", 1).get_slice(":", 0))
+				for f: Variant in GameData.P["skill_unlock_boss"]:
+					if not Profile.boss_killed_ever.has(int(f)):
+						Profile.boss_killed_ever.append(int(f))
+				get_tree().create_timer(float(a.get_slice(":", 1))).timeout.connect(func() -> void:
+					if RunManager.run != null and RunManager.state != RunManager.State.END:
+						RunManager.dev_boss(boss_floor)
+						RunManager.chests.append({"pos": CombatSim.HERO_POS + Vector2(170, 48), "left": 60.0, "floor": boss_floor, "units": 1.0})
+						if a.get_slice_count(":") >= 3:
+							get_tree().create_timer(float(a.get_slice(":", 2))).timeout.connect(func() -> void:
+								for id: String in HeroSkills.IDS:
+									RunManager.use_skill(id)))
+			if a.begins_with("--dev-shop="):   # developer: the Merchant comes after t s; with a second number his screen opens that many seconds later, e.g. --dev-shop=2:1
+				get_tree().create_timer(float(a.get_slice("=", 1).get_slice(":", 0))).timeout.connect(func() -> void:
+					RunManager.dev_shop()
+					if a.get_slice_count(":") >= 2:
+						get_tree().create_timer(float(a.get_slice(":", 1))).timeout.connect(func() -> void:
+							if _screen_is("realm"):
+								_screen.call("open_shop")))
+			if a.begins_with("--dev-chest="):   # developer: a chest drops after t s; a second number opens it that many seconds later, e.g. --dev-chest=2:1.5
+				get_tree().create_timer(float(a.get_slice("=", 1).get_slice(":", 0))).timeout.connect(func() -> void:
+					RunManager.dev_chest()
+					if a.get_slice_count(":") >= 2:
+						get_tree().create_timer(float(a.get_slice(":", 1))).timeout.connect(func() -> void: RunManager.dev_chest(true)))
 			if a.begins_with("--dev-skill="):   # developer: every class skill recharges in that many seconds (effect checks)
 				for c: Dictionary in GameData.classes:
 					c["skill_cd"] = float(a.get_slice("=", 1))
@@ -261,7 +306,8 @@ func show_menu() -> void:
 	_set_screen(m)
 
 
-## Revive: starts a run from F1 and opens the Realm; a saved run continues from the start of its floor instead.
+## Revive: starts a run on the start floor chosen in the Node Tree and opens the Realm; a saved run continues from the
+## start of its floor instead.
 ## The very first Revive plays the Prologue story first, then the first monsters come (GDD 6.2).
 func revive() -> void:
 	if not Profile.prologue_done and not (_saved_run is Dictionary):
@@ -277,7 +323,7 @@ func revive() -> void:
 		return
 	var last: StringName = &"" if RunManager.run == null else RunManager.run.death_reason
 	RNG.seed_run(Profile.run_seed())
-	RunManager.start_run()
+	RunManager.start_run(Profile.start_floor)
 	RunManager.begin_intro(&"get_up" if last == &"death" else &"revive")   # a short beat: the hero rises, then the first wave
 
 
@@ -304,6 +350,7 @@ func open_menu() -> void:
 	add_child(layer)
 	_menu = load("res://scenes/ui/pause_menu.gd").new()
 	_menu.set("in_run", false)
+	_menu.set("screen", (_screen.get_script() as Script).resource_path.get_file().get_basename())
 	_menu.theme = theme
 	_menu.connect("settings_requested", open_settings)
 	_menu.connect("quit_requested", func() -> void:
@@ -485,6 +532,11 @@ func show_nodes() -> void:
 	_set_screen(load("res://scenes/ui/node_tree_screen.gd").new())
 
 
+## Opens the Achievements screen (main menu; GDD 12.1).
+func show_achievements() -> void:
+	_set_screen(load("res://scenes/ui/achievements_screen.gd").new())
+
+
 ## Replaces the current screen. Screens between runs get the gear button that opens the game menu: the Node Tree has
 ## it in its top bar ("menu_requested"), the others get it in the top right corner.
 func _set_screen(c: Control) -> void:
@@ -492,17 +544,22 @@ func _set_screen(c: Control) -> void:
 	if _screen != null:
 		_screen.queue_free()
 	_screen = c
+	Audio.set_screen(c)   # its music follows (GDD 13.3)
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(c)
 	if c.has_signal("menu_requested"):
 		c.connect("menu_requested", open_menu)
 	elif _screen_is("summary") or _screen_is("rebirth_screen") or _screen_is("ascension_screen"):
-		var gear := UiTheme.gear_button(40.0)
+		var gear := UiTheme.menu_button(40.0)
 		gear.position = Vector2(1232, 4)
 		gear.pressed.connect(open_menu)
 		c.add_child(gear)
 	if c.has_signal("nodes_pressed"):
 		c.connect("nodes_pressed", show_nodes)
+	if c.has_signal("achievements_pressed"):
+		c.connect("achievements_pressed", show_achievements)
+	if c.has_signal("back_pressed"):
+		c.connect("back_pressed", show_menu)
 	if c.has_signal("revive_pressed"):
 		c.connect("revive_pressed", revive)
 	if c.has_signal("profile_selected"):

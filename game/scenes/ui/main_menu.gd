@@ -4,8 +4,10 @@ extends Control
 
 ## Player pressed Revive (or Continue).
 signal revive_pressed
-## Node Tree was pressed (shown once a run has been finished and no run waits).
+## Continue was pressed on a played profile with no waiting run: the Node Tree opens (the next run starts there).
 signal nodes_pressed
+## Achievements was pressed.
+signal achievements_pressed
 ## Player chose another profile slot.
 signal profile_selected(slot: int)
 ## Player opened Settings.
@@ -31,13 +33,20 @@ func _ready() -> void:
 	v.size = Vector2(380, 0)
 	v.add_theme_constant_override("separation", 12)
 	add_child(v)
-	var revive := _menu_button(v, "ui.menu.continue" if saved_floor > 0 else "ui.menu.revive", "play", 72, true)
-	revive.pressed.connect(func() -> void: revive_pressed.emit())
+	# a played profile continues where it stopped: its waiting run, or the Node Tree between runs (no separate button)
+	var between := saved_floor == 0 and Profile.runs > 0
+	var revive := _menu_button(v, "ui.menu.continue" if saved_floor > 0 or between else "ui.menu.revive", "play", 72, true)
+	revive.pressed.connect(func() -> void:
+		if between:
+			nodes_pressed.emit()
+		else:
+			revive_pressed.emit())
 	if saved_floor > 0:
 		v.add_child(UiTheme.label(tr("ui.menu.continue_floor").format({"floor": saved_floor}), 15, UiTheme.TEXT_DIM))
-	if saved_floor == 0 and Profile.runs > 0:   # Nodes are bought between runs only, and never before the first run
-		var nodes := _menu_button(v, "ui.menu.nodes", "tree", 56, false)
-		nodes.pressed.connect(func() -> void: nodes_pressed.emit())
+	elif between:
+		v.add_child(UiTheme.label(tr("ui.menu.continue_nodes"), 15, UiTheme.TEXT_DIM))
+	var ach_b := _menu_button(v, "ui.menu.achievements", "trophy", 56, false)
+	ach_b.pressed.connect(func() -> void: achievements_pressed.emit())
 	var prof := _menu_button(v, "ui.menu.profile", "person", 56, false)
 	prof.pressed.connect(func() -> void: _slots.visible = not _slots.visible)
 	var settings := _menu_button(v, "ui.menu.settings", "sliders", 56, false)
@@ -46,7 +55,7 @@ func _ready() -> void:
 	quit.pressed.connect(func() -> void:
 		SaveManager.save_now()
 		get_tree().quit())
-	var hint := UiTheme.label(tr("ui.menu.hint_continue" if saved_floor > 0 else "ui.menu.hint"), 13, UiTheme.TEXT_DIM)
+	var hint := UiTheme.label(tr("ui.menu.hint_continue" if saved_floor > 0 or between else "ui.menu.hint"), 13, UiTheme.TEXT_DIM)
 	hint.position = Vector2(72, 670)
 	add_child(hint)
 	_stage = Control.new()
@@ -225,4 +234,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k != null and k.pressed and not k.echo and (k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER) \
 			and not _slots.visible:
-		revive_pressed.emit()
+		if saved_floor == 0 and Profile.runs > 0:
+			nodes_pressed.emit()
+		else:
+			revive_pressed.emit()

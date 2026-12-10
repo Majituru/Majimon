@@ -145,7 +145,7 @@ static func fx_life(key: String) -> float:
 
 ## Draws the frame of an effect t seconds in, its pivot at p (world px), scale world px per art px. False when the
 ## art is missing or the effect is over.
-static func draw_fx(ci: CanvasItem, key: String, t: float, p: Vector2, scale: float) -> bool:
+static func draw_fx(ci: CanvasItem, key: String, t: float, p: Vector2, scale: float, alpha := 1.0) -> bool:
 	var spec := fx_spec(key)
 	if spec.is_empty() or t < 0.0:
 		return false
@@ -154,7 +154,7 @@ static func draw_fx(ci: CanvasItem, key: String, t: float, p: Vector2, scale: fl
 		return false
 	var cell := Vector2(float(spec["w"]), float(spec["h"]))
 	var at := (p - Vector2(float(spec["px"]), float(spec["py"])) * scale).round()
-	ci.draw_texture_rect_region(texture("vfx", key), Rect2(at, cell * scale), Rect2(Vector2(fr * cell.x, 0.0), cell))
+	ci.draw_texture_rect_region(texture("vfx", key), Rect2(at, cell * scale), Rect2(Vector2(fr * cell.x, 0.0), cell), Color(1, 1, 1, alpha))
 	return true
 
 
@@ -205,6 +205,16 @@ static func enemy_texture(F: int, role: String) -> Texture2D:
 ## Art id of a base class or its Evolved form ("fire", "fire_evo").
 static func form_id(cid: String, evo: bool) -> String:
 	return cid + ("_evo" if evo else "")
+
+
+## Icon art for an icon key (nodes.json "icon", GDD 13): "majimon:<class>" / "majimon_evo:<class>" is that form's
+## sprite, any other key res://art/icons/<key>.png; null when no art exists (the caller draws its glyph).
+static func icon(key: String) -> Texture2D:
+	if key.begins_with("majimon_evo:"):
+		return form_texture(key.get_slice(":", 1), true)
+	if key.begins_with("majimon:"):
+		return form_texture(key.get_slice(":", 1), false)
+	return texture("icons", key)
 
 
 ## Sprite of an army form: base class, Evolved form or Fusion recipe ("a+b"), or null.

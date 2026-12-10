@@ -14,12 +14,16 @@ signal ascension_pressed
 const CELL := 150.0
 ## Node tile size at zoom 1.
 const TILE := 76.0
+## Icon box inside a tile: 32 px icon art is drawn at twice its size, a form's sprite is fitted; glyphs use GLYPH.
+const ICON := 56.0
+const GLYPH := 32.0
 ## Tree canvas rect on screen.
 const VIEW_RECT := Rect2(24, 84, 884, 612)
 ## Branch colour and placeholder icon.
 const BRANCH := {
 	"root": [Color("#F2C94C"), "person"], "naji": [Color("#D6DCE8"), "person"], "health": [Color("#FF5C6C"), "heart"],
 	"attack": [Color("#FF9F43"), "cursor"], "utility": [Color("#7EE0C3"), "chevrons"], "chance": [Color("#4FC3F7"), "star"],
+	"pact": [Color("#F06FB6"), "heart"], "echo": [Color("#B39DFF"), "waves"],
 	"stamina": [Color("#B9F27C"), "bolt"],
 }
 ## Tile looks (GDD 12.1, legend): every state has its own border, fill and marker. Can buy: bright border
@@ -118,7 +122,7 @@ func _exit_tree() -> void:
 	_kept_pos = _world.position
 
 
-## Title, coin pills, Respec, Revive and the gear button of the game menu.
+## Title, coin pills, Respec, the start floor, Revive and the gear button of the game menu.
 func _build_top_bar() -> void:
 	var bar := HBoxContainer.new()
 	bar.position = Vector2(28, 18)
@@ -156,6 +160,24 @@ func _build_top_bar() -> void:
 	respec.add_theme_font_size_override("font_size", 16)
 	respec.pressed.connect(func() -> void: _confirm.popup_centered())
 	bar.add_child(respec)
+	var floors := RunManager.start_floors()
+	if floors.size() > 1:   # start floor of the next run (GDD 2.4): highest first, 0 in the profile = follow the highest
+		var pick := OptionButton.new()
+		pick.custom_minimum_size = Vector2(0, 46)
+		pick.add_theme_font_size_override("font_size", 16)
+		pick.focus_mode = Control.FOCUS_NONE
+		pick.tooltip_text = tr("ui.nodes.start_floor_tip")
+		var sel := 0
+		for i in floors.size():
+			var f: int = floors[floors.size() - 1 - i]
+			pick.add_item(tr("ui.nodes.start_floor").format({"floor": f}), f)
+			if f == Profile.start_floor:
+				sel = i
+		pick.select(sel)
+		pick.item_selected.connect(func(i: int) -> void:
+			Profile.start_floor = 0 if i == 0 else pick.get_item_id(i)
+			SaveManager.request_save())
+		bar.add_child(pick)
 	var revive := Button.new()
 	revive.text = tr("ui.menu.revive")
 	revive.custom_minimum_size = Vector2(150, 46)
@@ -163,7 +185,7 @@ func _build_top_bar() -> void:
 	UiTheme.make_gold(revive)
 	revive.pressed.connect(func() -> void: revive_pressed.emit())
 	bar.add_child(revive)
-	var gear := UiTheme.gear_button(46.0)
+	var gear := UiTheme.menu_button(46.0)
 	gear.pressed.connect(func() -> void: menu_requested.emit())
 	bar.add_child(gear)
 
@@ -209,8 +231,9 @@ func _make_tile(n: Dictionary) -> void:
 	ring.visible = false
 	b.add_child(ring)
 	var br: Array = BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])
-	var ic := UiIcon.make(str(br[1]), br[0], 32)
-	ic.position = (b.size - ic.size) * 0.5
+	var ic := UiIcon.make(str(br[1]), br[0], ICON)
+	ic.glyph_size = GLYPH
+	ic.position = (b.size - ic.size) * 0.5 + Vector2(0, -4)
 	b.add_child(ic)
 	var bar := Control.new()   # owned levels
 	bar.position = Vector2(9, TILE - 13)
@@ -281,8 +304,10 @@ func look(id: String) -> String:
 	var n: Dictionary = GameData.node_by_id[id]
 	if Profile.node_level(id) >= int(n["max_lv"]):
 		return "maxed"
+	if Profile.rebirths == 0 and int(n.get("req_rebirth", 0)) > 0 and not bool(n.get("sealed_until_rebirth", false)):
+		return "hidden"   # the Echo branch does not exist in Act 1 (no spoilers)
 	if Profile.node_parent_ok(id):
-		if _sealed(id):
+		if _sealed(id) or Profile.node_barred_by(id) != "":
 			return "locked"
 		return "buy" if Profile.can_buy_node(id) else "short"
 	if n["parent"] != null and Profile.node_parent_ok(str(n["parent"])):
@@ -290,9 +315,21 @@ func look(id: String) -> String:
 	return "hidden"
 
 
-## True for a node sealed until the first Rebirth (no Act 1 spoilers).
+## True for a node sealed until a later Rebirth (no Act 1 spoilers; the Echo branch opens one node per Rebirth).
 func _sealed(id: String) -> bool:
-	return bool(GameData.node_by_id[id].get("sealed_until_rebirth", false)) and Profile.rebirths == 0
+	return Profile.rebirths < int(GameData.node_by_id[id].get("req_rebirth", 0))
+
+
+## Why an open node cannot be bought, as a short line for its tile and the detail panel ("" = no such reason):
+## it waits for a Rebirth, or an owned node excludes it (GDD 6.6).
+func _block_text(id: String) -> String:
+	var need := int(GameData.node_by_id[id].get("req_rebirth", 0))
+	if Profile.rebirths < need and Profile.rebirths > 0:
+		return tr("ui.nodes.needs_rebirth").format({"count": need})
+	var by := Profile.node_barred_by(id)
+	if by != "":
+		return tr("ui.nodes.barred").format({"node": tr("node.%s.name" % by)})
+	return ""
 
 
 ## Restyles every tile and the detail panel.
@@ -348,6 +385,9 @@ func _refresh() -> void:
 		var ic: UiIcon = t["icon"]
 		ic.kind = "lock" if lk == "locked" else str(BRANCH.get(str(n["branch"]), [Color.WHITE, "star"])[1])
 		ic.color = icon_col
+		# icon art by what the Node grants (GDD 13); locked tiles keep the lock, tiles the coin cannot reach yet are dimmed
+		ic.texture = null if lk == "locked" else Visuals.icon(str(n.get("icon", "")))
+		ic.self_modulate = Color(0.62, 0.64, 0.72, 0.85) if lk == "short" and ic.texture != null else Color.WHITE
 		ic.queue_redraw()
 		(t["bar"] as Control).queue_redraw()
 		var mark: Panel = t["mark"]
@@ -375,9 +415,11 @@ func _refresh() -> void:
 		name.text = tr("ui.nodes.sealed") if _sealed(id) else tr("node.%s.name" % id)
 		name.add_theme_color_override("font_color", UiTheme.TEXT_DIM if lk == "locked" else (MAXED.lightened(0.3) if lk == "maxed" else UiTheme.TEXT))
 		var req: Label = t["req"]
-		req.visible = lk == "locked" and not Profile.node_parent_ok(id)
+		var block := _block_text(id)
+		req.visible = lk == "locked" and (not Profile.node_parent_ok(id) or block != "")
 		if req.visible:
-			req.text = tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+			req.text = block if block != "" and Profile.node_parent_ok(id) \
+				else tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
 		var price: Control = t["price"]
 		price.visible = lk == "buy" or lk == "short"
 		if price.visible:
@@ -440,10 +482,11 @@ func _build_detail() -> void:
 	head.add_theme_constant_override("separation", 14)
 	v.add_child(head)
 	var tile := Panel.new()
-	tile.custom_minimum_size = Vector2(64, 64)
+	tile.custom_minimum_size = Vector2(72, 72)
 	head.add_child(tile)
-	var ic := UiIcon.make("star", Color.WHITE, 30)
-	ic.position = Vector2(17, 17)
+	var ic := UiIcon.make("star", Color.WHITE, ICON)
+	ic.glyph_size = GLYPH
+	ic.position = Vector2(8, 8)
 	tile.add_child(ic)
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", -2)
@@ -469,7 +512,7 @@ func _build_detail() -> void:
 	buy.custom_minimum_size = Vector2(0, 54)
 	buy.add_theme_font_size_override("font_size", 21)
 	UiTheme.make_gold(buy, 16)
-	buy.pressed.connect(func() -> void: Profile.buy_node(_selected))
+	buy.pressed.connect(func() -> void: _buy(_selected))
 	v.add_child(buy)
 	var fill := Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -598,6 +641,7 @@ func _update_detail() -> void:
 	var ic: UiIcon = _d["icon"]
 	ic.kind = "lock" if sealed else str(br[1])
 	ic.color = br[0]
+	ic.texture = null if sealed else Visuals.icon(str(n.get("icon", "")))
 	ic.queue_redraw()
 	(_d["branch"] as Label).text = tr("ui.nodes.branch.%s" % str(n["branch"]))
 	(_d["branch"] as Label).add_theme_color_override("font_color", br[0])
@@ -616,6 +660,13 @@ func _update_detail() -> void:
 	buy.visible = true
 	if not Profile.node_parent_ok(id):
 		(next["a"] as Label).text = tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+		(next["b"] as Label).text = ""
+		buy.text = tr("ui.nodes.sealed") if sealed else tr("ui.nodes.legend_locked")
+		buy.disabled = true
+		return
+	var block := _block_text(id)
+	if sealed or block != "":
+		(next["a"] as Label).text = block if block != "" else tr("ui.nodes.sealed")
 		(next["b"] as Label).text = ""
 		buy.text = tr("ui.nodes.sealed") if sealed else tr("ui.nodes.legend_locked")
 		buy.disabled = true
@@ -648,8 +699,15 @@ func _on_tile_input(id: String, event: InputEvent) -> void:
 	if mb == null or not mb.pressed or not mb.double_click or mb.button_index != MOUSE_BUTTON_LEFT or _drag_moved > 6.0:
 		return
 	_selected = id
-	if not Profile.buy_node(id):
+	if not _buy(id):
 		_refresh()
+
+
+## Buys a level of Node id with its sound (a soft "no" when it cannot be bought); true when bought.
+func _buy(id: String) -> bool:
+	var ok := Profile.buy_node(id)
+	Audio.play(&"node_buy" if ok else &"deny")
+	return ok
 
 
 ## First node the player can buy now (default selection), else the Root.

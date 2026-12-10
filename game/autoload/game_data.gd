@@ -27,6 +27,8 @@ var classes: Array = []
 var class_by_id: Dictionary = {}
 var passives: Dictionary = {}
 var upgrade_lines: Dictionary = {}
+var wares: Array = []                 # Merchant wares (GDD 5.4.1): {id, name, price, stats}
+var ware_by_id: Dictionary = {}
 var nodes: Array = []
 var node_by_id: Dictionary = {}
 var rebirth_nodes: Array = []
@@ -80,6 +82,9 @@ func load_all() -> void:
 		class_by_id[c["id"]] = c
 	passives = _read("passives.json")
 	upgrade_lines = _read("upgrade_lines.json")
+	wares = _read("wares.json")
+	for w: Dictionary in wares:
+		ware_by_id[w["id"]] = w
 	nodes = _read("nodes.json")
 	for n: Dictionary in nodes:
 		for k: String in ["tier", "d", "l", "max_lv"]:

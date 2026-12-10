@@ -1,0 +1,682 @@
+{
+ "failed": {
+  "achievement": [
+   "371a8dfa-8677-4a6a-8545-fc9029f02cb9"
+  ],
+  "coin_lump": [
+   "9a584734-725f-4b2b-8554-68a4f682ec64"
+  ],
+  "defeat": [
+   "b9c0676f-037a-43f8-9608-d769edf98021"
+  ],
+  "hero_hurt": [
+   "a7ec7ab1-1814-427b-906b-214bedf569ef"
+  ],
+  "rebirth": [
+   "0782145a-2dc0-44e5-b727-57ef0148483f"
+  ],
+  "revive": [
+   "ae37e557-d676-4ddd-8bf6-185721c91594"
+  ],
+  "victory": [
+   "ffc4f9d5-1288-449d-a8f1-b956920c1a55"
+  ]
+ },
+ "music": {
+  "air": {
+   "chosen": "9ff3a1b5-3bc8-4285-bf88-fe49f6358b85",
+   "files": {
+    "701d0d15-e009-4321-b74b-f54db228128a": "tools/audio_raw/music/air__take__701d0d15.mp3",
+    "9ff3a1b5-3bc8-4285-bf88-fe49f6358b85": "tools/audio_raw/music/air__take__9ff3a1b5.mp3"
+   },
+   "loop_chosen": "976c5255-b741-4f4a-b979-e27ec16fc098",
+   "loop_files": {
+    "976c5255-b741-4f4a-b979-e27ec16fc098": "tools/audio_raw/music/air__loop__976c5255.mp3",
+    "f8cb006d-db03-4828-a625-c7e4e534f350": "tools/audio_raw/music/air__loop__f8cb006d.mp3"
+   },
+   "loop_points": {
+    "976c5255-b741-4f4a-b979-e27ec16fc098": [
+     45.372,
+     126.035
+    ],
+    "f8cb006d-db03-4828-a625-c7e4e534f350": [
+     45.372,
+     133.995
+    ]
+   },
+   "loops": [
+    "f8cb006d-db03-4828-a625-c7e4e534f350",
+    "976c5255-b741-4f4a-b979-e27ec16fc098"
+   ],
+   "pick_scores": {
+    "701d0d15-e009-4321-b74b-f54db228128a": 0.342,
+    "9ff3a1b5-3bc8-4285-bf88-fe49f6358b85": 0.248
+   },
+   "takes": [
+    "701d0d15-e009-4321-b74b-f54db228128a",
+    "9ff3a1b5-3bc8-4285-bf88-fe49f6358b85"
+   ]
+  },
+  "boss": {
+   "chosen": "9b21d78b-591a-4a8c-9842-ef525e036462",
+   "files": {
+    "0d704889-bdf3-4946-990a-6371b987cacd": "tools/audio_raw/music/boss__take__0d704889.mp3",
+    "9b21d78b-591a-4a8c-9842-ef525e036462": "tools/audio_raw/music/boss__take__9b21d78b.mp3"
+   },
+   "loop_chosen": "a8caf196-cdbf-4ce9-9016-4dc35d630b93",
+   "loop_files": {
+    "a8caf196-cdbf-4ce9-9016-4dc35d630b93": "tools/audio_raw/music/boss__loop__a8caf196.mp3",
+    "f387b3f9-add0-4a3d-b545-34f461d2c1f2": "tools/audio_raw/music/boss__loop__f387b3f9.mp3"
+   },
+   "loop_points": {
+    "a8caf196-cdbf-4ce9-9016-4dc35d630b93": [
+     39.056,
+     105.766
+    ],
+    "f387b3f9-add0-4a3d-b545-34f461d2c1f2": [
+     39.056,
+     105.769
+    ]
+   },
+   "loops": [
+    "a8caf196-cdbf-4ce9-9016-4dc35d630b93",
+    "f387b3f9-add0-4a3d-b545-34f461d2c1f2"
+   ],
+   "pick_scores": {
+    "0d704889-bdf3-4946-990a-6371b987cacd": 0.6,
+    "9b21d78b-591a-4a8c-9842-ef525e036462": 0.241
+   },
+   "takes": [
+    "9b21d78b-591a-4a8c-9842-ef525e036462",
+    "0d704889-bdf3-4946-990a-6371b987cacd"
+   ]
+  },
+  "death": {
+   "chosen": "8efa12f1-0ab2-47d6-9bf0-d28f90c2ceff",
+   "files": {
+    "5aa1a07f-35a5-420c-aff6-19ee599a7066": "tools/audio_raw/music/death__take__5aa1a07f.mp3",
+    "8efa12f1-0ab2-47d6-9bf0-d28f90c2ceff": "tools/audio_raw/music/death__take__8efa12f1.mp3"
+   },
+   "loop_chosen": "971af762-74cc-4aa5-aca2-e957fc41c082",
+   "loop_files": {
+    "971af762-74cc-4aa5-aca2-e957fc41c082": "tools/audio_raw/music/death__loop__971af762.mp3",
+    "ff985b9c-eac1-4f1e-9d5f-5c0b95a8d167": "tools/audio_raw/music/death__loop__ff985b9c.mp3"
+   },
+   "loop_points": {
+    "971af762-74cc-4aa5-aca2-e957fc41c082": [
+     40.821,
+     118.274
+    ],
+    "ff985b9c-eac1-4f1e-9d5f-5c0b95a8d167": [
+     40.821,
+     118.034
+    ]
+   },
+   "loops": [
+    "971af762-74cc-4aa5-aca2-e957fc41c082",
+    "ff985b9c-eac1-4f1e-9d5f-5c0b95a8d167"
+   ],
+   "pick_scores": {
+    "5aa1a07f-35a5-420c-aff6-19ee599a7066": 0.799,
+    "8efa12f1-0ab2-47d6-9bf0-d28f90c2ceff": 0.165
+   },
+   "takes": [
+    "8efa12f1-0ab2-47d6-9bf0-d28f90c2ceff",
+    "5aa1a07f-35a5-420c-aff6-19ee599a7066"
+   ]
+  },
+  "earth": {
+   "chosen": "ffa3f231-4a8b-433e-b14e-423f65e4e987",
+   "files": {
+    "8f761c0f-f3a2-480c-8145-7c1cfcf75352": "tools/audio_raw/music/earth__take__8f761c0f.mp3",
+    "ffa3f231-4a8b-433e-b14e-423f65e4e987": "tools/audio_raw/music/earth__take__ffa3f231.mp3"
+   },
+   "loop_chosen": "3249267f-dd47-40ff-b826-52706ea7a7a5",
+   "loop_files": {
+    "3249267f-dd47-40ff-b826-52706ea7a7a5": "tools/audio_raw/music/earth__loop__3249267f.mp3",
+    "4e082272-f1cc-4e5c-8e99-13fcac558e1e": "tools/audio_raw/music/earth__loop__4e082272.mp3"
+   },
+   "loop_points": {
+    "3249267f-dd47-40ff-b826-52706ea7a7a5": [
+     52.106,
+     103.496
+    ],
+    "4e082272-f1cc-4e5c-8e99-13fcac558e1e": [
+     52.106,
+     103.496
+    ]
+   },
+   "loops": [
+    "3249267f-dd47-40ff-b826-52706ea7a7a5",
+    "4e082272-f1cc-4e5c-8e99-13fcac558e1e"
+   ],
+   "pick_scores": {
+    "8f761c0f-f3a2-480c-8145-7c1cfcf75352": 0.267,
+    "ffa3f231-4a8b-433e-b14e-423f65e4e987": 0.254
+   },
+   "takes": [
+    "ffa3f231-4a8b-433e-b14e-423f65e4e987",
+    "8f761c0f-f3a2-480c-8145-7c1cfcf75352"
+   ]
+  },
+  "fire": {
+   "chosen": "a709c5f1-c96f-46fd-9348-5bd8582029e3",
+   "files": {
+    "7752c70b-f7df-45af-9ad8-f361e0cc5674": "tools/audio_raw/music/fire__take__7752c70b.mp3",
+    "a709c5f1-c96f-46fd-9348-5bd8582029e3": "tools/audio_raw/music/fire__take__a709c5f1.mp3"
+   },
+   "loop_chosen": "4becdf97-215d-4894-b423-02cf7902b4d1",
+   "loop_files": {
+    "30f8af0f-5f45-45d2-a77c-abe1a7c81f6c": "tools/audio_raw/music/fire__loop__30f8af0f.mp3",
+    "4becdf97-215d-4894-b423-02cf7902b4d1": "tools/audio_raw/music/fire__loop__4becdf97.mp3"
+   },
+   "loop_points": {
+    "30f8af0f-5f45-45d2-a77c-abe1a7c81f6c": [
+     35.712,
+     92.392
+    ],
+    "4becdf97-215d-4894-b423-02cf7902b4d1": [
+     35.712,
+     92.432
+    ]
+   },
+   "loops": [
+    "30f8af0f-5f45-45d2-a77c-abe1a7c81f6c",
+    "4becdf97-215d-4894-b423-02cf7902b4d1"
+   ],
+   "pick_scores": {
+    "7752c70b-f7df-45af-9ad8-f361e0cc5674": 0.436,
+    "a709c5f1-c96f-46fd-9348-5bd8582029e3": 0.116
+   },
+   "takes": [
+    "a709c5f1-c96f-46fd-9348-5bd8582029e3",
+    "7752c70b-f7df-45af-9ad8-f361e0cc5674"
+   ]
+  },
+  "fortress": {
+   "chosen": "ea0285bc-8d58-4d07-9a5a-647f20181a42",
+   "files": {
+    "28b26db1-1e6f-45db-ac77-bd76364775ed": "tools/audio_raw/music/fortress__take__28b26db1.mp3",
+    "ea0285bc-8d58-4d07-9a5a-647f20181a42": "tools/audio_raw/music/fortress__take__ea0285bc.mp3"
+   },
+   "loop_chosen": "4c531d02-a33a-4c85-831c-8973c0cd6946",
+   "loop_files": {
+    "4c531d02-a33a-4c85-831c-8973c0cd6946": "tools/audio_raw/music/fortress__loop__4c531d02.mp3",
+    "c4749967-27d4-4a2b-bc46-1cc4d0eb0a1b": "tools/audio_raw/music/fortress__loop__c4749967.mp3"
+   },
+   "loop_points": {
+    "4c531d02-a33a-4c85-831c-8973c0cd6946": [
+     43.909,
+     121.222
+    ],
+    "c4749967-27d4-4a2b-bc46-1cc4d0eb0a1b": [
+     43.909,
+     121.222
+    ]
+   },
+   "loops": [
+    "4c531d02-a33a-4c85-831c-8973c0cd6946",
+    "c4749967-27d4-4a2b-bc46-1cc4d0eb0a1b"
+   ],
+   "pick_scores": {
+    "28b26db1-1e6f-45db-ac77-bd76364775ed": 0.627,
+    "ea0285bc-8d58-4d07-9a5a-647f20181a42": 0.329
+   },
+   "takes": [
+    "ea0285bc-8d58-4d07-9a5a-647f20181a42",
+    "28b26db1-1e6f-45db-ac77-bd76364775ed"
+   ]
+  },
+  "life": {
+   "chosen": "aa44ffbe-d4dd-44bf-832d-73cff3596f93",
+   "files": {
+    "15ca0a11-bdeb-4703-95f1-ab3d09e61147": "tools/audio_raw/music/life__take__15ca0a11.mp3",
+    "aa44ffbe-d4dd-44bf-832d-73cff3596f93": "tools/audio_raw/music/life__take__aa44ffbe.mp3"
+   },
+   "loop_chosen": "aab97fb7-5e4c-4ea6-86e7-b772c52816b1",
+   "loop_files": {
+    "6d4fc2ac-cc2f-4224-b450-89e17033d124": "tools/audio_raw/music/life__loop__6d4fc2ac.mp3",
+    "aab97fb7-5e4c-4ea6-86e7-b772c52816b1": "tools/audio_raw/music/life__loop__aab97fb7.mp3"
+   },
+   "loop_points": {
+    "6d4fc2ac-cc2f-4224-b450-89e17033d124": [
+     41.262,
+     116.565
+    ],
+    "aab97fb7-5e4c-4ea6-86e7-b772c52816b1": [
+     41.262,
+     116.526
+    ]
+   },
+   "loops": [
+    "aab97fb7-5e4c-4ea6-86e7-b772c52816b1",
+    "6d4fc2ac-cc2f-4224-b450-89e17033d124"
+   ],
+   "pick_scores": {
+    "15ca0a11-bdeb-4703-95f1-ab3d09e61147": 2.053,
+    "aa44ffbe-d4dd-44bf-832d-73cff3596f93": 0.503
+   },
+   "takes": [
+    "15ca0a11-bdeb-4703-95f1-ab3d09e61147",
+    "aa44ffbe-d4dd-44bf-832d-73cff3596f93"
+   ]
+  },
+  "light": {
+   "chosen": "8d054643-a2f6-424b-a686-886890985839",
+   "files": {
+    "8d054643-a2f6-424b-a686-886890985839": "tools/audio_raw/music/light__take__8d054643.mp3",
+    "e55971bc-2de0-4f47-8db4-f3d64a1ad98a": "tools/audio_raw/music/light__take__e55971bc.mp3"
+   },
+   "loop_chosen": "1d530de6-aae1-4270-b928-70bf3ffca008",
+   "loop_files": {
+    "1d530de6-aae1-4270-b928-70bf3ffca008": "tools/audio_raw/music/light__loop__1d530de6.mp3",
+    "ad5070c5-980c-46d9-9138-d113dc116494": "tools/audio_raw/music/light__loop__ad5070c5.mp3"
+   },
+   "loop_points": {
+    "1d530de6-aae1-4270-b928-70bf3ffca008": [
+     47.926,
+     107.603
+    ],
+    "ad5070c5-980c-46d9-9138-d113dc116494": [
+     47.926,
+     107.603
+    ]
+   },
+   "loops": [
+    "1d530de6-aae1-4270-b928-70bf3ffca008",
+    "ad5070c5-980c-46d9-9138-d113dc116494"
+   ],
+   "pick_scores": {
+    "8d054643-a2f6-424b-a686-886890985839": 0.551,
+    "e55971bc-2de0-4f47-8db4-f3d64a1ad98a": 1.235
+   },
+   "takes": [
+    "8d054643-a2f6-424b-a686-886890985839",
+    "e55971bc-2de0-4f47-8db4-f3d64a1ad98a"
+   ]
+  },
+  "menu": {
+   "chosen": "503e1f6f-d626-4c20-8790-6b82ba748b18",
+   "files": {
+    "503e1f6f-d626-4c20-8790-6b82ba748b18": "tools/audio_raw/music/menu__take__503e1f6f.mp3",
+    "c14710eb-4db7-4357-9e50-0e33cc5490c0": "tools/audio_raw/music/menu__take__c14710eb.mp3"
+   },
+   "loop_chosen": "51598612-e71f-4f67-bd08-c3b8d7fa1df7",
+   "loop_files": {
+    "51598612-e71f-4f67-bd08-c3b8d7fa1df7": "tools/audio_raw/music/menu__loop__51598612.mp3",
+    "7d70b246-1b53-4ae7-bb83-7d98a2ea8156": "tools/audio_raw/music/menu__loop__7d70b246.mp3"
+   },
+   "loop_points": {
+    "51598612-e71f-4f67-bd08-c3b8d7fa1df7": [
+     37.616,
+     115.028
+    ],
+    "7d70b246-1b53-4ae7-bb83-7d98a2ea8156": [
+     37.616,
+     117.588
+    ]
+   },
+   "loops": [
+    "51598612-e71f-4f67-bd08-c3b8d7fa1df7",
+    "7d70b246-1b53-4ae7-bb83-7d98a2ea8156"
+   ],
+   "pick_scores": {
+    "503e1f6f-d626-4c20-8790-6b82ba748b18": 1.247,
+    "c14710eb-4db7-4357-9e50-0e33cc5490c0": 1.549
+   },
+   "takes": [
+    "503e1f6f-d626-4c20-8790-6b82ba748b18",
+    "c14710eb-4db7-4357-9e50-0e33cc5490c0"
+   ]
+  },
+  "nodes": {
+   "chosen": "ff221645-1e91-40e7-8d88-95637baa0d22",
+   "files": {
+    "65806cdf-ceae-41d9-9ca2-5c701fdaf5af": "tools/audio_raw/music/nodes__take__65806cdf.mp3",
+    "ff221645-1e91-40e7-8d88-95637baa0d22": "tools/audio_raw/music/nodes__take__ff221645.mp3"
+   },
+   "loop_chosen": "50f32964-3e51-4cde-a024-f4fc7336699b",
+   "loop_files": {
+    "50f32964-3e51-4cde-a024-f4fc7336699b": "tools/audio_raw/music/nodes__loop__50f32964.mp3",
+    "82d72d62-7c04-4ef2-bcbe-121ad7af6672": "tools/audio_raw/music/nodes__loop__82d72d62.mp3"
+   },
+   "loop_points": {
+    "50f32964-3e51-4cde-a024-f4fc7336699b": [
+     40.101,
+     124.107
+    ],
+    "82d72d62-7c04-4ef2-bcbe-121ad7af6672": [
+     40.101,
+     127.147
+    ]
+   },
+   "loops": [
+    "50f32964-3e51-4cde-a024-f4fc7336699b",
+    "82d72d62-7c04-4ef2-bcbe-121ad7af6672"
+   ],
+   "pick_scores": {
+    "65806cdf-ceae-41d9-9ca2-5c701fdaf5af": 0.924,
+    "ff221645-1e91-40e7-8d88-95637baa0d22": 0.517
+   },
+   "takes": [
+    "ff221645-1e91-40e7-8d88-95637baa0d22",
+    "65806cdf-ceae-41d9-9ca2-5c701fdaf5af"
+   ]
+  },
+  "ruins": {
+   "chosen": "d2277615-a52b-46f6-ae6a-2d01e76011bd",
+   "files": {
+    "439b3f28-a380-49aa-8812-9a0d6f74ff3e": "tools/audio_raw/music/ruins__take__439b3f28.mp3",
+    "d2277615-a52b-46f6-ae6a-2d01e76011bd": "tools/audio_raw/music/ruins__take__d2277615.mp3"
+   },
+   "loop_chosen": "a0247ccb-f518-4d77-8c8e-a0f25d85ca5c",
+   "loop_files": {
+    "a0247ccb-f518-4d77-8c8e-a0f25d85ca5c": "tools/audio_raw/music/ruins__loop__a0247ccb.mp3",
+    "b2f0021d-768d-4740-8a22-cfcd50a12c72": "tools/audio_raw/music/ruins__loop__b2f0021d.mp3"
+   },
+   "loop_points": {
+    "a0247ccb-f518-4d77-8c8e-a0f25d85ca5c": [
+     44.838,
+     123.067
+    ],
+    "b2f0021d-768d-4740-8a22-cfcd50a12c72": [
+     44.838,
+     133.467
+    ]
+   },
+   "loops": [
+    "b2f0021d-768d-4740-8a22-cfcd50a12c72",
+    "a0247ccb-f518-4d77-8c8e-a0f25d85ca5c"
+   ],
+   "pick_scores": {
+    "439b3f28-a380-49aa-8812-9a0d6f74ff3e": 0.216,
+    "d2277615-a52b-46f6-ae6a-2d01e76011bd": 0.163
+   },
+   "takes": [
+    "439b3f28-a380-49aa-8812-9a0d6f74ff3e",
+    "d2277615-a52b-46f6-ae6a-2d01e76011bd"
+   ]
+  },
+  "village": {
+   "chosen": "2f87a2b4-0286-4c9a-a472-b097ceb5c84b",
+   "files": {
+    "2f87a2b4-0286-4c9a-a472-b097ceb5c84b": "tools/audio_raw/music/village__take__2f87a2b4.mp3",
+    "792b020f-28b8-4165-aa61-87e6b3d733cf": "tools/audio_raw/music/village__take__792b020f.mp3"
+   },
+   "loop_chosen": "bc94abba-fda0-4fd6-b81c-498559857c66",
+   "loop_files": {
+    "93ee63a6-3514-41ef-afd9-3f7b0c7cab8c": "tools/audio_raw/music/village__loop__93ee63a6.mp3",
+    "bc94abba-fda0-4fd6-b81c-498559857c66": "tools/audio_raw/music/village__loop__bc94abba.mp3"
+   },
+   "loop_points": {
+    "93ee63a6-3514-41ef-afd9-3f7b0c7cab8c": [
+     45.813,
+     118.461
+    ],
+    "bc94abba-fda0-4fd6-b81c-498559857c66": [
+     45.813,
+     118.499
+    ]
+   },
+   "loops": [
+    "93ee63a6-3514-41ef-afd9-3f7b0c7cab8c",
+    "bc94abba-fda0-4fd6-b81c-498559857c66"
+   ],
+   "pick_scores": {
+    "2f87a2b4-0286-4c9a-a472-b097ceb5c84b": 0.169,
+    "792b020f-28b8-4165-aa61-87e6b3d733cf": 0.205
+   },
+   "takes": [
+    "792b020f-28b8-4165-aa61-87e6b3d733cf",
+    "2f87a2b4-0286-4c9a-a472-b097ceb5c84b"
+   ]
+  },
+  "void": {
+   "chosen": "c3b8fd71-808d-4c78-9493-3bda4f1ababd",
+   "files": {
+    "c189c35f-155b-4f8f-ace9-9d67e4696209": "tools/audio_raw/music/void__take__c189c35f.mp3",
+    "c3b8fd71-808d-4c78-9493-3bda4f1ababd": "tools/audio_raw/music/void__take__c3b8fd71.mp3"
+   },
+   "loop_chosen": "22d3780e-24a7-4599-959f-1979e78c2ae8",
+   "loop_files": {
+    "22d3780e-24a7-4599-959f-1979e78c2ae8": "tools/audio_raw/music/void__loop__22d3780e.mp3",
+    "dfdc21e3-f2c0-49c4-97ed-bfcca319d78d": "tools/audio_raw/music/void__loop__dfdc21e3.mp3"
+   },
+   "loop_points": {
+    "22d3780e-24a7-4599-959f-1979e78c2ae8": [
+     44.234,
+     108.153
+    ],
+    "dfdc21e3-f2c0-49c4-97ed-bfcca319d78d": [
+     44.234,
+     108.075
+    ]
+   },
+   "loops": [
+    "dfdc21e3-f2c0-49c4-97ed-bfcca319d78d",
+    "22d3780e-24a7-4599-959f-1979e78c2ae8"
+   ],
+   "pick_scores": {
+    "c189c35f-155b-4f8f-ace9-9d67e4696209": 0.551,
+    "c3b8fd71-808d-4c78-9493-3bda4f1ababd": 0.149
+   },
+   "takes": [
+    "c189c35f-155b-4f8f-ace9-9d67e4696209",
+    "c3b8fd71-808d-4c78-9493-3bda4f1ababd"
+   ]
+  },
+  "water": {
+   "chosen": "bdbd8555-32f4-4a93-ba9a-c54dab862e3d",
+   "files": {
+    "bdbd8555-32f4-4a93-ba9a-c54dab862e3d": "tools/audio_raw/music/water__take__bdbd8555.mp3",
+    "c817166e-0659-4122-8913-af6bb3d23ac0": "tools/audio_raw/music/water__take__c817166e.mp3"
+   },
+   "loop_chosen": "6024006a-6b74-4c6e-85bb-676daf247b7a",
+   "loop_files": {
+    "6024006a-6b74-4c6e-85bb-676daf247b7a": "tools/audio_raw/music/water__loop__6024006a.mp3",
+    "cc6f9739-e411-4561-a2b3-8304bc6ab9c4": "tools/audio_raw/music/water__loop__cc6f9739.mp3"
+   },
+   "loop_points": {
+    "6024006a-6b74-4c6e-85bb-676daf247b7a": [
+     45.813,
+     122.625
+    ],
+    "cc6f9739-e411-4561-a2b3-8304bc6ab9c4": [
+     45.813,
+     122.585
+    ]
+   },
+   "loops": [
+    "6024006a-6b74-4c6e-85bb-676daf247b7a",
+    "cc6f9739-e411-4561-a2b3-8304bc6ab9c4"
+   ],
+   "pick_scores": {
+    "bdbd8555-32f4-4a93-ba9a-c54dab862e3d": 0.186,
+    "c817166e-0659-4122-8913-af6bb3d23ac0": 1.006
+   },
+   "takes": [
+    "bdbd8555-32f4-4a93-ba9a-c54dab862e3d",
+    "c817166e-0659-4122-8913-af6bb3d23ac0"
+   ]
+  }
+ },
+ "retired": {
+  "hero_hurt": {
+   "id": "966723ec-3b6d-49ca-9ab0-e625e2dadad3"
+  }
+ },
+ "sfx": {
+  "achievement": {
+   "file": "tools/audio_raw/sfx/achievement__8aaf417d.wav",
+   "id": "8aaf417d-1b9f-4902-a866-b283b3b939cf"
+  },
+  "boss_appear": {
+   "file": "tools/audio_raw/sfx/boss_appear__18948809.wav",
+   "id": "18948809-0bdf-49bb-862e-fda606bfe590"
+  },
+  "boss_charge": {
+   "file": "tools/audio_raw/sfx/boss_charge__2ca6b204.wav",
+   "id": "2ca6b204-4157-404e-8cd7-af96e6c55141"
+  },
+  "boss_die": {
+   "file": "tools/audio_raw/sfx/boss_die__0b471370.wav",
+   "id": "0b471370-79f9-4625-92b8-4284d8421875"
+  },
+  "boss_skill": {
+   "file": "tools/audio_raw/sfx/boss_skill__779767f3.wav",
+   "id": "779767f3-fdb5-4ff3-861f-58ae3ae02b5b"
+  },
+  "boss_slam": {
+   "file": "tools/audio_raw/sfx/boss_slam__30ada206.wav",
+   "id": "30ada206-ebff-48d2-9959-4799706d70ea"
+  },
+  "boss_stagger": {
+   "file": "tools/audio_raw/sfx/boss_stagger__fec19e1d.wav",
+   "id": "fec19e1d-65f7-4fd4-914f-9e2b79ed7609"
+  },
+  "buy": {
+   "file": "tools/audio_raw/sfx/buy__3188a273.wav",
+   "id": "3188a273-906d-46e6-ae4d-a05391f9e1fe"
+  },
+  "card_flip": {
+   "file": "tools/audio_raw/sfx/card_flip__861b6a06.wav",
+   "id": "861b6a06-7f01-4b1b-9996-ea820b2bd514"
+  },
+  "card_pick": {
+   "file": "tools/audio_raw/sfx/card_pick__a4c3a117.wav",
+   "id": "a4c3a117-4b62-4077-ba4e-61b40821b18b"
+  },
+  "cast": {
+   "file": "tools/audio_raw/sfx/cast__8456aec7.wav",
+   "id": "8456aec7-03da-4d48-95c3-10755ef26f10"
+  },
+  "chest_drop": {
+   "file": "tools/audio_raw/sfx/chest_drop__7add045f.wav",
+   "id": "7add045f-b1e8-40bd-9315-746e617f45f1"
+  },
+  "chest_open": {
+   "file": "tools/audio_raw/sfx/chest_open__340144c9.wav",
+   "id": "340144c9-a3f8-4321-8071-08cb76d00c6f"
+  },
+  "coin_lump": {
+   "file": "tools/audio_raw/sfx/coin_lump__eb306e42.wav",
+   "id": "eb306e42-6791-4deb-bcc7-c0683a4d5c67"
+  },
+  "crit": {
+   "file": "tools/audio_raw/sfx/crit__76d19899.wav",
+   "id": "76d19899-89f7-44b0-9b21-3d121c474ec0"
+  },
+  "defeat": {
+   "file": "tools/audio_raw/sfx/defeat__877d2178.wav",
+   "id": "877d2178-8135-4205-8b5c-3cec081e2976"
+  },
+  "deny": {
+   "file": "tools/audio_raw/sfx/deny__24e1f804.wav",
+   "id": "24e1f804-ba63-4394-b2e2-583ff0ea002c"
+  },
+  "enemy_die": {
+   "file": "tools/audio_raw/sfx/enemy_die__67b9f46c.wav",
+   "id": "67b9f46c-5924-4d60-9e05-34175a23091a"
+  },
+  "evolve": {
+   "file": "tools/audio_raw/sfx/evolve__713f5d9e.wav",
+   "id": "713f5d9e-0d8c-4aac-b16d-16f502eef813"
+  },
+  "floor_clear": {
+   "file": "tools/audio_raw/sfx/floor_clear__1a20335d.wav",
+   "id": "1a20335d-43e9-4a42-955a-83baa8ed4670"
+  },
+  "fusion": {
+   "file": "tools/audio_raw/sfx/fusion__25dbaf61.wav",
+   "id": "25dbaf61-e221-4e9c-ab85-e87119513bc7"
+  },
+  "hero_hurt": {
+   "file": "tools/audio_raw/sfx/hero_hurt__95ae48b5.wav",
+   "id": "95ae48b5-3b1d-4a32-925e-039954f0bd24"
+  },
+  "hit": {
+   "file": "tools/audio_raw/sfx/hit__309ad677.wav",
+   "id": "309ad677-ba4b-49e4-9d1f-a4c7d6059031"
+  },
+  "merchant": {
+   "file": "tools/audio_raw/sfx/merchant__5e88a548.wav",
+   "id": "5e88a548-74b7-47fc-8b8b-b74180431ad5"
+  },
+  "node_buy": {
+   "file": "tools/audio_raw/sfx/node_buy__a0b92afa.wav",
+   "id": "a0b92afa-bd1a-4622-90d5-39479ac32a35"
+  },
+  "notify": {
+   "file": "tools/audio_raw/sfx/notify__94c914bf.wav",
+   "id": "94c914bf-747e-4fe6-86a8-9dfb1ab97754"
+  },
+  "rebirth": {
+   "file": "tools/audio_raw/sfx/rebirth__8414293b.wav",
+   "id": "8414293b-33e5-491d-846d-1dc4eb4c7ee7"
+  },
+  "revive": {
+   "file": "tools/audio_raw/sfx/revive__8a74adc0.wav",
+   "id": "8a74adc0-fa72-4a91-b427-d9c55114e6c0"
+  },
+  "skill_air": {
+   "file": "tools/audio_raw/sfx/skill_air__1d59bb1e.wav",
+   "id": "1d59bb1e-0ea7-487a-b94a-e66f2e87df8f"
+  },
+  "skill_death": {
+   "file": "tools/audio_raw/sfx/skill_death__a0d50055.wav",
+   "id": "a0d50055-fca4-4f65-a00f-85deafa7a2f9"
+  },
+  "skill_earth": {
+   "file": "tools/audio_raw/sfx/skill_earth__736f3b3f.wav",
+   "id": "736f3b3f-a723-407e-8d81-caa36fbd0615"
+  },
+  "skill_fire": {
+   "file": "tools/audio_raw/sfx/skill_fire__663f5218.wav",
+   "id": "663f5218-e2c7-46f1-9fc9-4d6d347741f5"
+  },
+  "skill_guard": {
+   "file": "tools/audio_raw/sfx/skill_guard__c6cc0a10.wav",
+   "id": "c6cc0a10-d659-47f6-995c-03368cc8c31e"
+  },
+  "skill_life": {
+   "file": "tools/audio_raw/sfx/skill_life__3a2974d8.wav",
+   "id": "3a2974d8-e772-4b11-87ee-7b6513a6d0f1"
+  },
+  "skill_light": {
+   "file": "tools/audio_raw/sfx/skill_light__287cbe63.wav",
+   "id": "287cbe63-b28c-411c-9da0-0a704eb0df74"
+  },
+  "skill_normal": {
+   "file": "tools/audio_raw/sfx/skill_normal__7ef68fde.wav",
+   "id": "7ef68fde-12d7-4d3c-b1a4-25bb3a17d616"
+  },
+  "skill_nova": {
+   "file": "tools/audio_raw/sfx/skill_nova__271a0e7e.wav",
+   "id": "271a0e7e-6079-4aff-8669-d770c9964610"
+  },
+  "skill_rally": {
+   "file": "tools/audio_raw/sfx/skill_rally__04c0766c.wav",
+   "id": "04c0766c-26d5-4a0a-94c9-730ad5ec7df9"
+  },
+  "skill_void": {
+   "file": "tools/audio_raw/sfx/skill_void__ed48b5a9.wav",
+   "id": "ed48b5a9-13d8-43ed-84f3-13fb08e676a3"
+  },
+  "skill_water": {
+   "file": "tools/audio_raw/sfx/skill_water__6676091f.wav",
+   "id": "6676091f-ee56-4709-ac85-21b58b131890"
+  },
+  "ui_click": {
+   "file": "tools/audio_raw/sfx/ui_click__e6628779.wav",
+   "id": "e6628779-539d-4399-aee1-aefed3e192e5"
+  },
+  "victory": {
+   "file": "tools/audio_raw/sfx/victory__3d720c1f.wav",
+   "id": "3d720c1f-0d37-4c0e-8c95-f870e2a95726"
+  },
+  "wave_start": {
+   "file": "tools/audio_raw/sfx/wave_start__1023d737.wav",
+   "id": "1023d737-b232-4c04-b2c8-586af3b85389"
+  }
+ }
+}

@@ -1761,7 +1761,7 @@
     190,
     1
    ],
-   "expect": 186
+   "expect": 187
   },
   {
    "fn": "hp",
@@ -1769,7 +1769,7 @@
     190,
     1
    ],
-   "expect": 6.434826998995818e+17
+   "expect": 7.914837208764856e+17
   },
   {
    "fn": "dmg",
@@ -1777,7 +1777,7 @@
     190,
     1
    ],
-   "expect": 67363941946.03077
+   "expect": 76794893818.47507
   },
   {
    "fn": "enemy_floor",
@@ -1925,7 +1925,7 @@
     199,
     1
    ],
-   "expect": 195
+   "expect": 196
   },
   {
    "fn": "hp",
@@ -1933,7 +1933,7 @@
     199,
     1
    ],
-   "expect": 4.146511539143106e+18
+   "expect": 5.100209193146021e+18
   },
   {
    "fn": "dmg",
@@ -1941,7 +1941,7 @@
     199,
     1
    ],
-   "expect": 219064071390.67615
+   "expect": 249733041385.3708
   },
   {
    "fn": "enemy_floor",
@@ -1949,7 +1949,7 @@
     199,
     3
    ],
-   "expect": 187
+   "expect": 190
   },
   {
    "fn": "hp",
@@ -1957,7 +1957,7 @@
     199,
     3
    ],
-   "expect": 7.914837208764856e+17
+   "expect": 1.4728459372162632e+18
   },
   {
    "fn": "dmg",
@@ -1965,7 +1965,7 @@
     199,
     3
    ],
-   "expect": 76794893818.47507
+   "expect": 113775014167.3988
   },
   {
    "fn": "enemy_floor",
@@ -2089,7 +2089,7 @@
     200,
     1
    ],
-   "expect": 196
+   "expect": 197
   },
   {
    "fn": "hp",
@@ -2097,7 +2097,7 @@
     200,
     1
    ],
-   "expect": 5.100209193146021e+18
+   "expect": 6.273257307569606e+18
   },
   {
    "fn": "dmg",
@@ -2105,7 +2105,7 @@
     200,
     1
    ],
-   "expect": 249733041385.3708
+   "expect": 284695667179.3227
   },
   {
    "fn": "enemy_floor",
@@ -2113,7 +2113,7 @@
     200,
     3
    ],
-   "expect": 188
+   "expect": 191
   },
   {
    "fn": "hp",
@@ -2121,7 +2121,7 @@
     200,
     3
    ],
-   "expect": 9.735249766780773e+17
+   "expect": 1.8116005027760038e+18
   },
   {
    "fn": "dmg",
@@ -2129,7 +2129,7 @@
     200,
     3
    ],
-   "expect": 87546178953.06157
+   "expect": 129703516150.83463
   },
   {
    "fn": "enemy_floor",
@@ -2253,7 +2253,7 @@
     201,
     1
    ],
-   "expect": 197
+   "expect": 198
   },
   {
    "fn": "hp",
@@ -2261,7 +2261,7 @@
     201,
     1
    ],
-   "expect": 6.273257307569606e+18
+   "expect": 7.716106488310615e+18
   },
   {
    "fn": "dmg",
@@ -2269,7 +2269,7 @@
     201,
     1
    ],
-   "expect": 284695667179.3227
+   "expect": 324553060584.42786
   },
   {
    "fn": "enemy_floor",
@@ -2277,7 +2277,7 @@
     201,
     3
    ],
-   "expect": 189
+   "expect": 192
   },
   {
    "fn": "hp",
@@ -2285,7 +2285,7 @@
     201,
     3
    ],
-   "expect": 1.197435721314035e+18
+   "expect": 2.2282686184144842e+18
   },
   {
    "fn": "dmg",
@@ -2293,7 +2293,7 @@
     201,
     3
    ],
-   "expect": 99802644006.49019
+   "expect": 147862008411.95145
   },
   {
    "fn": "enemy_floor",
@@ -2417,7 +2417,7 @@
     202,
     1
    ],
-   "expect": 198
+   "expect": 199
   },
   {
    "fn": "hp",
@@ -2425,7 +2425,7 @@
     202,
     1
    ],
-   "expect": 7.716106488310615e+18
+   "expect": 9.490810980622055e+18
   },
   {
    "fn": "dmg",
@@ -2433,7 +2433,7 @@
     202,
     1
    ],
-   "expect": 324553060584.42786
+   "expect": 369990489066.2477
   },
   {
    "fn": "enemy_floor",
@@ -2441,7 +2441,7 @@
     202,
     3
    ],
-   "expect": 190
+   "expect": 193
   },
   {
    "fn": "hp",
@@ -2449,7 +2449,7 @@
     202,
     3
    ],
-   "expect": 1.4728459372162632e+18
+   "expect": 2.7407704006498156e+18
   },
   {
    "fn": "dmg",
@@ -2457,7 +2457,7 @@
     202,
     3
    ],
-   "expect": 113775014167.3988
+   "expect": 168562689589.62463
   },
   {
    "fn": "enemy_floor",
@@ -2581,7 +2581,7 @@
     250,
     1
    ],
-   "expect": 246
+   "expect": 247
   },
   {
    "fn": "hp",
@@ -2589,7 +2589,7 @@
     250,
     1
    ],
-   "expect": 1.5953043951759928e+23
+   "expect": 1.9622244060664715e+23
   },
   {
    "fn": "dmg",
@@ -2597,7 +2597,7 @@
     250,
     1
    ],
-   "expect": 5764087141187569.0
+   "expect": 7089827183660710.0
   },
   {
    "fn": "enemy_floor",
@@ -2605,7 +2605,7 @@
     250,
     3
    ],
-   "expect": 238
+   "expect": 241
   },
   {
    "fn": "hp",
@@ -2613,7 +2613,7 @@
     250,
     3
    ],
-   "expect": 3.0451077892947086e+22
+   "expect": 5.666540596541477e+22
   },
   {
    "fn": "dmg",
@@ -2621,7 +2621,7 @@
     250,
     3
    ],
-   "expect": 1100245614873228.1
+   "expect": 2047410756612299.2
   },
   {
    "fn": "enemy_floor",
@@ -2745,7 +2745,7 @@
     333,
     1
    ],
-   "expect": 329
+   "expect": 330
   },
   {
    "fn": "hp",
@@ -2753,7 +2753,7 @@
     333,
     1
    ],
-   "expect": 4.6234675214332676e+30
+   "expect": 5.68686505136292e+30
   },
   {
    "fn": "dmg",
@@ -2761,7 +2761,7 @@
     333,
     1
    ],
-   "expect": 1.670531954188708e+23
+   "expect": 2.0547543036521107e+23
   },
   {
    "fn": "enemy_floor",
@@ -2769,7 +2769,7 @@
     333,
     3
    ],
-   "expect": 321
+   "expect": 324
   },
   {
    "fn": "hp",
@@ -2777,7 +2777,7 @@
     333,
     3
    ],
-   "expect": 8.825248025167237e+29
+   "expect": 1.642261281684888e+30
   },
   {
    "fn": "dmg",
@@ -2785,7 +2785,7 @@
     333,
     3
    ],
-   "expect": 3.1887017182100577e+22
+   "expect": 5.933749800260395e+22
   },
   {
    "fn": "enemy_floor",
@@ -2909,7 +2909,7 @@
     500,
     1
    ],
-   "expect": 496
+   "expect": 497
   },
   {
    "fn": "hp",
@@ -2917,7 +2917,7 @@
     500,
     1
    ],
-   "expect": 4.7766280161362386e+45
+   "expect": 5.875252459847573e+45
   },
   {
    "fn": "dmg",
@@ -2925,7 +2925,7 @@
     500,
     1
    ],
-   "expect": 1.7258712637728156e+38
+   "expect": 2.122821654440563e+38
   },
   {
    "fn": "enemy_floor",
@@ -2933,7 +2933,7 @@
     500,
     3
    ],
-   "expect": 488
+   "expect": 491
   },
   {
    "fn": "hp",
@@ -2941,7 +2941,7 @@
     500,
     3
    ],
-   "expect": 9.11759989033012e+44
+   "expect": 1.696664075511894e+45
   },
   {
    "fn": "dmg",
@@ -2949,7 +2949,7 @@
     500,
     3
    ],
-   "expect": 3.2943330718114926e+37
+   "expect": 6.1303157003426355e+37
   },
   {
    "fn": "enemy_floor",
@@ -2957,7 +2957,7 @@
     500,
     50
    ],
-   "expect": 300
+   "expect": 350
   },
   {
    "fn": "hp",
@@ -2965,7 +2965,7 @@
     500,
     50
    ],
-   "expect": 1.1421406253428828e+28
+   "expect": 3.57252397012883e+32
   },
   {
    "fn": "dmg",
@@ -2973,7 +2973,7 @@
     500,
     50
    ],
-   "expect": 4.12673475474288e+20
+   "expect": 1.2908094242122501e+25
   },
   {
    "fn": "enemy_floor",
@@ -3073,7 +3073,7 @@
     777,
     1
    ],
-   "expect": 773
+   "expect": 774
   },
   {
    "fn": "hp",
@@ -3081,7 +3081,7 @@
     777,
     1
    ],
-   "expect": 3.826813437437234e+70
+   "expect": 4.706980528047798e+70
   },
   {
    "fn": "dmg",
@@ -3089,7 +3089,7 @@
     777,
     1
    ],
-   "expect": 1.3826882313592779e+63
+   "expect": 1.7007065245719115e+63
   },
   {
    "fn": "enemy_floor",
@@ -3097,7 +3097,7 @@
     777,
     3
    ],
-   "expect": 765
+   "expect": 768
   },
   {
    "fn": "hp",
@@ -3105,7 +3105,7 @@
     777,
     3
    ],
-   "expect": 7.304599323963013e+69
+   "expect": 1.3592887830185078e+70
   },
   {
    "fn": "dmg",
@@ -3113,7 +3113,7 @@
     777,
     3
    ],
-   "expect": 2.639267287302727e+62
+   "expect": 4.911325399121164e+62
   },
   {
    "fn": "enemy_floor",
@@ -3121,7 +3121,7 @@
     777,
     50
    ],
-   "expect": 577
+   "expect": 627
   },
   {
    "fn": "hp",
@@ -3129,7 +3129,7 @@
     777,
     50
    ],
-   "expect": 9.150302426188439e+52
+   "expect": 2.8621409681204885e+57
   },
   {
    "fn": "dmg",
@@ -3137,7 +3137,7 @@
     777,
     50
    ],
-   "expect": 3.3061490153389564e+45
+   "expect": 1.0341368080283788e+50
   },
   {
    "fn": "enemy_floor",
@@ -3237,7 +3237,7 @@
     998,
     1
    ],
-   "expect": 994
+   "expect": 995
   },
   {
    "fn": "hp",
@@ -3245,7 +3245,7 @@
     998,
     1
    ],
-   "expect": 2.8305245002894875e+90
+   "expect": 3.4815451353560692e+90
   },
   {
    "fn": "dmg",
@@ -3253,7 +3253,7 @@
     998,
     1
    ],
-   "expect": 1.0227132780597084e+83
+   "expect": 1.2579373320134415e+83
   },
   {
    "fn": "enemy_floor",
@@ -3261,7 +3261,7 @@
     998,
     3
    ],
-   "expect": 986
+   "expect": 989
   },
   {
    "fn": "hp",
@@ -3269,7 +3269,7 @@
     998,
     3
    ],
-   "expect": 5.402888771374668e+89
+   "expect": 1.0054057419321666e+90
   },
   {
    "fn": "dmg",
@@ -3277,7 +3277,7 @@
     998,
     3
    ],
-   "expect": 1.9521491814677653e+82
+   "expect": 3.632689990870376e+82
   },
   {
    "fn": "enemy_floor",
@@ -3285,7 +3285,7 @@
     998,
     50
    ],
-   "expect": 798
+   "expect": 848
   },
   {
    "fn": "hp",
@@ -3293,7 +3293,7 @@
     998,
     50
    ],
-   "expect": 6.768073653397042e+72
+   "expect": 2.116998977345676e+77
   },
   {
    "fn": "dmg",
@@ -3301,7 +3301,7 @@
     998,
     50
    ],
-   "expect": 2.4454120752204474e+65
+   "expect": 7.64905219350271e+69
   },
   {
    "fn": "enemy_floor",
@@ -3401,7 +3401,7 @@
     999,
     1
    ],
-   "expect": 995
+   "expect": 996
   },
   {
    "fn": "hp",
@@ -3409,7 +3409,7 @@
     999,
     1
    ],
-   "expect": 3.4815451353560692e+90
+   "expect": 4.282300516487965e+90
   },
   {
    "fn": "dmg",
@@ -3417,7 +3417,7 @@
     999,
     1
    ],
-   "expect": 1.2579373320134415e+83
+   "expect": 1.547262918376533e+83
   },
   {
    "fn": "enemy_floor",
@@ -3425,7 +3425,7 @@
     999,
     3
    ],
-   "expect": 987
+   "expect": 990
   },
   {
    "fn": "hp",
@@ -3433,7 +3433,7 @@
     999,
     3
    ],
-   "expect": 6.645553188790843e+89
+   "expect": 1.236649062576565e+90
   },
   {
    "fn": "dmg",
@@ -3441,7 +3441,7 @@
     999,
     3
    ],
-   "expect": 2.4011434932053514e+82
+   "expect": 4.468208688770563e+82
   },
   {
    "fn": "enemy_floor",
@@ -3449,7 +3449,7 @@
     999,
     50
    ],
-   "expect": 799
+   "expect": 849
   },
   {
    "fn": "hp",
@@ -3457,7 +3457,7 @@
     999,
     50
    ],
-   "expect": 8.324730593678362e+72
+   "expect": 2.603908742135181e+77
   },
   {
    "fn": "dmg",
@@ -3465,7 +3465,7 @@
     999,
     50
    ],
-   "expect": 3.0078568525211503e+65
+   "expect": 9.408334198008334e+69
   },
   {
    "fn": "enemy_floor",
@@ -3744,6 +3744,310 @@
     600
    ],
    "expect": 7.0328211781017666e+19
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    0,
+    -1,
+    4.0
+   ],
+   "expect": 2000.0
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    0,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 42000.0
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.1
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    1,
+    -1,
+    4.0
+   ],
+   "expect": 8000.0
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    1,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 168000.0
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    2
+   ],
+   "expect": 1.2
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    2,
+    -1,
+    4.0
+   ],
+   "expect": 32000.0
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    2,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 672000.0
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    5
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    5,
+    -1,
+    4.0
+   ],
+   "expect": 2048000.0
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    5,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 43008000.0
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    10
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    10,
+    -1,
+    4.0
+   ],
+   "expect": 2097152000.0
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    10,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 44040192000.0
+  },
+  {
+   "fn": "skill_mastery_mult",
+   "args": [
+    25
+   ],
+   "expect": 3.5
+  },
+  {
+   "fn": "upgrade_cost",
+   "args": [
+    2000.0,
+    25,
+    -1,
+    4.0
+   ],
+   "expect": 2.251799813685248e+18
+  },
+  {
+   "fn": "upgrade_cost_bulk",
+   "args": [
+    2000.0,
+    25,
+    3,
+    -1,
+    4.0
+   ],
+   "expect": 4.728779608739021e+19
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    1
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    4
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    5
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    6
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    10
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    15
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    20
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    95
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    100
+   ],
+   "expect": false
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    105
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    195
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    205
+   ],
+   "expect": true
+  },
+  {
+   "fn": "shop_floor",
+   "args": [
+    995
+   ],
+   "expect": true
+  },
+  {
+   "fn": "ware_price",
+   "args": [
+    51.0,
+    1.0,
+    0
+   ],
+   "expect": 153.0
+  },
+  {
+   "fn": "ware_price",
+   "args": [
+    51.0,
+    0.8,
+    1
+   ],
+   "expect": 184.0
+  },
+  {
+   "fn": "ware_price",
+   "args": [
+    1234.5,
+    1.5,
+    3
+   ],
+   "expect": 18748.96875
+  },
+  {
+   "fn": "ware_price",
+   "args": [
+    8300000000.0,
+    1.2,
+    2
+   ],
+   "expect": 67230000000.0
+  },
+  {
+   "fn": "ware_price",
+   "args": [
+    2000000000000000.0,
+    1.0,
+    7
+   ],
+   "expect": 1.02515625e+17
   },
   {
    "fn": "upgrade_cost",
@@ -4620,6 +4924,805 @@
     60
    ],
    "expect": 2.3546493075851093e+67
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.0,
+    1.0,
+    0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.0,
+    1.0,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.0,
+    1.0,
+    9
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.0,
+    1.0,
+    30
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.5,
+    0.99,
+    0
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.5,
+    0.99,
+    1
+   ],
+   "expect": 1.4849999999999999
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.5,
+    0.99,
+    9
+   ],
+   "expect": 1.3702758712254612
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.5,
+    0.99,
+    30
+   ],
+   "expect": 1.1095505600824203
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.1,
+    1.01,
+    0
+   ],
+   "expect": 1.1
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.1,
+    1.01,
+    1
+   ],
+   "expect": 1.1110000000000002
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.1,
+    1.01,
+    9
+   ],
+   "expect": 1.203053799952797
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.1,
+    1.01,
+    30
+   ],
+   "expect": 1.4826338068661968
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.4,
+    0.99,
+    0
+   ],
+   "expect": 1.4
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.4,
+    0.99,
+    1
+   ],
+   "expect": 1.386
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.4,
+    0.99,
+    9
+   ],
+   "expect": 1.278924146477097
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.4,
+    0.99,
+    30
+   ],
+   "expect": 1.0355805227435921
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.8,
+    1.03,
+    0
+   ],
+   "expect": 0.8
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.8,
+    1.03,
+    1
+   ],
+   "expect": 0.8240000000000001
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.8,
+    1.03,
+    9
+   ],
+   "expect": 1.043818547063396
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.8,
+    1.03,
+    30
+   ],
+   "expect": 1.9418099769517299
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.25,
+    1.0,
+    0
+   ],
+   "expect": 1.25
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.25,
+    1.0,
+    1
+   ],
+   "expect": 1.25
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.25,
+    1.0,
+    9
+   ],
+   "expect": 1.25
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.25,
+    1.0,
+    30
+   ],
+   "expect": 1.25
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.6,
+    0.98,
+    0
+   ],
+   "expect": 1.6
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.6,
+    0.98,
+    1
+   ],
+   "expect": 1.568
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.6,
+    0.98,
+    9
+   ],
+   "expect": 1.3339964194082397
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.6,
+    0.98,
+    30
+   ],
+   "expect": 0.8727749110118991
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.9,
+    1.02,
+    0
+   ],
+   "expect": 0.9
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.9,
+    1.02,
+    1
+   ],
+   "expect": 0.918
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.9,
+    1.02,
+    9
+   ],
+   "expect": 1.07558331176008
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    0.9,
+    1.02,
+    30
+   ],
+   "expect": 1.6302254256930193
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.75,
+    0.97,
+    0
+   ],
+   "expect": 1.75
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.75,
+    0.97,
+    1
+   ],
+   "expect": 1.6975
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.75,
+    0.97,
+    9
+   ],
+   "expect": 1.330404352645489
+  },
+  {
+   "fn": "class_cost_mult",
+   "args": [
+    1.75,
+    0.97,
+    30
+   ],
+   "expect": 0.7017623699505255
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    0,
+    1.0
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    0,
+    1.0
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    0,
+    1.5
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    0,
+    1.5
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    0,
+    2.4
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    0,
+    2.4
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    0,
+    4.0
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    0,
+    4.0
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    1,
+    1.0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    1,
+    1.0
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    1,
+    1.5
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    1,
+    1.5
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    1,
+    2.4
+   ],
+   "expect": 2.4
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    1,
+    2.4
+   ],
+   "expect": 2.4
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    1,
+    4.0
+   ],
+   "expect": 4.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    1,
+    4.0
+   ],
+   "expect": 4.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    2,
+    1.0
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    2,
+    1.0
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    2,
+    1.5
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    2,
+    1.5
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    2,
+    2.4
+   ],
+   "expect": 3.5999999999999996
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    2,
+    2.4
+   ],
+   "expect": 3.5999999999999996
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    2,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    2,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    3,
+    1.0
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    3,
+    1.0
+   ],
+   "expect": 2.25
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    3,
+    1.5
+   ],
+   "expect": 3.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    3,
+    1.5
+   ],
+   "expect": 3.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    3,
+    2.4
+   ],
+   "expect": 4.8
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    3,
+    2.4
+   ],
+   "expect": 4.8
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    3,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    3,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    4,
+    1.0
+   ],
+   "expect": 2.5
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    4,
+    1.0
+   ],
+   "expect": 2.5
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    4,
+    1.5
+   ],
+   "expect": 3.75
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    4,
+    1.5
+   ],
+   "expect": 3.75
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    4,
+    2.4
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    4,
+    2.4
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    4,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    4,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    5,
+    1.0
+   ],
+   "expect": 3.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    5,
+    1.0
+   ],
+   "expect": 3.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    5,
+    1.5
+   ],
+   "expect": 4.5
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    5,
+    1.5
+   ],
+   "expect": 4.5
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    5,
+    2.4
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    5,
+    2.4
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "auto_strike_rate",
+   "args": [
+    5,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "mouse_rate",
+   "args": [
+    5,
+    4.0
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150
+   ],
+   "expect": 15
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999
+   ],
+   "expect": 20
   },
   {
    "fn": "floor_coin_units",
@@ -8376,7 +9479,7 @@
     50,
     0
    ],
-   "expect": 12397242.0
+   "expect": 30993105.0
   },
   {
    "fn": "boss_coin_mult",
@@ -8391,7 +9494,7 @@
     100,
     0
    ],
-   "expect": 387775755398.0
+   "expect": 1938878776988.0
   },
   {
    "fn": "boss_coin_mult",
@@ -8403,10 +9506,40 @@
   {
    "fn": "boss_hp",
    "args": [
+    110,
+    0
+   ],
+   "expect": 14953709670449.0
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    110
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
+    120,
+    0
+   ],
+   "expect": 148691608692639.0
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    120
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
     150,
     0
    ],
-   "expect": 1.212931359286063e+16
+   "expect": 1.829728655583125e+17
   },
   {
    "fn": "boss_coin_mult",
@@ -8418,10 +9551,25 @@
   {
    "fn": "boss_hp",
    "args": [
+    190,
+    0
+   ],
+   "expect": 1.230556328493621e+21
+  },
+  {
+   "fn": "boss_coin_mult",
+   "args": [
+    190
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "boss_hp",
+   "args": [
     200,
     0
    ],
-   "expect": 3.7939516895036663e+20
+   "expect": 1.534865060637364e+22
   },
   {
    "fn": "boss_coin_mult",
@@ -8436,7 +9584,7 @@
     210,
     0
    ],
-   "expect": 2.3131274293870047e+21
+   "expect": 9.357890565634741e+22
   },
   {
    "fn": "boss_hp",
@@ -8444,7 +9592,7 @@
     210,
     3
    ],
-   "expect": 1.9290266220776538e+20
+   "expect": 1.4522184804491982e+22
   },
   {
    "fn": "boss_hp",
@@ -8452,7 +9600,7 @@
     210,
     50
    ],
-   "expect": 1.6087067497489545e+19
+   "expect": 6.508116035932406e+20
   },
   {
    "fn": "boss_coin_mult",
@@ -8467,7 +9615,7 @@
     250,
     0
    ],
-   "expect": 1.1867175592492013e+25
+   "expect": 4.800934401921013e+26
   },
   {
    "fn": "boss_hp",
@@ -8475,7 +9623,7 @@
     250,
     3
    ],
-   "expect": 9.896600315207803e+23
+   "expect": 7.450403072138412e+25
   },
   {
    "fn": "boss_hp",
@@ -8483,7 +9631,7 @@
     250,
     50
    ],
-   "expect": 2.091318774673641e+19
+   "expect": 8.46055084671213e+20
   },
   {
    "fn": "boss_coin_mult",
@@ -8498,7 +9646,7 @@
     500,
     0
    ],
-   "expect": 3.5532456112397314e+47
+   "expect": 1.4374860269421063e+49
   },
   {
    "fn": "boss_hp",
@@ -8506,7 +9654,7 @@
     500,
     3
    ],
-   "expect": 2.963219964357289e+46
+   "expect": 2.230784554565075e+48
   },
   {
    "fn": "boss_hp",
@@ -8514,7 +9662,7 @@
     500,
     50
    ],
-   "expect": 3.711957032364369e+29
+   "expect": 4.697176894590899e+35
   },
   {
    "fn": "boss_coin_mult",
@@ -8529,7 +9677,7 @@
     999,
     0
    ],
-   "expect": 2.5898573074450082e+92
+   "expect": 1.0477417264513803e+94
   },
   {
    "fn": "boss_hp",
@@ -8537,7 +9685,7 @@
     999,
     3
    ],
-   "expect": 2.159804786357024e+91
+   "expect": 1.6259539339753298e+93
   },
   {
    "fn": "boss_hp",
@@ -8545,7 +9693,7 @@
     999,
     50
    ],
-   "expect": 2.7055374429454677e+74
+   "expect": 3.423635525317289e+80
   },
   {
    "fn": "boss_coin_mult",
@@ -8553,6 +9701,589 @@
     999
    ],
    "expect": 20.0
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    100
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    101
+   ],
+   "expect": 1.15
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    110
+   ],
+   "expect": 1.15
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    111
+   ],
+   "expect": 1.3224999999999998
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    150
+   ],
+   "expect": 2.0113571874999994
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    200
+   ],
+   "expect": 4.045557735707907
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    201
+   ],
+   "expect": 4.045557735707907
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    999
+   ],
+   "expect": 4.045557735707907
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    10
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    10
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    10
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    11
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    11
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    11
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    21
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    21
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    21
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    50
+   ],
+   "expect": 2.5
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    50
+   ],
+   "expect": 2.5
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    99
+   ],
+   "expect": 5.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    99
+   ],
+   "expect": 5.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    99
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    100
+   ],
+   "expect": 5.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    100
+   ],
+   "expect": 5.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    100
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    101
+   ],
+   "expect": 5.5
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    101
+   ],
+   "expect": 6.324999999999999
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    101
+   ],
+   "expect": 0.9
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    110
+   ],
+   "expect": 5.5
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    110
+   ],
+   "expect": 6.324999999999999
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    110
+   ],
+   "expect": 0.9
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    111
+   ],
+   "expect": 6.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    111
+   ],
+   "expect": 7.934999999999999
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    111
+   ],
+   "expect": 0.8
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    150
+   ],
+   "expect": 7.5
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    150
+   ],
+   "expect": 15.085178906249995
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    150
+   ],
+   "expect": 0.5
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    191
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    191
+   ],
+   "expect": 40.455577357079065
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    191
+   ],
+   "expect": 0.09999999999999998
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    200
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    200
+   ],
+   "expect": 40.455577357079065
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    200
+   ],
+   "expect": 0.09999999999999998
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    201
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    201
+   ],
+   "expect": 40.455577357079065
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    201
+   ],
+   "expect": 0.09999999999999998
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    500
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    500
+   ],
+   "expect": 40.455577357079065
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    500
+   ],
+   "expect": 0.09999999999999998
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    999
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    999
+   ],
+   "expect": 40.455577357079065
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    999
+   ],
+   "expect": 0.09999999999999998
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    1,
+    0,
+    1.0
+   ],
+   "expect": 20.0
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    1,
+    2,
+    3.0
+   ],
+   "expect": 120.0
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    11,
+    0,
+    0.5
+   ],
+   "expect": 101.41422097660326
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    51,
+    1,
+    5.0
+   ],
+   "expect": 8299606.9267384205
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    121,
+    3,
+    2.0
+   ],
+   "expect": 19163914596776.746
+  },
+  {
+   "fn": "head_start_moncoin",
+   "args": [
+    191,
+    0,
+    4.0
+   ],
+   "expect": 5.3099713166808015e+19
+  },
+  {
+   "fn": "rebirth_enemy_dmg_mult",
+   "args": [
+    0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "rebirth_enemy_dmg_mult",
+   "args": [
+    1
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "rebirth_enemy_dmg_mult",
+   "args": [
+    3
+   ],
+   "expect": 3.375
+  },
+  {
+   "fn": "rebirth_enemy_dmg_mult",
+   "args": [
+    10
+   ],
+   "expect": 57.6650390625
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    0,
+    false,
+    true
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    3,
+    false,
+    true
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    29,
+    false,
+    true
+   ],
+   "expect": 30
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    30,
+    false,
+    true
+   ],
+   "expect": 30
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    12,
+    true,
+    true
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    12,
+    true,
+    false
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    5,
+    false,
+    false
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    0,
+    false,
+    false
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "resolve_after_run",
+   "args": [
+    0,
+    true,
+    false
+   ],
+   "expect": 0
   },
   {
    "fn": "passive_mult",
@@ -9939,7 +11670,7 @@
     3,
     1.0
    ],
-   "expect": 9.735249766780773e+17
+   "expect": 1.8116005027760038e+18
   },
   {
    "fn": "enemy_hp",
@@ -9948,7 +11679,7 @@
     3,
     2.5
    ],
-   "expect": 2.433812441695193e+18
+   "expect": 4.5290012569400095e+18
   },
   {
    "fn": "enemy_hp",
@@ -9957,7 +11688,7 @@
     3,
     0.7
    ],
-   "expect": 6.814674836746541e+17
+   "expect": 1.2681203519432026e+18
   },
   {
    "fn": "enemy_hp",
@@ -9966,7 +11697,7 @@
     3,
     0.3
    ],
-   "expect": 2.9205749300342317e+17
+   "expect": 5.4348015083280115e+17
   },
   {
    "fn": "enemy_hp",
@@ -10011,7 +11742,7 @@
     3,
     1.0
    ],
-   "expect": 1.197435721314035e+18
+   "expect": 2.2282686184144842e+18
   },
   {
    "fn": "enemy_hp",
@@ -10020,7 +11751,7 @@
     3,
     2.5
    ],
-   "expect": 2.993589303285087e+18
+   "expect": 5.570671546036211e+18
   },
   {
    "fn": "enemy_hp",
@@ -10029,7 +11760,7 @@
     3,
     0.7
    ],
-   "expect": 8.382050049198244e+17
+   "expect": 1.559788032890139e+18
   },
   {
    "fn": "enemy_hp",
@@ -10038,7 +11769,7 @@
     3,
     0.3
    ],
-   "expect": 3.592307163942105e+17
+   "expect": 6.684805855243452e+17
   },
   {
    "fn": "enemy_hp",
@@ -10083,7 +11814,7 @@
     3,
     1.0
    ],
-   "expect": 3.0451077892947086e+22
+   "expect": 5.666540596541477e+22
   },
   {
    "fn": "enemy_hp",
@@ -10092,7 +11823,7 @@
     3,
     2.5
    ],
-   "expect": 7.612769473236772e+22
+   "expect": 1.4166351491353692e+23
   },
   {
    "fn": "enemy_hp",
@@ -10101,7 +11832,7 @@
     3,
     0.7
    ],
-   "expect": 2.131575452506296e+22
+   "expect": 3.9665784175790335e+22
   },
   {
    "fn": "enemy_hp",
@@ -10110,7 +11841,7 @@
     3,
     0.3
    ],
-   "expect": 9.135323367884126e+21
+   "expect": 1.699962178962443e+22
   },
   {
    "fn": "enemy_hp",
@@ -10155,7 +11886,7 @@
     3,
     1.0
    ],
-   "expect": 6.645553188790843e+89
+   "expect": 1.236649062576565e+90
   },
   {
    "fn": "enemy_hp",
@@ -10164,7 +11895,7 @@
     3,
     2.5
    ],
-   "expect": 1.6613882971977108e+90
+   "expect": 3.091622656441412e+90
   },
   {
    "fn": "enemy_hp",
@@ -10173,7 +11904,7 @@
     3,
     0.7
    ],
-   "expect": 4.65188723215359e+89
+   "expect": 8.656543438035954e+89
   },
   {
    "fn": "enemy_hp",
@@ -10182,7 +11913,7 @@
     3,
     0.3
    ],
-   "expect": 1.9936659566372528e+89
+   "expect": 3.7099471877296947e+89
   },
   {
    "fn": "hero_max_hp",
@@ -10526,7 +12257,7 @@
    "args": [
     21
    ],
-   "expect": 15.0
+   "expect": 10.0
   },
   {
    "fn": "region_advantage",
@@ -10547,7 +12278,7 @@
    "args": [
     31
    ],
-   "expect": 45.0
+   "expect": 20.0
   },
   {
    "fn": "region_advantage",
@@ -10568,7 +12299,7 @@
    "args": [
     50
    ],
-   "expect": 135.0
+   "expect": 40.0
   },
   {
    "fn": "region_advantage",
@@ -10589,7 +12320,7 @@
    "args": [
     91
    ],
-   "expect": 32805.0
+   "expect": 1280.0
   },
   {
    "fn": "region_advantage",
@@ -10610,7 +12341,7 @@
    "args": [
     100
    ],
-   "expect": 32805.0
+   "expect": 1280.0
   },
   {
    "fn": "region_advantage",
@@ -10631,7 +12362,7 @@
    "args": [
     101
    ],
-   "expect": 98415.0
+   "expect": 2560.0
   },
   {
    "fn": "region_advantage",
@@ -10652,7 +12383,7 @@
    "args": [
     150
    ],
-   "expect": 7971615.0
+   "expect": 40960.0
   },
   {
    "fn": "region_advantage",
@@ -10673,7 +12404,7 @@
    "args": [
     191
    ],
-   "expect": 1937102445.0
+   "expect": 1310720.0
   },
   {
    "fn": "region_advantage",
@@ -10694,7 +12425,7 @@
    "args": [
     200
    ],
-   "expect": 1937102445.0
+   "expect": 1310720.0
   },
   {
    "fn": "region_advantage",
@@ -10715,7 +12446,7 @@
    "args": [
     201
    ],
-   "expect": 1937102445.0
+   "expect": 1310720.0
   },
   {
    "fn": "region_advantage",
@@ -10736,7 +12467,7 @@
    "args": [
     500
    ],
-   "expect": 1937102445.0
+   "expect": 1310720.0
   },
   {
    "fn": "region_advantage",
@@ -10757,7 +12488,7 @@
    "args": [
     999
    ],
-   "expect": 1937102445.0
+   "expect": 1310720.0
   },
   {
    "fn": "region_advantage",
@@ -10902,7 +12633,7 @@
     1.8,
     3
    ],
-   "expect": 2916.0
+   "expect": 296.0
   },
   {
    "fn": "max_stamina",
@@ -10911,7 +12642,7 @@
     32805.0,
     10
    ],
-   "expect": 464904586800.0
+   "expect": 227735975.0
   },
   {
    "fn": "stamina_drain_mult",
@@ -10967,11 +12698,11 @@
     "water_passive": 1
    },
    "upg": {
-    "mouse_attack": 24,
+    "mouse_attack": 29,
     "hero_vitality": 36,
-    "cp:naji": 20,
-    "cp:fire": 20,
-    "cp:water": 20,
+    "cp:naji": 27,
+    "cp:fire": 27,
+    "cp:water": 27,
     "pas:water": 3
    },
    "base": {
@@ -10981,8 +12712,8 @@
    },
    "evo": {},
    "power": {
-    "mouse_st": 110.36364165704487,
-    "maj_st": 1533.4029999999998,
+    "mouse_st": 134.27277781206195,
+    "maj_st": 3072.258644613607,
     "mark": 0.0,
     "shred": 0.0,
     "execute": 0.0,
@@ -10990,13 +12721,13 @@
     "max_hp": 1116.0,
     "regen": 5.8032,
     "dr": 0.0,
-    "maj_aoe_sum": 2226.922,
+    "maj_aoe_sum": 4461.7627364627715,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 1533.4029999999998
+    "maj_st_boss": 3072.258644613607
    },
    "waves": 20,
-   "avg_time": 7.28999999999999,
-   "avg_dmg": 141.7663204279554,
+   "avg_time": 5.589999999999995,
+   "avg_dmg": 59.06721718732039,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -11013,12 +12744,12 @@
     "earth_passive": 1
    },
    "upg": {
-    "mouse_attack": 65,
+    "mouse_attack": 78,
     "hero_vitality": 92,
-    "cp:naji": 71,
-    "cp:fire": 71,
-    "cp:earth": 71,
-    "cp:light": 71,
+    "cp:naji": 86,
+    "cp:fire": 86,
+    "cp:earth": 86,
+    "cp:light": 86,
     "pas:fire": 5,
     "pas:earth": 5
    },
@@ -11035,8 +12766,8 @@
     ]
    },
    "power": {
-    "mouse_st": 4800.972201544182,
-    "maj_st": 557354.7384543453,
+    "mouse_st": 10402.81458401744,
+    "maj_st": 1868370.0863408456,
     "mark": 0.15,
     "shred": 0.0,
     "execute": 0.0,
@@ -11044,13 +12775,13 @@
     "max_hp": 119979.0,
     "regen": 0.0,
     "dr": 0.03,
-    "maj_aoe_sum": 1118624.401297944,
+    "maj_aoe_sum": 3749863.821077418,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 557354.7384543453
+    "maj_st_boss": 1868370.0863408456
    },
    "waves": 20,
-   "avg_time": 9.009999999999987,
-   "avg_dmg": 13345.985964000527,
+   "avg_time": 8.059999999999988,
+   "avg_dmg": 9681.315827023309,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -11070,13 +12801,13 @@
     "death_passive": 1
    },
    "upg": {
-    "mouse_attack": 149,
+    "mouse_attack": 172,
     "hero_vitality": 158,
-    "cp:naji": 166,
-    "cp:fire": 166,
-    "cp:void": 166,
-    "cp:death": 166,
-    "cp:life": 166,
+    "cp:naji": 198,
+    "cp:fire": 198,
+    "cp:void": 198,
+    "cp:death": 198,
+    "cp:life": 198,
     "pas:life": 10,
     "pas:death": 10
    },
@@ -11102,8 +12833,8 @@
     ]
    },
    "power": {
-    "mouse_st": 3033392.7846155358,
-    "maj_st": 2297791791.42192,
+    "mouse_st": 12824285.162402926,
+    "maj_st": 24954985790.630272,
     "mark": 0.0,
     "shred": 0.3,
     "execute": 0.15,
@@ -11111,13 +12842,13 @@
     "max_hp": 23770313.0,
     "regen": 71310.939,
     "dr": 0.0,
-    "maj_aoe_sum": 6011197429.190271,
+    "maj_aoe_sum": 65284133658.29272,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 2297791791.42192
+    "maj_st_boss": 24954985790.630272
    },
    "waves": 20,
-   "avg_time": 7.699999999999989,
-   "avg_dmg": 1298647.954068623,
+   "avg_time": 3.6100000000000003,
+   "avg_dmg": 69512.64489789083,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   }
@@ -11191,8 +12922,8 @@
     ]
    },
    "power": {
-    "mouse_st": 17725577.6256,
-    "maj_st": 10684636989.453775,
+    "mouse_st": 13294183.2192,
+    "maj_st": 10094189903.13211,
     "mark": 0.3,
     "shred": 0.0,
     "execute": 0.0,
@@ -11200,9 +12931,9 @@
     "max_hp": 61341696.0,
     "regen": 1214565.5807999999,
     "dr": 0.0,
-    "maj_aoe_sum": 50180769119.67,
+    "maj_aoe_sum": 48391153271.95382,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 10684636989.453775
+    "maj_st_boss": 10094189903.13211
    }
   },
   {
@@ -11254,8 +12985,8 @@
     ]
    },
    "power": {
-    "mouse_st": 285394.6367999999,
-    "maj_st": 25652374.246184725,
+    "mouse_st": 245606.39999999997,
+    "maj_st": 24144140.19232931,
     "mark": 0.0,
     "shred": 0.0,
     "execute": 0.0,
@@ -11263,9 +12994,9 @@
     "max_hp": 2293760.0,
     "regen": 0.0,
     "dr": 0.027999999999999997,
-    "maj_aoe_sum": 140065825.3304029,
+    "maj_aoe_sum": 135469948.83128202,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 25652374.246184725
+    "maj_st_boss": 24144140.19232931
    }
   }
  ]

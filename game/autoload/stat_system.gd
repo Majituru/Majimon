@@ -13,13 +13,37 @@ func rebuild(run: RunState) -> void:
 		var lv: int = Profile.nodes[id]
 		if lv <= 0:
 			continue
-		for e: Array in GameData.node_by_id[id]["effects"]:
-			put("node:" + id, str(e[0]), float(e[1]) * lv)
+		var n: Dictionary = GameData.node_by_id[id]
+		var k := 1.0
+		var needs: Array = n.get("needs", [])
+		if not needs.is_empty() or bool(n.get("per_class", false)):
+			# class synergies (GDD 6.6): a Bond works only while all its classes are on the field; Kinship scales
+			# with the number of different classes there
+			var here: Array[String] = []
+			if run != null:
+				here = run.present_classes()
+			var all_here := true
+			for c: String in needs:
+				all_here = all_here and here.has(c)
+			if not all_here:
+				continue
+			if bool(n.get("per_class", false)):
+				k = here.size()
+		for e: Array in n["effects"]:
+			put("node:" + id, str(e[0]), float(e[1]) * lv * k)
 	if Profile.eternal_power > 0:   # Eternal Power (GDD 7.4): one source, levels add up
 		var ep := float(GameData.P["eternal_power_per_rc"]) * Profile.eternal_power
 		put("eternal", "dmg_all_pct", ep)
 		put("eternal", "hero_hp_pct", ep)
 	if run != null:
+		for wid: String in run.wares:   # Merchant wares (GDD 5.4.1): one source, repeats add up
+			for e: Array in GameData.ware_by_id[wid]["stats"]:
+				put("shop", str(e[0]), float(e[1]) * int(run.wares[wid]))
+		if run.resolve > 0:   # Resolve (GDD 2.4): one source, stacks add up; fixed when the run starts
+			var rs := float(GameData.P["resolve_per_stack"]) * run.resolve
+			put("resolve", "dmg_all_pct", rs)
+			put("resolve", "hero_hp_pct", rs)
+			put("resolve", "stamina_pct", rs)
 		for cid: String in run.cards:
 			for e: Array in GameData.card_by_id[cid]["effects"]:
 				put("card:" + cid, str(e[0]), float(e[1]) * int(run.cards[cid]))

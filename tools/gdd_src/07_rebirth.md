@@ -14,6 +14,12 @@
   - MonCoin ×{{P:rebirth_moncoin_mult}}^R.
   - NodeCoin ×{{P:rebirth_nodecoin_mult}}^R.
   - Her Rebirth +{{P:rebirth_rc_per_rebirth}} RC.
+- **Düşmanlar da güçlenir (kullanıcı kararı, 9 Aralık 2026 (7)):**
+  - **Düşman hasarı ×{{P:rebirth_enemy_dmg_mult}}^R** (`Formulas.rebirth_enemy_dmg_mult`; canları değişmez). MonCoin çarpanı Hero Vitality'yi büyüttüğü için düşman hasarı sabit kalırsa Act 2'de hiçbir düşman can yakamaz.
+  - **Act 2 Boss canı:** F100'ün üstündeki her bölge için ×{{P:boss_act2_growth}} (`Formulas.boss_act2_mult`; F110 bir basamak, F200 {{P:boss_act2_steps_max}} basamak, Endless'ta F200 değerinde kalır). Dalga paketleri aynı basamaklarla ×{{P:act2_wave_growth}} büyür (`Formulas.pack_hp_mult`, Denge v5).
+  - **Element Kalkanı (Denge v5):** Act 2 canavarları Fusion olmayan Majimon'a karşı bölge bölge dirençlidir (§3.1, `Formulas.act2_ward`); Act 2 Fusion'sız bitirilemez.
+  - **Rebirth sonrası ilk katlar izlenmez:** ordunun bir anda erittiği katlar Overrun ile anında geçilir (§2.4); oyuncu saniyeler içinde gücünün yettiği kata gelir.
+  - MonCoin çarpanı 10'dan {{P:rebirth_moncoin_mult}}'e indi. Daha düşük değerler (2–3) denendi: Act 2'nin sonu (F190–F200) bu coin'e göre kurulu olduğu için oyun kilitleniyor; asıl sorun (izleme) Blitz ve Overrun ile çözüldü.
 
   NodeCoin çarpanı (×3), NodeCoin büyümesi {{P:nodecoin_growth}} tabanında ≈ 6.64 kata eşittir. Act 2 Node fiyatlarının "efektif kat" kavramı buradan gelir (§6.3).
 
@@ -35,8 +41,8 @@
 - **Toplam bedel:** 16 RC Node'u = **{{X:rc_tree_cost}} RC**. 10 Rebirth 10 RC verir; kalanı Endless eşiklerinden gelir (F210 … F350 ilk geçişleri).
 - **Zorunlu ilk alım:** 1. Rebirth'te alınabilen tek Node **Elemental Fusion (Root)**dur (1 RC). Fusion masası R1'de açılır; ilk Fusion, oyuncu yeni ordusunu kurup NovajiMon ★ + iki farklı Evolved ★ topladığında üretilir (inceleme s.5).
 - **Satın alma koşulu:** bir Node için üstü alınmış olmalıdır. RC yalnızca Rebirth ekranında veya Node ekranının Rebirth sekmesinde harcanır.
-- **Remembered Path:** Rebirth sonrası, kesilen en yüksek kapı Boss'unun 50 kat altına kadarki Boss'lar (R1: F50, R5: F90, R10: F140) bu döngüde "kesilmiş" sayılır. Rekor Boss oradan başlar, Boss Pass ve Blitz hemen çalışır; MutateCoin'leri Rebirth anında verilir. Node ağacı sıfırlandığı için ilk run'larda Blitz koruması sık devreye girer (§2.4).
-- **Swift Return:** Cruise {{P:swift_return_reach}} kat kısalır (en az {{P:blitz_min_cruise}} kat kalır) ve Blitz düşmanları ×{{P:swift_return_speed_mult}} hızlı gelir (§2.4).
+- **Remembered Path:** Rebirth sonrası, kesilen en yüksek kapı Boss'unun 50 kat altına kadarki Boss'lar (R1: F50, R5: F90, R10: F140) bu döngüde "kesilmiş" sayılır. Rekor Boss oradan başlar, Boss Pass ve Blitz hemen çalışır; MutateCoin'leri Rebirth anında verilir. Node ağacı sıfırlandığı için Rebirth sonrası ilk run kısadır: oyuncu Cruise'un başından başlar, toplu gelen NodeCoin ile ağaç yeniden kurulur (§2.4).
+- **Swift Return:** Cruise {{P:swift_return_reach}} kat kısalır (en az {{P:blitz_min_cruise}} kat kalır): Blitz sahnesi oyuncuyu Rekor Boss'a daha yakın bırakır.
 - **Simülasyonun RC sırası:** Elemental Fusion → Mutate Abundance I → Remembered Path → Auto-Recruit → Swift Return → Auto-Evolve → Star Resonance → Fusion Overdrive → Twin Evolution → Mythic Awakening → Passive Mastery → Node Overflow → Mutate Abundance II → Keep Merge → Auto-Fusion → Auto-Node.
 
 {{T:rebirth_nodes}}

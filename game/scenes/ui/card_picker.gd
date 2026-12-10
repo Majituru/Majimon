@@ -80,6 +80,7 @@ func _ready() -> void:
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	foot.add_child(hint)
 	RunManager.card_open = true
+	Audio.play(&"card_flip")   # the cards turn over (GDD 13.3)
 	_show()
 
 

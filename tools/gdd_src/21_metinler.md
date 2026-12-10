@@ -28,6 +28,10 @@ Koşullar kayıt dosyasındaki alanlarla değerlendirilir (§14.3): `boss:<kat>`
 
 {{T:achievements}}
 
+**Oyun içi başarımlar ({{X:game_ach_count}}; karar 10 Aralık 2026 (2)):** Steam'e gönderilmez, yalnızca Ana Menü → Achievements ekranında görünür (§12). Steam başarımları belli başlı dönüm noktalarıdır; oyun içi liste daha sıktır ve küçük adımları da ödüllendirir.
+
+{{T:game_achievements}}
+
 ### 21.7. Diğer Oyun Metinleri
 
 {{T:strings_misc}}

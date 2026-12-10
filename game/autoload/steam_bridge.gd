@@ -4,7 +4,7 @@ extends Node
 
 ## EventBus signals after which achievement conditions may have changed (kills are counted per wave).
 const CHECK_SIGNALS := ["wave_cleared", "floor_cleared", "boss_killed", "boss_passed", "run_ended", "rebirth_done",
-	"nodes_changed", "card_picked", "army_changed", "class_evolved", "fusion_made", "rb_bought", "blitz_ended",
+	"nodes_changed", "card_picked", "army_changed", "class_evolved", "fusion_made", "rb_bought", "blitz_finished",
 	"profile_loaded"]
 
 var enabled := false          # Steam is running and initialised

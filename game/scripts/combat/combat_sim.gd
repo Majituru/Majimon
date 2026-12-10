@@ -27,6 +27,10 @@ const LANE_ARC := 8.0
 ## A body that shares a lane with earlier ones stops this much further back per rank, up to RANK_MAX ranks.
 const RANK_GAP := 24.0
 const RANK_MAX := 3
+## Horde packs (GDD 2.3): world px between members along the walk and across it, and rows of a pack at most.
+const MEMBER_DX := 12.0
+const MEMBER_DY := 8.0
+const MEMBER_ROWS := 4
 ## Display stretch of the approach: a distance d to the hero is drawn as d * (1 + far_stretch * d), so it is true to
 ## scale next to the hero and longer far away. The camera sets it when it pulls back, so enemies still enter at the
 ## right edge of a wider view; distances and timing in the simulation do not change (GDD 13.1).
@@ -57,6 +61,12 @@ var mods := {
 }
 ## Executes this tick (Soul Siphon, Circle of Rebirth); reset by the caller.
 var executed := 0
+## Damage meter of the run (null in bare simulations): every point of damage is credited to its source.
+var meter: DamageMeter = null
+
+
+## Damage multiplier of every enemy made from now on (Rebirth scaling, GDD 7.1); RunManager sets it per run.
+var dmg_mult := 1.0
 
 
 ## Removes every enemy and resets the segment clock.
@@ -72,6 +82,7 @@ func add_wave(F: int, w: int, density: int, speed_mult: float, spawn_at: float, 
 	var P := GameData.P
 	var slots: int = int(P["wave_base_slots"]) + density
 	var bodies := 0
+	var h := Formulas.horde_size(F)
 	for i in slots:
 		bodies += int(P["swarm_group_size"]) if Formulas.wave_role(w, i, F) == "swarm" else 1
 	var first := enemies.size()   # enemies still on the field keep their lanes; this wave takes the next ones
@@ -82,21 +93,35 @@ func add_wave(F: int, w: int, density: int, speed_mult: float, spawn_at: float, 
 		var r: Dictionary = GameData.roles[role]
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		for k in cnt:
-			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]))
+			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F))
 			var lane := lane_y(first + body, lanes)
 			var rank := mini((first + body) / lanes, RANK_MAX)   # the lane is taken: queue behind
 			body += 1
 			var e := {
-				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]),
+				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult,
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult,
 				"stop": float(r["stop"]) + k * SWARM_OFFSET * 0.5 + rank * RANK_GAP, "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
 				"dist": float(P["spawn_distance_px"]) + k * SWARM_GAP, "y": lane,
 				"spawn": spawn_at + i * float(P["slot_stagger_s"]), "atk": RNG.combat_rng.randf() * float(r["interval"]),
 				"wave": w, "harmless": harmless, "boss": false, "flash": 0.0,
+				"count": h, "member_hp": hp / h, "shown": h,
 			}
 			e.merge(STATUS.duplicate(true))
 			enemies.append(e)
+
+
+## Total HP of the first `waves` waves of floor F (Overrun check, GDD 2.4); no enemy is made and no RNG is used.
+static func floor_hp(F: int, waves: int, density: int, asc: int = 0) -> float:
+	var P := GameData.P
+	var slots: int = int(P["wave_base_slots"]) + density
+	var total := 0.0
+	for w in waves:
+		for i in slots:
+			var role := Formulas.wave_role(w, i, F)
+			var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
+			total += cnt * Formulas.enemy_hp(F, asc, float(GameData.roles[role]["hp"]) * Formulas.pack_hp_mult(F))
+	return total
 
 
 ## Adds the floor boss and its region kit (BossAI).
@@ -105,7 +130,7 @@ func add_boss(F: int, speed_mult: float, asc: int = 0) -> void:
 	var r: Dictionary = GameData.roles["boss"]
 	var hp := Formulas.boss_hp(F, asc)
 	var e := {
-		"role": "boss", "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(P["boss_dmg_mult"]),
+		"role": "boss", "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(P["boss_dmg_mult"]) * dmg_mult,
 		"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult, "stop": float(r["stop"]),
 		"resist": float(r["resist"]), "coin": 0.0, "ranged": false, "dist": float(P["spawn_distance_px"]),
 		"y": HERO_POS.y, "spawn": t, "atk": RNG.combat_rng.randf() * float(r["interval"]), "wave": 0, "harmless": false, "boss": true, "flash": 0.0,
@@ -121,7 +146,7 @@ func add_summons(boss: Dictionary, count: int, hp: float, role: String, F: int, 
 	hp = Formulas.round_stat(hp)
 	for k in count:
 		var e := {
-			"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]),
+			"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult,
 			"interval": float(r["interval"]), "speed": float(r["speed"]), "stop": float(r["stop"]) + k * SWARM_OFFSET,
 			"resist": float(r["resist"]), "coin": 0.0, "ranged": bool(r["ranged"]), "dist": float(boss["dist"]) + 12.0,
 			"y": HERO_POS.y + (k - (count - 1) * 0.5) * LANE_SPREAD, "spawn": t,
@@ -150,6 +175,51 @@ static func hit_radius(e: Dictionary) -> float:
 	return float(Visuals.SPRITE_H["boss" if bool(e["boss"]) else str(e["role"])]) * 0.5
 
 
+## Members of a pack still standing (GDD 2.3): ceil(HP / member HP), 0 once it falls; 1 for a single monster.
+static func alive_members(e: Dictionary) -> int:
+	if float(e["hp"]) <= 0.0:
+		return 0
+	var n := int(e.get("count", 1))
+	if n <= 1:
+		return 1
+	return clampi(ceili(float(e["hp"]) / float(e["member_hp"]) - 1.0e-9), 1, n)
+
+
+## World offset of pack member i (0 = front, nearest the hero) from the pack's position: rows across the lane,
+## columns behind, every other row half a step back; display and Mouse hits only.
+static func member_offset(i: int, count: int) -> Vector2:
+	var rows := mini(MEMBER_ROWS, ceili(sqrt(float(count))))
+	@warning_ignore("integer_division")
+	var col := i / rows
+	var row := i % rows
+	var jitter := Vector2(float((i * 37) % 7) - 3.0, float((i * 53) % 5) - 2.0) * 0.6
+	return Vector2(col * MEMBER_DX + (row % 2) * MEMBER_DX * 0.5, (row - (rows - 1) * 0.5) * MEMBER_DY) + jitter
+
+
+## Farthest a pack member stands from the pack's position (0 for a single monster); a cheap bound before member checks.
+static func pack_reach(e: Dictionary) -> float:
+	var n := int(e.get("count", 1))
+	if n <= 1:
+		return 0.0
+	var rows := mini(MEMBER_ROWS, ceili(sqrt(float(n))))
+	return ceili(float(n) / rows) * MEMBER_DX + MEMBER_DX * 0.5 + rows * MEMBER_DY * 0.5 + 4.0
+
+
+## World positions of the standing members of an enemy (a single monster: its own position). The front falls first,
+## so the members left keep their places.
+static func member_points(e: Dictionary) -> Array[Vector2]:
+	var p := pos_of(e)
+	var out: Array[Vector2] = []
+	var n := int(e.get("count", 1))
+	var alive := alive_members(e)
+	if n <= 1 or alive == 0:
+		out.append(p)
+		return out
+	for i in range(n - alive, n):
+		out.append(p + member_offset(i, n))
+	return out
+
+
 ## True while this enemy record is still on the field.
 func holds(e: Dictionary) -> bool:
 	for x in enemies:
@@ -167,7 +237,11 @@ func pick(point: Vector2) -> Dictionary:
 		if float(e["hp"]) <= 0.0:
 			continue
 		var r := hit_radius(e)
-		var d := pos_of(e).distance_to(point)
+		if pos_of(e).distance_to(point) > r * PICK_SLACK + pack_reach(e):
+			continue   # far from the whole pack: skip its members
+		var d := INF
+		for mp in member_points(e):   # a pack is hit through any of its members
+			d = minf(d, mp.distance_to(point))
 		if d <= r * PICK_SLACK and d + r * PICK_SIZE_BIAS < best_score:
 			best = e
 			best_score = d + r * PICK_SIZE_BIAS
@@ -214,12 +288,14 @@ func active() -> Array[Dictionary]:
 
 ## Applies already-multiplied damage to one enemy (GDD 3.7 order): resistance minus Shred, then Mark, then conditional
 ## card multipliers; returns damage done. primary = false applies half Mark (extra targets); majimon: Nature's Ward;
-## crit is remembered for Golden Crit.
-func hit(e: Dictionary, raw: float, primary: bool = true, majimon := false, crit := false) -> float:
+## crit is remembered for Golden Crit. src: damage meter source (overkill is not counted).
+func hit(e: Dictionary, raw: float, primary: bool = true, majimon := false, crit := false, src := "") -> float:
 	var d := raw * (1.0 - effective_resist(e)) * cond_mult(e, majimon)
 	if float(e["mark_t"]) > 0.0:
 		d *= 1.0 + float(e["mark"]) * (1.0 + float(mods["mark_bonus"])) * (1.0 if primary else 0.5)
 	d = whole(d)
+	if meter != null:
+		meter.add(src, minf(d, maxf(0.0, float(e["hp"]))))
 	e["hp"] = float(e["hp"]) - d
 	e["flash"] = 0.12
 	e["crit_hit"] = crit
@@ -234,12 +310,20 @@ static func whole(x: float) -> float:
 	return float(Formulas.roll_int(x, RNG.combat_rng.randf()))
 
 
-## Takes whole points of damage-over-time from an enemy; the fraction waits in its accumulator.
-func _dot_damage(e: Dictionary, d: float) -> void:
+## Takes whole points of damage-over-time from an enemy; the fraction waits in its accumulator. shares: damage meter
+## sources of this damage -> weight.
+func _dot_damage(e: Dictionary, d: float, shares: Dictionary = {}) -> void:
 	var acc := float(e["dot_acc"]) + d
 	var pts := floorf(acc)
 	e["dot_acc"] = acc - pts
 	if pts > 0.0:
+		if meter != null and not shares.is_empty():
+			var done := minf(pts, maxf(0.0, float(e["hp"])))
+			var weight := 0.0
+			for k: String in shares:
+				weight += float(shares[k])
+			for k: String in shares:
+				meter.add(k, done * float(shares[k]) / weight)
 		e["hp"] = float(e["hp"]) - pts
 		dot_done += pts
 
@@ -253,6 +337,10 @@ static func effective_resist(e: Dictionary) -> float:
 ## Conditional card multipliers on one enemy (GDD 3.7 step 4): low HP, slowed, armor broken, rooted; frenzy/overheal.
 func cond_mult(e: Dictionary, majimon: bool) -> float:
 	var m := float(mods["all"])
+	if majimon:
+		m *= float(mods.get("rally", 1.0))   # hero skill Rally (GDD 3.10)
+	if float(e.get("stagger_t", 0.0)) > 0.0:
+		m *= 1.0 + float(GameData.P["boss_stagger_bonus"])   # a Boss whose charge was broken takes more damage
 	if float(e["hp"]) < float(e["max_hp"]) * float(GameData.P["low_hp_threshold"]):
 		m *= float(mods["low_hp"])
 	if float(e["slow_t"]) > 0.0 and float(e["slow"]) > 0.0:
@@ -268,8 +356,13 @@ func cond_mult(e: Dictionary, majimon: bool) -> float:
 func in_radius(center: Vector2, radius: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for e in active():
-		if pos_of(e).distance_to(center) <= radius + hit_radius(e) * AREA_BODY:
-			out.append(e)
+		var reach := radius + hit_radius(e) * AREA_BODY
+		if pos_of(e).distance_to(center) > reach + pack_reach(e):
+			continue   # far from the whole pack: skip its members
+		for mp in member_points(e):
+			if mp.distance_to(center) <= reach:
+				out.append(e)
+				break
 	return out
 
 
@@ -300,6 +393,7 @@ func status_tick(dt: float) -> void:
 	var P := GameData.P
 	for e in active():
 		var dot := 0.0
+		var by_src: Dictionary = {}
 		var dots: Dictionary = e["dots"]
 		var soaked := float(e["slow_t"]) > 0.0 and float(e["slow"]) > 0.0
 		var poisoned := BossAI.poisoned(e)
@@ -312,21 +406,25 @@ func status_tick(dt: float) -> void:
 			if k.begins_with("fire"):
 				burning = true
 			dot += per
+			if per > 0.0:
+				var src := DamageMeter.dot_source(k)
+				by_src[src] = float(by_src.get(src, 0.0)) + per
 			d[2] = float(d[2]) - dt
 			if float(d[2]) <= 0.0:
 				dots.erase(k)
-		if float(e["root_t"]) > 0.0:
+		if float(e["root_t"]) > 0.0 and float(e["thorn_dps"]) > 0.0:
 			dot += float(e["thorn_dps"])
+			by_src["life+"] = float(by_src.get("life+", 0.0)) + float(e["thorn_dps"])
 		if dot > 0.0:
 			e["crit_hit"] = false   # a DoT kill is not a crit kill (Golden Crit)
 			var d := dot * dt * (1.0 - effective_resist(e)) * cond_mult(e, true)
 			if float(e["mark_t"]) > 0.0:
 				d *= 1.0 + float(e["mark"]) * (1.0 + float(mods["mark_bonus"]))
-			_dot_damage(e, d)
+			_dot_damage(e, d, by_src)
 		if float(mods["magma"]) > 0.0 and burning and float(e["stun_t"]) > 0.0:
 			var share := float(mods["magma"]) / (float(P["boss_pct_hp_div"]) if bool(e["boss"]) else 1.0)
 			var md := share * float(e["max_hp"]) * dt
-			_dot_damage(e, md)
+			_dot_damage(e, md, {DamageMeter.CARDS: 1.0})
 		if bool(mods["permafrost"]) and soaked and poisoned and not bool(e["frozen"]):
 			e["frozen"] = true
 			control(e, "stun", float(P["permafrost_freeze_s"]))
@@ -336,6 +434,8 @@ func status_tick(dt: float) -> void:
 		for k: String in ["mark_t", "shred_t", "slow_t", "root_t", "stun_t", "cc_immune_t"]:
 			e[k] = maxf(0.0, float(e[k]) - dt)
 		if execute > 0.0 and not bool(e["boss"]) and float(e["hp"]) > 0.0 and float(e["hp"]) < float(e["max_hp"]) * execute:
+			if meter != null:
+				meter.add(DamageMeter.EXECUTE, float(e["hp"]))
 			e["hp"] = 0.0
 			executed += 1
 
@@ -397,7 +497,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 		var in_range := float(e["dist"]) <= float(e["stop"]) + 0.01
 		if in_range:
 			e["engaged"] = true
-		if bool(e["harmless"]) or not bool(e["engaged"]) or float(e["stun_t"]) > 0.0:
+		if bool(e["harmless"]) or not bool(e["engaged"]) or float(e["stun_t"]) > 0.0 or float(e.get("stagger_t", 0.0)) > 0.0:
 			continue
 		var aslow := float(e["atk_slow"]) if float(e["slow_t"]) > 0.0 else 0.0
 		e["atk"] = float(e["atk"]) + dt * (1.0 - aslow)
@@ -409,14 +509,14 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		e["atk"] = float(e["atk"]) - float(e["interval"])
 		e["struck"] = true   # display: the follow-through of its attack clip may play
-		var per := float(e["dmg"]) * (1.0 - dr) * rage
+		var per := float(e["dmg"]) * (1.0 - dr) * rage   # a pack strikes as one monster until its last member falls
 		if bool(e["ranged"]):
 			per *= ranged_mult
 		total += whole(maxf(float(P["min_damage_per_hit"]), per))
 	return total
 
 
-## Sum of current HP of every enemy (Blitz overrun check).
+## Sum of current HP of every enemy.
 func total_hp() -> float:
 	var s := 0.0
 	for e in enemies:

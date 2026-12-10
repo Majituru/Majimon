@@ -17,7 +17,19 @@ static func line_data(line: String) -> Dictionary:
 		return GameData.upgrade_lines["class_power"]
 	if line.begins_with("pas:"):
 		return GameData.upgrade_lines["passive"]
+	if line.begins_with("sk:"):
+		return GameData.upgrade_lines["skill_mastery"]
 	return GameData.upgrade_lines[line]
+
+
+## Own price growth of a line (0 = the common upgrade_cost_growth).
+static func growth(line: String) -> float:
+	return float(line_data(line).get("growth", 0.0))
+
+
+## Soft cap of a line: Skill Mastery has none (its own steep price is its limit).
+static func line_cap(run: RunState, line: String) -> int:
+	return -1 if line.begins_with("sk:") else level_cap(run)
 
 
 ## Base price of an upgrade line.
@@ -25,11 +37,14 @@ static func base_cost(line: String) -> float:
 	return float(line_data(line)["base_cost"])
 
 
-## Class Power lines of classes on the field, then Passive lines of active passives (GDD 5.2).
+## Class Power lines of classes on the field, their Skill Mastery lines, then Passive lines of active passives
+## (GDD 5.2, 5.4.1).
 static func class_lines(run: RunState) -> Array[String]:
 	var out: Array[String] = []
 	for cid in run.present_classes():
 		out.append("cp:" + cid)
+	for cid in run.present_classes():
+		out.append("sk:" + cid)
 	for cid in run.present_classes():
 		if Profile.passive_active(cid):
 			out.append("pas:" + cid)
@@ -38,7 +53,7 @@ static func class_lines(run: RunState) -> Array[String]:
 
 ## Price of buying n levels of a line now (n <= 0 means none affordable).
 static func price(run: RunState, line: String, n: int) -> float:
-	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n, level_cap(run))
+	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n, line_cap(run, line), growth(line))
 
 
 ## Most levels one Max purchase may buy.
@@ -48,13 +63,14 @@ const MAX_BULK := 500
 ## How many levels a buy mode gives: 1, 10 or -1 (Max = as many as the balance allows, at least 1).
 static func amount(run: RunState, line: String, mode: int) -> int:
 	if mode < 0:
-		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, MAX_BULK, level_cap(run)))
+		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, MAX_BULK, line_cap(run, line),
+			growth(line)))
 	return mode
 
 
 ## The next level of a line is above the soft cap (it costs upgrade_overcap_growth more per level above).
 static func over_cap(run: RunState, line: String) -> bool:
-	return run.level(line) >= level_cap(run)
+	return not line.begins_with("sk:") and run.level(line) >= level_cap(run)
 
 
 ## Buys n levels of a line if affordable; returns true on success.
@@ -70,15 +86,44 @@ static func buy_upgrade(run: RunState, line: String, n: int) -> bool:
 	if line == "hero_vitality":
 		RunManager.refresh_hero_max_hp()
 		run.hero_hp += run.max_hp - before
-	elif line.begins_with("cp:") or line.begins_with("pas:"):
+	elif line.begins_with("cp:") or line.begins_with("pas:") or line.begins_with("sk:"):
 		EventBus.army_changed.emit()
+	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
+	return true
+
+
+## Price of a ware of the open Merchant offer (GDD 5.4.1); INF when it is not on offer.
+static func ware_price(run: RunState, wid: String) -> float:
+	if run.shop.is_empty() or not (run.shop["wares"] as Array).has(wid):
+		return INF
+	return Formulas.ware_price(float(run.shop["unit"]), float(GameData.ware_by_id[wid]["price"]), int(run.wares.get(wid, 0)))
+
+
+## Buys one ware of the open Merchant offer; the offer closes. Returns true on success.
+static func buy_ware(run: RunState, wid: String) -> bool:
+	var cost := ware_price(run, wid)
+	if not Formulas.can_afford(run.moncoin, cost):
+		return false
+	run.moncoin = maxf(0.0, run.moncoin - cost)
+	run.wares[wid] = int(run.wares.get(wid, 0)) + 1
+	run.shop = {}
+	RunManager.mark_dirty()
+	RunManager.refresh_hero_max_hp()
+	Profile.bump("wares_bought")
+	EventBus.ware_bought.emit(wid)
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
 	return true
 
 
 ## Price of the next unit of a class (counts units spent on Evolve too; Recruiter discount).
 static func unit_price(run: RunState, cid: String) -> float:
-	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct"))
+	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct") * class_mult(run, cid))
+
+
+## The class's own price multiplier for its next unit (classes.json price, price_step).
+static func class_mult(run: RunState, cid: String) -> float:
+	var c: Dictionary = GameData.class_by_id[cid]
+	return Formulas.class_cost_mult(float(c["price"]), float(c["price_step"]), int(run.purchased[cid]))
 
 
 ## The class is unlocked (the army has no cap; GDD 4.2, 18).
@@ -108,7 +153,7 @@ static func evolve_req() -> int:
 
 ## Evolve fee: the next unit's price x evolve_fee_units (GDD 4.3).
 static func evolve_fee(run: RunState, cid: String) -> float:
-	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct") * float(GameData.P["evolve_fee_units"]))
+	return Formulas.unit_price(int(run.purchased[cid]), StatSystem.mult("unit_cost_pct") * float(GameData.P["evolve_fee_units"]) * class_mult(run, cid))
 
 
 ## Evolve node owned and enough base units (the fee is checked separately).
@@ -148,6 +193,9 @@ static func spendable(run: RunState) -> float:
 ## Fusion Reserve bank is left for fees. Auto-Fusion Favorite fuses favourites last. force = buy everything as the sim
 ## does (tests): no reserve, no exclusions, every recipe fused.
 static func auto_spend(run: RunState, force := false) -> void:
+	force = force or RunManager.force_spend
+	if not force and auto_resting():
+		return
 	var upgrades := force or (StatSystem.flag("auto_upgrade") and bool(Profile.automation["upgrades"]))
 	var units_on := force or bool(Profile.automation["units"])
 	var recruit := units_on and (force or Profile.has_rb("rb_auto_recruit"))
@@ -158,6 +206,12 @@ static func auto_spend(run: RunState, force := false) -> void:
 		FusionTable.auto_fuse(run, false)
 	elif Profile.has_rb("rb_auto_fusion") and bool(Profile.automation["fusion"]):
 		FusionTable.auto_fuse(run, true)
+
+
+## Auto-buy rests on New Ground (GDD 5.4, Balance v4): it spends only on floors already cleared this cycle (the Blitz
+## scene and Cruise); on new floors the player buys by hand.
+static func auto_resting() -> bool:
+	return RunManager.run != null and RunManager.zone == RunManager.Zone.NEW_GROUND
 
 
 ## Steps 1-2 of the auto-spend: Evolve when ready, else the cheapest open candidate, until nothing is affordable.

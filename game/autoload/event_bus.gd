@@ -35,14 +35,34 @@ signal stamina_changed(stamina: float, max_stamina: float)
 signal nodes_changed()
 ## A mouse strike landed (world position, radius) for the strike ring effect.
 signal mouse_struck(pos: Vector2, radius: float)
-## A Mouse spell left the hero's hand toward a world point (the hero's cast clip).
-signal mouse_cast(target: Vector2)
+## A Mouse spell left the hero's hand toward a world point (the hero's cast clip); manual = a click, not Auto-Strike.
+signal mouse_cast(target: Vector2, manual: bool)
+## A Mouse spell's damage was dealt (after mouse_struck): manual = a click, crit = it struck at least one critical hit.
+signal mouse_landed(pos: Vector2, manual: bool, crit: bool)
 ## A fresh run waits `seconds` before its first wave while the hero's intro clip plays (kind: revive or get_up).
 signal run_intro(kind: StringName, seconds: float)
 ## Damage was dealt to an enemy (world position) for floating numbers.
 signal damage_dealt(pos: Vector2, amount: float, crit: bool)
-## The Blitz guard fired on a floor: leftovers come as normal waves.
-signal blitz_ended(floor_num: int)
+## The Blitz scene started: floors from_floor..to_floor are crossed without a fight in `seconds` (GDD 2.4).
+signal blitz_started(from_floor: int, to_floor: int, seconds: float)
+## The Blitz scene is over: the coins its floors paid in total.
+signal blitz_finished(from_floor: int, to_floor: int, moncoin: float, nodecoin: float)
+## A hero skill was used (nova / rally / guard); seconds = how long its effect lasts (0 for an instant one).
+signal hero_skill_used(id: StringName, seconds: float)
+## Boss charged attack (GDD 3.4): what = start (weak point at pos, seconds to break it), broken, hit (damage dealt).
+signal boss_charge(what: StringName, pos: Vector2, value: float)
+## The Merchant arrived with an offer of wares (GDD 5.4.1).
+## The Auto-Strike switch was turned on or off.
+signal auto_strike_toggled(on: bool)
+signal shop_offered(ware_ids: Array)
+## A ware was bought from the Merchant.
+signal ware_bought(ware_id: String)
+## A chest dropped on the field at pos; it waits `seconds` for a click.
+signal chest_dropped(pos: Vector2, seconds: float)
+## A chest was opened by a click: the coins it paid.
+signal chest_opened(pos: Vector2, moncoin: float, nodecoin: float)
+## The army overruns this floor: it falls at once (no Stamina cost, no transition).
+signal floor_overrun(floor_num: int)
 ## A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot.
 signal majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)
 ## A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect).

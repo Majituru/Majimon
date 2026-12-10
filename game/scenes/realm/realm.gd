@@ -13,6 +13,11 @@ var _picker: Control = null
 var _pause: Control = null
 
 
+var _world: Node2D                   # the world view inside the SubViewport
+var _guide: Control                  # open guide overlay (GDD 12.4)
+var _guide_gap := 1.0                # seconds until the next guide may open
+
+
 ## Builds the screen tree in code.
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -41,6 +46,7 @@ func _ready() -> void:
 	var wv := Node2D.new()
 	wv.set_script(load("res://scenes/realm/world_view.gd"))
 	vp.add_child(wv)
+	_world = wv
 	hud = load("res://scenes/ui/hud.gd").new()
 	hud.position = Vector2.ZERO
 	hud.size = Visuals.FIELD_SIZE
@@ -50,6 +56,10 @@ func _ready() -> void:
 	panel.size = Vector2(1280.0 - Visuals.FIELD_SIZE.x, 720)
 	add_child(panel)
 	hud.cards_requested.connect(open_cards)
+	hud.shop_requested.connect(open_shop)
+	var meter: Control = load("res://scenes/ui/dps_meter.gd").new()   # over the field, under the layers of the overlays
+	meter.size = Visuals.FIELD_SIZE
+	add_child(meter)
 
 
 ## Opens the Card Pick layer over the whole screen when a right waits (Select Card, K key).
@@ -62,6 +72,22 @@ func open_cards() -> void:
 	layer.layer = 5   # over the HUD and the right panel
 	add_child(layer)
 	_picker = load("res://scenes/ui/card_picker.gd").new()
+	_picker.theme = theme
+	_picker.closed.connect(func() -> void:
+		_picker = null
+		layer.queue_free())
+	layer.add_child(_picker)
+
+
+## Opens the Merchant layer over the whole screen when an offer waits (HUD Merchant button; GDD 5.4.1).
+func open_shop() -> void:
+	var run := RunManager.run
+	if _picker != null or run == null or run.shop.is_empty() or RunManager.state == RunManager.State.END or RunManager.paused:
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 5   # over the HUD and the right panel
+	add_child(layer)
+	_picker = load("res://scenes/ui/shop_picker.gd").new()
 	_picker.theme = theme
 	_picker.closed.connect(func() -> void:
 		_picker = null
@@ -82,8 +108,54 @@ func show_run_end(reason: StringName, floor_num: int) -> Control:
 	return banner
 
 
+## Screen rectangle of what a guide points at: a HUD control, a right panel control or a spot in the world.
+func guide_rect(id: String) -> Rect2:
+	match id:
+		"chest":
+			var chests: Array = RunManager.chests
+			return Rect2() if chests.is_empty() else _spot(chests[0]["pos"], 34.0)
+		"charge":
+			return _spot(RunManager.weak_at, 40.0) if RunManager.charge_left > 0.0 else Rect2()
+		"card_ready", "shop", "skill", "start_wave":
+			return hud.call("guide_rect", id)
+	return panel.call("guide_rect", id)
+
+
+## A square on the screen around a world point (half side in world px).
+func _spot(world_pos: Vector2, half: float) -> Rect2:
+	var a: Vector2 = _world.call("screen_point", world_pos - Vector2(half, half))
+	var b: Vector2 = _world.call("screen_point", world_pos + Vector2(half, half))
+	return Rect2(a, b - a)
+
+
+## Opens the guide whose moment has come (GDD 12.4): the game holds until the player does what it shows.
+func _guide_tick(delta: float) -> void:
+	if _guide != null:
+		return
+	_guide_gap = maxf(0.0, _guide_gap - delta)
+	if _guide_gap > 0.0 or _picker != null or RunManager.paused or RunManager.card_open:
+		return
+	var id := Guide.due(RunManager.run, RunManager.state)
+	if id == "":
+		return
+	panel.call("guide_prepare", id)
+	var layer := CanvasLayer.new()
+	layer.layer = 4   # over the HUD and the right panel, under Card Pick (5) and Pause (6)
+	add_child(layer)
+	_guide = load("res://scenes/ui/guide_layer.gd").new()
+	_guide.theme = theme
+	_guide.set("id", id)
+	_guide.set("target", guide_rect.bind(id))
+	_guide.connect("finished", func() -> void:
+		_guide = null
+		_guide_gap = Guide.GAP_S
+		layer.queue_free())
+	layer.add_child(_guide)
+
+
 ## The Pause overlay follows RunManager.paused (Pause key, HUD button, Esc); it closes when the run ends.
 func _process(_delta: float) -> void:
+	_guide_tick(_delta)
 	var st := RunManager.state
 	var want := RunManager.paused and st != RunManager.State.END and st != RunManager.State.IDLE
 	if want and _pause == null:
@@ -112,5 +184,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		RunManager.continuous_wave = not RunManager.continuous_wave
 	elif GameSettings.pressed(event, "select_card"):
 		open_cards()
+	elif GameSettings.pressed(event, "skill_nova"):
+		RunManager.use_skill("nova")
+	elif GameSettings.pressed(event, "skill_rally"):
+		RunManager.use_skill("rally")
+	elif GameSettings.pressed(event, "skill_guard"):
+		RunManager.use_skill("guard")
 	elif k.keycode == KEY_F5:
 		RunManager.speed = 1 if RunManager.speed >= 4 else RunManager.speed * 2

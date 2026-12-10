@@ -8,6 +8,8 @@
   - **Utility:** Batı.
   - **Chance:** Güney.
   - **NajiMon gövdesi:** Kuzey-Doğu diyagonali.
+  - **Pact dalı (Denge v4 adım 6):** Güney-Doğu diyagonali. Sınıf sinerjileri (Kinship, dört Bond) ve **ödünleşimli, birbirini dışlayan** üç yol çifti (§6.6).
+  - **Echo dalı (Denge v4 adım 6):** Güney-Batı diyagonali. Her Rebirth yeni bir Node açar (§6.6); Act 1'de hiç görünmez.
   - **Stamina gövdesi:** Kuzey-Batı diyagonali. Endurance I–XI (her bölge için bir Max Stamina Node'u), Steady Pace ve Deep Breath (tüketim azaltma) (§2.6).
 - **Element dağılımı:** her ana dalda 2 elementin Unlock + Pasif + Evolve zinciri vardır.
   - **Health:** Water, Life.
@@ -24,6 +26,7 @@
   - Root `(0,0)`.
   - NajiMon gövdesi: `(d, −d)`. Stamina gövdesi: `(−d − l, −d + l)`.
   - Health: `(l, −d)`; Attack: `(d, l)`; Utility: `(−d, l)`; Chance: `(l, d)`.
+  - Pact ve Echo Node'larının konumu sabittir (`grid` alanı): Pact `(d, d)` diyagonali ve iki yanı, Echo `(−d, d)` diyagonali.
   - Tablolardaki `ızgara` sütunu bu dönüşümün sonucudur.
 
 ### 6.2. Prolog ve Root
@@ -45,6 +48,7 @@ Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyu
 - **C(tf):** dayanak noktaları arasında doğrusal enterpolasyondur. Dayanaklar, o katta biten bir run'ın beklenen NodeCoin gelirinin sabit bir payıdır (`calibrate.py --fit`, `COST_FRACTION`); böylece her run birkaç Node seviyesi aldırır: {{X:node_anchors}}.
 - **F100 sonrası:** kat başına +{{P:node_cost_slope_after}} (Act 2 Node'ları; efektif kat = kat + 6.64 × Rebirth).
 - **Artış koruması:** bir seviye, önceki seviyenin en az ×1.10'u ve en az 1 fazlası olacak şekilde düzeltilir (küçük fiyatlarda da her seviye bir öncekinden pahalıdır).
+- **Basamak kuralı (kullanıcı kararı 10 Aralık 2026 (2), §18):** aynı ailenin bir üst basamağı doğrudan alt basamağa bağlıysa (Endurance I → II → … → XI, Majimon Might I → II), üst basamağın **ilk seviyesinin fiyatı, alt basamağın son iki seviyesinin fiyatları arasındadır** (5 seviyeli Node'da 4. ile 5. seviye arası). Böylece alt basamağı dört seviye alan oyuncu "biraz daha verip üst basamağı açayım mı" seçimini yapar; üst basamak hiçbir zaman alt basamağın 2. seviyesi kadar ucuz olmaz. Hesap: iki basamağın ilk fiyatları hedef kattan gelir ve korunur; alt basamağın ara seviyeleri sabit oranla dizilir (oran = (üst / alt)^(1 / (seviye − 1,5)); `content.apply_chain_prices`). Ağacın uzak yerlerindeki aynı adlı basamaklar (ilk fiyatları arasında 40 kattan fazla fark olanlar, örn. Vitality I → II) kapsam dışıdır: orada üst basamak zaten çok daha pahalıdır.
 - **Oyun başı (karar §18):** ilk Node'lar 1–2 NodeCoin'dir (Endurance I ve Sharp Click I'in ilk seviyeleri 1 NC); fiyatlar hedef katla birlikte üstel büyür.
 - **Yuvarlama:**
   - 100'ün altı tam sayıya yuvarlanır.
@@ -97,3 +101,28 @@ Sütunlar:
 #### Chance (Güney) — Light, Death
 
 {{T:nodes:chance}}
+
+#### Pact (Güney-Doğu) — sınıf bağları ve ödünleşimli yollar
+
+{{T:nodes:pact}}
+
+#### Echo (Güney-Batı) — Rebirth dalı
+
+{{T:nodes:echo}}
+
+### 6.6. Derin Ağaç: Bağlar, Ödünleşimli Yollar ve Rebirth Dalı
+
+**Karar (§18, 9 Aralık 2026 (7), Denge v4 adım 6):** ağaç yalnızca "+% güç" satırlarından oluşmaz; oyun tarzını değiştiren seçimler içerir. Respec ücretsiz olduğu için her seçim run'lar arasında geri alınabilir: amaç ceza değil, **her run'dan önce bir karar**.
+
+- **Kinship (`per_class`):** etkisi sahnedeki **farklı sınıf sayısıyla** çarpılır (NajiMon dahil; Fusion, bileşen sınıflarını sayar). Tek sınıfa yüklenen ordu az, çeşitli ordu çok kazanır.
+- **Bond Node'ları (`needs`):** etki yalnızca iki sınıf da sahnedeyken çalışır (pasiflerle aynı "sahnede" kuralı). Dört bağ sekiz elementi eşler: Radiant (Fire + Light), Wraith (Death + Air), Mire (Water + Earth), Cycle (Void + Life). MutateCoin'i hangi sınıflara harcayacağın artık ağaçtaki bağlarla birlikte düşünülür.
+- **Ödünleşimli yollar (`excludes`):** üç çift; çiftten yalnızca biri alınabilir (diğeri "Barred" görünür). Her biri bir şeyi büyütür, başka bir şeyi küçültür:
+  - **Glass Cannon** (hasar ↑, Max HP ↓) ya da **Iron Hide** (Max HP ↑, hasar ↓).
+  - **Spellblade** (Mouse ↑, Majimon ↓) ya da **Beastmaster** (Majimon ↑, Mouse ↓).
+  - **Marathoner** (Max Stamina ↑, MonCoin ↓) ya da **Plunderer** (MonCoin ↑, Max Stamina ↓).
+  - Eksi değerli `pct` etkiler aynı kuralla işlenir: her Node ayrı kaynaktır, kaynaklar çarpılır (§3.6).
+- **Echo dalı (`req_rebirth`):** altı Node; her biri belirli bir Rebirth sayısında açılır (R1, R2, R3, R4, R6, R8). Act 1'de (R0) ağaçta hiç çizilmez; sonrasında sırası gelmemiş olanlar "Rebirth N" etiketiyle mühürlü görünür. Node ağacı her Rebirth'te sıfırlandığı için Echo Node'ları her döngüde yeniden alınır ve döngünün artan NodeCoin'ine yeni bir hedef verir.
+- **Element Affinity (kullanıcı kararı 10 Aralık 2026 (3)):** sekiz Node, her biri kendi elementinin Evolve Node'unun yanında (`fire_affinity` … `death_affinity`; 5 seviye, seviye başına +%40, stat `element_dmg_pct:<element>`). Elementin temel ve Evolved formunu güçlendirir; **bir Fusion iki elementinin bonusunu da çarparak alır** (Fire Affinity 5 + Water Affinity 5 → FajiMon ×3, WajiMon ×3, Fire+Water Fusion ×9). Böylece iki elementi birlikte geliştirip Fusion yapmak gerçek bir build olur; Act 2'nin Element Kalkanı (§3.1) bu build'i gerekli kılar. Simge: elementin ikinci PixelLab amblemi (`elem_<element>_b`).
+- **Head Start ve Auto Wave Start (kullanıcı kararı 10 Aralık 2026 (3)):** Utility dalında Auto-Upgrade'in yanında. **Head Start** (5 seviye) her run'a başlangıç katının seviye başına 1 katlık MonCoin gelirini verir (`head_start`, `Formulas.head_start_moncoin`); oyuncu ordusunu Revive durağında kurar, sonra Start Wave'e basar (§2.4). **Auto Wave Start** (1 seviye, `auto_wave_start`) durağı otomatik alım harcadıktan hemen sonra kendiliğinden bitirir; Auto şeridindeki **Wave** anahtarıyla açılıp kapanır.
+- **Fiyat:** yeni Node'ların seviye hedef katları `content.NODE_LEVEL_TF`'tedir (kalibrasyon dosyasında kaydı olmayan Node'lar).
+- **Fiyat gerilmesi (son ayar):** Node fiyat eğrisine tf 10'dan sonra `node_cost_stretch` ({{P:node_cost_stretch}} log10 / 90 kat) eklenir. İlk Node'lar 1–2 NC kalır; ileri Node'lar pahalanır. Neden: yetenekler, Tüccar, Skill Mastery ve yeni Node'lar oyuncuyu güçlendirdi; güç artışı bedavaya gelmesin diye ilerleme hızı NodeCoin tarafında dengelendi (§16).

@@ -109,6 +109,24 @@ func _build_display(v: VBoxContainer) -> void:
 	sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sw.toggled.connect(func(on: bool) -> void: _set_value("skip_seen_cutscenes", on, false))
 	h.add_child(sw)
+	# Guides: pause and show how a new feature works the first time it can be used (GDD 12.4)
+	var grow := PanelContainer.new()
+	grow.add_theme_stylebox_override("panel", sb)
+	grow.custom_minimum_size = Vector2(0, 50)
+	grow.tooltip_text = tr("ui.settings.guides_tip")
+	v.add_child(grow)
+	var gh := HBoxContainer.new()
+	grow.add_child(gh)
+	var gl := UiTheme.label(tr("ui.settings.guides"), 16, UiTheme.TEXT, "button")
+	gl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gh.add_child(gl)
+	var gsw := CheckButton.new()
+	gsw.focus_mode = Control.FOCUS_NONE
+	gsw.button_pressed = bool(Profile.settings.get("guides", true))
+	gsw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gsw.toggled.connect(func(on: bool) -> void: _set_value("guides", on, false))
+	gh.add_child(gsw)
 
 
 ## Label and a row of choice buttons in an inset; the current value is gold.

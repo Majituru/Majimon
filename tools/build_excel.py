@@ -591,7 +591,7 @@ wsN = sheet("Nodelar", [18, 24, 9, 6, 18, 7, 7, 6, 7, 6, 6, 7, 7, 8, 40, 16, 14,
 wsL = sheet("Node_Seviyeleri", [18, 8, 7, 12, 10, 14, 14, 14, 14, 10])
 title(wsN, "Node Ağacı (92 Node)", "effects: aynı Node'un seviyeleri TOPLANIR, farklı Node'lar ÇARPILIR. Izgara: 1 birim = 96 px önerilir.")
 title(wsL, "Node Seviye Fiyatları",
-      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Her seviye ≥ önceki × p_node_level_min_ratio.")
+      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale + p_node_cost_stretch × max(0, tf − 10) / 90)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Her seviye ≥ önceki × p_node_level_min_ratio.")
 hdr(wsN, 4, ["id", "Ad", "Dal", "Tier", "Üst Node", "Maks. sv", "Para", "r", "tf (L1)", "d", "l", "Izgara x", "Izgara y",
              "Act 2'ye kadar mühürlü", "Efektler (seviye başı)", "Açtıkları", "L1 fiyatı", "Toplam fiyat", "Açıklama (TR)",
              "Description (EN)"])
@@ -600,6 +600,19 @@ hdr(wsL, 4, ["Node id", "Seviye", "Para", "Hedef kat (tf)", "C(tf) log10", "Ham 
 rN, rL = 4, 4
 NROW = {}
 node_rows = []
+LROW = {}   # Node id -> Node_Seviyeleri'ndeki ilk satiri (basamak kurali ust basamagin ilk fiyatini okur)
+_r = rL
+for _n in C.NODES:
+    LROW[_n["id"]] = _r + 1
+    _r += _n["max_lv"]
+
+
+def chain_target(n):
+    """Basamak kurali (content.apply_chain_prices) bu Node'a uygulaniyorsa ust basamak, yoksa None."""
+    c = C.node_chain_child(n)
+    if c is None or n["max_lv"] < 3 or not (n["costs"][0] < c["costs"][0] <= n["costs"][0] * C.CHAIN_MAX_GAP):
+        return None
+    return c
 for n in C.NODES:
     rN += 1
     NROW[n["id"]] = rN
@@ -634,13 +647,17 @@ for n in C.NODES:
                                  "INDEX(anc_c,MATCH({t},anc_tf,1))+(INDEX(anc_c,MATCH({t},anc_tf,1)+1)-INDEX(anc_c,MATCH({t},anc_tf,1)))"
                                  "*({t}-INDEX(anc_tf,MATCH({t},anc_tf,1)))/(INDEX(anc_tf,MATCH({t},anc_tf,1)+1)-INDEX(anc_tf,MATCH({t},anc_tf,1)))))"
                     .format(t=D), "calc", "0.0000")
-                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale)" % E, "calc", FMT_BIG)
+                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale+p_node_cost_stretch*MAX(0,%s-10)/90)" % (E, D), "calc", FMT_BIG)
                 put(wsL, rL, 7, "=" + roundp(Fh), "calc", FMT_INT)
             else:
                 put(wsL, rL, 4, "", "in")
                 put(wsL, rL, 7, "=" + roundp("$G$%d*Nodelar!$H$%d^(B%d-1)" % (first_row, rN, rL)), "calc", FMT_INT)
+            ch = chain_target(n)
             if L == 1:
                 put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
+            elif ch is not None:   # basamak kurali: ust basamagin ilk fiyati son iki seviyenin arasina duser
+                ratio = "(Node_Seviyeleri!$H$%d/$H$%d)^(1/(Nodelar!$F$%d-1.5))" % (LROW[ch["id"]], first_row, rN)
+                put(wsL, rL, 8, "=MAX(%s,H%d+1)" % (roundp("$H$%d*%s^(B%d-1)" % (first_row, ratio, rL)), rL - 1), "calc", FMT_INT)
             else:
                 prev = "H%d*p_node_level_min_ratio" % (rL - 1)
                 put(wsL, rL, 8, "=IF(G%d<MAX(%s,H%d+1),MAX(%s,H%d+1),G%d)" % (rL, prev, rL - 1, roundp(prev), rL - 1, rL),
@@ -659,7 +676,7 @@ r = rN + 2
 sub(wsN, r, "Dal özeti (NodeCoin toplamı tüm seviyeleri içerir; MutateCoin Node'ları 1 MC/seviye)")
 r += 1
 hdr(wsN, r, ["Dal", "Node sayısı", "Seviye sayısı", "NodeCoin toplamı", "MutateCoin toplamı"])
-for b in ["root", "naji", "health", "attack", "utility", "chance"]:
+for b in ["root", "naji", "stamina", "health", "attack", "utility", "chance", "pact", "echo"]:
     r += 1
     put(wsN, r, 1, b)
     put(wsN, r, 2, '=COUNTIF($C$%d:$C$%d,A%d)' % (N0, N1, r), "calc")
@@ -830,7 +847,10 @@ for R in range(0, 11):
     for j, s_ in enumerate(seeds, start=2):
         put(ws, r, j, SIM["per_seed"][s_]["summary"]["cycle_hours"].get(str(R)), "in", FMT_H)
     cl0, cl1 = get_column_letter(2), get_column_letter(1 + len(seeds))
-    put(ws, r, 2 + len(seeds), "=AVERAGE(%s%d:%s%d)" % (cl0, r, cl1, r), "calc", FMT_H)
+    if all(SIM["per_seed"][s_]["summary"]["cycle_hours"].get(str(R)) is None for s_ in seeds):
+        put(ws, r, 2 + len(seeds), 0.0, "in", FMT_H)   # hicbir tohum bu donguyu oynamadi (biriken Rebirth haklari donguyu atlatir)
+    else:
+        put(ws, r, 2 + len(seeds), "=AVERAGE(%s%d:%s%d)" % (cl0, r, cl1, r), "calc", FMT_H)
     runs_avg = sum(SIM["per_seed"][s_]["summary"]["cycle_runs"].get(str(R), 0) for s_ in seeds) / len(seeds)
     put(ws, r, 3 + len(seeds), runs_avg, "in", "0.0")
     cyc_rows[R] = r
@@ -888,15 +908,15 @@ for i, e in enumerate(END["all_runs"], start=1):
 
 # E) Momentum Climb: yeniden tirmanis
 r += 2
-sub(ws, r, "E) Momentum Climb: Rekor Boss'a göre yeniden tırmanış (her run F1'den)")
+sub(ws, r, "E) Momentum Climb: Rekor Boss'a göre yeniden tırmanış (en yüksek başlangıç katından)")
 r += 1
 hdr(ws, r, ["Rekor Boss bandı", "Run", "Tırmanış dk (medyan)", "Tırmanış dk (en çok)", "Blitz kat (medyan)",
-            "Blitz sn/kat", "Koruma %", "Boss Pass (medyan)", "Rekoru aşan %"])
+            "Overrun kat (medyan)", "Boss Pass (medyan)", "Rekoru aşan %"])
 for e in SIM["climb"]:
     r += 1
     for j, k in enumerate(["band", "runs", "reclimb_min_median", "reclimb_min_max", "blitz_floors_median",
-                           "blitz_s_per_floor", "guard_pct", "passed_median", "reached_pct"], start=1):
-        put(ws, r, j, e[k], "in", FMT_H if k in ("reclimb_min_median", "reclimb_min_max", "blitz_s_per_floor") else None)
+                           "overrun_floors_median", "passed_median", "reached_pct"], start=1):
+        put(ws, r, j, e[k], "in", FMT_H if k in ("reclimb_min_median", "reclimb_min_max") else None)
 ws.freeze_panes = "B6"
 
 # ===========================================================================
@@ -935,7 +955,7 @@ checks = [
     ("Momentum Climb: Rekor Boss'a yeniden tırmanış, medyan (dk), en kötü tohum", T["reclimb_minutes"][0], T["reclimb_minutes"][1],
      "=Simulasyon!%s%d" % (SIMCOL["reclimb_min_median"], mx), FMT_H,
      "Kullanıcı kuralı: her run F1'den; geçilmiş katlar hızlı ve zorlanmadan geçilir (GDD §2.4)"),
-    ("Node sayısı", 92, 92, "=COUNTA(Nodelar!$A$%d:$A$%d)" % (N0, N1), "0", ""),
+    ("Node sayısı", len(C.NODES), len(C.NODES), "=COUNTA(Nodelar!$A$%d:$A$%d)" % (N0, N1), "0", ""),
     ("Node fiyatı content.py ile farklı olan seviye", 0, 0, '=COUNTIF(Node_Seviyeleri!$J$%d:$J$%d,"✘")' % (NL0, NL1), "0",
      "Yalnızca varsayılan parametrelerde 0 olmalı"),
     ("RC ağacı toplam bedeli", 25, 25, "=" + RC_TOTAL, "0", "16 RC Node"),
@@ -943,8 +963,8 @@ checks = [
     ("Fusion tarifi sayısı", 28, 28, "=COUNTA(Fusion!$D$5:$D$40)", "0", ""),
     ("Oyun metni anahtarı (İngilizce, strings.csv satırı)", len(C.game_strings()), len(C.game_strings()),
      '=COUNTIF(Oyun_Metinleri!$B$1:$B$3000,"*.*")', "0", "Oyun tamamen İngilizce (GDD §0.2, §21)"),
-    ("Steam başarımı", len(C.ACHIEVEMENTS), len(C.ACHIEVEMENTS), '=COUNTIF(Oyun_Metinleri!$B$1:$B$3000,"ach.*.name")', "0",
-     "GDD §21.6"),
+    ("Başarım (Steam + oyun içi)", len(C.ACHIEVEMENTS) + len(C.GAME_ACHIEVEMENTS), len(C.ACHIEVEMENTS) + len(C.GAME_ACHIEVEMENTS),
+     '=COUNTIF(Oyun_Metinleri!$B$1:$B$3000,"ach.*.name")', "0", "GDD §21.6: %d Steam + %d oyun içi" % (len(C.ACHIEVEMENTS), len(C.GAME_ACHIEVEMENTS))),
     ("Bölge sayısı", 20, 20, "=COUNTA(region_name)", "0", ""),
 ]
 r = 4
@@ -1065,6 +1085,7 @@ def inject_cached_values(path):
                 sx = str(x)
                 if sx.startswith("#"):
                     n_err += 1
+                    print("  formul hatasi: %s!%s = %s  (%s)" % (title_, ref, sx, f[:120]))
                     return '<c r="%s"%s t="e"><f>%s</f><v>%s</v></c>' % (ref, attrs, f, escape(sx))
                 return '<c r="%s"%s t="str"><f>%s</f><v>%s</v></c>' % (ref, attrs, f, escape(sx))
 

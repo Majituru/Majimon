@@ -45,14 +45,16 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 	var backline := Profile.backline_classes(int(StatSystem.raw("backline_focus")))
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
-		var cm := StatSystem.mult("class_dmg_pct:" + cid) * Formulas.M(run.level("cp:" + cid))
+		var cm := StatSystem.mult("class_dmg_pct:" + cid) * Formulas.M(run.level("cp:" + cid)) * elem_mult(cid) \
+			* Formulas.act2_ward(F)   # Elemental Ward: Act 2 monsters shrug off Majimon that are not Fusions
+		var sk := Formulas.skill_mastery_mult(run.level("sk:" + cid))   # Skill Mastery (GDD 5.4.1)
 		if adv == cid:
 			cm *= 1.0 + Formulas.region_advantage(F)
 		var rate := float(c["rate"]) * StatSystem.mult("class_speed_pct:" + cid) * speed_all
 		var n := int(run.base[cid])
 		if n > 0:
 			var base_form := _form(c, false, n * float(c["dmg"]) * cm * common, rate, float(c["crit"]) + crit_add, cdmg,
-				haste, skill_dmg, backline.has(cid))
+				haste, skill_dmg * sk, backline.has(cid))
 			base_form["volley"] = n >= int(P["stack_tier_volley"])
 			out.append(base_form)
 		var s := int(run.evo_stars[cid])
@@ -60,7 +62,7 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 			var sr := 1.0 + float(P["star_resonance_per_star"]) * s if star_res else 1.0
 			var per := float(run.evo_units[cid]) * float(c["dmg"]) * float(P["evolve_power_mult"]) * cm * common * sr
 			var evo_form := _form(c, true, per, rate, float(c["crit"]) + float(c["evo_crit_bonus"]) + crit_add,
-				cdmg + float(c["evo_critdmg_bonus"]), haste, skill_dmg, backline.has(cid))
+				cdmg + float(c["evo_critdmg_bonus"]), haste, skill_dmg * sk, backline.has(cid))
 			evo_form["volley"] = true
 			out.append(evo_form)
 	for fid: String in run.fusions:
@@ -70,7 +72,8 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 
 
 ## A Fusion shooter (sim.compute_power): power of the spent stars' units x evolve_power_mult x transfer, class
-## multipliers as a geometric mean with the region advantage applied once, averaged speed, kit from both Evolved forms.
+## multipliers as a geometric mean with the region advantage applied once, Element Affinity of both elements in full,
+## averaged speed, kit from both Evolved forms.
 static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: float, common: float, speed_all: float, crit_add: float,
 		cdmg: float, haste: float, skill_dmg: float, star_res: bool, backline: Array[String]) -> Dictionary:
 	var P := GameData.P
@@ -82,6 +85,7 @@ static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: flo
 	var cm := sqrt(_class_mult_raw(run, ab[0]) * _class_mult_raw(run, ab[1]))
 	if adv == ab[0] or adv == ab[1]:
 		cm *= 1.0 + adv_bonus
+	cm *= elem_mult(ab[0]) * elem_mult(ab[1])   # Element Affinity: a Fusion takes both of its elements in full
 	var sp := (StatSystem.mult("class_speed_pct:" + ab[0]) + StatSystem.mult("class_speed_pct:" + ab[1])) * 0.5 * speed_all
 	var base_rate := (float(ca["rate"]) + float(cb["rate"])) * 0.5
 	var unit_dps := float(f["units_naji"]) * float(cn["dmg"]) * float(cn["rate"]) \
@@ -104,11 +108,17 @@ static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: flo
 		"execute": maxf(float(ca["evo_execute"]), float(cb["evo_execute"])),
 		"cc": float(ca["evo_cc"]) + float(cb["evo_cc"]),
 		"cc_by": {ab[0]: float(ca["evo_cc"]), ab[1]: float(cb["evo_cc"])},
-		"skill_mult": (float(ca["evo_skill_mult"]) + float(cb["evo_skill_mult"])) * 0.5 * float(P["fusion_skill_mult"]) * skill_dmg,
+		"skill_mult": (float(ca["evo_skill_mult"]) + float(cb["evo_skill_mult"])) * 0.5 * float(P["fusion_skill_mult"])
+			* (Formulas.skill_mastery_mult(run.level("sk:" + str(ab[0]))) + Formulas.skill_mastery_mult(run.level("sk:" + str(ab[1])))) * 0.5 * skill_dmg,
 		"skill_targets": maxi(int(ca["evo_skill_targets"]), int(cb["evo_skill_targets"])) + int(P["fusion_extra_skill_targets"]),
 		"skill_cd": cd * (1.0 - haste), "base_cd": cd,
 		"backline": backline.has(ab[0]) or backline.has(ab[1]), "volley": true, "atk_t": 0.0, "skill_t": 0.0,
 	}
+
+
+## Element Affinity multiplier of an element (GDD 6, decision 10 Dec 2026 (3)); NajiMon has no element.
+static func elem_mult(el: String) -> float:
+	return 1.0 if el == "naji" else StatSystem.mult("element_dmg_pct:" + el)
 
 
 ## Class damage multiplier without the region advantage: Node/card class bonus x Majimon Power level.
@@ -206,9 +216,7 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 		cc += float(f["cc"])
 		if f["cid"] == "life":
 			heal += float(P["verdant_skill_heal" if f["evo"] else "life_skill_heal"]) / float(f["base_cd"])
-	var m_rate := float(P["mouse_strike_rate"]) * StatSystem.mult("speed_all_pct")
-	if not force_auto and not StatSystem.flag("auto_strike"):
-		m_rate *= float(P["manual_click_efficiency"])
+	var m_rate := Formulas.mouse_rate(int(StatSystem.add("auto_strike")), StatSystem.mult("speed_all_pct"))
 	var m_dmg := (float(P["mouse_base_damage"]) + StatSystem.add("mouse_dmg_add")) * Formulas.M(run.level("mouse_attack")) * StatSystem.mult("mouse_dmg_pct") \
 		* StatSystem.mult("dmg_all_pct") * boss_mult
 	var mouse_st := m_dmg * m_rate * Formulas.crit_factor(float(P["mouse_crit_base"]) + StatSystem.raw("crit_chance_add"),
@@ -296,7 +304,7 @@ func _skill_cards(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, base: f
 	if every > 0 and skills_cast % every == 0:
 		for e in _alive(cs.active()):
 			var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-			var d := cs.hit(e, base * float(P["convergence_nova_mult"]) * boss, false, true)
+			var d := cs.hit(e, base * float(P["convergence_nova_mult"]) * boss, false, true, false, str(f["key"]))
 			EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, false)
 			_on_hit(f, e, cs, form_dps(f) * boss, false)
 		EventBus.card_effect.emit(&"nova", CombatSim.HERO_POS, 0.0)
@@ -357,7 +365,7 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		var e: Dictionary = s[0]
 		var w := float(s[1])
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-		var d := cs.hit(e, base * w * boss, true, true, crit)
+		var d := cs.hit(e, base * w * boss, true, true, crit, str(f["key"]))
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
 		if not skill:
 			_on_hit(f, e, cs, dps * w * boss, true, w)
@@ -368,7 +376,7 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		var e := targets[i]
 		var w := (1.0 if skill else float(f["sec"])) * (1.0 + ramp * i)
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-		var d := cs.hit(e, base * w * boss, false, true, crit)
+		var d := cs.hit(e, base * w * boss, false, true, crit, str(f["key"]))
 		EventBus.majimon_hit.emit(cid, bool(f["evo"]), e, skill, false)
 		if skill:
 			EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
@@ -377,19 +385,19 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 	if skill:
 		_on_skill(f, targets, cs, base)
 	elif crit and cid == "naji" and float(fx.get("naji_shock", 0.0)) > 0.0:
-		_kinetic_burst(primary, cs, base * float(fx["naji_shock"]))
+		_kinetic_burst(primary, cs, base * float(fx["naji_shock"]), str(f["key"]))
 	return base
 
 
 ## Kinetic Burst: a Naji crit sends a ripple around its target (damage share of the hit, small knockback).
-func _kinetic_burst(src: Dictionary, cs: CombatSim, raw: float) -> void:
+func _kinetic_burst(src: Dictionary, cs: CombatSim, raw: float, form_key := "") -> void:
 	var P := GameData.P
 	var p0 := CombatSim.pos_of(src)
 	for e in _alive(cs.active()):
 		if is_same(e, src) or CombatSim.pos_of(e).distance_to(p0) > float(P["kinetic_radius_px"]):
 			continue
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-		var d := cs.hit(e, raw * boss, false, true)
+		var d := cs.hit(e, raw * boss, false, true, false, form_key)
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, false)
 		cs.control(e, "knockback", float(P["knockback_px"]))
 	EventBus.card_effect.emit(&"kinetic", p0, float(P["kinetic_radius_px"]))
@@ -491,6 +499,6 @@ func _element_skill(f: Dictionary, el: String, targets: Array[Dictionary], cs: C
 					cs.control(e, "pull", float(targets[0]["dist"]))
 				if astral > 0.0 and float(e["hp"]) > 0.0:
 					var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-					EventBus.damage_dealt.emit(CombatSim.pos_of(e), cs.hit(e, base * astral * boss, false, true), false)
+					EventBus.damage_dealt.emit(CombatSim.pos_of(e), cs.hit(e, base * astral * boss, false, true, false, str(f["key"])), false)
 			if astral > 0.0:
 				EventBus.card_effect.emit(&"astral", p0, r)

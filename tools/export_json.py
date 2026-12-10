@@ -57,7 +57,15 @@ def stat_ok(stat):
 
 
 check(C.VERSION == "2.0", "content.VERSION 2.0 degil")
-check(len(C.NODES) == 92, "Node sayisi 92 degil: %d" % len(C.NODES))
+check(len(C.NODES) == 119, "Node sayisi 119 degil: %d" % len(C.NODES))
+for _n in C.NODES:
+    _ic = C.node_icon(_n)   # simge: PixelLab simgesi (ham dosya var olmali) ya da bir formun sprite'i
+    check(os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art_raw", "icons", _ic + ".png")) if ":" not in _ic
+          else _ic.split(":")[1] in [c["id"] for c in C.CLASSES], "Node simgesi yok: %s -> %s" % (_n["id"], _ic))
+    for _x in _n["excludes"]:
+        check(_x in C.NODE_BY_ID and _n["id"] in C.NODE_BY_ID[_x]["excludes"], "Node dislama karsiliksiz: %s -> %s" % (_n["id"], _x))
+    for _c in _n["needs"]:
+        check(_c in C.CLASS_BY_ID, "Node sinif bagi bilinmeyen sinif: %s -> %s" % (_n["id"], _c))
 check(len(C.CARDS) == 42, "kart sayisi 42 degil: %d" % len(C.CARDS))
 check(len(C.FUSIONS) == 28, "Fusion sayisi 28 degil")
 check(len(C.REGIONS) == 20, "bolge sayisi 20 degil")
@@ -114,8 +122,12 @@ for r in C.WAVE_PATTERN:
     check(r in C.ENEMY_ROLES, "dalga deseni: rol %s" % r)
 check(C.GAME_LANGUAGE == "en", "GAME_LANGUAGE 'en' degil")
 check(len(C.ACHIEVEMENTS) == 31, "basarim sayisi 31 degil")
-check(len({a[0] for a in C.ACHIEVEMENTS}) == len(C.ACHIEVEMENTS), "yinelenen basarim id")
-for _aid, _an, _ad, _cond in C.ACHIEVEMENTS:
+_ALL_ACH = C.ACHIEVEMENTS + C.GAME_ACHIEVEMENTS
+check(len({a[0] for a in _ALL_ACH}) == len(_ALL_ACH), "yinelenen basarim id")
+for _aid in [a[0] for a in _ALL_ACH]:
+    check(_aid in C.ACH_ICON, "basarim %s: simge yok (ACH_ICON)" % _aid)
+    check(os.path.exists(os.path.join(HERE, "art_raw", "icons", C.ACH_ICON.get(_aid, "") + ".png")), "basarim %s: simge dosyasi yok" % _aid)
+for _aid, _an, _ad, _cond in _ALL_ACH:
     _kind = _cond.split(":")[0] if ":" in _cond else "counter"
     check(_kind in ("node", "boss", "flag", "counter"), "basarim %s: kosul turu %s" % (_aid, _cond))
     if _kind == "node":
@@ -194,7 +206,9 @@ dump("classes.json", [{k: v for k, v in c.items() if k not in ("hit_type_tr", "h
 
 dump("passives.json", {el: dict(stat=p["stat"], base=p["base"]) for el, p in C.PASSIVES.items()})
 
-dump("upgrade_lines.json", {k: dict(base_cost=u["base_cost"], kind=u["kind"]) for k, u in C.UPGRADE_LINES.items()})
+dump("upgrade_lines.json", {k: dict(base_cost=u["base_cost"], kind=u["kind"], growth=u.get("growth", 0.0))
+                            for k, u in C.UPGRADE_LINES.items()})      # growth 0 = params.upgrade_cost_growth
+dump("wares.json", [dict(id=w["id"], name=w["name"], price=w["price"], stats=[[s, v] for s, v in w["stats"]]) for w in C.WARES])
 
 nodes_out = []
 for n in C.NODES:
@@ -202,7 +216,9 @@ for n in C.NODES:
     nodes_out.append(dict(
         id=n["id"], name=n["name"], branch=n["branch"], tier=n["tier"], d=n["d"], l=n["l"], grid=[gx, gy],
         parent=n["parent"], max_lv=n["max_lv"], currency=n["currency"], costs=n["costs"], level_tf=n["level_tf"],
-        effects=[[s, v] for s, v in n["effects"]], unlocks=n["unlocks"], sealed_until_rebirth=n["sealed_until_rebirth"]))
+        effects=[[s, v] for s, v in n["effects"]], unlocks=n["unlocks"], sealed_until_rebirth=n["sealed_until_rebirth"],
+        excludes=n["excludes"], needs=n["needs"], per_class=n["per_class"], req_rebirth=n["req_rebirth"],
+        icon=C.node_icon(n)))
 dump("nodes.json", nodes_out)
 
 dump("rebirth_nodes.json", [dict(id=n["id"], name=n["name"], path=n["path"], cost=n["cost"], parent=n["parent"],
@@ -226,8 +242,25 @@ dump("fusions.json", [dict(id="%s+%s" % (a, b), a=a, b=b, name=nm, theme=th, ski
 dump("stats.json", {k: dict(kind=kind, cap=cap) for k, (kind, cap, _desc) in C.STAT_DEFS.items()})
 
 # achievements.json: Steamworks'te ayni API adlariyla tanimlanir; ad/aciklama strings.csv'de (ach.<id>.name/.desc)
-dump("achievements.json", [dict(id=a, steam_api_name="ACH_" + a.upper(), condition=cond)
-                           for a, _n, _d, cond in C.ACHIEVEMENTS])
+# Steam'e gitmeyen oyun ici basarimlarda steam_api_name bostur; icon = art/icons anahtari; reveal = ne zaman gorunur
+dump("achievements.json", [dict(id=a, steam_api_name=("ACH_" + a.upper()) if i < len(C.ACHIEVEMENTS) else "", condition=cond,
+                                icon=C.ACH_ICON[a], reveal=C.ACH_REVEAL.get(a, ""))
+                           for i, (a, _n, _d, cond) in enumerate(C.ACHIEVEMENTS + C.GAME_ACHIEVEMENTS)])
+
+# dev_profiles.json: F12 test profilleri (GDD §12.5) — sim oyuncusunun Rekor Boss F50 / F90'daki, ilk Rebirth'ten
+# sonraki, Act 2'de F150'yi ilk gectigi (Rebirth'ten once) ve Crown anindaki hali (sim_report.py::dev_profiles)
+_simr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim_results.json")))
+_devp = _simr.get("dev_profiles") or {}
+check(set(_devp) == {"f50", "f100", "r1", "act2", "crown"},
+      "dev_profiles: sim_results.json'da f50 / f100 / r1 / act2 / crown yok (sim_report.py'yi calistir)")
+_rb_ids = {n["id"] for n in C.REBIRTH_NODES}
+for _k, _v in _devp.items():
+    for _nid, _lv in _v["nodes"].items():
+        check(_nid in C.NODE_BY_ID and 1 <= _lv <= C.NODE_BY_ID[_nid]["max_lv"],
+              "dev_profiles: %s Node %s:%s gecersiz (sim_report.py'yi yeniden calistir)" % (_k, _nid, _lv))
+    for _rid in _v.get("rb", []):
+        check(_rid in _rb_ids, "dev_profiles: %s Rebirth Node %s gecersiz" % (_k, _rid))
+dump("dev_profiles.json", _devp)
 
 # ---------------------------------------------------------------------------
 # 3) Test vektorleri (Formulas.gd, GDD §15.2 / §15.6-A) — simulatorun KENDI fonksiyonlarindan
@@ -266,7 +299,19 @@ for F in FLOORS:
 for L in [0, 1, 2, 5, 9, 10, 11, 20, 25, 50, 99, 100, 101, 250, 600]:
     tv("M", [L], S.upg_dmg_mult(L))
     tv("V", [L], S.upg_hp_mult(L))
+for L in [0, 1, 2, 5, 10, 25]:
+    tv("skill_mastery_mult", [L], S.skill_mastery_mult(L))
+    tv("upgrade_cost", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, -1, C.UPGRADE_LINES["skill_mastery"]["growth"]],
+       S.upgrade_cost("skill_mastery", L))                                           # kendi fiyat carpani olan satir
+    tv("upgrade_cost_bulk", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, 3, -1, C.UPGRADE_LINES["skill_mastery"]["growth"]],
+       sum(S.upgrade_cost("skill_mastery", L + i) for i in range(3)))
+for F in [1, 4, 5, 6, 10, 15, 20, 95, 100, 105, 195, 205, 995]:
+    tv("shop_floor", [F], bool(S.shop_floor(F)))
+for unit, price, count in [(51.0, 1.0, 0), (51.0, 0.8, 1), (1234.5, 1.5, 3), (8.3e9, 1.2, 2), (2.0e15, 1.0, 7)]:
+    tv("ware_price", [unit, price, count], S.ware_price(unit, price, count))
 for k, u in C.UPGRADE_LINES.items():
+    if "growth" in u:
+        continue
     for L in [0, 1, 10, 37, 100, 250]:
         tv("upgrade_cost", [u["base_cost"], L], S.upgrade_cost(k, L))
     for L, cap in [(0, 20), (19, 20), (20, 20), (21, 20), (37, 20), (100, 100), (104, 100), (250, 251), (300, 250)]:
@@ -277,6 +322,15 @@ for k, u in C.UPGRADE_LINES.items():
         tv("upgrade_cost_bulk", [u["base_cost"], L, n, cap], sum(S.upgrade_cost(k, L + i, cap) for i in range(n)))
 for k in [0, 1, 2, 9, 10, 19, 30, 60]:
     tv("unit_cost", [k], S.unit_cost(k))
+for c in C.CLASSES:
+    for k in [0, 1, 9, 30]:
+        tv("class_cost_mult", [c["price"], c["price_step"], k], S.class_cost_mult(c["price"], c["price_step"], k))
+for lv in range(0, 6):
+    for sp in [1.0, 1.5, 2.4, 4.0]:
+        tv("auto_strike_rate", [lv, sp], S.auto_strike_rate(lv, sp))
+        tv("mouse_rate", [lv, sp], S.mouse_rate(lv, sp))
+for F in [1, 10, 11, 25, 99, 100, 101, 150, 191, 200, 201, 500, 999]:
+    tv("horde_size", [F], S.horde_size(F))
 for dens in range(0, 6):
     for F in [1, 2, 3, 4, 5, 6, 999]:
         tv("floor_coin_units", [dens, F], S.floor_coin_units(dens, F))
@@ -306,10 +360,24 @@ class _St:
         return self.kw.get(k, 0.0)
 
 
-for F in [10, 20, 50, 100, 150, 200, 210, 250, 500, 999]:
+for F in [10, 20, 50, 100, 110, 120, 150, 190, 200, 210, 250, 500, 999]:
     for asc in ([0, 3, 50] if F > 200 else [0]):
         tv("boss_hp", [F, asc], with_asc(asc, S.boss_hp, F))
     tv("boss_coin_mult", [F], S.boss_coin_mult(F))
+# Denge v4 (GDD 2.4, 3.4, 7.1): Act 2 Boss carpani, Head Start, Rebirth dusman hasari, Resolve
+for F in [1, 100, 101, 110, 111, 150, 200, 201, 999]:
+    tv("boss_act2_mult", [F], S.boss_act2_mult(F))
+for F in [1, 10, 11, 20, 21, 50, 99, 100, 101, 110, 111, 150, 191, 200, 201, 500, 999]:
+    tv("horde_hp_mult", [F], S.horde_hp_mult(F))
+    tv("pack_hp_mult", [F], S.pack_hp_mult(F))
+    tv("act2_ward", [F], S.act2_ward(F))
+for F, d, n in [(1, 0, 1.0), (1, 2, 3.0), (11, 0, 0.5), (51, 1, 5.0), (121, 3, 2.0), (191, 0, 4.0)]:
+    tv("head_start_moncoin", [F, d, n], S.head_start_moncoin(F, d, n))
+for rb in [0, 1, 3, 10]:
+    tv("rebirth_enemy_dmg_mult", [rb], S.rebirth_enemy_dmg_mult(rb))
+for res, new_boss, lost in [(0, False, True), (3, False, True), (29, False, True), (30, False, True), (12, True, True),
+                            (12, True, False), (5, False, False), (0, False, False), (0, True, False)]:
+    tv("resolve_after_run", [res, new_boss, lost], S.resolve_after_run(res, new_boss, lost))
 for L in [0, 1, 5, 10, 30, 250]:
     tv("passive_mult", [L], S.upg_passive_mult(L))
 for ch, cd in [(0.0, 1.5), (0.05, 1.5), (0.3, 2.0), (0.95, 3.1), (1.4, 2.5), (-0.2, 1.5)]:
@@ -376,16 +444,16 @@ for m in [1.0, 0.8, 0.6, 0.4, 0.3, 0.0]:
 # "avg_time"/"avg_dmg": sim.fight ortalamalari (Godot ayrik savasi +-%15 icinde olmali).
 COMBAT_SCENARIOS = [
     (30, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_water": 1, "water_passive": 1},
-     {"mouse_attack": 24, "hero_vitality": 36, "cp:naji": 20, "cp:fire": 20, "cp:water": 20, "pas:water": 3},
+     {"mouse_attack": 29, "hero_vitality": 36, "cp:naji": 27, "cp:fire": 27, "cp:water": 27, "pas:water": 3},
      {"naji": 10, "fire": 8, "water": 6}, {}),
     (60, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_earth": 1, "unlock_light": 1, "novaji_evolve": 1,
           "fire_passive": 1, "earth_passive": 1},
-     {"mouse_attack": 65, "hero_vitality": 92, "cp:naji": 71, "cp:fire": 71, "cp:earth": 71, "cp:light": 71, "pas:fire": 5, "pas:earth": 5},
+     {"mouse_attack": 78, "hero_vitality": 92, "cp:naji": 86, "cp:fire": 86, "cp:earth": 86, "cp:light": 86, "pas:fire": 5, "pas:earth": 5},
      {"naji": 6, "fire": 14, "earth": 10, "light": 8}, {"naji": (2, 20.0)}),
     (100, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_void": 1, "unlock_death": 1, "unlock_life": 1,
            "novaji_evolve": 1, "evolve_fire": 1, "evolve_death": 1, "life_passive": 1, "death_passive": 1},
-     {"mouse_attack": 149, "hero_vitality": 158, "cp:naji": 166, "cp:fire": 166, "cp:void": 166, "cp:death": 166,
-      "cp:life": 166, "pas:life": 10, "pas:death": 10},
+     {"mouse_attack": 172, "hero_vitality": 158, "cp:naji": 198, "cp:fire": 198, "cp:void": 198, "cp:death": 198,
+      "cp:life": 198, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
 COMBAT = []

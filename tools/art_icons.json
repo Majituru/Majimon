@@ -1,0 +1,736 @@
+{
+ "_note": "PixelLab icon objects (create_1_direction_object review packs, 10 Dec 2026). objects: key -> PixelLab object id, prompt, canvas size; raw frames in tools/art_raw/icons/<key>.png. game: extra game files -> key (Node icons come from nodes.json 'icon').",
+ "game": {
+  "icons/merchant": "merchant_bag",
+  "icons/skill_guard": "skill_guard",
+  "icons/skill_nova": "skill_nova",
+  "icons/skill_rally": "skill_rally",
+  "ui/chest": "chest_l",
+  "ui/chest_open": "chest_open_l",
+  "ui/merchant": "merchant",
+  "ui/weak_point": "weak_point_l",
+  "wares/coin_purse": "ware_coin_purse_l",
+  "wares/focus_lens": "ware_focus_lens_l",
+  "wares/heart_tonic": "ware_heart_tonic_l",
+  "wares/node_ledger": "ware_node_ledger_l",
+  "wares/trail_ration": "ware_trail_ration_l",
+  "wares/whetstone": "ware_whetstone_l"
+ },
+ "objects": {
+  "armor": {
+   "desc": "steel knight shield with a blue stripe",
+   "id": "7537e35c-6c9a-4884-9827-25997516b239",
+   "size": 32
+  },
+  "armor_b": {
+   "desc": "round iron shield with rivets",
+   "id": "040efe3c-a484-42e1-b052-88df5f2432cc",
+   "size": 32
+  },
+  "auto_pick": {
+   "desc": "playing card with a small metal gear cog on its corner",
+   "id": "a8b9e0a8-01ad-4a93-88ef-63ca34f7fa8f",
+   "size": 32
+  },
+  "auto_pick_b": {
+   "desc": "robot hand holding a playing card",
+   "id": "97e009e0-d3ab-4e2a-ac1e-316c28eea65f",
+   "size": 32
+  },
+  "auto_strike": {
+   "desc": "blue magic orb inside a metal gear cog",
+   "id": "2fdd3b6c-d76a-4b8b-9e3f-e62806631b57",
+   "size": 32
+  },
+  "auto_strike_b": {
+   "desc": "clockwork gear with a blue lightning spark in the middle",
+   "id": "71ec028e-9692-4099-bdd6-3c187a39491b",
+   "size": 32
+  },
+  "auto_upgrade": {
+   "desc": "metal gear cog with a green up arrow in the center",
+   "id": "6f5a03a7-0f6c-499e-837c-b5b244877861",
+   "size": 32
+  },
+  "auto_upgrade_b": {
+   "desc": "silver gear with two green chevron arrows pointing up",
+   "id": "8b0bf96d-65a8-48a2-a16f-87b381ee735a",
+   "size": 32
+  },
+  "awakening": {
+   "desc": "glowing golden egg cracking open with rays of light",
+   "id": "07a08576-42f7-46cb-8d51-9d53904e79e4",
+   "size": 32
+  },
+  "awakening_b": {
+   "desc": "golden four-point star bursting out of a cracked egg shell",
+   "id": "8bb7d6a9-b6b2-4a69-be26-95153deaffc4",
+   "size": 32
+  },
+  "backline": {
+   "desc": "red and white bullseye target with an arrow in the center",
+   "id": "e2af21a5-240c-4cfa-81b1-c88acd0e3eb2",
+   "size": 32
+  },
+  "backline_b": {
+   "desc": "archery target hit by an arrow, front view",
+   "id": "b34f0150-d120-4ed7-9c65-9ae8625d870e",
+   "size": 32
+  },
+  "beastmaster": {
+   "desc": "coiled brown leather whip with a white fang",
+   "id": "97f835c5-230d-4b83-ab92-867e4dd20e65",
+   "size": 32
+  },
+  "beastmaster_b": {
+   "desc": "bone whistle horn with a fang necklace",
+   "id": "36e8e08f-5522-455d-aaff-fa9a9c6f8dce",
+   "size": 32
+  },
+  "blast_radius": {
+   "desc": "orange explosion shockwave ring",
+   "id": "489fb2f9-db46-4e86-a8d2-2fef1faf5f03",
+   "size": 32
+  },
+  "blast_radius_b": {
+   "desc": "round blast ring of fire expanding outward",
+   "id": "658aaa75-dffa-48e9-80bf-d105e39749af",
+   "size": 32
+  },
+  "blitz": {
+   "desc": "yellow fast-forward double arrow with a lightning spark",
+   "id": "1d9e3777-a1dd-40fe-aac0-30de063f84f2",
+   "size": 32
+  },
+  "blitz_b": {
+   "desc": "running boot leaving lightning streaks",
+   "id": "e146af49-d457-4348-9143-590840f3e623",
+   "size": 32
+  },
+  "bond_cycle": {
+   "desc": "green leaf growing out of a dark purple orb",
+   "id": "1abfee6a-e2f1-4eba-ad16-f1b6ac3e60c3",
+   "size": 32
+  },
+  "bond_cycle_b": {
+   "desc": "purple vortex ring with a green leaf in the center",
+   "id": "fa0f76fc-ecdf-4583-8d11-79d9021db172",
+   "size": 32
+  },
+  "bond_mire": {
+   "desc": "blue water drop resting on a brown rock",
+   "id": "b34570fe-ab99-40bd-b313-c0bf8a6c7df0",
+   "size": 32
+  },
+  "bond_mire_b": {
+   "desc": "muddy rock with water splashing around it",
+   "id": "27c10b51-f7b0-4667-803a-0393a62a32e3",
+   "size": 32
+  },
+  "bond_radiant": {
+   "desc": "orange flame and yellow sun joined by a glowing chain link",
+   "id": "c11c42c1-91a7-461f-9b58-88b5d82d1d01",
+   "size": 32
+  },
+  "bond_radiant_b": {
+   "desc": "sun with a flame inside it, burning sun",
+   "id": "91b20d8f-2ccd-4daf-be80-8f04762de22b",
+   "size": 32
+  },
+  "bond_wraith": {
+   "desc": "white skull surrounded by a pale wind swirl",
+   "id": "b03ed1ac-211d-454f-9eaf-5f9996602af5",
+   "size": 32
+  },
+  "bond_wraith_b": {
+   "desc": "ghost skull with wispy wind trails",
+   "id": "72683ce4-609b-49e9-aa33-a62d841f4aaa",
+   "size": 32
+  },
+  "card_choice": {
+   "desc": "fan of four playing cards spread out",
+   "id": "87aef2a8-5025-448e-ae25-51a815ac3f67",
+   "size": 32
+  },
+  "card_choice_b": {
+   "desc": "hand of five cards spread in a fan, colorful backs",
+   "id": "576cb226-f6cc-4c2f-82b5-ade483764aa6",
+   "size": 32
+  },
+  "card_luck": {
+   "desc": "playing card with a green four-leaf clover on it",
+   "id": "8d03ab41-b14f-493e-ac91-71c0b4414ef1",
+   "size": 32
+  },
+  "card_luck_b": {
+   "desc": "golden tarot card with a clover and sparkles",
+   "id": "0c734c3a-f3db-4f4f-8144-99c1c756c68b",
+   "size": 32
+  },
+  "chest": {
+   "desc": "closed wooden treasure chest with gold trim",
+   "id": "f14bdee3-3a2c-4b59-ae48-94b99244816a",
+   "size": 32
+  },
+  "chest_iron": {
+   "desc": "small iron-bound treasure chest with a big lock, closed",
+   "id": "03cfa9b4-d154-471f-92f4-222387757240",
+   "size": 64
+  },
+  "chest_l": {
+   "desc": "closed wooden treasure chest with gold trim, three quarter view",
+   "id": "e6fc8fd0-d03e-419e-a320-f146a308c6b4",
+   "size": 64
+  },
+  "chest_open": {
+   "desc": "open wooden treasure chest full of shining gold",
+   "id": "2e46423f-40e1-48f7-8fc2-ace82e009185",
+   "size": 32
+  },
+  "chest_open_l": {
+   "desc": "open wooden treasure chest full of shining gold coins, three quarter view",
+   "id": "8fc13e0a-5537-4835-887b-5fe013eca56a",
+   "size": 64
+  },
+  "coin": {
+   "desc": "stack of shiny gold coins",
+   "id": "1f1bc18d-af74-4f28-8abe-61798c07d80a",
+   "size": 32
+  },
+  "coin_b": {
+   "desc": "pile of gold coins with one coin standing up",
+   "id": "4a9db7ff-8bda-4635-8c14-5df36f51f659",
+   "size": 32
+  },
+  "continuous": {
+   "desc": "glowing teal infinity loop symbol",
+   "id": "759a9578-95de-4a2d-a472-18819f975d84",
+   "size": 32
+  },
+  "continuous_b": {
+   "desc": "teal circular arrows forming an endless loop",
+   "id": "b61ac358-6308-4cfa-8056-9f5980302940",
+   "size": 32
+  },
+  "crit_chance": {
+   "desc": "crosshair reticle with a yellow star spark in the center",
+   "id": "cc8ff530-afcd-42f7-b0c7-ba406138a46f",
+   "size": 32
+  },
+  "crit_chance_b": {
+   "desc": "golden bullseye crosshair scope",
+   "id": "c1efe3e9-26cb-40c6-9677-4a3cebc2b8c8",
+   "size": 32
+  },
+  "crit_damage": {
+   "desc": "yellow and orange impact starburst, comic hit burst",
+   "id": "5f5c0873-72df-4432-9875-e5d1599d6f64",
+   "size": 32
+  },
+  "crit_damage_b": {
+   "desc": "cracked ground impact burst with flying shards",
+   "id": "7c4a871a-c9c9-4ae4-b107-87fe91228add",
+   "size": 32
+  },
+  "double_card": {
+   "desc": "two identical purple cards overlapping, glowing",
+   "id": "e0074977-39c6-4abb-83b4-060aae2ed2e1",
+   "size": 32
+  },
+  "double_card_b": {
+   "desc": "twin golden cards side by side with a sparkle between",
+   "id": "00a1e7c4-fd62-4bb9-9569-fd9b0d88b08b",
+   "size": 32
+  },
+  "elem_air": {
+   "desc": "white and cyan wind swirl, air element emblem",
+   "id": "7224c7b0-d769-4032-8726-00ab1b27ace4",
+   "size": 32
+  },
+  "elem_air_b": {
+   "desc": "pale blue tornado swirl",
+   "id": "20ca696d-ea14-46dc-9fed-a3dde06ef0a4",
+   "size": 32
+  },
+  "elem_death": {
+   "desc": "white skull, death element emblem",
+   "id": "b738c402-18c5-4e0f-8dcb-d7afe1a40ce1",
+   "size": 32
+  },
+  "elem_death_b": {
+   "desc": "grey skull with glowing green eyes",
+   "id": "94f3dd91-d88e-4da6-b693-a2ea0923a332",
+   "size": 32
+  },
+  "elem_earth": {
+   "desc": "brown rock boulder with a crack, earth element emblem",
+   "id": "cf7eebb9-15ec-44aa-b3e4-f505df534720",
+   "size": 32
+  },
+  "elem_earth_b": {
+   "desc": "brown stone with green moss, mountain rock",
+   "id": "82defb26-2672-49c4-8ebd-674b955ce337",
+   "size": 32
+  },
+  "elem_fire": {
+   "desc": "orange flame, fire element emblem",
+   "id": "dd1cd077-1a4d-4d7c-ab39-078830d852e7",
+   "size": 32
+  },
+  "elem_fire_b": {
+   "desc": "red and yellow fireball flame",
+   "id": "cd41f75e-92bd-4bc1-9555-1809afdbaf8d",
+   "size": 32
+  },
+  "elem_life": {
+   "desc": "green leaf sprout, nature element emblem",
+   "id": "8f02a9f3-5729-4ebe-a6a9-3f382174c8f7",
+   "size": 32
+  },
+  "elem_life_b": {
+   "desc": "green seedling with two leaves glowing",
+   "id": "3d2bf0bd-e23e-4e95-955b-20db11f98da8",
+   "size": 32
+  },
+  "elem_light": {
+   "desc": "bright yellow sun with rays, light element emblem",
+   "id": "d253a664-07bb-4e2d-8492-0acceaba44cd",
+   "size": 32
+  },
+  "elem_light_b": {
+   "desc": "glowing white-gold star of light with rays",
+   "id": "6ea3252f-0f24-4109-a3f2-6baec65d94c5",
+   "size": 32
+  },
+  "elem_void": {
+   "desc": "dark purple void orb with a swirling black hole",
+   "id": "5293e687-c1de-4728-a67d-1d19da08dc2e",
+   "size": 32
+  },
+  "elem_void_b": {
+   "desc": "purple and black swirling portal vortex",
+   "id": "689808f3-ff87-4cf9-bd22-0d48288d9292",
+   "size": 32
+  },
+  "elem_water": {
+   "desc": "blue water drop, water element emblem",
+   "id": "ee462dee-a153-47c0-b133-b5c7efa32be5",
+   "size": 32
+  },
+  "elem_water_b": {
+   "desc": "blue wave splash droplet",
+   "id": "35253fda-c4f1-419c-88c7-1743e041cf9c",
+   "size": 32
+  },
+  "evolve": {
+   "desc": "golden upward evolution arrow with sparkles",
+   "id": "fcd41684-2984-4fd3-968a-83e0d58363b1",
+   "size": 32
+  },
+  "fusion": {
+   "desc": "red orb and blue orb swirling together into one, yin yang style",
+   "id": "ce5ab697-f2a3-4cbb-a68e-45db6d98741d",
+   "size": 32
+  },
+  "fusion_b": {
+   "desc": "two flasks pouring red and blue liquid into one glowing purple orb",
+   "id": "575aaccf-2f32-4454-b4a9-eb0c21f7d3d5",
+   "size": 32
+  },
+  "glass_cannon": {
+   "desc": "cannon made of transparent blue glass",
+   "id": "7292188c-c5fc-48d5-a8ea-ce9d76b8f68e",
+   "size": 32
+  },
+  "glass_cannon_b": {
+   "desc": "fragile crystal glass cannon with cracks, firing",
+   "id": "055ca6c9-7283-4614-8e6a-d8abddd70900",
+   "size": 32
+  },
+  "heart": {
+   "desc": "shiny red heart",
+   "id": "80784d9a-6a7e-471a-b0be-8e333bb0c174",
+   "size": 32
+  },
+  "heart_b": {
+   "desc": "big glossy red heart with white highlight",
+   "id": "9d0a17dc-97dc-4bbb-936b-e492d72cfa02",
+   "size": 32
+  },
+  "iron_hide": {
+   "desc": "heavy dark iron chestplate armor",
+   "id": "0b94246e-1ce9-455a-b3ac-46a5977a1d1e",
+   "size": 32
+  },
+  "iron_hide_b": {
+   "desc": "thick iron plated rhino hide armor",
+   "id": "2c883b48-5614-48b7-9b7c-76e421f7f198",
+   "size": 32
+  },
+  "kinship": {
+   "desc": "three paws of different colors, red blue and green, together in a circle",
+   "id": "4bc77066-d659-4abc-b13c-390a11b2c879",
+   "size": 32
+  },
+  "kinship_b": {
+   "desc": "three different small colorful creatures heads together, friends",
+   "id": "3394af86-a314-4dee-a17c-075aa4b47efb",
+   "size": 32
+  },
+  "lucky_drop": {
+   "desc": "green four-leaf clover with a gold coin",
+   "id": "1cb32dd8-3e9d-4116-8c25-7ceba96adc04",
+   "size": 32
+  },
+  "lucky_drop_b": {
+   "desc": "lucky horseshoe with a gold coin",
+   "id": "2143dd06-6ec1-40ef-a44c-2ac915da1b66",
+   "size": 32
+  },
+  "majimon_dmg": {
+   "desc": "orange monster paw with sharp white claws",
+   "id": "c163c210-472f-40c0-96aa-72304799237c",
+   "size": 32
+  },
+  "majimon_dmg_b": {
+   "desc": "three red claw slash marks",
+   "id": "254e5ba0-0f36-4b3f-b9fa-35f430e0760c",
+   "size": 32
+  },
+  "marathoner": {
+   "desc": "running shoe with small white wings",
+   "id": "6468c5b1-1ba7-4818-afaf-755cd87db8e0",
+   "size": 32
+  },
+  "marathoner_b": {
+   "desc": "green sneaker with a speed trail",
+   "id": "2be6c8e2-b265-4dde-8f11-31dda201c655",
+   "size": 32
+  },
+  "merchant": {
+   "desc": "small cheerful fox merchant in a cloak carrying a big backpack with a lantern, full body",
+   "id": "6fc0205d-82e6-4bdd-ae9f-dcea324b0e48",
+   "size": 64
+  },
+  "merchant_bag": {
+   "desc": "merchant backpack full of goods with a lantern",
+   "id": "da2f05a1-7a2d-47cf-9d16-013d6551d51a",
+   "size": 32
+  },
+  "merchant_face": {
+   "desc": "friendly hooded traveling merchant face with a big backpack",
+   "id": "cbff37c6-da45-4a7c-9f87-cfbbf345e9f2",
+   "size": 32
+  },
+  "merchant_human": {
+   "desc": "friendly hooded traveling merchant with a huge backpack full of goods, standing, full body",
+   "id": "3c049514-4f85-43e2-b1e2-12eaab453243",
+   "size": 64
+  },
+  "merge": {
+   "desc": "two small arrows merging into one big arrow",
+   "id": "274d5dc9-efb0-4dec-9691-edd453042878",
+   "size": 32
+  },
+  "merge_b": {
+   "desc": "two small blue orbs combining into one bigger orb",
+   "id": "10a2bd58-5a17-4451-b762-ec3b2d0ca4e3",
+   "size": 32
+  },
+  "might": {
+   "desc": "two crossed steel swords",
+   "id": "26676f4d-cc32-4729-a5dc-b6f4c10a13f0",
+   "size": 32
+  },
+  "might_b": {
+   "desc": "raised red fist with power sparks",
+   "id": "df79c114-f7fb-4dab-b5eb-2b28c2f23582",
+   "size": 32
+  },
+  "mouse_dmg": {
+   "desc": "glowing blue magic bolt orb with a short trail",
+   "id": "7f5dff07-0c9e-4fc7-a1d0-5e5d1c51f992",
+   "size": 32
+  },
+  "mouse_dmg_b": {
+   "desc": "wizard wand with a sparkling blue star tip",
+   "id": "27918eeb-9288-4b15-9dd9-7bc490a0c820",
+   "size": 32
+  },
+  "naji_mastery": {
+   "desc": "gold medal with a red ribbon",
+   "id": "1bc733f2-5b58-4311-86ed-da2489f127e0",
+   "size": 32
+  },
+  "naji_mastery_b": {
+   "desc": "golden trophy crown with a small gem",
+   "id": "de12abe9-35ea-49e2-ae74-b7e496f68f76",
+   "size": 32
+  },
+  "nodecoin": {
+   "desc": "blue diamond gem crystal, faceted",
+   "id": "fc1ea927-8394-423c-bc13-674cf4db26c5",
+   "size": 32
+  },
+  "nodecoin_b": {
+   "desc": "bright cyan crystal shard gem",
+   "id": "2f6fdef7-98b3-4473-9b22-59a9c391731a",
+   "size": 32
+  },
+  "novaji": {
+   "desc": "white and gold star with a small crown, evolution emblem",
+   "id": "73d06daf-2e5d-4f6a-a7c8-f21c0d6bef91",
+   "size": 32
+  },
+  "novaji_b": {
+   "desc": "golden double chevron evolution arrow with sparkles",
+   "id": "fa314ece-dae2-4b32-8cbd-1e74db273d50",
+   "size": 32
+  },
+  "pace": {
+   "desc": "wooden hourglass with green sand",
+   "id": "0418a09e-0dfd-4581-84b4-47d29a2e4266",
+   "size": 32
+  },
+  "pace_b": {
+   "desc": "hourglass timer with glowing green sand, slow flow",
+   "id": "9542eecb-7128-48e6-a9c9-c20a44efe3d6",
+   "size": 32
+  },
+  "passive": {
+   "desc": "purple aura rune circle, passive power",
+   "id": "2c3282ee-5129-484c-a168-aac574231e9e",
+   "size": 32
+  },
+  "plunderer": {
+   "desc": "brown loot sack overflowing with gold coins and gems",
+   "id": "739a99af-880d-48cc-9756-863fad1024b5",
+   "size": 32
+  },
+  "plunderer_b": {
+   "desc": "pirate treasure bag with a skull mark and gold",
+   "id": "3fbafa39-7544-47f5-808f-abf5e81ebe9c",
+   "size": 32
+  },
+  "recruit": {
+   "desc": "paper price tag with a paw print on it",
+   "id": "b98575e1-afb9-448c-9fe0-e8a90021b66c",
+   "size": 32
+  },
+  "recruit_b": {
+   "desc": "recruit banner flag with a paw print emblem",
+   "id": "0c92bd13-0e25-40aa-98ed-9984167b7636",
+   "size": 32
+  },
+  "regen": {
+   "desc": "green medical cross with small sparkles",
+   "id": "f63cc557-458d-4af5-a655-d905a1f6bed7",
+   "size": 32
+  },
+  "regen_b": {
+   "desc": "red heart with a green plus sign on it",
+   "id": "cfeafb78-30b9-47ff-ba0a-3aca597172c7",
+   "size": 32
+  },
+  "reroll": {
+   "desc": "two white dice with red dots",
+   "id": "4d89ee09-1511-45bf-93cb-30c2b0281170",
+   "size": 32
+  },
+  "reroll_b": {
+   "desc": "one red dice with circular arrows around it",
+   "id": "e27d1d2f-1ab3-41f5-8b60-2cb817f2600c",
+   "size": 32
+  },
+  "second_wind": {
+   "desc": "red heart with white angel wings",
+   "id": "a48f81d5-644c-444e-8d6a-c4f600a4454a",
+   "size": 32
+  },
+  "second_wind_b": {
+   "desc": "glowing phoenix feather, orange and gold",
+   "id": "7b2e945a-8a1e-46d4-b43a-669fdf11a3df",
+   "size": 32
+  },
+  "skill_guard": {
+   "desc": "green glowing shield with a white cross",
+   "id": "10e94b21-a61b-423e-a3e7-617815309676",
+   "size": 32
+  },
+  "skill_guard_l": {
+   "desc": "green glowing shield with a white cross",
+   "id": "983c6b72-feee-49eb-9a2b-748b98503f6c",
+   "size": 64
+  },
+  "skill_haste": {
+   "desc": "open blue spellbook with a small golden clock above it",
+   "id": "7f53c64a-e082-4b4a-be5a-d0e97498bc1b",
+   "size": 32
+  },
+  "skill_haste_b": {
+   "desc": "blue magic rune circle with clock hands",
+   "id": "a9f64e59-5666-444b-b4dc-9004cd662344",
+   "size": 32
+  },
+  "skill_nova": {
+   "desc": "bright blue starburst nova explosion",
+   "id": "7b7f7ffb-5660-4c10-b8a8-fcf015785b7a",
+   "size": 32
+  },
+  "skill_nova_l": {
+   "desc": "bright blue starburst nova explosion with a white core",
+   "id": "a899f255-8119-4f24-a3c7-ba597c070537",
+   "size": 64
+  },
+  "skill_rally": {
+   "desc": "orange war banner flag on a pole with a horn",
+   "id": "14d051a8-93df-4e01-ab11-50684d3a3f5b",
+   "size": 32
+  },
+  "skill_rally_l": {
+   "desc": "orange war banner flag on a pole with a golden horn",
+   "id": "aa6173cc-cf07-45a9-bd30-06066f178e4f",
+   "size": 64
+  },
+  "speed": {
+   "desc": "steel sword with white wind speed lines",
+   "id": "3ab8c7a9-f286-4704-8319-b84ab2490e08",
+   "size": 32
+  },
+  "speed_b": {
+   "desc": "winged steel sword flying fast",
+   "id": "906a3f82-5649-475d-a1a2-052cffb3de72",
+   "size": 32
+  },
+  "spellblade": {
+   "desc": "sword with a blade glowing with blue magic runes",
+   "id": "65297cc6-c8fd-47d7-ad40-6b01687f5d35",
+   "size": 32
+  },
+  "spellblade_b": {
+   "desc": "enchanted sword wrapped in blue magic flames",
+   "id": "6a460e84-43a4-4b20-bb99-95682fbf8505",
+   "size": 32
+  },
+  "stamina": {
+   "desc": "bright green lightning bolt",
+   "id": "00256288-96eb-44f0-acc3-e325fcd63ab1",
+   "size": 32
+  },
+  "stamina_b": {
+   "desc": "green energy lightning bolt with small sparks",
+   "id": "8bad1a08-4fff-4565-b631-f9f59fda6ddc",
+   "size": 32
+  },
+  "trail": {
+   "desc": "rolled parchment map with a dotted path",
+   "id": "b166d1a5-d4d2-4495-8078-74b2cf285809",
+   "size": 32
+  },
+  "upgrade_cap": {
+   "desc": "green up arrow breaking through a stone ceiling bar",
+   "id": "04b20b82-f277-409d-8461-19e7ddb95a8f",
+   "size": 32
+  },
+  "upgrade_cap_b": {
+   "desc": "wooden ladder reaching up to a golden star",
+   "id": "b5f9e2bc-20da-4d2a-96db-17e6afb8ef1f",
+   "size": 32
+  },
+  "ware_coin_purse": {
+   "desc": "small leather coin purse with gold coins",
+   "id": "7596109a-6fa1-4831-84dd-86d1a414961f",
+   "size": 32
+  },
+  "ware_coin_purse_l": {
+   "desc": "leather coin purse overflowing with gold coins",
+   "id": "7990e49b-ca9a-4f83-b621-46db0605e5ea",
+   "size": 64
+  },
+  "ware_focus_lens": {
+   "desc": "magnifying glass lens with a blue glowing glass",
+   "id": "82966e16-5b3f-4cf6-ab9e-2790dfbe9c31",
+   "size": 32
+  },
+  "ware_focus_lens_l": {
+   "desc": "brass magnifying glass with a glowing blue lens",
+   "id": "c977f32a-4c31-4d7e-a92e-f4ec202a2d5b",
+   "size": 64
+  },
+  "ware_heart_tonic": {
+   "desc": "red heart potion in a round glass bottle",
+   "id": "416b0f4e-8bd3-42d9-b616-8aafb0ffe117",
+   "size": 32
+  },
+  "ware_heart_tonic_l": {
+   "desc": "red heart-shaped potion in a round glass bottle with a cork",
+   "id": "7bddb4d2-a745-48b5-9fb4-ef6f1aa2eed9",
+   "size": 64
+  },
+  "ware_node_ledger": {
+   "desc": "blue leather ledger book with a diamond gem on the cover",
+   "id": "0deb2b6f-edc9-43d2-a87b-e7469ea15bf0",
+   "size": 32
+  },
+  "ware_node_ledger_l": {
+   "desc": "blue leather ledger book with a glowing diamond gem on the cover",
+   "id": "9e51019d-310d-4999-aba9-fa0e476cb4b0",
+   "size": 64
+  },
+  "ware_trail_ration": {
+   "desc": "wrapped travel food ration with bread and dried meat",
+   "id": "4c0ded96-1f01-4a64-874e-1c9c317a6885",
+   "size": 32
+  },
+  "ware_trail_ration_l": {
+   "desc": "wrapped travel food ration bundle with bread, cheese and dried meat",
+   "id": "3ddef8a0-f943-454c-bb57-0da4b892f56e",
+   "size": 64
+  },
+  "ware_whetstone": {
+   "desc": "grey whetstone sharpening stone with sparks",
+   "id": "8edd4968-82de-4040-93ff-6516aa5901da",
+   "size": 32
+  },
+  "ware_whetstone_l": {
+   "desc": "grey whetstone sharpening stone with orange sparks",
+   "id": "95d53292-2f94-4b1e-ab94-67be826471b2",
+   "size": 64
+  },
+  "wave_density": {
+   "desc": "three small angry monster faces close together, a horde",
+   "id": "13ddebac-7db5-4e3e-8fb7-78c6295e10a1",
+   "size": 32
+  },
+  "wave_density_b": {
+   "desc": "crowd of small red-eyed dark monsters",
+   "id": "05f20a4f-204e-4b75-8bef-a85057bf324a",
+   "size": 32
+  },
+  "wave_rush": {
+   "desc": "charging horned monster skull with speed lines",
+   "id": "805a4cd0-a425-4960-ba76-ac48c22c68fb",
+   "size": 32
+  },
+  "wave_rush_b": {
+   "desc": "angry red bull head charging forward with dust",
+   "id": "b753f8b5-40f1-4f9a-8301-9c7a62974553",
+   "size": 32
+  },
+  "weak_point": {
+   "desc": "cracked glowing red and yellow target mark, weak spot",
+   "id": "8d291a6a-9d62-4b74-85e4-1b363503d042",
+   "size": 32
+  },
+  "weak_point_crack": {
+   "desc": "glowing yellow crack in dark stone with a red ring around it",
+   "id": "f3971ff2-841a-464c-8c46-7436747ee3b2",
+   "size": 64
+  },
+  "weak_point_l": {
+   "desc": "cracked glowing red and yellow target mark, weak spot crosshair",
+   "id": "17800119-6b49-4545-bf87-d2ef02f7f967",
+   "size": 64
+  }
+ }
+}

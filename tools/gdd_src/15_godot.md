@@ -194,7 +194,7 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
      | WAVE (w = 0..9)
      → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → F100 kapısı (R0) / Crown ise END; Act 2 kapı Boss'u hak biriktirir, run sürer)
      → [F % 10 == 0] pending_cards += 1 (card_earned sinyali; ekran açılmaz)
-     → FLOOR_TRANSITION (Blitz {{P:blitz_floor_transition_s}} / Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn, otomatik kayıt, snapshot) → ...
+     → FLOOR_TRANSITION (Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn; Overrun katında yok; otomatik kayıt, snapshot) → ...
      → END (ölüm | Stamina 0 ("exhausted") | Retreat → SUMMARY; kapı → [ilk kez: Act 1 ara sahnesi] → REBIRTH_SCREEN; Crown → final ara sahnesi; F999)
      → NODE_SCREEN → IDLE
 ```
@@ -225,7 +225,7 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
 | 1b | Stamina | Tüketim yalnızca dalga, dalga arası ve Blitz dışı kat geçişinde işler; Blitz ve Boss'ta durur. Boss kesimi ve Boss Pass Stamina'yı doldurur. Bölge 2'de tüketim bölge 1'in {{P:stamina_drain_r2}} katıdır. |
 | 1c | Tam sayılar | Bir run boyunca ana karakterin canı, alınan vuruşlar, MonCoin ve NodeCoin tam sayı kalır; {{P:coin_round_below}} altındaki fiyatlar tam sayıdır (§3.9). |
 | 2 | F10 zafer / yenilgi | Boss'a 0 kartla girilir; zaferde 1 kart hakkı doğar ve seçim ekranı kendiliğinden açılmaz. Yenilgide Boss ödülü ve kart hakkı 0'dır. Aynı döngüde ikinci kesim MC vermez, kart hakkı verir. |
-| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: F1 … F(50 − Cruise) Blitz (hasarsız), kalan katlar Cruise (Cruise uzunluğu `blitz_cruise_floors`), F10–F50 Boss'ları Boss Pass ile geçilir ve 5 kart hakkı Select Card'da birikir (Blitz hiç bölünmez). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Blitz katı {{P:blitz_guard_s}} sn'de bitmezse kalan dalgalar hasar verir. |
+| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: Revive F(50 − Cruise + 1)'de başlar ve Revive durağında bekler (düşman yok, Stamina azalmaz); F1 … F(50 − Cruise) oynanmaz, katların coin'i ve Boss Pass ödülleri toplu gelir, 4 kart hakkı birikir; durak kaydedilip yeniden açılınca hiçbir şey iki kez ödenmez; Start Wave ilk Cruise katını başlatır; seçilen başlangıç F11 yalnızca F1–10'u atlar; Head Start 2 iki katlık F1 MonCoin'i verir; Auto Wave Start durağı kendiliğinden bitirir; kalan katlar Cruise (Cruise uzunluğu `blitz_cruise_floors`). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Ordunun {{P:overrun_s}} sn'de erittiği kat Overrun ile anında düşer ve Stamina harcamaz. |
 | 4 | Node fiyatı | Coin Gain I'in 5 seviyesi tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
 | 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
 | 6 | R10 → F200 → Endless RC | F190 kapı Boss'u son Rebirth hakkını verir (run durmaz); F200 ilk Rebirth'ten beri açıktır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |

@@ -6,10 +6,12 @@ extends Node2D
 const TILE := 32.0
 ## Floating number lifetime in seconds.
 const NUMBER_LIFE := 0.7
+## Damage numbers: hits within this time and distance of a number add to it; at most this many on screen.
+const NUMBER_MERGE_S := 0.3
+const NUMBER_MERGE_PX := 18.0
+const NUMBER_MAX := 24
 ## Strike ring lifetime in seconds.
 const RING_LIFE := 0.18
-## Majimon shot travel time in seconds.
-const SHOT_LIFE := 0.16
 ## Army formation slots left of the hero (world px, front column first; GDD 13.2: x 24-150).
 const FORMATION_X := [106.0, 64.0, 22.0]
 const FORMATION_Y := [-48.0, 16.0, -112.0, 80.0]
@@ -18,7 +20,7 @@ const HERO_SPRITE_OFFSET := Vector2(0, -8)
 ## Width of the hero's ground shadow as a share of the figure height (the animation cell is wider than the figure).
 const HERO_SHADOW_W := 0.52
 ## Walking pace of the hero in world px per second; the region layers scroll left by it. The hero stands while it
-## fights (the ground holds still), walks on between waves and runs to the next floor (and through an overrun Blitz).
+## fights (the ground holds still), walks on between waves and runs to the next floor (and through the Blitz scene and Overrun floors).
 const PACE_WALK := 34.0
 const PACE_RUN := 90.0
 ## Share of the remaining way to the wanted pace covered per second (a short gap between waves is only a few steps).
@@ -49,13 +51,26 @@ const SPARK_LIFE := 0.22
 const CORPSE_MAX := 48
 ## Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's
 ## two elements, and how far below a body's centre its feet are (share of the sprite height; ground effects sit there).
-const FX_MAX := 56
+const FX_MAX := 28
 const FX_STAGGER := 0.12
 const FX_FEET := 0.4
+## Readable monsters (GDD 13.1): a monster carries one hit effect at a time and stays clear for FX_REST seconds after
+## it; at most FX_SKILL_MAX skill effects play at once, never two of the same kind; hit effects are drawn see-through.
+const FX_REST := 0.3
+const FX_SKILL_MAX := 3
+const FX_HIT_ALPHA := 0.72
 
 var _numbers: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
-var _shots: Array[Dictionary] = []
+var _opened: Array[Dictionary] = []   # chests just opened: {p, t (seconds left), coins: [{v, d, gem}]}
+var _chest_born: Dictionary = {}      # chest position -> clock time it dropped (the drop-in animation)
+## World height of a chest, its drop-in time, how long an opened one plays and how many coins fly out of it.
+const CHEST_H := 30.0
+const CHEST_DROP_S := 0.6
+const CHEST_OPEN_S := 1.5
+const CHEST_COINS := 14
+var _army: Array[Dictionary] = []   # army on the field, one entry per class or Fusion: {id, cid, evo, fusion, base, stars, dps, slot}
+var _slots: Dictionary = {}         # entry id -> formation slot, kept while the entry stays on the field
 var _sparks: Array[Dictionary] = []   # Mouse spell impacts: {p, t, a (start angle)}
 var _zoom := 1.0        # camera zoom: 1 = normal view, smaller = pulled back
 var _held_ext := 0.0    # widest lane extent seen lately (the camera frames it)
@@ -104,7 +119,11 @@ func _ready() -> void:
 	EventBus.majimon_hit.connect(_on_hit_fx)
 	EventBus.projectile_destroyed.connect(func(p: Vector2) -> void: _on_strike(p, BossAI.PROJECTILE_RADIUS * 2.0))
 	EventBus.card_effect.connect(_on_card_effect)
-	EventBus.mouse_cast.connect(func(_target: Vector2) -> void: _hero.cast())
+	EventBus.hero_skill_used.connect(_on_hero_skill)
+	EventBus.boss_charge.connect(_on_boss_charge)
+	EventBus.chest_opened.connect(_on_chest_opened)
+	EventBus.chest_dropped.connect(_on_chest_dropped)
+	EventBus.mouse_cast.connect(func(_target: Vector2, _manual: bool) -> void: _hero.cast())
 	EventBus.hero_hp_changed.connect(_on_hero_hp)
 	EventBus.run_intro.connect(func(kind: StringName, _seconds: float) -> void: _hero.play_intro(kind))
 	EventBus.run_ended.connect(func(reason: StringName, _floor_num: int) -> void: _hero.end(reason))
@@ -115,6 +134,7 @@ func _ready() -> void:
 ## Updates camera, cursor and effects, and redraws every frame.
 func _process(delta: float) -> void:
 	_update_camera(delta)
+	_sync_army()
 	var origin := Visuals.world_origin()
 	var m := get_local_mouse_position() - origin
 	if RunManager.dev_cursor.is_finite():
@@ -141,12 +161,12 @@ func _process(delta: float) -> void:
 	for r in _rings:
 		r["t"] = float(r["t"]) + delta
 	_rings = _rings.filter(func(r: Dictionary) -> bool: return float(r["t"]) < RING_LIFE)
+	for o: Dictionary in _opened:
+		o["t"] = float(o["t"]) - delta
+	_opened = _opened.filter(func(o: Dictionary) -> bool: return float(o["t"]) > 0.0)
 	for sp in _sparks:
 		sp["t"] = float(sp["t"]) + delta
 	_sparks = _sparks.filter(func(sp: Dictionary) -> bool: return float(sp["t"]) < SPARK_LIFE)
-	for sh in _shots:
-		sh["t"] = float(sh["t"]) + delta
-	_shots = _shots.filter(func(sh: Dictionary) -> bool: return float(sh["t"]) < SHOT_LIFE * (2.0 if sh["skill"] else 1.0))
 	queue_redraw()
 	_back.queue_redraw()
 	_fx_layer.queue_redraw()
@@ -162,10 +182,10 @@ func _tick_units(step: float) -> void:
 	if run == null:
 		return
 	var on_field: Dictionary = {}
-	for f: Dictionary in RunManager.army.forms:
-		if bool(f["fusion"]):
+	for a in _army:
+		if bool(a["fusion"]):
 			continue
-		var key := Visuals.form_id(str(f["cid"]), bool(f["evo"]))
+		var key := Visuals.form_id(str(a["cid"]), bool(a["evo"]))
 		on_field[key] = true
 		if not _units.has(key):
 			_units[key] = UnitAnim.new("majimon", key)
@@ -222,8 +242,8 @@ func _update_camera(delta: float) -> void:
 	var ext := 0.0
 	if RunManager.run != null and RunManager.state != RunManager.State.IDLE and RunManager.state != RunManager.State.END:
 		ext = RunManager.combat.lane_extent()
-		if RunManager.state == RunManager.State.BLITZ and RunManager.blitz_overrun:
-			ext = 0.0   # an overrun Blitz floor falls before its crowd is seen: no need to pull back
+		if RunManager.state == RunManager.State.OVERRUN:
+			ext = 0.0   # an Overrun floor falls before its crowd is seen: no need to pull back
 	if ext >= _held_ext:
 		_held_ext = ext
 		_hold_t = ZOOM_HOLD
@@ -246,18 +266,30 @@ func _update_camera(delta: float) -> void:
 		vp.canvas_transform = Transform2D(0.0, Vector2(k, k), 0.0, pivot * Visuals.RENDER_SCALE * (1.0 - _zoom))
 
 
-## A left click inside the world is one manual Mouse strike at that point.
+## Where a world point is on the screen (guides point at chests and weak points; GDD 12.4).
+func screen_point(p: Vector2) -> Vector2:
+	var vp := get_viewport()
+	var cont := vp.get_parent() as Control
+	return cont.get_global_transform() * (vp.canvas_transform * (p + Visuals.world_origin()))
+
+
+## A left click inside the world is one manual Mouse strike at that point; a right click turns Auto-Strike on / off.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			var p := (make_input_local(mb) as InputEventMouseButton).position   # the point of the click itself
-			if view_rect().has_point(p):
-				RunManager.click(p - Visuals.world_origin())
+		if not mb.pressed or (mb.button_index != MOUSE_BUTTON_LEFT and mb.button_index != MOUSE_BUTTON_RIGHT):
+			return
+		var p := (make_input_local(mb) as InputEventMouseButton).position   # the point of the click itself
+		if not view_rect().has_point(p):
+			return
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			RunManager.click(p - Visuals.world_origin())
+		elif RunManager.run != null and not RunManager.paused and not RunManager.card_open and not RunManager.guide_open:
+			RunManager.toggle_auto_strike()
 
 
-## Walking pace the hero wants now: 0 while it fights or waits, a walk between waves, a run between floors and through
-## a Blitz floor the army overruns.
+## Walking pace the hero wants now: 0 while it fights or waits, a walk between waves, a run between floors, through
+## the Blitz scene (until its regroup pause) and through a floor the army overruns.
 static func pace_target() -> float:
 	var RM := RunManager
 	if RM.run == null or RM.intro_left > 0.0:
@@ -265,8 +297,8 @@ static func pace_target() -> float:
 	match RM.state:
 		RunManager.State.FLOOR_TRANSITION:
 			return PACE_RUN
-		RunManager.State.BLITZ:
-			return PACE_RUN if RM.blitz_overrun else 0.0
+		RunManager.State.OVERRUN:
+			return PACE_RUN
 		RunManager.State.WAVE_GAP:
 			return PACE_WALK
 	return 0.0
@@ -311,8 +343,16 @@ func _draw() -> void:
 		var cid := str(c["id"])
 		var cf := Visuals.unit_frame("death", float(c["t"]), Visuals.unit_frames("enemy", cid, "death"), false)
 		Visuals.draw_unit(self, "enemy", cid, "death", cf, c["p"], float(Visuals.SPRITE_H[str(c["role"])]))
+	var bodies: Array = []   # every standing body: [y, enemy, position, member phase]; packs draw each member
 	for e: Dictionary in foes:
-		var p := CombatSim.pos_of(e)
+		var pts := CombatSim.member_points(e)
+		for k in pts.size():
+			bodies.append([pts[k].y, e, pts[k], 0.0 if k == 0 else fposmod(float(k) * 0.37, 1.0)])
+	bodies.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))   # lower bodies in front
+	var bars: Array = []
+	for b: Array in bodies:
+		var e: Dictionary = b[1]
+		var p: Vector2 = b[2]
 		var role := str(e["role"])
 		var kind := "boss" if bool(e["boss"]) else role
 		var tex := Visuals.enemy_texture(run.floor_num, kind)
@@ -321,10 +361,10 @@ func _draw() -> void:
 			var tint := Color.WHITE
 			if bool(e["harmless"]):
 				tint = Color(0.72, 0.88, 1.0, 0.82)
-			if float(e["flash"]) > 0.0:
+			if float(e["flash"]) > 0.0 and float(b[3]) == 0.0:
 				tint = Color(1.4, 1.25, 1.25, tint.a)
 			var eid := Visuals.enemy_id(run.floor_num, kind)
-			var pose := UnitAnim.enemy_pose(e, eid, _unit_clock, _boss_skill if bool(e["boss"]) else -1.0)
+			var pose := UnitAnim.enemy_pose(e, eid, _unit_clock, _boss_skill if bool(e["boss"]) else -1.0, float(b[3]))
 			var sz := Vector2.ZERO
 			if str(pose[0]) != "":
 				sz = Visuals.draw_unit(self, "enemy", eid, str(pose[0]), int(pose[1]), p, float(Visuals.SPRITE_H[kind]), tint)
@@ -338,30 +378,28 @@ func _draw() -> void:
 			if float(e["flash"]) > 0.0:
 				c = Color.WHITE
 			Visuals.draw_shape(self, role, p, c)
+		if float(b[3]) == 0.0:   # one bar per enemy, over its front body
+			bars.append([e, p, r])
+	for bar: Array in bars:
+		var e: Dictionary = bar[0]
+		var p: Vector2 = bar[1]
+		var r := float(bar[2])
 		var hpf := clampf(float(e["hp"]) / float(e["max_hp"]), 0.0, 1.0)
 		if hpf < 1.0 or bool(e["boss"]):
 			var w := maxf(14.0, r * 1.4)
 			draw_rect(Rect2(p + Vector2(-w * 0.5, -r - 6), Vector2(w, 3)), Color(0, 0, 0, 0.6))
 			draw_rect(Rect2(p + Vector2(-w * 0.5, -r - 6), Vector2(w * hpf, 3)), Visuals.HP_COLOR)
 	_draw_boss_kit()
+	_draw_hands()
 	var chill := RunManager.combat.mods
 	if float(chill.get("chill", 0.0)) > 0.0:   # Chilling Field zone in front of the hero
 		var cr := float(chill["chill_radius"])
 		draw_arc(CombatSim.HERO_POS, cr, -PI * 0.5, PI * 0.5, 32, Color(Visuals.CHILL_COLOR, 0.35), 1.5)
 		draw_circle(CombatSim.HERO_POS, cr, Color(Visuals.CHILL_COLOR, 0.05))
-	_draw_cursor()
 	_draw_spells()
 	for rg in _rings:
 		var k := float(rg["t"]) / RING_LIFE
 		draw_arc(rg["p"], float(rg["r"]) * (0.6 + 0.4 * k), 0.0, TAU, 24, Color(rg.get("c", Visuals.STRIKE_COLOR), 1.0 - k), 2.0)
-	for sh in _shots:
-		var k := clampf(float(sh["t"]) / SHOT_LIFE, 0.0, 1.0)
-		var c: Color = sh["col"]
-		if sh["skill"]:
-			if sh["ring"]:   # no skill effect art: the drawn ring stands in
-				draw_arc(sh["to"], 10.0 + 14.0 * k, 0.0, TAU, 20, Color(c, 1.0 - k * 0.5), 2.5)
-		else:
-			_draw_bolt(sh, k, c)
 	for n in _numbers:
 		var a := 1.0 - float(n["t"]) / NUMBER_LIFE
 		var nc := Color(UiTheme.GOLD if bool(n["crit"]) else Color.WHITE, a)
@@ -372,16 +410,17 @@ func _draw() -> void:
 ## Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body.
 func _draw_shadows(foes: Array, hero_at: Vector2, hero_h: float) -> void:
 	var run := RunManager.run
-	var forms := RunManager.army.forms
-	for i in mini(forms.size(), int(GameData.P["visible_army_max"])):
-		var f: Dictionary = forms[i]
-		var fusion := bool(f["fusion"])
-		var tex := Visuals.form_texture(str(f["cid"]), bool(f["evo"]), fusion)
-		var h := float(Visuals.SPRITE_H["fusion" if fusion else ("evo" if bool(f["evo"]) else "base")])
+	for a in _army:
+		var slot := int(a["slot"])
+		if slot < 0:
+			continue
+		var fusion := bool(a["fusion"])
+		var tex := Visuals.form_texture(str(a["cid"]), bool(a["evo"]), fusion)
+		var h := float(Visuals.SPRITE_H["fusion" if fusion else ("evo" if bool(a["evo"]) else "base")])
 		if tex != null:
-			Visuals.draw_shadow(self, _slot_pos(i) + Vector2(0, h * 0.5), Visuals.sprite_size(tex, h).x)
+			Visuals.draw_shadow(self, _slot_pos(slot) + Vector2(0, h * 0.5), Visuals.sprite_size(tex, h).x)
 		else:
-			Visuals.draw_shadow(self, _slot_pos(i) + Vector2(0, 9.0), 18.0)
+			Visuals.draw_shadow(self, _slot_pos(slot) + Vector2(0, 9.0), 18.0)
 	Visuals.draw_shadow(self, hero_at + Vector2(0, hero_h * 0.5), hero_h * HERO_SHADOW_W)
 	var luna := Visuals.texture("companion", "lunamon")
 	if luna != null:
@@ -390,34 +429,13 @@ func _draw_shadows(foes: Array, hero_at: Vector2, hero_h: float) -> void:
 	for e: Dictionary in foes:
 		var role := "boss" if bool(e["boss"]) else str(e["role"])
 		var tex := Visuals.enemy_texture(run.floor_num, role)
-		var p := CombatSim.pos_of(e)
-		if tex != null:
-			var h := float(Visuals.SPRITE_H[role])
-			Visuals.draw_shadow(self, p + Vector2(0, h * 0.5), Visuals.sprite_size(tex, h).x)
-		else:
-			var r := Visuals.body_radius(str(e["role"]))
-			Visuals.draw_shadow(self, p + Vector2(0, r), r * 2.0)
-
-
-## Cursor feedback in the world: the strike circle once the Mouse hits an area, a bracket on the enemy a single-target
-## strike would hit, and the cooldown arc.
-func _draw_cursor() -> void:
-	if not RunManager.cursor_inside or RunManager.run == null:
-		return
-	var c := RunManager.cursor
-	if RunManager.mouse_single():
-		var e := RunManager.combat.pick(c)
-		if not e.is_empty():
-			var r := CombatSim.hit_radius(e) + 2.0
-			var p := CombatSim.pos_of(e)
-			for q in 4:
-				draw_arc(p, r, q * PI * 0.5 + 0.35, q * PI * 0.5 + PI * 0.5 - 0.35, 8, Color(Visuals.SPELL_COLOR.lightened(0.4), 0.8), 1.5 / _zoom)
-	else:
-		var rad := float(GameData.P["mouse_base_radius_px"]) * StatSystem.mult("mouse_area_pct")
-		draw_arc(c, rad, 0.0, TAU, 32, Color(Visuals.SPELL_COLOR.lightened(0.4), 0.55), 1.2 / _zoom)
-	var wait := RunManager.mouse_cd / RunManager.mouse_interval()
-	if wait > 0.0:
-		draw_arc(c, 11.0 / _zoom, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - wait), 24, Color(Visuals.SPELL_CORE, 0.85), 2.0 / _zoom)
+		for p: Vector2 in CombatSim.member_points(e):   # a pack: one shadow per member
+			if tex != null:
+				var h := float(Visuals.SPRITE_H[role])
+				Visuals.draw_shadow(self, p + Vector2(0, h * 0.5), Visuals.sprite_size(tex, h).x)
+			else:
+				var r := Visuals.body_radius(str(e["role"]))
+				Visuals.draw_shadow(self, p + Vector2(0, r), r * 2.0)
 
 
 ## Mouse spells in flight (GDD 3.7): each leaves the hero's hand and bends to a random side on its way to the target.
@@ -453,6 +471,169 @@ func _draw_spells() -> void:
 			draw_line(p + dir * (4.0 + 12.0 * k), p + dir * (8.0 + 18.0 * k), Color(Visuals.SPELL_COLOR.lightened(0.3), 1.0 - k), 1.6)
 
 
+## What the player acts on by hand (GDD 3.4, 3.10): the Boss's weak point while it charges (a target mark and
+## a ring that closes in as the time runs out), the stagger mark over a Boss whose charge was broken, chests waiting
+## for a click, and the Rally and Guard auras around the hero.
+func _draw_hands() -> void:
+	var RM := RunManager
+	if RM.run == null or RM.state == RunManager.State.END:
+		return
+	var P := GameData.P
+	var pulse := 0.5 + 0.5 * sin(_clock * 10.0)
+	if float(RM.skills.left["rally"]) > 0.0:
+		draw_arc(CombatSim.HERO_POS, 34.0 + 3.0 * pulse, 0.0, TAU, 40, Color(HeroSkills.LOOK["rally"][1], 0.7), 2.0)
+	if float(RM.skills.left["guard"]) > 0.0:
+		draw_circle(CombatSim.HERO_POS, 24.0, Color(Visuals.SHIELD_COLOR, 0.12))
+		draw_arc(CombatSim.HERO_POS, 24.0, 0.0, TAU, 32, Color(Visuals.SHIELD_COLOR, 0.9), 2.5)
+	var ai := RM.combat.boss_ai
+	if ai != null and float(ai.boss.get("stagger_t", 0.0)) > 0.0 and float(ai.boss["hp"]) > 0.0:
+		var top := CombatSim.pos_of(ai.boss) + Vector2(0, -float(Visuals.SPRITE_H["boss"]) * 0.5 - 6.0)
+		for i in 3:   # three stars circling over the staggered Boss
+			var a := _clock * 5.0 + TAU * i / 3.0
+			draw_circle(top + Vector2(cos(a) * 10.0, sin(a) * 3.5), 2.2, UiTheme.GOLD)
+	if RM.charge_left > 0.0:
+		var k := clampf(RM.charge_left / float(P["boss_charge_s"]), 0.0, 1.0)
+		var wr := float(P["boss_weak_radius_px"])
+		var core := wr * 0.42
+		draw_circle(RM.weak_at, core, Color(UiTheme.GOLD, 0.35 + 0.4 * pulse))
+		var mark := Visuals.texture("ui", "weak_point")
+		if mark != null:
+			var ms := Vector2.ONE * core * (2.6 + 0.25 * pulse)
+			draw_texture_rect(mark, Rect2(RM.weak_at - ms * 0.5, ms), false)
+		else:
+			draw_arc(RM.weak_at, core, 0.0, TAU, 24, Color.WHITE, 1.5)
+			for i in 4:   # target ticks
+				var d := Vector2.from_angle(TAU * i / 4.0)
+				draw_line(RM.weak_at + d * (core + 2.0), RM.weak_at + d * (core + 7.0), Color.WHITE, 1.5)
+		draw_arc(RM.weak_at, core + (wr * 1.1) * k, 0.0, TAU, 36, Color(UiTheme.HP, 0.95), 2.0)
+	for c: Dictionary in RM.chests:
+		_draw_chest(c["pos"], float(c["left"]))
+	for o: Dictionary in _opened:
+		_draw_chest_open(o)
+	draw_set_transform(Visuals.world_origin())
+
+
+## A chest waiting for a click (GDD 3.10). It drops in from above, lands with a squash and a puff, then sits in a
+## turning halo with twinkles and gives a little hop now and then; in its last seconds it shakes and flickers.
+func _draw_chest(pos: Vector2, left: float) -> void:
+	var age := _clock - float(_chest_born.get(pos, -99.0))
+	var p := pos
+	var sq := Vector2.ONE
+	var rot := 0.0
+	var alpha := 1.0
+	var landed := age >= CHEST_DROP_S * 0.55
+	if age < CHEST_DROP_S:
+		var k := age / CHEST_DROP_S
+		if not landed:   # the fall: stretched, fading in
+			var f := k / 0.55
+			p.y -= 54.0 * (1.0 - f * f)
+			sq = Vector2(0.86, 1.16)
+			alpha = clampf(f * 3.0, 0.0, 1.0)
+		else:            # the landing: squash, then one small bounce
+			var b := (k - 0.55) / 0.45
+			p.y -= 7.0 * sin(b * PI)
+			var q := maxf(0.0, 1.0 - b * 2.5)
+			sq = Vector2(1.0 + 0.26 * q, 1.0 - 0.24 * q)
+	else:
+		p.y += sin(_clock * 3.0 + pos.x) * 1.2
+		var hop := fmod(age, 2.4)
+		if hop < 0.28:   # a little hop every few seconds: "I am still here"
+			var h := hop / 0.28
+			p.y -= 5.0 * sin(h * PI)
+			rot = 0.14 * sin(h * TAU)
+	if left < 3.0:        # about to fade: shake and flicker instead of vanishing
+		rot += 0.13 * sin(_clock * 38.0)
+		alpha *= 0.55 + 0.45 * absf(sin(_clock * 9.0))
+	draw_set_transform(Visuals.world_origin())
+	if landed:
+		# halo: slow turning rays and a soft pulse behind the chest
+		var pulse := 0.5 + 0.5 * sin(_clock * 4.0)
+		for i in 8:
+			var a0 := _clock * 0.9 + TAU * i / 8.0
+			draw_colored_polygon(PackedVector2Array([pos, pos + Vector2.from_angle(a0 - 0.13) * 30.0, pos + Vector2.from_angle(a0 + 0.13) * 30.0]),
+				Color(1.0, 0.93, 0.55, (0.20 + 0.12 * pulse) * alpha))
+		draw_circle(pos, 16.0 + 2.0 * pulse, Color(1.0, 0.93, 0.55, (0.22 + 0.10 * pulse) * alpha))
+		for i in 4:   # twinkles
+			var tw := fmod(_clock * 0.9 + i * 0.37, 1.0)
+			var tp := pos + Vector2.from_angle(TAU * i / 4.0 + 0.6 + pos.x) * (17.0 + 4.0 * i) + Vector2(0, -6.0 * tw)
+			_draw_twinkle(tp, 3.2 * sin(tw * PI), Color(1.0, 0.97, 0.75, sin(tw * PI) * alpha))
+	if age < CHEST_DROP_S and landed:   # landing puff: a low dust ring
+		var d := (age - CHEST_DROP_S * 0.55) / (CHEST_DROP_S * 0.45)
+		draw_arc(pos + Vector2(0, CHEST_H * 0.42), 8.0 + 16.0 * d, PI * 1.05, PI * 1.95, 14, Color(1, 1, 1, 0.55 * (1.0 - d)), 2.0)
+		draw_arc(pos + Vector2(0, CHEST_H * 0.42), 8.0 + 16.0 * d, PI * 0.05, PI * 0.95, 14, Color(1, 1, 1, 0.35 * (1.0 - d)), 2.0)
+	draw_set_transform(Visuals.world_origin() + p, rot, sq)
+	var tex := Visuals.texture("ui", "chest")
+	if tex != null:
+		var ts := Visuals.sprite_size(tex, CHEST_H)
+		draw_texture_rect(tex, Rect2(-ts * 0.5, ts), false, Color(1, 1, 1, alpha))
+		return
+	var wood := Color("#8A5A2B", alpha)
+	draw_rect(Rect2(Vector2(-9, -3), Vector2(18, 10)), wood)
+	draw_rect(Rect2(Vector2(-9, -8), Vector2(18, 6)), wood.lightened(0.18))
+	draw_rect(Rect2(Vector2(-9, -3), Vector2(18, 2)), Color(UiTheme.GOLD, alpha))
+	draw_rect(Rect2(Vector2(-2, -4), Vector2(4, 5)), Color(UiTheme.GOLD.lightened(0.3), alpha))
+	draw_rect(Rect2(Vector2(-9, -8), Vector2(18, 15)), Color("#2B1A0A", alpha), false, 1.0)
+
+
+## A chest that was just opened: the lid pops (the open chest overshoots and settles), a beam of gold light rises,
+## coins and gems fly out in arcs, then everything fades.
+func _draw_chest_open(o: Dictionary) -> void:
+	var pos: Vector2 = o["p"]
+	var age := CHEST_OPEN_S - float(o["t"])
+	var fade := clampf(float(o["t"]) / 0.35, 0.0, 1.0)
+	draw_set_transform(Visuals.world_origin())
+	# flash at the moment of opening
+	if age < 0.18:
+		draw_circle(pos, 10.0 + 150.0 * age, Color(1.0, 0.96, 0.7, 0.75 * (1.0 - age / 0.18)))
+	# the beam of light out of the chest
+	var beam := clampf(1.0 - age / 0.9, 0.0, 1.0)
+	if beam > 0.0:
+		var w0 := 7.0
+		var w1 := 20.0 + 6.0 * sin(_clock * 12.0)
+		var top := pos + Vector2(0, -64.0)
+		draw_polygon(PackedVector2Array([pos + Vector2(-w0, -4), pos + Vector2(w0, -4), top + Vector2(w1, 0), top + Vector2(-w1, 0)]),
+			PackedColorArray([Color(1.0, 0.9, 0.45, 0.55 * beam), Color(1.0, 0.9, 0.45, 0.55 * beam), Color(1.0, 0.9, 0.45, 0.0), Color(1.0, 0.9, 0.45, 0.0)]))
+	# the chest itself: a pop that overshoots, then settles
+	var pop := 1.0 + 0.45 * exp(-age * 9.0) * cos(age * 22.0)
+	draw_set_transform(Visuals.world_origin() + pos + Vector2(0, -3.0 * exp(-age * 6.0)), 0.0, Vector2(pop, 2.0 - pop))
+	var tex := Visuals.texture("ui", "chest_open")
+	if tex != null:
+		var ts := Visuals.sprite_size(tex, CHEST_H)
+		draw_texture_rect(tex, Rect2(-ts * 0.5, ts), false, Color(1, 1, 1, fade))
+	else:
+		draw_rect(Rect2(Vector2(-9, -3), Vector2(18, 10)), Color("#8A5A2B", fade))
+		draw_rect(Rect2(Vector2(-9, -12), Vector2(18, 4)), Color("#A5763E", fade))
+	draw_set_transform(Visuals.world_origin())
+	# coins and gems: thrown up and out, pulled down by gravity, spinning (a coin seen edge-on gets thin)
+	var coin := Visuals.icon("coin")
+	var gem := Visuals.icon("nodecoin")
+	for c: Dictionary in o.get("coins", []):
+		var t := age - float(c["d"])
+		if t <= 0.0:
+			continue
+		var v: Vector2 = c["v"]
+		var cp := pos + Vector2(0, -6) + v * t + Vector2(0, 150.0) * t * t
+		var spin := absf(cos(t * 14.0 + float(c["d"]) * 40.0))
+		var ca := fade * clampf(t / 0.08, 0.0, 1.0)
+		var ctex: Texture2D = gem if bool(c["gem"]) else coin
+		if ctex != null:
+			var cs := Vector2(9.0 * maxf(0.25, spin), 9.0)
+			draw_texture_rect(ctex, Rect2(cp - cs * 0.5, cs), false, Color(1, 1, 1, ca))
+		else:
+			draw_circle(cp, 2.6, Color(UiTheme.NODECOIN if bool(c["gem"]) else UiTheme.GOLD, ca))
+		if spin > 0.92:
+			_draw_twinkle(cp + Vector2(2, -2), 2.4, Color(1, 1, 0.85, ca))
+
+
+## A four-point twinkle.
+func _draw_twinkle(p: Vector2, r: float, col: Color) -> void:
+	if r <= 0.2 or col.a <= 0.02:
+		return
+	draw_line(p + Vector2(-r, 0), p + Vector2(r, 0), col, 1.0)
+	draw_line(p + Vector2(0, -r), p + Vector2(0, r), col, 1.0)
+	draw_circle(p, r * 0.3, col)
+
+
 ## Boss kit effects (GDD 3.4): Heavy Strike warning ring on the hero, Flame Breath cone, projectiles (shootable),
 ## Armor Stance shield and the Phase 2 aura.
 func _draw_boss_kit() -> void:
@@ -484,20 +665,73 @@ func _draw_boss_kit() -> void:
 			Color.WHITE, 1.0)
 
 
-## One sprite per form on the field (xN counter or ★), at most visible_army_max, then a "+N" badge (GDD 13.2).
-func _draw_army() -> void:
-	var forms := RunManager.army.forms
-	var shown := mini(forms.size(), int(GameData.P["visible_army_max"]))
+## Army on the field (GDD 13.2): one entry per class (its Evolved form once it has one, the base units counted under
+## it) and one per Fusion, so every Majimon the player owns has a body. An entry keeps its formation slot for as
+## long as it lives (nobody shifts when another form joins); with more entries than slots a stronger newcomer takes
+## the slot of the weakest one and the rest wait behind the "+N" badge.
+func _sync_army() -> void:
+	_army.clear()
 	var run := RunManager.run
-	var order: Array = range(shown)
-	order.sort_custom(func(a: int, b: int) -> bool: return _slot_pos(a).y < _slot_pos(b).y)   # lower rows in front
-	var tags: Array = []   # [position, text, gold]; drawn after the bodies so a lower row never covers a counter
-	for i: int in order:
-		var f: Dictionary = forms[i]
-		var p := _slot_pos(i)
-		var cid := str(f["cid"])
-		var evo := bool(f["evo"])
+	if run == null:
+		_slots.clear()
+		return
+	var by_id: Dictionary = {}
+	for f: Dictionary in RunManager.army.forms:
 		var fusion := bool(f["fusion"])
+		var id := str(f["cid"])
+		if not by_id.has(id):
+			by_id[id] = {"id": id, "cid": id, "evo": false, "fusion": fusion, "base": 0, "stars": 0, "dps": 0.0, "slot": -1}
+			_army.append(by_id[id])
+		var a: Dictionary = by_id[id]
+		a["dps"] = float(a["dps"]) + Army.form_dps(f)
+		if fusion:
+			a["stars"] = run.fusion_stars(id)
+		elif bool(f["evo"]):
+			a["evo"] = true
+			a["stars"] = int(run.evo_stars[id])
+		else:
+			a["base"] = int(run.base[id])
+	for id: String in _slots.keys():
+		if not by_id.has(id):
+			_slots.erase(id)
+	var cap := int(GameData.P["visible_army_max"])
+	for a in _army:
+		if _slots.has(a["id"]):
+			continue
+		var used: Dictionary = {}
+		for id: String in _slots:
+			used[_slots[id]] = id
+		var free := -1
+		for i in cap:
+			if not used.has(i):
+				free = i
+				break
+		if free < 0:   # full: the newcomer may take the place of the weakest body
+			var weakest := ""
+			for id: String in _slots:
+				if weakest == "" or float(by_id[id]["dps"]) < float(by_id[weakest]["dps"]):
+					weakest = id
+			if weakest == "" or float(by_id[weakest]["dps"]) >= float(a["dps"]):
+				continue
+			free = int(_slots[weakest])
+			_slots.erase(weakest)
+		_slots[a["id"]] = free
+	for a in _army:
+		a["slot"] = int(_slots.get(a["id"], -1))
+
+
+## The body of every army entry in its slot, with its counters (x base units, ★ stars), then the "+N" badge for
+## entries without a slot (GDD 13.2).
+func _draw_army() -> void:
+	var run := RunManager.run
+	var shown := _army.filter(func(a: Dictionary) -> bool: return int(a["slot"]) >= 0)
+	shown.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _slot_pos(int(a["slot"])).y < _slot_pos(int(b["slot"])).y)   # lower rows in front
+	var tags: Array = []   # [position, text, gold]; drawn after the bodies so a lower row never covers a counter
+	for a: Dictionary in shown:
+		var p := _slot_pos(int(a["slot"]))
+		var cid := str(a["cid"])
+		var evo := bool(a["evo"])
+		var fusion := bool(a["fusion"])
 		var tex := Visuals.form_texture(cid, evo, fusion)
 		var h := float(Visuals.SPRITE_H["fusion" if fusion else ("evo" if evo else "base")])
 		var half := h * 0.5 if tex != null else 9.0   # placeholder bodies are about 18 px
@@ -506,11 +740,12 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 			else:
 				Visuals.draw_fusion(self, cid, p)
-			tags.append([p + Vector2(0, half - 6.0), "★%d" % run.fusion_stars(cid), true])
+			tags.append([p + Vector2(0, half - 6.0), "★%d" % int(a["stars"]), true])
 			continue
-		if not evo and Visuals.stack_tier(int(run.base[cid])) >= 2 and GameSettings.vfx_level() >= 2:
+		var n := int(a["base"])
+		if not evo and Visuals.stack_tier(n) >= 2 and GameSettings.vfx_level() >= 2:
 			draw_circle(p, half + 4.0, Color(Visuals.element_color(str(GameData.class_by_id[cid]["element"])).lightened(0.3), 0.35))
-		if not evo and Spending.evolve_ready(run, cid):
+		if Spending.evolve_ready(run, cid):
 			var pulse := 0.6 + 0.4 * sin(_clock * 6.0)
 			draw_arc(p, half + 5.0, 0.0, TAU, 28, Color(UiTheme.GOLD, pulse), 2.0)
 		if tex != null:
@@ -519,14 +754,17 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 		else:
 			Visuals.draw_majimon(self, cid, evo, p)
-		tags.append([p + Vector2(0, half - 9.0), ("★%d" % int(run.evo_stars[cid])) if evo else ("x%d" % int(run.base[cid])), evo])
+		var tag := "x%d" % n
+		if evo:
+			tag = "★%d" % int(a["stars"]) + (" · x%d" % n if n > 0 else "")
+		tags.append([p + Vector2(0, half - 9.0), tag, evo])
 	for t: Array in tags:
 		_draw_tag(t[0], str(t[1]), bool(t[2]))
-	if forms.size() > shown:
-		var bp := _slot_pos(shown - 1) + Vector2(0, 40)
+	if _army.size() > shown.size():
+		var bp := Vector2(FORMATION_X[FORMATION_X.size() - 1], CombatSim.HERO_POS.y + FORMATION_Y[FORMATION_Y.size() - 1] + 40.0)
 		var sb := UiTheme.box(Color(0, 0, 0, 0.55), 6)
 		draw_style_box(sb, Rect2(bp - Vector2(13, 7), Vector2(26, 14)))
-		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (forms.size() - shown), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
+		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (_army.size() - shown.size()), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
 
 
 ## The xN / ★N counter under a form.
@@ -535,29 +773,6 @@ func _draw_tag(p: Vector2, tag: String, gold: bool) -> void:
 	var tp := p + Vector2(-tw * 0.5, 11)
 	draw_style_box(UiTheme.box(Color(0, 0, 0, 0.6), 6), Rect2(tp, Vector2(tw, 14)))
 	draw_string(_font, tp + Vector2(4, 11), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.GOLD if gold else UiTheme.TEXT)
-
-
-## Bolts in flight to one target; x3 volley = several bolts (Focus: all to one enemy, Spread: one per enemy),
-## x6 = bigger bolts with a long trail (GDD 4.2).
-func _draw_bolt(sh: Dictionary, k: float, c: Color) -> void:
-	var from: Vector2 = sh["from"]
-	var to: Vector2 = sh["to"]
-	var big := bool(sh["big"])
-	var side := (to - from).orthogonal().normalized()
-	var vfx := GameSettings.vfx_level()   # Minimal: one bolt, no trail; Balanced: half trail
-	var nb := maxi(1, int(sh["bolts"])) if vfx > 0 else 1
-	var offsets: Array[float] = []
-	for i in nb:
-		offsets.append((float(i) - (nb - 1) * 0.5) * 6.0)
-	var r := 3.5 if big else 2.5
-	var tail := (0.5 if big else 0.25) * (0.5 if vfx == 1 else 1.0)
-	for o in offsets:
-		var bend := side * float(o) * sin(k * PI)
-		var p := from.lerp(to, k) + bend
-		var q := from.lerp(to, maxf(0.0, k - tail)) + side * float(o) * sin(maxf(0.0, k - tail) * PI)
-		if vfx > 0:
-			draw_line(p, q, Color(c, 0.55), r * (0.9 if big else 0.6))
-		draw_circle(p, r, c)
 
 
 ## Formation slot i: columns from the hero outward, rows centre / up / down.
@@ -640,37 +855,39 @@ func _on_damage(pos: Vector2, amount: float, crit: bool) -> void:
 	var mode := GameSettings.dmg_numbers()   # Damage Numbers setting: all / crits / off
 	if mode == "off" or (mode == "crits" and not crit):
 		return
-	if _numbers.size() > 40:
+	for i in range(_numbers.size() - 1, maxi(-1, _numbers.size() - 12), -1):   # hits on the same spot add up
+		var n: Dictionary = _numbers[i]
+		if float(n["t"]) < NUMBER_MERGE_S and (n["o"] as Vector2).distance_to(pos) < NUMBER_MERGE_PX:
+			n["v"] = float(n["v"]) + amount
+			n["s"] = NumberFormat.fmt(float(n["v"]))
+			n["crit"] = bool(n["crit"]) or crit
+			return
+	if _numbers.size() >= NUMBER_MAX:
 		_numbers.pop_front()
-	_numbers.append({"p": pos + Vector2(-8, -12), "s": NumberFormat.fmt(amount), "crit": crit, "t": 0.0})
+	_numbers.append({"p": pos + Vector2(-8, -12), "o": pos, "v": amount, "s": NumberFormat.fmt(amount), "crit": crit, "t": 0.0})
 
 
-## A Majimon form fired at one target: bolts from its formation slot (or a ring for skills); the form plays its
-## attack or skill clip.
-func _on_shot(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int) -> void:
-	var forms := RunManager.army.forms
-	var idx := 0
-	for i in forms.size():
-		if forms[i]["cid"] == cid and bool(forms[i]["evo"]) == evolved:
-			idx = mini(i, int(GameData.P["visible_army_max"]) - 1)
+## A Majimon form attacked one target: its body plays the attack or skill clip (a class shows one body for its base
+## and Evolved forms). Nothing flies across the field (GDD 13.2); a skill without effect art gets a ring on its target.
+func _on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts: int) -> void:
+	for a in _army:
+		if a["id"] == cid and not bool(a["fusion"]):
+			var ua: UnitAnim = _units.get(Visuals.form_id(cid, bool(a["evo"])))
+			if ua != null:
+				ua.play("skill" if skill else "attack")
 			break
-	if _shots.size() > 60:
-		_shots.pop_front()
-	var ua: UnitAnim = _units.get(Visuals.form_id(cid, evolved))
-	if ua != null:
-		ua.play("skill" if skill else "attack")
-	var fusion := not GameData.class_by_id.has(cid)   # a Fusion fires in its first element's colour
-	var col := Visuals.class_color(cid.get_slice("+", 0) if fusion else cid)
-	var run := RunManager.run
-	var tier := 2 if evolved else (0 if run == null else Visuals.stack_tier(int(run.base[cid])))
-	_shots.append({"from": _slot_pos(idx), "to": target, "t": 0.0, "col": col, "skill": skill, "big": tier >= 2,
-		"bolts": bolts, "ring": skill and Visuals.fx_spec(Visuals.fx_key(cid.get_slice("+", 0), true)).is_empty()})
+	var first := cid.get_slice("+", 0)   # a Fusion uses its first element's colour
+	if skill and Visuals.fx_spec(Visuals.fx_key(first, true)).is_empty():
+		if _rings.size() > 40:
+			_rings.pop_front()
+		_rings.append({"p": target, "r": 24.0, "t": 0.0, "c": Visuals.class_color(first)})
 
 
-## A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster once the
-## bolt lands, and the effect follows the monster. A skill plays its own effect on the struck area (at its main
-## target; a Fusion plays both elements' skills) and the hit effect on its other targets. VFX setting: Minimal shows
-## skill effects only, Balanced leaves out the hits on secondary targets.
+## A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster, and the
+## effect follows the monster. A skill plays its own effect on the struck area (at its main target; a Fusion plays
+## both elements' skills) and the hit effect on its other targets. The monsters stay readable: one hit effect per
+## monster with a short rest after it, a few skill effects at once and never two of a kind. VFX setting: Minimal
+## shows skill effects only, Balanced leaves out the hits on secondary targets.
 func _on_hit_fx(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool) -> void:
 	var vfx := GameSettings.vfx_level()
 	var area := skill and primary
@@ -682,41 +899,102 @@ func _on_hit_fx(cid: String, evolved: bool, enemy: Dictionary, skill: bool, prim
 	for i in (elems.size() if area else 1):
 		var key := Visuals.fx_key(elems[i], area)
 		var spec := Visuals.fx_spec(key)
-		if spec.is_empty():
+		if spec.is_empty() or _fx_busy(key, enemy, area):
 			continue
 		if _fx.size() >= FX_MAX:
 			_fx.pop_front()
 		var feet := Vector2(0.0, float(Visuals.SPRITE_H[kind]) * FX_FEET) if bool(spec["ground"]) else Vector2.ZERO
 		_fx.append({"key": key, "e": {} if area else enemy, "p": CombatSim.pos_of(enemy), "off": feet,
-			"t": -(0.0 if skill else SHOT_LIFE) - i * FX_STAGGER, "s": scale})
+			"t": -i * FX_STAGGER, "s": scale, "area": area})
 
 
-## Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives.
+## True when a new effect would only pile up: the monster still carries a hit effect (or rests after one), or the
+## same skill effect is already playing, or FX_SKILL_MAX skill effects are.
+func _fx_busy(key: String, enemy: Dictionary, area: bool) -> bool:
+	var skills := 0
+	for fx in _fx:
+		if bool(fx["area"]):
+			skills += 1
+			if area and str(fx["key"]) == key:
+				return true
+		elif not area and is_same(fx["e"], enemy):
+			return true
+	return area and skills >= FX_SKILL_MAX
+
+
+## Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives and
+## holds its place for FX_REST more seconds (nothing is drawn then).
 func _tick_fx(step: float) -> void:
 	for fx in _fx:
 		fx["t"] = float(fx["t"]) + step
 		var e: Dictionary = fx["e"]
 		if not e.is_empty() and float(e["hp"]) > 0.0:
 			fx["p"] = CombatSim.pos_of(e)
-	_fx = _fx.filter(func(fx: Dictionary) -> bool: return float(fx["t"]) < Visuals.fx_life(str(fx["key"])))
+	_fx = _fx.filter(func(fx: Dictionary) -> bool:
+		return float(fx["t"]) < Visuals.fx_life(str(fx["key"])) + (0.0 if bool(fx["area"]) else FX_REST))
 
 
-## Draws the hit and skill effects (their own layer: over the bodies, sharp pixels).
+## Draws the hit and skill effects (their own layer: over the bodies, sharp pixels; hits see-through).
 func _draw_fx() -> void:
 	_fx_layer.draw_set_transform(Visuals.world_origin())
 	if RunManager.run == null or RunManager.intro_left > 0.0:
 		return
 	for fx in _fx:
-		Visuals.draw_fx(_fx_layer, str(fx["key"]), float(fx["t"]), (fx["p"] as Vector2) + (fx["off"] as Vector2), float(fx["s"]))
+		Visuals.draw_fx(_fx_layer, str(fx["key"]), float(fx["t"]), (fx["p"] as Vector2) + (fx["off"] as Vector2), float(fx["s"]),
+			1.0 if bool(fx["area"]) else FX_HIT_ALPHA)
 
 
-## A Mouse spell landed: a ring of its radius and an impact spark.
+## A Mouse spell landed: an impact spark at the point (no ring of the strike area: the burst is enough; with effects
+## off a small ring marks the hit instead).
 func _on_strike(pos: Vector2, radius: float) -> void:
-	_rings.append({"p": pos, "r": radius, "t": 0.0, "c": Visuals.SPELL_COLOR.lightened(0.45)})
+	if GameSettings.vfx_level() <= 0:
+		_rings.append({"p": pos, "r": minf(radius, 10.0), "t": 0.0, "c": Visuals.SPELL_COLOR.lightened(0.45)})
 	if GameSettings.vfx_level() > 0:
 		if _sparks.size() > 24:
 			_sparks.pop_front()
 		_sparks.append({"p": pos, "t": 0.0, "a": randf() * TAU})
+
+
+## A hero skill was used: Nova sweeps the whole field; Rally and Guard flash a ring on the hero (their auras are drawn
+## while they last).
+func _on_hero_skill(id: StringName, _seconds: float) -> void:
+	var col: Color = HeroSkills.LOOK[str(id)][1]
+	_hero.cast()
+	if id == &"nova":
+		for r: float in [120.0, 260.0, 420.0]:
+			_rings.append({"p": CombatSim.HERO_POS, "r": r, "t": 0.0, "c": col})
+	else:
+		_rings.append({"p": CombatSim.HERO_POS, "r": 40.0, "t": 0.0, "c": col})
+
+
+## Boss charge events: a gold burst where the charge was broken, a red ring on the hero when it lands.
+func _on_boss_charge(what: StringName, pos: Vector2, _value: float) -> void:
+	if what == &"broken":
+		_rings.append({"p": pos, "r": 36.0, "t": 0.0, "c": UiTheme.GOLD})
+		_rings.append({"p": pos, "r": 18.0, "t": 0.0, "c": Color.WHITE})
+	elif what == &"hit":
+		_rings.append({"p": CombatSim.HERO_POS, "r": 46.0, "t": 0.0, "c": UiTheme.HP})
+		_hero_flash = HURT_FLASH
+
+
+## A chest dropped: its drop-in animation starts now.
+func _on_chest_dropped(pos: Vector2, _seconds: float) -> void:
+	_chest_born[pos] = _clock
+	if _chest_born.size() > 16:   # old entries of chests long gone
+		_chest_born.erase(_chest_born.keys()[0])
+
+
+## A chest was opened: the open chest with its burst of coins, gold rings and the MonCoin it paid as a floating number.
+func _on_chest_opened(pos: Vector2, moncoin: float, _nodecoin: float) -> void:
+	var coins: Array[Dictionary] = []
+	for i in CHEST_COINS if GameSettings.vfx_level() > 0 else 5:
+		var ang := -PI * 0.5 + randf_range(-1.05, 1.05)
+		coins.append({"v": Vector2.from_angle(ang) * randf_range(70.0, 135.0), "d": randf() * 0.22, "gem": i % 5 == 4})
+	_opened.append({"p": pos, "t": CHEST_OPEN_S, "coins": coins})
+	_chest_born.erase(pos)
+	_rings.append({"p": pos, "r": 22.0, "t": 0.0, "c": UiTheme.GOLD})
+	_rings.append({"p": pos, "r": 34.0, "t": 0.0, "c": Color.WHITE})
+	_numbers.append({"p": pos + Vector2(-8, -14), "s": "+" + NumberFormat.fmt(moncoin), "crit": true, "t": 0.0})
 
 
 ## A card mechanic fired: a ring in the card's colour (radius 0 = the kind's default size).

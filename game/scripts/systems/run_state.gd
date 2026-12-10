@@ -12,6 +12,8 @@ var evo_stars: Dictionary = {}    # class id -> Evolved stars
 var evo_units: Dictionary = {}    # class id -> units that built those stars (power, GDD 4.3)
 var cards: Dictionary = {}        # card id -> stacks (step 5)
 var fusions: Dictionary = {}      # recipe id "a+b" -> {stars, units_naji, units_a, units_b} (GDD 4.5)
+var wares: Dictionary = {}        # Merchant wares bought this run: id -> count (GDD 5.4.1)
+var shop: Dictionary = {}         # open Merchant offer {floor, wares: [ids], unit}; empty = none
 var fusion_bank := 0.0            # MonCoin set aside by Fusion Reserve (auto-buy leaves it; fees use it first)
 var hero_hp := 0.0
 var max_hp := 0.0
@@ -19,6 +21,7 @@ var stamina := 0.0                # run clock (GDD 2.6): drains while walking an
 var max_stamina := 0.0
 var second_wind_used := false
 var kills := 0
+var packs_killed := 0   # whole enemies (a pack counts once): Vampiric Harvest counts these
 var nc_earned := 0.0
 var mc_earned := 0
 var rc_earned := 0                # Endless RC thresholds paid this run (GDD 8.1)
@@ -34,7 +37,10 @@ var last_card_floor := 0          # last floor that granted a card right (a repl
 var nc_floor_paid := 0.0          # NodeCoin of the current floor already written to the profile (resume guard)
 var nc_floor_seen := 0.0          # NodeCoin the current floor attempt has produced so far
 var bosses_passed := 0
-var blitz_floors := 0
+var blitz_floors := 0              # floors crossed by the Blitz scene (GDD 2.4)
+var overrun_floors := 0            # floors that fell to Overrun
+var resolve := 0                   # Resolve stacks this run started with (GDD 2.4); fixed for the whole run
+var new_boss := false              # a Region Boss was killed for the first time this cycle (clears Resolve at the end)
 var cards_unpicked := 0
 var death_reason: StringName = &""
 var death_floor := 0
@@ -96,11 +102,11 @@ func present_classes() -> Array[String]:
 
 ## Fields of the floor-start snapshot (GDD 14.3): everything a floor replays from.
 const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "purchased", "evo_stars", "evo_units",
-	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "nc_earned", "time", "record_boss", "bosses_passed", "blitz_floors",
-	"fusions", "fusion_bank", "asc_charges", "record_at_start"]
+	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "packs_killed", "nc_earned", "time", "record_boss", "bosses_passed", "blitz_floors",
+	"fusions", "fusion_bank", "asc_charges", "record_at_start", "overrun_floors", "resolve", "wares", "shop"]
 ## Fields saved live (they change mid-floor and must not replay): cards and rights, MutateCoin count.
 const LIVE_KEYS := ["cards", "card_floors", "offer", "rerolls_left", "double_left", "last_card_floor", "mc_earned",
-	"rc_earned"]
+	"rc_earned", "new_boss"]
 
 
 ## The listed fields as JSON-ready values.
@@ -139,6 +145,13 @@ func unpack(d: Dictionary) -> void:
 				var f: Dictionary = v[fid]
 				fusions[fid] = {"stars": int(f["stars"]), "units_naji": float(f["units_naji"]),
 					"units_a": float(f["units_a"]), "units_b": float(f["units_b"])}
+		elif k == "shop":
+			shop = {}
+			if not (v as Dictionary).is_empty():
+				var ids: Array[String] = []
+				for x in v["wares"]:
+					ids.append(str(x))
+				shop = {"floor": int(v["floor"]), "wares": ids, "unit": float(v["unit"])}
 		elif cur is Dictionary:
 			var m := {}
 			for key: String in (v as Dictionary):

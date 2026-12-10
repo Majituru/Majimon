@@ -5,6 +5,189 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-10 (22) — Sesler ve bölge müzikleri (`Audio`), ses tasarımı belgesi
+
+**Neden (kullanıcı, 10 Aralık 2026 (3)):** "Oyuna sesleri ekle. Sesler nasıl olmalı, detaylı bir inceleme ve dokümantasyon yap, sonra ona göre sesleri oluştur. Bölümlere göre örnek müzikler de koy. Seslerin çok üst üste binmediğinden ve karmaşık olmadığından emin ol. Bana sormadan oyuna ekle."
+
+**Ne değişti:**
+- **Ses tasarımı belgesi:** GDD §13.3 baştan yazıldı: inceleme (ses sınırlama, bekleme, tekrar yorgunluğu, kalabalık oyunlar, müzik kısma, uyarlanır müzik, yükseklik; kaynaklarıyla), ilkeler (her ses bir bilgi taşır; üç katman; kalabalık tek katman; önemli an öne çıkar), ses tablosu (`{{T:sfx}}`: ne zaman, katman, seviye, kopya, bekleme, perde, müzik kısma), bölge müzik tablosu (`{{T:music}}`), üretim ve seçim. §14.5 ses kısıtlama satırı yeni kurala bağlandı. §18'e karar satırı ve dört tasarım varsayılanı (sessiz temel saldırı, sessiz otomasyon, ölçümle seçim, bölge başına parça).
+- **Üretim hattı:** `tools/audio.json` (43 efekt + 14 parça tarifi, karışım değerleri, bölge → parça, ekran → parça, mikser), `tools/audio_import.py` (make / fetch / pick / process / report / redo; PixelLab `create_sound_effect`, `create_music`, `make_music_loop`; işleme yerelde numpy + `afconvert`: efektlerde mono, baş kırpma, yumuşak son, yükseklik eşitleme; müzikte iki denemeden ölçüyle seçim, döngü, MP3'ü döngü sonunda örnek hassasiyetinde kesme, dikişi pürüzsüz döngüyü seçme), `tools/audio_manifest.json` (PixelLab kimlikleri), `tools/audio_raw/` (ham dosyalar), `game/audio/` (üretilir).
+- **`Audio` autoload'u** (`game/autoload/audio.gd`): 16 oynatıcılık havuz; ses başına bekleme ve kopya sınırı, savaş dokusu en çok 7, toplam en çok 14 ses, öncelikle çalma (önemli an en eski önemsiz sesi keser), aynı sesin her ek kopyası −2,5 dB, önemli an çalarken savaş dokusu −4 dB ve müzik 3–10 dB kısılır; perde oynaması kendi RNG'siyle (oyun RNG'lerine dokunmaz). Müzik iki oynatıcıyla 1,6 sn çapraz geçer: Realm'de bölge parçası, Boss savaşında Boss teması, öteki ekranlarda ekran teması; 90 sn içinde dönülen parça kaldığı yerden sürer; duraklatınca müzik kısılır.
+- **Kancalar:** yalnızca `EventBus` sinyalleri + oyuncunun kendi alımı (`right_panel.gd::_flash`, `node_tree_screen.gd::_buy`: alındı / alınamadı), kart ekranının açılışı (`card_picker.gd`), kılavuzun açılışı (`guide_layer.gd`), ekran değişimi (`main.gd::_set_screen`). Her düğme yumuşak tık çalar; aynı basışta daha anlamlı bir ses çaldıysa tık susar. Majimon temel saldırısı, otomatik alım ve otomatik kart seçimi sessizdir.
+- **Mouse sesi:** `EventBus.mouse_cast` artık `manual` taşır, yeni `EventBus.mouse_landed(pos, manual, crit)` büyünün hasarından sonra gelir. Elle atılan büyü `cast` çalar, Auto-Strike'ınki sessiz çıkar; iniş tek ses çalar (kritikte `crit`, değilse `hit`; Auto-Strike 6 dB kısık); ordunun kritikleri sessiz. İlk ölçümde (F50 otomatik oyun, 45 sn) saniyede ~14, en yoğun saniyede 18 ses vardı; bu kurallar ve ölüm / vuruş beklemesinin açılmasıyla saniyede ~8, en yoğun saniyede 11.
+- **Boss ve run sonu:** Boss yeteneği yüklü saldırıyla aynı anda geldiyse susar (o anı yükleme sesi anlatır); run bitince çalan parça Özet'e kadar sürer (bölge parçasına geri dönmez).
+- **Bus'lar:** `GameSettings.ensure_buses` SFX bus'ına yumuşak kompresör, Master'a −1 dB sınırlayıcı ekler.
+- **Test:** `_run_audio` (dosyalar yüklenir, 20 bölgenin parçası var, döngü noktası, bekleme, kopya sınırı, savaş tavanı, önemli anın kısması, ekran / bölge / Boss müziği).
+
+**Dosyalar:** `game/autoload/event_bus.gd`, `game/autoload/run_manager.gd` (`_cast`, `_land`), `game/scenes/realm/world_view.gd`, `.gitignore` (ilk müzik denemeleri), `tools/audio.json`, `tools/audio_import.py`, `tools/audio_manifest.json`, `tools/audio_raw/`, `tools/build_gdd.py` (`T_sfx`, `T_music`), `tools/gdd_src/13_sanat.md`, `14_teknik.md`, `18_kararlar.md`, `game/autoload/audio.gd`, `game/project.godot`, `game/audio/`, `game/scripts/systems/game_settings.gd`, `game/scenes/main.gd`, `game/scenes/ui/right_panel.gd`, `node_tree_screen.gd`, `card_picker.gd`, `guide_layer.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md` (§4.1, §2.2, §4.22, §7, §11), `CLAUDE.md`.
+
+**Üretim:** 43 efekt (PixelLab kesintisinde başarısız olan 7 efekt ücretsiz yeniden istendi; neredeyse sessiz çıkan `hero_hurt` daha açık bir tarifle yeniden üretildi), 14 parça × 2 deneme, ölçüyle seçilen denemeden 14 × 2 döngü; toplam ~249 PixelLab hakkı (kalan 4354). Seçilen döngülerin dikiş puanı 0,41–1,04; Godot'ta her parçanın uzunluğu döngü sonundan en çok 11 ms farklı. `game/audio` 53 MB (müzik 49 MB).
+
+**Doğrulama:** `crosscheck.py` 48/48; `build_map.py --check` temiz; Godot tam takım 2143/0 (14 yeni ses kontrolü + 3 Mouse ses kuralı), çıkışta sızıntı yok; gerçek pencerede `--audio-log` ile: Ana Menü → `menu`, F50 run → `fire`, `--boss=50` → `boss_appear` + `boss` parçası, yüklü saldırı / çarpma / yetenekler, yenilgi → `defeat`, Node ekranı → `nodes`; hata yok. **Sesler dinlenmedi** (bu ortamda dinleyemiyorum): seçimler ölçümle yapıldı; beğenilmeyen ses `audio_import.py redo <ad>` → `make` → `fetch` → (`pick`) → `process` ile yenilenir.
+
+## 2026-12-10 (21) — Sürüler, Denge v5, başlangıç katı + Start Wave, Head Start / Auto Wave Start, Element Affinity, Element Kalkanı, gerçekçi test profilleri
+
+**Neden (kullanıcı, 10 Aralık 2026 (3)):** "160. seviyelerde hâlâ bütün yaratıklar oluştukları gibi tek yiyor ve üstlerinde onlarca efekt patladığı için canavar tipleri görünmüyor… yaratık sayısı yüzlerce olmalı… katın coin'i değişmez, yaratık başına coin azalır." Ayrıca: F150'den başlarken karakter boş sahnede koşuyor; Node ağacında Revive'ın yanında başlangıç katı seçilsin; başlangıç MonCoin'i veren Node; Revive'dan sonra Start Wave; Auto Wave Start Node'u; Fusion yapmadan F150'den oynanabiliyor (mantık hatası); element hasarı Node'ları.
+
+**Teşhis (ölçüm):** Denge v5'ten önce sim'de run'ların ~%93'ü Stamina bitince bitiyordu; sınır katlarında bir dalga ~0,6 sn'de, Boss 0,1–0,8 sn'de eriyordu; Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede (4,0–4,4 sa) varıyordu. Kullanıcının gördüğü F150–F164 anında ölmesinin büyük kısmı F12'deki **yapay "Rebirth 5" test profilinden** geliyordu: bütçeyle her Node'u MAX alıyordu (160T NodeCoin artıyordu); Godot'ta canavar başına yaşam medyanı 0,25 sn. Sim oyuncusu Act 2'de hakları biriktirip R1 → R4 → R8 → R10 diye atladığı için "Rebirth 5" diye bir an da yok.
+
+**Ne değişti:**
+- **Sürü (horde):** her dalga yuvası bölge başına büyüyen bir paket (`Formulas.horde_size`; F160'ta 16 üye, dalgada yüzü aşan gövde). Üyeler kendi canını taşır (`pack_hp_mult` = max(1, üye × `horde_member_hp` 0,5), Act 2'de bölge başına ×`act2_wave_growth` 1,15); Boss da sürü çarpanıyla büyür. Üyeler önden düşer ve coin paylarını öder (`RunManager._pay_members`): **katın coin'i aynı, yaratık başına coin az.** Çizim: her üye ayrı gövde, can çubuğu ve vuruş efekti paket başına bir; aynı noktaya düşen hasar sayıları birleşir (`NUMBER_MERGE_S/PX`, en çok 24 sayı).
+- **Denge v5:** Stamina tüketim artışı bölge başına ×3 → ×2, Rekor Boss basamağı ×3 → ×1,4, Act 2 Boss büyümesi 1,05 → 1,15. **Element Kalkanı:** Act 2'de Fusion olmayan Majimon hasarı F100 üstü bölge başına −%10 (en çok −%90; `Formulas.act2_ward`); Fusion ve Mouse tam vurur.
+- **Başlangıç katı + Revive durağı:** savaşsız Blitz koşu sahnesi kalktı. Node ağacında Revive'ın solunda seçici (F1, bölge başları, en yüksek; `Profile.start_floor`). Alt katların coin'i, Boss Pass ödülleri ve kart hakları Revive anında gelir; harcanacak coin / kart varsa run **Revive durağında** bekler (düşman yok, Stamina yok), HUD'da büyük **Start Wave** düğmesi ve ilk kez bir kılavuz. Kayıt durağı hatırlar, ödeme iki kez yapılmaz.
+- **Yeni Node'lar (109 → 119):** Head Start (5 sv, başlangıç katının seviye başına 1 katlık MonCoin'i), Auto Wave Start (Auto şeridinde **Wave** anahtarı), 8 Element Affinity (her biri kendi Evolve Node'unun yanında, seviye başına +%40; Fusion iki elementin bonusunu çarpar). Simgeler PixelLab setinden (yeni üretim yok).
+- **Test profilleri (F12):** beşi de sim oyuncusunun gerçek anı (`sim_report.py::dev_profiles`): Act 1 F50, Act 1 F90, ilk Rebirth'ten hemen sonra, **Act 2 sınırı** (eski "Rebirth 5" yerine; R4, Rekor F170, Rebirth'ten hemen önce) ve Crown. `--test-save=act2`; `--prep` Auto Wave Start'ı da kapatır.
+- **Performans:** savaşta otomatik alım 0,1 sn arayla (`SPEND_EVERY_S`); `pack_reach` uzak paketleri üye taramadan eler. Revive durağındaki ilk büyük toplu alım ~210 ms (bir kez).
+- **HUD:** durakta "Click monsters to attack!" ipucu çıkmaz; Start Wave ipucu balonlarının üstünde.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/sim_report.py`, `tools/export_json.py`, `tools/crosscheck.py`, `tools/build_gdd.py`, `tools/build_excel.py`; `tools/gdd_src/01_vizyon.md`, `02_dongu.md`, `03_savas.md`, `05_ekonomi.md`, `06_node.md`, `07_rebirth.md`, `09_kartlar.md`, `12_ui.md`, `15_godot.md`, `18_kararlar.md`; `game/autoload/run_manager.gd`, `profile.gd`; `game/scripts/systems/formulas.gd`, `guide.gd`, `dev_saves.gd`; `game/scripts/combat/combat_sim.gd`, `army.gd`; `game/scenes/main.gd`, `realm/realm.gd`, `realm/world_view.gd`, `ui/hud.gd`, `ui/right_panel.gd`, `ui/node_tree_screen.gd`, `ui/dev_menu.gd`; `game/tests/run_tests.gd`; `game/art/icons/`; `CLAUDE.md`, `docs/TECHNICAL.md` (§4.4, yeni §4.21, §5, §7, §9, §11).
+
+**Doğrulama:** `crosscheck.py` 48/48 (Blitz sahne süresi kontrolü parametreyle birlikte kalktı); Godot tam takım 2126 geçti, 0 hata (yeni `_run_affinity`, genişleyen `_run_climb`; performans testi tek başına 3,07 ms / adım, 147 düşman). Sim (planlı oyuncu, 3–6 tohum): ilk run 21 sn, ilk Boss 19,4 dk, Act 1 6,2–6,5 sa, F200 9,2–9,8 sa, en uzun run 34 dk, alımsız en çok 73 sn; Boss savaşı Act 1'de ~13 sn (%33–51'i kaybedilir), sınırda dalga erime medyanı 1,0–1,8 sn. **Fusion'sız oyuncu 25 saatte F190'da takılır** (Element Kalkanı çalışıyor). `playtest.py 4`: mantıklı altı oyuncu tipinin hepsi Crown'a varır (9,5–22,9 sa), run içinde 2 dk alımsız kalan yok; yalnızca bilerek kötü oynayan iki tip (Stamina'sız, build'siz) takılır; Act 2'de saldırıya ya da cana yüklenen tiplerin en uzun run'ı 43–50 dk. Godot sürü ölçümü (`--only=horde`, canavar paketi başına yaşam medyanı): Act 1 F50 1,1–2,1 sn, F100 1,3–1,7 sn, **Act 2 sınırı 2,3–4,2 sn** (eski yapay profil 0,25 sn), Crown sonrası Endless başı 0,4–0,6 sn. Ekran görüntüleri: Revive durağı + Start Wave, Node ağacı seçici, Act 2 sürüsü, beş karolu Auto şeridi.
+
+---
+
+## 2026-12-10 (20) — Serbest tıklama, Auto-Strike, kılavuzlar, Achievements, menü, fiyat kuralları, sandık animasyonu
+
+**Neden (kullanıcı, 10 Aralık 2026 (2)):** oynanmış profilde Ana Menü'deki Node Tree düğmesi gereksiz; Esc'teki "Back" ana menüye dönüş sanılıyor; Node Tree'deki dişli Ayarlar'ı değil menüyü açıyor; oyuncu tıkladığı kadar vurabilmeli, Auto-Strike yavaş başlamalı ve sağ tıkla açılıp kapanmalı; imleçteki bekleme halkası, alan çemberi ve "seçili" işareti kalkmalı; yeni bir özellik ilk kez kullanılabildiğinde oyun durup anlatmalı; sandık yavan; Endurance II, Endurance I'in 2. seviyesiyle aynı fiyatta; F12'ye F50 / F100 test profilleri; Achievements ekranı; "Resting" anlaşılmıyor; bütün Majimon'lar aynı fiyatta.
+
+**Ne değişti:**
+- **Mouse:** her tıklama anında bir vuruş (bekleme ve tıklama belleği kalktı; `mouse_strike_rate`, `mouse_click_buffer_s` silindi), tavan `mouse_click_cap_cps` 10/sn. Taban hasar 3 → 2: sim'in elle oyuncusu (3 tık/sn × %75) oyun başında önceki DPS'i alır. İmleçte çizim yok; vuruş çemberi yerine yalnızca patlama.
+- **Auto-Strike:** 1 → 5 seviye (fiyatlar 23 / 69 / 210 / 620 / 1900 NC); hız 1,0 → 3,0 vuruş/sn (+Attack Speed, tavan 6/sn); elle tıklama üstüne eklenir; sağ tık ya da Auto şeridindeki yeni **Strike** anahtarı açar / kapatır (`Profile.automation["strike"]`).
+- **Kılavuzlar:** 11 kılavuz (`Guide.STEPS`); oyun durur, ekran kararır, hedef altın çerçeveyle aydınlanır; oyuncu işi yapınca ya da "Got it" ile kapanır; Ayarlar'da **Guides** anahtarı. Eski ipuçlarından buy_majimon, upgrades, card_ready, skill, charge, chest, shop, evolve, fusion, auto_rest kılavuza dönüştü.
+- **Menü:** Ana Menü'de Continue (oynanmış profilde Node Tree'yi açar) + Achievements; Esc menüsünde "Back to Realm / Node Tree / Summary / Rebirth / Ascension"; menü düğmesi üç çizgi.
+- **Achievements ekranı:** 31 Steam + 35 oyun içi başarım (`GAME_ACHIEVEMENTS`), PixelLab simgeleri (mevcut simge setinden; yeni üretim yok), ilerleme çubukları, All / Unlocked / Locked süzgeci, Rebirth / Crown spoiler'ları gizli. Yeni sayaçlar: runs, bosses_killed, play_seconds, wares_bought.
+- **Fiyatlar:** sınıf başına fiyat çarpanı ve adım (örnek: AajiMon ×0,80 ama her birimde ×1,03; DajiMon ×1,75 ama ×0,97…); Node basamak kuralı (11 aile; Endurance I artık 1 / 2 / 3 / 5 / 9, Endurance II ilk seviye 7).
+- **Sandık:** düşüş + ezilip zıplama + toz, dönen ışık halesi + pırıltı + ara sıra sıçrama, son saniyelerde titreme; açılışta parlama, ışık sütunu, sıçrayan açık sandık, kavisle saçılan coin ve mücevherler.
+- **F12:** "Act 1, record Boss F50" ve "Act 1, F100 gate ahead (record F90)"; R yerine "Rebirth N".
+- **Auto şeridi:** "Resting" → "By hand" ve açıklayıcı ipucu.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/export_json.py`, `tools/crosscheck.py`, `tools/build_gdd.py`, `tools/build_excel.py`, `tools/art_import.py`; `tools/gdd_src/03_savas.md`, `04_majimon.md`, `06_node.md`, `09_kartlar.md`, `12_ui.md`, `18_kararlar.md`, `21_metinler.md`; `game/autoload/run_manager.gd`, `profile.gd`, `event_bus.gd`; `game/scripts/systems/formulas.gd`, `spending.gd`, `achievement_system.gd`, `dev_saves.gd`, yeni `guide.gd`, `pause_menu_text.gd`; `game/scripts/combat/army.gd`; `game/scenes/main.gd`, `realm/realm.gd`, `realm/world_view.gd`, `ui/hud.gd`, `ui/right_panel.gd`, `ui/main_menu.gd`, `ui/pause_menu.gd`, `ui/settings_screen.gd`, `ui/dev_menu.gd`, `ui/node_tree_screen.gd`, yeni `ui/guide_layer.gd`, `ui/achievements_screen.gd`; `game/ui/ui_icon.gd`, `game/ui/theme/ui_theme.gd`; `game/tests/run_tests.gd`; `CLAUDE.md`, `docs/TECHNICAL.md` (§4.13, yeni §4.20, §7, §11).
+
+**Doğrulama:** `crosscheck.py` 49/49; Godot tam takım 2056 geçti, 0 hata (yeni süitler `guide`, `prices`; `mouse`, `menus`, `achievements` genişledi); sim (6 tohum): ilk Boss 16–21 dk, Act 1 3,1–5,6 sa, Crown 4,3–8,9 sa (mantıklı politikalar), en uzun run 14 dk, alımsız en çok 51 sn; `playtest.py 4` önceki gibi (yalnızca bilerek kötü oynayan iki tip tıkanır). Ekran görüntüleri: Ana Menü, Achievements, Node Tree menüsü, kılavuz, sandık animasyonu kareleri.
+
+---
+
+## 2026-12-10 (19) — Simgeler ve eksik görseller PixelLab'te; oyun süresi kararı
+
+**Neden (kullanıcı):** "Şimdilik kısa kalsın ve gerekli görselleri PixelLab'da yap. Node'lar için de görseller üret; her Node görseli birbirinden farklı olsun. Health verenler aynı olabilir ama Health ağacında diye hepsi can simgesi olmasın. Verdiği özelliğe göre yeni ikonlar üret."
+
+**Ne değişti:**
+- **Karar:** oyun süresi şimdilik kısa kalır; indirilmiş süre hedefleri (`content.TARGETS`) artık "ara durum" değil (GDD §18).
+- **Node simgeleri:** her Node'un simgesi verdiği özelliğe göre seçilir (`content.node_icon` → `nodes.json` `icon`). 109 Node'da 88 farklı simge: 71 PixelLab simgesi + 17 Majimon görseli (Unlock = temel form, Evolve = Evolved form). Passive Node'ları element amblemi, takaslar ve sınıf bağları kendi simgelerini taşır; aynı özelliğin üst basamağı ayrı çeşitleme alır. Dal artık yalnızca çerçeve ve çizgi rengini belirler; kilitli karo kilit simgesiyle kalır.
+- **Adım 3 ve 5 görselleri:** yetenek düğmeleri (Nova, Rally, Guard), Boss'un zayıf noktası, sandık (kapalı; açılınca kısa süre açık hâli), tüccar (tilki), altı mal ve Merchant düğmesi simgesi.
+- **PixelLab:** üç üretim çağrısı, toplam 30 hak (5000'lik dönemde 396,7 kullanıldı). 143 aday ayrı nesne olarak hesaba kaydedildi: 32 px simgeler `Majimon 10 - Icons` (yeni klasör), 64 px görseller `Majimon 8 - UI`. PixelLab'in görsel araçları kullanılmadı; kırpma yerelde.
+- **Oyun:** `UiIcon` artık doku çizebilir (pixel simge tam katla, büyük sprite sığdırılarak); Node karosunda simge iki kat boyda; Merchant düğmesi Select Card görünümünde (koyu karo, altın çerçeve).
+
+**Dosyalar:** `tools/content.py` (`NODE_ICON_BY_STAT`, `NODE_ICON_BY_ID`, `node_icon`, TARGETS notları), `tools/export_json.py` (`icon` alanı + doğrulama), `tools/art_import.py` (`icons`, `icons_file`), yeni `tools/art_icons.json`, `tools/art_raw/icons/` (143 ham kare), `tools/art_library.json`; `game/art/icons/`, `game/art/wares/`, `game/art/ui/` (üretilir); `game/ui/ui_icon.gd`, `game/scripts/systems/visuals.gd` (`icon`), `game/scenes/ui/node_tree_screen.gd`, `hud.gd`, `shop_picker.gd`, `game/scenes/realm/world_view.gd`, `game/tests/run_tests.gd`; `tools/gdd_src/13_sanat.md`, `18_kararlar.md`; `CLAUDE.md`, `docs/TECHNICAL.md` (§4.12, §4.18, §4.19, §7, §11).
+
+**Doğrulama:** ekran görüntüleri (Node ağacı, tüccar ekranı, Boss savaşında zayıf nokta + sandık + yetenek çubuğu) gözle denetlendi. `crosscheck.py` 49 kontrolün hepsi geçti; Godot tam takım 1927 geçti, 0 hata (`depth` süitine simge kontrolleri eklendi: her Node'un görseli var, 80'den fazla farklı simge, Health dalında en az 8 farklı simge, yetenek / sandık / zayıf nokta / tüccar / mal görselleri yerinde).
+
+---
+
+## 2026-12-09 (18) — Denge v4, adım 5+6: tüccar, Skill Mastery, Pact ve Echo Node dalları
+
+**Neden (kullanıcı):** altı önerinin son ikisi: MonCoin'e anlamlı harcama yerleri (birkaç katta bir "üçünden birini seç", pahalı ve Majimon'a özel yetenek geliştirmeleri) ve daha derin Node ağacı (takas Node'ları, birbirini dışlayan yollar, sınıf sinerjileri, her Rebirth'te yeni dal).
+
+**Ne değişti:**
+- **Tüccar (Merchant):** savaşılan F5, F15, … katlarının sonunda üç mal sunar, biri alınır (6 mal: Whetstone, Focus Lens, Heart Tonic, Trail Ration, Coin Purse, Node Ledger). Fiyat o katın toplam gelirinin 3 katı × mal çarpanı, aynı mal her alımda ×1,5. Etki run boyu sürer. Teklif sıradaki tüccara kadar bekler; otomasyon mal almaz; Blitz ve Overrun katlarında tüccar gelmez.
+- **Skill Mastery:** sahnedeki her sınıf için yeni Upgrade satırı (`sk:<sınıf>`): taban 2000 MonCoin, her seviye ×4 pahalı, tavansız; sınıfın yetenek hasarı seviye başına +%10 (Fusion iki sınıfın ortalamasını alır).
+- **17 yeni Node (92 → 109):** **Pact** dalı (Kinship: sahnedeki farklı sınıf başına Majimon hasarı; dört sınıf bağı: iki sınıf da sahnedeyken ikisine hasar; üç takas çifti, ikisinden biri seçilir: Glass Cannon / Iron Hide, Spellblade / Beastmaster, Marathoner / Plunderer) ve **Echo** dalı (altı Node; Rebirth 1, 2, 3, 4, 6, 8'de birer tane açılır; Act 1'de hiç görünmez).
+- **Denge:** yeni güç kaynakları oyunu fazla hızlandırdığı için Node fiyat eğrisi ileri katlarda gerildi (`node_cost_stretch` 0,9; ilk Node'lar 1–2 NC kalır) ve Eternal Ascension zayıflatıldı (`endless_asc_floors` 4 → 3). F200 süre hedefinin alt sınırı 4,5 → 3,5 saate indi (ara durum; oyunun toplam süresi kullanıcıya soruluyor).
+- **Excel:** hiçbir tohumun oynamadığı Rebirth döngüsü (biriken haklar döngü atlatır) artık ortalama hatası vermez; formül hataları hücre adıyla yazdırılır.
+
+**Dosyalar:** `tools/content.py` (WARES, `skill_mastery` satırı, 17 Node, `NODE_LEVEL_TF`, `node_cost_stretch`, `shop_*`, metinler, TARGETS), `tools/sim.py` (`shop_floor`, `ware_price`, `skill_mastery_mult`, `upgrade_cost` growth, `spend`, `build_stats`, `compute_power`, `node_available`, `do_run`), `tools/export_json.py` (`wares.json`, Node alanları, vektörler), `tools/crosscheck.py`, `tools/build_excel.py`, `tools/build_gdd.py`, `tools/gdd_src/05_ekonomi.md` (§5.4.1), `06_node.md` (§6.6), `12_ui.md`, `18_kararlar.md`; Godot: `formulas.gd`, `game_data.gd`, `run_state.gd`, `stat_system.gd`, `spending.gd`, `army.gd`, `profile.gd`, `run_manager.gd`, `event_bus.gd`, `hud.gd`, `realm.gd`, `right_panel.gd`, `node_tree_screen.gd`, `main.gd`, yeni `scenes/ui/shop_picker.gd`, `tests/run_tests.gd` (süit `depth`, bot tüccardan alır); belgeler: `CLAUDE.md`, `docs/TECHNICAL.md` (§4.5, yeni §4.19, §5, §7).
+
+**Doğrulama:** `crosscheck.py` 49 kontrolün hepsi geçti. Godot tam takım 1923 geçti, 0 hata (yeni `depth` süiti 21 kontrol). Sim (6 tohum): ilk Boss 12,5–16,8 dk, Act 1 2,7–3,2 sa, F200 4,2–4,6 sa, Endless (F999) 2,85 sa, en uzun run 17,1 dk, en uzun alımsız süre 41 sn, Node'suz run %0, normal Boss başına en çok 9–10 run. Oyuncu tipleri (planned, cheapest, random, priciest, attack_first, health_first) Crown'a ulaşıyor (4,0–8,9 sa). `playtest.py 4`: sekiz oyuncu tipinden altısı Crown'a 4,1–9,0 saatte ulaşıyor, alımsız 120 sn yok (kasıtlı kötü oynayan `no_build` hariç). Motor içi bot (cheapest, tüccar için sim gibi biriktirir): ilk Boss 14,4 dk, Act 1 4,43 sa (78 run), Crown 6,14 sa (114 run), en uzun run 20,1 dk, en uzun alımsız süre 36 sn, Node'suz 3 run. Bot ilk 2 saatte sim ile yakın gider, Act 1'in sonunda sim'den yavaş kalır (sim cheapest 3,3 sa); ikisi de hedef aralığında.
+
+**Açık:** tüccar ekranı ve mallar düz karodur (PixelLab görseli yok); Boss dışı "elit zayıf nokta" yapılmadı; süre hedefleri kullanıcı onayı bekliyor.
+
+---
+
+## 2026-12-09 (17) — Denge v4, adım 3+4: oyuncunun elleri ve otomasyon molası
+
+**Neden (kullanıcı):** "Incremental oyunda her an bir şey yapman gerekir." Altı önerinin 3. ve 4. maddesi: oyuncuya el ver, otomasyonu sınırla.
+
+**Ne değişti:**
+
+- **Yetenekler (GDD §3.10):** elle basılan Nova / Rally / Guard (Q / W / E, Ayarlar'dan değişir). F10 / F30 / F50 Boss'larıyla kalıcı açılır. `HeroSkills` (yeni), `RunManager.use_skill`, `skill_usable`, `taken_reduction`; Rally `CombatSim.cond_mult` içinde yalnızca Majimon vuruşlarını çarpar; Nova DPS metrede ayrı satır.
+- **Boss'un yüklü saldırısı:** 8. saniyeden sonra her 14 saniyede 4 sn yükler; zayıf noktaya elle tıklama keser (Boss 4 sn sersemler, +%50 hasar alır); kesilmezse Max HP'nin %35'i, her seferinde ×1.5 (`RunManager._charge_tick`, `_break_charge`).
+- **Sandık:** savaşılan katın son dalgasından sonra %30 olasılıkla düşer, 12 sn bekler; elle tıklama katın coin'inin %50'sini verir (`_drop_chest`, `_open_chest`).
+- **Otomasyon molası (GDD §5.4):** otomatik alım yalnızca geçilmiş katlarda (Blitz, Cruise) çalışır; New Ground'da durur, Auto şeridi "Resting" yazar (`Spending.auto_resting`). Auto-Upgrade / Auto-Recruit / Auto-Evolve / Auto-Fusion açıklamaları güncellendi.
+- **Arayüz:** HUD yetenek çubuğu (bekleme gölgesi, tuş etiketi, ipucu), yüklü saldırı uyarısı, sandık bildirimi, yeni ipuçları (`skill`, `charge`, `chest`, `auto_rest`); `world_view._draw_hands` zayıf noktayı, sandığı ve haleleri **şekille** çizer (PixelLab görselleri açık iş, TECHNICAL §11).
+- **Sim:** `with_hero_skills` (yetenek %70 verim, kesme %75) ve `chest_bonus` (toplama %80) ortalama etki olarak; `compute_power` değişmedi.
+- **Süre hedefleri (ara durum):** oyuncu güçlendiği için `act1_hours` alt sınırı 3.0 → 2.5, `f200_hours` 5.0 → 4.5 (kullanıcı onayı bekliyor; son ayar adım 5–6'dan sonra).
+- **Yapılmadı:** "elit zayıf noktası" (Boss'un zayıf noktası ve sandık yapıldı).
+- Geliştirici: `--dev-boss=F:t[:s]` (Boss'a atla, yetenekler açık, sahnede sandık).
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/build_gdd.py`, `tools/gdd_src/01_vizyon.md`, `03_savas.md`, `05_ekonomi.md`, `18_kararlar.md`; `game/scripts/systems/hero_skills.gd` (yeni), `spending.gd`, `damage_meter.gd`, `game_settings.gd`; `game/scripts/combat/combat_sim.gd`; `game/autoload/run_manager.gd`, `event_bus.gd`, `profile.gd`; `game/scenes/ui/hud.gd`, `right_panel.gd`, `dps_meter.gd`; `game/scenes/realm/world_view.gd`, `realm.gd`; `game/scenes/main.gd`; `game/tests/run_tests.gd`; `docs/TECHNICAL.md` (§4.5, §4.18, §7, §11), `CLAUDE.md`.
+
+**Doğrulama:** `crosscheck.py` 49/49. Sim (6 tohum): Act 1 2.7–3.1 sa, F200 4.7–5.5 sa, Endless F999 2.2 sa, ilk Boss 12.3 dk, en uzun run 15.3 dk, alımsız en uzun süre 61 sn, Node'suz run %0; altı alım alışkanlığı Crown'a ulaşıyor (4.0–8.9 sa). Godot: yeni `hands` süiti 18/18; motor bot'u (yetenek, kesme, sandık kullanarak) ilk Boss 14.3 dk, Act 1 3.30 sa, Crown 5.34 sa, en uzun run 15.6 dk, alımsız en uzun süre 45 sn. Ekran görüntüsüyle yüklü saldırı, zayıf nokta, sandık ve yetenek çubuğu gözle doğrulandı.
+
+---
+
+## 2026-12-09 (16) — Denge v4, adım 1+2: geçilmiş katlar izlenmiyor, Rebirth dengesi, Resolve
+
+**Neden (kullanıcı):** "F150'den sonra oyun kendi kendine oynuyor; Rebirth'ten sonra her şey anında ölüyor, ben izliyorum. Incremental oyunda her an bir şey yapman gerekir." Altı öneriden 1+2 ile başlandı.
+
+**Ne değişti:**
+- **Blitz artık savaş değil, kısa bir sahne.** F1 … B−Cruise katları `blitz_seconds` (1,5 sn + kat başına 0,04 sn, en çok 6 sn) içinde geçilir; katların MonCoin / NodeCoin'i, Boss Pass ödülleri ve kart hakları toplu gelir; Stamina azalmaz; sonunda 1,2 sn toparlanma, sonra ilk Cruise dalgası. Eski Blitz savaşı, Blitz koruması ve Swift Return'ün hız bonusu kalktı (Swift Return artık yalnızca Blitz'i 2 kat uzatır).
+- **Overrun her katta.** Ordunun toplam DPS'i katın toplam canını `overrun_s` (5 sn) içinde eritiyorsa kat 0,3 sn'de düşer: ödül tam, Stamina azalmaz, kat geçişi yok; kesilmemiş Boss yine savaşılır. Rebirth sonrası "her şey anında ölüyor" katları saniyeler içinde geçilir.
+- **Rebirth dengesi.** MonCoin çarpanı 10 → 8; düşman hasarı Rebirth başına ×1,5; Act 2 Boss canı bölge başına ×1,05 (F200'de ×1,63). Daha sert değerler (coin ×2–3, düşman canı ×2^R, hasar ×1,75^R) simülasyonda F190–F200'ü kilitledi; bu yüzden hafif tutuldu. Boss'ların can yakması adım 3'te (oyuncunun kesebildiği Boss saldırıları) tamamlanacak.
+- **Resolve.** Yeni Region Boss kesilmeden yenilgiyle biten her run 1 yük (+%3 hasar, Max HP, Max Stamina; en çok 30); yeni Region Boss'ta ve Rebirth'te sıfırlanır. Tohuma bağlı duvarlar kalktı (eski tohum 3: F200'de 17 run → 3 run).
+- **Süre hedefleri ara durumda.** İzleme süresi kalkınca oyun kısaldı: sim saati Act 1 ~3,6 sa (eski hedef 4,5–7,5), F200 ~5,9 sa (10–16), Endless ~1,9 sa (7–14). `content.TARGETS` alt sınırları geçici olarak indirildi; son süre ayarı adım 5–6'dan sonra. **Kullanıcı onayı bekliyor** (GDD §18.1).
+
+**Ölçüm (sim, 6 tohum + 8 oyuncu tipi; motor içi bot 1 tohum):** Rekor Boss'a yeniden tırmanış medyanı 0,1–0,6 dk (eski ~2–5 dk); Act 2'de 1 sn'den kısa dalgaların payı %2–3 (eski: çoğunluk); en uzun run 17 dk; en uzun alımsız süre 73 sn; Node'suz run %0. Eskiden bitiren 6 oyuncu tipinin hepsi bitiriyor (Crown 4,3–11,4 sa); `no_stamina` ve `no_build` eskisi gibi bitiremiyor ama artık R10 F198 / R6 F156'ya kadar ilerliyor. Motor içi bot: Act 1 3,95 sa, Crown 6,08 sa, 77 run, alımsız süre en çok 45 sn.
+
+**Dosyalar:** `tools/sim.py` (`blitz_seconds`, `overrun`, `boss_act2_mult`, `rebirth_enemy_dmg_mult`, `resolve_after_run`, `do_run`, `spend` döngü sınırı), `tools/content.py` (parametreler, metinler, `TARGETS`), `tools/export_json.py` (yeni vektörler), `tools/sim_report.py`, `tools/playtest.py` (`MAX_RUNS`), `tools/build_gdd.py`, `tools/build_excel.py`, `tools/crosscheck.py`, `tools/gdd_src/` (01, 02, 05, 07, 09, 15, 18); Godot: `game/autoload/run_manager.gd` (`_start_blitz`, `_blitz_tick`, `_blitz_floor`, `_blitz_finish`, `_try_overrun`, `_card_right`), `game/scripts/systems/formulas.gd`, `game/scripts/combat/combat_sim.gd` (`dmg_mult`, `floor_hp`), `game/scripts/systems/run_state.gd`, `game/autoload/profile.gd` (`resolve`), `game/autoload/stat_system.gd`, `game/autoload/event_bus.gd` (`blitz_started`, `blitz_finished`, `floor_overrun`; `blitz_ended` kalktı), `game/scenes/ui/hud.gd` (Overrun rozeti, Resolve rozeti, Blitz ödül bildirimi), `game/scenes/realm/world_view.gd`, `game/tests/run_tests.gd` (`_run_climb` yeniden, `_run_overrun`, `_run_resolve`); `docs/TECHNICAL.md` §4.4, §5, §7; `CLAUDE.md`.
+
+**Doğrulama:** `crosscheck.py` 49/49; Godot testleri 1848 geçti, 0 kaldı; motor içi bot (`--only=playtest --until=crown`) Crown'a ulaştı; Blitz sahnesi ekran görüntüsüyle denetlendi.
+
+---
+
+## 2026-12-09 (15) — Ana karakterin gözleri her karede baştan çiziliyor
+
+**Neden (kullanıcı):** ana karakterin sprite'ları bozuktu: bazı karelerde bir göz kahverengi, öteki yeşil kalıyordu. İstek: bütün sprite'lar sıfırdan denetlensin; gözün etrafı beyaz, içi yeşil, göz bebeği siyah olsun.
+
+**Kök neden:** önceki düzeltme (`fix_eyes`) göz piksellerini renk tahminiyle buluyordu (gri kümeler → yeşil tonları). PixelLab'in kareleri gözü her seferinde başka renklerle çiziyor (gri, kahverengi, mor, saydam delik), bu yüzden kural kimi karede bir gözü, kimi karede iris yerine gölgeyi yakalıyordu.
+
+**Ne değişti:**
+
+- **Yöntem:** göz artık her karede baştan çizilir. Her karenin göz kutusu elle yazıldı ve yakınlaştırılmış tablolarda tek tek denetlendi (`tools/art_hero_eyes.json` `zones`: 76 görsel, 150 göz); `art_hero.py detect` kutudan göz açıklığını ve iris yerini ölçer (`eyes`), `redraw` açıklığı beyaz, irisi yeşil, göz bebeğini siyah boyar. Kapalı göz çizilen 22 kareye ve gözü görünmeyen 3 yön görseline dokunulmaz.
+- **Hat:** `art_import.py` `outlined(…, eyes=)`; `hero_anims` her ham kareyi, `process` duran sprite'ı tablodan çizer. Ham kareler (`tools/art_raw/hero_character/`) düzeltme öncesi özgün hallerine döndürüldü (eski tahminli düzeltmenin izleri kalmasın).
+- **PixelLab hesabı:** Hero Character'ının gözü görünen 5 yön görseli, 11 animasyonu ve Hero Object'i yeniden kaydedildi (üretim hakkı harcamaz, hiçbir şey silinmedi). Kaynak hesaptaki kare değil, yereldeki özgün kare + baştan çizilmiş gözdür (`_hero_sources`).
+- **Hata düzeltmesi:** `art_import.py::_same` yalnızca rengi değişen görseli "aynı" sayıyordu (`getbbox()` RGBA'da yalnızca alfaya bakar); bu yüzden ilk kayıt denemesi hiçbir şey göndermedi. Renkler artık doğrudan karşılaştırılıyor. Önceki dış çizgi kayıtları etkilenmemiş: örnek karakterlerde (FajiMon, Timber Wolf, Bramblefang Alpha, Evolved WajiMon, LunaMon) iç piksel farkı 0.
+- **Yeni komutlar:** `art_hero.py detect | sheet | check`, `art_import.py hero-check`.
+
+**Dosyalar:** `tools/art_hero.py` (yeniden yazıldı), `tools/art_hero_eyes.json` (yeni), `tools/art_import.py`, `tools/art_raw/hero_character/` (özgün kareler), `tools/art_outline.json`, `game/art/hero/hero.png`, `game/art/hero/anim/*.png`, GDD §13 + §18, TECHNICAL §4.12 + §7, CLAUDE.md.
+
+**Doğrulama:** `art_hero.py check`: 101 kare, 150 göz, kurala uymayan piksel 0. Dış çizgi düzeltmesinden sonra bozulan göz pikseli 0; 12 oyun sayfasında kenar rengi 1, yarı saydam 0. `hero-check` (hesap yeniden indirildi): 100 görsel, 148 göz, uymayan 0; `outline-check hero`: 19 satır, uymayan 0. Oyun sayfalarından yakınlaştırılmış yüz tablosu gözle denetlendi.
+
+---
+
+## 2026-12-09 (14) — Ordunun tamamı sahnede, ışınlar kapalı, efekt sınırı, DPS metre
+
+**Neden (kullanıcı):** ana karakterin arkasında sahip olunan bütün Majimon'lar çıkmıyordu ve bazen anlık olarak yer değiştiriyorlardı; Majimon'lardan çıkan ışınlar anlamsızdı; ileri katlarda canavarların üstünde o kadar efekt oynuyordu ki canavarın tasarımı görünmüyordu; hangisinin çok vurduğunu gösteren, solda açılıp kapanan bir DPS metre istendi; Upgrade satırında "cap 20" yazarken 40 seviye alınabiliyordu.
+
+**Kök neden (ordu):** sahne form başına bir sprite çiziyordu (temel + Evolved ayrı), yalnızca ilk 12 form görünüyordu (sınıf sırasıyla; Fusion'lar en sonda kalıyordu) ve yuva = listedeki sıra olduğu için araya yeni bir form girince arkasındaki herkes bir yuva kayıyordu.
+
+**Ne değişti:**
+
+- **Ordu:** sınıf başına tek gövde (Evolved varsa o, temel birimler aynı etikette `★5 · x3`), her Fusion ayrı gövde; gövde geldiği yuvada kalır. 9 sınıf + Fusion'lar 12 yuvaya sığar; taşarsa güçlü gelen en zayıfın yerini alır (`world_view.gd::_sync_army`, `_draw_army`).
+- **Işınlar:** Majimon'dan hedefe uçan mermi / iz çizimi kaldırıldı (`_draw_bolt`, `_shots`, `SHOT_LIFE` silindi). Saldırıyı gövdenin klibi ve canavardaki vuruş efekti gösterir; vuruş efekti artık beklemeden oynar.
+- **Efekt sınırı:** canavar başına tek vuruş efekti + ardından `FX_REST` dinlenme, aynı anda en çok `FX_SKILL_MAX` (3) skill efekti ve aynı skill üst üste binmez, vuruş efekti yarı saydam (`FX_HIT_ALPHA`), toplam `FX_MAX` 56 → 28 (`_fx_busy`, `Visuals.draw_fx` alfa parametresi).
+- **DPS metre:** `DamageMeter` (run toplamı + son 10 sn'lik savaş hızı); `CombatSim.hit` ve `_dot_damage` her hasarı kaynağına yazar (öldürme fazlası hariç; DoT onu uygulayan forma); `dps_meter.gd` soldaki düğme + liste; durum `Profile.settings["dps_meter"]`; `UiIcon` `bars` simgesi; `--dev-dps`.
+- **Tavan etiketi:** tavan aşılınca satır `cap N` yerine `over cap` yazar (`ui.buy.detail_overcap`); tavan zaten yumuşaktı (Denge v3.1), yazı yanıltıyordu.
+- **Metinler:** `content.py` §11: `ui.dps.*`, `ui.buy.detail_overcap`.
+- **Belgeler:** GDD §1, §4.2, §12.2, §13.1–13.2, §18.1; TECHNICAL §4.10, §4.16, yeni §4.17, §7; CLAUDE.md özeti.
+
+**Dosyalar:** `game/scenes/realm/world_view.gd`, `game/scenes/realm/realm.gd`, `game/scenes/ui/dps_meter.gd` (yeni), `game/scripts/systems/damage_meter.gd` (yeni), `game/scripts/combat/combat_sim.gd`, `game/scripts/combat/army.gd`, `game/autoload/run_manager.gd`, `game/autoload/profile.gd`, `game/scripts/systems/visuals.gd`, `game/ui/ui_icon.gd`, `game/scenes/ui/right_panel.gd`, `game/scenes/main.gd`, `game/tests/run_tests.gd`, `tools/content.py`, `tools/gdd_src/01_vizyon.md`, `04_majimon.md`, `12_ui.md`, `13_sanat.md`, `18_kararlar.md`.
+
+**Doğrulama:** yeni test takımları `meter` (kaynak toplamları, pay, hız penceresi, öldürme fazlası, DoT paylaşımı, yeni run'da sıfırlanma, adlar) ve `field` (sınıf başına tek gövde, sabit yuva, boşalan yuva, ışın yok); `vfx` takımı güncellendi (canavar başına tek efekt, skill sınırı). Ekran görüntüsü: R5 test kaydında 9 sınıfın hepsi görünür, DPS listesi açık.
+
+**Açık konu (kullanıcıyla konuşulacak):** F150 sonrası oyunun kendi kendine oynaması, Rebirth sonrası denge ve Node ağacının sadeliği için öneriler raporda verildi; karar bekliyor.
+
+---
+
 ## 2026-12-09 (13) — Ana karakterin gözleri yeşil, düz ölüm animasyonları
 
 **Neden (kullanıcı):** ana karakterin bazı karelerinde gözün içi boş görünüyordu ve gözler yeşil olmalı. Canavarların ölüm animasyonunda üstlerine bir vuruş geliyordu; hangi skill'in öldürdüğü belli olmadığı için ölüm sprite'a bağlanmamalı, canavar yalnızca düz ölmeli.

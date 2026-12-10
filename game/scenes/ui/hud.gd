@@ -3,6 +3,8 @@ extends Control
 
 ## Select Card was pressed (the Realm opens the Card Pick layer).
 signal cards_requested
+## The Merchant button was pressed.
+signal shop_requested
 
 ## Seconds the Retreat button stays armed after its first click.
 const RETREAT_ARM_S := 3.0
@@ -11,6 +13,11 @@ var _region_swatch: Panel
 var _region: Label
 var _floor: Label
 var _zone: PanelContainer
+var _resolve: PanelContainer        # Resolve stacks of this run (hidden at 0; the tooltip explains it)
+var _shop_btn: Button               # Merchant: shown while an offer waits (GDD 5.4.1)
+var _skill_btn: Dictionary = {}     # hero skill id -> Button (GDD 3.10)
+var _skill_shade: Dictionary = {}   # hero skill id -> Panel that covers the button while it cools down
+var _skill_time: Dictionary = {}    # hero skill id -> Label with the seconds left
 var _wave: Label
 var _rage: PanelContainer
 var _segments: Control
@@ -44,7 +51,8 @@ var _auto_card: PanelContainer
 var _auto_label: Label
 var _auto_tile: Panel
 var _auto_t := 0.0
-var _hint: HintBubble                # card_ready, next to Select Card
+var _start: Button                   # Start Wave: shown during the Revive stop (GDD 2.4)
+var _start_note: Label
 var _tip: HintBubble                 # field hints: click, boss pass, blitz, MutateCoin (GDD 12.4)
 var _panel_tip: HintBubble           # hints that point at the right panel: buy, upgrades, evolve
 
@@ -59,6 +67,9 @@ func _ready() -> void:
 	_build_notice()
 	_build_hp_card()
 	_build_select_card()
+	_build_skills()
+	_build_shop_button()
+	_build_start_wave()
 	# hints sit in the empty strip above the bottom card, never over the enemy lane (GDD 12.4)
 	_tip = HintBubble.make(Vector2(16, 512), 340)
 	add_child(_tip)
@@ -69,7 +80,11 @@ func _ready() -> void:
 			_tip.show_once("mutatecoin"))
 	EventBus.boss_passed.connect(_on_boss_passed)
 	EventBus.rebirth_right_earned.connect(func(rights: int) -> void: _notify(tr("ui.rebirth.right_earned").format({"count": rights})))
-	EventBus.blitz_ended.connect(_on_blitz_ended)
+	EventBus.blitz_finished.connect(_on_blitz_finished)
+	EventBus.boss_charge.connect(_on_boss_charge)
+	EventBus.auto_strike_toggled.connect(_on_auto_strike)
+	EventBus.ware_bought.connect(func(wid: String) -> void: _notify(tr("ui.shop.bought").format({"ware": tr("ware.%s.name" % wid)})))
+	EventBus.chest_opened.connect(_on_chest_opened)
 	EventBus.class_evolved.connect(_on_class_evolved)
 	EventBus.boss_ability.connect(func(id: String) -> void: _notify(tr("boss_ability.%s.name" % id), true))
 	EventBus.boss_phase.connect(func() -> void: _notify(tr("ui.hud.boss_phase"), true))
@@ -115,6 +130,130 @@ func _build_floor_card() -> void:
 	_zone = UiTheme.pill("", UiTheme.BLITZ, 14, true)
 	_zone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_zone)
+	_resolve = UiTheme.pill("", UiTheme.GOLD, 13)
+	_resolve.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_resolve.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Resolve does
+	_resolve.visible = false
+	row.add_child(_resolve)
+
+
+## Merchant button under Select Card: visible while an offer waits; opens the Merchant layer.
+func _build_shop_button() -> void:
+	_shop_btn = Button.new()
+	_shop_btn.position = Vector2(Visuals.FIELD_SIZE.x - 16 - 136, 184)
+	_shop_btn.size = Vector2(136, 40)
+	_shop_btn.text = tr("ui.shop.button")
+	_shop_btn.icon = Visuals.icon("merchant")
+	for st: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+		_shop_btn.add_theme_color_override(st, Color.WHITE)
+	_shop_btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_shop_btn.focus_mode = Control.FOCUS_NONE
+	_shop_btn.tooltip_text = tr("ui.shop.subtitle")
+	var sb := UiTheme.box(UiTheme.TILE_ACTIVE, 14, UiTheme.GOLD, 2)   # the Select Card look: dark tile, gold rim
+	sb.content_margin_left = 8
+	sb.content_margin_right = 10
+	_shop_btn.add_theme_stylebox_override("normal", sb)
+	var hv := sb.duplicate() as StyleBoxFlat
+	hv.bg_color = UiTheme.TILE_ACTIVE.lightened(0.12)
+	_shop_btn.add_theme_stylebox_override("hover", hv)
+	_shop_btn.add_theme_stylebox_override("pressed", hv)
+	_shop_btn.add_theme_color_override("font_color", UiTheme.GOLD)
+	_shop_btn.add_theme_color_override("font_hover_color", UiTheme.GOLD.lightened(0.2))
+	_shop_btn.add_theme_color_override("font_pressed_color", UiTheme.GOLD)
+	_shop_btn.pressed.connect(func() -> void: shop_requested.emit())
+	_shop_btn.visible = false
+	add_child(_shop_btn)
+
+
+## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it.
+func _build_start_wave() -> void:
+	_start = Button.new()
+	_start.text = tr("ui.hud.start_wave")
+	_start.size = Vector2(240, 64)
+	_start.position = Vector2((Visuals.FIELD_SIZE.x - _start.size.x) * 0.5, 404)   # above the hint bubbles
+	_start.pivot_offset = _start.size * 0.5
+	_start.focus_mode = Control.FOCUS_NONE
+	_start.add_theme_font_size_override("font_size", 26)
+	UiTheme.make_gold(_start)
+	_start.pressed.connect(RunManager.start_wave)
+	_start.visible = false
+	add_child(_start)
+	_start_note = UiTheme.label(tr("ui.climb.prep"), 16, UiTheme.TEXT, "body_heavy")
+	_start_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_start_note.size = Vector2(Visuals.FIELD_SIZE.x, 24)
+	_start_note.position = Vector2(0, 372)
+	_start_note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_start_note.add_theme_constant_override("outline_size", 6)
+	_start_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_start_note.visible = false
+	add_child(_start_note)
+
+
+## Hero skill bar (GDD 3.10): one button per unlocked skill at the right end of the strip above the bottom card;
+## the shade shrinks as the cooldown runs out. Skills are used by hand: a click here or the skill's key.
+func _build_skills() -> void:
+	for i in HeroSkills.IDS.size():
+		var id := HeroSkills.IDS[i]
+		var look: Array = HeroSkills.LOOK[id]
+		var b := Button.new()
+		b.position = Vector2(Visuals.FIELD_SIZE.x - 16 - (HeroSkills.IDS.size() - i) * 60 + 8, 456)
+		b.size = Vector2(52, 52)
+		b.focus_mode = Control.FOCUS_NONE
+		b.clip_contents = true
+		UiTheme.make_icon_button(b, Color("#24335A"), Color(look[1], 0.75))
+		var ic := UiIcon.make(str(look[0]), look[1], 32)
+		ic.texture = Visuals.icon("skill_" + id)
+		ic.position = Vector2(10, 3)
+		b.add_child(ic)
+		var key := UiTheme.label("", 10, UiTheme.TEXT_DIM)
+		key.name = "Key"
+		key.position = Vector2(0, 35)
+		key.size = Vector2(52, 14)
+		key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(key)
+		var shade := Panel.new()   # rounded like the button, so the cooldown cover keeps its corners
+		shade.add_theme_stylebox_override("panel", UiTheme.box(Color(0.03, 0.05, 0.12, 0.72), 13, Color(0, 0, 0, 0), 0))
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(shade)
+		var secs := UiTheme.label("", 17, UiTheme.TEXT, "title")
+		secs.position = Vector2(0, 12)
+		secs.size = Vector2(52, 24)
+		secs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		secs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(secs)
+		b.pressed.connect(func() -> void: RunManager.use_skill(id))
+		add_child(b)
+		_skill_btn[id] = b
+		_skill_shade[id] = shade
+		_skill_time[id] = secs
+
+
+## Skill buttons: hidden until unlocked; cooldown shade and seconds; a bright border while the timed effect lasts.
+func _update_skills() -> void:
+	var P := GameData.P
+	for id: String in _skill_btn:
+		var b: Button = _skill_btn[id]
+		b.visible = HeroSkills.unlocked(id)
+		if not b.visible:
+			continue
+		var cd := float(RunManager.skills.cd[id])
+		var total := HeroSkills.cooldown(id)
+		var shade: Panel = _skill_shade[id]
+		shade.visible = cd > 0.0
+		shade.position = Vector2(0, 52.0 * (1.0 - cd / total))
+		shade.size = Vector2(52, 52.0 * cd / total)
+		(_skill_time[id] as Label).text = str(ceili(cd)) if cd > 0.0 else ""
+		(b.get_node("Key") as Label).text = GameSettings.key_text("skill_" + id)
+		b.modulate = Color.WHITE if cd <= 0.0 and RunManager.skill_usable(id) else Color(1, 1, 1, 0.62)
+		if float(RunManager.skills.left.get(id, 0.0)) > 0.0:
+			b.modulate = Color(1.25, 1.25, 1.1)
+		var desc := tr("ui.skill.%s.desc" % id).format({
+			"seconds": NumberFormat.fmt(float(P.get("skill_%s_s" % id, P["skill_nova_seconds"]))),
+			"pct": NumberFormat.fmt(100.0 * float(P["skill_rally_bonus" if id == "rally" else "skill_guard_dr"])),
+			"heal": NumberFormat.fmt(100.0 * float(P["skill_guard_heal"]))})
+		b.tooltip_text = tr("ui.skill.tip").format({"name": tr("ui.skill.%s.name" % id), "key": GameSettings.key_text("skill_" + id),
+			"cd": NumberFormat.fmt(total), "desc": desc})
 
 
 ## Wave label, rage badge and progress segments.
@@ -255,9 +394,7 @@ func _build_select_card() -> void:
 	hv.bg_color = UiTheme.TILE_ACTIVE.lightened(0.12)
 	_select.add_theme_stylebox_override("hover", hv)
 	_select.add_theme_stylebox_override("pressed", hv)
-	_select.pressed.connect(func() -> void:
-		_hint.dismiss()
-		cards_requested.emit())
+	_select.pressed.connect(func() -> void: cards_requested.emit())
 	add_child(_select)
 	var ic := UiIcon.make("card", UiTheme.GOLD, 30)
 	ic.position = Vector2(37, 16)
@@ -295,15 +432,11 @@ func _build_select_card() -> void:
 	h.add_child(_auto_label)
 	_auto_card.visible = false
 	UiTheme.click_to_close(_auto_card, func() -> void: _auto_t = 0.0)
-	_hint = HintBubble.make(Vector2(_select.position.x - 236, 110), 220)
-	add_child(_hint)
 
 
-## A right arrived: the badge bounces once; the first right of the profile shows the hint (GDD 9.1).
+## A right arrived: the badge bounces once (the first right of the profile is explained by the card guide; GDD 9.1).
 func _on_card_earned(_pending: int) -> void:
 	_bounce = 0.35
-	if not RunManager.auto_pick_on():
-		_hint.show_once("card_ready")
 
 
 ## Auto-Pick notice for 2 s in the Select Card corner, tinted with the card's rarity.
@@ -384,10 +517,14 @@ func _process(delta: float) -> void:
 	_region_swatch.add_theme_stylebox_override("panel", UiTheme.box(Visuals.region_color(run.floor_num), 10))
 	_floor.text = tr("ui.hud.floor").format({"floor": run.floor_num})
 	_update_zone()
-	if st == RunManager.State.BLITZ:
-		_wave.text = tr("ui.climb.blitz_progress").format({"floor": run.floor_num, "to": _blitz_to()})
-	else:
-		_wave.text = tr("ui.hud.wave").format({"wave": RunManager.wave + 1, "waves": RunManager.waves_this_floor})
+	_update_skills()
+	_shop_btn.visible = not run.shop.is_empty() and st != RunManager.State.END
+	var prep := st == RunManager.State.PREP and RunManager.intro_left <= 0.0
+	_start.visible = prep
+	_start_note.visible = prep
+	if prep:   # a slow breath so the eye finds it
+		_start.scale = Vector2.ONE * (1.0 + 0.03 * sin(Time.get_ticks_msec() / 1000.0 * 4.0))
+	_wave.text = tr("ui.hud.wave").format({"wave": RunManager.wave + 1, "waves": RunManager.waves_this_floor})
 	_rage.visible = RunManager.rage_mult() > 1.0 and (st == RunManager.State.WAVE or st == RunManager.State.BOSS)
 	(_rage.get_node("Text") as Label).text = tr("ui.hud.boss_rage") if st == RunManager.State.BOSS else tr("ui.hud.wave_rage")
 	_segments.queue_redraw()
@@ -423,12 +560,10 @@ func _process(delta: float) -> void:
 	_select.scale = Vector2(s, s)
 	_auto_t -= delta
 	_auto_card.visible = _auto_t > 0.0
-	if not _select.visible:
-		_hint.dismiss()
 	_ftue(run, st)
 
 
-## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz and Boss fights), the bar,
+## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz, Overrun and Boss fights), the bar,
 ## and one warning when it drops under 25%.
 func _update_stamina(run: RunState) -> void:
 	_st_text.text = tr("ui.hud.stamina").format({"stamina": NumberFormat.fmt(ceilf(run.stamina)),
@@ -448,11 +583,31 @@ func _update_stamina(run: RunState) -> void:
 		_notify(tr("ui.hud.stamina_low"), true)
 
 
+## Screen rectangle of the HUD control a guide points at (empty while it is hidden).
+func guide_rect(id: String) -> Rect2:
+	var c: Control = null
+	match id:
+		"card_ready":
+			c = _select
+		"shop":
+			c = _shop_btn
+		"skill":
+			c = _skill_btn.get(Guide.ready_skill())
+		"start_wave":
+			c = _start
+	return c.get_global_rect() if c != null and c.is_visible_in_tree() else Rect2()
+
+
+## The Auto-Strike switch changed (right click, Auto strip): a short notice says which way.
+func _on_auto_strike(on: bool) -> void:
+	_notify(tr("ui.hud.auto_strike_on" if on else "ui.hud.auto_strike_off"))
+
+
 ## FTUE hints that wait for a moment in play (GDD 12.4); each shows once per profile, one at a time.
 func _ftue(run: RunState, st: int) -> void:
 	if st == RunManager.State.END or _tip.showing() or _panel_tip.showing():
 		return
-	if not Profile.hints_seen.has("click"):
+	if not Profile.hints_seen.has("click") and st != RunManager.State.PREP:   # no monsters at the Revive stop
 		_tip.show_once("click")
 		return
 	if not Profile.hints_seen.has("stamina") and run.time > 9.0:
@@ -462,63 +617,52 @@ func _ftue(run: RunState, st: int) -> void:
 			and RunManager.zone == RunManager.Zone.NEW_GROUND:
 		_tip.show_once("stamina_region")
 		return
-	if RunManager.zone == RunManager.Zone.BLITZ and st == RunManager.State.BLITZ:
+	if st == RunManager.State.PREP and RunManager.blitz_to > 0 and RunManager.intro_left <= 0.0:
 		_tip.show_once("blitz")
 		return
-	for c: String in run.base:
-		if Spending.evolve_ready(run, c):
-			_panel_tip.show_once("evolve")
-			return
-	if FusionTable.unlocked() and not Profile.hints_seen.has("fusion") and FusionTable.auto_choice(run) != "":
-		_panel_tip.show_once("fusion")   # NovajiMon and two Evolved elements are ready (GDD 12.4)
+	if st == RunManager.State.OVERRUN and not Profile.hints_seen.has("overrun"):
+		_tip.show_once("overrun")
 		return
-	if not Profile.hints_seen.has("buy_majimon"):
-		if Profile.class_unlocked("naji") and Formulas.can_afford(run.moncoin, Spending.unit_price(run, "naji")):
-			_panel_tip.show_once("buy_majimon")
+	if run.resolve > 0 and not Profile.hints_seen.has("resolve") and run.time > 4.0:
+		_tip.show_once("resolve")
 		return
-	if run.army_size() > 0 and Formulas.can_afford(run.moncoin, Spending.price(run, "mouse_attack", 1)):
-		_panel_tip.show_once("upgrades")
 
 
-## Last Blitz floor of this run.
-func _blitz_to() -> int:
-	return Formulas.blitz_last_floor(RunManager.run.record_boss, int(StatSystem.add("blitz_level")),
-		Profile.has_rb("rb_swift_return"))
-
-
-## Zone badge: BLITZ / CRUISE / New Ground, only once a Record Boss exists.
+## Zone badge: CRUISE / New Ground once a Record Boss exists, OVERRUN on a floor the army melts at once; beside
+## it the Resolve badge while the run has stacks.
 func _update_zone() -> void:
-	var show := RunManager.run.record_boss > 0
+	var run := RunManager.run
+	_resolve.visible = run.resolve > 0
+	if run.resolve > 0:
+		(_resolve.get_node("Text") as Label).text = tr("ui.climb.resolve").format({"count": run.resolve})
+		_resolve.tooltip_text = tr("ui.climb.resolve_tip").format({"count": run.resolve,
+			"pct": NumberFormat.fmt(100.0 * float(GameData.P["resolve_per_stack"]) * run.resolve)})
+	var over := RunManager.state == RunManager.State.OVERRUN
+	var show := run.record_boss > 0 or over
 	_zone.visible = show
 	if not show:
 		return
 	var key := "ui.climb.frontier"
 	var col := UiTheme.READY
 	match RunManager.zone:
-		RunManager.Zone.BLITZ:
-			key = "ui.climb.blitz"
-			col = UiTheme.BLITZ
 		RunManager.Zone.CRUISE:
 			key = "ui.climb.cruise"
 			col = UiTheme.PROGRESS
+	if over:
+		key = "ui.climb.overrun"
+		col = UiTheme.BLITZ
 	(_zone.get_node("Text") as Label).text = tr(key)
 	(_zone.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = col
 
 
-## Wave (or Blitz floor) progress segments.
+## Wave progress segments (empty during the Revive stop).
 func _draw_segments() -> void:
 	var run := RunManager.run
 	if run == null:
 		return
-	var n := 10
-	var filled := 0
+	var n := maxi(1, RunManager.waves_this_floor)
+	var filled := 0 if RunManager.state == RunManager.State.PREP else RunManager.wave + 1
 	var col := UiTheme.PROGRESS
-	if RunManager.state == RunManager.State.BLITZ:
-		filled = int(round(float(run.floor_num) / float(maxi(1, _blitz_to())) * n))
-		col = UiTheme.BLITZ
-	else:
-		n = maxi(1, RunManager.waves_this_floor)
-		filled = RunManager.wave + 1
 	var gap := 5.0
 	var w := (_segments.size.x - gap * (n - 1)) / n
 	for i in n:
@@ -542,9 +686,26 @@ func _on_boss_passed(f: int) -> void:
 	_tip.show_once("boss_pass")
 
 
-## Blitz guard notice.
-func _on_blitz_ended(_f: int) -> void:
-	_notify(tr("ui.climb.blitz_ended"))
+## Boss charged attack: a warning while it charges (and the hint the first time), then what became of it.
+func _on_boss_charge(what: StringName, _pos: Vector2, _value: float) -> void:
+	match what:
+		&"start":
+			_notify(tr("ui.hud.boss_charge"), true)
+		&"broken":
+			_notify(tr("ui.hud.boss_broken"))
+		&"hit":
+			_notify(tr("ui.hud.boss_charge_hit"), true)
+
+
+## A chest was opened: what it paid.
+func _on_chest_opened(_pos: Vector2, moncoin: float, nodecoin: float) -> void:
+	_notify(tr("ui.hud.chest").format({"moncoin": NumberFormat.fmt(moncoin), "nodecoin": NumberFormat.fmt(nodecoin)}))
+
+
+## Revive skipped the Blitz floors below the start floor: what they paid in total.
+func _on_blitz_finished(_from: int, to: int, moncoin: float, nodecoin: float) -> void:
+	_notify(tr("ui.climb.blitz_reward").format({"to": to, "moncoin": NumberFormat.fmt(moncoin),
+		"nodecoin": NumberFormat.fmt(nodecoin)}))
 
 
 ## Evolve notice with the class's total stars.

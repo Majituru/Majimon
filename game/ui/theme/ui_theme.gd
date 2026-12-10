@@ -208,14 +208,14 @@ static func _build() -> Theme:
 
 
 ## The square gear button that opens the game menu (Settings, Main Menu); the tooltip names the key.
-static func gear_button(side: float) -> Button:
+static func menu_button(side: float) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(side, side)
 	b.size = Vector2(side, side)
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = TranslationServer.translate("ui.menu.tip").format({"key": OS.get_keycode_string(KEY_ESCAPE)})
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var ic := UiIcon.make("gear", TEXT, side * 0.48)
+	var ic := UiIcon.make("menu", TEXT, side * 0.48)
 	ic.position = Vector2(side, side) * 0.26
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(ic)
