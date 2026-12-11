@@ -48,7 +48,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
   - **Stamina:** her run'ın bir Stamina bütçesi var; derin katlar Stamina Node'ları ve doğru build ister (§2.6).
   - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre {{X:idle_max_s}} sn, en uzun run {{X:run_max_min}} dk.
   - **Tam sayılar:** vuruşlar, can ve düşümler tam sayıdır (§3.9).
-  - **Momentum Climb:** her run F1'den başlar; kesilmiş Boss'lar tekrar çıkmaz, geçilmiş katlar Blitz ile hızla geçilir.
+  - **Momentum Climb:** her run seçilen başlangıç katından (bitirilmiş bir bölgenin ilk katı) başlar; kesilmiş Boss'lar tekrar çıkmaz, ordunun erittiği katlar anında düşer.
 - Floor Skip I/II Node'ları kaldırıldı. Ara sürümdeki checkpoint seçici, Stipend, Hazırlık ekranı ve telafi kartları da kaldırıldı; yerlerine **Momentum Climb** (Rekor Boss, Boss Pass, Blitz, Trail Memory) geldi (§2.4).
 - **Kartlar Boss'tan bağımsız:** her 10 katta bir kart hakkı birikir; seçim ekranı kendiliğinden açılmaz, oyuncu HUD'daki Select Card butonuyla istediğinde seçer (§9.1).
 - **Arayüz modern:** karakterler ve dünya pixel art; arayüz yuvarlak köşeli, yumuşak gradyanlı, Fredoka + Nunito yazı tipli (§12.2.1, §13.1).

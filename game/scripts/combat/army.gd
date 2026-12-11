@@ -247,6 +247,7 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 func tick(dt: float, cs: CombatSim, hero_max_hp: float) -> float:
 	var act := cs.active()
 	if act.is_empty():
+		carry = 0.0
 		for f in forms:
 			f["atk_t"] = minf(float(f["atk_t"]) + dt, 1.0 / float(f["rate"]))
 			f["skill_t"] = minf(float(f["skill_t"]) + dt, float(f["skill_cd"]))
@@ -344,12 +345,7 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		n = pool.size()
 	var targets: Array[Dictionary] = [primary]
 	if n > 1:
-		var rest := pool.slice(1)
-		var p0 := CombatSim.pos_of(primary)
-		rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-			return CombatSim.pos_of(a).distance_squared_to(p0) < CombatSim.pos_of(b).distance_squared_to(p0))
-		for e: Dictionary in rest.slice(0, n - 1):
-			targets.append(e)
+		targets.append_array(_nearest(pool, primary, n - 1))
 	var bolts := int(P["volley_bolts"]) if bool(f["volley"]) and not skill else 1
 	var shares := volley_shares(pool, bolts, not skill and bolts > 1 and not Profile.focus_on(str(f["cid"])))
 	var ch := float(f["crit"])
@@ -361,12 +357,17 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		crit = true
 	var base := float(f["per_hit"]) * (float(f["cdmg"]) if crit else 1.0) * (float(f["skill_mult"]) if skill else 1.0) * power
 	var dps := form_dps(f)
+	var extra := carry   # Overkill spill left over from an earlier kill
+	carry = 0.0
 	for s: Array in shares:
 		var e: Dictionary = s[0]
 		var w := float(s[1])
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
-		var d := cs.hit(e, base * w * boss, true, true, crit, str(f["key"]))
+		var raw := base * w * boss + extra
+		var d := cs.hit(e, raw, true, true, crit, str(f["key"]))
+		extra = 0.0
 		EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
+		_spill(e, raw, d, pool, cs, crit, str(f["key"]))
 		if not skill:
 			_on_hit(f, e, cs, dps * w * boss, true, w)
 		EventBus.majimon_attacked.emit(cid, bool(f["evo"]), CombatSim.pos_of(e), skill, roundi(w * bolts))
@@ -377,6 +378,7 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		var w := (1.0 if skill else float(f["sec"])) * (1.0 + ramp * i)
 		var boss := StatSystem.mult("boss_dmg_pct") if bool(e["boss"]) else 1.0
 		var d := cs.hit(e, base * w * boss, false, true, crit, str(f["key"]))
+		_spill(e, base * w * boss, d, pool, cs, crit, str(f["key"]))
 		EventBus.majimon_hit.emit(cid, bool(f["evo"]), e, skill, false)
 		if skill:
 			EventBus.damage_dealt.emit(CombatSim.pos_of(e), d, crit)
@@ -387,6 +389,62 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 	elif crit and cid == "naji" and float(fx.get("naji_shock", 0.0)) > 0.0:
 		_kinetic_burst(primary, cs, base * float(fx["naji_shock"]), str(f["key"]))
 	return base
+
+
+## The k enemies of the pool nearest to the primary (extra targets), nearest first; each position is computed once.
+static func _nearest(pool: Array[Dictionary], primary: Dictionary, k: int) -> Array[Dictionary]:
+	var p0 := CombatSim.pos_of(primary)
+	var best_d: Array[float] = []
+	var best_e: Array[Dictionary] = []
+	for e in pool:
+		if is_same(e, primary):
+			continue
+		var d2 := CombatSim.pos_of(e).distance_squared_to(p0)
+		if best_d.size() == k and d2 >= best_d[k - 1]:
+			continue
+		var j := best_d.size()
+		while j > 0 and best_d[j - 1] > d2:
+			j -= 1
+		best_d.insert(j, d2)
+		best_e.insert(j, e)
+		if best_d.size() > k:
+			best_d.pop_back()
+			best_e.pop_back()
+	return best_e
+
+
+## Overkill spill (GDD 3.5): the part of a killing hit the target did not need goes on to the next living enemy of the
+## same pool (nearest first, front-row rule kept), up to SPILL_MAX times; with nobody left in the pool it is carried to
+## the army's next hit. Whole hits so waste no more than sim.fight's damage flow. No status effects ride on it.
+func _spill(e: Dictionary, raw: float, dealt: float, pool: Array[Dictionary], cs: CombatSim, crit: bool, src: String) -> void:
+	var left := raw
+	var d := dealt
+	var dead := e
+	for k in SPILL_MAX:
+		if float(dead["hp"]) >= 0.0 or d <= 0.0:
+			return
+		left *= minf(1.0, -float(dead["hp"]) / d)
+		var nxt: Dictionary = {}
+		for o in pool:
+			if float(o["hp"]) > 0.0:
+				nxt = o
+				break
+		if nxt.is_empty():   # nobody left to take it now: it rides on the army's next hit, as in the damage flow
+			carry += left
+			return
+		if left < 1.0:
+			return
+		var boss := StatSystem.mult("boss_dmg_pct") if bool(nxt["boss"]) else 1.0
+		d = cs.hit(nxt, left * boss, true, true, crit, src)
+		EventBus.damage_dealt.emit(CombatSim.pos_of(nxt), d, crit)
+		dead = nxt
+
+
+## Times one killing hit may carry its leftover damage on (Overkill spill).
+const SPILL_MAX := 3
+## Leftover damage of a kill that found no next target in its pool; added to the army's next hit, dropped when the
+## field is empty (between floors).
+var carry := 0.0
 
 
 ## Kinetic Burst: a Naji crit sends a ripple around its target (damage share of the hit, small knockback).

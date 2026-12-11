@@ -5,9 +5,9 @@ extends RefCounted
 
 ## Guide ids in the order they are checked.
 const STEPS: Array[String] = ["charge", "chest", "upgrades", "buy_majimon", "evolve", "card_ready", "start_wave", "shop",
-	"skill", "fusion", "auto_strike", "auto_rest"]
+	"skill", "fusion", "auto_strike"]
 ## Guides that only explain (closed with "Got it"); the others wait for the player's action.
-const INFO: Array[String] = ["fusion", "auto_strike", "auto_rest"]
+const INFO: Array[String] = ["fusion", "auto_strike"]
 ## Seconds between two guides, so they never chain without a breath.
 const GAP_S := 2.5
 
@@ -36,9 +36,9 @@ static func active() -> bool:
 static func due(run: RunState, st: int) -> String:
 	if run == null or not active():
 		return ""
-	var fighting: bool = st == RunManager.State.WAVE or st == RunManager.State.BOSS
+	var fighting: bool = st == RunManager.State.FIGHT or st == RunManager.State.BOSS
 	var prep: bool = st == RunManager.State.PREP
-	if not (fighting or prep or st == RunManager.State.WAVE_GAP) or RunManager.intro_left > 0.0:
+	if not (fighting or prep or st == RunManager.State.FLOOR_TRANSITION) or RunManager.intro_left > 0.0:
 		return ""
 	for id in STEPS:
 		if not seen(id) and _ready_now(id, run, fighting):
@@ -73,8 +73,6 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 			return fighting and StatSystem.flag("auto_strike") and run.time > 1.5
 		"start_wave":
 			return RM.state == RunManager.State.PREP
-		"auto_rest":
-			return fighting and Spending.auto_resting() and (StatSystem.flag("auto_upgrade") or Profile.has_rb("rb_auto_recruit"))
 	return false
 
 

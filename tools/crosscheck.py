@@ -129,7 +129,9 @@ for r in range(8, ws.max_row + 1):
     if not isinstance(F, int):
         continue
     for col, key in ((6, ("hp", (F, 0))), (7, ("dmg", (F, 0))), (10, ("moncoin", (F,))), (11, ("nodecoin", (F, False))),
-                     (17, ("blitz_last_floor", (F, 0, False)))):
+                     (17, ("top_start_floor", (F,)))):
+        if col == 17 and F % C.PARAMS["boss_every"]:
+            continue   # en yuksek baslangic kati sutunu yalnizca Boss katlarinda doludur (Rekor Boss bu kat)
         if key in vec:
             n_f += 1
             if not close(ws.cell(row=r, column=col).value, vec[key]):

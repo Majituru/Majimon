@@ -5,6 +5,116 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-10 (26) — Kalabalık akış: canavarlar saate bağlı gruplar hâlinde gelir
+
+**Neden (kullanıcı, 10 Aralık 2026 (7)):** "Hala testlerde canavar ölüm süresi 0.5 sn falan diyor … oyuncu yaratığı görmeden ölmüş falan oluyor … yaratıklar herzaman tek tek geliyor. Biri ölünce diğeri spawn oluyor … Özellikle Region'ların ilk floorlarında düz yaratıklar biraz uzun yaşamalı bir çoğu gelip karaktere vurabilmeli … hızlı yaratıklar slow yemediği sürece gelip ana karaktere vuracak cana falan sahip olmalı." Kök neden: akış ordunun öldürme hızına bağlıydı (sahne boşalınca sıradaki tek yuva hemen doğuyordu, 1. bölgede kapasite 1). Zayıf ordu canavarları yığılmıyor, yalnızca yavaş geliyordu. Kat 60–100 canavarın tek tek gelip 0,2–0,5 sn'de ölmesiyle geçiyordu ve canavarların %1–4'ü ana karaktere ulaşıyordu.
+
+**Ne değişti:**
+- **Gruplar (GDD §2.3):** kat `floor_groups` (3) grupta gelir; grup boyu `group_size(F, yuva)` = ⌈yuva / 3⌉, ilk katlarda en çok `group_first` + F − 1 (F1'de 2). Grup k, `k × group_every_s` (7 sn) anında gelir ve ordunun hızını beklemez; üyeler `group_spread_s` (0,6 sn) içinde girer; Sürü yuvaları grubun arkasından gelir (`swarm_delay_s` 0,4 sn). `spawn_every_s` kalktı; yerine `slot_spawn_s(i, F, yuva)` var.
+- **Hızlı doğma kuralı:** sahne boşalınca bekleyen akışın hepsi aynı kadar öne çekilir. Sıradaki grup hemen ve bütün hâlinde gelir (`sim.fight`, `CombatSim.advance`).
+- **Harita:**
+  - Kapasite `map_cap` 1 + 1/bölge (en çok 14) → 8 + 2/bölge (en çok 24).
+  - Şerit sayısı kapasiteden ayrıldı: `CombatSim.lanes_for(F)` = max(`map_lanes_min` 3, bölge), en çok 11. `world_view.gd::map_zoom` buna bakar; kamera takvimi aynı kaldı.
+  - Canavar hızı × `map_speed_mult(F)` (doğuş mesafesi / 300): canavar her haritayı aynı sürede geçer.
+- **Roller ve hasar:**
+  - Sürü canı 0,3 → 0,6.
+  - Arka Sıra hasar çarpanı 0,5 → 0,3. Gruplar hâlinde gelen Arka Sıra, hasarın %56–84'ünü 200 px'ten veriyordu.
+  - `dmg_base` 2,0 → 1,2. Daha çok canavar ulaşıyor; denemede 1,5 ve 2,0 run'ları 2,3–2,5 dk'ya kısaltıyor, ilk run'ı 17 sn'ye indiriyordu.
+  - `endless_dmg_growth` 1,23 → 1,20. Ulaşan tek canavarın vuruşu Max HP'nin %50–970'i oluyordu. Endless run'ları ilk gerçek katta 10 sn'de bitiyordu (Crown → F999 0,8 sa, hedef 1,5–14). Şimdi 2,6 sa.
+  - `nodecoin_base` 1,0 → 1,25 ve `resolve_per_stack` 0,03 → 0,05. Yetenek patlaması (aşağıda) run başına Node ilerlemesini yavaşlattı: en kötü normal Boss 13–16 run istiyordu (hedef ≤ 12). Şimdi 10–11.
+- **Sim'de Majimon yetenekleri patlama (`sim.fight`, GDD §16.7):** yetenekler ordu hasarının ~%60'ı. Sim onları sürekli DPS sayıyordu. Oyunda ise her 8–12 sn'de bir patlama olarak geliyorlar; aradaki sürede kalabalık ana karaktere ulaşıyor. Godot sim'den 2 kat hasar alıyordu (test 7: F30 +%122, F100 +%79). Artık sim yetenekleri Godot'taki sayaçla atıyor:
+  - `compute_power` `skills` listesi verir; toplam güç ve `Army.expected` eşliği değişmez.
+  - Sayaç `RunState.skill_t` run boyunca kalır; kat geçişi ve Overrun süresi onları doldurur (`skill_idle`).
+  - Öldürmeyi aşan pay sıradakine geçer (`SPILL_MAX`).
+  - Rally ve sersemleme çarpanı yeteneklere de uygulanır.
+- **Godot:**
+  - Şerit sırası (`RANK_GAP`) ve Sürü grup aralığı (`SWARM_OFFSET`) artık yalnızca görüntü (`back` alanı, `CombatSim.pos_of`). Eskiden durma mesafesini (`stop`) değiştiriyordu; sonra gelen gövdeler en son hedefleniyor ve ana karakterde birikiyordu.
+  - `CombatSim.active` eşit mesafede akış sırasını (`seq`) kullanır (sim'in kararlı sıralaması).
+  - `Formulas.group_size` / `slot_spawn_s` / `map_speed_mult`.
+  - `CombatSim.add_floor` (doğuş zamanı, hız, şeritler), `CombatSim.advance` (ileri sarma), `CombatSim.lanes_for`.
+  - `GameData.INT_PARAMS` (`floor_groups`, `group_first`, `map_lanes_min`).
+- **Testler:**
+  - Test 7: 4 kat × 8 tohum (`SCEN_FLOORS`); hasar toleransı F100'de %70 (`SCEN_DMG_TOL`, bilinen model farkı); 2 sn yeniden dolma sim'de de yetenek sayaçlarını doldurur (`SCEN_RELOAD_S`).
+  - Run döngüsü testi sabit Mouse bonusu alır (`LOOP_MOUSE_BONUS`); Node'suz ana karakter kalabalık akışta F1'i bitiremiyor (sim'de de öyle).
+  - Vektörler: `map_speed_mult` 15, `group_size` 60, `slot_spawn_s` 200.
+  - Harita testleri yenilendi: ilk grup birlikte gelir; boş sahne sıradaki grubu aralıklarıyla getirir; kapasite; şeritler; ilk katlarda küçük grup; aynı yürüme süresi; Sürü arkadan.
+
+**Ölçüm (sim, 10 tohum, eski → yeni; yeni = yetenek patlaması + NodeCoin 1,25 + Resolve %5):**
+- Canavar ömrü medyanı: bölge başında 0,2 → 1,2–1,8 sn, bölge sonunda 0,5 → 2,0–2,3 sn.
+- Ana karaktere vuran paket: Act 1 bölgelerinde %0–5 → %13–53 (F11–20 %3: katların çoğu Overrun ile düşer). F21–30 kat kat: F21 %9, F25 %7, F27 %20, F29 %27, F30 Boss %31.
+- Kat başına ölüm riski bölge boyunca %6'dan %23'e çıkar. F21–30'da run'lar F25–F29'da ölmeye başlar, F30 Boss'u ortalama 3 denemede kesilir (eskiden 5,6). Sonraki Boss'lar 1–1,1 denemede kesilir.
+- Hasarın kaynağı (F21–F100): yakın dövüşçülerin payı %0–2 → %44–79.
+- Act 1 run sonu: normal katta ölüm %39 → %85, Stamina %30 → %9.
+- Run medyanı 6,1 → 2,6 dk; Act 1 run sayısı 51 → 66.
+- Süreler: ilk run 20 sn (aynı), ilk Boss 12,6 → 12,7 dk, Act 1 5,4 → 3,5 sa, F200 8,4 → 5,4 sa, Endless 2,6 sa, en uzun alımsız süre 87 sn, en kötü normal Boss 10–11 run.
+
+**Dosyalar:**
+- Kod: `tools/content.py`, `tools/sim.py`, `tools/export_json.py`, `tools/build_gdd.py`, `game/scripts/systems/formulas.gd`, `game/scripts/combat/combat_sim.gd`, `game/scenes/realm/world_view.gd`, `game/autoload/game_data.gd`, `game/tests/run_tests.gd`.
+- GDD: `tools/gdd_src/02_dongu.md`, `13_sanat.md`, `15_godot.md`, `16_sim.md`, `18_kararlar.md`.
+- Belgeler: `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:**
+- Tam hat EXIT 0; crosscheck "48 kontrolün hepsi geçti"; `build_map.py --check` temiz.
+- Godot "TESTS: 2334 passed, 0 failed". Test 7: süre −%3…−%10; hasar F30 −%6, F60 +%7, F100 +%57 (tolerans %70).
+- **Açık:**
+  - F100'deki hasar farkı tek bir mekaniğe bağlanamadı. Saniye saniye ordu hasarı iki tarafta aynı, ama ikinci grup Godot'ta ana karaktere daha çok ulaşıyor (TECHNICAL §9.3).
+  - Stamina almayan oyuncu tipi Act 1'i planlı oyuncudan hızlı bitiriyor; kayıtlı sürümde de böyleydi. Resolve %5 ile Crown'a da ulaşıyor (6,6 sa).
+
+## 2026-12-10 (25) — Otomatik alım en ucuzdan ve sınırsız; rekor payı ve Muscle Memory kaldırıldı
+
+**Neden (kullanıcı, 10 Aralık 2026 (6)):** "Otomatik satın alma olayı biraz yanlış işliyor. Basitleştirelim. Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin."
+
+**Ne değişti:**
+- `Spending._buy_loop`: Upgrade satırları ve birimler için rekor payı sınırı (`auto_limit`) kalktı; anahtar açıkken Evolve önce, sonra alınabilir en ucuz satır / birim, alınabilecek bir şey kalmayana dek (Fusion en son, Fusion Reserve bankası hariç). `auto_reach`, `reach_pct`, `auto_limit`, `auto_capped` silindi.
+- `Profile.auto_best`, `note_level`, `best_level` silindi (eski kayıtlardaki `auto_best` okunmaz); `DevSaves` ve `sim_report` dev profilleri artık `auto_best` taşımaz; `sim.Profile.auto_best` kalktı.
+- Auto şeridinin "By hand" durumu (`ui.auto.rest`, `ui.auto.rest_tip`) ve `auto_rest` kılavuzu (`ui.guide.auto_rest`) kalktı; Upgrades / Majimon ipuçları sadeleşti.
+- Node'lar: Muscle Memory I–II silindi (121 → 119 Node); `auto_reach` stat'ı ve `auto_reach_base` / `auto_reach_max` parametreleri kalktı; Auto-Upgrade ve Auto-Recruit açıklamaları sadeleşti. GDD'deki `T:auto_reach` tablosu kalktı.
+- Belgeler: GDD §1.4, §5.4, §12.4, §14.3 kayıt örneği, §18 (yeni karar satırı; eski satırlar "kaldırıldı" notu aldı); CLAUDE.md özeti; TECHNICAL §4 otomatik alım maddesi ve §7 satırı.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/sim_report.py`, `tools/build_gdd.py`, `tools/export_json.py`, `tools/crosscheck.py`, `tools/gdd_src/01_vizyon.md`, `05_ekonomi.md`, `12_ui.md`, `14_teknik.md`, `18_kararlar.md`, `game/scripts/systems/spending.gd`, `game/autoload/profile.gd`, `game/scripts/systems/dev_saves.gd`, `game/scripts/systems/guide.gd`, `game/scenes/ui/guide_layer.gd`, `game/scenes/ui/right_panel.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md`; üretilenler.
+
+**Doğrulama:** crosscheck 48/48; Godot 2054/2054 (yeni: "auto-buy takes the cheapest affordable line first", "with no limit auto-buy spends until nothing is affordable"; sandık testi ölçümden önce otomatik alımı kapatır, çünkü açık otomatik alım sandığın coin'ini hemen harcar); sim değişmedi (Muscle Memory'nin yokluğu dışında): 10 tohum Act 1 4.8–6.0 sa, Crown 7.5–9.3 sa, ilk run 20 sn, ilk Boss 12.6 dk, Node'suz run %0–1.3.
+
+---
+
+## 2026-12-10 (24) — Dalga kalktı: kat tek canavar akışı; harita bölgeyle büyür; kamera haritaya göre sabit; Act 2 Boss canı; artan hasar aktarımı
+
+**Neden (kullanıcı, 10 Aralık 2026 (5)):** "Wave mantığını silip sadece Floor mantığı ile ilerlesek … 1 Floor geçmek için belirli sayıda yaratık gelir ve kesilince floor geçilir. Çünkü şuan normal yaratıkların hiç bir anlamı yok … oyun başında yaratıklar daha yakında canlanıp … oyun ilerledikçe haritanın büyüdüğü … Birde kamera uzaklığı haritalara göre sabit olsun." Ayrıca "Tamam önerilerini yap" (sınırdaki canavarlar tehdit olsun, Act 2 Boss'ları daha uzun sürsün). Ölçüm: dalgalı düzende sınırdaki paketler 0.2–0.8 sn'de ölüyor, run'ların ~%61'i Stamina ile bitiyordu.
+
+**Ne değişti:**
+- **Kat akışı (GDD §2.3):** dalga, dalga arası, `WAVE_GAP` durumu ve Continuous Wave kalktı. Kat = `floor_slots` + `density_slots` × Crowd Density yuva; yuva i `i × spawn_every_s`'de doğar, rol `WAVE_PATTERN[3i mod 10]`. Kat Öfkesi (`floor_rage_*`, 45 sn) Dalga Öfkesi'nin yerine. `RunManager.State.WAVE` → `FIGHT`; `start_wave` → `leave_prep`, `auto_wave_on` → `auto_start_on`, `force_wave_start` → `force_floor_start`; yeni `_start_fight`, `_floor_count`, `creatures_left`, `_on_floor_fight_cleared`; `EventBus.wave_cleared` → `fight_cleared(floor)`. HUD: "Enemies {left}/{total}" / "Region Boss", tek ilerleme çubuğu, Start Floor düğmesi (`_build_start_floor`), Continuous Wave düğmesi ve C tuşu kalktı.
+- **Harita (GDD §2.3, yeni tablo `T:map_table`):** doğuş mesafesi `Formulas.map_spawn_distance` (300 px + 30/bölge, en çok 600) ve kapasite `Formulas.map_cap` (1 + 1/bölge, en çok 14); fazlası kapıda bekler, giren gövde en boş şeridi alır (`CombatSim.add_floor`, `advance`, `_place`, `map_lanes`, `lanes`). Sim aynı kuralla (`sim.make_floor`, `sim.fight` `cap`).
+- **Kamera (GDD §13.1):** `world_view.gd::map_zoom` haritaya göre sabit uzaklık (şeritler + doğuş noktası), `ZOOM_RATE` ile bölge değişince bir kez geçer; `ZOOM_OUT/IN/HOLD`, `_held_ext`, `lane_extent`, `PACE_WALK` kalktı.
+- **Node adları:** Wave Density → Crowd Density, Continuous Wave → **Swift March** (kat geçişi `swift_march_transition_s`), Auto Wave Start → Auto Floor Start (şerit "Start"), Wave Rush → Enemy Rush. Stat kimlikleri (`wave_density`, `auto_wave_start`) ve otomasyon anahtarı (`wave`) kayıt uyumu için aynı kaldı.
+- **Trail Memory:** `Formulas.trail_count(yuva, azaltma)` (20 → 14 yuva), `trail_coin_scale(density, F, count)`; katın coin'i aynı.
+- **Act 2 Boss canı:** `boss_act2_growth` 1.15 → 1.2 (F200 ×6.2). ×1.25 zayıf build'leri F200 Boss'unda 1.4–3.7 sa takıyordu.
+- **Artan hasar (GDD §3.7):** `Army._spill` + `Army.carry`: öldüren Majimon vuruşunun artan payı havuzdaki sıradaki canavara, kimse yoksa ordunun sonraki vuruşuna geçer. Olmadan Godot, tek canavarlı küçük haritalarda hasarın ~%25'ini boşa harcıyordu (test 7: kat süresi +%19–21).
+- **Performans:** `Army._nearest` ek hedefleri sıralamadan seçer (181 düşman, F420: savaş adımı 4.1 → 1.8 ms). Perf testi Revive yığınını ölçümden önce bitirir.
+- **Belgeler:** GDD §2.1–2.6, §3, §5, §6, §8, §12, §13.1, §14, §15, §16.6, §17, §18 (dört karar satırı + iki uygulama satırı); CLAUDE.md özeti; TECHNICAL §4.4, §4.5, §4.13, §5, §6, §7.
+
+**Dosyalar:** `tools/content.py`, `tools/content_levels.json`, `tools/sim.py`, `tools/export_json.py`, `tools/build_gdd.py`, `tools/build_excel.py`, `tools/gdd_src/*.md`, `game/scripts/systems/formulas.gd`, `game/scripts/combat/combat_sim.gd`, `game/scripts/combat/army.gd`, `game/autoload/run_manager.gd`, `event_bus.gd`, `steam_bridge.gd`, `game_data.gd`, `profile.gd`, `audio.gd`, `game/scripts/systems/game_settings.gd`, `guide.gd`, `dev_saves.gd`, `game/scenes/main.gd`, `realm/realm.gd`, `realm/world_view.gd`, `ui/hud.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md`; üretilenler (GDD md/docx, Excel, `godot_data/`, `game/data/`, CODE_MAP).
+
+**Doğrulama:** crosscheck tüm kontroller geçti; Godot 2057/2057 (test 7: süre −2% / 0% / −4%, hasar −2% / +25% / −23%); `sim_report` (planlı oyuncu: ilk run 20 sn, ilk Boss 12.6 dk, Act 1 5.4 sa, Crown 8.25 sa, Node'suz run %0.4, en uzun run 20 dk); `playtest.py 4` (Crown: planlı 8.0–8.7 sa, cheapest 10.2, random 11.8, priciest 17.8 (önce 25.4), en uzun takılma ≤ 1.1 sa); Godot bot (cheapest, 3 sa): ilk run 18 sn, ilk Boss 12.6 dk, F58, Node'suz run 0, en uzun alımsız süre 23 sn. Stamina ile biten run oranı %61 → %37; planlı oyuncunun Act 1 run'larının %45'i normal canavarlarda ölümle biter.
+
+---
+
+## 2026-12-10 (23) — Başlangıç yalnızca bitirilmiş bölgeden, atlanan katlar coin vermez (Head Start I–III), otomatik alım rekorun payına kadar (Muscle Memory), bölge raporu
+
+**Neden (kullanıcı, 10 Aralık 2026 (4)):** "Otomatik satın almanın durması mekaniğini beğenmedim … Yeni bir Node ağacı ile otomatik satın almayı yapılmış maks satın almanın belli bir yüzdesine getirme olsun"; "91. kata kadar kazanacağı parayı vermek yerine node ağacından belirli bir coin ile başlamayı açsın … oyunu çok basitleştirmemeli ama oyuncu alt regionlarda tıkanıp kalmamalı"; "Region bitince o Region'dan başlama özelliği açılır." Otomatik alım için "Rekora kadar" seçeneği seçildi.
+
+**Ne değişti:**
+- **Başlangıç katı:** seçenekler F1 ve bu döngüde oynanarak bitirilmiş her bölgenin ilk katı (`Formulas.top_start_floor`, `Profile.cycle_cleared`: kesilen ya da Boss Pass ile geçilen en yüksek Boss; Remembered Path'in Boss'ları saymaz). F1'in üstü Head Start ister. `blitz_last_floor`, `blitz_cruise_floors`, `blitz_min_cruise`, `swift_return_reach`, `blitz_level` statı ve Blitz Path I/II kalktı.
+- **Atlanan katlar coin vermez** (`RunManager._skip_floor`; eski `_blitz_floor`): yalnızca kart hakları, Boss Pass sayacı ve Ascension yükü gelir; NodeCoin değişmez.
+- **Başlangıç parası:** Head Start I (5 sv.), Head Start II (3 sv., eski Blitz Path I), Head Start III (2 sv., eski Blitz Path II): seviye başına başlangıç katının 5 / 10 / 15 katlık MonCoin geliri (`content.HEAD_START_FLOORS`); Swift Return +10 kat (`P.swift_return_head_start`). Değer simülasyonla seçildi (×1…×10 denendi): Act 1 süresi eski toplu ödemeli düzenle aynı kalır.
+- **Otomatik alım rekorun payına kadar:** `Spending.auto_reach` / `auto_limit` / `auto_capped`; `Profile.auto_best` + `note_level` / `best_level` (kayıtta, ölümde ve Rebirth'te korunur). Taban %50 (`P.auto_reach_base`), yeni Muscle Memory I (3 sv.) ve II (2 sv.) seviye başına +%10, tavan %100. `auto_resting` kalktı; Revive durağında da otomatik alım hep çalışır. Auto şeridi ve kılavuz payı yüzdeyle söyler ("By hand").
+- **Node ağacı:** 121 Node (Muscle Memory I–II). Auto-Upgrade ve Auto Wave Start Head Start'ın altına taşındı. Başlangıç katı seçicisi Head Start yokken kilitli ve açıklamalıdır; Node alınınca hemen yenilenir.
+- **Sim:** `do_run` bitmiş bölgeden başlar; başlangıç katında takılan sim oyuncusu sonraki run'da bir bölge aşağıdan başlar (`Profile.start_drop`); `auto_best` ve `cycle_cleared` test profillerine yazılır.
+- **Bölge raporu** (kullanıcının isteği, yanıtta): her bölgede run'ın neyle bittiği, canavarların yaşam süresi ve ana karaktere ne kadar vurduğu.
+
+**Dosyalar:** `tools/content.py`, `tools/content_levels.json`, `tools/sim.py`, `tools/sim_report.py`, `tools/export_json.py`, `tools/crosscheck.py`, `tools/build_excel.py`, `tools/playtest.py`, `tools/build_gdd.py` (`T_head_start`, `T_auto_reach`), `tools/gdd_src/` (00, 01, 02, 03, 05, 07, 08, 09, 12, 13, 14, 15, 18), `game/scripts/systems/formulas.gd`, `game/scripts/systems/spending.gd`, `game/scripts/systems/guide.gd`, `game/scripts/systems/dev_saves.gd`, `game/scripts/systems/run_state.gd`, `game/autoload/run_manager.gd`, `game/autoload/profile.gd`, `game/autoload/event_bus.gd`, `game/scenes/ui/right_panel.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/scenes/ui/hud.gd`, `game/scenes/ui/guide_layer.gd`, `game/tests/run_tests.gd` (`_run_climb` yeniden yazıldı, `_best_all`), `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:** `sim_report` 6 tohum: ilk Boss 19.4 dk, Act 1 6.27–6.81 sa (önce 6.20–6.67), F200 9.7–10.2 sa, en uzun run 22 dk (önce 34), alımsız en uzun 66 sn, tırmanış medyanı 0.2–0.3 dk, Node'suz run %0.65; başlangıç katında takılan run 0 (×1 başlangıç parasında R8–R10'da ölüm döngüsü vardı: Remembered Path'in Boss'larının açtığı başlangıç; `cycle_cleared` ile çözüldü). `playtest.py 4`: 6 alışkanlık Crown'a ulaşır (random 17.5 sa, priciest 25.4 sa), 120 sn'yi aşan alımsız süre yok (`playtest.py` Rebirth'ten hemen sonra biten tohumda çöküyordu, düzeltildi). `crosscheck.py` 48/48 (Kat_Tablosu başlangıç sütunu yalnızca Boss katlarında karşılaştırılır); `build_map.py --check` temiz; Godot tam takım 2038/0 (Blitz formülünün 126 vektörü yerine `top_start_floor`'un 13 vektörü).
+
 ## 2026-12-10 (22) — Sesler ve bölge müzikleri (`Audio`), ses tasarımı belgesi
 
 **Neden (kullanıcı, 10 Aralık 2026 (3)):** "Oyuna sesleri ekle. Sesler nasıl olmalı, detaylı bir inceleme ve dokümantasyon yap, sonra ona göre sesleri oluştur. Bölümlere göre örnek müzikler de koy. Seslerin çok üst üste binmediğinden ve karmaşık olmadığından emin ol. Bana sormadan oyuna ekle."

@@ -42,6 +42,7 @@ static func apply(kind: String) -> bool:
 		Profile.boss_killed_cycle.append(int(f))
 	for f: Variant in ever:
 		Profile.boss_killed_ever.append(int(f))
+	Profile.cycle_cleared = int(sim.get("cycle_cleared", record))
 	if sim.is_empty():
 		for _f in killed.size():
 			Profile.mutatecoin += Formulas.boss_mutatecoin(Profile.mutate_tier())
@@ -61,7 +62,7 @@ static func apply(kind: String) -> bool:
 	return true
 
 
-## NodeCoin of one climb from F1 to F (every floor's waves and boss, Rebirth multiplier): the test profile's budget.
+## NodeCoin of one climb from F1 to F (every floor's stream and boss, Rebirth multiplier): the test profile's budget.
 static func climb_nodecoin(F: int, R: int) -> float:
 	var P := GameData.P
 	var total := 0.0

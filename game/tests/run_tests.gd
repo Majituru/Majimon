@@ -8,7 +8,7 @@ const INT_ARG_FNS := {
 	"enemy_floor": [0, 1], "hp": [0, 1], "dmg": [0, 1], "moncoin": [0], "nodecoin": [0],
 	"is_boss_floor": [0], "is_milestone_floor": [0], "region_index": [0], "M": [0], "V": [0],
 	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "unit_cost": [0], "class_cost_mult": [2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
-	"blitz_last_floor": [0, 1], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
+	"top_start_floor": [0], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
 	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
 	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0], "horde_size": [0],
@@ -17,8 +17,10 @@ const INT_ARG_FNS := {
 }
 ## Seeds per combat scenario (test 7): the Godot average over all of them is compared with the sim.
 const SCENARIO_SEEDS := 8
-## Majimon reload time between scenario waves. sim.fight has no wave gap (its skills are an average flow), so the
-## scenario keeps the 2 s reference it was calibrated with, whatever wave_gap_s is in the game.
+## Mouse damage bonus of the step-2 loop run (dev stat source; the loop tests the run cycle, not the first-run balance).
+const LOOP_MOUSE_BONUS := 2.0
+## Majimon reload time between scenario floors (the floor transition). sim.fight has no reload (its skills are an
+## average flow), so the scenario keeps the 2 s reference it was calibrated with.
 const SCENARIO_RELOAD_S := 2.0
 ## Number format examples from GDD 14.4.
 const FORMAT_CASES := [
@@ -43,7 +45,7 @@ func _ready() -> void:
 		RunManager.stamina_free = true       # suites that are not about Stamina run without the run clock
 		RunManager.no_overrun = true         # suites fight every floor; the overrun suite turns Overrun on
 		Guide.enabled = false                # guides hold the game; only the guide suite turns them on
-		RunManager.force_wave_start = true   # runs leave the Revive stop at once; the climb suite tests the stop itself
+		RunManager.force_floor_start = true   # runs leave the Revive stop at once; the climb suite tests the stop itself
 		var only := ""
 		for a: String in OS.get_cmdline_user_args():
 			if a.begins_with("--only="):   # developer: run the named suites only, e.g. --only=stamina,scenarios
@@ -172,7 +174,7 @@ func _run_anims() -> void:
 	Profile.nodes = {"awakening": 1}
 	RM.start_run()
 	RM.combat.clear()
-	RM.combat.add_wave(1, 1, 0, 1.0, 0.0, false)
+	RM.combat.add_floor(1, 0, 1.0, false)
 	RM.combat.advance(0.01)
 	var foe: Dictionary = RM.combat.enemies[0]
 	foe["dist"] = foe["stop"]
@@ -656,11 +658,12 @@ func _run_format() -> void:
 			_err("NumberFormat.fmt(%s) = %s, expected %s" % [str(c[0]), got, c[1]])
 
 
-## Plays one run from F1 with auto-strike and auto-spend until death (step 2 loop).
+## Plays one run from F1 with auto-strike and auto-spend until death (step 2 loop). A no-Node hero cannot clear F1 in
+## the crowd stream (sim: the first runs end on F1), so the loop gets a fixed Mouse bonus to reach floor changes.
 func _run_loop() -> void:
 	Profile.reset()
 	Profile.runs = 1
-	RunManager.dev_bonus = {}
+	RunManager.dev_bonus = {"mouse_dmg_pct": LOOP_MOUSE_BONUS}
 	RNG.seed_run(12345)
 	var RM: Node = RunManager
 	RM.force_auto_strike = true
@@ -681,6 +684,7 @@ func _run_loop() -> void:
 	_check(Formulas.can_afford(Profile.nodecoin, r.nc_earned) and r.nc_earned > 0.0, "loop: NodeCoin written to profile")
 	_check(r.level("mouse_attack") > 0 and r.level("hero_vitality") > 0, "loop: both upgrades bought")
 	RM.force_auto_strike = false
+	RunManager.dev_bonus = {}
 
 
 ## Steps the run until a predicate holds or the step budget runs out; returns true if the predicate held.
@@ -706,7 +710,7 @@ func _run_first_run() -> void:
 	RM.force_auto_strike = true
 	RNG.seed_run(4242)
 	RM.start_run()
-	_check(RM.state == RM.State.WAVE and RM.run.floor_num == 1, "first run: starts on F1 with a normal wave")
+	_check(RM.state == RM.State.FIGHT and RM.run.floor_num == 1, "first run: starts on F1 with its enemy stream")
 	_check(is_equal_approx(RM.run.max_stamina, float(P["stamina_base"])) and is_equal_approx(RM.run.stamina, RM.run.max_stamina),
 		"first run: starts with %d Stamina" % int(P["stamina_base"]))
 	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 120)
@@ -735,7 +739,7 @@ func _run_first_run() -> void:
 	RM.stamina_free = true
 
 
-## GDD 2.6: Stamina drains by region rate in waves, gaps and transitions; not in Blitz or Boss fights; a Boss kill and
+## GDD 2.6: Stamina drains by region rate in floor fights and transitions; not at the Revive stop or in Boss fights; a Boss kill and
 ## a Boss Pass refill it; Endurance Nodes, Rebirths and the Crown raise the maximum; Steady Pace cuts the drain.
 func _run_stamina() -> void:
 	var RM: Node = RunManager
@@ -774,16 +778,20 @@ func _run_stamina() -> void:
 	RM._boss_pass()
 	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a Boss Pass refills Stamina")
 	RM.retreat()
-	# the Revive stop costs none
+	# the Revive stop costs none (a start on F21: Head Start and a finished region 3)
 	Profile.boss_killed_cycle = [10, 20, 30]
-	RM.force_wave_start = false
+	Profile.cycle_cleared = 30
+	Profile.nodes["head_start"] = 1
+	RM.force_floor_start = false
 	RM.start_run()
 	var sblitz: float = RM.run.stamina
 	for i in 120:
 		RM.combat_step(RM.DT)
-	_check(RM.state == RM.State.PREP and is_equal_approx(RM.run.stamina, sblitz), "stamina: the Revive stop costs none")
-	RM.force_wave_start = true
+	_check(RM.state == RM.State.PREP and RM.run.floor_num == 21 and is_equal_approx(RM.run.stamina, sblitz),
+		"stamina: the Revive stop costs none")
+	RM.force_floor_start = true
 	RM.retreat()
+	Profile.nodes.erase("head_start")
 	# drain Nodes, Rebirth and Crown steps
 	Profile.nodes["steady_pace"] = 5
 	RM.start_run()
@@ -1187,58 +1195,55 @@ func _run_integers() -> void:
 	RM.dev_bonus = {}
 
 
-## GDD 15.6-B #3: Record Boss F50, Blitz Path 0: F1-44 are crossed by the Blitz scene (no fight, lump rewards, 4 Boss
-## Passes, 4 card rights), F45-50 are Cruise; the F50 Boss Pass and its card right follow.
+## GDD 15.6-B #3 (decision 10 Dec 2026 (4)): Record Boss F50 with Head Start: the run starts on F41, the first floor
+## of the highest finished region; F1-40 are skipped (no coins, 4 Boss Passes, 4 card rights) and Head Start gives the
+## MonCoin; F41-50 are Cruise; the F50 Boss Pass and its card right follow. Without Head Start every run starts on F1.
 func _run_climb() -> void:
 	var RM: Node = RunManager
-	var P := GameData.P
 	Profile.reset()
 	Profile.runs = 3
-	Profile.nodes = {"awakening": 1}
+	Profile.nodes = {"awakening": 1, "head_start": 1}
 	Profile.boss_killed_cycle = [10, 20, 30, 40, 50]
+	_check(RM.max_start_floor() == 1, "climb: bosses no run of this cycle went past (Remembered Path) open no start floor")
+	Profile.cycle_cleared = 50
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
 	RM.force_auto_strike = true
 	var done := []
 	var cb := func(from: int, to: int, mc: float, nc: float) -> void: done.append([from, to, mc, nc])
 	EventBus.blitz_finished.connect(cb)
 	var nc0 := Profile.nodecoin
-	RM.force_wave_start = false
+	RM.force_floor_start = false
 	RM.start_run()
-	var blitz_to := Formulas.blitz_last_floor(50, 0, false)
-	_check(RM.state == RM.State.PREP and RM.zone == RM.Zone.CRUISE and RM.blitz_to == blitz_to
-		and RM.run.floor_num == blitz_to + 1 and blitz_to == 50 - int(P["blitz_cruise_floors"][0]),
-		"climb: Revive starts on F%d and waits there (Blitz F1-%d skipped)" % [blitz_to + 1, blitz_to])
-	var want_floors: Array[int] = [1, 11, 21, 31, 41, blitz_to + 1]
-	_check(RM.start_floors() == want_floors, "climb: start floors F1, each region start and F%d (got %s)" % [blitz_to + 1, RM.start_floors()])
+	var top := 41
+	_check(Formulas.top_start_floor(50) == top and RM.max_start_floor() == top, "climb: Record Boss F50 opens F41 (got %d)"
+		% RM.max_start_floor())
+	_check(RM.state == RM.State.PREP and RM.zone == RM.Zone.CRUISE and RM.blitz_to == top - 1 and RM.run.floor_num == top,
+		"climb: Revive starts on F%d and waits there (F1-%d skipped)" % [top, top - 1])
+	var want_floors: Array[int] = [1, 11, 21, 31, 41]
+	_check(RM.start_floors() == want_floors, "climb: start floors F1 and each finished region (got %s)" % [RM.start_floors()])
 	var hp0: float = RM.run.hero_hp
 	var st0: float = RM.run.stamina
 	for i in 180:
 		RM.combat_step(RM.DT)
 	_check(RM.state == RM.State.PREP and RM.combat.enemies.is_empty() and RM.run.hero_hp >= hp0
-		and is_equal_approx(RM.run.stamina, st0), "climb: nothing spawns and no Stamina is spent before Start Wave")
+		and is_equal_approx(RM.run.stamina, st0), "climb: nothing spawns and no Stamina is spent before Start Floor")
 	var snap: Variant = RM.save_dict()
 	_check(snap is Dictionary and bool((snap as Dictionary)["snapshot"].get("prep", false)), "climb: a quit in the stop saves the stop")
-	_check(RM.run.blitz_floors == blitz_to and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
-		"climb: Blitz crossed %d floors, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
-		% [blitz_to, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
-	var want_mc := 0.0
-	var want_nc := 0.0
-	for f in range(1, blitz_to + 1):
-		var units := Formulas.floor_coin_units(0, f) + (Formulas.boss_coin_mult(f) if Formulas.is_boss_floor(f) else 0.0)
-		want_mc += Formulas.moncoin(f) * units
-		want_nc += Formulas.nodecoin(f, false) * units
-	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == blitz_to
-		and absf(float(done[0][2]) - want_mc) <= blitz_to and absf(RM.run.moncoin - want_mc) <= blitz_to,
-		"climb: Blitz pays every floor's MonCoin in a lump (%.0f, want %.0f)" % [RM.run.moncoin, want_mc])
-	_check(absf((Profile.nodecoin - nc0) - want_nc) <= blitz_to and absf(float(done[0][3]) - want_nc) <= blitz_to,
-		"climb: Blitz pays every floor's NodeCoin (%.0f, want %.0f)" % [Profile.nodecoin - nc0, want_nc])
+	_check(RM.run.blitz_floors == top - 1 and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
+		"climb: %d floors skipped, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
+		% [top - 1, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
+	var want_mc := Formulas.head_start_moncoin(top, 0, Profile.node_stat("head_start"))
+	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == top - 1 and absf(float(done[0][2]) - want_mc) <= 1.0
+		and absf(RM.run.moncoin - want_mc) <= 1.0, "climb: the run starts with Head Start MonCoin only (%.0f, want %.0f)"
+		% [RM.run.moncoin, want_mc])
+	_check(is_equal_approx(Profile.nodecoin, nc0) and float(done[0][3]) == 0.0, "climb: skipped floors pay no NodeCoin")
 	var mc_stop: float = RM.run.moncoin
 	RM.resume(snap)
-	_check(RM.state == RM.State.PREP and RM.run.floor_num == blitz_to + 1 and is_equal_approx(RM.run.moncoin, mc_stop)
-		and absf((Profile.nodecoin - nc0) - want_nc) <= blitz_to, "climb: resuming the stop pays nothing twice")
-	RM.start_wave()
-	_check(RM.run.floor_num == blitz_to + 1 and RM.zone == RM.Zone.CRUISE and RM.state == RM.State.WAVE,
-		"climb: Start Wave begins F%d (Cruise)" % (blitz_to + 1))
+	_check(RM.state == RM.State.PREP and RM.run.floor_num == top and is_equal_approx(RM.run.moncoin, mc_stop)
+		and is_equal_approx(Profile.nodecoin, nc0), "climb: resuming the stop pays nothing twice")
+	RM.leave_prep()
+	_check(RM.run.floor_num == top and RM.zone == RM.Zone.CRUISE and RM.state == RM.State.FIGHT,
+		"climb: Start Floor begins F%d (Cruise)" % top)
 	var ok_zones := true
 	var last_floor := 0
 	while RM.run.floor_num <= 50 and RM.state != RM.State.END:
@@ -1246,7 +1251,7 @@ func _run_climb() -> void:
 			last_floor = RM.run.floor_num
 			ok_zones = ok_zones and RM.zone == RM.Zone.CRUISE
 		RM.combat_step(RM.DT)
-	_check(ok_zones, "climb: F%d-50 are Cruise" % (blitz_to + 1))
+	_check(ok_zones, "climb: F%d-50 are Cruise" % top)
 	_check(RM.run.bosses_passed == 5, "climb: 5 Boss Passes (got %d)" % RM.run.bosses_passed)
 	_check(RM.run.pending_cards() == 5, "climb: 5 card rights waiting (got %d)" % RM.run.pending_cards())
 	_check(Profile.mutatecoin == 0, "climb: Boss Pass gives no MutateCoin")
@@ -1255,10 +1260,21 @@ func _run_climb() -> void:
 	_check(RM.run.floor_num == 11 and RM.blitz_to == 10 and RM.run.bosses_passed == 1 and RM.state == RM.State.PREP,
 		"climb: a chosen start floor F11 skips F1-10 only")
 	RM.retreat()
-	RM.start_run(1)
-	_check(RM.run.floor_num == 1 and RM.blitz_to == 0 and RM.state == RM.State.WAVE,
+	RM.start_run(45)
+	_check(RM.run.floor_num == top, "climb: a start inside a region is not offered (F45 -> F%d, got F%d)" % [top, RM.run.floor_num])
+	RM.retreat()
+	Profile.nodes.erase("head_start")
+	_check(RM.max_start_floor() == 1 and RM.start_floors().size() == 1 and RM.start_floors()[0] == 1,
+		"climb: without Head Start every run starts on F1")
+	RM.start_run()
+	_check(RM.run.floor_num == 1 and RM.blitz_to == 0 and RM.state == RM.State.FIGHT,
 		"climb: F1 with nothing to spend starts at once (no stop)")
 	RM.retreat()
+	Profile.cycle_cleared = 10
+	Profile.nodes["head_start"] = 1
+	_check(RM.max_start_floor() == 1, "climb: with only the F10 Boss no higher region is finished (start F1)")
+	Profile.cycle_cleared = 50
+	Profile.nodes.erase("head_start")
 	RM.dev_bonus["head_start"] = 2.0
 	RM.start_run(1)
 	var hs_want := Formulas.head_start_moncoin(1, 0, 2.0)
@@ -1268,13 +1284,16 @@ func _run_climb() -> void:
 	RM.dev_bonus["auto_wave_start"] = 1.0
 	RM.start_run(1)
 	RM.combat_step(RM.DT)
-	_check(RM.state == RM.State.WAVE, "climb: Auto Wave Start leaves the stop by itself")
+	_check(RM.state == RM.State.FIGHT, "climb: Auto Floor Start leaves the stop by itself")
 	RM.retreat()
-	RM.force_wave_start = true
+	Profile.nodes["head_start"] = 1
+	RM.force_floor_start = true
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0, "trail_thin": 0.3}
 	RM.start_run()
-	_step_until(func() -> bool: return RM.run.floor_num == blitz_to + 1 and RM.state == RM.State.WAVE, 60 * 60 * 20)
-	_check(RM.waves_this_floor == 7, "climb: Trail Memory 5 gives 7-wave Cruise floors (got %d)" % RM.waves_this_floor)
+	_step_until(func() -> bool: return RM.run.floor_num == top and RM.state == RM.State.FIGHT, 60 * 60 * 20)
+	var thin_want := Formulas.trail_count(Formulas.floor_slots(0), 0.3)
+	_check(RM.floor_count == thin_want and thin_want < Formulas.floor_slots(0),
+		"climb: Trail Memory 5 thins Cruise floors to %d enemy slots (got %d)" % [thin_want, RM.floor_count])
 	RM.retreat()
 	EventBus.blitz_finished.disconnect(cb)
 	RM.force_auto_strike = false
@@ -1294,7 +1313,7 @@ func _run_overrun() -> void:
 	RM.stamina_free = false
 	RM.force_auto_strike = true
 	RM.start_run()
-	_check(RM.state == RM.State.WAVE and not RM.overrun, "overrun: a weak army fights the floor")
+	_check(RM.state == RM.State.FIGHT and not RM.overrun, "overrun: a weak army fights the floor")
 	RM.retreat()
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
 	RM.start_run()
@@ -1303,7 +1322,7 @@ func _run_overrun() -> void:
 	var hp_all := 0.0
 	for e: Dictionary in RM.combat.enemies:
 		hp_all += float(e["max_hp"])
-	_check(is_equal_approx(hp_all, CombatSim.floor_hp(1, int(P["waves_per_floor"]), 0, 0)), "overrun: floor_hp is the HP of every wave")
+	_check(is_equal_approx(hp_all, CombatSim.floor_hp(1, 0, 0)), "overrun: floor_hp is the HP of the whole stream")
 	var st0: float = RM.run.stamina
 	var steps := 0
 	var transition := false
@@ -1406,6 +1425,7 @@ func _run_hands() -> void:
 		"hands: each skill unlocks with its boss")
 	RM.dev_bonus = {"hero_hp_add": 1.0e6}
 	RM.start_run()
+	RM.combat.cap = 0   # the first map lets one monster in at a time; Nova needs two on the field
 	_step_until(func() -> bool: return RM.combat.active().size() >= 2, 60 * 10)
 	var foes: Array = RM.combat.active()
 	for e: Dictionary in foes:   # enough health to read the whole hit
@@ -1462,11 +1482,13 @@ func _run_hands() -> void:
 			break
 		RM._drop_chest()
 	_check(RM.chests.size() == 1, "hands: a fought floor can drop a chest")
+	Profile.automation["upgrades"] = false   # auto-buy would spend the chest's coins at once (decision 10 Dec 2026 (6))
 	var coin0: float = RM.run.moncoin
 	var pay := Formulas.moncoin(1) * Formulas.floor_coin_units(0, 1) * float(P["chest_floor_share"])
 	RM.click(RM.chests[0]["pos"])
 	_check(RM.chests.is_empty() and absf((RM.run.moncoin - coin0) - pay) <= 1.0, "hands: a clicked chest pays its share of the floor (%.0f, want %.0f)"
 		% [RM.run.moncoin - coin0, pay])
+	Profile.automation["upgrades"] = true
 	for i in 200:
 		if not RM.chests.is_empty():
 			break
@@ -1474,14 +1496,42 @@ func _run_hands() -> void:
 	for i in int(float(P["chest_life_s"]) * 60.0) + 2:
 		RM._chest_tick(RM.DT)
 	_check(RM.chests.is_empty(), "hands: a chest left alone fades")
-	# Auto-buy rests on New Ground and works on cleared floors
-	RM.run.moncoin = 1000.0
+	# Auto-buy (decision 10 Dec 2026 (6)): switched on, it buys the cheapest affordable line at once, on any floor, with no
+	# regard to earlier purchases or records
+	RM.dev_bonus["auto_upgrade"] = 1.0
+	RM.mark_dirty()
+	RM._refresh_stats()
+	Profile.automation["upgrades"] = true
+	RM.run.upg["mouse_attack"] = 0
+	RM.run.upg["hero_vitality"] = 0
 	RM.zone = RM.Zone.NEW_GROUND
+	var lines: Array[String] = []
+	lines.assign(Spending.ALWAYS_LINES)
+	lines.append_array(Spending.class_lines(RM.run))
+	var cheap := ""
+	for line in lines:
+		if cheap == "" or Spending.price(RM.run, line, 1) < Spending.price(RM.run, cheap, 1):
+			cheap = line
+	var before := {}
+	for line in lines:
+		before[line] = RM.run.level(line)
+	RM.run.fusion_bank = 0.0
+	RM.run.moncoin = Spending.price(RM.run, cheap, 1)
 	Spending.auto_spend(RM.run)
-	_check(Spending.auto_resting() and is_equal_approx(RM.run.moncoin, 1000.0), "hands: auto-buy rests on New Ground")
-	RM.zone = RM.Zone.CRUISE
+	var moved: Array[String] = []
+	for line in lines:
+		if RM.run.level(line) != int(before[line]):
+			moved.append(line)
+	_check(moved == [cheap] and RM.run.level(cheap) == int(before[cheap]) + 1,
+		"hands: auto-buy takes the cheapest affordable line first (%s, moved %s)" % [cheap, str(moved)])
+	RM.run.moncoin = 1.0e9
 	Spending.auto_spend(RM.run)
-	_check(not Spending.auto_resting() and RM.run.moncoin < 1000.0, "hands: auto-buy works on cleared floors")
+	var left := INF
+	for line in lines:
+		left = minf(left, Spending.price(RM.run, line, 1))
+	_check(RM.run.level("mouse_attack") > 0 and RM.run.level("hero_vitality") > 0 and not Formulas.can_afford(Spending.spendable(RM.run), left),
+		"hands: with no limit auto-buy spends until nothing is affordable (Mouse %d, Vitality %d)"
+		% [RM.run.level("mouse_attack"), RM.run.level("hero_vitality")])
 	RM.retreat()
 	RM.dev_bonus = {}
 
@@ -1489,7 +1539,7 @@ func _run_hands() -> void:
 ## GDD 5.4.1 / 6.6: Merchant (offer on fought F5 floors, price, one ware per offer, run-long stat), Skill Mastery
 ## GDD 12.4: guides. The first time a feature can be used the game holds and shows how; an action guide ends when the
 ## Developer: one run of each test profile (bot buys like the sim player). For fought floors it prints how many
-## bodies a wave has, how long an enemy lives once it is on the field, where it dies (share of the walk from the
+## bodies a floor has, how long an enemy lives once it is on the field, where it dies (share of the walk from the
 ## spawn point to the hero), how many stand on the field at once and how many hit / skill effects fire per second.
 func _horde_probe() -> void:
 	var RM: Node = RunManager
@@ -1516,8 +1566,8 @@ func _horde_probe() -> void:
 		var fx_z := {"cruise": 0, "new": 0}
 		var pid := 0
 		var floors := {}   # floor -> "blitz" / "overrun" / "fought"
-		var bodies := {}   # floor*100+wave -> bodies
-		var roles := {}    # floor*100+wave -> {role: true}
+		var bodies := {}   # floor -> bodies
+		var roles := {}    # floor -> {role: true}
 		fx[0] = 0
 		var step := 0
 		while RM.state != RM.State.END and step < 60 * 60 * 8:
@@ -1530,7 +1580,7 @@ func _horde_probe() -> void:
 					break
 				RM.pick_card(CardOffer.auto_pick(offer), true)
 			var F := run.floor_num
-			var fighting: bool = RM.state == RM.State.WAVE
+			var fighting: bool = RM.state == RM.State.FIGHT
 			if F <= RM.blitz_to:
 				floors[F] = "blitz"
 			elif RM.overrun:
@@ -1552,7 +1602,7 @@ func _horde_probe() -> void:
 					pid += 1
 					e["_pid"] = pid
 					born[pid] = [cs.t, float(e["dist"]), float(e["dist"]), z]
-					var key := F * 100 + int(e["wave"])
+					var key := F
 					bodies[key] = int(bodies.get(key, 0)) + 1
 					roles[key] = roles.get(key, {})
 					roles[key][str(e["role"])] = true
@@ -1576,7 +1626,7 @@ func _horde_probe() -> void:
 			rsum += (roles[k] as Dictionary).size()
 		var nw := maxi(1, bodies.size())
 		var q := func(a: Array[float], f: float) -> float: return a[int(f * (a.size() - 1))] if not a.is_empty() else 0.0
-		print("== %s  floors F%d..F%d  blitz %d  overrun %d  fought %d  run %.0f s  |  wave %.1f bodies, %.1f roles" % [kind,
+		print("== %s  floors F%d..F%d  blitz %d  overrun %d  fought %d  run %.0f s  |  floor %.1f bodies, %.1f roles" % [kind,
 			floors.keys().min() if not floors.is_empty() else 0, run.floor_num, cnt["blitz"], cnt["overrun"], cnt["fought"], run.time,
 			float(bsum) / nw, float(rsum) / nw])
 		for z: String in ["cruise", "new"]:
@@ -2051,7 +2101,6 @@ func _run_army() -> void:
 	RM._refresh_stats()
 	var units_before := int(r.purchased["naji"]) + int(r.purchased["fire"])
 	r.moncoin = 5000.0
-	RM.zone = RM.Zone.CRUISE   # auto-buy rests on New Ground (GDD 5.4); these checks are about what it buys
 	Spending.auto_spend(r)
 	_check(int(r.purchased["naji"]) + int(r.purchased["fire"]) == units_before and r.level("cp:naji") > 0,
 		"auto: Act 1 auto-spend buys Power lines, no units")
@@ -2073,29 +2122,39 @@ func _run_backline() -> void:
 	r.base["naji"] = 3
 	StatSystem.rebuild(r)
 	var cs := CombatSim.new()
-	var ranged: Dictionary = {}
-	for w in 10:
-		cs.clear()
-		cs.add_wave(60, w, 0, 1.0, 0.0, false)
-		for e in cs.enemies:
-			e["spawn"] = 0.0
-			if bool(e["ranged"]):
-				ranged = e
-		if not ranged.is_empty():
-			break
+	cs.clear()
+	cs.add_floor(60, 0, 1.0, false)
+	cs.cap = 0
+	for e in cs.enemies:
+		e["spawn"] = 0.0
+	var ranged: Array = cs.enemies.filter(func(e: Dictionary) -> bool: return bool(e["ranged"]))
 	if ranged.is_empty():
-		_err("backline: no F60 wave has a ranged enemy")
+		_err("backline: the F60 stream has no ranged enemy")
 		return
+	var hurt := func() -> int:   # back-row bodies hit so far (they stand at one distance: the nearest is any of them)
+		return ranged.filter(func(e: Dictionary) -> bool: return float(e["hp"]) < float(e["max_hp"])).size()
 	var a := Army.new()
 	a.rebuild(r, 60)
 	for i in 600:
 		a.tick(1.0 / 60.0, cs, 100.0)
-	_check(is_equal_approx(float(ranged["hp"]), float(ranged["max_hp"])), "backline: back row untouched while the front stands")
+	_check(int(hurt.call()) == 0, "backline: back row untouched while the front stands")
 	StatSystem.put("dev", "backline_focus", 1.0)
 	a.rebuild(r, 60)
 	for i in 120:
 		a.tick(1.0 / 60.0, cs, 100.0)
-	_check(float(ranged["hp"]) < float(ranged["max_hp"]), "backline: Backline Focus class hits the back row")
+	_check(int(hurt.call()) > 0, "backline: Backline Focus class hits the back row")
+	# Overkill spill (GDD 3.5): a killing hit's leftover goes on to the next enemy of the pool, else to the next hit
+	var cs2 := CombatSim.new()
+	var e1 := _dummy(cs2, 30.0, 100.0)
+	var e2 := _dummy(cs2, 60.0, 1000.0)
+	var two: Array[Dictionary] = [e1, e2]
+	var arm := Army.new()
+	arm._spill(e1, 400.0, cs2.hit(e1, 400.0, true, true, false, "test"), two, cs2, false, "test")
+	_check(is_equal_approx(float(e2["hp"]), 700.0) and is_zero_approx(arm.carry),
+		"spill: the 300 a kill did not need hit the next enemy (hp %.0f)" % float(e2["hp"]))
+	var last: Array[Dictionary] = [e2]
+	arm._spill(e2, 900.0, cs2.hit(e2, 900.0, true, true, false, "test"), last, cs2, false, "test")
+	_check(is_equal_approx(arm.carry, 200.0), "spill: with nobody left the leftover waits for the army's next hit (%.0f)" % arm.carry)
 
 
 ## Focus / Spread volley (GDD 4.2): shares always sum to 1; Focus hits one enemy, Spread splits over the nearest,
@@ -2449,34 +2508,95 @@ func _run_mouse() -> void:
 	small["speed"] = 0.0
 	_check(is_same(RM.combat.pick(CombatSim.pos_of(small) + Vector2(4, 4)), small) and is_same(RM.combat.pick(head), big),
 		"mouse: of two overlapping bodies the one centred under the cursor is picked")
-	# Swarm members come from separate points; a crowd takes more lanes and queues behind full ones
+	# Swarm members come from separate points; the map's capacity holds the stream at the gate (GDD 2.3)
 	var cs := CombatSim.new()
-	cs.add_wave(5, 2, 0, 1.0, 0.0, false)
-	var swarm: Array = cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
-	var apart := swarm.size() == int(P["swarm_group_size"])
+	cs.add_floor(50, 0, 1.0, false)
+	for i in 120:
+		cs.advance(RunManager.DT)
+	var swarm: Array = cs.active().filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
+	var apart := swarm.size() >= 2
 	for i in swarm.size():
 		for j in range(i + 1, swarm.size()):
 			apart = apart and CombatSim.pos_of(swarm[i]).distance_to(CombatSim.pos_of(swarm[j])) >= CombatSim.LANE_SPREAD - 0.01
-	_check(apart, "swarm: the members of one Swarm slot start apart from each other")
+	_check(apart, "swarm: Swarm members on the field stand apart from each other")
+	# Crowd stream (GDD 2.3, decision 10 Dec 2026 (7)): the floor comes in groups on a clock, not one by one
+	var g50 := Formulas.group_size(50, Formulas.floor_slots(0))
+	var first_group := cs.active().filter(func(e: Dictionary) -> bool: return float(e["spawn"]) < float(GameData.P["group_every_s"]))
+	var waiting := cs.enemies.filter(func(e: Dictionary) -> bool: return float(e["spawn"]) > cs.t)
+	_check(first_group.size() == cs.active().size() and first_group.size() > g50 and waiting.size() > 0
+		and waiting.all(func(e: Dictionary) -> bool: return float(e["spawn"]) >= float(GameData.P["group_every_s"]) - 0.001),
+		"stream: the first group (%d slots) is on the field together, the next waits for its time" % g50)
+	var ff := CombatSim.new()
+	ff.add_floor(50, 0, 1.0, false)
+	ff.advance(RunManager.DT)
+	ff.enemies = ff.enemies.filter(func(e: Dictionary) -> bool: return float(e["spawn"]) >= float(GameData.P["group_every_s"]) - 0.001)
+	var before := {}
+	for e in ff.enemies:
+		before[int(e["seq"])] = float(e["spawn"])
+	ff.advance(RunManager.DT)
+	var shift := float(ff.enemies[0]["spawn"]) - float(before[int(ff.enemies[0]["seq"])])
+	var kept := ff.enemies.all(func(e: Dictionary) -> bool: return absf(float(e["spawn"]) - float(before[int(e["seq"])]) - shift) < 0.0001)
+	_check(not ff.active().is_empty() and ff.t < 1.0 and shift < -5.0 and kept,
+		"stream: an empty field brings the next group at once and keeps its spacing")
+	var full := CombatSim.new()
+	full.add_floor(50, 0, 1.0, false)
+	for i in int(3.0 * float(GameData.P["group_every_s"]) / RunManager.DT):
+		full.advance(RunManager.DT)
+	var cap50 := Formulas.map_cap(50)
+	_check(full.active().size() == cap50 and full.enemies.size() > cap50,
+		"map: the F50 map holds %d bodies, the rest wait at the gate (on field %d)" % [cap50, full.active().size()])
 	var lanes := {}
-	for e in cs.enemies:
-		lanes[float(e["y"])] = true
-	_check(lanes.size() == cs.enemies.size(), "lanes: every body of a small wave has its own lane")
-	_check(cs.lane_extent() <= float(CombatSim.LANE_BASE_SIDE), "lanes: a small wave fits the normal view")
+	for e in full.active():
+		lanes[int(e["lane"])] = true
+	_check(lanes.size() == full.map_lanes() and full.map_lanes() == CombatSim.lanes_for(50),
+		"lanes: a crowd spreads over every lane of the map (%d)" % full.map_lanes())
+	var first_map := CombatSim.new()
+	first_map.add_floor(1, 0, 1.0, false)
+	for i in 300:
+		first_map.advance(RunManager.DT)
+	_check(first_map.active().size() == int(GameData.P["group_first"]) and Formulas.group_size(1, 20) == int(GameData.P["group_first"])
+		and Formulas.group_size(5, 20) > Formulas.group_size(1, 20), "map: the first floors send small groups that grow floor by floor")
+	_check(Formulas.map_spawn_distance(1) < Formulas.map_spawn_distance(91) and Formulas.map_cap(1) < Formulas.map_cap(91),
+		"map: later maps are larger and hold more monsters")
+	var far := CombatSim.new()
+	far.add_floor(91, 0, 1.0, false)
+	var near := CombatSim.new()
+	near.add_floor(1, 0, 1.0, false)
+	var walk91 := (Formulas.map_spawn_distance(91) - float(far.enemies[0]["stop"])) / float(far.enemies[0]["speed"])
+	var walk1 := (Formulas.map_spawn_distance(1) - float(near.enemies[0]["stop"])) / float(near.enemies[0]["speed"])
+	_check(far.enemies[0]["role"] == near.enemies[0]["role"] and absf(walk91 - walk1) < 0.35,
+		"map: a creature crosses a large map in about the same time as a small one (%.2f s vs %.2f s)" % [walk91, walk1])
+	var sw := cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
+	var grp0 := cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] != "swarm" and float(e["spawn"]) < float(GameData.P["group_every_s"]))
+	var last_non_swarm := 0.0
+	for e in grp0:
+		last_non_swarm = maxf(last_non_swarm, float(e["spawn"]))
+	_check(not sw.is_empty() and float(sw[0]["spawn"]) > last_non_swarm, "stream: the Swarm runs in behind its group")
 	var crowd := CombatSim.new()
-	crowd.add_wave(5, 0, 12, 1.0, 0.0, false)
-	var queued := crowd.enemies.any(func(e: Dictionary) -> bool: return float(e["stop"]) >= float(GameData.roles[e["role"]]["stop"]) + CombatSim.RANK_GAP)
-	_check(is_equal_approx(crowd.lane_extent(), float(CombatSim.LANE_MAX_SIDE)) and queued,
-		"lanes: a crowd uses every lane and queues behind the full ones (%d bodies)" % crowd.enemies.size())
+	crowd.add_floor(150, 0, 1.0, false)
+	for i in 600:
+		crowd.advance(RunManager.DT)
+	var queued := crowd.active().any(func(e: Dictionary) -> bool: return float(e["back"]) >= CombatSim.RANK_GAP)
+	var true_stops := crowd.active().all(func(e: Dictionary) -> bool: return is_equal_approx(float(e["stop"]), float(GameData.roles[e["role"]]["stop"])))
+	_check(true_stops, "lanes: a rank further back is display only (every body stops at its role distance, as in the sim)")
+	_check(crowd.map_lanes() == 2 * CombatSim.LANE_MAX_SIDE + 1 and queued,
+		"lanes: a large map uses every lane and queues behind the full ones (%d on field)" % crowd.active().size())
 	var WV: Script = load("res://scenes/realm/world_view.gd")
 	_check(is_equal_approx(float(WV.call("zoom_for", 0.0)), 1.0) and is_equal_approx(float(WV.call("zoom_for", float(CombatSim.LANE_BASE_SIDE))), 1.0)
 		and float(WV.call("zoom_for", float(CombatSim.LANE_MAX_SIDE))) < 0.75, "camera: normal zoom up to the base lanes, pulled back for a crowd")
+	var z_same := true
+	for f in range(41, 51):
+		z_same = z_same and is_equal_approx(float(WV.call("map_zoom", f)), float(WV.call("map_zoom", 41)))
+	_check(z_same and is_equal_approx(float(WV.call("map_zoom", 1)), 1.0) and float(WV.call("map_zoom", 150)) < 0.75
+		and float(WV.call("map_zoom", 150)) <= float(WV.call("map_zoom", 50)),
+		"camera: the zoom is fixed per map, normal on the first maps, pulled back on large ones")
+	var d0 := Formulas.map_spawn_distance(1)
 	var e0 := _dummy(CombatSim.new(), 30.0, 1.0)
-	var e1 := _dummy(CombatSim.new(), float(P["spawn_distance_px"]), 1.0)
+	var e1 := _dummy(CombatSim.new(), d0, 1.0)
 	var x0 := CombatSim.pos_of(e0).x
 	var x1 := CombatSim.pos_of(e1).x
-	CombatSim.far_stretch = 0.5 / float(P["spawn_distance_px"])
-	_check(CombatSim.pos_of(e0).x - x0 < 2.0 and is_equal_approx(CombatSim.pos_of(e1).x - CombatSim.HERO_POS.x, float(P["spawn_distance_px"]) * 1.5),
+	CombatSim.far_stretch = 0.5 / d0
+	_check(CombatSim.pos_of(e0).x - x0 < 2.0 and is_equal_approx(CombatSim.pos_of(e1).x - CombatSim.HERO_POS.x, d0 * 1.5),
 		"camera: the approach is stretched far from the hero and true to scale next to it")
 	CombatSim.far_stretch = 0.0
 	_check(is_equal_approx(CombatSim.pos_of(e1).x, x1), "camera: no stretch at normal zoom")
@@ -2634,7 +2754,7 @@ func _run_atmosphere() -> void:
 
 
 ## Hero animation (GDD 13) and the two short beats around a run (GDD 2.5): every clip has its sheet; the clip follows
-## the walking pace, casts and hits; each ending has its own clip and word; the Revive intro holds the first wave;
+## the walking pace, casts and hits; each ending has its own clip and word; the Revive intro holds the start floor;
 ## the run end banner waits, can be skipped and then lets the next screen open.
 func _run_hero() -> void:
 	var RM: Node = RunManager
@@ -2651,7 +2771,7 @@ func _run_hero() -> void:
 	h.tick(0.1, 0.0)
 	_check(h.clip() == "idle", "hero: stands while fighting")
 	h.tick(0.1, 34.0)
-	_check(h.clip() == "walk", "hero: walks between waves")
+	_check(h.clip() == "walk", "hero: walks at a walking pace (speeding up, slowing down)")
 	h.tick(0.1, 90.0)
 	_check(h.clip() == "run", "hero: runs between floors")
 	h.cast()
@@ -2702,9 +2822,8 @@ func _run_hero() -> void:
 	_check(RM.intro_left <= 0.0 and RM.run.time > t0, "intro: the run starts after the pause")
 	RM.state = RunManager.State.FLOOR_TRANSITION
 	_check(float(WV.call("pace_target")) >= HeroAnim.RUN_PACE, "pace: the hero runs to the next floor")
-	RM.state = RunManager.State.WAVE_GAP
-	var gap_pace := float(WV.call("pace_target"))
-	_check(gap_pace >= HeroAnim.WALK_PACE and gap_pace < HeroAnim.RUN_PACE, "pace: the hero walks between waves")
+	RM.state = RunManager.State.FIGHT
+	_check(is_equal_approx(float(WV.call("pace_target")), 0.0), "pace: the hero stands while the floor's stream comes")
 	RM.state = RunManager.State.BOSS
 	_check(is_equal_approx(float(WV.call("pace_target")), 0.0), "pace: the hero stands in a fight")
 	RM.begin_intro(&"revive")
@@ -2749,7 +2868,7 @@ func _dummy(cs: CombatSim, dist: float, hp: float, y := 0.0) -> Dictionary:
 	var e := {
 		"role": "front", "hp": hp, "max_hp": hp, "dmg": 0.0, "interval": 1.0, "speed": 60.0, "stop": 10.0,
 		"resist": 0.0, "coin": 1.0, "ranged": false, "dist": dist, "y": CombatSim.HERO_POS.y + y, "spawn": 0.0,
-		"atk": 0.0, "wave": 0, "harmless": true, "boss": false, "flash": 0.0,
+		"atk": 0.0, "lane": 0, "seq": 0, "harmless": true, "boss": false, "flash": 0.0,
 	}
 	e.merge(CombatSim.STATUS.duplicate(true))
 	cs.enemies.append(e)
@@ -2870,7 +2989,7 @@ func _run_card_fx() -> void:
 
 
 ## GDD 15.6-B #7: fixed armies at F30/F60/F100 - Army.expected equals sim.compute_power (1e-9);
-## the discrete fight's average wave time and damage taken stay within +-15% of sim.fight.
+## the discrete fight's average floor time and damage taken stay within +-15% of sim.fight.
 func _run_scenarios() -> void:
 	var RM: Node = RunManager
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(VECTORS))
@@ -2905,8 +3024,8 @@ func _run_scenarios() -> void:
 			if absf(float(pw[k]) - want) > tol * maxf(1.0, absf(want)):
 				bad.append("%s=%s want %s" % [k, str(pw[k]), str(want)])
 		_check(bad.is_empty(), "scenario F%d: Army.expected = sim.compute_power %s" % [F, str(bad)])
-		# discrete fight, 20 waves (w = k mod 10), full HP each wave, Auto-Strike on the primary target; repeated with
-		# SCENARIO_SEEDS seeds: the sim is an expected-value flow, one random 20-wave sample is as noisy as the tolerance
+		# discrete fight, whole floors (one enemy stream each), full HP each floor, Auto-Strike on the primary target;
+		# repeated with SCENARIO_SEEDS seeds: the sim is an expected-value flow, one random sample is as noisy as the tolerance
 		var tsum := 0.0
 		var dsum := 0.0
 		var n := 0
@@ -2917,14 +3036,14 @@ func _run_scenarios() -> void:
 			RM._reset_run_side()
 			RM.mark_dirty()
 			RM._refresh_stats()
-			var one := _fight_waves(r, int(sc["waves"]))
+			var one := _fight_floors(r, int(sc["floors"]))
 			if one.is_empty():
 				died = true
 				break
 			tsum += float(one[0])
 			dsum += float(one[1])
-			n += int(sc["waves"])
-			per_seed.append("%.0f%%" % ((float(one[1]) / int(sc["waves"]) / maxf(1e-9, float(sc["avg_dmg"])) - 1.0) * 100.0))
+			n += int(sc["floors"])
+			per_seed.append("%.0f%%" % ((float(one[1]) / int(sc["floors"]) / maxf(1e-9, float(sc["avg_dmg"])) - 1.0) * 100.0))
 		var at := tsum / maxi(1, n)
 		var ad := dsum / maxi(1, n)
 		var st := float(sc["avg_time"])
@@ -2933,8 +3052,8 @@ func _run_scenarios() -> void:
 			F, at, st, (at / st - 1.0) * 100.0, NumberFormat.fmt(ad), NumberFormat.fmt(sd), (ad / maxf(1e-9, sd) - 1.0) * 100.0,
 			", ".join(per_seed)])
 		var lim := float(sc["tolerance"])
-		_check(not died, "scenario F%d: hero survives every wave" % F)
-		_check(absf(at / st - 1.0) <= lim, "scenario F%d: avg wave time within %d%% of sim" % [F, int(lim * 100)])
+		_check(not died, "scenario F%d: hero survives every floor" % F)
+		_check(absf(at / st - 1.0) <= lim, "scenario F%d: avg floor time within %d%% of sim" % [F, int(lim * 100)])
 		# damage: relative when it matters, absolute (2% of max HP) when the sim takes almost none
 		var dlim := float(sc["dmg_tolerance"])
 		_check(absf(ad - sd) <= maxf(dlim * sd, 0.02 * r.max_hp), "scenario F%d: avg damage within %d%% of sim" % [F, int(dlim * 100)])
@@ -3070,7 +3189,6 @@ func _run_fusion() -> void:
 	r.fusion_bank = 0.0
 	var paid: float = RM._pay(1.0e6)
 	_check(is_equal_approx(r.fusion_bank, paid * 0.5), "fusion: Reserve banks its share of income")
-	RM.zone = RM.Zone.CRUISE   # auto-buy rests on New Ground (GDD 5.4)
 	Spending.auto_spend(r)
 	_check(r.moncoin >= r.fusion_bank - 1e-6 and r.moncoin < paid, "fusion: auto-buy spends only above the Reserve")
 	# Excluded Classes: auto-recruit skips them
@@ -3303,11 +3421,11 @@ func _run_endless() -> void:
 	_check(RM.run.asc_charges == 1 and RM.run.rc_earned == 0, "endless: a Boss Pass in the band charges, pays no RC")
 	# enemy shift
 	RM.run.floor_num = 250
-	RM._start_wave(0)
+	RM._start_fight()
 	var e: Dictionary = RM.combat.enemies[0]
 	var role_hp := float(GameData.roles[str(e["role"])]["hp"])
 	_check(is_equal_approx(float(e["max_hp"]), Formulas.enemy_hp(250, Profile.asc, role_hp * Formulas.pack_hp_mult(250)))
-		and Formulas.hp(250, Profile.asc) < Formulas.hp(250, 0), "endless: wave enemies use the Ascension floor")
+		and Formulas.hp(250, Profile.asc) < Formulas.hp(250, 0), "endless: floor enemies use the Ascension floor")
 	RM.dev_boss(270)
 	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.boss_hp(270, Profile.asc)),
 		"endless: the boss uses the Ascension floor")
@@ -3488,12 +3606,18 @@ func _run_perf() -> void:
 	RM.run.fusions["fire+water"] = {"stars": 2, "units_naji": 20.0, "units_a": 20.0, "units_b": 20.0}
 	RM.mark_dirty()
 	var t_buy := Time.get_ticks_usec()
-	Spending.auto_spend(RM.run)   # the skipped floors' lump is spent once, before the measurement
+	Spending.auto_spend(RM.run)   # the Revive lump is spent before the measurement (one call may not finish it)
 	print("  perf: first auto-buy of the Revive lump %.1f ms" % ((Time.get_ticks_usec() - t_buy) / 1000.0))
-	RM._start_wave(0)
-	for w in 12:
-		RM.combat.add_wave(F, w % 10, 6, 1.0, 0.0, true, Profile.asc)
+	for i in 10:
+		var before: float = RM.run.moncoin
+		Spending.auto_spend(RM.run)
+		if is_equal_approx(float(RM.run.moncoin), before):
+			break
+	RM._start_fight()
+	RM.combat.add_floor(F, 6, 1.0, true, Profile.asc)
+	RM.combat.cap = 0   # stress: the whole crowd on the field at once (a map holds far fewer)
 	for e: Dictionary in RM.combat.enemies:
+		e["spawn"] = 0.0
 		e["hp"] = float(e["hp"]) * 1.0e6   # they must live through the measurement
 		e["max_hp"] = e["hp"]
 		e["harmless"] = true               # and the hero must too
@@ -3634,39 +3758,39 @@ func _run_resume() -> void:
 	RM.force_auto_strike = false
 
 
-## Plays waves 0..count-1 (w = k mod 10) at full HP with the wave gap reload before each; returns [time sum,
-## damage sum], or [] when the hero dies or a wave does not end.
-func _fight_waves(r: RunState, count: int) -> Array:
+## Plays `count` whole floors (one enemy stream each) at full HP with the floor transition reload before each;
+## returns [time sum, damage sum], or [] when the hero dies or a floor does not end.
+func _fight_floors(r: RunState, count: int) -> Array:
 	var RM: Node = RunManager
 	RM.force_auto_strike = true
 	RM.zone = RM.Zone.NEW_GROUND
-	RM.waves_this_floor = int(GameData.P["waves_per_floor"]) + 1
 	var res := [0.0, 0.0]
-	var cb := func(_f: int, _w: int) -> void:
+	var cb := func(_f: int) -> void:
 		res[0] = RM.state_t
 		res[1] = r.max_hp - r.hero_hp
-	EventBus.wave_cleared.connect(cb)
+	EventBus.fight_cleared.connect(cb)
 	var out := [0.0, 0.0]
 	var gap := CombatSim.new()
 	for k in count:
 		r.hero_hp = r.max_hp
 		res[0] = -1.0
-		# the wave gap as in the game: Majimon reload with no enemies on the field
+		# the floor transition as in the game: Majimon reload with no enemies on the field
 		for i in int(SCENARIO_RELOAD_S / RM.DT):
 			RM.army.tick(RM.DT, gap, r.max_hp)
-		RM._start_wave(k % 10)
+		RM.floor_count = Formulas.floor_slots(int(StatSystem.add("wave_density")))
+		RM._start_fight()
 		var steps := 0
 		while res[0] < 0.0 and RM.state != RM.State.END and steps < 60 * 180:
 			RM.combat_step(RM.DT)
 			steps += 1
 		if RM.state == RM.State.END or res[0] < 0.0:
-			print("  fight stopped: wave %d, state %d, reason %s, hp %.0f/%.0f, enemies %d, %.1f s" % [k, RM.state,
+			print("  fight stopped: floor %d, state %d, reason %s, hp %.0f/%.0f, enemies %d, %.1f s" % [k, RM.state,
 				r.death_reason, r.hero_hp, r.max_hp, RM.combat.enemies.size(), steps * RM.DT])
 			out = []
 			break
 		out[0] += float(res[0])
 		out[1] += float(res[1])
-	EventBus.wave_cleared.disconnect(cb)
+	EventBus.fight_cleared.disconnect(cb)
 	RM.force_auto_strike = false
 	RM.combat.clear()
 	RM._enter(RM.State.IDLE)

@@ -5,9 +5,9 @@ extends Node
 signal enemy_killed(role: StringName, coins: float, is_boss: bool)
 ## A dead enemy left the field at a world position (display: its death clip plays there).
 signal enemy_fell(pos: Vector2, role: StringName, is_boss: bool)
-## Every enemy of a wave is dead.
-signal wave_cleared(floor_num: int, wave: int)
-## The last wave (and boss, if any) of a floor is done.
+## Every enemy of a floor's stream is dead (before its boss, if any).
+signal fight_cleared(floor_num: int)
+## A floor is done: its stream and its boss (or Boss Pass), if any.
 signal floor_cleared(floor_num: int)
 ## A floor boss was killed in combat.
 signal boss_killed(floor_num: int, first_in_cycle: bool)
@@ -45,7 +45,8 @@ signal run_intro(kind: StringName, seconds: float)
 signal damage_dealt(pos: Vector2, amount: float, crit: bool)
 ## The Blitz scene started: floors from_floor..to_floor are crossed without a fight in `seconds` (GDD 2.4).
 signal blitz_started(from_floor: int, to_floor: int, seconds: float)
-## The Blitz scene is over: the coins its floors paid in total.
+## Revive skipped floors from_floor..to_floor (finished regions, GDD 2.4): they pay no coins; moncoin is the Head
+## Start the run begins with (nodecoin stays 0).
 signal blitz_finished(from_floor: int, to_floor: int, moncoin: float, nodecoin: float)
 ## A hero skill was used (nova / rally / guard); seconds = how long its effect lasts (0 for an instant one).
 signal hero_skill_used(id: StringName, seconds: float)

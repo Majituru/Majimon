@@ -19,21 +19,17 @@ const FORMATION_Y := [-48.0, 16.0, -112.0, 80.0]
 const HERO_SPRITE_OFFSET := Vector2(0, -8)
 ## Width of the hero's ground shadow as a share of the figure height (the animation cell is wider than the figure).
 const HERO_SHADOW_W := 0.52
-## Walking pace of the hero in world px per second; the region layers scroll left by it. The hero stands while it
-## fights (the ground holds still), walks on between waves and runs to the next floor (and through the Blitz scene and Overrun floors).
-const PACE_WALK := 34.0
+## Running pace of the hero in world px per second; the region layers scroll left by it. The hero stands while it
+## fights (the ground holds still) and runs to the next floor (and through Overrun floors).
 const PACE_RUN := 90.0
-## Share of the remaining way to the wanted pace covered per second (a short gap between waves is only a few steps).
+## Share of the remaining way to the wanted pace covered per second.
 const PACE_RATE := 6.0
 ## Hit feedback on the hero sprite: tint and its fade time in seconds.
 const HURT_TINT := Color(1.6, 0.62, 0.62)
 const HURT_FLASH := 0.16
-## Camera (GDD 13.1): the view pulls back when enemies use more lanes than fit, and returns slowly. Speeds are the
-## share of the remaining way covered per second; the widest framing is kept ZOOM_HOLD seconds so the camera does not
-## pump between waves.
-const ZOOM_OUT_RATE := 3.0
-const ZOOM_IN_RATE := 0.9
-const ZOOM_HOLD := 5.0
+## Camera (GDD 13.1): the zoom is fixed per map (region) and eases to a new map's zoom at this share of the remaining
+## way per second; it never follows the crowd, so it does not pump in and out.
+const ZOOM_RATE := 1.2
 ## World px kept between the outermost lane and the edge of the framed band (about one body).
 const ZOOM_MARGIN := 34.0
 ## Enemies enter this far inside the right edge of the view (world px at normal zoom).
@@ -73,8 +69,6 @@ var _army: Array[Dictionary] = []   # army on the field, one entry per class or 
 var _slots: Dictionary = {}         # entry id -> formation slot, kept while the entry stays on the field
 var _sparks: Array[Dictionary] = []   # Mouse spell impacts: {p, t, a (start angle)}
 var _zoom := 1.0        # camera zoom: 1 = normal view, smaller = pulled back
-var _held_ext := 0.0    # widest lane extent seen lately (the camera frames it)
-var _hold_t := 0.0      # seconds the held extent still stands
 var _font: Font = UiTheme.font("title")
 var _scroll := 0.0
 var _pace := 0.0        # current walking pace (world px per second)
@@ -223,9 +217,27 @@ func _on_enemy_fell(pos: Vector2, role: StringName, is_boss: bool) -> void:
 
 ## Zoom that frames `ext` lanes on each side of the hero line (1 = normal view).
 static func zoom_for(ext: float) -> float:
-	var base := CombatSim.LANE_BASE_SIDE * CombatSim.LANE_SPREAD + ZOOM_MARGIN
-	var lowest := base / (CombatSim.LANE_MAX_SIDE * CombatSim.LANE_SPREAD + ZOOM_MARGIN)
-	return clampf(base / (ext * CombatSim.LANE_SPREAD + ZOOM_MARGIN), lowest, 1.0)
+	return clampf(_zoom_base() / (ext * CombatSim.LANE_SPREAD + ZOOM_MARGIN), lowest_zoom(), 1.0)
+
+
+## World px from the hero line to the edge of the framed band at normal zoom.
+static func _zoom_base() -> float:
+	return CombatSim.LANE_BASE_SIDE * CombatSim.LANE_SPREAD + ZOOM_MARGIN
+
+
+## Farthest the camera pulls back: every lane of the largest map in view.
+static func lowest_zoom() -> float:
+	return _zoom_base() / (CombatSim.LANE_MAX_SIDE * CombatSim.LANE_SPREAD + ZOOM_MARGIN)
+
+
+## Fixed zoom of floor F's map (GDD 13.1): it frames every lane of the map (CombatSim.lanes_for) and its spawn distance
+## at the right edge, whichever needs more room; the same for every floor and the boss of a region.
+static func map_zoom(F: int) -> float:
+	@warning_ignore("integer_division")
+	var side := CombatSim.lanes_for(F) / 2
+	var view := Vector2(Visuals.world_view_size())
+	var by_dist := (view.x - SPAWN_INSET) / (CombatSim.HERO_POS.x + Formulas.map_spawn_distance(F))
+	return minf(zoom_for(float(side)), clampf(by_dist, lowest_zoom(), 1.0))
 
 
 ## The part of the world the camera shows, in view coordinates (before world_origin). The view scales around the left
@@ -236,27 +248,16 @@ func view_rect() -> Rect2:
 	return Rect2(Vector2(0.0, pivot_y - pivot_y / _zoom), view / _zoom)
 
 
-## Camera (GDD 13.1): follows the lanes in use, sets the SubViewport transform and the approach stretch that keeps
-## the spawn point at the right edge of the view.
+## Camera (GDD 13.1): holds the current map's fixed zoom (easing once when the region changes), sets the SubViewport
+## transform and the approach stretch that keeps the map's spawn point at the right edge of the view.
 func _update_camera(delta: float) -> void:
-	var ext := 0.0
+	var F := RunManager.run.floor_num if RunManager.run != null else 1
 	if RunManager.run != null and RunManager.state != RunManager.State.IDLE and RunManager.state != RunManager.State.END:
-		ext = RunManager.combat.lane_extent()
-		if RunManager.state == RunManager.State.OVERRUN:
-			ext = 0.0   # an Overrun floor falls before its crowd is seen: no need to pull back
-	if ext >= _held_ext:
-		_held_ext = ext
-		_hold_t = ZOOM_HOLD
-	elif not RunManager.paused:
-		_hold_t -= delta
-		if _hold_t <= 0.0:
-			_held_ext = ext
-	var target := zoom_for(_held_ext)
-	var rate := ZOOM_OUT_RATE if target < _zoom else ZOOM_IN_RATE
-	_zoom += (target - _zoom) * (1.0 - exp(-rate * delta))
-	if absf(target - _zoom) < 0.0005:
-		_zoom = target
-	var spawn := float(GameData.P["spawn_distance_px"])
+		var target := map_zoom(F)
+		_zoom += (target - _zoom) * (1.0 - exp(-ZOOM_RATE * delta))
+		if absf(target - _zoom) < 0.0005:
+			_zoom = target
+	var spawn := Formulas.map_spawn_distance(F)
 	var view := Vector2(Visuals.world_view_size())
 	CombatSim.far_stretch = (((view.x - SPAWN_INSET) / _zoom - CombatSim.HERO_POS.x) / spawn - 1.0) / spawn
 	var vp := get_viewport() as SubViewport
@@ -288,8 +289,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			RunManager.toggle_auto_strike()
 
 
-## Walking pace the hero wants now: 0 while it fights or waits, a walk between waves, a run between floors, through
-## the Blitz scene (until its regroup pause) and through a floor the army overruns.
+## Walking pace the hero wants now: 0 while it fights or waits, a run between floors and through a floor the army
+## overruns (it walks while it speeds up and slows down).
 static func pace_target() -> float:
 	var RM := RunManager
 	if RM.run == null or RM.intro_left > 0.0:
@@ -299,8 +300,6 @@ static func pace_target() -> float:
 			return PACE_RUN
 		RunManager.State.OVERRUN:
 			return PACE_RUN
-		RunManager.State.WAVE_GAP:
-			return PACE_WALK
 	return 0.0
 
 
@@ -326,7 +325,7 @@ func _draw() -> void:
 	var hero_tint := Color.WHITE.lerp(HURT_TINT, _hero_flash / HURT_FLASH)
 	var hero_at := CombatSim.HERO_POS + HERO_SPRITE_OFFSET
 	var hero_h := float(Visuals.SPRITE_H["hero"])
-	var foes: Array = [] if RunManager.intro_left > 0.0 else RunManager.combat.active()   # the first wave shows after the Revive intro
+	var foes: Array = [] if RunManager.intro_left > 0.0 else RunManager.combat.active()   # the stream shows after the Revive intro
 	foes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))   # lower lanes in front
 	_draw_shadows(foes, hero_at, hero_h)   # every shadow first: a shadow never covers a body
 	_draw_army()

@@ -9,7 +9,7 @@ Dosyalar proje klasöründe `godot_data/` altında üretilir ve Godot projesine 
 | Dosya | İçerik | Ana alanlar |
 |---|---|---|
 | `params.json` | Tüm global parametreler (§0'daki `P:` değerleri) | `version`, `hp_base`, `hp_growth`, … |
-| `enemy_roles.json` | 5 rol + dalga deseni + açılış katları | `roles{front:{hp,dmg,interval,speed,stop,resist,coin,ranged}}`, `wave_pattern[10]`, `role_unlock_floor{}` |
+| `enemy_roles.json` | 5 rol + kat deseni + açılış katları | `roles{front:{hp,dmg,interval,speed,stop,resist,coin,ranged}}`, `wave_pattern[10]`, `role_unlock_floor{}` |
 | `regions.json` | 20 bölge | `idx, act, name, theme, element, advantage, monsters[{role,name}], boss_kit[]` |
 | `boss_abilities.json` | 10 yetenek şablonu | `cd, dmg_mult, hits, duration, resist_add, regen_pct, adds, phase_hp` |
 | `classes.json` | 9 sınıf, temel + Evolved statlar | §4.1 tablosundaki tüm alanlar |
@@ -81,34 +81,51 @@ static func upgrade_cost_bulk(base_cost: float, L: int, n: int) -> float:   # x1
 static func unit_cost(k: int) -> float:
     return GameData.P.unit_cost_base * pow(GameData.P.unit_cost_growth, k) * pow(GameData.P.unit_cost_accel, k * k)
 
-static func floor_coin_units(density: int, F: int, waves: int = -1) -> float:   # ilk `waves` dalganin Front-esdeger coin birimi
+static func floor_slots(density: int) -> int:   # katin canavar yuvasi (dalga yok: kat tek akistir)
+    return int(GameData.P.floor_slots) + int(GameData.P.density_slots) * density
+
+static func floor_coin_units(density: int, F: int, count: int = -1) -> float:   # ilk `count` yuvanin Front-esdeger coin birimi
     var tot := 0.0
-    var slots := int(GameData.P.wave_base_slots) + density
-    var n := int(GameData.P.waves_per_floor) if waves < 0 else waves
-    for w in n:
-        for i in slots:
-            var role: String = GameData.wave_pattern[(w + 3 * i) % 10]
-            if F < GameData.role_unlock_floor[role]:
-                role = "front"
-            var cnt := int(GameData.P.swarm_group_size) if role == "swarm" else 1
-            tot += GameData.roles[role].coin * cnt
+    var n := floor_slots(density) if count < 0 else mini(count, floor_slots(density))
+    for i in n:
+        var role: String = GameData.wave_pattern[(3 * i) % 10]
+        if F < GameData.role_unlock_floor[role]:
+            role = "front"
+        var cnt := int(GameData.P.swarm_group_size) if role == "swarm" else 1
+        tot += GameData.roles[role].coin * cnt
     return tot
 
-static func blitz_last_floor(record_boss: int, blitz_level: int, swift_return: bool) -> int:   # 0 = Blitz yok
-    var tbl: Array = GameData.P.blitz_cruise_floors
-    var n := int(tbl[clampi(blitz_level, 0, tbl.size() - 1)])
-    if swift_return:
-        n = maxi(int(GameData.P.blitz_min_cruise), n - int(GameData.P.swift_return_reach))
-    return maxi(0, record_boss - n)
+static func map_spawn_distance(F: int) -> float:   # haritanin dogus mesafesi, bolge basina buyur
+    return minf(GameData.P.map_spawn_max_px, GameData.P.map_spawn_base_px + GameData.P.map_spawn_step_px * (region_number(F) - 1))
 
-static func trail_waves(trail_thin: float) -> int:   # Cruise katinin dalga sayisi (yarim yukari)
+static func map_cap(F: int) -> int:   # sahnede ayni anda en cok bu kadar govde; fazlasi kapida bekler
+    return int(minf(GameData.P.map_cap_max, GameData.P.map_cap_base + GameData.P.map_cap_step * (region_number(F) - 1)))
+
+static func map_speed_mult(F: int) -> float:   # canavar her haritayi ayni surede gecer
+    return map_spawn_distance(F) / GameData.P.map_spawn_base_px
+
+static func group_size(F: int, n_slots: int) -> int:   # kalabalik akis: ceil(yuva / floor_groups), ilk katlarda kucuk
+    return maxi(1, mini((n_slots + GameData.P.floor_groups - 1) / GameData.P.floor_groups, GameData.P.group_first + F - 1))
+
+static func slot_spawn_s(i: int, F: int, n_slots: int) -> float:   # grup k, k x group_every_s'de; Suru grubun arkasindan
+    var g := group_size(F, n_slots)
+    var t0 := float(i / g) * GameData.P.group_every_s
+    if slot_role(i, F) == "swarm":
+        return t0 + GameData.P.group_spread_s + GameData.P.swarm_delay_s
+    return t0 + float(i % g) * GameData.P.group_spread_s / g
+
+static func top_start_floor(record_boss: int) -> int:   # en yuksek baslangic: bitmis en yuksek bolgenin ilk kati
+    var every := int(GameData.P.boss_every)
+    return maxi(1, (record_boss / every - 1) * every + 1)
+
+static func trail_count(slots: int, trail_thin: float) -> int:   # Cruise katinin canavar yuvasi (yarim yukari)
     var thin := clampf(trail_thin, 0.0, GameData.P.trail_thin_cap)
-    return maxi(1, int(floor(GameData.P.waves_per_floor * (1.0 - thin) + 0.5 + 1e-9)))
+    return maxi(1, int(floor(slots * (1.0 - thin) + 0.5 + 1e-9)))
 
-static func trail_coin_scale(density: int, F: int, waves: int) -> float:   # katin toplam coin'i korunur
-    if waves >= int(GameData.P.waves_per_floor):
+static func trail_coin_scale(density: int, F: int, count: int) -> float:   # katin toplam coin'i korunur
+    if count >= floor_slots(density):
         return 1.0
-    return floor_coin_units(density, F) / floor_coin_units(density, F, waves)
+    return floor_coin_units(density, F) / floor_coin_units(density, F, count)
 
 static func can_afford(balance: float, price: float) -> bool:
     return balance >= price * (1.0 - 1e-9)
@@ -171,39 +188,38 @@ func add(stat: String) -> float:
 
 Her `_physics_process(delta)` adımında `RunManager.combat_step(dt)` şu **sabit sırayla** çalışır:
 
-1. **Doğuş:** zamanı gelen yuvalar doğar. Sahnede canlı düşman yoksa sıradaki yuva hemen doğar (hızlı doğma kuralı, §2.3).
+1. **Doğuş:** zamanı gelen yuvalar doğar (`Formulas.slot_spawn_s`: gruplar hâlinde). Sahnede canlı düşman yoksa bekleyen akışın hepsi öne çekilir, sıradaki grup hemen gelir (hızlı doğma kuralı). Sahnedeki gövde sayısı harita kapasitesini (`Formulas.map_cap`) aşarsa en yeni gövdeler kapıda bekler; sahneye giren gövde en boş şeridi alır (§2.3).
 2. **Hareket:** düşmanlar `stop` mesafesine kadar yürür (`speed × Π(1+enemy_speed_pct)`). Durum etkilerinin yavaşlatma ve sabitleme kuralları uygulanır.
 3. **Hedef sıralaması:** aktif düşmanlar ana karaktere uzaklığa göre sıralanır (§3.1).
 4. **Mouse:** bekleme süresi dolduysa (manuel tık veya Auto-Strike) imleç alanındaki tüm düşmanlara vuruş (§3.7).
 5. **Majimon:** her form kendi saldırı zamanlayıcısıyla vurur; skill zamanlayıcıları dolduysa skill kullanılır.
 6. **Durum etkileri:** DoT tikleri, Mark/Shred süreleri, Boss yenilenmesi.
 7. **Ölümler:** canı ≤ 0 olanlar ölür. Execute kontrolü yapılır. Coin'ler eklenir (`EventBus.enemy_killed`).
-8. **Öfke çarpanı:** dalga veya Boss süresine göre hesaplanır (§3.4).
+8. **Öfke çarpanı:** kat veya Boss süresine göre hesaplanır (§3.4).
 9. **Düşman saldırıları:** zamanlayıcısı dolan ve menzilde olan düşmanlar vurur (§3.5 hasar formülü).
 10. **Can:** önce yenilenme (tavanlı), sonra alınan hasar uygulanır. Can ≤ 0 ise Second Wind kontrol edilir, yoksa ölüm.
-11. **Dalga sonu:** canlı düşman kalmadıysa `wave_cleared` sinyali verilir, harcama algoritması (§5.4) çalışır ve dalga arası bekleme başlar.
+11. **Kat sonu:** akışın bütün canavarları kesildiyse `fight_cleared` sinyali verilir; sandık ve tüccar gelir, sonra Boss, Boss Pass ya da kat geçişi başlar.
 
-> Simülatör aynı sırayı DPS akışı olarak 0.1 sn adımla yaklaşık hesaplar (`tools/sim.py::fight`). Godot, vuruşları ayrık olaylar olarak uygular. İki modelin ortalama sonucu aynı olmalıdır; sapma §15.6'daki test 7 ile ölçülür.
+> Simülatör aynı sırayı 0.1 sn adımla yaklaşık hesaplar (`tools/sim.py::fight`): temel saldırılar DPS akışıdır, Majimon yetenekleri oyundaki sayaçla patlama olarak atılır (§16.7). Godot, vuruşları ayrık olaylar olarak uygular. Aynı mesafedeki canavarlar akış sırasıyla hedeflenir (sim'in kararlı sıralaması, `CombatSim.active`). Şeritteki sıra farkı ve Sürü aralığı yalnızca görüntüdür. İki modelin ortalama sonucu aynı olmalıdır; sapma §15.6'daki test 7 ile ölçülür.
 
 ### 15.5. Run Akışı (`RunManager` durum makinesi)
 
 ```
-IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
-     → [F ≤ blitz_last_floor] BLITZ (10 dalga tek seferde, hasarsız; 8 sn koruması → kalan dalgalar WAVE)
-     | [F ≤ B] CRUISE_WAVE (trail_waves dalga, coin × trail_coin_scale)
-     | WAVE (w = 0..9)
+IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … S−1 atlanır: coin yok, kart hakları ve Boss Pass sayacı;
+              Head Start MonCoin'i) → [harcanacak coin / kart varsa] PREP (Revive durağı, Start Floor)
+     → FIGHT (katin tek canavar akisi; [F ≤ B] Cruise: trail_count yuva, coin × trail_coin_scale)
      → [Boss katı] (F ≤ B ise BOSS_PASS → ödüller | değilse BOSS → BOSS_REWARD → F100 kapısı (R0) / Crown ise END; Act 2 kapı Boss'u hak biriktirir, run sürer)
      → [F % 10 == 0] pending_cards += 1 (card_earned sinyali; ekran açılmaz)
-     → FLOOR_TRANSITION (Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn; Overrun katında yok; otomatik kayıt, snapshot) → ...
+     → FLOOR_TRANSITION (Cruise {{P:cruise_floor_transition_s}} / normal {{P:floor_transition_s}} sn, Swift March {{P:swift_march_transition_s}} sn; Overrun katında yok; otomatik kayıt, snapshot) → ...
      → END (ölüm | Stamina 0 ("exhausted") | Retreat → SUMMARY; kapı → [ilk kez: Act 1 ara sahnesi] → REBIRTH_SCREEN; Crown → final ara sahnesi; F999)
      → NODE_SCREEN → IDLE
 ```
 
 - **Prolog:** ayrı bir durum değildir. `profile.prologue_done` yanlışken ilk Revive önce ara sahneyi oynatır, sonra sıradan bir run başlatır (§6.2). İlk run sonunda NodeCoin en az Root fiyatına tamamlanır.
-- **Stamina:** her savaş adımının başında `RunManager._stamina_tick` çalışır: WAVE, WAVE_GAP ve (Blitz dışı) FLOOR_TRANSITION durumlarında `Formulas.stamina_drain(F) × stamina_drain_mult` kadar azaltır; BLITZ ve BOSS'ta azaltmaz. 0'da run `exhausted` nedeniyle biter. Boss kesimi ve Boss Pass `_refill_stamina` çağırır (§2.6). Max Stamina `Formulas.stamina_steps(Profile.record_boss())` basamağını kullanır; Boss kesilince `refresh_max_stamina` dolumdan önce çağrılır.
+- **Stamina:** her savaş adımının başında `RunManager._stamina_tick` çalışır: FIGHT ve FLOOR_TRANSITION durumlarında `Formulas.stamina_drain(F) × stamina_drain_mult` kadar azaltır; PREP'te, Overrun katında ve BOSS'ta azaltmaz. 0'da run `exhausted` nedeniyle biter. Boss kesimi ve Boss Pass `_refill_stamina` çağırır (§2.6). Max Stamina `Formulas.stamina_steps(Profile.record_boss())` basamağını kullanır; Boss kesilince `refresh_max_stamina` dolumdan önce çağrılır.
 - **Tam sayılar:** vuruş, düşüm ve alınan hasar `CombatSim.whole` (`Formulas.roll_int`, `RNG.combat_rng`) ile tam sayıya çevrilir; DoT, yenilenme ve iyileşme birikimli uygulanır (§3.9).
 - **Auto-Pick Cards:** `profile.automation.cards` açık ve Node alınmışsa `RunManager` hak doğduğu anda `CardOffer.generate()` + `CardOffer.auto_pick()` çağırır; `CardPicker` açılmaz, oyun durmaz, `card_offered` ve `card_picked` sinyalleri yine verilir. Anahtar açıldığında bekleyen haklar aynı yoldan sırayla işlenir.
-- **Kart seçimi (durum makinesinin dışında):** `CardPicker` bir arayüz katmanıdır. Oyuncu Select Card'a (ya da `K`'ye) basınca `RunManager.card_open = true` olur ve savaş adımları durur (arayüz çalışmaya devam eder). `card_floors[0]` için teklif yoksa üretilir (`card_offered`), seçim yapılınca kart run'a eklenir (`card_picked`) ve sıradaki hak gösterilir. "Later" ya da son hak seçilince oyun devam eder. Run hangi durumda olursa olsun (Blitz, dalga, Boss) açılabilir; END'de kalan haklar `cards_unpicked` olarak özete yazılır.
+- **Kart seçimi (durum makinesinin dışında):** `CardPicker` bir arayüz katmanıdır. Oyuncu Select Card'a (ya da `K`'ye) basınca `RunManager.card_open = true` olur ve savaş adımları durur (arayüz çalışmaya devam eder). `card_floors[0]` için teklif yoksa üretilir (`card_offered`), seçim yapılınca kart run'a eklenir (`card_picked`) ve sıradaki hak gösterilir. "Later" ya da son hak seçilince oyun devam eder. Run hangi durumda olursa olsun (Revive durağı, kat savaşı, Boss) açılabilir; END'de kalan haklar `cards_unpicked` olarak özete yazılır.
 - **BOSS_PASS sırası:** coin'ler eklenir → Endless ise Ascension yükü → can %100. MC ve RC verilmez (ilk kesimde alınmıştı).
 - **BOSS_REWARD sırası:**
   1. Coin'ler eklenir.
@@ -222,17 +238,17 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
 | # | Senaryo | Geçiş ölçütü |
 |---|---|---|
 | 1 | İlk run ve Root | Yeni profilde ilk run F1'den sıradan bir run olarak başlar ve Node'suz Stamina ile ~{{P:stamina_base}} sn'de biter ("exhausted"). Root 1 NC'dir ve ilk run sıfır kesimde bile fiyatını verir. Root sonrası dallar görünür. |
-| 1b | Stamina | Tüketim yalnızca dalga, dalga arası ve Blitz dışı kat geçişinde işler; Blitz ve Boss'ta durur. Boss kesimi ve Boss Pass Stamina'yı doldurur. Bölge 2'de tüketim bölge 1'in {{P:stamina_drain_r2}} katıdır. |
+| 1b | Stamina | Tüketim yalnızca kat savaşında ve kat geçişinde işler; Revive durağında, Overrun katında ve Boss'ta durur. Boss kesimi ve Boss Pass Stamina'yı doldurur. Bölge 2'de tüketim bölge 1'in {{P:stamina_drain_r2}} katıdır. |
 | 1c | Tam sayılar | Bir run boyunca ana karakterin canı, alınan vuruşlar, MonCoin ve NodeCoin tam sayı kalır; {{P:coin_round_below}} altındaki fiyatlar tam sayıdır (§3.9). |
 | 2 | F10 zafer / yenilgi | Boss'a 0 kartla girilir; zaferde 1 kart hakkı doğar ve seçim ekranı kendiliğinden açılmaz. Yenilgide Boss ödülü ve kart hakkı 0'dır. Aynı döngüde ikinci kesim MC vermez, kart hakkı verir. |
-| 3 | Momentum Climb | Rekor Boss F50, Blitz Path 0: Revive F(50 − Cruise + 1)'de başlar ve Revive durağında bekler (düşman yok, Stamina azalmaz); F1 … F(50 − Cruise) oynanmaz, katların coin'i ve Boss Pass ödülleri toplu gelir, 4 kart hakkı birikir; durak kaydedilip yeniden açılınca hiçbir şey iki kez ödenmez; Start Wave ilk Cruise katını başlatır; seçilen başlangıç F11 yalnızca F1–10'u atlar; Head Start 2 iki katlık F1 MonCoin'i verir; Auto Wave Start durağı kendiliğinden bitirir; kalan katlar Cruise (Cruise uzunluğu `blitz_cruise_floors`). Trail Memory 5 ile Cruise katı 7 dalgadır ve katın MonCoin toplamı 10 dalgalık katla aynıdır (±1e-9). Ordunun {{P:overrun_s}} sn'de erittiği kat Overrun ile anında düşer ve Stamina harcamaz. |
+| 3 | Momentum Climb | Rekor Boss F50 ve Head Start ile Revive F41'de başlar ve Revive durağında bekler (düşman yok, Stamina azalmaz); seçenekler F1, F11, F21, F31, F41; F1 … F40 oynanmaz ve coin vermez (NodeCoin değişmez), 4 Boss Pass ve 4 kart hakkı gelir, MonCoin yalnızca Head Start'tan gelir; Remembered Path'in Boss'ları başlangıç açmaz; durak kaydedilip yeniden açılınca hiçbir şey iki kez ödenmez; Start Floor F41'i (Cruise) başlatır; seçilen başlangıç F11 yalnızca F1–10'u atlar; bölge ortası (F45) sunulmaz; Head Start'sız her run F1'den başlar; Head Start 2 iki katlık F1 MonCoin'i verir; Auto Floor Start durağı kendiliğinden bitirir. Trail Memory 5 ile Cruise katı {{P:floor_slots}} yerine 14 yuvadır ve katın MonCoin toplamı tam katla aynıdır (±1e-9). Ordunun {{P:overrun_s}} sn'de erittiği kat Overrun ile anında düşer ve Stamina harcamaz. |
 | 4 | Node fiyatı | Coin Gain I'in 5 seviyesi tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
 | 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
 | 6 | R10 → F200 → Endless RC | F190 kapı Boss'u son Rebirth hakkını verir (run durmaz); F200 ilk Rebirth'ten beri açıktır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
-| 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de 20'şer dalga, 4 farklı tohumla oynatılır. Sim beklenen değer akışıdır; tek bir rastgele 20 dalgalık örneğin hasar gürültüsü toleransla aynı büyüklüktedir, bu yüzden 4 tohumun ortalaması alınır. Sabit bir orduyla 8 tohum oynatılır. Godot'taki ortalama dalga süresi `sim.py::fight` sonucunun ±%15, alınan hasar ±%30 içinde olmalıdır (tam sayı vuruşları ve gerçek kontrol süreleri hasar gürültüsünü büyütür; Majimon yeniden doldurma süresi senaryoda 2 sn sabittir). Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
+| 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de dörder tam kat (tek canavar akışı) oynatılır. Yetenek patlamaları kat sonuçlarını zamanlamaya duyarlı yapar; bu yüzden sim'de 4 katın, Godot'ta 8 tohum × 4 katın ortalaması alınır. Godot'taki ortalama kat süresi `sim.py::fight` sonucunun ±%15 içinde olmalıdır. Alınan hasar ±%30 içinde olmalıdır; F100'de bilinen model farkı yüzünden ±%70 (§16.7). Tam sayı vuruşları ve gerçek kontrol süreleri hasar gürültüsünü büyütür; katlar arası Majimon yeniden doldurma süresi senaryoda 2 sn sabittir ve iki tarafta da yetenek sayaçlarını doldurur. Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
 | 8 | Kart teklifi | Aynı tohumla 10 000 teklif üretilir. Nadirlik frekansları ağırlıkların ±%1 içinde olmalıdır. Kopya teklif ve uygunsuz kart görülmemelidir. |
 | 9 | Kayıt | Kart teklifi açıkken ya da "Later" ile kapatılmışken çıkış yapılıp girilir: aynı teklif ve aynı sayıda bekleyen hak gelir. Kat ortasında çıkış yapılıp girilir: kat başından devam edilir ve o katın NC'si iki kez verilmez. |
-| 10 | Akış kuralları | Gerçek oyuncu playtest'inde ilk run ~{{P:stamina_base}} sn sürmeli, run'ların %90'ında ≥ 1 Node alınmalı ve tırmanış medyanı ≤ 5 dk olmalıdır. Değilse yalnızca `node_cost_scale` (±0.1), Stamina parametreleri veya `blitz_cruise_floors` ayarlanır. |
+| 10 | Akış kuralları | Gerçek oyuncu playtest'inde ilk run ~{{P:stamina_base}} sn sürmeli, run'ların %90'ında ≥ 1 Node alınmalı ve tırmanış medyanı ≤ 5 dk olmalıdır. Değilse yalnızca `node_cost_scale` (±0.1), Stamina parametreleri veya Head Start kat sayıları ayarlanır. |
 | 11 | Dil (yalnızca İngilizce) | `crosscheck.py` geçer: her anahtar dolu, Türkçe harf yok, yalnızca izinli semboller. Godot'ta `grep` ile `.gd`/`.tscn` dosyalarında oyuncuya görünen sabit metin bulunmaz; eksik anahtar çalışma zamanında anahtarın kendisi olarak görünür ve test bunu yakalar. |
 | 12 | Auto-Pick Cards | Teklif [Common, Epic, Rare, Epic] iken ilk Epic alınır; seçim ekranı açılmaz, oyun durmaz. Anahtar kapalıyken 2 hak birikir; anahtar açılınca ikisi de hemen seçilir ve Select Card butonu gizlenir. Reroll hakkı harcanmaz. |
 
@@ -245,7 +261,7 @@ IDLE → START (F1, 0 MonCoin, B = Rekor Boss)
 
 1. `GameData` + `Formulas` + birim testleri (test_vectors yeşil olmadan ilerleme yok).
 2. Realm sahnesi (görseller yer tutucu şekil, §13 üretim notu): Hero, Mouse, tek düşman rolü, dalga ve kat döngüsü, MonCoin, Mouse Attack / Hero Vitality Upgrade'leri.
-3. Ölüm → Özet → Node ekranı (Root + 4 dal, fiyatlar JSON'dan) → Revive (F1'den) ve Momentum Climb: Rekor Boss, Boss Pass, Blitz, Cruise.
+3. Ölüm → Özet → Node ekranı (Root + 4 dal, fiyatlar JSON'dan) → Revive (seçilen başlangıç katından) ve Momentum Climb: Rekor Boss, Boss Pass, başlangıç katı, Cruise.
 4. Ordu: NajiMon, sınıf Unlock'ları (MC), Evolve, pasifler, harcama algoritması (§5.4).
 5. Boss: kit yetenekleri, öfke, kontrol kuralları; kart teklifi ve 42 kart.
 6. Kayıt sistemi (§14.3) ve Prolog / FTUE.

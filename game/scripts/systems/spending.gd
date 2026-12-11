@@ -188,14 +188,13 @@ static func spendable(run: RunState) -> float:
 	return run.moncoin - run.fusion_bank
 
 
-## Auto-spend (GDD 5.4, same order as sim.spend): Evolve first, then the cheapest candidate, Fusion last.
+## Auto-spend (GDD 5.4, same order as sim.spend): Evolve first, then the cheapest affordable candidate, Fusion last. It
+## has no other limit: it ignores earlier purchases and records (decision 10 Dec 2026 (6)).
 ## Upgrades need Auto-Upgrade; units and Evolve need the Rebirth automation nodes and skip Excluded Classes; the
 ## Fusion Reserve bank is left for fees. Auto-Fusion Favorite fuses favourites last. force = buy everything as the sim
 ## does (tests): no reserve, no exclusions, every recipe fused.
 static func auto_spend(run: RunState, force := false) -> void:
 	force = force or RunManager.force_spend
-	if not force and auto_resting():
-		return
 	var upgrades := force or (StatSystem.flag("auto_upgrade") and bool(Profile.automation["upgrades"]))
 	var units_on := force or bool(Profile.automation["units"])
 	var recruit := units_on and (force or Profile.has_rb("rb_auto_recruit"))
@@ -206,12 +205,6 @@ static func auto_spend(run: RunState, force := false) -> void:
 		FusionTable.auto_fuse(run, false)
 	elif Profile.has_rb("rb_auto_fusion") and bool(Profile.automation["fusion"]):
 		FusionTable.auto_fuse(run, true)
-
-
-## Auto-buy rests on New Ground (GDD 5.4, Balance v4): it spends only on floors already cleared this cycle (the Blitz
-## scene and Cruise); on new floors the player buys by hand.
-static func auto_resting() -> bool:
-	return RunManager.run != null and RunManager.zone == RunManager.Zone.NEW_GROUND
 
 
 ## Steps 1-2 of the auto-spend: Evolve when ready, else the cheapest open candidate, until nothing is affordable.

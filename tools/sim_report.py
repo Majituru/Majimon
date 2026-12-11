@@ -67,7 +67,8 @@ def _dev_snapshot(prof):
     return dict(record=max(prof.boss_killed_cycle, default=0), nodes=dict(prof.nodes), nodecoin=prof.nc,
                 mutatecoin=prof.mc, runs=prof.runs, hours=round(prof.time / 3600, 2), resolve=prof.resolve,
                 rebirths=prof.rebirths, rebirthcoin=prof.rc, rc_earned=prof.rc_earned, rb=sorted(prof.rb),
-                killed=sorted(prof.boss_killed_cycle), killed_ever=sorted(prof.boss_killed_ever), crown=prof.crown)
+                killed=sorted(prof.boss_killed_cycle), killed_ever=sorted(prof.boss_killed_ever), crown=prof.crown,
+                cycle_cleared=prof.cycle_cleared)
 
 
 def dev_profiles(seed=1):

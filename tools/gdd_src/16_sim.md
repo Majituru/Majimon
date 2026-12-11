@@ -4,7 +4,7 @@
 
 `tools/sim.py`, oyunun tüm kurallarını içeren bir oyuncu simülatörüdür:
 
-- dalga ve Boss savaşı (0.1 sn adım);
+- kat (tek canavar akışı, harita kapasitesi) ve Boss savaşı (0.1 sn adım);
 - harcama algoritması (§5.4);
 - kart teklifi (§9.3);
 - Node, MC ve RC alım politikası;
@@ -38,8 +38,9 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 
 | Parametre | Şimdi | Etki |
 |---|---|---|
-| `wave_gap_s` | {{P:wave_gap_s}} sn | Dalga arası bekleme. +1 sn ≈ kat başına +10 sn. Run sayısını değiştirmez. |
-| `slot_stagger_s` | {{P:slot_stagger_s}} sn | Yuva doğuş aralığı. Run başına toplam süreyi uzatır. |
+| `floor_groups`, `group_every_s` | {{P:floor_groups}} grup; {{P:group_every_s}} sn | Kalabalık akış (§2.3): katın kaç grupta geldiği ve grupların aralığı. Az grup = büyük grup, canavar daha uzun yaşar ve daha çok ulaşır; kısa aralık zayıf orduda grupları üst üste bindirir (baskı). |
+| `group_spread_s`, `group_first`, `swarm_delay_s` | {{P:group_spread_s}} sn; {{P:group_first}}; {{P:swarm_delay_s}} sn | Grubun giriş yayılması, ilk katlarda grup sınırı (F1'de {{P:group_first}}, kat başına +1; ilk run'ı korur) ve Sürü'nün grubun arkasından gelme gecikmesi. |
+| `map_cap_*`, `map_spawn_*` | {{P:map_cap_base}} + {{P:map_cap_step}}/bölge (en çok {{P:map_cap_max}}); {{P:map_spawn_base_px}} + {{P:map_spawn_step_px}} px/bölge (en çok {{P:map_spawn_max_px}}) | Harita kapasitesi ve doğuş mesafesi (§2.3). Kapasite artınca aynı anda saldıran canavar artar (baskı). Hız haritayla büyüdüğü için (`map_speed_mult`) yürüme süresi her haritada aynıdır. |
 | `floor_transition_s` | {{P:floor_transition_s}} sn | Kat geçişi yürüme animasyonu |
 | `upgrade_overcap_growth` | ×{{P:upgrade_overcap_growth}} | Yumuşak tavanın üstündeki her seviyenin ek fiyat çarpanı. Küçültmek run içi alımı sıklaştırır ve Rebirth MonCoin çarpanını güçlendirir. |
 | `stamina_step_mult`, `stamina_step_max` | ×{{P:stamina_step_mult}}, {{P:stamina_step_max}} | Act 2 / Endless'ta sınır bölgesinin Stamina bütçesi. Tüketim artışından ({{P:stamina_drain_growth}}) büyük seçilirse Act 2 run'ları uzar. |
@@ -52,8 +53,9 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 - **Mekanik kartlar:** `sim_value` ile yaklaşık stat değerine çevrilir (§9.4).
 - **Mouse alanı:** ek hedeflere tam hasar oranıyla, düşman yoğunluğundan bağımsız modellenir.
 - **Boss yetenekleri:** ortalama DPS'i değiştirmez (bütçe kuralı, §3.4). Simülasyon yalnızca normal vuruş DPS'ini kullanır.
+- **Majimon yetenekleri patlamadır (10 Aralık 2026 (7)):** ordunun hasarının yarıdan fazlası yeteneklerden gelir. Simülasyon onları oyundaki gibi atar: her formun sayacı savaşta işler, bekleme dolunca ilk hedeflerine birden vurur (öldürmeyi aşan pay sıradakine geçer, §3.7) ve sıfırlanır. Sahne boşken ve kat geçişinde sayaç dolu bekler; sayaçlar run boyunca kalır. Güç tablosu (`compute_power`, Godot `Army.expected`) yeteneği ortalama DPS olarak gösterir; savaş ise temel saldırıyı (toplam − yetenek payı) sürekli, yeteneği patlama olarak uygular. Kalabalık akışta canavarlar iki yetenek arasında ana karaktere ulaşır. Yetenekler sürekli sayılsaydı ana karakterin aldığı hasar yarı yarıya eksik görünürdü.
 
-Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülür.
+Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülür. Büyük Evolved ordusu ve geniş harita (F100, 10 şerit) Godot'ta sim'den yaklaşık %50–60 fazla hasar alır. Bu bilinen bir model farkıdır, test toleransı orada %70'tir.
 
 ### 16.8. Oyuncu Tipi Testi (Denge v3.1)
 

@@ -4,7 +4,7 @@
 
 - **2D Top-Down Perspektif:** Ana karakter ekranın sol tarafında sağa doğru yürüyormuş gibi animasyon yapar; arka plan yavaşça sola doğru akarak sürekli ilerleme hissi yaratır.
 - **Ordu Dizilimi:** Majimon'lar ana karakterin arkasında, düzenli bir savaş formasyonu halinde dizilir. En yakın dost **LunaMon**, savaş dışı görsel yoldaş olarak her zaman ana karakterin hemen yanında yer alır.
-- **Düşman Girişi ve Menzil:** Monster'lar ekranın sağından gelir ve ana karakterin dibine kadar yapışmak yerine rollerine göre belirli bir saldırı mesafesinde durur. Yakın dövüşçüler (Ön Sıra / Tank / Sürü) önde dururken menzilli yaratıklar (Arka Sıra) geride kalır.
+- **Düşman Girişi ve Menzil:** Monster'lar ekranın sağından, haritanın doğuş noktasından gelir (§2.3) ve ana karakterin dibine kadar yapışmak yerine rollerine göre belirli bir saldırı mesafesinde durur. Yakın dövüşçüler (Ön Sıra / Tank / Sürü) önde dururken menzilli yaratıklar (Arka Sıra) geride kalır.
 - **Hedefleme Kuralları:**
 - Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
 - Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
@@ -27,7 +27,7 @@
 
 - `hp` ve `dmg` çarpanları o katın temel eğrisine uygulanır (§3.3). `interval` = iki saldırı arası saniye; `resist` = aldığı hasarı azaltan direnç; `coin` = Ön Sıra'ya göre coin düşümü.
 - **Rol açılış katları** (bu kattan önce o rolün yuvasına Ön Sıra gelir): {{X:role_unlock}}.
-- **Dalga deseni** (`WAVE_PATTERN`, dalga w=0..9, yuva i):
+- **Kat deseni** (`WAVE_PATTERN`; yuva i → `WAVE_PATTERN[3i mod 10]`):
 
 {{T:wave_pattern}}
 
@@ -57,7 +57,7 @@
 | Boss HP | `HP(F) × {{P:boss_hp_mult}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) |
 | Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}`, {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
 | Boss Öfkesi | Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` |
-| Dalga Öfkesi | Normal bir dalga {{P:wave_rage_start_s}} sn'de temizlenmezse tüm düşman hasarı `x{{P:wave_rage_mult}}^(1 + ⌊(t − {{P:wave_rage_start_s}}) / {{P:wave_rage_step_s}}⌋)`. Ekranda kırmızı kenar uyarısı gösterilir. |
+| Kat Öfkesi | Bir katın canavar akışı {{P:floor_rage_start_s}} sn'de temizlenmezse tüm düşman hasarı `x{{P:floor_rage_mult}}^(1 + ⌊(t − {{P:floor_rage_start_s}}) / {{P:floor_rage_step_s}}⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
 | Yetenek hasar bütçesi | Bir Boss yeteneği kullanıldığında Boss, yeteneğin toplam hasar çarpanı kadar normal vuruşu atlar. Örnek: Heavy Strike 2.5x → sonraki normal vuruş 2.5 × aralık sonra gelir. Böylece yetenekler ortalama Boss DPS'ini değiştirmez, yalnızca ritim ve uyarı verir. |
 | Milestone Faz 2 | %50 HP'de saldırı hızı +%25, yetenek bekleme süreleri −%20 (bütçe kuralı yine geçerli) |
 | Boss yenilenmesi | "regen" kitine sahip Boss'lar saniyede Max HP'nin %1'ini yeniler. Mark veya Poison altında yenilenme durur. |
@@ -133,6 +133,7 @@
 3. Mark uygulanır: birincil hedefe `× (1 + Mark)`, ek hedeflere `× (1 + Mark/2)`.
 4. Koşullu kart çarpanları uygulanır (düşük can, yavaşlamış, sabitlenmiş vb.).
 5. Sonuç Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9) ve düşman canından düşülür. Canı ≤ 0 olursa ölür; normal düşman Execute eşiğinin altına inerse infaz edilir.
+6. **Artan hasar (overkill; 10 Aralık 2026 (5)):** Majimon vuruşu (normal ya da skill) hedefini öldürürse, hedefin ihtiyaç duymadığı pay aynı hedef havuzundaki sıradaki canlı düşmana geçer (en yakın önce; Ön Sıra kuralı korunur; en çok 3 kez, durum etkisi taşımaz). Havuzda canlı düşman kalmadıysa pay ordunun bir sonraki vuruşuna eklenir; sahne boşalınca silinir. Simülasyon hasarı sürekli bir akış olarak hesaplar (öldüren adımdan sonra akış sıradaki hedefe döner); bu kural oyundaki ayrık vuruşları aynı verime getirir. Kural olmadan, sahnede tek canavarın bulunduğu küçük haritalarda büyük vuruşlar ve skill'ler hasarlarının ~%25'ini boşa harcıyordu (senaryo testi 7: kat süresi simülasyondan %19–21 uzundu).
 
 **Upgrade hasar eğrisi:** `M(L) = (1 + {{P:upg_dmg_linear}}·L) × {{P:upg_dmg_step}}^(L/10)`. Üs **sürekli**dir; Godot'ta `pow(2.0, L / 10.0)` kullanılır.
 
@@ -176,7 +177,7 @@
 | **Rally** | F30 Boss'u | {{P:skill_rally_cd}} sn | {{P:skill_rally_s}} sn boyunca Majimon hasarı ×2 (`skill_rally_bonus`). |
 | **Guard** | F50 Boss'u | {{P:skill_guard_cd}} sn | Basıldığı an Max HP'nin %{{X:guard_heal_pct}}'i iyileşir; {{P:skill_guard_s}} sn boyunca alınan hasar −%{{X:guard_dr_pct}} (zırh tavanının üstüne; Boss'un yüklü saldırısını da azaltır). |
 
-- Açılış kalıcıdır (`boss_killed_ever`): Rebirth'te geri gitmez. Yetenekler savaşta, dalga arasında ve kat geçişinde kullanılır; Revive durağında kullanılmaz.
+- Açılış kalıcıdır (`boss_killed_ever`): Rebirth'te geri gitmez. Yetenekler savaşta ve kat geçişinde kullanılır; Revive durağında kullanılmaz.
 - Nova'nın hasarı DPS metrede ayrı satırdır.
 
 **Boss'un yüklü saldırısı** (her Region Boss; "Boss'lar can yakmalı"):
@@ -184,11 +185,11 @@
 - Savaşın {{P:boss_charge_first_s}}. saniyesinde, sonra her {{P:boss_charge_every_s}} saniyede bir Boss bir saldırı **yükler**: {{P:boss_charge_s}} sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap {{P:boss_weak_radius_px}} px) saldırı kesilir: Boss {{P:boss_stagger_s}} sn sersemler (saldırmaz) ve bu sürede +%{{X:stagger_pct}} hasar alır.
 - Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
-- Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass ve Blitz'te Boss savaşı yoktur.
+- Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
 
 **Sandık:**
 
-- Savaşılan (Blitz ya da Overrun olmayan) her katın son dalgası bitince %{{X:chest_pct}} olasılıkla sahneye bir sandık düşer ve {{P:chest_life_s}} sn bekler (son 3 saniyede yanıp söner).
+- Savaşılan (atlanmayan ve Overrun olmayan) her katın son canavarı düşünce %{{X:chest_pct}} olasılıkla sahneye bir sandık düşer ve {{P:chest_life_s}} sn bekler (son 3 saniyede yanıp söner).
 - Elle tıklanınca katın toplam MonCoin + NodeCoin'inin %{{X:chest_share_pct}}'ini verir (`floor_coin_units × chest_floor_share`, düştüğü katın değerleriyle). Tıklanmazsa kaybolur.
 
 **Simülasyon:** sim oyuncusu yetenekleri %{{X:sim_skill_pct}} verimle kullanır, yüklü saldırıların %{{X:sim_interrupt_pct}}'ini keser, sandıkların %{{X:sim_chest_pct}}'ini toplar (`sim.with_hero_skills`, `sim.chest_bonus`; ortalama etki olarak). Elle oynamayan oyuncu bu güçten yoksun kalır: elle oynamak belirgin biçimde kârlıdır.

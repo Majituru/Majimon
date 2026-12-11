@@ -17,7 +17,7 @@ const DEFAULT_SETTINGS := {
 	"window_mode": "fullscreen", "numbers": "short", "dmg_numbers": "all", "vfx": "full", "skip_seen_cutscenes": true, "guides": true,
 	"dps_meter": false,
 	"audio": {"master": 0.8, "music": 0.6, "sfx": 0.7},
-	"keys": {"tab_upgrade": "1", "tab_majimon": "2", "tab_fusion": "3", "pause": "Space", "continuous_wave": "C",
+	"keys": {"tab_upgrade": "1", "tab_majimon": "2", "tab_fusion": "3", "pause": "Space",
 		"revive": "R", "select_card": "K", "skill_nova": "Q", "skill_rally": "W", "skill_guard": "E"},
 }
 
@@ -28,6 +28,7 @@ var rebirthcoin := 0
 var rebirths := 0
 var crown := false
 var boss_killed_cycle: Array[int] = []
+var cycle_cleared := 0                 # highest boss floor a run of this cycle went past by play (kill or Boss Pass): start floors
 var runs := 0
 var best_floor := 0                    # highest floor reached in any run (main menu)
 var start_floor := 0                   # Revive start floor chosen in the Node Tree (0 = the highest; GDD 2.4)
@@ -67,6 +68,7 @@ func reset() -> void:
 	rebirths = 0
 	crown = false
 	boss_killed_cycle = []
+	cycle_cleared = 0
 	runs = 0
 	best_floor = 0
 	start_floor = 0
@@ -153,6 +155,7 @@ func to_dict() -> Dictionary:
 		"endless": {"asc": asc, "record": endless_record, "rewarded": endless_rewarded, "complete": eternity_complete},
 		"fusion_collection": fusion_collection.duplicate(), "fusion_favorites": fusion_favorites.duplicate(),
 		"boss_killed_cycle": boss_killed_cycle.duplicate(), "boss_killed_ever": boss_killed_ever.duplicate(),
+		"cycle_cleared": cycle_cleared,
 		"best_floor": best_floor, "start_floor": start_floor, "crown": crown, "prologue_done": prologue_done,
 		"automation": automation.duplicate(true), "backline": backline.duplicate(), "focus": focus.duplicate(),
 		"hints_seen": hints_seen.duplicate(), "settings": settings.duplicate(true), "stats": st,
@@ -203,6 +206,7 @@ func from_dict(d: Dictionary) -> void:
 		boss_killed_cycle.append(int(f))
 	for f in d.get("boss_killed_ever", []):
 		boss_killed_ever.append(int(f))
+	cycle_cleared = int(d.get("cycle_cleared", record_boss()))
 	best_floor = int(d.get("best_floor", 0))
 	start_floor = int(d.get("start_floor", 0))
 	crown = bool(d.get("crown", false))
@@ -498,6 +502,7 @@ func do_rebirth() -> void:
 	nodecoin = 0.0
 	mutatecoin = int(P["mutate_abundance_rebirth_mc"]) if has_rb("rb_mutate_abundance_2") else 0
 	boss_killed_cycle = []
+	cycle_cleared = 0   # Remembered Path's bosses below do not open start floors: the player must play the region
 	if has_rb("rb_remembered_path"):
 		var every := int(P["boss_every"])
 		for f in range(every, Formulas.remembered_path_floor(rebirths) + 1, every):

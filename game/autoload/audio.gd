@@ -372,12 +372,12 @@ func _on_majimon_hit(cid: String, _evolved: bool, _enemy: Dictionary, skill: boo
 	play(StringName("skill_" + el) if sfx.has(StringName("skill_" + el)) else &"skill_normal")
 
 
-## Run state changes: the Boss appears, or Start Wave ends the Revive stop.
+## Run state changes: the Boss appears, or Start Floor ends the Revive stop.
 func _on_state(state: int) -> void:
 	var RM := RunManager
 	if state == RM.State.BOSS and _prev_state != RM.State.BOSS:
 		play(&"boss_appear")
-	elif state == RM.State.WAVE and _prev_state == RM.State.PREP:
+	elif state == RM.State.FIGHT and _prev_state == RM.State.PREP:
 		play(&"wave_start")
 	if state == RM.State.IDLE:
 		_last_hp = -1.0

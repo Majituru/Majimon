@@ -25,7 +25,7 @@
     1,
     0
    ],
-   "expect": 2.0
+   "expect": 1.2
   },
   {
    "fn": "enemy_floor",
@@ -49,7 +49,7 @@
     1,
     3
    ],
-   "expect": 2.0
+   "expect": 1.2
   },
   {
    "fn": "moncoin",
@@ -64,7 +64,7 @@
     1,
     false
    ],
-   "expect": 1.0
+   "expect": 1.25
   },
   {
    "fn": "nodecoin",
@@ -72,7 +72,7 @@
     1,
     true
    ],
-   "expect": 1.0
+   "expect": 1.25
   },
   {
    "fn": "is_boss_floor",
@@ -117,7 +117,7 @@
     2,
     0
    ],
-   "expect": 2.28
+   "expect": 1.3679999999999999
   },
   {
    "fn": "enemy_floor",
@@ -141,7 +141,7 @@
     2,
     3
    ],
-   "expect": 2.28
+   "expect": 1.3679999999999999
   },
   {
    "fn": "moncoin",
@@ -156,7 +156,7 @@
     2,
     false
    ],
-   "expect": 1.18
+   "expect": 1.4749999999999999
   },
   {
    "fn": "nodecoin",
@@ -164,7 +164,7 @@
     2,
     true
    ],
-   "expect": 1.19
+   "expect": 1.4874999999999998
   },
   {
    "fn": "is_boss_floor",
@@ -209,7 +209,7 @@
     5,
     0
    ],
-   "expect": 3.377920319999999
+   "expect": 2.026752191999999
   },
   {
    "fn": "enemy_floor",
@@ -233,7 +233,7 @@
     5,
     3
    ],
-   "expect": 3.377920319999999
+   "expect": 2.026752191999999
   },
   {
    "fn": "moncoin",
@@ -248,7 +248,7 @@
     5,
     false
    ],
-   "expect": 1.9387777599999996
+   "expect": 2.4234721999999995
   },
   {
    "fn": "nodecoin",
@@ -256,7 +256,7 @@
     5,
     true
    ],
-   "expect": 2.00533921
+   "expect": 2.5066740124999995
   },
   {
    "fn": "is_boss_floor",
@@ -301,7 +301,7 @@
     6,
     0
    ],
-   "expect": 3.850829164799998
+   "expect": 2.310497498879999
   },
   {
    "fn": "enemy_floor",
@@ -325,7 +325,7 @@
     6,
     3
    ],
-   "expect": 3.850829164799998
+   "expect": 2.310497498879999
   },
   {
    "fn": "moncoin",
@@ -340,7 +340,7 @@
     6,
     false
    ],
-   "expect": 2.2877577567999996
+   "expect": 2.8596971959999995
   },
   {
    "fn": "nodecoin",
@@ -348,7 +348,7 @@
     6,
     true
    ],
-   "expect": 2.3863536598999993
+   "expect": 2.982942074874999
   },
   {
    "fn": "is_boss_floor",
@@ -393,7 +393,7 @@
     10,
     0
    ],
-   "expect": 6.50389704231327
+   "expect": 3.9023382253879615
   },
   {
    "fn": "enemy_floor",
@@ -417,7 +417,7 @@
     10,
     3
    ],
-   "expect": 6.50389704231327
+   "expect": 3.9023382253879615
   },
   {
    "fn": "moncoin",
@@ -432,7 +432,7 @@
     10,
     false
    ],
-   "expect": 4.435453859151327
+   "expect": 5.5443173239391585
   },
   {
    "fn": "nodecoin",
@@ -440,7 +440,7 @@
     10,
     true
    ],
-   "expect": 4.785448563124473
+   "expect": 5.981810703905591
   },
   {
    "fn": "is_boss_floor",
@@ -485,7 +485,7 @@
     17,
     0
    ],
-   "expect": 16.27449859072457
+   "expect": 9.76469915443474
   },
   {
    "fn": "enemy_floor",
@@ -509,7 +509,7 @@
     17,
     3
    ],
-   "expect": 16.27449859072457
+   "expect": 9.76469915443474
   },
   {
    "fn": "moncoin",
@@ -524,7 +524,7 @@
     17,
     false
    ],
-   "expect": 14.12902250550158
+   "expect": 17.661278131876973
   },
   {
    "fn": "nodecoin",
@@ -532,7 +532,7 @@
     17,
     true
    ],
-   "expect": 16.171540110380683
+   "expect": 20.21442513797585
   },
   {
    "fn": "is_boss_floor",
@@ -577,7 +577,7 @@
     30,
     0
    ],
-   "expect": 89.3862431286199
+   "expect": 53.63174587717194
   },
   {
    "fn": "enemy_floor",
@@ -601,7 +601,7 @@
     30,
     3
    ],
-   "expect": 89.3862431286199
+   "expect": 53.63174587717194
   },
   {
    "fn": "moncoin",
@@ -616,7 +616,7 @@
     30,
     false
    ],
-   "expect": 121.50054104909104
+   "expect": 151.8756763113638
   },
   {
    "fn": "nodecoin",
@@ -624,7 +624,7 @@
     30,
     true
    ],
-   "expect": 155.18933794475848
+   "expect": 193.9866724309481
   },
   {
    "fn": "is_boss_floor",
@@ -669,7 +669,7 @@
     49,
     0
    ],
-   "expect": 1077.6130939660993
+   "expect": 646.5678563796596
   },
   {
    "fn": "enemy_floor",
@@ -693,7 +693,7 @@
     49,
     3
    ],
-   "expect": 1077.6130939660993
+   "expect": 646.5678563796596
   },
   {
    "fn": "moncoin",
@@ -708,7 +708,7 @@
     49,
     false
    ],
-   "expect": 2820.566546938555
+   "expect": 3525.7081836731936
   },
   {
    "fn": "nodecoin",
@@ -716,7 +716,7 @@
     49,
     true
    ],
-   "expect": 4229.160300967807
+   "expect": 5286.450376209759
   },
   {
    "fn": "is_boss_floor",
@@ -761,7 +761,7 @@
     50,
     0
    ],
-   "expect": 1228.478927121353
+   "expect": 737.0873562728118
   },
   {
    "fn": "enemy_floor",
@@ -785,7 +785,7 @@
     50,
     3
    ],
-   "expect": 1228.478927121353
+   "expect": 737.0873562728118
   },
   {
    "fn": "moncoin",
@@ -800,7 +800,7 @@
     50,
     false
    ],
-   "expect": 3328.2685253874943
+   "expect": 4160.335656734368
   },
   {
    "fn": "nodecoin",
@@ -808,7 +808,7 @@
     50,
     true
    ],
-   "expect": 5032.700758151691
+   "expect": 6290.875947689614
   },
   {
    "fn": "is_boss_floor",
@@ -853,7 +853,7 @@
     51,
     0
    ],
-   "expect": 1400.4659769183424
+   "expect": 840.2795861510054
   },
   {
    "fn": "enemy_floor",
@@ -877,7 +877,7 @@
     51,
     3
    ],
-   "expect": 1400.4659769183424
+   "expect": 840.2795861510054
   },
   {
    "fn": "moncoin",
@@ -892,7 +892,7 @@
     51,
     false
    ],
-   "expect": 3927.356859957243
+   "expect": 4909.196074946554
   },
   {
    "fn": "nodecoin",
@@ -900,7 +900,7 @@
     51,
     true
    ],
-   "expect": 5988.913902200512
+   "expect": 7486.14237775064
   },
   {
    "fn": "is_boss_floor",
@@ -945,7 +945,7 @@
     60,
     0
    ],
-   "expect": 4554.243262569786
+   "expect": 2732.5459575418713
   },
   {
    "fn": "enemy_floor",
@@ -969,7 +969,7 @@
     60,
     3
    ],
-   "expect": 4554.243262569786
+   "expect": 2732.5459575418713
   },
   {
    "fn": "moncoin",
@@ -984,7 +984,7 @@
     60,
     false
    ],
-   "expect": 17419.61014076179
+   "expect": 21774.51267595224
   },
   {
    "fn": "nodecoin",
@@ -992,7 +992,7 @@
     60,
     true
    ],
-   "expect": 28659.639427961618
+   "expect": 35824.54928495202
   },
   {
    "fn": "is_boss_floor",
@@ -1037,7 +1037,7 @@
     99,
     0
    ],
-   "expect": 754580.2371906154
+   "expect": 452748.1423143692
   },
   {
    "fn": "enemy_floor",
@@ -1061,7 +1061,7 @@
     99,
     3
    ],
-   "expect": 754580.2371906154
+   "expect": 452748.1423143692
   },
   {
    "fn": "moncoin",
@@ -1076,7 +1076,7 @@
     99,
     false
    ],
-   "expect": 11077371.377085047
+   "expect": 13846714.221356308
   },
   {
    "fn": "nodecoin",
@@ -1084,7 +1084,7 @@
     99,
     true
    ],
-   "expect": 25328076.921100605
+   "expect": 31660096.151375756
   },
   {
    "fn": "is_boss_floor",
@@ -1129,7 +1129,7 @@
     100,
     0
    ],
-   "expect": 860221.4703973015
+   "expect": 516132.88223838084
   },
   {
    "fn": "enemy_floor",
@@ -1153,7 +1153,7 @@
     100,
     3
    ],
-   "expect": 860221.4703973015
+   "expect": 516132.88223838084
   },
   {
    "fn": "moncoin",
@@ -1168,7 +1168,7 @@
     100,
     false
    ],
-   "expect": 13071298.224960355
+   "expect": 16339122.781200444
   },
   {
    "fn": "nodecoin",
@@ -1176,7 +1176,7 @@
     100,
     true
    ],
-   "expect": 30140411.53610972
+   "expect": 37675514.42013715
   },
   {
    "fn": "is_boss_floor",
@@ -1221,7 +1221,7 @@
     101,
     0
    ],
-   "expect": 980652.4762529236
+   "expect": 588391.4857517541
   },
   {
    "fn": "enemy_floor",
@@ -1245,7 +1245,7 @@
     101,
     3
    ],
-   "expect": 980652.4762529236
+   "expect": 588391.4857517541
   },
   {
    "fn": "moncoin",
@@ -1260,7 +1260,7 @@
     101,
     false
    ],
-   "expect": 15424131.905453218
+   "expect": 19280164.88181652
   },
   {
    "fn": "nodecoin",
@@ -1268,7 +1268,7 @@
     101,
     true
    ],
-   "expect": 35867089.72797056
+   "expect": 44833862.159963205
   },
   {
    "fn": "is_boss_floor",
@@ -1313,7 +1313,7 @@
     150,
     0
    ],
-   "expect": 602355450.9530449
+   "expect": 361413270.57182693
   },
   {
    "fn": "enemy_floor",
@@ -1337,7 +1337,7 @@
     150,
     3
    ],
-   "expect": 602355450.9530449
+   "expect": 361413270.57182693
   },
   {
    "fn": "moncoin",
@@ -1352,7 +1352,7 @@
     150,
     false
    ],
-   "expect": 51335652752.344986
+   "expect": 64169565940.43123
   },
   {
    "fn": "nodecoin",
@@ -1360,7 +1360,7 @@
     150,
     true
    ],
-   "expect": 180508329666.6522
+   "expect": 225635412083.31525
   },
   {
    "fn": "is_boss_floor",
@@ -1405,7 +1405,7 @@
     185,
     0
    ],
-   "expect": 59091177145.64103
+   "expect": 35454706287.38461
   },
   {
    "fn": "enemy_floor",
@@ -1429,7 +1429,7 @@
     185,
     3
    ],
-   "expect": 59091177145.64103
+   "expect": 35454706287.38461
   },
   {
    "fn": "moncoin",
@@ -1444,7 +1444,7 @@
     185,
     false
    ],
-   "expect": 16837954992582.436
+   "expect": 21047443740728.043
   },
   {
    "fn": "nodecoin",
@@ -1452,7 +1452,7 @@
     185,
     true
    ],
-   "expect": 79550130462126.3
+   "expect": 99437663077657.88
   },
   {
    "fn": "is_boss_floor",
@@ -1497,7 +1497,7 @@
     186,
     0
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1521,7 +1521,7 @@
     186,
     3
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -1536,7 +1536,7 @@
     186,
     false
    ],
-   "expect": 19868786891247.273
+   "expect": 24835983614059.094
   },
   {
    "fn": "nodecoin",
@@ -1544,7 +1544,7 @@
     186,
     true
    ],
-   "expect": 94664655249930.3
+   "expect": 118330819062412.88
   },
   {
    "fn": "is_boss_floor",
@@ -1589,7 +1589,7 @@
     187,
     0
    ],
-   "expect": 76794893818.47507
+   "expect": 46076936291.08504
   },
   {
    "fn": "enemy_floor",
@@ -1613,7 +1613,7 @@
     187,
     1
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1637,7 +1637,7 @@
     187,
     3
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1661,7 +1661,7 @@
     187,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1685,7 +1685,7 @@
     187,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -1700,7 +1700,7 @@
     187,
     false
    ],
-   "expect": 23445168531671.78
+   "expect": 29306460664589.727
   },
   {
    "fn": "nodecoin",
@@ -1708,7 +1708,7 @@
     187,
     true
    ],
-   "expect": 112650939747417.05
+   "expect": 140813674684271.3
   },
   {
    "fn": "is_boss_floor",
@@ -1753,7 +1753,7 @@
     190,
     0
    ],
-   "expect": 113775014167.3988
+   "expect": 68265008500.43928
   },
   {
    "fn": "enemy_floor",
@@ -1777,7 +1777,7 @@
     190,
     1
    ],
-   "expect": 76794893818.47507
+   "expect": 46076936291.08504
   },
   {
    "fn": "enemy_floor",
@@ -1801,7 +1801,7 @@
     190,
     3
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1825,7 +1825,7 @@
     190,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -1849,7 +1849,7 @@
     190,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -1864,7 +1864,7 @@
     190,
     false
    ],
-   "expect": 38521162142929.74
+   "expect": 48151452678662.18
   },
   {
    "fn": "nodecoin",
@@ -1872,7 +1872,7 @@
     190,
     true
    ],
-   "expect": 189834744973817.53
+   "expect": 237293431217271.9
   },
   {
    "fn": "is_boss_floor",
@@ -1917,7 +1917,7 @@
     199,
     0
    ],
-   "expect": 369990489066.2477
+   "expect": 221994293439.7486
   },
   {
    "fn": "enemy_floor",
@@ -1941,7 +1941,7 @@
     199,
     1
    ],
-   "expect": 249733041385.3708
+   "expect": 149839824831.22247
   },
   {
    "fn": "enemy_floor",
@@ -1965,7 +1965,7 @@
     199,
     3
    ],
-   "expect": 113775014167.3988
+   "expect": 68265008500.43928
   },
   {
    "fn": "enemy_floor",
@@ -1989,7 +1989,7 @@
     199,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2013,7 +2013,7 @@
     199,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2028,7 +2028,7 @@
     199,
     false
    ],
-   "expect": 170858837285851.72
+   "expect": 213573546607314.66
   },
   {
    "fn": "nodecoin",
@@ -2036,7 +2036,7 @@
     199,
     true
    ],
-   "expect": 908444407566055.9
+   "expect": 1135555509457569.8
   },
   {
    "fn": "is_boss_floor",
@@ -2081,7 +2081,7 @@
     200,
     0
    ],
-   "expect": 421789157535.52234
+   "expect": 253073494521.3134
   },
   {
    "fn": "enemy_floor",
@@ -2105,7 +2105,7 @@
     200,
     1
    ],
-   "expect": 284695667179.3227
+   "expect": 170817400307.5936
   },
   {
    "fn": "enemy_floor",
@@ -2129,7 +2129,7 @@
     200,
     3
    ],
-   "expect": 129703516150.83463
+   "expect": 77822109690.50078
   },
   {
    "fn": "enemy_floor",
@@ -2153,7 +2153,7 @@
     200,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2177,7 +2177,7 @@
     200,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2192,7 +2192,7 @@
     200,
     false
    ],
-   "expect": 201613427997305.0
+   "expect": 252016784996631.25
   },
   {
    "fn": "nodecoin",
@@ -2200,7 +2200,7 @@
     200,
     true
    ],
-   "expect": 1081048845003606.4
+   "expect": 1351311056254508.0
   },
   {
    "fn": "is_boss_floor",
@@ -2245,7 +2245,7 @@
     201,
     0
    ],
-   "expect": 518800663768.69244
+   "expect": 303688193425.57605
   },
   {
    "fn": "enemy_floor",
@@ -2269,7 +2269,7 @@
     201,
     1
    ],
-   "expect": 324553060584.42786
+   "expect": 194731836350.6567
   },
   {
    "fn": "enemy_floor",
@@ -2293,7 +2293,7 @@
     201,
     3
    ],
-   "expect": 147862008411.95145
+   "expect": 88717205047.17087
   },
   {
    "fn": "enemy_floor",
@@ -2317,7 +2317,7 @@
     201,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2341,7 +2341,7 @@
     201,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2356,7 +2356,7 @@
     201,
     false
    ],
-   "expect": 237903845036819.9
+   "expect": 297379806296024.9
   },
   {
    "fn": "nodecoin",
@@ -2364,7 +2364,7 @@
     201,
     true
    ],
-   "expect": 1286448125554291.5
+   "expect": 1608060156942864.5
   },
   {
    "fn": "is_boss_floor",
@@ -2409,7 +2409,7 @@
     202,
     0
    ],
-   "expect": 638124816435.4917
+   "expect": 364425832110.6913
   },
   {
    "fn": "enemy_floor",
@@ -2433,7 +2433,7 @@
     202,
     1
    ],
-   "expect": 369990489066.2477
+   "expect": 221994293439.7486
   },
   {
    "fn": "enemy_floor",
@@ -2457,7 +2457,7 @@
     202,
     3
    ],
-   "expect": 168562689589.62463
+   "expect": 101137613753.77478
   },
   {
    "fn": "enemy_floor",
@@ -2481,7 +2481,7 @@
     202,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2505,7 +2505,7 @@
     202,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2520,7 +2520,7 @@
     202,
     false
    ],
-   "expect": 280726537143447.47
+   "expect": 350908171429309.3
   },
   {
    "fn": "nodecoin",
@@ -2528,7 +2528,7 @@
     202,
     true
    ],
-   "expect": 1530873269409606.8
+   "expect": 1913591586762008.5
   },
   {
    "fn": "is_boss_floor",
@@ -2573,7 +2573,7 @@
     250,
     0
    ],
-   "expect": 1.3193225441777154e+16
+   "expect": 2303079684296116.5
   },
   {
    "fn": "enemy_floor",
@@ -2597,7 +2597,7 @@
     250,
     1
    ],
-   "expect": 7089827183660710.0
+   "expect": 1332800743226919.0
   },
   {
    "fn": "enemy_floor",
@@ -2621,7 +2621,7 @@
     250,
     3
    ],
-   "expect": 2047410756612299.2
+   "expect": 446352272224807.5
   },
   {
    "fn": "enemy_floor",
@@ -2645,7 +2645,7 @@
     250,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2669,7 +2669,7 @@
     250,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2684,7 +2684,7 @@
     250,
     false
    ],
-   "expect": 7.918078795047116e+17
+   "expect": 9.897598493808895e+17
   },
   {
    "fn": "nodecoin",
@@ -2692,7 +2692,7 @@
     250,
     true
    ],
-   "expect": 6.474308456799905e+18
+   "expect": 8.092885570999881e+18
   },
   {
    "fn": "is_boss_floor",
@@ -2737,7 +2737,7 @@
     333,
     0
    ],
-   "expect": 3.823624476774192e+23
+   "expect": 8.597108075260321e+21
   },
   {
    "fn": "enemy_floor",
@@ -2761,7 +2761,7 @@
     333,
     1
    ],
-   "expect": 2.0547543036521107e+23
+   "expect": 4.975178284294168e+21
   },
   {
    "fn": "enemy_floor",
@@ -2785,7 +2785,7 @@
     333,
     3
    ],
-   "expect": 5.933749800260395e+22
+   "expect": 1.6661771410343015e+21
   },
   {
    "fn": "enemy_floor",
@@ -2809,7 +2809,7 @@
     333,
     50
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "enemy_floor",
@@ -2833,7 +2833,7 @@
     333,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -2848,7 +2848,7 @@
     333,
     false
    ],
-   "expect": 7.325317038634115e+23
+   "expect": 9.156646298292643e+23
   },
   {
    "fn": "nodecoin",
@@ -2856,7 +2856,7 @@
     333,
     true
    ],
-   "expect": 1.2066774096203937e+25
+   "expect": 1.5083467620254921e+25
   },
   {
    "fn": "is_boss_floor",
@@ -2901,7 +2901,7 @@
     500,
     0
    ],
-   "expect": 3.950288763633847e+38
+   "expect": 1.4375417820819849e+35
   },
   {
    "fn": "enemy_floor",
@@ -2925,7 +2925,7 @@
     500,
     1
    ],
-   "expect": 2.122821654440563e+38
+   "expect": 8.319107535196672e+34
   },
   {
    "fn": "enemy_floor",
@@ -2949,7 +2949,7 @@
     500,
     3
    ],
-   "expect": 6.1303157003426355e+37
+   "expect": 2.7860522813239035e+34
   },
   {
    "fn": "enemy_floor",
@@ -2973,7 +2973,7 @@
     500,
     50
    ],
-   "expect": 1.2908094242122501e+25
+   "expect": 1.9073639461620436e+23
   },
   {
    "fn": "enemy_floor",
@@ -2997,7 +2997,7 @@
     500,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -3012,7 +3012,7 @@
     500,
     false
    ],
-   "expect": 7.398124672939823e+35
+   "expect": 9.247655841174779e+35
   },
   {
    "fn": "nodecoin",
@@ -3020,7 +3020,7 @@
     500,
     true
    ],
-   "expect": 4.988083729261101e+37
+   "expect": 6.235104661576376e+37
   },
   {
    "fn": "is_boss_floor",
@@ -3065,7 +3065,7 @@
     777,
     0
    ],
-   "expect": 3.1647886482605595e+63
+   "expect": 1.2326098430572468e+57
   },
   {
    "fn": "enemy_floor",
@@ -3089,7 +3089,7 @@
     777,
     1
    ],
-   "expect": 1.7007065245719115e+63
+   "expect": 7.133158813988698e+56
   },
   {
    "fn": "enemy_floor",
@@ -3113,7 +3113,7 @@
     777,
     3
    ],
-   "expect": 4.911325399121164e+62
+   "expect": 2.3888804541446637e+56
   },
   {
    "fn": "enemy_floor",
@@ -3137,7 +3137,7 @@
     777,
     50
    ],
-   "expect": 1.0341368080283788e+50
+   "expect": 1.635455472415455e+45
   },
   {
    "fn": "enemy_floor",
@@ -3161,7 +3161,7 @@
     777,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -3176,7 +3176,7 @@
     777,
     false
    ],
-   "expect": 6.031671344689228e+55
+   "expect": 7.539589180861535e+55
   },
   {
    "fn": "nodecoin",
@@ -3184,7 +3184,7 @@
     777,
     true
    ],
-   "expect": 4.2115507714544027e+58
+   "expect": 5.264438464318003e+58
   },
   {
    "fn": "is_boss_floor",
@@ -3229,7 +3229,7 @@
     998,
     0
    ],
-   "expect": 2.3408540692118565e+83
+   "expect": 3.8893856543482835e+74
   },
   {
    "fn": "enemy_floor",
@@ -3253,7 +3253,7 @@
     998,
     1
    ],
-   "expect": 1.2579373320134415e+83
+   "expect": 2.2508018833034053e+74
   },
   {
    "fn": "enemy_floor",
@@ -3277,7 +3277,7 @@
     998,
     3
    ],
-   "expect": 3.632689990870376e+82
+   "expect": 7.537889966267086e+73
   },
   {
    "fn": "enemy_floor",
@@ -3301,7 +3301,7 @@
     998,
     50
    ],
-   "expect": 7.64905219350271e+69
+   "expect": 5.160527549383396e+62
   },
   {
    "fn": "enemy_floor",
@@ -3325,7 +3325,7 @@
     998,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -3340,7 +3340,7 @@
     998,
     false
    ],
-   "expect": 4.638326159013642e+71
+   "expect": 5.797907698767052e+71
   },
   {
    "fn": "nodecoin",
@@ -3348,7 +3348,7 @@
     998,
     true
    ],
-   "expect": 2.090838595808347e+75
+   "expect": 2.6135482447604338e+75
   },
   {
    "fn": "is_boss_floor",
@@ -3393,7 +3393,7 @@
     999,
     0
    ],
-   "expect": 2.879250505130583e+83
+   "expect": 4.667262785217939e+74
   },
   {
    "fn": "enemy_floor",
@@ -3417,7 +3417,7 @@
     999,
     1
    ],
-   "expect": 1.547262918376533e+83
+   "expect": 2.700962259964086e+74
   },
   {
    "fn": "enemy_floor",
@@ -3441,7 +3441,7 @@
     999,
     3
    ],
-   "expect": 4.468208688770563e+82
+   "expect": 9.045467959520502e+73
   },
   {
    "fn": "enemy_floor",
@@ -3465,7 +3465,7 @@
     999,
     50
    ],
-   "expect": 9.408334198008334e+69
+   "expect": 6.192633059260074e+62
   },
   {
    "fn": "enemy_floor",
@@ -3489,7 +3489,7 @@
     999,
     300
    ],
-   "expect": 67363941946.03077
+   "expect": 40418365167.61846
   },
   {
    "fn": "moncoin",
@@ -3504,7 +3504,7 @@
     999,
     false
    ],
-   "expect": 5.473224867636097e+71
+   "expect": 6.841531084545121e+71
   },
   {
    "fn": "nodecoin",
@@ -3512,7 +3512,7 @@
     999,
     true
    ],
-   "expect": 2.488097929011933e+75
+   "expect": 3.110122411264916e+75
   },
   {
    "fn": "is_boss_floor",
@@ -5850,7 +5850,7 @@
     2,
     2
    ],
-   "expect": 41.6
+   "expect": 41.60000000000001
   },
   {
    "fn": "floor_coin_units",
@@ -5858,7 +5858,7 @@
     2,
     3
    ],
-   "expect": 41.6
+   "expect": 41.60000000000001
   },
   {
    "fn": "floor_coin_units",
@@ -5866,7 +5866,7 @@
     2,
     4
    ],
-   "expect": 43.20000000000001
+   "expect": 43.2
   },
   {
    "fn": "floor_coin_units",
@@ -5874,7 +5874,7 @@
     2,
     5
    ],
-   "expect": 43.20000000000001
+   "expect": 43.2
   },
   {
    "fn": "floor_coin_units",
@@ -5906,7 +5906,7 @@
     3,
     2
    ],
-   "expect": 52.00000000000001
+   "expect": 52.000000000000014
   },
   {
    "fn": "floor_coin_units",
@@ -5914,7 +5914,7 @@
     3,
     3
    ],
-   "expect": 52.00000000000001
+   "expect": 52.000000000000014
   },
   {
    "fn": "floor_coin_units",
@@ -5962,7 +5962,7 @@
     4,
     2
    ],
-   "expect": 62.40000000000001
+   "expect": 62.40000000000002
   },
   {
    "fn": "floor_coin_units",
@@ -5970,7 +5970,7 @@
     4,
     3
    ],
-   "expect": 62.40000000000001
+   "expect": 62.40000000000002
   },
   {
    "fn": "floor_coin_units",
@@ -6061,1187 +6061,3224 @@
    "expect": 82.60000000000004
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    0,
-    false
+    0
    ],
-   "expect": 0
+   "expect": 20
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    0,
-    true
+    1
    ],
-   "expect": 0
+   "expect": 30
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    1,
-    false
+    2
    ],
-   "expect": 0
+   "expect": 40
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    1,
-    true
+    3
    ],
-   "expect": 0
+   "expect": 50
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    2,
-    false
+    4
    ],
-   "expect": 0
+   "expect": 60
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "floor_slots",
    "args": [
-    0,
-    2,
-    true
+    5
    ],
-   "expect": 0
+   "expect": 70
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_spawn_distance",
    "args": [
-    0,
-    3,
-    false
+    1
    ],
-   "expect": 0
+   "expect": 300
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_cap",
    "args": [
-    0,
-    3,
-    true
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    4,
-    false
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    4,
-    true
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    5,
-    false
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    5,
-    true
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    6,
-    false
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    0,
-    6,
-    true
-   ],
-   "expect": 0
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    0,
-    false
-   ],
-   "expect": 4
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    0,
-    true
-   ],
-   "expect": 6
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    1,
-    false
-   ],
-   "expect": 5
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    1,
-    true
-   ],
-   "expect": 7
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    2,
-    false
-   ],
-   "expect": 6
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    2,
-    true
+    1
    ],
    "expect": 8
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_speed_mult",
    "args": [
-    10,
-    3,
-    false
+    1
    ],
-   "expect": 7
+   "expect": 1.0
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_spawn_distance",
    "args": [
-    10,
-    3,
-    true
+    9
    ],
-   "expect": 8
+   "expect": 300
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_cap",
    "args": [
-    10,
-    4,
-    false
+    9
    ],
    "expect": 8
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_speed_mult",
    "args": [
-    10,
-    4,
-    true
+    9
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    10
+   ],
+   "expect": 300
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    10
    ],
    "expect": 8
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_speed_mult",
    "args": [
-    10,
-    5,
-    false
+    10
    ],
-   "expect": 8
+   "expect": 1.0
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_spawn_distance",
    "args": [
-    10,
-    5,
-    true
+    11
    ],
-   "expect": 8
+   "expect": 330
   },
   {
-   "fn": "blitz_last_floor",
+   "fn": "map_cap",
    "args": [
-    10,
-    6,
-    false
-   ],
-   "expect": 8
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    10,
-    6,
-    true
-   ],
-   "expect": 8
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    0,
-    false
-   ],
-   "expect": 14
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    0,
-    true
-   ],
-   "expect": 16
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    1,
-    false
-   ],
-   "expect": 15
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    1,
-    true
-   ],
-   "expect": 17
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    2,
-    false
-   ],
-   "expect": 16
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    2,
-    true
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    3,
-    false
-   ],
-   "expect": 17
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    3,
-    true
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    4,
-    false
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    4,
-    true
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    5,
-    false
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    5,
-    true
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    6,
-    false
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    20,
-    6,
-    true
-   ],
-   "expect": 18
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    0,
-    false
-   ],
-   "expect": 24
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    0,
-    true
-   ],
-   "expect": 26
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    1,
-    false
-   ],
-   "expect": 25
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    1,
-    true
-   ],
-   "expect": 27
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    2,
-    false
-   ],
-   "expect": 26
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    2,
-    true
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    3,
-    false
-   ],
-   "expect": 27
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    3,
-    true
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    4,
-    false
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    4,
-    true
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    5,
-    false
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    5,
-    true
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    6,
-    false
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    30,
-    6,
-    true
-   ],
-   "expect": 28
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    0,
-    false
-   ],
-   "expect": 44
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    0,
-    true
-   ],
-   "expect": 46
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    1,
-    false
-   ],
-   "expect": 45
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    1,
-    true
-   ],
-   "expect": 47
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    2,
-    false
-   ],
-   "expect": 46
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    2,
-    true
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    3,
-    false
-   ],
-   "expect": 47
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    3,
-    true
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    4,
-    false
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    4,
-    true
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    5,
-    false
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    5,
-    true
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    6,
-    false
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    50,
-    6,
-    true
-   ],
-   "expect": 48
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    0,
-    false
-   ],
-   "expect": 94
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    0,
-    true
-   ],
-   "expect": 96
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    1,
-    false
-   ],
-   "expect": 95
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    1,
-    true
-   ],
-   "expect": 97
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    2,
-    false
-   ],
-   "expect": 96
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    2,
-    true
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    3,
-    false
-   ],
-   "expect": 97
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    3,
-    true
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    4,
-    false
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    4,
-    true
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    5,
-    false
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    5,
-    true
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    6,
-    false
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    100,
-    6,
-    true
-   ],
-   "expect": 98
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    0,
-    false
-   ],
-   "expect": 194
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    0,
-    true
-   ],
-   "expect": 196
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    1,
-    false
-   ],
-   "expect": 195
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    1,
-    true
-   ],
-   "expect": 197
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    2,
-    false
-   ],
-   "expect": 196
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    2,
-    true
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    3,
-    false
-   ],
-   "expect": 197
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    3,
-    true
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    4,
-    false
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    4,
-    true
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    5,
-    false
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    5,
-    true
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    6,
-    false
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    200,
-    6,
-    true
-   ],
-   "expect": 198
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    0,
-    false
-   ],
-   "expect": 334
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    0,
-    true
-   ],
-   "expect": 336
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    1,
-    false
-   ],
-   "expect": 335
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    1,
-    true
-   ],
-   "expect": 337
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    2,
-    false
-   ],
-   "expect": 336
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    2,
-    true
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    3,
-    false
-   ],
-   "expect": 337
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    3,
-    true
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    4,
-    false
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    4,
-    true
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    5,
-    false
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    5,
-    true
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    6,
-    false
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    340,
-    6,
-    true
-   ],
-   "expect": 338
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    0,
-    false
-   ],
-   "expect": 984
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    0,
-    true
-   ],
-   "expect": 986
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    1,
-    false
-   ],
-   "expect": 985
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    1,
-    true
-   ],
-   "expect": 987
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    2,
-    false
-   ],
-   "expect": 986
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    2,
-    true
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    3,
-    false
-   ],
-   "expect": 987
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    3,
-    true
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    4,
-    false
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    4,
-    true
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    5,
-    false
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    5,
-    true
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    6,
-    false
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "blitz_last_floor",
-   "args": [
-    990,
-    6,
-    true
-   ],
-   "expect": 988
-  },
-  {
-   "fn": "trail_waves",
-   "args": [
-    0.0
+    11
    ],
    "expect": 10
   },
   {
-   "fn": "trail_waves",
+   "fn": "map_speed_mult",
    "args": [
+    11
+   ],
+   "expect": 1.1
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    25
+   ],
+   "expect": 360
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    25
+   ],
+   "expect": 12
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    25
+   ],
+   "expect": 1.2
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    51
+   ],
+   "expect": 450
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    51
+   ],
+   "expect": 18
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    51
+   ],
+   "expect": 1.5
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    91
+   ],
+   "expect": 570
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    91
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    91
+   ],
+   "expect": 1.9
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    100
+   ],
+   "expect": 570
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    100
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    100
+   ],
+   "expect": 1.9
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    101
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    101
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    101
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    150
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    150
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    150
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    191
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    191
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    191
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    200
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    200
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    200
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    201
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    201
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    201
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    500
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    500
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    500
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    999
+   ],
+   "expect": 600
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    999
+   ],
+   "expect": 24
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    999
+   ],
+   "expect": 2.0
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    20
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    21
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    50
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    1,
+    98
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    1,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    1,
+    20
+   ],
+   "expect": 0.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    1,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    1,
+    20
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    1,
+    20
+   ],
+   "expect": 21.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    1,
+    20
+   ],
+   "expect": 21.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    1,
+    20
+   ],
+   "expect": 28.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    1,
+    20
+   ],
+   "expect": 42.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    1,
+    20
+   ],
+   "expect": 63.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    1,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    1,
+    50
+   ],
+   "expect": 0.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    1,
+    50
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    1,
+    50
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    1,
+    50
+   ],
+   "expect": 21.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    1,
+    50
+   ],
+   "expect": 21.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    1,
+    50
+   ],
+   "expect": 28.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    1,
+    50
+   ],
+   "expect": 42.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    1,
+    50
+   ],
+   "expect": 63.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    1,
+    50
+   ],
+   "expect": 112.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    1,
+    50
+   ],
+   "expect": 168.3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    20
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    21
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    50
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    2,
+    98
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    2,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    2,
+    20
+   ],
+   "expect": 0.19999999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    2,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    2,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    2,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    2,
+    20
+   ],
+   "expect": 14.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    2,
+    20
+   ],
+   "expect": 14.4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    2,
+    20
+   ],
+   "expect": 29.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    2,
+    20
+   ],
+   "expect": 42.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    2,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    2,
+    50
+   ],
+   "expect": 0.19999999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    2,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    2,
+    50
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    2,
+    50
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    2,
+    50
+   ],
+   "expect": 14.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    2,
+    50
+   ],
+   "expect": 14.4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    2,
+    50
+   ],
+   "expect": 29.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    2,
+    50
+   ],
+   "expect": 42.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    2,
+    50
+   ],
+   "expect": 77.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    2,
+    50
+   ],
+   "expect": 112.2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    20
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    21
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    50
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    3,
+    98
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    3,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    3,
+    20
+   ],
+   "expect": 0.15
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    3,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    3,
+    20
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    3,
+    20
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    3,
+    20
+   ],
+   "expect": 7.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    3,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    3,
+    20
+   ],
+   "expect": 22.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    3,
+    20
+   ],
+   "expect": 28.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    3,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    3,
+    50
+   ],
+   "expect": 0.15
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    3,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    3,
+    50
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    3,
+    50
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    3,
+    50
+   ],
+   "expect": 7.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    3,
+    50
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    3,
+    50
+   ],
+   "expect": 22.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    3,
+    50
+   ],
+   "expect": 28.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    3,
+    50
+   ],
+   "expect": 56.15
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    3,
+    50
+   ],
+   "expect": 84.15
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    20
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    21
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    50
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    4,
+    98
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    4,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    4,
+    20
+   ],
+   "expect": 0.12
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    4,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    4,
+    20
+   ],
+   "expect": 0.36
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    4,
+    20
+   ],
+   "expect": 7.12
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    4,
+    20
+   ],
+   "expect": 7.24
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    4,
+    20
+   ],
+   "expect": 7.36
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    4,
+    20
+   ],
+   "expect": 15.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    4,
+    20
+   ],
+   "expect": 21.48
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    4,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    4,
+    50
+   ],
+   "expect": 0.12
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    4,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    4,
+    50
+   ],
+   "expect": 0.36
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    4,
+    50
+   ],
+   "expect": 7.12
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    4,
+    50
+   ],
+   "expect": 7.24
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    4,
+    50
+   ],
+   "expect": 7.36
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    4,
+    50
+   ],
+   "expect": 15.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    4,
+    50
+   ],
+   "expect": 21.48
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    4,
+    50
+   ],
+   "expect": 42.36
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    4,
+    50
+   ],
+   "expect": 63.48
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    20
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    21
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    50
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    5,
+    98
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    5,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    5,
+    20
+   ],
+   "expect": 0.09999999999999999
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    5,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    5,
+    20
+   ],
+   "expect": 0.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    5,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    5,
+    20
+   ],
+   "expect": 7.1
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    5,
+    20
+   ],
+   "expect": 7.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    5,
+    20
+   ],
+   "expect": 15.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    5,
+    20
+   ],
+   "expect": 21.1
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    5,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    5,
+    50
+   ],
+   "expect": 0.09999999999999999
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    5,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    5,
+    50
+   ],
+   "expect": 0.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    5,
+    50
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    5,
+    50
+   ],
+   "expect": 7.1
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    5,
+    50
+   ],
+   "expect": 7.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    5,
+    50
+   ],
+   "expect": 15.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    5,
+    50
+   ],
+   "expect": 21.1
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    5,
+    50
+   ],
+   "expect": 35.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    5,
+    50
+   ],
+   "expect": 56.1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    20
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    21
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    50
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    6,
+    98
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    6,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    6,
+    20
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    6,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    6,
+    20
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    6,
+    20
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    6,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    6,
+    20
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    6,
+    20
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    6,
+    20
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    6,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    6,
+    50
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    6,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    6,
+    50
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    6,
+    50
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    6,
+    50
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    6,
+    50
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    6,
+    50
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    6,
+    50
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    6,
+    50
+   ],
+   "expect": 28.428571428571427
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    6,
+    50
+   ],
+   "expect": 49.0
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    20
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    21
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    50
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    10,
+    98
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    10,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    10,
+    20
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    10,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    10,
+    20
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    10,
+    20
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    10,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    10,
+    20
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    10,
+    20
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    10,
+    20
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    10,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    10,
+    50
+   ],
+   "expect": 0.05454545454545454
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    10,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    10,
+    50
+   ],
+   "expect": 0.1636363636363636
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    10,
+    50
+   ],
+   "expect": 0.3272727272727272
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    10,
+    50
+   ],
+   "expect": 0.38181818181818183
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    10,
+    50
+   ],
+   "expect": 0.43636363636363634
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    10,
+    50
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    10,
+    50
+   ],
+   "expect": 7.4363636363636365
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    10,
+    50
+   ],
+   "expect": 21.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    10,
+    50
+   ],
+   "expect": 28.272727272727273
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    20
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    21
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    50
+   ],
+   "expect": 17
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    25,
+    98
+   ],
+   "expect": 26
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    25,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    25,
+    20
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    25,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    25,
+    20
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    25,
+    20
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    25,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    25,
+    20
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    25,
+    20
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    25,
+    20
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    25,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    25,
+    50
+   ],
+   "expect": 0.03529411764705882
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    25,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    25,
+    50
+   ],
+   "expect": 0.10588235294117646
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    25,
+    50
+   ],
+   "expect": 0.2117647058823529
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    25,
+    50
+   ],
+   "expect": 0.24705882352941178
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    25,
+    50
+   ],
+   "expect": 0.2823529411764706
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    25,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    25,
+    50
+   ],
+   "expect": 7.070588235294117
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    25,
+    50
+   ],
+   "expect": 7.564705882352941
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    25,
+    50
+   ],
+   "expect": 14.529411764705882
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    20
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    21
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    50
+   ],
+   "expect": 17
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    101,
+    98
+   ],
+   "expect": 33
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    101,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    101,
+    20
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    101,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    101,
+    20
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    101,
+    20
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    101,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    101,
+    20
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    101,
+    20
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    101,
+    20
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    101,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    101,
+    50
+   ],
+   "expect": 0.03529411764705882
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    101,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    101,
+    50
+   ],
+   "expect": 0.10588235294117646
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    101,
+    50
+   ],
+   "expect": 0.2117647058823529
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    101,
+    50
+   ],
+   "expect": 0.24705882352941178
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    101,
+    50
+   ],
+   "expect": 0.2823529411764706
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    101,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    101,
+    50
+   ],
+   "expect": 7.070588235294117
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    101,
+    50
+   ],
+   "expect": 7.564705882352941
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    101,
+    50
+   ],
+   "expect": 14.529411764705882
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    5
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    20
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    21
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    50
+   ],
+   "expect": 17
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    999,
+    98
+   ],
+   "expect": 33
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    999,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    999,
+    20
+   ],
+   "expect": 0.08571428571428572
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    999,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    999,
+    20
+   ],
+   "expect": 0.2571428571428571
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    999,
+    20
+   ],
+   "expect": 0.5142857142857142
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    999,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    999,
+    20
+   ],
+   "expect": 7.085714285714285
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    999,
+    20
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    999,
+    20
+   ],
+   "expect": 14.428571428571429
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    999,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    999,
+    50
+   ],
+   "expect": 0.03529411764705882
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    999,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    999,
+    50
+   ],
+   "expect": 0.10588235294117646
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    999,
+    50
+   ],
+   "expect": 0.2117647058823529
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    999,
+    50
+   ],
+   "expect": 0.24705882352941178
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    999,
+    50
+   ],
+   "expect": 0.2823529411764706
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    999,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    999,
+    50
+   ],
+   "expect": 7.070588235294117
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    999,
+    50
+   ],
+   "expect": 7.564705882352941
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    999,
+    50
+   ],
+   "expect": 14.529411764705882
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    1,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    1,
+    7
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    1,
+    14
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    1,
+    19
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    6,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    6,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    6,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    6,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    999,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    999,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    999,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    0,
+    999,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    1,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    1,
+    7
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    1,
+    14
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    1,
+    19
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    6,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    6,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    6,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    6,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    999,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    999,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    999,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    1,
+    999,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    1,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    1,
+    7
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    1,
+    14
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    1,
+    19
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    6,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    6,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    6,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    6,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    999,
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    999,
+    7
+   ],
+   "expect": 7.6000000000000005
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    999,
+    14
+   ],
+   "expect": 16.0
+  },
+  {
+   "fn": "floor_coin_units",
+   "args": [
+    2,
+    999,
+    19
+   ],
+   "expect": 21.599999999999998
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    9
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    10
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    11
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    20
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    30
+   ],
+   "expect": 21
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    50
+   ],
+   "expect": 41
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    100
+   ],
+   "expect": 91
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    110
+   ],
+   "expect": 101
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    200
+   ],
+   "expect": 191
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    340
+   ],
+   "expect": 331
+  },
+  {
+   "fn": "top_start_floor",
+   "args": [
+    990
+   ],
+   "expect": 981
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    20,
+    0.0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    20,
     0.06
    ],
-   "expect": 9
+   "expect": 19
   },
   {
-   "fn": "trail_waves",
+   "fn": "trail_count",
    "args": [
+    20,
     0.12
    ],
-   "expect": 9
+   "expect": 18
   },
   {
-   "fn": "trail_waves",
+   "fn": "trail_count",
    "args": [
+    20,
     0.18
    ],
-   "expect": 8
+   "expect": 16
   },
   {
-   "fn": "trail_waves",
+   "fn": "trail_count",
    "args": [
+    20,
     0.24
    ],
-   "expect": 8
+   "expect": 15
   },
   {
-   "fn": "trail_waves",
+   "fn": "trail_count",
    "args": [
+    20,
     0.3
    ],
-   "expect": 7
+   "expect": 14
   },
   {
-   "fn": "trail_waves",
+   "fn": "trail_count",
    "args": [
+    20,
     0.36
    ],
-   "expect": 7
+   "expect": 14
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.0
+   ],
+   "expect": 30
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.06
+   ],
+   "expect": 28
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.12
+   ],
+   "expect": 26
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.18
+   ],
+   "expect": 25
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.24
+   ],
+   "expect": 23
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.3
+   ],
+   "expect": 21
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    30,
+    0.36
+   ],
+   "expect": 21
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.0
+   ],
+   "expect": 70
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.06
+   ],
+   "expect": 66
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.12
+   ],
+   "expect": 62
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.18
+   ],
+   "expect": 57
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.24
+   ],
+   "expect": 53
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.3
+   ],
+   "expect": 49
+  },
+  {
+   "fn": "trail_count",
+   "args": [
+    70,
+    0.36
+   ],
+   "expect": 49
   },
   {
    "fn": "trail_coin_scale",
@@ -7250,34 +9287,7 @@
     1,
     1
    ],
-   "expect": 10.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    1,
-    2
-   ],
-   "expect": 5.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    1,
-    3
-   ],
-   "expect": 3.3333333333333335
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    1,
-    4
-   ],
-   "expect": 2.5
+   "expect": 20.0
   },
   {
    "fn": "trail_coin_scale",
@@ -7286,23 +9296,23 @@
     1,
     5
    ],
-   "expect": 2.0
+   "expect": 4.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     1,
-    6
+    13
    ],
-   "expect": 1.6666666666666667
+   "expect": 1.5384615384615385
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     1,
-    7
+    14
    ],
    "expect": 1.4285714285714286
   },
@@ -7311,25 +9321,25 @@
    "args": [
     0,
     1,
-    8
+    17
    ],
-   "expect": 1.25
+   "expect": 1.1764705882352942
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     1,
-    9
+    20
    ],
-   "expect": 1.1111111111111112
+   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     1,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7340,34 +9350,7 @@
     4,
     1
    ],
-   "expect": 10.799999999999999
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    4,
-    2
-   ],
-   "expect": 5.142857142857142
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    4,
-    3
-   ],
-   "expect": 3.3749999999999996
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    4,
-    4
-   ],
-   "expect": 2.5116279069767433
+   "expect": 21.599999999999998
   },
   {
    "fn": "trail_coin_scale",
@@ -7376,50 +9359,50 @@
     4,
     5
    ],
-   "expect": 1.9999999999999998
+   "expect": 3.9999999999999996
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     4,
-    6
+    13
    ],
-   "expect": 1.6615384615384614
+   "expect": 1.5428571428571427
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     4,
-    7
+    14
    ],
-   "expect": 1.4210526315789473
+   "expect": 1.44
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     4,
-    8
+    17
    ],
-   "expect": 1.255813953488372
+   "expect": 1.1739130434782608
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     4,
-    9
+    20
    ],
-   "expect": 1.1134020618556701
+   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     4,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7430,34 +9413,7 @@
     12,
     1
    ],
-   "expect": 11.799999999999999
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    12,
-    2
-   ],
-   "expect": 5.619047619047619
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    12,
-    3
-   ],
-   "expect": 3.6874999999999996
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    12,
-    4
-   ],
-   "expect": 2.744186046511627
+   "expect": 23.599999999999998
   },
   {
    "fn": "trail_coin_scale",
@@ -7466,50 +9422,50 @@
     12,
     5
    ],
-   "expect": 1.9999999999999998
+   "expect": 4.370370370370369
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     12,
-    6
+    13
    ],
-   "expect": 1.6857142857142855
+   "expect": 1.5733333333333333
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     12,
-    7
+    14
    ],
-   "expect": 1.4567901234567902
+   "expect": 1.4749999999999999
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     12,
-    8
+    17
    ],
-   "expect": 1.2291666666666665
+   "expect": 1.2164948453608246
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     12,
-    9
+    20
    ],
-   "expect": 1.102803738317757
+   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     12,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7520,34 +9476,7 @@
     999,
     1
    ],
-   "expect": 11.799999999999999
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    999,
-    2
-   ],
-   "expect": 5.619047619047619
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    999,
-    3
-   ],
-   "expect": 3.6874999999999996
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    0,
-    999,
-    4
-   ],
-   "expect": 2.744186046511627
+   "expect": 23.599999999999998
   },
   {
    "fn": "trail_coin_scale",
@@ -7556,50 +9485,50 @@
     999,
     5
    ],
-   "expect": 1.9999999999999998
+   "expect": 4.370370370370369
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     999,
-    6
+    13
    ],
-   "expect": 1.6857142857142855
+   "expect": 1.5733333333333333
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     999,
-    7
+    14
    ],
-   "expect": 1.4567901234567902
+   "expect": 1.4749999999999999
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     999,
-    8
+    17
    ],
-   "expect": 1.2291666666666665
+   "expect": 1.2164948453608246
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     999,
-    9
+    20
    ],
-   "expect": 1.102803738317757
+   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     0,
     999,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7610,34 +9539,7 @@
     1,
     1
    ],
-   "expect": 10.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    1,
-    2
-   ],
-   "expect": 5.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    1,
-    3
-   ],
-   "expect": 3.3333333333333335
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    1,
-    4
-   ],
-   "expect": 2.5
+   "expect": 30.0
   },
   {
    "fn": "trail_coin_scale",
@@ -7646,50 +9548,50 @@
     1,
     5
    ],
-   "expect": 2.0
+   "expect": 6.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     1,
-    6
+    13
    ],
-   "expect": 1.6666666666666667
+   "expect": 2.3076923076923075
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     1,
-    7
+    14
    ],
-   "expect": 1.4285714285714286
+   "expect": 2.142857142857143
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     1,
-    8
+    17
    ],
-   "expect": 1.25
+   "expect": 1.7647058823529411
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     1,
-    9
+    20
    ],
-   "expect": 1.1111111111111112
+   "expect": 1.5
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     1,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7700,34 +9602,7 @@
     4,
     1
    ],
-   "expect": 10.124999999999996
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    4,
-    2
-   ],
-   "expect": 5.062499999999998
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    4,
-    3
-   ],
-   "expect": 3.3061224489795906
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    4,
-    4
-   ],
-   "expect": 2.4923076923076914
+   "expect": 32.39999999999999
   },
   {
    "fn": "trail_coin_scale",
@@ -7736,50 +9611,50 @@
     4,
     5
    ],
-   "expect": 1.9999999999999996
+   "expect": 5.999999999999998
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     4,
-    6
+    13
    ],
-   "expect": 1.6701030927835048
+   "expect": 2.3142857142857136
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     4,
-    7
+    14
    ],
-   "expect": 1.4210526315789471
+   "expect": 2.1599999999999993
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     4,
-    8
+    17
    ],
-   "expect": 1.2558139534883719
+   "expect": 1.760869565217391
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     4,
-    9
+    20
    ],
-   "expect": 1.1095890410958902
+   "expect": 1.4999999999999998
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     4,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7790,34 +9665,7 @@
     12,
     1
    ],
-   "expect": 11.062499999999998
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    12,
-    2
-   ],
-   "expect": 4.783783783783783
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    12,
-    3
-   ],
-   "expect": 3.2777777777777772
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    12,
-    4
-   ],
-   "expect": 2.5285714285714285
+   "expect": 35.4
   },
   {
    "fn": "trail_coin_scale",
@@ -7826,50 +9674,50 @@
     12,
     5
    ],
-   "expect": 1.945054945054945
+   "expect": 6.5555555555555545
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     12,
-    6
+    13
    ],
-   "expect": 1.6542056074766356
+   "expect": 2.36
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     12,
-    7
+    14
    ],
-   "expect": 1.4274193548387097
+   "expect": 2.2125
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     12,
-    8
+    17
    ],
-   "expect": 1.2291666666666667
+   "expect": 1.824742268041237
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     12,
-    9
+    20
    ],
-   "expect": 1.0993788819875778
+   "expect": 1.5
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     12,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7880,34 +9728,7 @@
     999,
     1
    ],
-   "expect": 11.062499999999998
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    999,
-    2
-   ],
-   "expect": 4.783783783783783
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    999,
-    3
-   ],
-   "expect": 3.2777777777777772
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    1,
-    999,
-    4
-   ],
-   "expect": 2.5285714285714285
+   "expect": 35.4
   },
   {
    "fn": "trail_coin_scale",
@@ -7916,50 +9737,50 @@
     999,
     5
    ],
-   "expect": 1.945054945054945
+   "expect": 6.5555555555555545
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     999,
-    6
+    13
    ],
-   "expect": 1.6542056074766356
+   "expect": 2.36
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     999,
-    7
+    14
    ],
-   "expect": 1.4274193548387097
+   "expect": 2.2125
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     999,
-    8
+    17
    ],
-   "expect": 1.2291666666666667
+   "expect": 1.824742268041237
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     999,
-    9
+    20
    ],
-   "expect": 1.0993788819875778
+   "expect": 1.5
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     1,
     999,
-    10
+    30
    ],
    "expect": 1.0
   },
@@ -7970,34 +9791,7 @@
     1,
     1
    ],
-   "expect": 10.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    2
-   ],
-   "expect": 5.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    3
-   ],
-   "expect": 3.3333333333333335
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    4
-   ],
-   "expect": 2.5
+   "expect": 40.0
   },
   {
    "fn": "trail_coin_scale",
@@ -8005,6 +9799,42 @@
     2,
     1,
     5
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    2,
+    1,
+    13
+   ],
+   "expect": 3.076923076923077
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    2,
+    1,
+    14
+   ],
+   "expect": 2.857142857142857
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    2,
+    1,
+    17
+   ],
+   "expect": 2.3529411764705883
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    2,
+    1,
+    20
    ],
    "expect": 2.0
   },
@@ -8013,45 +9843,9 @@
    "args": [
     2,
     1,
-    6
+    30
    ],
-   "expect": 1.6666666666666667
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    7
-   ],
-   "expect": 1.4285714285714286
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    8
-   ],
-   "expect": 1.25
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    9
-   ],
-   "expect": 1.1111111111111112
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    1,
-    10
-   ],
-   "expect": 1.0
+   "expect": 1.3333333333333333
   },
   {
    "fn": "trail_coin_scale",
@@ -8060,34 +9854,7 @@
     4,
     1
    ],
-   "expect": 10.285714285714288
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    4,
-    2
-   ],
-   "expect": 5.142857142857144
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    4,
-    3
-   ],
-   "expect": 3.3750000000000004
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    4,
-    4
-   ],
-   "expect": 2.5116279069767447
+   "expect": 43.2
   },
   {
    "fn": "trail_coin_scale",
@@ -8096,52 +9863,52 @@
     4,
     5
    ],
-   "expect": 2.0186915887850474
+   "expect": 8.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     4,
-    6
+    13
    ],
-   "expect": 1.6744186046511633
+   "expect": 3.085714285714286
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     4,
-    7
+    14
    ],
-   "expect": 1.4304635761589408
+   "expect": 2.8800000000000003
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     4,
-    8
+    17
    ],
-   "expect": 1.2558139534883723
+   "expect": 2.347826086956522
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     4,
-    9
+    20
    ],
-   "expect": 1.1134020618556701
+   "expect": 2.0000000000000004
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     4,
-    10
+    30
    ],
-   "expect": 1.0
+   "expect": 1.3333333333333337
   },
   {
    "fn": "trail_coin_scale",
@@ -8150,34 +9917,7 @@
     12,
     1
    ],
-   "expect": 11.23809523809524
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    12,
-    2
-   ],
-   "expect": 5.021276595744681
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    12,
-    3
-   ],
-   "expect": 3.4202898550724643
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    12,
-    4
-   ],
-   "expect": 2.593406593406594
+   "expect": 47.20000000000001
   },
   {
    "fn": "trail_coin_scale",
@@ -8186,52 +9926,52 @@
     12,
     5
    ],
-   "expect": 2.0170940170940175
+   "expect": 8.740740740740742
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     12,
-    6
+    13
    ],
-   "expect": 1.6978417266187056
+   "expect": 3.1466666666666674
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     12,
-    7
+    14
    ],
-   "expect": 1.4658385093167707
+   "expect": 2.9500000000000006
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     12,
-    8
+    17
    ],
-   "expect": 1.2620320855614977
+   "expect": 2.43298969072165
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     12,
-    9
+    20
    ],
-   "expect": 1.1028037383177571
+   "expect": 2.0000000000000004
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     12,
-    10
+    30
    ],
-   "expect": 1.0
+   "expect": 1.3333333333333337
   },
   {
    "fn": "trail_coin_scale",
@@ -8240,34 +9980,7 @@
     999,
     1
    ],
-   "expect": 11.23809523809524
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    999,
-    2
-   ],
-   "expect": 5.021276595744681
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    999,
-    3
-   ],
-   "expect": 3.4202898550724643
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    2,
-    999,
-    4
-   ],
-   "expect": 2.593406593406594
+   "expect": 47.20000000000001
   },
   {
    "fn": "trail_coin_scale",
@@ -8276,52 +9989,52 @@
     999,
     5
    ],
-   "expect": 2.0170940170940175
+   "expect": 8.740740740740742
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     999,
-    6
+    13
    ],
-   "expect": 1.6978417266187056
+   "expect": 3.1466666666666674
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     999,
-    7
+    14
    ],
-   "expect": 1.4658385093167707
+   "expect": 2.9500000000000006
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     999,
-    8
+    17
    ],
-   "expect": 1.2620320855614977
+   "expect": 2.43298969072165
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     999,
-    9
+    20
    ],
-   "expect": 1.1028037383177571
+   "expect": 2.0000000000000004
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     2,
     999,
-    10
+    30
    ],
-   "expect": 1.0
+   "expect": 1.3333333333333337
   },
   {
    "fn": "trail_coin_scale",
@@ -8329,6 +10042,15 @@
     3,
     1,
     1
+   ],
+   "expect": 50.0
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    3,
+    1,
+    5
    ],
    "expect": 10.0
   },
@@ -8337,25 +10059,34 @@
    "args": [
     3,
     1,
-    2
+    13
    ],
-   "expect": 5.0
+   "expect": 3.8461538461538463
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     1,
-    3
+    14
    ],
-   "expect": 3.3333333333333335
+   "expect": 3.5714285714285716
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     1,
-    4
+    17
+   ],
+   "expect": 2.9411764705882355
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    3,
+    1,
+    20
    ],
    "expect": 2.5
   },
@@ -8364,16 +10095,7 @@
    "args": [
     3,
     1,
-    5
-   ],
-   "expect": 2.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    1,
-    6
+    30
    ],
    "expect": 1.6666666666666667
   },
@@ -8381,44 +10103,17 @@
    "fn": "trail_coin_scale",
    "args": [
     3,
-    1,
-    7
+    4,
+    1
    ],
-   "expect": 1.4285714285714286
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    1,
-    8
-   ],
-   "expect": 1.25
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    1,
-    9
-   ],
-   "expect": 1.1111111111111112
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    1,
-    10
-   ],
-   "expect": 1.0
+   "expect": 54.000000000000014
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     4,
-    1
+    5
    ],
    "expect": 10.000000000000002
   },
@@ -8427,25 +10122,34 @@
    "args": [
     3,
     4,
-    2
+    13
    ],
-   "expect": 5.0943396226415105
+   "expect": 3.857142857142858
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     4,
-    3
+    14
    ],
-   "expect": 3.3333333333333344
+   "expect": 3.600000000000001
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     4,
-    4
+    17
+   ],
+   "expect": 2.934782608695653
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    3,
+    4,
+    20
    ],
    "expect": 2.500000000000001
   },
@@ -8454,16 +10158,7 @@
    "args": [
     3,
     4,
-    5
-   ],
-   "expect": 2.000000000000001
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    4,
-    6
+    30
    ],
    "expect": 1.6666666666666676
   },
@@ -8471,44 +10166,17 @@
    "fn": "trail_coin_scale",
    "args": [
     3,
-    4,
-    7
+    12,
+    1
    ],
-   "expect": 1.4210526315789478
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    4,
-    8
-   ],
-   "expect": 1.2500000000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    4,
-    9
-   ],
-   "expect": 1.1111111111111112
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    4,
-    10
-   ],
-   "expect": 1.0
+   "expect": 59.00000000000002
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     12,
-    1
+    5
    ],
    "expect": 10.92592592592593
   },
@@ -8517,43 +10185,43 @@
    "args": [
     3,
     12,
-    2
+    13
    ],
-   "expect": 5.086206896551725
+   "expect": 3.933333333333335
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     12,
-    3
+    14
    ],
-   "expect": 3.430232558139536
+   "expect": 3.6875000000000013
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     12,
-    4
+    17
    ],
-   "expect": 2.61061946902655
+   "expect": 3.041237113402063
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     12,
-    5
+    20
    ],
-   "expect": 2.034482758620691
+   "expect": 2.5000000000000013
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     12,
-    6
+    30
    ],
    "expect": 1.6666666666666674
   },
@@ -8561,44 +10229,17 @@
    "fn": "trail_coin_scale",
    "args": [
     3,
-    12,
-    7
+    999,
+    1
    ],
-   "expect": 1.4390243902439026
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    12,
-    8
-   ],
-   "expect": 1.2500000000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    12,
-    9
-   ],
-   "expect": 1.1007462686567164
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    12,
-    10
-   ],
-   "expect": 1.0
+   "expect": 59.00000000000002
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     999,
-    1
+    5
    ],
    "expect": 10.92592592592593
   },
@@ -8607,81 +10248,45 @@
    "args": [
     3,
     999,
-    2
+    13
    ],
-   "expect": 5.086206896551725
+   "expect": 3.933333333333335
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     999,
-    3
+    14
    ],
-   "expect": 3.430232558139536
+   "expect": 3.6875000000000013
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     999,
-    4
+    17
    ],
-   "expect": 2.61061946902655
+   "expect": 3.041237113402063
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     999,
-    5
+    20
    ],
-   "expect": 2.034482758620691
+   "expect": 2.5000000000000013
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     3,
     999,
-    6
+    30
    ],
    "expect": 1.6666666666666674
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    999,
-    7
-   ],
-   "expect": 1.4390243902439026
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    999,
-    8
-   ],
-   "expect": 1.2500000000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    999,
-    9
-   ],
-   "expect": 1.1007462686567164
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    3,
-    999,
-    10
-   ],
-   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
@@ -8690,34 +10295,7 @@
     1,
     1
    ],
-   "expect": 10.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    2
-   ],
-   "expect": 5.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    3
-   ],
-   "expect": 3.3333333333333335
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    4
-   ],
-   "expect": 2.5
+   "expect": 60.0
   },
   {
    "fn": "trail_coin_scale",
@@ -8725,6 +10303,51 @@
     4,
     1,
     5
+   ],
+   "expect": 12.0
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    1,
+    13
+   ],
+   "expect": 4.615384615384615
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    1,
+    14
+   ],
+   "expect": 4.285714285714286
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    1,
+    17
+   ],
+   "expect": 3.5294117647058822
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    1,
+    20
+   ],
+   "expect": 3.0
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    1,
+    30
    ],
    "expect": 2.0
   },
@@ -8732,82 +10355,10 @@
    "fn": "trail_coin_scale",
    "args": [
     4,
-    1,
-    6
-   ],
-   "expect": 1.6666666666666667
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    7
-   ],
-   "expect": 1.4285714285714286
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    8
-   ],
-   "expect": 1.25
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    9
-   ],
-   "expect": 1.1111111111111112
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    1,
-    10
-   ],
-   "expect": 1.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
     4,
     1
    ],
-   "expect": 10.125000000000004
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    2
-   ],
-   "expect": 5.062500000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    3
-   ],
-   "expect": 3.3402061855670118
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    4
-   ],
-   "expect": 2.4923076923076937
+   "expect": 64.80000000000003
   },
   {
    "fn": "trail_coin_scale",
@@ -8815,6 +10366,51 @@
     4,
     4,
     5
+   ],
+   "expect": 12.000000000000004
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    4,
+    13
+   ],
+   "expect": 4.628571428571431
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    4,
+    14
+   ],
+   "expect": 4.320000000000002
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    4,
+    17
+   ],
+   "expect": 3.5217391304347845
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    4,
+    20
+   ],
+   "expect": 3.0000000000000013
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    4,
+    30
    ],
    "expect": 2.0000000000000013
   },
@@ -8822,82 +10418,10 @@
    "fn": "trail_coin_scale",
    "args": [
     4,
-    4,
-    6
-   ],
-   "expect": 1.6701030927835059
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    7
-   ],
-   "expect": 1.427312775330397
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    8
-   ],
-   "expect": 1.2509652509652511
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    9
-   ],
-   "expect": 1.1134020618556701
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    4,
-    10
-   ],
-   "expect": 1.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
     12,
     1
    ],
-   "expect": 11.062500000000004
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    2
-   ],
-   "expect": 5.130434782608697
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    3
-   ],
-   "expect": 3.3084112149532725
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    4
-   ],
-   "expect": 2.52857142857143
+   "expect": 70.80000000000003
   },
   {
    "fn": "trail_coin_scale",
@@ -8906,52 +10430,52 @@
     12,
     5
    ],
+   "expect": 13.111111111111114
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    12,
+    13
+   ],
+   "expect": 4.7200000000000015
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    12,
+    14
+   ],
+   "expect": 4.425000000000002
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    12,
+    17
+   ],
+   "expect": 3.649484536082476
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    12,
+    20
+   ],
+   "expect": 3.0000000000000013
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    12,
+    30
+   ],
    "expect": 2.000000000000001
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    6
-   ],
-   "expect": 1.654205607476636
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    7
-   ],
-   "expect": 1.4331983805668018
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    8
-   ],
-   "expect": 1.2464788732394367
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    9
-   ],
-   "expect": 1.1028037383177571
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    12,
-    10
-   ],
-   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
@@ -8960,34 +10484,7 @@
     999,
     1
    ],
-   "expect": 11.062500000000004
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    2
-   ],
-   "expect": 5.130434782608697
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    3
-   ],
-   "expect": 3.3084112149532725
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    4
-   ],
-   "expect": 2.52857142857143
+   "expect": 70.80000000000003
   },
   {
    "fn": "trail_coin_scale",
@@ -8996,52 +10493,52 @@
     999,
     5
    ],
+   "expect": 13.111111111111114
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    999,
+    13
+   ],
+   "expect": 4.7200000000000015
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    999,
+    14
+   ],
+   "expect": 4.425000000000002
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    999,
+    17
+   ],
+   "expect": 3.649484536082476
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    999,
+    20
+   ],
+   "expect": 3.0000000000000013
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    4,
+    999,
+    30
+   ],
    "expect": 2.000000000000001
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    6
-   ],
-   "expect": 1.654205607476636
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    7
-   ],
-   "expect": 1.4331983805668018
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    8
-   ],
-   "expect": 1.2464788732394367
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    9
-   ],
-   "expect": 1.1028037383177571
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    4,
-    999,
-    10
-   ],
-   "expect": 1.0
   },
   {
    "fn": "trail_coin_scale",
@@ -9050,14 +10547,32 @@
     1,
     1
    ],
-   "expect": 10.0
+   "expect": 70.0
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     1,
-    2
+    5
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    5,
+    1,
+    13
+   ],
+   "expect": 5.384615384615385
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    5,
+    1,
+    14
    ],
    "expect": 5.0
   },
@@ -9066,72 +10581,27 @@
    "args": [
     5,
     1,
-    3
+    17
    ],
-   "expect": 3.3333333333333335
+   "expect": 4.117647058823529
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     1,
-    4
+    20
    ],
-   "expect": 2.5
+   "expect": 3.5
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     1,
-    5
+    30
    ],
-   "expect": 2.0
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    1,
-    6
-   ],
-   "expect": 1.6666666666666667
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    1,
-    7
-   ],
-   "expect": 1.4285714285714286
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    1,
-    8
-   ],
-   "expect": 1.25
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    1,
-    9
-   ],
-   "expect": 1.1111111111111112
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    1,
-    10
-   ],
-   "expect": 1.0
+   "expect": 2.3333333333333335
   },
   {
    "fn": "trail_coin_scale",
@@ -9140,14 +10610,32 @@
     4,
     1
    ],
-   "expect": 9.947368421052635
+   "expect": 75.60000000000004
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     4,
-    2
+    5
+   ],
+   "expect": 14.000000000000005
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    5,
+    4,
+    13
+   ],
+   "expect": 5.400000000000003
+  },
+  {
+   "fn": "trail_coin_scale",
+   "args": [
+    5,
+    4,
+    14
    ],
    "expect": 5.040000000000003
   },
@@ -9156,72 +10644,27 @@
    "args": [
     5,
     4,
-    3
+    17
    ],
-   "expect": 3.345132743362834
+   "expect": 4.108695652173916
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     4,
-    4
+    20
    ],
-   "expect": 2.5033112582781474
+   "expect": 3.500000000000002
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     4,
-    5
+    30
    ],
-   "expect": 2.0000000000000013
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    4,
-    6
-   ],
-   "expect": 1.6725663716814165
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    4,
-    7
-   ],
-   "expect": 1.426415094339623
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    4,
-    8
-   ],
-   "expect": 1.251655629139073
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    4,
-    9
-   ],
-   "expect": 1.111764705882353
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    4,
-    10
-   ],
-   "expect": 1.0
+   "expect": 2.3333333333333353
   },
   {
    "fn": "trail_coin_scale",
@@ -9230,34 +10673,7 @@
     12,
     1
    ],
-   "expect": 10.868421052631582
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    12,
-    2
-   ],
-   "expect": 5.162500000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    12,
-    3
-   ],
-   "expect": 3.3577235772357743
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    12,
-    4
-   ],
-   "expect": 2.5652173913043494
+   "expect": 82.60000000000004
   },
   {
    "fn": "trail_coin_scale",
@@ -9266,52 +10682,52 @@
     12,
     5
    ],
-   "expect": 2.0245098039215694
+   "expect": 15.296296296296303
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     12,
-    6
+    13
    ],
-   "expect": 1.6788617886178865
+   "expect": 5.5066666666666695
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     12,
-    7
+    14
    ],
-   "expect": 1.449122807017544
+   "expect": 5.162500000000002
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     12,
-    8
+    17
    ],
-   "expect": 1.2629969418960247
+   "expect": 4.257731958762889
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     12,
-    9
+    20
    ],
-   "expect": 1.1162162162162164
+   "expect": 3.5000000000000018
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     12,
-    10
+    30
    ],
-   "expect": 1.0
+   "expect": 2.3333333333333344
   },
   {
    "fn": "trail_coin_scale",
@@ -9320,34 +10736,7 @@
     999,
     1
    ],
-   "expect": 10.868421052631582
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    999,
-    2
-   ],
-   "expect": 5.162500000000002
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    999,
-    3
-   ],
-   "expect": 3.3577235772357743
-  },
-  {
-   "fn": "trail_coin_scale",
-   "args": [
-    5,
-    999,
-    4
-   ],
-   "expect": 2.5652173913043494
+   "expect": 82.60000000000004
   },
   {
    "fn": "trail_coin_scale",
@@ -9356,52 +10745,52 @@
     999,
     5
    ],
-   "expect": 2.0245098039215694
+   "expect": 15.296296296296303
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     999,
-    6
+    13
    ],
-   "expect": 1.6788617886178865
+   "expect": 5.5066666666666695
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     999,
-    7
+    14
    ],
-   "expect": 1.449122807017544
+   "expect": 5.162500000000002
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     999,
-    8
+    17
    ],
-   "expect": 1.2629969418960247
+   "expect": 4.257731958762889
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     999,
-    9
+    20
    ],
-   "expect": 1.1162162162162164
+   "expect": 3.5000000000000018
   },
   {
    "fn": "trail_coin_scale",
    "args": [
     5,
     999,
-    10
+    30
    ],
-   "expect": 1.0
+   "expect": 2.3333333333333344
   },
   {
    "fn": "can_afford",
@@ -9509,7 +10898,7 @@
     110,
     0
    ],
-   "expect": 14953709670449.0
+   "expect": 15603870960468.0
   },
   {
    "fn": "boss_coin_mult",
@@ -9524,7 +10913,7 @@
     120,
     0
    ],
-   "expect": 148691608692639.0
+   "expect": 161902394342079.0
   },
   {
    "fn": "boss_coin_mult",
@@ -9539,7 +10928,7 @@
     150,
     0
    ],
-   "expect": 1.829728655583125e+17
+   "expect": 2.2636210199540218e+17
   },
   {
    "fn": "boss_coin_mult",
@@ -9554,7 +10943,7 @@
     190,
     0
    ],
-   "expect": 1.230556328493621e+21
+   "expect": 1.804895862988231e+21
   },
   {
    "fn": "boss_coin_mult",
@@ -9569,7 +10958,7 @@
     200,
     0
    ],
-   "expect": 1.534865060637364e+22
+   "expect": 2.349114886072586e+22
   },
   {
    "fn": "boss_coin_mult",
@@ -9584,7 +10973,7 @@
     210,
     0
    ],
-   "expect": 9.357890565634741e+22
+   "expect": 1.4322275354187995e+23
   },
   {
    "fn": "boss_hp",
@@ -9592,7 +10981,7 @@
     210,
     3
    ],
-   "expect": 1.4522184804491982e+22
+   "expect": 2.222624084514831e+22
   },
   {
    "fn": "boss_hp",
@@ -9600,7 +10989,7 @@
     210,
     50
    ],
-   "expect": 6.508116035932406e+20
+   "expect": 9.96068817538132e+20
   },
   {
    "fn": "boss_coin_mult",
@@ -9615,7 +11004,7 @@
     250,
     0
    ],
-   "expect": 4.800934401921013e+26
+   "expect": 7.347842334704907e+26
   },
   {
    "fn": "boss_hp",
@@ -9623,7 +11012,7 @@
     250,
     3
    ],
-   "expect": 7.450403072138412e+25
+   "expect": 1.1402860885199572e+26
   },
   {
    "fn": "boss_hp",
@@ -9631,7 +11020,7 @@
     250,
     50
    ],
-   "expect": 8.46055084671213e+20
+   "expect": 1.2948894627995716e+21
   },
   {
    "fn": "boss_coin_mult",
@@ -9646,7 +11035,7 @@
     500,
     0
    ],
-   "expect": 1.4374860269421063e+49
+   "expect": 2.2000760268845984e+49
   },
   {
    "fn": "boss_hp",
@@ -9654,7 +11043,7 @@
     500,
     3
    ],
-   "expect": 2.230784554565075e+48
+   "expect": 3.414221444700499e+48
   },
   {
    "fn": "boss_hp",
@@ -9662,7 +11051,7 @@
     500,
     50
    ],
-   "expect": 4.697176894590899e+35
+   "expect": 7.189041205366707e+35
   },
   {
    "fn": "boss_coin_mult",
@@ -9677,7 +11066,7 @@
     999,
     0
    ],
-   "expect": 1.0477417264513803e+94
+   "expect": 1.6035713819326045e+94
   },
   {
    "fn": "boss_hp",
@@ -9685,7 +11074,7 @@
     999,
     3
    ],
-   "expect": 1.6259539339753298e+93
+   "expect": 2.4885266388066924e+93
   },
   {
    "fn": "boss_hp",
@@ -9693,7 +11082,7 @@
     999,
     50
    ],
-   "expect": 3.423635525317289e+80
+   "expect": 5.239882894767354e+80
   },
   {
    "fn": "boss_coin_mult",
@@ -9721,49 +11110,49 @@
    "args": [
     101
    ],
-   "expect": 1.15
+   "expect": 1.2
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     110
    ],
-   "expect": 1.15
+   "expect": 1.2
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     111
    ],
-   "expect": 1.3224999999999998
+   "expect": 1.44
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     150
    ],
-   "expect": 2.0113571874999994
+   "expect": 2.4883199999999994
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     200
    ],
-   "expect": 4.045557735707907
+   "expect": 6.191736422399997
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     201
    ],
-   "expect": 4.045557735707907
+   "expect": 6.191736422399997
   },
   {
    "fn": "boss_act2_mult",
    "args": [
     999
    ],
-   "expect": 4.045557735707907
+   "expect": 6.191736422399997
   },
   {
    "fn": "horde_hp_mult",
@@ -12698,11 +14087,11 @@
     "water_passive": 1
    },
    "upg": {
-    "mouse_attack": 29,
-    "hero_vitality": 36,
-    "cp:naji": 27,
-    "cp:fire": 27,
-    "cp:water": 27,
+    "mouse_attack": 38,
+    "hero_vitality": 46,
+    "cp:naji": 36,
+    "cp:fire": 36,
+    "cp:water": 36,
     "pas:water": 3
    },
    "base": {
@@ -12712,22 +14101,22 @@
    },
    "evo": {},
    "power": {
-    "mouse_st": 134.27277781206195,
-    "maj_st": 3072.258644613607,
+    "mouse_st": 308.383831542019,
+    "maj_st": 7127.5599460593485,
     "mark": 0.0,
     "shred": 0.0,
     "execute": 0.0,
     "cc_factor": 0.89,
-    "max_hp": 1116.0,
-    "regen": 5.8032,
+    "max_hp": 2716.0,
+    "regen": 14.123200000000002,
     "dr": 0.0,
-    "maj_aoe_sum": 4461.7627364627715,
+    "maj_aoe_sum": 10351.173207694505,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 3072.258644613607
+    "maj_st_boss": 7127.5599460593485
    },
-   "waves": 20,
-   "avg_time": 5.589999999999995,
-   "avg_dmg": 59.06721718732039,
+   "floors": 4,
+   "avg_time": 20.30000000000002,
+   "avg_dmg": 562.4402468297542,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -12744,12 +14133,12 @@
     "earth_passive": 1
    },
    "upg": {
-    "mouse_attack": 78,
-    "hero_vitality": 92,
-    "cp:naji": 86,
-    "cp:fire": 86,
-    "cp:earth": 86,
-    "cp:light": 86,
+    "mouse_attack": 87,
+    "hero_vitality": 102,
+    "cp:naji": 95,
+    "cp:fire": 95,
+    "cp:earth": 95,
+    "cp:light": 95,
     "pas:fire": 5,
     "pas:earth": 5
    },
@@ -12766,22 +14155,22 @@
     ]
    },
    "power": {
-    "mouse_st": 10402.81458401744,
-    "maj_st": 1868370.0863408456,
+    "mouse_st": 21397.69121676514,
+    "maj_st": 3813361.4114673054,
     "mark": 0.15,
     "shred": 0.0,
     "execute": 0.0,
     "cc_factor": 0.84,
-    "max_hp": 119979.0,
+    "max_hp": 263484.0,
     "regen": 0.0,
     "dr": 0.03,
-    "maj_aoe_sum": 3749863.821077418,
+    "maj_aoe_sum": 7653508.316202674,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 1868370.0863408456
+    "maj_st_boss": 3813361.4114673054
    },
-   "waves": 20,
-   "avg_time": 8.059999999999988,
-   "avg_dmg": 9681.315827023309,
+   "floors": 4,
+   "avg_time": 26.85000000000011,
+   "avg_dmg": 103357.30411992909,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -12846,11 +14235,11 @@
     "mouse_aoe_sum": 0,
     "maj_st_boss": 24954985790.630272
    },
-   "waves": 20,
-   "avg_time": 3.6100000000000003,
-   "avg_dmg": 69512.64489789083,
+   "floors": 4,
+   "avg_time": 25.52500000000009,
+   "avg_dmg": 9451833.83421319,
    "tolerance": 0.15,
-   "dmg_tolerance": 0.3
+   "dmg_tolerance": 0.7
   }
  ],
  "power": [

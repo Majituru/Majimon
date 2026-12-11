@@ -36,7 +36,8 @@ def play(args):
     out["act1_runs"] = act1["run"] if act1 else None
     crown = next((r for r in log if r["reason"] == "crown"), None)
     out["crown_h"] = crown["total_h"] if crown else None
-    out["best_floor"] = max(r["end"] for r in log if r["rb"] == prof.rebirths) if log else 0
+    # sure siniri bir Rebirth'ten hemen sonra dolarsa yeni dongude run yoktur: son run'in kati yazilir
+    out["best_floor"] = max((r["end"] for r in log if r["rb"] == prof.rebirths), default=log[-1]["end"] if log else 0)
     out["best_rb"] = prof.rebirths
     # tikanma: dongu icinde rekor kat ilerlemeden gecen ardisik run'lar
     best, streak, t0, worst = {}, 0, 0.0, (0, 0.0, 0, 0)

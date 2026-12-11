@@ -288,27 +288,69 @@ static func unit_cost(k: int) -> float:
 		* pow(float(P["unit_cost_accel"]), float(k) * float(k))
 
 
-## Front-equivalent coin units of the first `waves` waves of floor F (all waves when -1).
-static func floor_coin_units(density: int, F: int, waves: int = -1) -> float:
+## Enemy slots of a floor (GDD 2.3: no waves, a floor is one stream): floor_slots + density_slots per Crowd Density level.
+static func floor_slots(density: int) -> int:
+	var P := _p()
+	return int(P["floor_slots"]) + int(P["density_slots"]) * density
+
+
+## Front-equivalent coin units of the first `count` slots of floor F (all slots when -1).
+static func floor_coin_units(density: int, F: int, count: int = -1) -> float:
 	var P := _p()
 	var tot := 0.0
-	var slots: int = int(P["wave_base_slots"]) + density
-	var n: int = int(P["waves_per_floor"]) if waves < 0 else waves
-	for w in n:
-		for i in slots:
-			var role := wave_role(w, i, F)
-			var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
-			tot += float(GameData.roles[role]["coin"]) * cnt
+	var n := floor_slots(density) if count < 0 else mini(count, floor_slots(density))
+	for i in n:
+		var role := slot_role(i, F)
+		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
+		tot += float(GameData.roles[role]["coin"]) * cnt
 	return tot
 
 
-## Enemy role of slot i in wave w on floor F (locked roles fall back to front).
-static func wave_role(w: int, i: int, F: int) -> String:
+## Enemy role of slot i on floor F: WAVE_PATTERN[3i mod 10] (locked roles fall back to front).
+static func slot_role(i: int, F: int) -> String:
 	var pat: Array = GameData.wave_pattern
-	var role: String = pat[(w + 3 * i) % pat.size()]
+	var role: String = pat[(3 * i) % pat.size()]
 	if F < int(GameData.role_unlock_floor[role]):
 		role = "front"
 	return role
+
+
+## Spawn distance of floor F's map (GDD 2.3): small maps first, base + step per region, capped.
+static func map_spawn_distance(F: int) -> float:
+	var P := _p()
+	return minf(float(P["map_spawn_max_px"]), float(P["map_spawn_base_px"]) + float(P["map_spawn_step_px"]) * (region_number(F) - 1))
+
+
+## Capacity of floor F's map (GDD 2.3): at most this many packs on the field at once; the rest wait at the gate.
+static func map_cap(F: int) -> int:
+	var P := _p()
+	return int(minf(float(P["map_cap_max"]), float(P["map_cap_base"]) + float(P["map_cap_step"]) * (region_number(F) - 1)))
+
+
+## Speed multiplier of floor F's map (GDD 2.3): creatures cross every map in the same time (spawn distance / base).
+static func map_speed_mult(F: int) -> float:
+	return map_spawn_distance(F) / float(_p()["map_spawn_base_px"])
+
+
+## Crowd stream (GDD 2.3): slots of one group, ceil(slots / floor_groups), small on the first floors (group_first + F - 1).
+static func group_size(F: int, n_slots: int) -> int:
+	var P := _p()
+	var groups := int(P["floor_groups"])
+	@warning_ignore("integer_division")
+	var g := (n_slots + groups - 1) / groups
+	return maxi(1, mini(g, int(P["group_first"]) + F - 1))
+
+
+## Seconds from the floor's start to slot i's spawn (GDD 2.3): group k comes at k * group_every_s, members spread over
+## group_spread_s; Swarm slots run in behind the group (spread + swarm_delay_s).
+static func slot_spawn_s(i: int, F: int, n_slots: int) -> float:
+	var P := _p()
+	var g := group_size(F, n_slots)
+	@warning_ignore("integer_division")
+	var t0 := float(i / g) * float(P["group_every_s"])
+	if slot_role(i, F) == "swarm":
+		return t0 + float(P["group_spread_s"]) + float(P["swarm_delay_s"])
+	return t0 + float(i % g) * float(P["group_spread_s"]) / float(g)
 
 
 ## Head Start (GDD 6): base MonCoin a run starts with, `floors` floors' income of its start floor F (before multipliers).
@@ -326,28 +368,25 @@ static func resolve_after_run(resolve: int, new_boss: bool, lost: bool) -> int:
 	return resolve
 
 
-## Last Blitz floor for record boss B (0 means no Blitz zone).
-static func blitz_last_floor(record_boss: int, blitz_level: int, swift_return: bool) -> int:
-	var P := _p()
-	var tbl: Array = P["blitz_cruise_floors"]
-	var n := int(tbl[clampi(blitz_level, 0, tbl.size() - 1)])
-	if swift_return:
-		n = maxi(int(P["blitz_min_cruise"]), n - int(P["swift_return_reach"]))
-	return maxi(0, record_boss - n)
+## Highest start floor (GDD 2.4): the first floor of the highest region whose boss fell this cycle (Record Boss F100 ->
+## F91); 1 when no region is finished. A region opens as a start only once it is finished.
+static func top_start_floor(record_boss: int) -> int:
+	var every := int(_p()["boss_every"])
+	@warning_ignore("integer_division")
+	return maxi(1, (record_boss / every - 1) * every + 1)
 
 
-## Wave count of a Cruise floor with Trail Memory (round half up).
-static func trail_waves(trail_thin: float) -> int:
-	var P := _p()
-	var thin := clampf(trail_thin, 0.0, float(P["trail_thin_cap"]))
-	return maxi(1, int(floor(int(P["waves_per_floor"]) * (1.0 - thin) + 0.5 + 1e-9)))
+## Enemy slots of a Cruise floor with Trail Memory (round half up, at least 1).
+static func trail_count(slots: int, trail_thin: float) -> int:
+	var thin := clampf(trail_thin, 0.0, float(_p()["trail_thin_cap"]))
+	return maxi(1, int(floor(slots * (1.0 - thin) + 0.5 + 1e-9)))
 
 
 ## Per-kill coin multiplier that keeps a thinned floor's total coin equal to a full floor.
-static func trail_coin_scale(density: int, F: int, waves: int) -> float:
-	if waves >= int(_p()["waves_per_floor"]):
+static func trail_coin_scale(density: int, F: int, count: int) -> float:
+	if count >= floor_slots(density):
 		return 1.0
-	return floor_coin_units(density, F) / floor_coin_units(density, F, waves)
+	return floor_coin_units(density, F) / floor_coin_units(density, F, count)
 
 
 ## Purchase check with a relative epsilon; never compare floats with ==.

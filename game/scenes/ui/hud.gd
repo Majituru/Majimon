@@ -21,7 +21,6 @@ var _skill_time: Dictionary = {}    # hero skill id -> Label with the seconds le
 var _wave: Label
 var _rage: PanelContainer
 var _segments: Control
-var _cw_button: Button
 var _retreat_button: Button
 var _retreat_arm := 0.0   # seconds the Retreat button stays armed after its first click
 var _coins: Dictionary = {}          # currency -> Label
@@ -69,7 +68,7 @@ func _ready() -> void:
 	_build_select_card()
 	_build_skills()
 	_build_shop_button()
-	_build_start_wave()
+	_build_start_floor()
 	# hints sit in the empty strip above the bottom card, never over the enemy lane (GDD 12.4)
 	_tip = HintBubble.make(Vector2(16, 512), 340)
 	add_child(_tip)
@@ -166,7 +165,7 @@ func _build_shop_button() -> void:
 
 
 ## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it.
-func _build_start_wave() -> void:
+func _build_start_floor() -> void:
 	_start = Button.new()
 	_start.text = tr("ui.hud.start_wave")
 	_start.size = Vector2(240, 64)
@@ -175,7 +174,7 @@ func _build_start_wave() -> void:
 	_start.focus_mode = Control.FOCUS_NONE
 	_start.add_theme_font_size_override("font_size", 26)
 	UiTheme.make_gold(_start)
-	_start.pressed.connect(RunManager.start_wave)
+	_start.pressed.connect(RunManager.leave_prep)
 	_start.visible = false
 	add_child(_start)
 	_start_note = UiTheme.label(tr("ui.climb.prep"), 16, UiTheme.TEXT, "body_heavy")
@@ -256,7 +255,7 @@ func _update_skills() -> void:
 			"cd": NumberFormat.fmt(total), "desc": desc})
 
 
-## Wave label, rage badge and progress segments.
+## Floor label (enemies left of the stream), rage badge and progress bar.
 func _build_wave_card() -> void:
 	var pc := _card(Vector2(332, 16), Vector2(300, 68))
 	var v := VBoxContainer.new()
@@ -276,34 +275,29 @@ func _build_wave_card() -> void:
 	v.add_child(_segments)
 
 
-## Continuous Wave, Retreat and Pause buttons (top right).
+## Retreat and Pause buttons (top right).
 func _build_buttons() -> void:
 	var specs := [
-		["cycle", UiTheme.TEAL, UiTheme.TEAL_BORDER, "ui.hud.continuous_wave"],
 		["flag", UiTheme.RETREAT, Color("#B4475F"), "ui.hud.retreat"],
 		["pause", Color("#24335A"), Color(1, 1, 1, 0.14), "ui.hud.paused"],
 	]
 	for i in specs.size():
 		var sp: Array = specs[i]
 		var b := Button.new()
-		b.position = Vector2(724 + i * 56, 16)
+		b.position = Vector2(780 + i * 56, 16)
 		b.size = Vector2(48, 48)
-		b.tooltip_text = [tr("ui.tab.tip").format({"name": tr("ui.hud.continuous_wave"), "key": GameSettings.key_text("continuous_wave")}),
-			tr("ui.hud.retreat_tip"),
+		b.tooltip_text = [tr("ui.hud.retreat_tip"),
 			tr("ui.tab.tip").format({"name": tr("ui.key.pause"), "key": GameSettings.key_text("pause")})][i]
 		UiTheme.make_icon_button(b, sp[1], sp[2])
-		var ic := UiIcon.make(str(sp[0]), Color("#FF9DB0") if i == 1 else UiTheme.TEXT, 22)
+		var ic := UiIcon.make(str(sp[0]), Color("#FF9DB0") if i == 0 else UiTheme.TEXT, 22)
 		ic.position = Vector2(13, 13)
 		b.add_child(ic)
 		add_child(b)
 		match i:
 			0:
-				_cw_button = b
-				b.pressed.connect(func() -> void: RunManager.continuous_wave = not RunManager.continuous_wave)
-			1:
 				_retreat_button = b
 				b.pressed.connect(_on_retreat_pressed)
-			2:
+			1:
 				b.pressed.connect(func() -> void: RunManager.paused = not RunManager.paused)
 
 
@@ -351,7 +345,7 @@ func _build_coins() -> void:
 			_rc_pill = pc
 
 
-## Toast card for Boss Pass and Blitz guard notices.
+## Toast card for Boss Pass and skipped-floor notices.
 func _build_notice() -> void:
 	_notice = _card(Vector2(16, 96), Vector2(320, 56))   # just under the top cards, clear of the enemy lane
 	_notice.add_theme_stylebox_override("panel", UiTheme.card(16, Color("#1E3A47")))
@@ -524,12 +518,13 @@ func _process(delta: float) -> void:
 	_start_note.visible = prep
 	if prep:   # a slow breath so the eye finds it
 		_start.scale = Vector2.ONE * (1.0 + 0.03 * sin(Time.get_ticks_msec() / 1000.0 * 4.0))
-	_wave.text = tr("ui.hud.wave").format({"wave": RunManager.wave + 1, "waves": RunManager.waves_this_floor})
-	_rage.visible = RunManager.rage_mult() > 1.0 and (st == RunManager.State.WAVE or st == RunManager.State.BOSS)
+	if st == RunManager.State.BOSS:
+		_wave.text = tr("ui.hud.wave_boss")
+	else:
+		_wave.text = tr("ui.hud.wave").format({"left": RunManager.creatures_left(), "total": RunManager.floor_creatures})
+	_rage.visible = RunManager.rage_mult() > 1.0 and (st == RunManager.State.FIGHT or st == RunManager.State.BOSS)
 	(_rage.get_node("Text") as Label).text = tr("ui.hud.boss_rage") if st == RunManager.State.BOSS else tr("ui.hud.wave_rage")
 	_segments.queue_redraw()
-	var cw_on := RunManager.continuous_wave and StatSystem.flag("continuous_wave")
-	_cw_button.modulate = Color.WHITE if cw_on else Color(1, 1, 1, 0.45)
 	_retreat_arm = maxf(0.0, _retreat_arm - delta)
 	_retreat_button.modulate = Color.WHITE if _retreat_arm <= 0.0 else Color(1.0, 1.0, 1.0).lerp(Color(1.7, 1.2, 1.2), 0.5 + 0.5 * sin(_retreat_arm * 12.0))
 	(_coins["moncoin"] as Label).text = NumberFormat.fmt(run.moncoin)
@@ -563,7 +558,7 @@ func _process(delta: float) -> void:
 	_ftue(run, st)
 
 
-## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in Blitz, Overrun and Boss fights), the bar,
+## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in the Revive stop, Overrun and Boss fights), the bar,
 ## and one warning when it drops under 25%.
 func _update_stamina(run: RunState) -> void:
 	_st_text.text = tr("ui.hud.stamina").format({"stamina": NumberFormat.fmt(ceilf(run.stamina)),
@@ -655,19 +650,18 @@ func _update_zone() -> void:
 	(_zone.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = col
 
 
-## Wave progress segments (empty during the Revive stop).
+## Floor progress bar: share of the stream already killed (full in the boss fight, empty at the Revive stop).
 func _draw_segments() -> void:
 	var run := RunManager.run
 	if run == null:
 		return
-	var n := maxi(1, RunManager.waves_this_floor)
-	var filled := 0 if RunManager.state == RunManager.State.PREP else RunManager.wave + 1
-	var col := UiTheme.PROGRESS
-	var gap := 5.0
-	var w := (_segments.size.x - gap * (n - 1)) / n
-	for i in n:
-		var sb := UiTheme.box(col if i < filled else UiTheme.INSET, 4)
-		_segments.draw_style_box(sb, Rect2(Vector2(i * (w + gap), 0), Vector2(w, _segments.size.y)))
+	var total := maxi(1, RunManager.floor_creatures)
+	var done := 1.0 if RunManager.state == RunManager.State.BOSS \
+		else clampf(1.0 - float(RunManager.creatures_left()) / total, 0.0, 1.0)
+	var sz := _segments.size
+	_segments.draw_style_box(UiTheme.box(UiTheme.INSET, 4), Rect2(Vector2.ZERO, sz))
+	if done > 0.0:
+		_segments.draw_style_box(UiTheme.box(UiTheme.PROGRESS, 4), Rect2(Vector2.ZERO, Vector2(maxf(8.0, sz.x * done), sz.y)))
 
 
 ## Shows a short notice toast; warn = boss threat style (red tile, bolt icon).
@@ -702,10 +696,9 @@ func _on_chest_opened(_pos: Vector2, moncoin: float, nodecoin: float) -> void:
 	_notify(tr("ui.hud.chest").format({"moncoin": NumberFormat.fmt(moncoin), "nodecoin": NumberFormat.fmt(nodecoin)}))
 
 
-## Revive skipped the Blitz floors below the start floor: what they paid in total.
-func _on_blitz_finished(_from: int, to: int, moncoin: float, nodecoin: float) -> void:
-	_notify(tr("ui.climb.blitz_reward").format({"to": to, "moncoin": NumberFormat.fmt(moncoin),
-		"nodecoin": NumberFormat.fmt(nodecoin)}))
+## Revive skipped the finished regions below the start floor: the Head Start MonCoin the run begins with.
+func _on_blitz_finished(_from: int, to: int, moncoin: float, _nodecoin: float) -> void:
+	_notify(tr("ui.climb.blitz_reward").format({"to": to, "moncoin": NumberFormat.fmt(moncoin)}))
 
 
 ## Evolve notice with the class's total stars.

@@ -31,7 +31,7 @@
 | 27 | Floor Skip ve boş ordu; açılmamış Boss'a atlama (s.8) | Floor Skip kaldırıldı. Her run F1'den başlar; ordu ilk katlardan itibaren canlı kurulur ve Blitz düşmanları hasar vermez. Kesilmemiş Boss Boss Pass ile geçilemez. | §2.4 |
 | 28 | Telafi kartı ve otomasyon sırası; Auto-Upgrade ile Auto-Recruit aynı MonCoin (s.8) | Telafi kartı yok: kart hakkı Boss'tan bağımsız olarak her 10 katta doğar. Tek harcama algoritması ve Fusion rezervi. | §2.4, §5.4 |
 | 29 | Respec run içinde mi (s.8) | Respec yalnızca run'lar arasında yapılır. | §6.1 |
-| 30 | Dalga yoğunluğu, 10'lu gruplar, kat süresi (s.8) | 2 temel yuva + Wave Density (en fazla 7). Sürü 3'lüdür. Doğuş ve dalga arası süreleri tanımlıdır. | §2.3 |
+| 30 | Dalga yoğunluğu, 10'lu gruplar, kat süresi (s.8) | Dalga kalktı (10 Aralık 2026 (5)): kat tek akıştır, {{P:floor_slots}} yuva + Crowd Density. Sürü 3'lüdür. Doğuş aralığı ve harita kapasitesi tanımlıdır. | §2.3 |
 | 31 | Kayıt ve ödül sırası; bekleyen kart ve RNG (s.8) | Kat başı snapshot, bekleyen teklif ve RNG durumu kaydedilir. | §14.3 |
 | 32 | Act 1 sürprizi: Fusion Synergy adı görünüyor (s.8) | Fusion Synergy ve Fusion sekmesi Act 1'de "???" olarak maskelenir. | §6.1 |
 | 33 | Demo Fusion'ı göstermiyor; geç oyun test kaydı (s.8) | `test_saves/` (R1, R5/F150, Crown/F201). | §12.5 |

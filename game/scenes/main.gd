@@ -154,8 +154,8 @@ func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--autoplay"):  # developer: start a run with auto strike
 		RunManager.force_auto_strike = not OS.get_cmdline_user_args().has("--nostrike")
 		RunManager.force_spend = not args.has("--nobuy")   # the bot buys units and Upgrades like the sim player (--nobuy: only the profile's automation)
-		RunManager.force_wave_start = not args.has("--prep")   # the bot presses Start Wave at once (--prep: it waits there)
-		if args.has("--prep"):   # ... and Auto Wave Start stays off, so the Revive stop can be seen
+		RunManager.force_floor_start = not args.has("--prep")   # the bot presses Start Floor at once (--prep: it waits there)
+		if args.has("--prep"):   # ... and Auto Floor Start stays off, so the Revive stop can be seen
 			Profile.automation["wave"] = false
 		for a: String in args:
 			if a.begins_with("--start="):   # developer: the start floor of the run (default: the highest)
@@ -324,7 +324,7 @@ func revive() -> void:
 	var last: StringName = &"" if RunManager.run == null else RunManager.run.death_reason
 	RNG.seed_run(Profile.run_seed())
 	RunManager.start_run(Profile.start_floor)
-	RunManager.begin_intro(&"get_up" if last == &"death" else &"revive")   # a short beat: the hero rises, then the first wave
+	RunManager.begin_intro(&"get_up" if last == &"death" else &"revive")   # a short beat: the hero rises, then the start floor
 
 
 ## Switches the active profile slot: the current one is saved, the chosen one loaded.

@@ -164,7 +164,7 @@ def param_meta():
 # ===========================================================================
 SHEETS_DOC = [
     ("Parametreler", "Tüm tasarım sabitleri (content.py PARAMS). Her hücrenin Excel adı p_<anahtar>; formüller bu adları kullanır."),
-    ("Dusmanlar", "Düşman rolleri, dalga deseni ve bir kattaki toplam coin birimi (p_floor_coin_units)."),
+    ("Dusmanlar", "Düşman rolleri, kat deseni ve bir kattaki toplam coin birimi (p_floor_coin_units)."),
     ("Kat_Tablosu", "F1–F200 ve Endless örnek katları: düşman HP/hasar, Boss HP, taban ve oyuncu (Rebirth çarpanlı) düşümleri, Stipend, Fusion ücreti."),
     ("Upgrade", "Realm Upgrade satırları, seviye fiyatları ve M(L)/V(L)/P(L) güç eğrileri."),
     ("Birimler", "Majimon birim fiyatı (sınıf başına k. birim) ve kümülatif maliyet."),
@@ -247,11 +247,11 @@ sub(ws, r, "Türetilmiş ve kod içi sabitler")
 r += 1
 hdr(ws, r, ["Grup", "Anahtar", "Değer", "Excel adı", "Açıklama"])
 r += 1
-put(ws, r, 1, "Kat / dalga yapisi")
+put(ws, r, 1, "Kat yapisi")
 put(ws, r, 2, "floor_coin_units")
 ROW_FCU = r  # formul Dusmanlar sayfasi yazilinca baglanir
 put(ws, r, 4, "p_floor_coin_units")
-put(ws, r, 5, "Bir kattaki 10 dalganın toplam coin birimi (Ön Sıra kesimi = 1), Wave Density 0. Stipend bu değeri kullanır (sim.STIPEND_UNITS).", "note")
+put(ws, r, 5, "Bir katın p_floor_slots yuvasının toplam coin birimi (Ön Sıra kesimi = 1), Crowd Density 0.", "note")
 name("p_floor_coin_units", ws, absref(3, r))
 r += 1
 put(ws, r, 1, "Node fiyat uretici")
@@ -282,7 +282,7 @@ ws.freeze_panes = "A5"
 # 3) Dusmanlar
 # ===========================================================================
 ws = sheet("Dusmanlar", [16, 10, 10, 12, 12, 12, 10, 10, 10, 14, 14])
-title(ws, "Düşman Rolleri ve Dalga Deseni", "Rol çarpanları Ön Sıra (front) değerine göredir. Boss değerleri Kat_Tablosu'nda.")
+title(ws, "Düşman Rolleri ve Kat Deseni", "Rol çarpanları Ön Sıra (front) değerine göredir. Boss değerleri Kat_Tablosu'nda.")
 hdr(ws, 4, ["Rol (id)", "hp ×", "dmg ×", "Saldırı aralığı (sn)", "Hız (px/sn)", "Durma (px)", "Direnç", "Coin ×", "Menzilli",
             "Açılış katı", "Ad (TR)"])
 roles = ["front", "tank", "back", "swarm", "boss"]
@@ -301,7 +301,7 @@ name("role_coin", ws, "$H$5:$H$9")
 name("role_unlock", ws, "$J$5:$J$9")
 
 r += 2
-sub(ws, r, "Dalga deseni: dalga w, yuva i → rol = WAVE_PATTERN[(w + 3i) mod 10]")
+sub(ws, r, "Kat deseni: yuva i → rol = WAVE_PATTERN[3i mod 10] (her 10 yuvada desenin hepsi bir kez gelir)")
 r += 1
 hdr(ws, r, ["Desen indeksi", "Rol"])
 p0 = r + 1
@@ -312,37 +312,21 @@ for i, role in enumerate(C.WAVE_PATTERN):
 name("wave_pattern", ws, "$B$%d:$B$%d" % (p0, r))
 
 r += 2
-sub(ws, r, "Kat coin birimi (F ≥ 6, tüm roller açık): ilk p_wave_base_slots yuva temel, sonrakiler Wave Density ile açılır")
+sub(ws, r, "Kat coin birimi (F ≥ 6, tüm roller açık): ilk p_floor_slots yuva temel, sonrakiler Crowd Density ile açılır (seviye başına p_density_slots)")
 r += 1
-max_slots = P["wave_base_slots"] + 5
-hdr(ws, r, ["Dalga w"] + ["Yuva %d rol" % i for i in range(max_slots)])
-hdr(ws, r, ["Yuva %d coin" % i for i in range(max_slots)], col=2 + max_slots)
+max_slots = int(P["floor_slots"] + P["density_slots"])
+hdr(ws, r, ["Yuva i", "Rol", "Coin birimi", "Temel yuva mı"])
+s0 = r + 1
 for i in range(max_slots):
-    ws.column_dimensions[get_column_letter(2 + i)].width = 11
-    ws.column_dimensions[get_column_letter(2 + max_slots + i)].width = 11
-w0 = r + 1
-for w in range(P["waves_per_floor"]):
     r += 1
-    put(ws, r, 1, w)
-    for i in range(max_slots):
-        put(ws, r, 2 + i, "=INDEX(wave_pattern,MOD($A%d+3*%d,10)+1)" % (r, i), "calc")
-        rc = get_column_letter(2 + i)
-        put(ws, r, 2 + max_slots + i,
-            '=INDEX(role_coin,MATCH(%s%d,role_id,0))*IF(%s%d="swarm",p_swarm_group_size,1)' % (rc, r, rc, r), "calc", FMT_RATIO)
-w1 = r
+    put(ws, r, 1, i)
+    put(ws, r, 2, "=INDEX(wave_pattern,MOD(3*A%d,10)+1)" % r, "calc")
+    put(ws, r, 3, '=INDEX(role_coin,MATCH(B%d,role_id,0))*IF(B%d="swarm",p_swarm_group_size,1)' % (r, r), "calc", FMT_RATIO)
+    put(ws, r, 4, "=IF(A%d<p_floor_slots,1,0)" % r, "calc")
+s1 = r
 r += 1
-put(ws, r, 1, "Toplam (yuva)", "txt")
-for i in range(max_slots):
-    cl = get_column_letter(2 + max_slots + i)
-    put(ws, r, 2 + max_slots + i, "=SUM(%s%d:%s%d)" % (cl, w0, cl, w1), "calc", FMT_RATIO)
-tot_row = r
-r += 1
-put(ws, r, 1, "Kat coin birimi (WD 0)")
-first = get_column_letter(2 + max_slots)
-last = get_column_letter(1 + max_slots + max_slots)
-# temel yuvalar: ilk p_wave_base_slots sutun
-put(ws, r, 2, "=SUMPRODUCT((COLUMN(%s%d:%s%d)-COLUMN(%s%d)<p_wave_base_slots)*%s%d:%s%d)"
-    % (first, tot_row, last, tot_row, first, tot_row, first, tot_row, last, tot_row), "calc", FMT_RATIO)
+put(ws, r, 1, "Kat coin birimi (CD 0)")
+put(ws, r, 2, "=SUMPRODUCT(C%d:C%d,D%d:D%d)" % (s0, s1, s0, s1), "calc", FMT_RATIO)
 FCU_REF = "Dusmanlar!$B$%d" % r
 put(ws, r, 3, "← Parametreler!p_floor_coin_units", "note")
 PS.cell(row=ROW_FCU, column=3, value="=" + FCU_REF).font = F_LINK
@@ -411,17 +395,13 @@ put(ws, 5, 1, "Node Overflow (0/1)")
 put(ws, 5, 3, 0, "in", key=True)
 name("in_OVF", ws, "$C$5")
 put(ws, 5, 4, "1 ise NodeCoin büyüme tabanı p_nodecoin_growth_overflow.", "note")
-put(ws, 6, 1, "Blitz Path seviyesi (0–5)")
-put(ws, 6, 3, 0, "in", key=True)
-name("in_BL", ws, "$C$6")
-put(ws, 6, 4, "Momentum Climb: Rekor Boss bu kattaysa Blitz F1…(F − Cruise uzunluğu) arasıdır (GDD §2.4).", "note")
-for rr in (3, 4, 5, 6):
+for rr in (3, 4, 5):
     ws.merge_cells(start_row=rr, start_column=1, end_row=rr, end_column=2)
 HR = 7
 hdr(ws, HR, ["Kat (F)", "Bölge #", "Bölge", "Boss türü", "Düşman katı", "Ön Sıra HP", "Ön Sıra hasar", "Boss HP", "Boss hasar",
-             "MonCoin taban (Ön Sıra)", "NodeCoin taban (Ön Sıra)", "Kat MonCoin (10 dalga, WD0)", "Boss MonCoin taban",
+             "MonCoin taban (Ön Sıra)", "NodeCoin taban (Ön Sıra)", "Kat MonCoin (tüm yuvalar, CD0)", "Boss MonCoin taban",
              "Boss NodeCoin taban", "Oyuncu MonCoin / Ön Sıra (×R)", "Oyuncu NodeCoin / Ön Sıra (×R)",
-             "Blitz son katı (Rekor Boss bu kat, in_BL)", "Fusion ücreti"])
+             "En yüksek başlangıç katı (Rekor Boss bu kat)", "Fusion ücreti"])
 floors = list(range(1, 201)) + [201, 210, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 990, 999]
 r = HR
 KAT_ROW = {}
@@ -447,14 +427,13 @@ for F in floors:
     put(ws, r, 14, '=IF(D%d="","",K%d*p_boss_coin_mult*IF(D%d="Milestone",p_milestone_boss_coin_mult,1))' % (r, r, r), "calc", FMT_BIG)
     put(ws, r, 15, "=J%d*p_rebirth_moncoin_mult^in_R" % r, "calc", FMT_BIG)
     put(ws, r, 16, "=K%d*p_rebirth_nodecoin_mult^in_R" % r, "calc", FMT_BIG)
-    put(ws, r, 17, '=IF(D%d="","",MAX(0,%s-CHOOSE(MIN(MAX(in_BL,0),%d)+1,%s)))'
-        % (r, A, len(P["blitz_cruise_floors"]) - 1, ",".join(str(x) for x in P["blitz_cruise_floors"])), "calc")
+    put(ws, r, 17, '=IF(D%d="","",MAX(1,(INT(%s/p_boss_every)-1)*p_boss_every+1))' % (r, A), "calc")
     put(ws, r, 18, "=p_fusion_fee_front_drops*J%d" % r, "calc", FMT_BIG)
     if F > 200 and F == 201:
         for cc in range(1, 19):
             ws.cell(row=r, column=cc).border = Border(top=Side(style="medium", color="1F4E79"), bottom=THIN, left=THIN, right=THIN)
 ws.freeze_panes = ws.cell(row=HR + 1, column=4)
-ws.cell(row=r + 2, column=1, value="Blitz son katı = max(0, Rekor Boss − blitz_cruise_floors[Blitz Path seviyesi]) (Swift Return hariç; GDD §2.4). "
+ws.cell(row=r + 2, column=1, value="En yüksek başlangıç katı = Boss'u kesilmiş en yüksek bölgenin ilk katı (Head Start gerekir; atlanan katlar coin vermez; GDD §2.4). "
         "Fusion ücreti çarpansızdır (Rebirth/Coin Gain uygulanmaz).").font = F_NOTE
 
 # ===========================================================================
@@ -510,7 +489,7 @@ ws.freeze_panes = "A5"
 # ===========================================================================
 ws = sheet("Stamina", [10, 14, 16, 18, 4, 12, 20, 22])
 title(ws, "Stamina (run saati)", "Max Stamina = round((p_stamina_base + düz eklemeler) × yüzde çarpanı × p_stamina_step_mult^basamak). Basamak: Rekor Boss F100 ve üstüyse (Rekor Boss − p_stamina_step_from_boss)/10 + 1, en çok p_stamina_step_max (Act 1'de 0). "
-      "Tüketim dalgada, dalga arasında ve kat geçişinde işler; Blitz katlarında ve Boss savaşında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurur.")
+      "Tüketim kat savaşında ve kat geçişinde işler; Overrun katlarında, Revive durağında ve Boss savaşında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurur.")
 hdr(ws, 4, ["Bölge", "Katlar", "Tüketim (/sn)", "Element avantajı", "", "Basamak (Rekor Boss)", "Taban Max Stamina", "Node'suz süre, bölge 1 (sn)"])
 r = 4
 for g in range(1, 21):

@@ -56,6 +56,7 @@ var _pulse: Array[Dictionary] = []  # tiles that can be bought now: {box (their 
 var _nc: Label
 var _mc: Label
 var _confirm: ConfirmationDialog
+var _start_pick: OptionButton          # start floor of the next run (GDD 2.4)
 var _d: Dictionary = {}             # detail panel widgets
 var _tpl := 0                       # selected Node Template slot (GDD 6.1; Auto-Node Architect buys it)
 var _tpl_ui: Dictionary = {}        # template widgets: title, slots, load
@@ -116,6 +117,24 @@ func _ready() -> void:
 	_refresh()
 
 
+## Start floor picker (GDD 2.4): the highest first (0 in the profile = follow the highest). Shown once a region is
+## finished; without Head Start it stays on F1 and tells which Node opens it. Rebuilt when Nodes change.
+func _fill_start_pick() -> void:
+	var floors := RunManager.start_floors()
+	var finished := Formulas.top_start_floor(Profile.cycle_cleared) > 1
+	_start_pick.visible = floors.size() > 1 or finished
+	_start_pick.clear()
+	_start_pick.disabled = floors.size() <= 1
+	_start_pick.tooltip_text = tr("ui.nodes.start_floor_tip" if floors.size() > 1 else "ui.nodes.start_floor_locked")
+	var sel := 0
+	for i in floors.size():
+		var f: int = floors[floors.size() - 1 - i]
+		_start_pick.add_item(tr("ui.nodes.start_floor").format({"floor": f}), f)
+		if f == Profile.start_floor:
+			sel = i
+	_start_pick.select(sel)
+
+
 ## Remembers the view (pan and zoom) for the next visit.
 func _exit_tree() -> void:
 	_kept_zoom = _zoom
@@ -160,24 +179,15 @@ func _build_top_bar() -> void:
 	respec.add_theme_font_size_override("font_size", 16)
 	respec.pressed.connect(func() -> void: _confirm.popup_centered())
 	bar.add_child(respec)
-	var floors := RunManager.start_floors()
-	if floors.size() > 1:   # start floor of the next run (GDD 2.4): highest first, 0 in the profile = follow the highest
-		var pick := OptionButton.new()
-		pick.custom_minimum_size = Vector2(0, 46)
-		pick.add_theme_font_size_override("font_size", 16)
-		pick.focus_mode = Control.FOCUS_NONE
-		pick.tooltip_text = tr("ui.nodes.start_floor_tip")
-		var sel := 0
-		for i in floors.size():
-			var f: int = floors[floors.size() - 1 - i]
-			pick.add_item(tr("ui.nodes.start_floor").format({"floor": f}), f)
-			if f == Profile.start_floor:
-				sel = i
-		pick.select(sel)
-		pick.item_selected.connect(func(i: int) -> void:
-			Profile.start_floor = 0 if i == 0 else pick.get_item_id(i)
-			SaveManager.request_save())
-		bar.add_child(pick)
+	_start_pick = OptionButton.new()   # start floor of the next run (GDD 2.4)
+	_start_pick.custom_minimum_size = Vector2(0, 46)
+	_start_pick.add_theme_font_size_override("font_size", 16)
+	_start_pick.focus_mode = Control.FOCUS_NONE
+	_start_pick.item_selected.connect(func(i: int) -> void:
+		Profile.start_floor = 0 if i == 0 else _start_pick.get_item_id(i)
+		SaveManager.request_save())
+	bar.add_child(_start_pick)
+	_fill_start_pick()
 	var revive := Button.new()
 	revive.text = tr("ui.menu.revive")
 	revive.custom_minimum_size = Vector2(150, 46)
@@ -335,6 +345,8 @@ func _block_text(id: String) -> String:
 ## Restyles every tile and the detail panel.
 func _refresh() -> void:
 	_pulse.clear()
+	if _start_pick != null:
+		_fill_start_pick()
 	for id: String in _tiles:
 		var t: Dictionary = _tiles[id]
 		var n: Dictionary = GameData.node_by_id[id]

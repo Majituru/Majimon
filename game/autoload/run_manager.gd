@@ -2,9 +2,10 @@
 extends Node
 
 ## Run states; transitions only through _enter(). Boss Pass is instant (no state of its own). PREP is the Revive stop
-## before the first wave (Start Wave); OVERRUN is a floor the army melts at once (GDD 2.4).
-enum State { IDLE, PREP, WAVE, WAVE_GAP, BOSS, FLOOR_TRANSITION, END, OVERRUN }
-## Momentum Climb zone of the current floor (GDD 2.4); the Blitz floors below the start floor are never played.
+## before the start floor (Start Floor); FIGHT is a floor's enemy stream (GDD 2.3: no waves); OVERRUN is a floor the
+## army melts at once (GDD 2.4).
+enum State { IDLE, PREP, FIGHT, BOSS, FLOOR_TRANSITION, END, OVERRUN }
+## Momentum Climb zone of the current floor (GDD 2.4); the skipped floors below the start floor are never played.
 enum Zone { NEW_GROUND, CRUISE }
 
 ## Fixed simulation step (60 Hz physics).
@@ -21,10 +22,9 @@ var meter := DamageMeter.new()
 ## Hero skills of the current run (cooldowns and timed effects; GDD 3.10).
 var skills := HeroSkills.new()
 var speed := 1                       # x1 / x2 / x4: steps per physics frame
-var wave := 0                        # current wave index (0-based)
-var waves_this_floor := 0
+var floor_count := 0                 # enemy slots of the current floor (Trail Memory thins Cruise floors)
+var floor_creatures := 0             # creatures of the current floor's stream (pack members; HUD progress)
 var state_t := 0.0                   # time spent in the current state
-var continuous_wave := true          # player switch; works only with the Continuous Wave node
 var cursor := Vector2(-9999, -9999)  # mouse position in world pixels
 var cursor_inside := false
 var dev_cursor := Vector2.INF        # developer: a fixed cursor position in world pixels (screenshots)
@@ -37,13 +37,13 @@ var bolts: Array[Dictionary] = []    # Mouse spells in flight: {at, e (followed 
 var force_auto_strike := false       # tests: strike the primary target as if Auto-Strike were on
 var stamina_free := false            # tests/developer: Stamina never drains
 var force_spend := false             # developer (--autoplay): every spend buys like the sim player, on every floor
-var force_wave_start := false        # tests/developer (--autoplay): the Revive stop ends at once, as with Auto Wave Start
+var force_floor_start := false       # tests/developer (--autoplay): the Revive stop ends at once, as with Auto Floor Start
 var no_overrun := false              # tests: every floor is fought, even when the army could overrun it
 var paused := false
 var zone: Zone = Zone.NEW_GROUND
 var coin_scale := 1.0                # Trail Memory per-kill coin scale on Cruise floors
 var overrun := false                 # the current floor fell to Overrun: no Stamina cost and no floor transition
-var blitz_to := 0                    # last Blitz floor paid at Revive without a fight (0: the run began on floor 1)
+var blitz_to := 0                    # last floor skipped at Revive (0: the run began on floor 1)
 var charge_next := 0.0               # Boss charged attack: state_t at which the next one starts
 var charge_left := 0.0               # > 0: the Boss is charging, seconds left to break it
 var charge_n := 0                    # charges that landed in this fight (each makes the next one stronger)
@@ -74,8 +74,9 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
-## Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the Blitz floors below
-## it pay out at once without a fight, Head Start adds MonCoin, and with something to spend the run waits in PREP.
+## Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the finished regions
+## below it are skipped (no coins; their card rights come), Head Start gives the MonCoin, and with something to spend
+## the run waits in PREP.
 func start_run(start := 0) -> void:
 	run = RunState.new()
 	run.record_boss = Profile.record_boss()
@@ -88,74 +89,73 @@ func start_run(start := 0) -> void:
 	var S := clampi(start if start > 0 else 1 << 30, 1, max_start_floor())
 	run.start_floor = S
 	blitz_to = S - 1
-	zone = Zone.CRUISE   # the Blitz floors were cleared before: auto-buy spends their lump
-	var mc := 0.0
-	var nc := run.nc_earned
+	zone = Zone.CRUISE   # the start region was finished before
 	for F in range(1, S):
-		mc += _blitz_floor(F)
+		_skip_floor(F)
 	run.floor_num = S
 	_stats_dirty = true   # cards and the region advantage of the start floor
 	_refresh_stats()
-	var hs := StatSystem.add("head_start")
+	var hs := StatSystem.add("head_start") + (float(GameData.P["swift_return_head_start"]) if Profile.has_rb("rb_swift_return")
+		else 0.0)
+	var mc := 0.0
 	if hs > 0.0:
-		run.moncoin += CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
+		mc = CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
 			* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths))
+		run.moncoin += mc
 	run.hero_hp = run.max_hp
 	run.stamina = run.max_stamina
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 	if S > 1:
-		EventBus.blitz_finished.emit(1, S - 1, mc, run.nc_earned - nc)
+		EventBus.blitz_finished.emit(1, S - 1, mc, 0.0)
 	if run.moncoin > 0.0 or run.pending_cards() > 0:
 		_enter_prep()
 	else:
 		_begin_floor()
 
 
-## Highest floor a run may start on (GDD 2.4): the first floor after the Blitz floors of the Record Boss.
+## Highest floor a run may start on (GDD 2.4): the first floor of the highest region a run of this cycle finished by
+## play (its boss killed or passed; Remembered Path's bosses do not count); it needs Head Start (else always F1).
 func max_start_floor() -> int:
-	return mini(Formulas.blitz_last_floor(Profile.record_boss(), int(Profile.node_stat("blitz_level")),
-		Profile.has_rb("rb_swift_return")), Formulas.max_floor(Profile.rebirths, Profile.crown) - 1) + 1
+	if Profile.node_stat("head_start") <= 0.0:
+		return 1
+	return clampi(Formulas.top_start_floor(Profile.cycle_cleared), 1,
+		Formulas.max_floor(Profile.rebirths, Profile.crown) - 1)
 
 
-## Floors the Node Tree offers as the start (GDD 2.4): F1, the first floor of every region below the highest start, and
-## the highest start itself.
+## Floors the Node Tree offers as the start (GDD 2.4): F1 and the first floor of every finished region.
 func start_floors() -> Array[int]:
 	var top := max_start_floor()
+	var every := int(GameData.P["boss_every"])
 	var out: Array[int] = [1]
-	var f := 11
-	while f < top:
+	var f := every + 1
+	while f <= top:
 		out.append(f)
-		f += 10
-	if top > 1:
-		out.append(top)
+		f += every
 	return out
 
 
-## Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Wave or
-## Auto Wave Start. Its own snapshot covers it: a quit resumes here and nothing is paid twice.
+## Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Floor
+## or Auto Floor Start. Its own snapshot covers it: a quit resumes here and nothing is paid twice.
 func _enter_prep(snap: Dictionary = {}) -> void:
 	if snap.is_empty():
-		snap = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)},
-			"continuous_wave": continuous_wave, "prep": true}
+		snap = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)}, "prep": true}
 		run.nc_floor_paid = 0.0
 		run.nc_floor_seen = 0.0
 		SaveManager.request_save()
 	floor_snapshot = snap
 	zone = Zone.CRUISE if run.floor_num <= run.record_boss else Zone.NEW_GROUND
 	combat.clear()
-	wave = 0
-	waves_this_floor = Formulas.trail_waves(StatSystem.add("trail_thin")) if zone == Zone.CRUISE \
-		else int(GameData.P["waves_per_floor"])
+	floor_count = _floor_count(run.floor_num)
+	floor_creatures = CombatSim.floor_members(run.floor_num, int(StatSystem.add("wave_density")), floor_count)
 	_enter(State.PREP)
 	auto_pick_cards()
-	if force_spend or not Spending.auto_resting():
-		Spending.auto_spend(run)
+	Spending.auto_spend(run)
 
 
-## Start Wave (HUD button, Auto Wave Start): the Revive stop ends; the hero enters at full health and Stamina (purchases
-## and cards may have raised both) and the start floor begins.
-func start_wave() -> void:
+## Start Floor (HUD button, Auto Floor Start): the Revive stop ends; the hero enters at full health and Stamina
+## (purchases and cards may have raised both) and the start floor begins.
+func leave_prep() -> void:
 	if run == null or state != State.PREP:
 		return
 	_stats_dirty = true
@@ -168,9 +168,9 @@ func start_wave() -> void:
 	_begin_floor()
 
 
-## Auto Wave Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself after auto-buy spent.
-func auto_wave_on() -> bool:
-	return force_wave_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", true)))
+## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself after auto-buy spent.
+func auto_start_on() -> bool:
+	return force_floor_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", true)))
 
 
 ## Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the
@@ -215,7 +215,6 @@ func resume(saved: Dictionary) -> void:
 	run.unpack(snap["run"])
 	run.unpack(live)
 	_reset_run_side()
-	continuous_wave = bool(snap.get("continuous_wave", true))
 	var rng: Dictionary = snap["rng"]
 	RNG.set_states({"combat": str(rng["combat"]).to_int(), "card": str(live["card_rng"]).to_int(),
 		"twin": str(live["twin_rng"]).to_int()})
@@ -268,13 +267,13 @@ func refresh_max_stamina() -> void:
 		Formulas.stamina_steps(Profile.record_boss()))
 
 
-## Stamina is draining now: waves, wave gaps and floor transitions cost Stamina; the Revive stop, Overrun floors and
+## Stamina is draining now: floor fights and floor transitions cost Stamina; the Revive stop, Overrun floors and
 ## Boss fights do not.
 func stamina_draining() -> bool:
 	if run == null or stamina_free:
 		return false
 	match state:
-		State.WAVE, State.WAVE_GAP:
+		State.FIGHT:
 			return true
 		State.FLOOR_TRANSITION:
 			return run.floor_num < Formulas.max_floor(Profile.rebirths, Profile.crown)
@@ -316,19 +315,12 @@ func combat_step(dt: float) -> void:
 	if _stamina_tick(dt):
 		return
 	match state:
-		State.WAVE_GAP:
-			army.tick(dt, combat, run.max_hp)   # no enemies: Majimon reload between waves
-			_mouse_tick(dt, false)
-			if state_t >= _wave_gap():
-				_start_wave(wave + 1)
-			_hero_tick(dt, 0.0)
-			return
 		State.PREP:
-			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Wave
+			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Floor
 			_mouse_tick(dt, false)
-			if auto_wave_on():
+			if auto_start_on():
 				Spending.auto_spend(run)
-				start_wave()
+				leave_prep()
 			return
 		State.FLOOR_TRANSITION:
 			army.tick(dt, combat, run.max_hp)
@@ -363,9 +355,9 @@ func combat_step(dt: float) -> void:
 	_hero_tick(dt, incoming)
 	if state == State.END:
 		return
-	# 11 wave end (a boss kill already moved the state on)
-	if (state == State.WAVE or state == State.OVERRUN) and combat.enemies.is_empty():
-		_on_segment_cleared()
+	# 11 floor end: the stream is cleared (a boss kill already moved the state on)
+	if (state == State.FIGHT or state == State.OVERRUN) and combat.enemies.is_empty():
+		_on_floor_fight_cleared()
 
 
 ## Boss kit step (GDD 3.4): ability hits in normal-hit multiples go through armor and rage like normal hits;
@@ -404,7 +396,7 @@ func click(at: Vector2) -> void:
 
 
 ## Mouse strikes (GDD 3.7): every manual click casts a spell; Auto-Strike adds its own spells under the cursor at
-## auto_strike_rate while its switch is on; spells in flight land. fighting = false (between waves): only clicks cast.
+## auto_strike_rate while its switch is on; spells in flight land. fighting = false (between floors): only clicks cast.
 func _mouse_tick(dt: float, fighting := true) -> void:
 	click_cd = maxf(0.0, click_cd - dt)
 	_bolt_tick(dt)
@@ -741,12 +733,12 @@ func _hero_tick(dt: float, incoming: float) -> void:
 	EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
 
 
-## Wave or boss rage multiplier for the current segment (GDD 3.4).
+## Floor or boss rage multiplier for the current fight (GDD 3.4).
 func rage_mult() -> float:
 	var P := GameData.P
 	if state == State.OVERRUN or state == State.PREP:
 		return 1.0
-	var pre := "boss" if state == State.BOSS else "wave"
+	var pre := "boss" if state == State.BOSS else "floor"
 	var start := float(P[pre + "_rage_start_s"])
 	if state_t <= start:
 		return 1.0
@@ -763,13 +755,12 @@ func taken_reduction() -> float:
 	return 1.0 - (1.0 - damage_reduction()) * (1.0 - skills.guard_dr())
 
 
-## The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its waves (not in the
-## Blitz scene, the Revive intro, a pause or the card screen).
+## The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its floors (not in the
+## Revive stop, the Revive intro, a pause or the card screen).
 func skill_usable(id: String) -> bool:
 	if run == null or paused or card_open or intro_left > 0.0 or not skills.ready(id):
 		return false
-	return state == State.WAVE or state == State.WAVE_GAP or state == State.BOSS or state == State.FLOOR_TRANSITION \
-		or state == State.OVERRUN
+	return state == State.FIGHT or state == State.BOSS or state == State.FLOOR_TRANSITION or state == State.OVERRUN
 
 
 ## Uses a hero skill by hand (GDD 3.10). Nova hits every enemy on the field for skill_nova_seconds of the expected
@@ -851,7 +842,7 @@ func dev_chest(open := false) -> void:
 	_drop_chest(true)
 
 
-## Chest (GDD 3.10): a fought floor may drop one when its last wave falls; it waits chest_life_s for a manual click.
+## Chest (GDD 3.10): a fought floor may drop one when its last enemy falls; it waits chest_life_s for a manual click.
 func _drop_chest(force := false) -> void:
 	var P := GameData.P
 	if not force and (overrun or RNG.combat_rng.randf() >= float(P["chest_chance"])):
@@ -922,23 +913,32 @@ func _endless() -> bool:
 	return run != null and run.floor_num > int(GameData.P["act2_last_floor"])
 
 
-## Seconds between waves (Continuous Wave node shortens it).
-func _wave_gap() -> float:
-	var P := GameData.P
-	var gap := float(P["wave_gap_s"])
-	if continuous_wave and StatSystem.flag("continuous_wave"):
-		gap = float(P["continuous_wave_gap_s"])
-	if zone != Zone.NEW_GROUND:
-		gap = minf(gap, float(P["cruise_wave_gap_s"]))
-	return gap
-
-
-## Floor transition time by zone (Cruise / normal); an Overrun floor has none.
+## Floor transition time by zone (Cruise / normal), shortened by the Swift March node; an Overrun floor has none.
 func _transition_time() -> float:
 	var P := GameData.P
-	if zone == Zone.CRUISE:
-		return float(P["cruise_floor_transition_s"])
-	return float(P["floor_transition_s"])
+	var tt := float(P["cruise_floor_transition_s"]) if zone == Zone.CRUISE else float(P["floor_transition_s"])
+	if StatSystem.flag("swift_march"):
+		tt = minf(tt, float(P["swift_march_transition_s"]))
+	return tt
+
+
+## Creatures of the current stream still standing or waiting at the gate (HUD; the boss and its adds do not count).
+func creatures_left() -> int:
+	if state == State.PREP:
+		return floor_creatures
+	var n := 0
+	for e in combat.enemies:
+		if not bool(e["boss"]) and not bool(e.get("add", false)):
+			n += CombatSim.alive_members(e)
+	return n
+
+
+## Enemy slots of floor F: every slot on new ground, Trail Memory's thinned count on a Cruise floor (GDD 2.4).
+func _floor_count(F: int) -> int:
+	var slots := Formulas.floor_slots(int(StatSystem.add("wave_density")))
+	if F <= run.record_boss:
+		return Formulas.trail_count(slots, StatSystem.add("trail_thin"))
+	return slots
 
 
 ## Sets up a new floor and picks its Momentum Climb zone (GDD 2.4).
@@ -946,8 +946,7 @@ func _begin_floor() -> void:
 	var P := GameData.P
 	var F := run.floor_num
 	var B := run.record_boss
-	floor_snapshot = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)},
-		"continuous_wave": continuous_wave}
+	floor_snapshot = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)}}
 	run.nc_floor_paid = 0.0
 	run.nc_floor_seen = 0.0
 	SaveManager.request_save()
@@ -956,50 +955,44 @@ func _begin_floor() -> void:
 	var density := int(StatSystem.add("wave_density"))
 	coin_scale = 1.0
 	overrun = false
-	waves_this_floor = int(P["waves_per_floor"])
+	floor_count = _floor_count(F)
+	floor_creatures = CombatSim.floor_members(F, density, floor_count)
 	if F <= B:
 		zone = Zone.CRUISE
-		waves_this_floor = Formulas.trail_waves(StatSystem.add("trail_thin"))
-		coin_scale = Formulas.trail_coin_scale(density, F, waves_this_floor)
+		coin_scale = Formulas.trail_coin_scale(density, F, floor_count)
 	else:
 		zone = Zone.NEW_GROUND
 	if _try_overrun():
 		return
-	_start_wave(0)
+	_start_fight()
 
 
-## Pays one Blitz floor at Revive (GDD 2.4): the floor's coins (Lucky Drop as its average), a Boss Pass on a boss
-## floor (coins, Ascension charge; MutateCoin is first-kill only) and the card right. Nothing is fought; returns MonCoin.
-func _blitz_floor(F: int) -> float:
+## Skips one floor of a finished region at Revive (GDD 2.4): it pays no coins; a boss floor counts as a Boss Pass
+## (Ascension charge) and the floor's card right comes. Nothing is fought.
+func _skip_floor(F: int) -> void:
 	run.floor_num = F
-	var units := Formulas.floor_coin_units(int(StatSystem.add("wave_density")), F)
 	if Formulas.is_boss_floor(F):
-		units += Formulas.boss_coin_mult(F)
 		run.asc_charges += Formulas.asc_charge(F, run.record_at_start)
 		run.bosses_passed += 1
-	var mc := _pay(units * (1.0 + StatSystem.add("lucky_drop")))
 	run.blitz_floors += 1
 	EventBus.floor_cleared.emit(F)
 	_card_right(F, false)
-	return mc
 
 
-## Overrun (GDD 2.4): when the army's total DPS melts the floor's whole HP within overrun_s, its waves come together,
-## harmless, and fall after overrun_floor_s. The floor pays in full, costs no Stamina and has no transition; a boss
-## that was never killed is still fought.
+## Overrun (GDD 2.4): when the army's total DPS melts the floor's whole HP within overrun_s, its stream comes harmless
+## and falls after overrun_floor_s. The floor pays in full, costs no Stamina and has no transition; a boss that was
+## never killed is still fought.
 func _try_overrun() -> bool:
 	var P := GameData.P
 	var density := int(StatSystem.add("wave_density"))
 	if no_overrun:
 		return false
-	if army_dps() * float(P["overrun_s"]) < CombatSim.floor_hp(run.floor_num, waves_this_floor, density, Profile.asc):
+	if army_dps() * float(P["overrun_s"]) < CombatSim.floor_hp(run.floor_num, density, Profile.asc, floor_count):
 		return false
 	combat.clear()
-	for w in waves_this_floor:
-		combat.add_wave(run.floor_num, w, density, StatSystem.mult("enemy_speed_pct"), 0.0, true, Profile.asc)
+	combat.add_floor(run.floor_num, density, StatSystem.mult("enemy_speed_pct"), true, Profile.asc, floor_count)
 	overrun = true
 	run.overrun_floors += 1
-	wave = waves_this_floor - 1
 	_enter(State.OVERRUN)
 	EventBus.floor_overrun.emit(run.floor_num)
 	return true
@@ -1011,22 +1004,19 @@ func army_dps() -> float:
 	return float(pw["mouse_st"]) + float(pw["maj_st"]) + float(pw["mouse_aoe_sum"]) + float(pw["maj_aoe_sum"])
 
 
-## Spawns wave w of the current floor.
-func _start_wave(w: int) -> void:
-	wave = w
+## Starts the current floor's enemy stream (GDD 2.3).
+func _start_fight() -> void:
 	combat.clear()
-	combat.add_wave(run.floor_num, w, int(StatSystem.add("wave_density")), StatSystem.mult("enemy_speed_pct"), 0.0, false,
-		Profile.asc)
-	_enter(State.WAVE)
+	combat.add_floor(run.floor_num, int(StatSystem.add("wave_density")), StatSystem.mult("enemy_speed_pct"), false,
+		Profile.asc, floor_count)
+	_enter(State.FIGHT)
 
 
-## Called when every enemy of the current segment is dead.
-func _on_segment_cleared() -> void:
-	EventBus.wave_cleared.emit(run.floor_num, wave)
-	if state == State.WAVE and wave + 1 < waves_this_floor:
-		_enter(State.WAVE_GAP)
-		return
-	if state == State.WAVE:
+## Called when every enemy of the floor's stream is dead (or the Overrun floor fell): chest and Merchant on a fought
+## floor, then the boss, a Boss Pass or the next floor.
+func _on_floor_fight_cleared() -> void:
+	EventBus.fight_cleared.emit(run.floor_num)
+	if state == State.FIGHT:
 		_drop_chest()
 		_merchant_visit()
 	if Formulas.is_boss_floor(run.floor_num):
@@ -1058,6 +1048,7 @@ func _boss_pass() -> void:
 	run.hero_hp = maxf(run.hero_hp, Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
 	_refill_stamina()
 	run.bosses_passed += 1
+	Profile.cycle_cleared = maxi(Profile.cycle_cleared, F)
 	SaveManager.request_save()
 	EventBus.boss_passed.emit(F)
 	Spending.auto_spend(run)
@@ -1070,6 +1061,7 @@ func _boss_pass() -> void:
 func _on_boss_killed() -> void:
 	var F := run.floor_num
 	var first := not Profile.boss_killed_cycle.has(F)
+	Profile.cycle_cleared = maxi(Profile.cycle_cleared, F)
 	if first:
 		Profile.boss_killed_cycle.append(F)
 		run.new_boss = true   # a new Region Boss clears Resolve when the run ends

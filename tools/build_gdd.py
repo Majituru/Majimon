@@ -190,6 +190,7 @@ X = {
     "stamina_min_mult_pct": pct(P["stamina_drain_min_mult"]),
     "stamina_refill_pct": pct(P["boss_kill_stamina_pct"]),
     "node_count": str(len(C.NODES)),
+    "hs1": num(C.HEAD_START_FLOORS[0]), "hs2": num(C.HEAD_START_FLOORS[1]), "hs3": num(C.HEAD_START_FLOORS[2]),
     "tf_auto_strike": str(C.NODE_BY_ID["auto_strike"]["level_tf"][0]),
     "tf_auto_upgrade": str(C.NODE_BY_ID["auto_upgrade"]["level_tf"][0]),
     "tf_auto_pick": str(C.NODE_BY_ID["auto_pick_cards"]["level_tf"][0]),
@@ -232,18 +233,20 @@ def T_climb():
         rows.append([r["band"], r["runs"], "—" if r["reclimb_min_median"] is None else num(r["reclimb_min_median"]),
                      "—" if r["reclimb_min_max"] is None else num(r["reclimb_min_max"]), num(r["blitz_floors_median"]),
                      num(r["overrun_floors_median"]), num(r["passed_median"]), "%%%s" % num(r["reached_pct"])])
-    return md_table(["Rekor Boss", "Run", "Tırmanış (dk, medyan)", "Tırmanış (dk, en çok)", "Blitz kat (medyan)",
+    return md_table(["Rekor Boss", "Run", "Tırmanış (dk, medyan)", "Tırmanış (dk, en çok)", "Atlanan kat (medyan)",
                      "Overrun kat (medyan)", "Boss Pass (medyan)", "Rekoru aşan run"], rows)
 
 
-def T_climb_zones():
-    tbl = P["blitz_cruise_floors"]
-    rows = []
-    for lv, n in enumerate(tbl):
-        src = "Taban (Node yok)" if lv == 0 else ("Blitz Path I, Sv %d" % lv if lv <= 3 else "Blitz Path II, Sv %d" % (lv - 3))
-        rows.append([str(lv), src, str(n), "F1 – F%d" % max(0, 50 - n), "F1 – F%d" % max(0, 150 - n)])
-    return md_table(["Blitz seviyesi", "Kaynak", "Cruise uzunluğu (kat)", "Blitz bölgesi (Rekor Boss F50)",
-                     "Blitz bölgesi (Rekor Boss F150)"], rows)
+def T_head_start():
+    """Head Start zinciri (GDD 2.4, karar 10 Aralik 2026 (4)): seviye basina kac katlik MonCoin, toplam ve fiyatlar."""
+    rows, total = [], 0.0
+    for nid in ("head_start", "head_start_2", "head_start_3"):
+        n = C.NODE_BY_ID[nid]
+        per = sum(v for k, v in n["effects"] if k == "head_start")
+        total += per * n["max_lv"]
+        rows.append([n["name"], str(n["max_lv"]), num(per), num(total), " / ".join(num(c) for c in n["costs"])])
+    rows.append(["Swift Return (RC)", "1", num(P["swift_return_head_start"]), num(total + P["swift_return_head_start"]), "1 RC"])
+    return md_table(["Node", "Seviye", "Seviye başına (kat geliri)", "Toplam (hepsi alınınca)", "Fiyat (NC)"], rows)
 
 
 def T_stamina():
@@ -302,12 +305,28 @@ def T_enemy_roles():
 
 
 def T_wave_pattern():
-    max_slots = P["wave_base_slots"] + 5
+    n = int(P["floor_slots"] + P["density_slots"])
     rows = []
-    for w in range(P["waves_per_floor"]):
-        rows.append(["w=%d" % w] + [ROLE_SHORT[C.WAVE_PATTERN[(w + 3 * i) % 10]] for i in range(max_slots)])
-    return md_table(["Dalga"] + ["yuva %d%s" % (i, " (temel)" if i < P["wave_base_slots"] else " (+WD%d)" % (i - P["wave_base_slots"] + 1))
-                                 for i in range(max_slots)], rows)
+    for start in range(0, n, 10):
+        rows.append(["%d–%d" % (start, start + 9)] + [ROLE_SHORT[C.WAVE_PATTERN[(3 * i) % 10]] for i in range(start, start + 10)])
+    return md_table(["Yuva"] + ["+%d" % k for k in range(10)], rows) + (
+        "\n\nİlk %d yuva temeldir; Crowd Density her seviyede %d yuva ekler. Rol, açılış katından önce Ön Sıra'dır."
+        % (P["floor_slots"], P["density_slots"]))
+
+
+def T_map_table():
+    """Harita buyuklugu (GDD 2.3, karar 10 Aralik 2026 (5)): bolge basina dogus mesafesi, kapasite, serit ve paket."""
+    rows = []
+    for r in range(1, 21):
+        F = (r - 1) * 10 + 1
+        cap = sim.map_cap(F)
+        lanes = min(11, max(P["map_lanes_min"], r))
+        rows.append(["%d (F%d–F%d)" % (r, F, F + 9), C.REGIONS[sim.region_index(F) - 1]["name"], num(sim.map_spawn_distance(F)),
+                     "×%s" % num(sim.map_speed_mult(F)), str(cap), str(lanes), str(sim.horde_size(F))])
+    return md_table(["Bölge", "Harita", "Doğuş mesafesi (px)", "Hız", "Kapasite (gövde)", "Şerit", "Paket üyesi"], rows) + (
+        "\n\nF200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölge boyunca sabittir (§13.1). "
+        "Grup boyu katın yuvasına bağlıdır: ⌈yuva / %d⌉ (Crowd Density 0'da %d, 5'te %d yuva), F1'de en çok %d."
+        % (P["floor_groups"], sim.group_size(99, sim.floor_slots(0)), sim.group_size(99, sim.floor_slots(5)), sim.group_size(1, 99)))
 
 
 def T_floor_table():
@@ -689,7 +708,7 @@ SFX_WHEN = {
     "boss_appear": "Boss savaşı başlar", "boss_charge": "Boss yüklü saldırıya başlar", "boss_stagger": "Oyuncu zayıf noktayı vurur, yükleme kırılır",
     "boss_slam": "Yüklü saldırı kırılmadan iner", "boss_skill": "Boss bir yeteneğini kullanır", "boss_die": "Boss ölür",
     "skill_nova": "Nova (Q)", "skill_rally": "Rally (W)", "skill_guard": "Guard (E)", "chest_drop": "Sandık düşer",
-    "chest_open": "Sandık açılır", "floor_clear": "Kat temizlenir", "wave_start": "Revive durağında Start Wave",
+    "chest_open": "Sandık açılır", "floor_clear": "Kat temizlenir", "wave_start": "Revive durağında Start Floor",
     "notify": "Kart hakkı ya da Rebirth hakkı gelir", "card_flip": "Kart ekranı açılır", "card_pick": "Oyuncu kart seçer (otomatik seçim sessiz)",
     "merchant": "Tüccar gelir", "buy": "Oyuncunun kendi alımı (Upgrade, birim, Evolve, mal; otomatik alım sessiz)",
     "deny": "Alınamayan Node'a tıklama", "evolve": "Bir sınıf Evolve olur", "fusion": "Fusion yapılır", "node_buy": "Node alınır",
@@ -722,8 +741,8 @@ def T_music():
 
 
 TABLES = {
-    "identity": T_identity, "climb": T_climb, "climb_zones": T_climb_zones, "enemy_roles": T_enemy_roles,
-    "wave_pattern": T_wave_pattern, "floor_table": T_floor_table, "boss_abilities": T_boss_abilities, "stats": T_stats,
+    "identity": T_identity, "climb": T_climb, "head_start": T_head_start, "enemy_roles": T_enemy_roles,
+    "wave_pattern": T_wave_pattern, "map_table": T_map_table, "floor_table": T_floor_table, "boss_abilities": T_boss_abilities, "stats": T_stats,
     "classes": T_classes, "passives": T_passives, "fusions": T_fusions, "upgrade_lines": T_upgrade_lines,
     "upgrade_curve": T_upgrade_curve, "unit_cost": T_unit_cost, "node_summary": T_node_summary, "wares": T_wares,
     "rebirth_gates": T_rebirth_gates, "rebirth_nodes": T_rebirth_nodes, "rarity": T_rarity, "cards": T_cards,

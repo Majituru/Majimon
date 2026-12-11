@@ -22,7 +22,7 @@
   },
   "back": {
    "hp": 0.7,
-   "dmg": 0.5,
+   "dmg": 0.3,
    "interval": 1.8,
    "speed": 90,
    "stop": 200,
@@ -31,7 +31,7 @@
    "ranged": true
   },
   "swarm": {
-   "hp": 0.3,
+   "hp": 0.6,
    "dmg": 0.35,
    "interval": 0.7,
    "speed": 150,

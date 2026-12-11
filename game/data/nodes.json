@@ -2027,7 +2027,7 @@
  },
  {
   "id": "wave_density_1",
-  "name": "Wave Density I",
+  "name": "Crowd Density I",
   "branch": "utility",
   "tier": 1,
   "d": 2,
@@ -2111,16 +2111,16 @@
  },
  {
   "id": "head_start",
-  "name": "Head Start",
+  "name": "Head Start I",
   "branch": "utility",
   "tier": 1,
   "d": 3,
-  "l": -2,
+  "l": -1,
   "grid": [
    -3,
-   -2
+   -1
   ],
-  "parent": "auto_upgrade",
+  "parent": "armor_1",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -2140,7 +2140,7 @@
   "effects": [
    [
     "head_start",
-    1.0
+    5.0
    ]
   ],
   "unlocks": [],
@@ -2152,51 +2152,17 @@
   "icon": "ware_coin_purse"
  },
  {
-  "id": "auto_wave_start",
-  "name": "Auto Wave Start",
-  "branch": "utility",
-  "tier": 2,
-  "d": 4,
-  "l": -2,
-  "grid": [
-   -4,
-   -2
-  ],
-  "parent": "head_start",
-  "max_lv": 1,
-  "currency": "nc",
-  "costs": [
-   550
-  ],
-  "level_tf": [
-   null
-  ],
-  "effects": [
-   [
-    "auto_wave_start",
-    1
-   ]
-  ],
-  "unlocks": [],
-  "sealed_until_rebirth": false,
-  "excludes": [],
-  "needs": [],
-  "per_class": false,
-  "req_rebirth": 0,
-  "icon": "auto_upgrade_b"
- },
- {
   "id": "auto_upgrade",
   "name": "Auto-Upgrade",
   "branch": "utility",
   "tier": 1,
   "d": 3,
-  "l": -1,
+  "l": -2,
   "grid": [
    -3,
-   -1
+   -2
   ],
-  "parent": "armor_1",
+  "parent": "head_start",
   "max_lv": 1,
   "currency": "nc",
   "costs": [
@@ -2218,6 +2184,40 @@
   "per_class": false,
   "req_rebirth": 0,
   "icon": "auto_upgrade"
+ },
+ {
+  "id": "auto_wave_start",
+  "name": "Auto Floor Start",
+  "branch": "utility",
+  "tier": 2,
+  "d": 4,
+  "l": -2,
+  "grid": [
+   -4,
+   -2
+  ],
+  "parent": "auto_upgrade",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   9200
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [
+   [
+    "auto_wave_start",
+    1
+   ]
+  ],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "blitz"
  },
  {
   "id": "coin_gain_2",
@@ -2303,7 +2303,7 @@
    -4,
    -1
   ],
-  "parent": "auto_upgrade",
+  "parent": "head_start",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -2408,8 +2408,8 @@
   "icon": "elem_earth"
  },
  {
-  "id": "blitz_path_1",
-  "name": "Blitz Path I",
+  "id": "head_start_2",
+  "name": "Head Start II",
   "branch": "utility",
   "tier": 2,
   "d": 5,
@@ -2423,18 +2423,18 @@
   "currency": "nc",
   "costs": [
    490000,
-   600000,
-   750000
+   3400000,
+   20000000
   ],
   "level_tf": [
    48,
-   49,
-   50
+   56,
+   64
   ],
   "effects": [
    [
-    "blitz_level",
-    1
+    "head_start",
+    10.0
    ]
   ],
   "unlocks": [],
@@ -2443,11 +2443,11 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blitz"
+  "icon": "ware_coin_purse"
  },
  {
-  "id": "continuous_wave",
-  "name": "Continuous Wave",
+  "id": "swift_march",
+  "name": "Swift March",
   "branch": "utility",
   "tier": 3,
   "d": 5,
@@ -2467,7 +2467,7 @@
   ],
   "effects": [
    [
-    "continuous_wave",
+    "swift_march",
     1
    ]
   ],
@@ -2543,7 +2543,7 @@
  },
  {
   "id": "wave_rush",
-  "name": "Wave Rush",
+  "name": "Enemy Rush",
   "branch": "utility",
   "tier": 3,
   "d": 6,
@@ -2552,7 +2552,7 @@
    -6,
    -1
   ],
-  "parent": "blitz_path_1",
+  "parent": "head_start_2",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -2594,7 +2594,7 @@
    -6,
    0
   ],
-  "parent": "continuous_wave",
+  "parent": "swift_march",
   "max_lv": 5,
   "currency": "nc",
   "costs": [
@@ -2772,8 +2772,8 @@
   "icon": "majimon_evo:void"
  },
  {
-  "id": "blitz_path_2",
-  "name": "Blitz Path II",
+  "id": "head_start_3",
+  "name": "Head Start III",
   "branch": "utility",
   "tier": 3,
   "d": 8,
@@ -2786,17 +2786,17 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   1600000000,
-   1800000000
+   2900000000,
+   49000000000
   ],
   "level_tf": [
-   82,
-   82
+   85,
+   100
   ],
   "effects": [
    [
-    "blitz_level",
-    1
+    "head_start",
+    15.0
    ]
   ],
   "unlocks": [],
@@ -2805,7 +2805,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blitz_b"
+  "icon": "ware_coin_purse"
  },
  {
   "id": "fusion_synergy",
@@ -2860,7 +2860,7 @@
    -9,
    -1
   ],
-  "parent": "blitz_path_2",
+  "parent": "head_start_3",
   "max_lv": 5,
   "currency": "nc",
   "costs": [

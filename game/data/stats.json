@@ -139,10 +139,6 @@
   "kind": "pct",
   "cap": null
  },
- "blitz_level": {
-  "kind": "count",
-  "cap": 5
- },
  "trail_thin": {
   "kind": "add",
   "cap": 0.3
@@ -163,7 +159,7 @@
   "kind": "flag",
   "cap": null
  },
- "continuous_wave": {
+ "swift_march": {
   "kind": "flag",
   "cap": null
  },

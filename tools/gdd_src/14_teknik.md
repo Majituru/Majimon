@@ -13,7 +13,7 @@
 | `res://data/*.json` | Oyun verisi. Elle düzenlenmez; `tools/export_json.py` üretir. |
 | `res://autoload/` | Global tekil script'ler (§14.2) |
 | `res://scenes/realm/` | Realm (savaş) sahnesi: Hero, ArmySlot, Enemy, Projectile, DamageNumber |
-| `res://scenes/ui/` | HUD (Blitz/Cruise/New Ground şeridi dahil), sağ panel, kart seçimi, Node ağacı, Rebirth, özet |
+| `res://scenes/ui/` | HUD (Cruise/New Ground şeridi dahil), sağ panel, kart seçimi, Node ağacı, Rebirth, özet |
 | `res://scripts/combat/` | `CombatSim.gd`, `StatusEffects.gd`, `BossAI.gd` |
 | `res://scripts/systems/` | `Formulas.gd` (statik, §14.2), `CardOffer.gd`, `Spending.gd`, `FusionTable.gd`, `NodeTree.gd`, `NumberFormat.gd` |
 | `res://tests/` | GUT/GdUnit testleri ve `test_vectors.json` (§15.6) |
@@ -24,12 +24,12 @@
 | Autoload | Sorumluluk | Not |
 |---|---|---|
 | `GameData` | `data/*.json` dosyalarını açılışta bir kez okur; id → sözlük indeksleri kurar (`node_by_id`, `card_by_id`, `class_by_id`). Salt okunurdur. | Şema sürümü `params.version == "2.0"` değilse hata verir. |
-| `Formulas` | §3–§8'deki saf fonksiyonlar: `enemy_floor()`, `hp()`, `dmg()`, `moncoin()`, `nodecoin()`, `is_boss_floor()`, `is_milestone_floor()`, `region_index()`, `M(L)`, `V(L)`, `upgrade_cost()`, `upgrade_cost_bulk()`, `unit_cost()`, `floor_coin_units()`, `blitz_last_floor()`, `trail_waves()`, `trail_coin_scale()`, `can_afford()` (§15.2). Node fiyatı hesaplanmaz; `nodes.json` → `costs[]` okunur. | **Autoload değildir:** `class_name Formulas` + yalnızca `static func`; her yerden `Formulas.hp(F)` ile çağrılır. (Godot 4'te aynı adlı autoload ve `class_name` "hides an autoload singleton" hatası verir.) `test_vectors.json` ile birebir doğrulanır. |
+| `Formulas` | §3–§8'deki saf fonksiyonlar: `enemy_floor()`, `hp()`, `dmg()`, `moncoin()`, `nodecoin()`, `is_boss_floor()`, `is_milestone_floor()`, `region_index()`, `M(L)`, `V(L)`, `upgrade_cost()`, `upgrade_cost_bulk()`, `unit_cost()`, `floor_coin_units()`, `top_start_floor()`, `trail_waves()`, `trail_coin_scale()`, `can_afford()` (§15.2). Node fiyatı hesaplanmaz; `nodes.json` → `costs[]` okunur. | **Autoload değildir:** `class_name Formulas` + yalnızca `static func`; her yerden `Formulas.hp(F)` ile çağrılır. (Godot 4'te aynı adlı autoload ve `class_name` "hides an autoload singleton" hatası verir.) `test_vectors.json` ile birebir doğrulanır. |
 | `StatSystem` | Kaynaklardan (Node, kart, pasif, Rebirth, Eternal Power) stat toplar; §3.6 kuralını uygular. `mult(stat)`, `add(stat)`. | Her kaynak değişiminde "kirli" işaretlenir; bir sonraki sorguda yeniden hesaplanır. |
 | `Profile` | Kalıcı durum: Node seviyeleri, NC/MC/RC, Rebirth, Rebirth Node'ları, kesilen Boss'lar (Rekor Boss bunlardan hesaplanır), Fusion koleksiyonu, Endless rekoru, Ascension, Eternal Power, otomasyon anahtarları ve harcama kuralları (`automation`), ayarlar, şablonlar. | Tek doğruluk kaynağı; `SaveManager` bunu yazar. |
-| `RunManager` | Bir run'ın durum makinesi (§15.5): F1 → Blitz katları → Cruise katları (Boss Pass) → New Ground dalgaları → Boss → … → bitiş. Her 10 katta `pending_cards` 1 artar; kart seçimi oyun durumundan bağımsız bir katmandır (Select Card). MonCoin, ordu, kartlar, `card_rng`. | Run durumu `RunState` nesnesinde tutulur. |
+| `RunManager` | Bir run'ın durum makinesi (§15.5): başlangıç katı (altı atlanır) → Cruise katları (Boss Pass) → New Ground katları (tek canavar akışı) → Boss → … → bitiş. Her 10 katta `pending_cards` 1 artar; kart seçimi oyun durumundan bağımsız bir katmandır (Select Card). MonCoin, ordu, kartlar, `card_rng`. | Run durumu `RunState` nesnesinde tutulur. |
 | `SaveManager` | Atomik kayıt, yedek, sürüm göçü (§14.3). | |
-| `EventBus` | Sinyaller: `enemy_killed`, `wave_cleared`, `floor_cleared`, `boss_killed`, `run_ended`, `currency_changed`, `card_earned`, `card_offered`, `card_picked`, `rebirth_done`. | UI yalnızca sinyal dinler; oyun mantığı UI'ya bağımlı değildir. |
+| `EventBus` | Sinyaller: `enemy_killed`, `fight_cleared`, `floor_cleared`, `boss_killed`, `run_ended`, `currency_changed`, `card_earned`, `card_offered`, `card_picked`, `rebirth_done`. | UI yalnızca sinyal dinler; oyun mantığı UI'ya bağımlı değildir. |
 | `RNG` | `RandomNumberGenerator` örnekleri: `combat_rng` (kritik, Lucky Drop), `card_rng` (teklifler), `twin_rng` (Twin Evolution). Run başında profil tohumundan türetilir. | Durumlar (`state`) kayda yazılır. |
 
 ### 14.3. Kayıt Sistemi
@@ -45,7 +45,7 @@
 - **Run ortasında çıkış (karar: "kat başından devam"):**
   - Her kat başında `floor_snapshot` alınır. Snapshot şunları içerir: kat, MonCoin, ordu ve formlar, Upgrade seviyeleri, kartlar, can, Second Wind durumu, RNG durumları.
   - O katta kazanılan NodeCoin ve MutateCoin **anında** profile yazılır ve kaybolmaz.
-  - Oyuna dönüşte run, `floor_snapshot`'tan, yani o katın 1. dalgasından devam eder. Kısmi kattaki MonCoin snapshot değerine döner; tekrar kazanılır.
+  - Oyuna dönüşte run, `floor_snapshot`'tan, yani o katın başından (akışın ilk canavarından) devam eder. Kısmi kattaki MonCoin snapshot değerine döner; tekrar kazanılır.
   - Kayıtta run varken Ana Menü'deki altın buton `Continue` olur (`ui.menu.continue`, altında kat bilgisi). Yeni run yine yalnızca Revive ile başlar; sürmekte olan run Retreat ile bitirilir.
   - NodeCoin'in kısmi katta ikinci kez kazanılmasını önlemek için snapshot'ta `nc_floor_earned_at_snapshot` tutulur. Aynı kat tekrar oynanırken o katın NC'si yalnızca bu değeri **aşan** kısım kadar eklenir.
 - **Bekleyen kart hakları ve teklif:**
@@ -64,7 +64,7 @@
   "nodes": {"awakening": 1, "sharp_click_1": 3},
   "templates": [{"name": "Crit", "nodes": {"crit_chance_1": 5}}, null, null, null, null],
   "rebirths": 0, "rb_nodes": ["rb_elemental_fusion"], "eternal_power": 0,
-  "boss_killed_cycle": [10, 20], "boss_killed_ever": [10, 20],
+  "boss_killed_cycle": [10, 20], "boss_killed_ever": [10, 20], "cycle_cleared": 20,
   "cycle_best": 27, "crown": false, "relic": false,
   "endless": {"record": 200, "rewarded": 200, "ascension": 0, "eternity_complete": false},
   "fusion_collection": ["fire+air"], "fusion_favorites": ["fire+air"],
@@ -72,7 +72,7 @@
   "settings": {"window_mode": "fullscreen", "numbers": "short", "dmg_numbers": "all", "vfx": "full",
                "skip_seen_cutscenes": true, "audio": {"master": 0.8, "music": 0.6, "sfx": 0.7},
                "keys": {"tab_upgrade": "1", "tab_majimon": "2", "tab_fusion": "3", "pause": "Space",
-                        "continuous_wave": "C", "revive": "R", "select_card": "K"}},
+                        "revive": "R", "select_card": "K"}},
   "stats": {"runs": 12, "play_seconds": 10234.5, "kills": 48211, "evolves": 3, "fusions_made": 0,
             "cards_picked": 9, "mythic_cards": 0, "best_boss_kill_seconds": 14.2, "best_run_blitz_floors": 40},
   "achievements": ["first_steps", "awakening", "first_boss"],

@@ -9,7 +9,7 @@
   - Her ikisinde de `F_d` = düşman katıdır (§8.2).
 - **Coin:** her zaman **gerçek kat** `F` ile hesaplanır (×10^10 Rebirth çarpanı dahil).
 - **Milestone:** F250, F300 … F950 ve **F999 Final Boss**.
-  - F999, 10. katın katı olmadığı halde 10 dalgadan sonra bir Boss'la biter. Bu Boss Milestone kurallarını kullanır (HP ×10 ×1.3, ödül ×20, %50'de Faz 2) ve kiti Aurelia Capital'dir.
+  - F999, 10. katın katı olmadığı halde canavar akışından sonra bir Boss'la biter. Bu Boss Milestone kurallarını kullanır (HP ×10 ×1.3, ödül ×20, %50'de Faz 2) ve kiti Aurelia Capital'dir.
   - F999 Boss'u kesilince final sahnesi oynar, "Sonsuzluk Tamamlandı" başarımı verilir ve profil `eternity_complete = true` olur. Oyuncu Endless'ta oynamaya devam edebilir; yeni kat açılmaz.
 - **RC:** F200 üstü her yeni 10'luk Boss eşiğinin **ilk** kesimi +{{P:endless_rc_per_threshold}} RC verir (F210, F220 … F990; toplam 79 RC). Profil `endless_rewarded` (ödenmiş en yüksek Endless Boss katı) tutar:
   - `yeni = max(0, (F − endless_rewarded) div 10)`.
@@ -39,7 +39,7 @@
 
 ### 8.3. Başlangıç Katı ve Sayı Hassasiyeti
 
-- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Act katları ve geçilmiş Endless katları Blitz ile, çoğu ezici güçle anında geçilir. Boss Pass, Ascension bandındaki (rekorun en fazla {{P:endless_asc_band}} kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~{{X:endless_reclimb}} dk'dır.
+- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Bitirilmiş bölgelerin altı atlanır (Head Start ile), kalan geçilmiş katların çoğu ezici güçle anında düşer. Boss Pass, Ascension bandındaki (rekorun en fazla {{P:endless_asc_band}} kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~{{X:endless_reclimb}} dk'dır.
 - **Sayı türü:**
   - Tüm HP, hasar ve coin değerleri 64-bit float'tır; en büyük değer ~1.8 × 10^308.
   - F999'da coin ~10^105, Upgrade fiyatları ~10^101, düşman HP'si ~10^51 (Ascension sonrası). Float aralığı yeterlidir.

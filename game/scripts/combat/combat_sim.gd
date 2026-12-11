@@ -10,7 +10,8 @@ const LANE_SPREAD := 34.0
 const LANE_BASE_SIDE := 3
 ## Most lanes on each side of the hero line; a larger crowd shares lanes.
 const LANE_MAX_SIDE := 5
-## Swarm members stop this much apart inside their group (world px).
+## Swarm members stand this much apart inside their group (world px, display only: their stop distance is the
+## role's, as in sim.fight).
 const SWARM_OFFSET := 10.0
 ## Members of one Swarm slot start this far apart along the approach (world px); each also takes its own lane, so
 ## one strike never catches the whole group (GDD 2.3).
@@ -24,7 +25,8 @@ const AREA_BODY := 0.35
 ## Outer lanes stand this much further from the hero per lane (world px, display only), so a crowd closes in as an
 ## arc instead of a column.
 const LANE_ARC := 8.0
-## A body that shares a lane with earlier ones stops this much further back per rank, up to RANK_MAX ranks.
+## A body that shares a lane with earlier ones stands this much further back per rank, up to RANK_MAX ranks (display
+## only: it stops and is targeted as if it stood in the first rank, as in sim.fight).
 const RANK_GAP := 24.0
 const RANK_MAX := 3
 ## Horde packs (GDD 2.3): world px between members along the walk and across it, and rows of a pack at most.
@@ -37,11 +39,12 @@ const MEMBER_ROWS := 4
 static var far_stretch := 0.0
 ## Status fields every enemy record carries (GDD 3.8); timers count down in seconds.
 ## "dots": form key -> [damage per second per stack, stacks, seconds left] (Burn = 1 stack, Poison up to poison_max_stacks).
-## "struck": it has landed a hit (display only).
+## "struck": it has landed a hit (display only). "back": world px it is drawn behind its true distance (lane rank,
+## Swarm spacing; display only).
 const STATUS := {
 	"dots": {}, "thorn_dps": 0.0, "mark": 0.0, "mark_t": 0.0, "shred": 0.0, "shred_t": 0.0, "slow": 0.0, "atk_slow": 0.0, "slow_t": 0.0,
 	"root_t": 0.0, "stun_t": 0.0, "cc_immune_t": 0.0, "engaged": false, "crit_hit": false, "frozen": false,
-	"dot_acc": 0.0, "struck": false,
+	"dot_acc": 0.0, "struck": false, "back": 0.0,
 }
 ## Above this size a value is left as it is (the display shortens it; the integer rule matters for small numbers).
 const WHOLE_LIMIT := 1.0e6
@@ -67,6 +70,15 @@ var meter: DamageMeter = null
 
 ## Damage multiplier of every enemy made from now on (Rebirth scaling, GDD 7.1); RunManager sets it per run.
 var dmg_mult := 1.0
+## Map capacity of the current floor (GDD 2.3): at most this many bodies on the field, the rest wait at the gate
+## (0 = no limit, boss fights).
+var cap := 0
+## Lanes of the current map (GDD 13.1): lanes_for(F), at most 2 * LANE_MAX_SIDE + 1; kept when cap is lifted.
+var lanes := 1
+## Spawn distance of the current map (GDD 2.3); knockback never pushes past it.
+var spawn_dist := 440.0
+## Creation order of enemy records (ties of the capacity queue keep it).
+var _seq := 0
 
 
 ## Removes every enemy and resets the segment clock.
@@ -74,54 +86,63 @@ func clear() -> void:
 	enemies.clear()
 	t = 0.0
 	boss_ai = null
+	cap = 0
 
 
-## Adds wave w of floor F (slot i spawns at spawn_at + i * slot_stagger_s).
-## Attack timers start at a random phase (combat_rng), so on average they match sim.py's continuous damage.
-func add_wave(F: int, w: int, density: int, speed_mult: float, spawn_at: float, harmless: bool, asc: int = 0) -> void:
+## Adds the stream of floor F (GDD 2.3; no waves, crowd groups): slot i spawns at t + Formulas.slot_spawn_s from the
+## map's spawn distance, speed x Formulas.map_speed_mult. count: Trail Memory's thinned slot count (-1 = every slot).
+## A body takes its lane when it enters the field. Attack timers start at a random phase (combat_rng), so on average
+## they match sim.py's continuous damage.
+func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int = 0, count: int = -1) -> void:
 	var P := GameData.P
-	var slots: int = int(P["wave_base_slots"]) + density
-	var bodies := 0
+	var slots := Formulas.floor_slots(density) if count < 0 else count
 	var h := Formulas.horde_size(F)
+	spawn_dist = Formulas.map_spawn_distance(F)
+	cap = Formulas.map_cap(F)
+	lanes = lanes_for(F)
+	var vm := speed_mult * Formulas.map_speed_mult(F)
 	for i in slots:
-		bodies += int(P["swarm_group_size"]) if Formulas.wave_role(w, i, F) == "swarm" else 1
-	var first := enemies.size()   # enemies still on the field keep their lanes; this wave takes the next ones
-	var lanes := lane_count(first + bodies)
-	var body := 0
-	for i in slots:
-		var role := Formulas.wave_role(w, i, F)
+		var role := Formulas.slot_role(i, F)
 		var r: Dictionary = GameData.roles[role]
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		for k in cnt:
 			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F))
-			var lane := lane_y(first + body, lanes)
-			var rank := mini((first + body) / lanes, RANK_MAX)   # the lane is taken: queue behind
-			body += 1
 			var e := {
 				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult,
-				"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult,
-				"stop": float(r["stop"]) + k * SWARM_OFFSET * 0.5 + rank * RANK_GAP, "resist": float(r["resist"]),
+				"interval": float(r["interval"]), "speed": float(r["speed"]) * vm,
+				"stop": float(r["stop"]), "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
-				"dist": float(P["spawn_distance_px"]) + k * SWARM_GAP, "y": lane,
-				"spawn": spawn_at + i * float(P["slot_stagger_s"]), "atk": RNG.combat_rng.randf() * float(r["interval"]),
-				"wave": w, "harmless": harmless, "boss": false, "flash": 0.0,
+				"dist": spawn_dist + k * SWARM_GAP, "y": HERO_POS.y, "lane": -1, "seq": _seq,
+				"spawn": t + Formulas.slot_spawn_s(i, F, slots), "atk": RNG.combat_rng.randf() * float(r["interval"]),
+				"harmless": harmless, "boss": false, "flash": 0.0,
 				"count": h, "member_hp": hp / h, "shown": h,
 			}
+			_seq += 1
 			e.merge(STATUS.duplicate(true))
+			e["back"] = k * SWARM_OFFSET * 0.5
 			enemies.append(e)
 
 
-## Total HP of the first `waves` waves of floor F (Overrun check, GDD 2.4); no enemy is made and no RNG is used.
-static func floor_hp(F: int, waves: int, density: int, asc: int = 0) -> float:
+## Total HP of the first `count` slots of floor F (Overrun check, GDD 2.4; -1 = every slot); no enemy is made, no RNG.
+static func floor_hp(F: int, density: int, asc: int = 0, count: int = -1) -> float:
 	var P := GameData.P
-	var slots: int = int(P["wave_base_slots"]) + density
+	var slots := Formulas.floor_slots(density) if count < 0 else count
 	var total := 0.0
-	for w in waves:
-		for i in slots:
-			var role := Formulas.wave_role(w, i, F)
-			var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
-			total += cnt * Formulas.enemy_hp(F, asc, float(GameData.roles[role]["hp"]) * Formulas.pack_hp_mult(F))
+	for i in slots:
+		var role := Formulas.slot_role(i, F)
+		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
+		total += cnt * Formulas.enemy_hp(F, asc, float(GameData.roles[role]["hp"]) * Formulas.pack_hp_mult(F))
 	return total
+
+
+## Creatures of the first `count` slots of floor F (-1 = every slot): bodies (a Swarm slot is swarm_group_size of
+## them) times the pack size; the HUD counts them down.
+static func floor_members(F: int, density: int, count: int = -1) -> int:
+	var slots := Formulas.floor_slots(density) if count < 0 else count
+	var bodies := 0
+	for i in slots:
+		bodies += int(GameData.P["swarm_group_size"]) if Formulas.slot_role(i, F) == "swarm" else 1
+	return bodies * Formulas.horde_size(F)
 
 
 ## Adds the floor boss and its region kit (BossAI).
@@ -132,9 +153,13 @@ func add_boss(F: int, speed_mult: float, asc: int = 0) -> void:
 	var e := {
 		"role": "boss", "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(P["boss_dmg_mult"]) * dmg_mult,
 		"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult, "stop": float(r["stop"]),
-		"resist": float(r["resist"]), "coin": 0.0, "ranged": false, "dist": float(P["spawn_distance_px"]),
-		"y": HERO_POS.y, "spawn": t, "atk": RNG.combat_rng.randf() * float(r["interval"]), "wave": 0, "harmless": false, "boss": true, "flash": 0.0,
+		"resist": float(r["resist"]), "coin": 0.0, "ranged": false, "dist": Formulas.map_spawn_distance(F),
+		"y": HERO_POS.y, "lane": 0, "seq": _seq, "spawn": t, "atk": RNG.combat_rng.randf() * float(r["interval"]),
+		"harmless": false, "boss": true, "flash": 0.0,
 	}
+	_seq += 1
+	spawn_dist = Formulas.map_spawn_distance(F)
+	cap = 0   # a boss fight has no map capacity
 	e.merge(STATUS.duplicate(true))
 	enemies.append(e)
 	boss_ai = BossAI.new(e, F, asc)
@@ -147,13 +172,15 @@ func add_summons(boss: Dictionary, count: int, hp: float, role: String, F: int, 
 	for k in count:
 		var e := {
 			"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult,
-			"interval": float(r["interval"]), "speed": float(r["speed"]), "stop": float(r["stop"]) + k * SWARM_OFFSET,
+			"interval": float(r["interval"]), "speed": float(r["speed"]), "stop": float(r["stop"]),
 			"resist": float(r["resist"]), "coin": 0.0, "ranged": bool(r["ranged"]), "dist": float(boss["dist"]) + 12.0,
-			"y": HERO_POS.y + (k - (count - 1) * 0.5) * LANE_SPREAD, "spawn": t,
-			"atk": RNG.combat_rng.randf() * float(r["interval"]), "wave": 0, "harmless": false, "boss": false,
+			"y": HERO_POS.y + (k - (count - 1) * 0.5) * LANE_SPREAD, "lane": 0, "seq": _seq, "spawn": t,
+			"atk": RNG.combat_rng.randf() * float(r["interval"]), "harmless": false, "boss": false,
 			"add": true, "flash": 0.0,
 		}
+		_seq += 1
 		e.merge(STATUS.duplicate(true))
+		e["back"] = k * SWARM_OFFSET
 		enemies.append(e)
 
 
@@ -162,9 +189,10 @@ func dismiss_adds() -> void:
 	enemies = enemies.filter(func(e: Dictionary) -> bool: return not bool(e.get("add", false)))
 
 
-## World position of an enemy record (the approach is stretched by far_stretch, outer lanes stand back by LANE_ARC).
+## World position of an enemy record (the approach is stretched by far_stretch, outer lanes stand back by LANE_ARC,
+## a body further back in its lane by its display offset "back").
 static func pos_of(e: Dictionary) -> Vector2:
-	var d := float(e["dist"])
+	var d := float(e["dist"]) + float(e.get("back", 0.0))
 	d *= 1.0 + far_stretch * d
 	var y := float(e["y"])
 	return Vector2(HERO_POS.x + d + absf(y - HERO_POS.y) / LANE_SPREAD * LANE_ARC, y)
@@ -248,25 +276,29 @@ func pick(point: Vector2) -> Dictionary:
 	return best
 
 
-## Largest lane offset (in lanes) of the enemies on the field or waiting to spawn; the camera frames this (GDD 13.1).
-func lane_extent() -> float:
-	var m := 0.0
-	for e in enemies:
-		m = maxf(m, absf(float(e["y"]) - HERO_POS.y) / LANE_SPREAD)
-	return m
-
-
-## Advances time: fast-spawn rule, then movement toward the stop distance (slow, root and stun apply).
+## Advances time: fast-spawn rule (an empty field pulls the whole waiting stream forward, so the next group comes at
+## once), map capacity (the newest bodies over it wait at the gate), lanes for bodies that enter the field, then
+## movement toward the stop distance (slow, root and stun apply). Same order as sim.fight.
 func advance(dt: float) -> void:
 	t += dt
-	if not enemies.is_empty() and active().is_empty():
+	var on := active()
+	if not enemies.is_empty() and on.is_empty():
 		var nxt := INF
 		for e in enemies:
 			nxt = minf(nxt, float(e["spawn"]))
 		for e in enemies:
-			if is_equal_approx(float(e["spawn"]), nxt):
-				e["spawn"] = t
-	for e in active():
+			e["spawn"] = t + (float(e["spawn"]) - nxt)
+		on = active()
+	if cap > 0 and on.size() > cap:
+		var by_age := on.duplicate()
+		by_age.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return float(a["spawn"]) < float(b["spawn"]) or (float(a["spawn"]) == float(b["spawn"]) and int(a["seq"]) < int(b["seq"])))
+		for e: Dictionary in by_age.slice(cap):
+			e["spawn"] = t + dt
+		on = active()
+	for e in on:
+		if int(e.get("lane", 0)) < 0:
+			_place(e, on)
 		if float(e["dist"]) > float(e["stop"]) and float(e["root_t"]) <= 0.0 and float(e["stun_t"]) <= 0.0:
 			var slow := float(e["slow"]) if float(e["slow_t"]) > 0.0 else 0.0
 			if float(e["dist"]) <= float(mods["chill_radius"]):
@@ -276,13 +308,41 @@ func advance(dt: float) -> void:
 		e["flash"] = maxf(0.0, float(e["flash"]) - dt)
 
 
-## Spawned enemies sorted by distance to the hero (primary target first).
+## Lanes of the current map (GDD 13.1): lanes_for(F), at most 2 * LANE_MAX_SIDE + 1; fixed per floor.
+func map_lanes() -> int:
+	return lanes
+
+
+## Gives a body entering the field the lane with the fewest bodies (nearest the hero line on a tie); when every lane
+## is taken it is drawn one rank further back (display only, at most RANK_MAX ranks; it stops and is targeted as in
+## sim.fight).
+func _place(e: Dictionary, on: Array[Dictionary]) -> void:
+	var lanes := map_lanes()
+	var used := []
+	used.resize(lanes)
+	used.fill(0)
+	for o in on:
+		var l := int(o.get("lane", 0))
+		if l >= 0 and l < lanes and not is_same(o, e):
+			used[l] += 1
+	var best := 0
+	for j in lanes:
+		if int(used[j]) < int(used[best]):
+			best = j
+	e["lane"] = best
+	e["y"] = lane_y(best, lanes)
+	e["back"] = float(e.get("back", 0.0)) + mini(int(used[best]), RANK_MAX) * RANK_GAP
+
+
+## Spawned enemies sorted by distance to the hero (primary target first); bodies at the same distance keep their
+## stream order (seq), as sim.fight's stable sort does.
 func active() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for e in enemies:
 		if float(e["spawn"]) <= t:
 			out.append(e)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["dist"]) < float(b["dist"]))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["dist"]) < float(b["dist"]) or (float(a["dist"]) == float(b["dist"]) and int(a["seq"]) < int(b["seq"])))
 	return out
 
 
@@ -381,7 +441,7 @@ func control(e: Dictionary, kind: String, amount: float) -> void:
 		"stun", "root":
 			e[kind + "_t"] = maxf(float(e[kind + "_t"]), amount)
 		"knockback":
-			e["dist"] = minf(float(P["spawn_distance_px"]), float(e["dist"]) + amount)
+			e["dist"] = minf(spawn_dist, float(e["dist"]) + amount)
 		"pull":
 			e["dist"] = maxf(float(e["stop"]), amount)
 
@@ -527,6 +587,11 @@ func total_hp() -> float:
 ## Lanes in use for n bodies on the field: one each, up to LANE_MAX_SIDE on both sides of the hero line.
 static func lane_count(n: int) -> int:
 	return clampi(n, 1, 2 * LANE_MAX_SIDE + 1)
+
+
+## Lanes of floor F's map (GDD 13.1, display only): max(map_lanes_min, region), so maps widen as regions grow.
+static func lanes_for(F: int) -> int:
+	return lane_count(maxi(int(GameData.P["map_lanes_min"]), Formulas.region_number(F)))
 
 
 ## Lane y of body j when `lanes` lanes are in use: the hero line first, then alternating up and down (0, -1, 1, -2, ...).

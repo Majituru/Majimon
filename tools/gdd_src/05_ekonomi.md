@@ -64,11 +64,11 @@ Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **ayn
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
 
-**Otomatik alım yalnızca geçilmiş katlarda çalışır (karar §18, 9 Aralık 2026 (7), Denge v4 adım 4):** Revive durağında (Blitz katlarının toplu coin'i) ve Cruise katlarında (F ≤ Rekor Boss) Auto-Upgrade, Auto-Recruit, Auto-Evolve ve Auto-Fusion her zamanki gibi harcar. **New Ground'da (F > Rekor Boss) otomatik alım durur**: Auto şeridindeki anahtarlar "Resting" yazar (`ui.auto.rest`), oyuncu MonCoin'ini kendi harcar (x1 / x10 / Max düğmeleri). Auto-Pick Cards bu kuraldan etkilenmez. Amaç: oyunun en önemli anında, yeni katlarda, kararı oyuncu verir; otomasyon yalnızca bilinen yolu yeniden yürümeyi kısaltır. Simülasyon etkilenmez (sim oyuncusu zaten her alımı anında yapar).
+**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade ve Auto-Recruit açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı / birimi alır (Evolve hazırsa önce o, Fusion en son; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: yetenekler, Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
 
-Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, dalga sonu) bir kez çalışır.
+Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, kat sonu) bir kez çalışır.
 
-**Run başı:** run F1'den 0 MonCoin ile başlar; hazırlık adımı yoktur. Ordu, kazanılan her MonCoin'le bu algoritmayla canlı kurulur (§2.4). Blitz katları savaşılmadığı ve coin'leri toplu geldiği için oyuncu Cruise'a dolu bir keseyle girer; kısa toparlanma esinde ordusunu kurar.
+**Run başı:** run seçilen başlangıç katından 0 MonCoin ile başlar; Head Start'ın başlangıç parası Revive durağında bu algoritmayla (ya da elle) harcanır, sonra ordu kazanılan her MonCoin'le canlı kurulur (§2.4).
 
 ### 5.4.1. MonCoin'e Anlamlı Harcama: Tüccar ve Skill Mastery
 
@@ -76,7 +76,7 @@ Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçey
 
 **Tüccar (Merchant):**
 
-- Savaşılan (Blitz ya da Overrun olmayan) katlardan numarası `{{P:shop_floor_offset}}` ile bitenlerin (F5, F15, F25, …) son dalgasından sonra gelir. Kart hakları 10'lu katlarda geldiği için oyuncu **her 5 katta bir** seçim yapar.
+- Savaşılan (atlanmayan ve Overrun olmayan) katlardan numarası `{{P:shop_floor_offset}}` ile bitenlerin (F5, F15, F25, …) son canavarından sonra gelir. Kart hakları 10'lu katlarda geldiği için oyuncu **her 5 katta bir** seçim yapar.
 - {{P:shop_choices}} mal sunar; **yalnızca biri** alınır. Teklif, alınana ya da bir sonraki Tüccar gelene kadar bekler (HUD'daki Merchant düğmesi; ekran oyunu durdurur). Oyuncu parası yetene kadar biriktirebilir.
 - Fiyat = `ware_price` = mal çarpanı × {{P:shop_price_floors}} × teklifin geldiği katın toplam MonCoin geliri (oyuncunun o anki çarpanlarıyla) × {{P:shop_price_growth}}^(o maldan bu run'da alınan). Fiyat teklif anında sabitlenir: ilerledikçe gelir büyür, mal ucuzlar; erken almak pahalıdır.
 - Mallar run boyu sürer; aynı mal üst üste alınırsa bonusları **toplanır** (tek kaynak `shop`).

@@ -164,8 +164,6 @@ func guide_rect(id: String) -> Rect2:
 			c = _tab_nodes[2]["button"]
 		"auto_strike":
 			c = _auto["strike"]["button"]
-		"auto_rest":
-			c = _auto["upgrades" if Profile.node_level("auto_upgrade") > 0 else "units"]["button"]
 	if c == null or not c.is_visible_in_tree():
 		return Rect2()
 	var p := c.get_parent()
@@ -759,12 +757,9 @@ func _refresh_auto() -> void:
 		var unlocked := _unlocked(str(a[4]))
 		b.disabled = not unlocked
 		var on := unlocked and bool(Profile.automation.get(key, true))
-		var resting := on and (key == "upgrades" or key == "units") and Spending.auto_resting()   # auto-buy rests on new floors (GDD 5.4)
 		var sb: StyleBoxFlat
 		if not unlocked:
 			sb = UiTheme.box(Color(UiTheme.INSET, 0.4), 12, Color(1, 1, 1, 0.14), 1)
-		elif resting:
-			sb = UiTheme.box(Color("#3A2F1C"), 12, Color(UiTheme.BLITZ, 0.7), 1)
 		elif on:
 			sb = UiTheme.box(Color("#1E4442"), 12, UiTheme.TEAL_BORDER, 1)
 		else:
@@ -775,14 +770,13 @@ func _refresh_auto() -> void:
 		(d["knob"] as Control).queue_redraw()
 		(d["lock"] as Control).visible = not unlocked
 		(d["big"] as Label).add_theme_color_override("font_color", UiTheme.TEXT if unlocked else UiTheme.TEXT_DIM)
-		(d["small"] as Label).text = tr("ui.auto.rest") if resting else tr(str(a[1]))
-		(d["small"] as Label).add_theme_color_override("font_color", UiTheme.BLITZ if resting else (Color("#7FE3C9") if on else UiTheme.TEXT_DIM))
+		(d["small"] as Label).text = tr(str(a[1]))
+		(d["small"] as Label).add_theme_color_override("font_color", Color("#7FE3C9") if on else UiTheme.TEXT_DIM)
 		var tip := tr(a[3])
 		if key == "strike":
 			tip = tip.format({"rate": NumberFormat.fmt(RunManager.auto_strike_rate() if RunManager.run != null
 				else Formulas.auto_strike_rate(Profile.node_level("auto_strike")))})
-		b.tooltip_text = (tr("ui.auto.rest_tip") if resting else tip) if unlocked \
-			else tr("ui.auto.locked").format({"node": tr(_unlock_name_key(str(a[4])))})
+		b.tooltip_text = tip if unlocked else tr("ui.auto.locked").format({"node": tr(_unlock_name_key(str(a[4])))})
 
 
 ## True when the node (or rebirth node) behind a switch is owned.
