@@ -67,6 +67,8 @@ fns = {"hp": lambda F, a: _asc(a, S.hp_base, F), "dmg": lambda F, a: _asc(a, S.d
        "enemy_floor": lambda F, a: _asc(a, S.enemy_floor, F), "moncoin": S.moncoin_base,
        "nodecoin": S.nodecoin_base, "M": S.upg_dmg_mult, "V": S.upg_hp_mult, "unit_cost": S.unit_cost,
        "class_cost_mult": S.class_cost_mult, "auto_strike_rate": S.auto_strike_rate, "mouse_rate": S.mouse_rate, "horde_size": S.horde_size,
+       "region_pos": S.region_pos, "horde_members": S.horde_members, "act2_steps": S.act2_steps, "floor_groups": S.floor_groups,
+       "start_purse": S.start_purse,
        "floor_coin_units": S.floor_coin_units, "region_index": S.region_index,
        "is_boss_floor": lambda F: bool(S.is_boss_floor(F)), "is_milestone_floor": lambda F: bool(S.is_milestone_floor(F)),
        "round_coin": S.round_coin, "round_stat": S.round_stat, "roll_int": S.roll_int,
@@ -121,7 +123,8 @@ for r in range(5, ws.max_row + 1):
             bad.append((nid, L, H, NJ[nid]["costs"][L - 1]))
 ok(not bad and n_lv == sum(n["max_lv"] for n in nodes), "Excel Node fiyat formülleri = nodes.json (%d seviye)" % n_lv, str(bad[:5]))
 # Kat tablosu ↔ test vektörleri
-vec = {(t["fn"], tuple(t["args"])): t["expect"] for t in tv}
+vec = {(t["fn"], tuple(t["args"])): t["expect"] for t in tv
+       if not any(isinstance(x, list) for x in t["args"])}   # start_purse'un kayit listeleri anahtar olamaz
 ws = wb["Kat_Tablosu"]
 bad, n_f = [], 0
 for r in range(8, ws.max_row + 1):

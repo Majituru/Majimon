@@ -220,12 +220,12 @@ IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … 
 - **Tam sayılar:** vuruş, düşüm ve alınan hasar `CombatSim.whole` (`Formulas.roll_int`, `RNG.combat_rng`) ile tam sayıya çevrilir; DoT, yenilenme ve iyileşme birikimli uygulanır (§3.9).
 - **Auto-Pick Cards:** `profile.automation.cards` açık ve Node alınmışsa `RunManager` hak doğduğu anda `CardOffer.generate()` + `CardOffer.auto_pick()` çağırır; `CardPicker` açılmaz, oyun durmaz, `card_offered` ve `card_picked` sinyalleri yine verilir. Anahtar açıldığında bekleyen haklar aynı yoldan sırayla işlenir.
 - **Kart seçimi (durum makinesinin dışında):** `CardPicker` bir arayüz katmanıdır. Oyuncu Select Card'a (ya da `K`'ye) basınca `RunManager.card_open = true` olur ve savaş adımları durur (arayüz çalışmaya devam eder). `card_floors[0]` için teklif yoksa üretilir (`card_offered`), seçim yapılınca kart run'a eklenir (`card_picked`) ve sıradaki hak gösterilir. "Later" ya da son hak seçilince oyun devam eder. Run hangi durumda olursa olsun (Revive durağı, kat savaşı, Boss) açılabilir; END'de kalan haklar `cards_unpicked` olarak özete yazılır.
-- **BOSS_PASS sırası:** coin'ler eklenir → Endless ise Ascension yükü → can %100. MC ve RC verilmez (ilk kesimde alınmıştı).
+- **BOSS_PASS sırası:** coin'ler eklenir → Endless ise Ascension yükü → can + Max HP'nin {{P:boss_kill_heal_pct}}'i (en çok Max HP; 13 Aralık 2026 (4)). MC ve RC verilmez (ilk kesimde alınmıştı).
 - **BOSS_REWARD sırası:**
   1. Coin'ler eklenir.
   2. MC verilir (döngüde ilk kesimse).
   3. Endless ise RC ve Ascension yükü işlenir.
-  4. Can, Max HP'nin %100'üne çıkarılır.
+  4. Can, Max HP'nin {{P:boss_kill_heal_pct}}'i kadar artar, en çok Max HP (13 Aralık 2026 (4); önceden %100).
   5. Rekor Boss güncellenir (`boss_killed_cycle`).
   6. Kat temizlendiği için kart hakkı doğar (her 10 katta; Boss'tan bağımsız kural).
 

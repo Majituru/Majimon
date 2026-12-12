@@ -259,14 +259,12 @@ ui.climb.overrun,OVERRUN
 ui.climb.blitz_reward,Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin
 ui.climb.prep,"Spend your MonCoin, then start the floor."
 ui.hud.start_wave,Start Floor
+ui.hud.auto_distribute,Auto-distribute
+ui.hud.auto_distribute_tip,"Spend your MonCoin on the cheapest buys first, across every row."
 ui.nodes.start_floor,Start: Floor {floor}
 ui.nodes.start_floor_tip,The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.
 ui.climb.resolve,Resolve x{count}
 ui.climb.resolve_tip,"Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it."
-ui.climb.streak,Boss Streak x{count}
-ui.climb.streak_tip_dmg,Boss Streak x{count} (up to {max}): damage x{dmg} for the rest of this run. Each new Region Boss you beat in this run adds one. It does not add Max HP: the next region tests your HP and Armor.
-ui.climb.streak_bal,Balanced builds get a bigger streak: invest in both Stamina and HP/Armor Nodes.
-ui.climb.streak_tip,Boss Streak x{count} (up to {max}): damage x{dmg} and Max HP x{hp} for the rest of this run. Each new Region Boss you beat in this run adds one.
 ui.rebirth.title,Rebirth
 ui.rebirth.gain,Gain {rc} Rebirth Coin
 ui.rebirth.multipliers,MonCoin x{mc} · NodeCoin x{nc}
@@ -394,7 +392,6 @@ ui.shop.owned,Owned x{count}
 ui.shop.leave,Later
 ui.shop.bought,Bought: {ware}
 ui.hint.resolve,Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.
-ui.hint.streak,Boss Streak! Each new Region Boss you beat makes this run stronger. Push on while your Stamina lasts: every new region of a run drains it faster and gives less back.
 ui.common.confirm,Confirm
 ui.common.cancel,Cancel
 ui.common.back,Back

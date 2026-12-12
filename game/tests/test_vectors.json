@@ -5634,8 +5634,45 @@
    "expect": 6.0
   },
   {
+   "fn": "region_pos",
+   "args": [
+    1
+   ],
+   "expect": -0.45
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    1
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    1
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    1
+   ],
+   "expect": 3
+  },
+  {
    "fn": "horde_size",
    "args": [
+    1,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1,
     1
    ],
    "expect": 1
@@ -5643,84 +5680,2256 @@
   {
    "fn": "horde_size",
    "args": [
-    10
+    1,
+    2
    ],
    "expect": 1
   },
   {
    "fn": "horde_size",
    "args": [
-    11
+    1,
+    3
    ],
-   "expect": 2
+   "expect": 1
   },
   {
    "fn": "horde_size",
    "args": [
-    25
+    1,
+    7
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1,
+    27
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1,
+    50
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    1,
+    99
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    2
+   ],
+   "expect": -0.35
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    2
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    2
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    2
    ],
    "expect": 3
   },
   {
    "fn": "horde_size",
    "args": [
+    2,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    2
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    3
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    7
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    27
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
+    50
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    2,
     99
    ],
-   "expect": 10
+   "expect": 1
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    5
+   ],
+   "expect": -0.05
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    5
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    5
+   ],
+   "expect": 4
   },
   {
    "fn": "horde_size",
    "args": [
-    100
+    5,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    2
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    3
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    7
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    27
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    50
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    5,
+    99
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    6
+   ],
+   "expect": 0.05
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    6
+   ],
+   "expect": 1.05
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    6
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    6
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    2
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    3
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    7
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    27
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    50
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    6,
+    99
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    10
+   ],
+   "expect": 0.45
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    10
+   ],
+   "expect": 1.45
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    10
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    10
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    2
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    3
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    7
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    27
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    50
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    10,
+    99
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    11
+   ],
+   "expect": 0.55
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    11
+   ],
+   "expect": 1.55
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    11
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    11
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    2
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    3
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    7
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    27
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    50
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    11,
+    99
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    15
+   ],
+   "expect": 0.95
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    15
+   ],
+   "expect": 1.95
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    15
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    15
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    0
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    1
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    2
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    3
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    7
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    19
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    27
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    50
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    15,
+    99
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    16
+   ],
+   "expect": 1.05
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    16
+   ],
+   "expect": 2.05
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    16
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    16
+   ],
+   "expect": 7
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    0
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    1
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    2
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    3
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    7
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    19
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    27
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    50
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    16,
+    99
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    25
+   ],
+   "expect": 1.95
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    25
+   ],
+   "expect": 2.95
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    25
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    25
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    0
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    1
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    2
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    3
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    7
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    19
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    27
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    50
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    25,
+    99
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    55
+   ],
+   "expect": 4.95
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    55
+   ],
+   "expect": 5.95
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    55
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    55
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    0
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    1
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    2
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    3
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    7
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    19
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    27
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    50
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    55,
+    99
+   ],
+   "expect": 6
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    99
+   ],
+   "expect": 9.35
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    99
+   ],
+   "expect": 10.35
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    99
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    99
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    0
    ],
    "expect": 10
   },
   {
    "fn": "horde_size",
    "args": [
-    101
+    99,
+    1
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    2
    ],
    "expect": 11
   },
   {
    "fn": "horde_size",
    "args": [
+    99,
+    3
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    7
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    19
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    27
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    50
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    99,
+    99
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    100
+   ],
+   "expect": 9.45
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    100
+   ],
+   "expect": 10.45
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    100
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    100
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    1
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    2
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    3
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    7
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    19
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    27
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    50
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    100,
+    99
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    101
+   ],
+   "expect": 9.55
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    101
+   ],
+   "expect": 10.55
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    101
+   ],
+   "expect": 0.1
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    101
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    0
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    1
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    2
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    3
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    7
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    19
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    27
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    50
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    101,
+    99
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    105
+   ],
+   "expect": 9.95
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    105
+   ],
+   "expect": 10.95
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    105
+   ],
+   "expect": 0.5
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    105
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    0
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    1
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    2
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    3
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    7
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    19
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    27
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    50
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    105,
+    99
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    110
+   ],
+   "expect": 10.45
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    110
+   ],
+   "expect": 11.45
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    110
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    110
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    0
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    1
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    2
+   ],
+   "expect": 12
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    3
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    7
+   ],
+   "expect": 12
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    19
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    27
+   ],
+   "expect": 12
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    50
+   ],
+   "expect": 11
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    110,
+    99
+   ],
+   "expect": 12
+  },
+  {
+   "fn": "region_pos",
+   "args": [
     150
+   ],
+   "expect": 14.45
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    150
+   ],
+   "expect": 15.45
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    150
+   ],
+   "expect": 5.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    150
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    0
    ],
    "expect": 15
   },
   {
    "fn": "horde_size",
    "args": [
+    150,
+    1
+   ],
+   "expect": 15
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    2
+   ],
+   "expect": 16
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    3
+   ],
+   "expect": 15
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    7
+   ],
+   "expect": 16
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    19
+   ],
+   "expect": 15
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    27
+   ],
+   "expect": 16
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    50
+   ],
+   "expect": 15
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    150,
+    99
+   ],
+   "expect": 16
+  },
+  {
+   "fn": "region_pos",
+   "args": [
     191
+   ],
+   "expect": 18.55
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    191
+   ],
+   "expect": 19.55
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    191
+   ],
+   "expect": 9.1
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    191
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    0
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    1
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    2
    ],
    "expect": 20
   },
   {
    "fn": "horde_size",
+   "args": [
+    191,
+    3
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    19
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    191,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    195
+   ],
+   "expect": 18.95
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    195
+   ],
+   "expect": 19.95
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    195
+   ],
+   "expect": 9.5
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    195
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    0
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    19
+   ],
+   "expect": 19
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    195,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    196
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    196
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    196
+   ],
+   "expect": 9.6
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    196
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    19
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    196,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    200
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "horde_members",
    "args": [
     200
    ],
    "expect": 20
   },
   {
+   "fn": "act2_steps",
+   "args": [
+    200
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    200
+   ],
+   "expect": 8
+  },
+  {
    "fn": "horde_size",
+   "args": [
+    200,
+    0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    19
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    200,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    201
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "horde_members",
    "args": [
     201
    ],
    "expect": 20
   },
   {
+   "fn": "act2_steps",
+   "args": [
+    201
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    201
+   ],
+   "expect": 3
+  },
+  {
    "fn": "horde_size",
    "args": [
-    500
+    201,
+    0
    ],
    "expect": 20
   },
   {
    "fn": "horde_size",
    "args": [
+    201,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    19
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    201,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
+    500
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    500
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    500
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    500
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    19
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    500,
+    99
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "region_pos",
+   "args": [
     999
+   ],
+   "expect": 19.0
+  },
+  {
+   "fn": "horde_members",
+   "args": [
+    999
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "act2_steps",
+   "args": [
+    999
+   ],
+   "expect": 10.0
+  },
+  {
+   "fn": "floor_groups",
+   "args": [
+    999
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    0
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    1
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    2
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    3
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    7
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    19
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    27
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    50
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "horde_size",
+   "args": [
+    999,
+    99
    ],
    "expect": 20
   },
@@ -6126,6 +8335,48 @@
   {
    "fn": "map_spawn_distance",
    "args": [
+    5
+   ],
+   "expect": 300
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    5
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    6
+   ],
+   "expect": 300
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    6
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    6
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
     9
    ],
    "expect": 300
@@ -6135,7 +8386,7 @@
    "args": [
     9
    ],
-   "expect": 8
+   "expect": 9
   },
   {
    "fn": "map_speed_mult",
@@ -6156,7 +8407,7 @@
    "args": [
     10
    ],
-   "expect": 8
+   "expect": 9
   },
   {
    "fn": "map_speed_mult",
@@ -6177,12 +8428,33 @@
    "args": [
     11
    ],
-   "expect": 10
+   "expect": 9
   },
   {
    "fn": "map_speed_mult",
    "args": [
     11
+   ],
+   "expect": 1.1
+  },
+  {
+   "fn": "map_spawn_distance",
+   "args": [
+    16
+   ],
+   "expect": 330
+  },
+  {
+   "fn": "map_cap",
+   "args": [
+    16
+   ],
+   "expect": 10
+  },
+  {
+   "fn": "map_speed_mult",
+   "args": [
+    16
    ],
    "expect": 1.1
   },
@@ -6219,7 +8491,7 @@
    "args": [
     51
    ],
-   "expect": 18
+   "expect": 17
   },
   {
    "fn": "map_speed_mult",
@@ -7351,7 +9623,7 @@
     5,
     20
    ],
-   "expect": 6
+   "expect": 5
   },
   {
    "fn": "group_size",
@@ -7393,7 +9665,7 @@
     5,
     20
    ],
-   "expect": 0.09999999999999999
+   "expect": 0.12
   },
   {
    "fn": "slot_spawn_s",
@@ -7411,7 +9683,7 @@
     5,
     20
    ],
-   "expect": 0.3
+   "expect": 0.36
   },
   {
    "fn": "slot_spawn_s",
@@ -7420,7 +9692,7 @@
     5,
     20
    ],
-   "expect": 7.0
+   "expect": 7.12
   },
   {
    "fn": "slot_spawn_s",
@@ -7429,7 +9701,7 @@
     5,
     20
    ],
-   "expect": 7.1
+   "expect": 7.24
   },
   {
    "fn": "slot_spawn_s",
@@ -7438,7 +9710,7 @@
     5,
     20
    ],
-   "expect": 7.2
+   "expect": 7.36
   },
   {
    "fn": "slot_spawn_s",
@@ -7456,7 +9728,7 @@
     5,
     20
    ],
-   "expect": 21.1
+   "expect": 21.48
   },
   {
    "fn": "slot_spawn_s",
@@ -7579,7 +9851,7 @@
     6,
     20
    ],
-   "expect": 7
+   "expect": 5
   },
   {
    "fn": "group_size",
@@ -7587,7 +9859,7 @@
     6,
     21
    ],
-   "expect": 7
+   "expect": 6
   },
   {
    "fn": "group_size",
@@ -7621,7 +9893,7 @@
     6,
     20
    ],
-   "expect": 0.08571428571428572
+   "expect": 0.12
   },
   {
    "fn": "slot_spawn_s",
@@ -7639,7 +9911,7 @@
     6,
     20
    ],
-   "expect": 0.2571428571428571
+   "expect": 0.36
   },
   {
    "fn": "slot_spawn_s",
@@ -7648,7 +9920,7 @@
     6,
     20
    ],
-   "expect": 0.5142857142857142
+   "expect": 7.12
   },
   {
    "fn": "slot_spawn_s",
@@ -7657,7 +9929,7 @@
     6,
     20
    ],
-   "expect": 7.0
+   "expect": 7.24
   },
   {
    "fn": "slot_spawn_s",
@@ -7666,7 +9938,7 @@
     6,
     20
    ],
-   "expect": 7.085714285714285
+   "expect": 7.36
   },
   {
    "fn": "slot_spawn_s",
@@ -7675,7 +9947,7 @@
     6,
     20
    ],
-   "expect": 8.0
+   "expect": 15.0
   },
   {
    "fn": "slot_spawn_s",
@@ -7684,7 +9956,7 @@
     6,
     20
    ],
-   "expect": 14.428571428571429
+   "expect": 21.48
   },
   {
    "fn": "slot_spawn_s",
@@ -7788,6 +10060,234 @@
   {
    "fn": "group_size",
    "args": [
+    8,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    8,
+    5
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    8,
+    20
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    8,
+    21
+   ],
+   "expect": 5
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    8,
+    50
+   ],
+   "expect": 9
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    8,
+    98
+   ],
+   "expect": 9
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    8,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    8,
+    20
+   ],
+   "expect": 0.15
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    8,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    8,
+    20
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    8,
+    20
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    8,
+    20
+   ],
+   "expect": 7.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    8,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    8,
+    20
+   ],
+   "expect": 22.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    8,
+    20
+   ],
+   "expect": 28.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    8,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    8,
+    50
+   ],
+   "expect": 0.06666666666666667
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    8,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    8,
+    50
+   ],
+   "expect": 0.19999999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    8,
+    50
+   ],
+   "expect": 0.39999999999999997
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    8,
+    50
+   ],
+   "expect": 0.4666666666666667
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    8,
+    50
+   ],
+   "expect": 0.5333333333333333
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    8,
+    50
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    8,
+    50
+   ],
+   "expect": 14.066666666666666
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    8,
+    50
+   ],
+   "expect": 21.4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    8,
+    50
+   ],
+   "expect": 35.266666666666666
+  },
+  {
+   "fn": "group_size",
+   "args": [
     10,
     1
    ],
@@ -7799,7 +10299,7 @@
     10,
     5
    ],
-   "expect": 2
+   "expect": 1
   },
   {
    "fn": "group_size",
@@ -7807,7 +10307,7 @@
     10,
     20
    ],
-   "expect": 7
+   "expect": 4
   },
   {
    "fn": "group_size",
@@ -7815,7 +10315,7 @@
     10,
     21
    ],
-   "expect": 7
+   "expect": 5
   },
   {
    "fn": "group_size",
@@ -7823,7 +10323,7 @@
     10,
     50
    ],
-   "expect": 11
+   "expect": 10
   },
   {
    "fn": "group_size",
@@ -7849,7 +10349,7 @@
     10,
     20
    ],
-   "expect": 0.08571428571428572
+   "expect": 0.15
   },
   {
    "fn": "slot_spawn_s",
@@ -7867,7 +10367,7 @@
     10,
     20
    ],
-   "expect": 0.2571428571428571
+   "expect": 0.44999999999999996
   },
   {
    "fn": "slot_spawn_s",
@@ -7876,7 +10376,7 @@
     10,
     20
    ],
-   "expect": 0.5142857142857142
+   "expect": 7.3
   },
   {
    "fn": "slot_spawn_s",
@@ -7885,7 +10385,7 @@
     10,
     20
    ],
-   "expect": 7.0
+   "expect": 7.45
   },
   {
    "fn": "slot_spawn_s",
@@ -7894,7 +10394,7 @@
     10,
     20
    ],
-   "expect": 7.085714285714285
+   "expect": 14.0
   },
   {
    "fn": "slot_spawn_s",
@@ -7903,7 +10403,7 @@
     10,
     20
    ],
-   "expect": 8.0
+   "expect": 22.0
   },
   {
    "fn": "slot_spawn_s",
@@ -7912,7 +10412,7 @@
     10,
     20
    ],
-   "expect": 14.428571428571429
+   "expect": 28.45
   },
   {
    "fn": "slot_spawn_s",
@@ -7930,7 +10430,7 @@
     10,
     50
    ],
-   "expect": 0.05454545454545454
+   "expect": 0.06
   },
   {
    "fn": "slot_spawn_s",
@@ -7948,7 +10448,7 @@
     10,
     50
    ],
-   "expect": 0.1636363636363636
+   "expect": 0.18
   },
   {
    "fn": "slot_spawn_s",
@@ -7957,7 +10457,7 @@
     10,
     50
    ],
-   "expect": 0.3272727272727272
+   "expect": 0.36
   },
   {
    "fn": "slot_spawn_s",
@@ -7966,7 +10466,7 @@
     10,
     50
    ],
-   "expect": 0.38181818181818183
+   "expect": 0.42000000000000004
   },
   {
    "fn": "slot_spawn_s",
@@ -7975,7 +10475,7 @@
     10,
     50
    ],
-   "expect": 0.43636363636363634
+   "expect": 0.48
   },
   {
    "fn": "slot_spawn_s",
@@ -7993,7 +10493,7 @@
     10,
     50
    ],
-   "expect": 7.4363636363636365
+   "expect": 7.54
   },
   {
    "fn": "slot_spawn_s",
@@ -8002,7 +10502,7 @@
     10,
     50
    ],
-   "expect": 21.0
+   "expect": 21.18
   },
   {
    "fn": "slot_spawn_s",
@@ -8011,7 +10511,235 @@
     10,
     50
    ],
-   "expect": 28.272727272727273
+   "expect": 28.54
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    5
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    20
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    21
+   ],
+   "expect": 4
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    50
+   ],
+   "expect": 9
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    13,
+    98
+   ],
+   "expect": 14
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    13,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    13,
+    20
+   ],
+   "expect": 0.15
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    13,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    13,
+    20
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    13,
+    20
+   ],
+   "expect": 7.3
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    13,
+    20
+   ],
+   "expect": 7.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    13,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    13,
+    20
+   ],
+   "expect": 22.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    13,
+    20
+   ],
+   "expect": 28.45
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    13,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    13,
+    50
+   ],
+   "expect": 0.06666666666666667
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    13,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    13,
+    50
+   ],
+   "expect": 0.19999999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    13,
+    50
+   ],
+   "expect": 0.39999999999999997
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    13,
+    50
+   ],
+   "expect": 0.4666666666666667
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    13,
+    50
+   ],
+   "expect": 0.5333333333333333
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    13,
+    50
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    13,
+    50
+   ],
+   "expect": 14.066666666666666
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    13,
+    50
+   ],
+   "expect": 21.4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    13,
+    50
+   ],
+   "expect": 35.266666666666666
   },
   {
    "fn": "group_size",
@@ -8027,7 +10755,7 @@
     15,
     5
    ],
-   "expect": 2
+   "expect": 1
   },
   {
    "fn": "group_size",
@@ -8035,7 +10763,7 @@
     15,
     20
    ],
-   "expect": 7
+   "expect": 3
   },
   {
    "fn": "group_size",
@@ -8043,7 +10771,7 @@
     15,
     21
    ],
-   "expect": 7
+   "expect": 3
   },
   {
    "fn": "group_size",
@@ -8051,7 +10779,7 @@
     15,
     50
    ],
-   "expect": 16
+   "expect": 8
   },
   {
    "fn": "group_size",
@@ -8059,7 +10787,7 @@
     15,
     98
    ],
-   "expect": 16
+   "expect": 14
   },
   {
    "fn": "slot_spawn_s",
@@ -8077,7 +10805,7 @@
     15,
     20
    ],
-   "expect": 0.08571428571428572
+   "expect": 0.19999999999999998
   },
   {
    "fn": "slot_spawn_s",
@@ -8092,24 +10820,6 @@
    "fn": "slot_spawn_s",
    "args": [
     3,
-    15,
-    20
-   ],
-   "expect": 0.2571428571428571
-  },
-  {
-   "fn": "slot_spawn_s",
-   "args": [
-    6,
-    15,
-    20
-   ],
-   "expect": 0.5142857142857142
-  },
-  {
-   "fn": "slot_spawn_s",
-   "args": [
-    7,
     15,
     20
    ],
@@ -8118,11 +10828,29 @@
   {
    "fn": "slot_spawn_s",
    "args": [
+    6,
+    15,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    15,
+    20
+   ],
+   "expect": 14.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
     8,
     15,
     20
    ],
-   "expect": 7.085714285714285
+   "expect": 14.4
   },
   {
    "fn": "slot_spawn_s",
@@ -8131,7 +10859,7 @@
     15,
     20
    ],
-   "expect": 8.0
+   "expect": 29.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8140,7 +10868,7 @@
     15,
     20
    ],
-   "expect": 14.428571428571429
+   "expect": 42.2
   },
   {
    "fn": "slot_spawn_s",
@@ -8158,7 +10886,7 @@
     15,
     50
    ],
-   "expect": 0.0375
+   "expect": 0.075
   },
   {
    "fn": "slot_spawn_s",
@@ -8173,15 +10901,6 @@
    "fn": "slot_spawn_s",
    "args": [
     3,
-    15,
-    50
-   ],
-   "expect": 0.11249999999999999
-  },
-  {
-   "fn": "slot_spawn_s",
-   "args": [
-    6,
     15,
     50
    ],
@@ -8190,11 +10909,20 @@
   {
    "fn": "slot_spawn_s",
    "args": [
+    6,
+    15,
+    50
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
     7,
     15,
     50
    ],
-   "expect": 0.2625
+   "expect": 0.525
   },
   {
    "fn": "slot_spawn_s",
@@ -8203,7 +10931,7 @@
     15,
     50
    ],
-   "expect": 0.3
+   "expect": 7.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8212,7 +10940,7 @@
     15,
     50
    ],
-   "expect": 1.0
+   "expect": 8.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8221,7 +10949,7 @@
     15,
     50
    ],
-   "expect": 7.1125
+   "expect": 14.225
   },
   {
    "fn": "slot_spawn_s",
@@ -8230,7 +10958,7 @@
     15,
     50
    ],
-   "expect": 14.0375
+   "expect": 28.075
   },
   {
    "fn": "slot_spawn_s",
@@ -8239,7 +10967,235 @@
     15,
     50
    ],
-   "expect": 21.0375
+   "expect": 42.075
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    1
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    5
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    20
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    21
+   ],
+   "expect": 3
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    50
+   ],
+   "expect": 8
+  },
+  {
+   "fn": "group_size",
+   "args": [
+    18,
+    98
+   ],
+   "expect": 14
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    18,
+    20
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    18,
+    20
+   ],
+   "expect": 0.19999999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    18,
+    20
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    18,
+    20
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    18,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    18,
+    20
+   ],
+   "expect": 14.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    18,
+    20
+   ],
+   "expect": 14.4
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    18,
+    20
+   ],
+   "expect": 29.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    18,
+    20
+   ],
+   "expect": 42.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    0,
+    18,
+    50
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    1,
+    18,
+    50
+   ],
+   "expect": 0.075
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    2,
+    18,
+    50
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    3,
+    18,
+    50
+   ],
+   "expect": 0.22499999999999998
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    6,
+    18,
+    50
+   ],
+   "expect": 0.44999999999999996
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    18,
+    50
+   ],
+   "expect": 0.525
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    8,
+    18,
+    50
+   ],
+   "expect": 7.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    12,
+    18,
+    50
+   ],
+   "expect": 8.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    19,
+    18,
+    50
+   ],
+   "expect": 14.225
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    33,
+    18,
+    50
+   ],
+   "expect": 28.075
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    49,
+    18,
+    50
+   ],
+   "expect": 42.075
   },
   {
    "fn": "group_size",
@@ -8255,7 +11211,7 @@
     20,
     5
    ],
-   "expect": 2
+   "expect": 1
   },
   {
    "fn": "group_size",
@@ -8263,7 +11219,7 @@
     20,
     20
    ],
-   "expect": 7
+   "expect": 3
   },
   {
    "fn": "group_size",
@@ -8271,7 +11227,7 @@
     20,
     21
    ],
-   "expect": 7
+   "expect": 3
   },
   {
    "fn": "group_size",
@@ -8279,7 +11235,7 @@
     20,
     50
    ],
-   "expect": 17
+   "expect": 7
   },
   {
    "fn": "group_size",
@@ -8287,7 +11243,7 @@
     20,
     98
    ],
-   "expect": 21
+   "expect": 13
   },
   {
    "fn": "slot_spawn_s",
@@ -8305,7 +11261,7 @@
     20,
     20
    ],
-   "expect": 0.08571428571428572
+   "expect": 0.19999999999999998
   },
   {
    "fn": "slot_spawn_s",
@@ -8320,24 +11276,6 @@
    "fn": "slot_spawn_s",
    "args": [
     3,
-    20,
-    20
-   ],
-   "expect": 0.2571428571428571
-  },
-  {
-   "fn": "slot_spawn_s",
-   "args": [
-    6,
-    20,
-    20
-   ],
-   "expect": 0.5142857142857142
-  },
-  {
-   "fn": "slot_spawn_s",
-   "args": [
-    7,
     20,
     20
    ],
@@ -8346,11 +11284,29 @@
   {
    "fn": "slot_spawn_s",
    "args": [
+    6,
+    20,
+    20
+   ],
+   "expect": 14.0
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
+    7,
+    20,
+    20
+   ],
+   "expect": 14.2
+  },
+  {
+   "fn": "slot_spawn_s",
+   "args": [
     8,
     20,
     20
    ],
-   "expect": 7.085714285714285
+   "expect": 14.4
   },
   {
    "fn": "slot_spawn_s",
@@ -8359,7 +11315,7 @@
     20,
     20
    ],
-   "expect": 8.0
+   "expect": 29.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8368,7 +11324,7 @@
     20,
     20
    ],
-   "expect": 14.428571428571429
+   "expect": 42.2
   },
   {
    "fn": "slot_spawn_s",
@@ -8386,7 +11342,7 @@
     20,
     50
    ],
-   "expect": 0.03529411764705882
+   "expect": 0.08571428571428572
   },
   {
    "fn": "slot_spawn_s",
@@ -8404,7 +11360,7 @@
     20,
     50
    ],
-   "expect": 0.10588235294117646
+   "expect": 0.2571428571428571
   },
   {
    "fn": "slot_spawn_s",
@@ -8413,7 +11369,7 @@
     20,
     50
    ],
-   "expect": 0.2117647058823529
+   "expect": 0.5142857142857142
   },
   {
    "fn": "slot_spawn_s",
@@ -8422,7 +11378,7 @@
     20,
     50
    ],
-   "expect": 0.24705882352941178
+   "expect": 7.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8431,7 +11387,7 @@
     20,
     50
    ],
-   "expect": 0.2823529411764706
+   "expect": 7.085714285714285
   },
   {
    "fn": "slot_spawn_s",
@@ -8440,7 +11396,7 @@
     20,
     50
    ],
-   "expect": 1.0
+   "expect": 8.0
   },
   {
    "fn": "slot_spawn_s",
@@ -8449,7 +11405,7 @@
     20,
     50
    ],
-   "expect": 7.070588235294117
+   "expect": 14.428571428571429
   },
   {
    "fn": "slot_spawn_s",
@@ -8458,7 +11414,7 @@
     20,
     50
    ],
-   "expect": 7.564705882352941
+   "expect": 28.428571428571427
   },
   {
    "fn": "slot_spawn_s",
@@ -8467,7 +11423,7 @@
     20,
     50
    ],
-   "expect": 14.529411764705882
+   "expect": 49.0
   },
   {
    "fn": "group_size",
@@ -11978,7 +14934,7 @@
     10,
     0
    ],
-   "expect": 2416.0
+   "expect": 1933.0
   },
   {
    "fn": "boss_coin_mult",
@@ -11993,7 +14949,7 @@
     20,
     0
    ],
-   "expect": 19153.0
+   "expect": 18770.0
   },
   {
    "fn": "boss_coin_mult",
@@ -12008,7 +14964,7 @@
     50,
     0
    ],
-   "expect": 30993105.0
+   "expect": 27025988.0
   },
   {
    "fn": "boss_coin_mult",
@@ -12023,7 +14979,7 @@
     100,
     0
    ],
-   "expect": 1938878776988.0
+   "expect": 1620902657562.0
   },
   {
    "fn": "boss_coin_mult",
@@ -12038,7 +14994,7 @@
     110,
     0
    ],
-   "expect": 15603870960468.0
+   "expect": 12993768908899.0
   },
   {
    "fn": "boss_coin_mult",
@@ -12053,7 +15009,7 @@
     120,
     0
    ],
-   "expect": 161902394342079.0
+   "expect": 134378987303926.0
   },
   {
    "fn": "boss_coin_mult",
@@ -12068,7 +15024,7 @@
     150,
     0
    ],
-   "expect": 2.2636210199540218e+17
+   "expect": 1.8652237204421136e+17
   },
   {
    "fn": "boss_coin_mult",
@@ -12083,7 +15039,7 @@
     190,
     0
    ],
-   "expect": 1.804895862988231e+21
+   "expect": 1.4781147172682562e+21
   },
   {
    "fn": "boss_coin_mult",
@@ -12098,7 +15054,7 @@
     200,
     0
    ],
-   "expect": 2.349114886072586e+22
+   "expect": 1.8792919088580683e+22
   },
   {
    "fn": "boss_coin_mult",
@@ -12113,7 +15069,7 @@
     210,
     0
    ],
-   "expect": 1.4322275354187995e+23
+   "expect": 1.1457820283350397e+23
   },
   {
    "fn": "boss_hp",
@@ -12121,7 +15077,7 @@
     210,
     3
    ],
-   "expect": 4.136007812278861e+22
+   "expect": 3.3088062498230885e+22
   },
   {
    "fn": "boss_hp",
@@ -12129,7 +15085,7 @@
     210,
     50
    ],
-   "expect": 9.96068817538132e+20
+   "expect": 7.968550540305055e+20
   },
   {
    "fn": "boss_coin_mult",
@@ -12144,7 +15100,7 @@
     250,
     0
    ],
-   "expect": 7.347842334704907e+26
+   "expect": 5.8782738677639254e+26
   },
   {
    "fn": "boss_hp",
@@ -12152,7 +15108,7 @@
     250,
     3
    ],
-   "expect": 2.121920752685867e+26
+   "expect": 1.6975366021486935e+26
   },
   {
    "fn": "boss_hp",
@@ -12160,7 +15116,7 @@
     250,
     50
    ],
-   "expect": 1.2948894627995716e+21
+   "expect": 1.0359115702396572e+21
   },
   {
    "fn": "boss_coin_mult",
@@ -12175,7 +15131,7 @@
     500,
     0
    ],
-   "expect": 2.2000760268845984e+49
+   "expect": 1.760060821507679e+49
   },
   {
    "fn": "boss_hp",
@@ -12183,7 +15139,7 @@
     500,
     3
    ],
-   "expect": 6.353412017135482e+48
+   "expect": 5.082729613708387e+48
   },
   {
    "fn": "boss_hp",
@@ -12191,7 +15147,7 @@
     500,
     50
    ],
-   "expect": 2.2486742401537556e+40
+   "expect": 1.7989393921230046e+40
   },
   {
    "fn": "boss_coin_mult",
@@ -12206,7 +15162,7 @@
     999,
     0
    ],
-   "expect": 1.6035713819326045e+94
+   "expect": 1.2828571055460835e+94
   },
   {
    "fn": "boss_hp",
@@ -12214,7 +15170,7 @@
     999,
     3
    ],
-   "expect": 4.630817100776293e+93
+   "expect": 3.704653680621034e+93
   },
   {
    "fn": "boss_hp",
@@ -12222,7 +15178,7 @@
     999,
     50
    ],
-   "expect": 1.6389932051147018e+85
+   "expect": 1.3111945640917616e+85
   },
   {
    "fn": "boss_coin_mult",
@@ -12250,7 +15206,14 @@
    "args": [
     101
    ],
-   "expect": 1.2
+   "expect": 1.0183993761470242
+  },
+  {
+   "fn": "boss_act2_mult",
+   "args": [
+    105
+   ],
+   "expect": 1.0954451150103321
   },
   {
    "fn": "boss_act2_mult",
@@ -12264,7 +15227,7 @@
    "args": [
     111
    ],
-   "expect": 1.44
+   "expect": 1.222079251376429
   },
   {
    "fn": "boss_act2_mult",
@@ -12318,6 +15281,27 @@
   {
    "fn": "horde_hp_mult",
    "args": [
+    5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
     10
    ],
    "expect": 1.0
@@ -12360,16 +15344,37 @@
   {
    "fn": "horde_hp_mult",
    "args": [
-    20
+    15
    ],
    "expect": 1.0
   },
   {
    "fn": "pack_hp_mult",
    "args": [
-    20
+    15
    ],
    "expect": 1.0
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    15
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    20
+   ],
+   "expect": 1.225
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    20
+   ],
+   "expect": 1.225
   },
   {
    "fn": "act2_ward",
@@ -12383,14 +15388,14 @@
    "args": [
     21
    ],
-   "expect": 1.5
+   "expect": 1.275
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     21
    ],
-   "expect": 1.5
+   "expect": 1.275
   },
   {
    "fn": "act2_ward",
@@ -12404,14 +15409,14 @@
    "args": [
     50
    ],
-   "expect": 2.5
+   "expect": 2.725
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     50
    ],
-   "expect": 2.5
+   "expect": 2.725
   },
   {
    "fn": "act2_ward",
@@ -12425,14 +15430,14 @@
    "args": [
     99
    ],
-   "expect": 5.0
+   "expect": 5.175
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     99
    ],
-   "expect": 5.0
+   "expect": 5.175
   },
   {
    "fn": "act2_ward",
@@ -12446,14 +15451,14 @@
    "args": [
     100
    ],
-   "expect": 5.0
+   "expect": 5.225
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     100
    ],
-   "expect": 5.0
+   "expect": 5.225
   },
   {
    "fn": "act2_ward",
@@ -12467,77 +15472,98 @@
    "args": [
     101
    ],
-   "expect": 5.5
+   "expect": 5.275
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     101
    ],
-   "expect": 6.324999999999999
+   "expect": 5.349242026599635
   },
   {
    "fn": "act2_ward",
    "args": [
     101
+   ],
+   "expect": 0.99
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    105
+   ],
+   "expect": 5.475
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    105
+   ],
+   "expect": 5.871283398883075
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    105
+   ],
+   "expect": 0.95
+  },
+  {
+   "fn": "horde_hp_mult",
+   "args": [
+    110
+   ],
+   "expect": 5.725
+  },
+  {
+   "fn": "pack_hp_mult",
+   "args": [
+    110
+   ],
+   "expect": 6.583749999999999
+  },
+  {
+   "fn": "act2_ward",
+   "args": [
+    110
    ],
    "expect": 0.9
   },
   {
    "fn": "horde_hp_mult",
    "args": [
-    110
-   ],
-   "expect": 5.5
-  },
-  {
-   "fn": "pack_hp_mult",
-   "args": [
-    110
-   ],
-   "expect": 6.324999999999999
-  },
-  {
-   "fn": "act2_ward",
-   "args": [
-    110
-   ],
-   "expect": 0.9
-  },
-  {
-   "fn": "horde_hp_mult",
-   "args": [
     111
    ],
-   "expect": 6.0
+   "expect": 5.775
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     111
    ],
-   "expect": 7.934999999999999
+   "expect": 6.734721063346885
   },
   {
    "fn": "act2_ward",
    "args": [
     111
    ],
-   "expect": 0.8
+   "expect": 0.89
   },
   {
    "fn": "horde_hp_mult",
    "args": [
     150
    ],
-   "expect": 7.5
+   "expect": 7.725
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     150
    ],
-   "expect": 15.085178906249995
+   "expect": 15.537734273437495
   },
   {
    "fn": "act2_ward",
@@ -12551,14 +15577,14 @@
    "args": [
     191
    ],
-   "expect": 10.0
+   "expect": 9.775
   },
   {
    "fn": "pack_hp_mult",
    "args": [
     191
    ],
-   "expect": 40.455577357079065
+   "expect": 34.871217709481314
   },
   {
    "fn": "act2_ward",
@@ -12739,7 +15765,7 @@
     1,
     1
    ],
-   "expect": 0.25
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12755,7 +15781,7 @@
     10,
     1
    ],
-   "expect": 0.25
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12771,7 +15797,7 @@
     11,
     1
    ],
-   "expect": 0.18
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12787,7 +15813,7 @@
     25,
     11
    ],
-   "expect": 0.18
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12803,7 +15829,7 @@
     31,
     11
    ],
-   "expect": 0.10999999999999999
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12819,7 +15845,7 @@
     41,
     11
    ],
-   "expect": 0.03999999999999998
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12835,7 +15861,7 @@
     60,
     11
    ],
-   "expect": 0.0
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12851,7 +15877,7 @@
     81,
     11
    ],
-   "expect": 0.0
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12867,7 +15893,7 @@
     95,
     51
    ],
-   "expect": 0.0
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12883,7 +15909,7 @@
     150,
     101
    ],
-   "expect": 0.0
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12899,7 +15925,7 @@
     250,
     101
    ],
-   "expect": 0.0
+   "expect": 0.6
   },
   {
    "fn": "run_fatigue_mult",
@@ -12908,6 +15934,1282 @@
     101
    ],
    "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    1,
+    1,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    2,
+    1,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    11,
+    11,
+    0.5
+   ],
+   "expect": 0.5
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    12,
+    11,
+    0.5
+   ],
+   "expect": 0.6666666666666667
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    13,
+    11,
+    0.5
+   ],
+   "expect": 0.8333333333333334
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    14,
+    11,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    21,
+    21,
+    0.25
+   ],
+   "expect": 0.75
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    23,
+    21,
+    0.25
+   ],
+   "expect": 0.9166666666666666
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    10,
+    11,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    25,
+    24,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    101,
+    101,
+    0.5
+   ],
+   "expect": 0.5
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    191,
+    191,
+    0.0
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_ramp",
+   "args": [
+    30,
+    21,
+    0.5
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    1,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 0.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    2,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 9.1
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    11,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 406.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    21,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 1512.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    31,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 3318.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    41,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    47,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": 3947.9999999999995
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    57,
+    [
+     [
+      1,
+      13.0
+     ],
+     [
+      2,
+      23.0
+     ],
+     [
+      3,
+      33.0
+     ],
+     [
+      4,
+      43.0
+     ],
+     [
+      5,
+      53.0
+     ],
+     [
+      6,
+      63.0
+     ],
+     [
+      7,
+      73.0
+     ],
+     [
+      8,
+      83.0
+     ],
+     [
+      9,
+      93.0
+     ],
+     [
+      10,
+      103.0
+     ],
+     [
+      11,
+      113.0
+     ],
+     [
+      12,
+      123.0
+     ],
+     [
+      13,
+      133.0
+     ],
+     [
+      14,
+      143.0
+     ],
+     [
+      15,
+      153.0
+     ],
+     [
+      16,
+      163.0
+     ],
+     [
+      17,
+      173.0
+     ],
+     [
+      18,
+      183.0
+     ],
+     [
+      19,
+      193.0
+     ],
+     [
+      20,
+      203.0
+     ],
+     [
+      21,
+      213.0
+     ],
+     [
+      22,
+      223.0
+     ],
+     [
+      23,
+      233.0
+     ],
+     [
+      24,
+      243.0
+     ],
+     [
+      25,
+      253.0
+     ],
+     [
+      26,
+      263.0
+     ],
+     [
+      27,
+      273.0
+     ],
+     [
+      28,
+      283.0
+     ],
+     [
+      29,
+      293.0
+     ],
+     [
+      30,
+      303.0
+     ],
+     [
+      45,
+      900.0
+     ],
+     [
+      46,
+      0.0
+     ]
+    ]
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    11,
+    []
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    21,
+    [
+     [
+      3,
+      5.0
+     ],
+     [
+      9,
+      7.5
+     ]
+    ]
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    21,
+    [
+     [
+      12,
+      5.0
+     ],
+     [
+      20,
+      7.5
+     ],
+     [
+      21,
+      99.0
+     ]
+    ]
+   ],
+   "expect": 8.75
+  },
+  {
+   "fn": "start_purse",
+   "args": [
+    11,
+    [
+     [
+      10,
+      0.0
+     ],
+     [
+      5,
+      4.0
+     ]
+    ]
+   ],
+   "expect": 2.8
   },
   {
    "fn": "late_fatigue_mult",
@@ -12964,146 +17266,6 @@
     900.0
    ],
    "expect": 4096.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    0,
-    5.0
-   ],
-   "expect": 0.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    1,
-    5.0
-   ],
-   "expect": 5.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    2,
-    1.0
-   ],
-   "expect": 3.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    3,
-    5.0
-   ],
-   "expect": 215.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    4,
-    5.0
-   ],
-   "expect": 215.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    7,
-    1.0
-   ],
-   "expect": 7.0
-  },
-  {
-   "fn": "streak_pct",
-   "args": [
-    1,
-    0.0
-   ],
-   "expect": 0.0
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    0,
-    0
-   ],
-   "expect": 0.0
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    0,
-    50
-   ],
-   "expect": 0.0
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    40,
-    0
-   ],
-   "expect": 0.0
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    10,
-    20
-   ],
-   "expect": 0.5
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    20,
-    10
-   ],
-   "expect": 0.5
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    300,
-    300
-   ],
-   "expect": 1.0
-  },
-  {
-   "fn": "streak_balance",
-   "args": [
-    1,
-    1000
-   ],
-   "expect": 0.001
-  },
-  {
-   "fn": "streak_dmg_per",
-   "args": [
-    0.0
-   ],
-   "expect": 3.0
-  },
-  {
-   "fn": "streak_dmg_per",
-   "args": [
-    0.25
-   ],
-   "expect": 3.0
-  },
-  {
-   "fn": "streak_dmg_per",
-   "args": [
-    0.5
-   ],
-   "expect": 3.0
-  },
-  {
-   "fn": "streak_dmg_per",
-   "args": [
-    1.0
-   ],
-   "expect": 3.0
   },
   {
    "fn": "overrun_window",
@@ -15121,6 +19283,69 @@
   {
    "fn": "region_number",
    "args": [
+    2
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    2
+   ],
+   "expect": 1.05
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    2
+   ],
+   "expect": 0.25
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    5
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    5
+   ],
+   "expect": 1.2
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    5
+   ],
+   "expect": 0.25
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    6
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    6
+   ],
+   "expect": 1.25
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    6
+   ],
+   "expect": 0.25
+  },
+  {
+   "fn": "region_number",
+   "args": [
     10
    ],
    "expect": 1
@@ -15130,7 +19355,7 @@
    "args": [
     10
    ],
-   "expect": 1.0
+   "expect": 1.45
   },
   {
    "fn": "region_advantage",
@@ -15151,12 +19376,54 @@
    "args": [
     11
    ],
-   "expect": 3.0
+   "expect": 1.5
   },
   {
    "fn": "region_advantage",
    "args": [
     11
+   ],
+   "expect": 0.25
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    15
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    15
+   ],
+   "expect": 1.7000000000000002
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    15
+   ],
+   "expect": 0.25
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    16
+   ],
+   "expect": 2
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    16
+   ],
+   "expect": 1.75
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    16
    ],
    "expect": 0.25
   },
@@ -15172,7 +19439,7 @@
    "args": [
     20
    ],
-   "expect": 3.0
+   "expect": 2.1388556013517364
   },
   {
    "fn": "region_advantage",
@@ -15193,7 +19460,7 @@
    "args": [
     21
    ],
-   "expect": 6.0
+   "expect": 2.314321732084975
   },
   {
    "fn": "region_advantage",
@@ -15214,14 +19481,14 @@
    "args": [
     31
    ],
-   "expect": 12.0
+   "expect": 5.091507810586944
   },
   {
    "fn": "region_advantage",
    "args": [
     31
    ],
-   "expect": 0.25
+   "expect": 0.27749999999999997
   },
   {
    "fn": "region_number",
@@ -15235,14 +19502,14 @@
    "args": [
     50
    ],
-   "expect": 24.0
+   "expect": 22.774534443193296
   },
   {
    "fn": "region_advantage",
    "args": [
     50
    ],
-   "expect": 0.25
+   "expect": 0.3725
   },
   {
    "fn": "region_number",
@@ -15256,14 +19523,14 @@
    "args": [
     91
    ],
-   "expect": 768.0
+   "expect": 577.2746667795986
   },
   {
    "fn": "region_advantage",
    "args": [
     91
    ],
-   "expect": 0.5
+   "expect": 0.5775
   },
   {
    "fn": "region_number",
@@ -15277,14 +19544,14 @@
    "args": [
     100
    ],
-   "expect": 768.0
+   "expect": 1173.7156949154312
   },
   {
    "fn": "region_advantage",
    "args": [
     100
    ],
-   "expect": 0.5
+   "expect": 0.6224999999999999
   },
   {
    "fn": "region_number",
@@ -15298,14 +19565,14 @@
    "args": [
     101
    ],
-   "expect": 1536.0
+   "expect": 1270.004266915117
   },
   {
    "fn": "region_advantage",
    "args": [
     101
    ],
-   "expect": 0.75
+   "expect": 0.6275000000000001
   },
   {
    "fn": "region_number",
@@ -15319,14 +19586,14 @@
    "args": [
     150
    ],
-   "expect": 24576.0
+   "expect": 60488.98764218406
   },
   {
    "fn": "region_advantage",
    "args": [
     150
    ],
-   "expect": 0.75
+   "expect": 0.8724999999999999
   },
   {
    "fn": "region_number",
@@ -15340,12 +19607,54 @@
    "args": [
     191
    ],
-   "expect": 786432.0
+   "expect": 1533237.0579111169
   },
   {
    "fn": "region_advantage",
    "args": [
     191
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    195
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    195
+   ],
+   "expect": 2101737.048319263
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    195
+   ],
+   "expect": 1.0
+  },
+  {
+   "fn": "region_number",
+   "args": [
+    196
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "stamina_drain",
+   "args": [
+    196
+   ],
+   "expect": 2186248.4463421647
+  },
+  {
+   "fn": "region_advantage",
+   "args": [
+    196
    ],
    "expect": 1.0
   },
@@ -15361,7 +19670,7 @@
    "args": [
     200
    ],
-   "expect": 786432.0
+   "expect": 2186248.4463421647
   },
   {
    "fn": "region_advantage",
@@ -15382,7 +19691,7 @@
    "args": [
     201
    ],
-   "expect": 786432.0
+   "expect": 2186248.4463421647
   },
   {
    "fn": "region_advantage",
@@ -15403,7 +19712,7 @@
    "args": [
     500
    ],
-   "expect": 786432.0
+   "expect": 2186248.4463421647
   },
   {
    "fn": "region_advantage",
@@ -15424,7 +19733,7 @@
    "args": [
     999
    ],
-   "expect": 786432.0
+   "expect": 2186248.4463421647
   },
   {
    "fn": "region_advantage",
@@ -15742,8 +20051,8 @@
     "maj_st_boss": 7127.5599460593485
    },
    "floors": 4,
-   "avg_time": 26.1250000000001,
-   "avg_dmg": 36.83550663985466,
+   "avg_time": 30.125000000000156,
+   "avg_dmg": 121.57019686161459,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -15760,12 +20069,12 @@
     "earth_passive": 1
    },
    "upg": {
-    "mouse_attack": 87,
+    "mouse_attack": 90,
     "hero_vitality": 102,
-    "cp:naji": 95,
-    "cp:fire": 95,
-    "cp:earth": 95,
-    "cp:light": 95,
+    "cp:naji": 99,
+    "cp:fire": 99,
+    "cp:earth": 99,
+    "cp:light": 99,
     "pas:fire": 5,
     "pas:earth": 5
    },
@@ -15782,8 +20091,8 @@
     ]
    },
    "power": {
-    "mouse_st": 21397.69121676514,
-    "maj_st": 3813361.4114673054,
+    "mouse_st": 27158.399999999998,
+    "maj_st": 5223446.665222142,
     "mark": 0.15,
     "shred": 0.0,
     "execute": 0.0,
@@ -15791,13 +20100,13 @@
     "max_hp": 263484.0,
     "regen": 0.0,
     "dr": 0.045994677194768095,
-    "maj_aoe_sum": 7653508.316202674,
+    "maj_aoe_sum": 10483583.426239204,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 3813361.4114673054
+    "maj_st_boss": 5223446.665222142
    },
    "floors": 4,
-   "avg_time": 39.62500000000029,
-   "avg_dmg": 40097.79506513462,
+   "avg_time": 31.350000000000176,
+   "avg_dmg": 23558.22444011098,
    "tolerance": 0.15,
    "dmg_tolerance": 0.3
   },
@@ -15817,13 +20126,13 @@
     "death_passive": 1
    },
    "upg": {
-    "mouse_attack": 172,
+    "mouse_attack": 174,
     "hero_vitality": 161,
-    "cp:naji": 198,
-    "cp:fire": 198,
-    "cp:void": 198,
-    "cp:death": 198,
-    "cp:life": 198,
+    "cp:naji": 201,
+    "cp:fire": 201,
+    "cp:void": 201,
+    "cp:death": 201,
+    "cp:life": 201,
     "pas:life": 10,
     "pas:death": 10
    },
@@ -15849,8 +20158,8 @@
     ]
    },
    "power": {
-    "mouse_st": 12824285.162402926,
-    "maj_st": 24954985790.630272,
+    "mouse_st": 14893116.976329572,
+    "maj_st": 32363566515.392708,
     "mark": 0.0,
     "shred": 0.3,
     "execute": 0.15,
@@ -15858,13 +20167,13 @@
     "max_hp": 29787271.0,
     "regen": 89361.813,
     "dr": 0.0,
-    "maj_aoe_sum": 65284133658.29272,
+    "maj_aoe_sum": 84280548390.11168,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 24954985790.630272
+    "maj_st_boss": 32363566515.392708
    },
    "floors": 4,
-   "avg_time": 37.92500000000027,
-   "avg_dmg": 3286889.138524552,
+   "avg_time": 32.225000000000186,
+   "avg_dmg": 2120734.8005294995,
    "tolerance": 0.15,
    "dmg_tolerance": 1.0
   }
@@ -15939,7 +20248,7 @@
    },
    "power": {
     "mouse_st": 13294183.2192,
-    "maj_st": 10094189903.13211,
+    "maj_st": 10629311243.572605,
     "mark": 0.3,
     "shred": 0.0,
     "execute": 0.0,
@@ -15947,9 +20256,9 @@
     "max_hp": 61341696.0,
     "regen": 1214565.5807999999,
     "dr": 0.0,
-    "maj_aoe_sum": 48391153271.95382,
+    "maj_aoe_sum": 50984539570.313675,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 10094189903.13211
+    "maj_st_boss": 10629311243.572605
    }
   },
   {
@@ -16002,7 +20311,7 @@
    },
    "power": {
     "mouse_st": 245606.39999999997,
-    "maj_st": 24144140.19232931,
+    "maj_st": 24366048.352638543,
     "mark": 0.0,
     "shred": 0.0,
     "execute": 0.0,
@@ -16010,9 +20319,9 @@
     "max_hp": 2293760.0,
     "regen": 0.0,
     "dr": 7.836784565511225e-05,
-    "maj_aoe_sum": 135469948.83128202,
+    "maj_aoe_sum": 136057719.33780217,
     "mouse_aoe_sum": 0,
-    "maj_st_boss": 24144140.19232931
+    "maj_st_boss": 24366048.352638543
    }
   }
  ]

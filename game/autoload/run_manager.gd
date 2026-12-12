@@ -55,6 +55,8 @@ var frenzy_t := 0.0                  # Soul Siphon: damage window after an execu
 var overheal := 0.0                  # Circle of Rebirth: overflow heal, fading over overheal_window_s
 var chain_n := 0                     # Chain Strike: Mouse strikes counted
 var heal_acc := 0.0                  # integer rule: fraction of healing waiting to become a whole point
+var floor_spent := 0.0               # Stamina spent in this floor's fight (the floor refund is a share of it)
+var floor_mc := 0.0                  # MonCoin earned on this floor (kills and boss; not chests): Profile.floor_coin at its end
 var intro_left := 0.0               # Revive intro: real seconds the run still waits before its first step (display only)
 var floor_snapshot: Dictionary = {}  # run state at the start of the current floor (save resumes from it; GDD 14.3)
 var _spend_t := 0.0                  # seconds since auto-buy last looked at the shop in a fight
@@ -98,12 +100,17 @@ func start_run(start := 0) -> void:
 	_stats_dirty = true   # cards and the region advantage of the start floor
 	_refresh_stats()
 	var hs := StatSystem.add("head_start") + (float(GameData.P["swift_return_head_start"]) if Profile.has_rb("rb_swift_return")
-		else 0.0) + (float(GameData.P["start_purse_floors"]) if S > 1 else 0.0)   # the empty army can pass its first floor
-	var mc := 0.0
+		else 0.0)
+	# start purse (decision 13 Dec 2026 (4)): a share of what the skipped floors paid last time; with no record,
+	# start_purse_floors floors of income
+	var purse := Formulas.start_purse(S, Profile.floor_coin_pairs())
+	if purse < 0.0:
+		hs += float(GameData.P["start_purse_floors"])
+	var mc := CombatSim.whole(purse) if purse > 0.0 else 0.0
 	if hs > 0.0:
-		mc = CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
+		mc += CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
 			* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths))
-		run.moncoin += mc
+	run.moncoin += mc
 	run.hero_hp = run.max_hp
 	run.stamina = run.max_stamina
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
@@ -292,17 +299,27 @@ func stamina_draining() -> bool:
 	return false
 
 
-## Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue); also shown on the HUD.
+## Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue x region-start ramp x
+## Late Fatigue); also shown on the HUD.
 func stamina_drain_per_s() -> float:
 	return Formulas.stamina_drain(run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct")) \
-		* Formulas.run_fatigue_mult(run.floor_num, run.start_floor) * Formulas.late_fatigue_mult(run.time)
+		* Formulas.run_fatigue_mult(run.floor_num, run.start_floor) * Formulas.late_fatigue_mult(run.time) \
+		* Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_drain_cut"]))
+
+
+## Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026).
+func floor_ramp() -> float:
+	return Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_cut"]))
 
 
 ## Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended.
 func _stamina_tick(dt: float) -> bool:
 	if not stamina_draining():
 		return false
-	run.stamina = maxf(0.0, run.stamina - stamina_drain_per_s() * dt)
+	var spent := minf(run.stamina, stamina_drain_per_s() * dt)
+	run.stamina -= spent
+	if state == State.FIGHT:
+		floor_spent += spent
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 	if run.stamina > 0.0:
 		return false
@@ -706,6 +723,8 @@ func _pay(units: float, of_floor := 0, acc: Dictionary = {}, last := true) -> fl
 		mc = pay_mc
 		nc = pay_nc
 	run.moncoin += mc
+	if of_floor <= 0:
+		floor_mc += mc   # the floor's own income (a chest opened later is not counted)
 	EventBus.moncoin_paid.emit(mc)   # balance log only (Telemetry)
 	if FusionTable.unlocked():   # Fusion Reserve: this share of income is kept for Fusion fees (GDD 5.4)
 		run.fusion_bank += mc * float(Profile.automation["fusion_reserve"])
@@ -971,6 +990,7 @@ func _begin_floor() -> void:
 	floor_snapshot = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)}}
 	run.nc_floor_paid = 0.0
 	run.nc_floor_seen = 0.0
+	floor_mc = 0.0
 	SaveManager.request_save()
 	_stats_dirty = true   # region advantage changes with the floor
 	_refresh_stats()
@@ -1009,10 +1029,11 @@ func _try_overrun() -> bool:
 	var density := int(StatSystem.add("wave_density"))
 	if no_overrun:
 		return false
-	if army_dps() * Formulas.overrun_window(run.floor_num) < CombatSim.floor_hp(run.floor_num, density, Profile.asc, floor_count):
+	if army_dps() * Formulas.overrun_window(run.floor_num) < CombatSim.floor_hp(run.floor_num, density, Profile.asc, floor_count,
+			floor_ramp()):
 		return false
 	combat.clear()
-	combat.add_floor(run.floor_num, density, StatSystem.mult("enemy_speed_pct"), true, Profile.asc, floor_count)
+	combat.add_floor(run.floor_num, density, StatSystem.mult("enemy_speed_pct"), true, Profile.asc, floor_count, floor_ramp())
 	overrun = true
 	run.overrun_floors += 1
 	_enter(State.OVERRUN)
@@ -1026,18 +1047,21 @@ func army_dps() -> float:
 	return float(pw["mouse_st"]) + float(pw["maj_st"]) + float(pw["mouse_aoe_sum"]) + float(pw["maj_aoe_sum"])
 
 
-## Floor-clear Stamina refund (GDD 2.6, decisions 12 Dec 2026 (4)-(5)): a fought floor gives back a share of Max Stamina
-## that shrinks with each new region of the run (Formulas.floor_refund); a boss kill and an Overrun floor give none.
+## Floor-clear Stamina refund (GDD 2.6, decision 13 Dec 2026): a fought floor gives back a share of the Stamina spent in
+## its fight (floor_spent; the share shrinks with each new region of the run, Formulas.floor_refund); a boss kill and an
+## Overrun floor give none.
 func _refund_stamina() -> void:
-	run.stamina = minf(run.max_stamina, run.stamina + Formulas.floor_refund(run.floor_num, run.start_floor) * run.max_stamina)
+	run.stamina = minf(run.max_stamina, run.stamina + Formulas.floor_refund(run.floor_num, run.start_floor) * floor_spent)
+	floor_spent = 0.0
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 
 
 ## Starts the current floor's enemy stream (GDD 2.3).
 func _start_fight() -> void:
 	combat.clear()
+	floor_spent = 0.0
 	combat.add_floor(run.floor_num, int(StatSystem.add("wave_density")), StatSystem.mult("enemy_speed_pct"), false,
-		Profile.asc, floor_count)
+		Profile.asc, floor_count, floor_ramp())
 	_enter(State.FIGHT)
 
 
@@ -1069,13 +1093,24 @@ func dev_boss(F: int) -> void:
 	_enter(State.BOSS)
 
 
-## Boss Pass: a boss already killed this cycle steps aside; coins, full heal and the Endless Ascension charge, no
+## Boss kill and Boss Pass heal (decision 13 Dec 2026 (4), no full refill): + boss_kill_heal_pct of Max HP, at most Max HP.
+func _boss_heal() -> void:
+	run.hero_hp = minf(run.max_hp, run.hero_hp + Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
+	EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
+
+
+## Records the MonCoin this floor paid (Profile.floor_coin, the start purse of later runs; decision 13 Dec 2026 (4)).
+func _record_floor_coin() -> void:
+	Profile.floor_coin[run.floor_num] = floor_mc
+
+
+## Boss Pass: a boss already killed this cycle steps aside; coins, a heal and the Endless Ascension charge, no
 ## MutateCoin or RC (GDD 2.4, 8.3); Stamina is not refilled (decision 12 Dec 2026 (3)).
 func _boss_pass() -> void:
 	var F := run.floor_num
 	_pay(Formulas.boss_coin_mult(F))
 	run.asc_charges += Formulas.asc_charge(F, run.record_at_start)
-	run.hero_hp = maxf(run.hero_hp, Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
+	_boss_heal()
 	run.bosses_passed += 1
 	Profile.cycle_cleared = maxi(Profile.cycle_cleared, F)
 	SaveManager.request_save()
@@ -1085,7 +1120,7 @@ func _boss_pass() -> void:
 
 
 ## Boss reward order (GDD 15.5): coins (already paid) -> MC on first kill (Mutate Abundance tier) -> Endless RC and
-## Ascension charge -> full heal -> record boss. The gate boss ends the run for Rebirth; the F200 boss drops the Relic
+## Ascension charge -> heal (+boss_kill_heal_pct of Max HP) -> record boss. The gate boss ends the run for Rebirth; the F200 boss drops the Relic
 ## and ends it with the Crown; the F999 Final Boss completes Eternity (GDD 8.1).
 func _on_boss_killed() -> void:
 	var F := run.floor_num
@@ -1094,10 +1129,6 @@ func _on_boss_killed() -> void:
 	if first:
 		Profile.boss_killed_cycle.append(F)
 		run.new_boss = true   # a new Region Boss clears Resolve when the run ends
-		if F <= int(GameData.P["act2_last_floor"]):   # Boss Streak (GDD 2.4): this run grows; none in Endless
-			run.streak += 1
-			_stats_dirty = true
-			_refresh_stats()
 		var mc := Formulas.boss_mutatecoin(Profile.mutate_tier())
 		Profile.add_mutatecoin(mc)
 		run.mc_earned += mc
@@ -1114,8 +1145,9 @@ func _on_boss_killed() -> void:
 	var secs := float(Profile.stats["best_boss_kill_seconds"])
 	if state == State.BOSS and (secs <= 0.0 or state_t < secs):
 		Profile.stats["best_boss_kill_seconds"] = state_t
+	_boss_heal()
+	_record_floor_coin()   # before the run-ending boss floors too
 	SaveManager.request_save()
-	run.hero_hp = maxf(run.hero_hp, Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
 	refresh_max_stamina()   # a new Record Boss may add a Max Stamina step: the Stamina grows by it (no refill)
 	EventBus.boss_killed.emit(F, first)
 	if F == int(GameData.P["act2_last_floor"]) and not Profile.crown:   # end of Act 2: rights still waiting are applied, no reset
@@ -1138,6 +1170,7 @@ func _on_boss_killed() -> void:
 ## Floor finished: card right every card_every_floors floors, then the floor transition (an Overrun floor has none:
 ## the next floor begins at once).
 func _floor_done() -> void:
+	_record_floor_coin()
 	EventBus.floor_cleared.emit(run.floor_num)
 	_card_right(run.floor_num, true)
 	if run.floor_num >= Formulas.max_floor(Profile.rebirths, Profile.crown):

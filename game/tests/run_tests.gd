@@ -11,7 +11,8 @@ const INT_ARG_FNS := {
 	"top_start_floor": [0], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
 	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
-	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0], "horde_size": [0],
+	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0], "horde_size": [0, 1],
+	"region_pos": [0], "horde_members": [0], "act2_steps": [0], "floor_groups": [0], "start_purse": [0],
 	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
 	"boss_act2_mult": [0], "head_start_moncoin": [0, 1], "horde_hp_mult": [0], "pack_hp_mult": [0], "act2_ward": [0], "rebirth_enemy_dmg_mult": [0], "resolve_after_run": [0],
 }
@@ -256,8 +257,8 @@ func _run_tree() -> void:
 
 
 ## Node Tree fixes from the 12 Dec 2026 playtest: a MutateCoin price keeps its violet when short (never the red of "not
-## enough NodeCoin"), requirement lines fit a grid cell, the first visit fits the open tree, Nodes outside the view
-## get a rim arrow that pans to them, and a drag follows the cursor's position.
+## enough NodeCoin"), requirement lines fit a grid cell; designer request 13 Dec 2026: no auto-fit or rim arrows, the
+## wheel zooms out to the whole tree, and a drag uses the event's relative motion again.
 func _tree_playtest_fixes() -> void:
 	Profile.reset()
 	Profile.runs = 3
@@ -288,27 +289,30 @@ func _tree_playtest_fixes() -> void:
 		"tree: requirement lines are narrower than a grid cell and wrap, so neighbours never overlap (%.0f px)" % req.size.x)
 	var world: Control = t.get("_world")
 	var view: Rect2 = t.get("VIEW_RECT")
+	# designer request 13 Dec 2026: no fit on open and no rim arrows; the wheel zooms out until the whole tree shows
+	_check(is_equal_approx(float(t.get("_zoom")), 0.8) and not t.has_method("_fit_view") and not t.has_method("_edge_marks"),
+		"tree: the first visit opens at the default zoom, with no auto-fit and no rim arrows")
+	for i in 60:   # wheel down over the middle of the view, far past what is needed
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		wheel.pressed = true
+		wheel.position = view.size * 0.5
+		t.call("_view_input", wheel)
 	var zoom: float = t.get("_zoom")
-	var inside := true
+	var inside := zoom <= 0.35
 	for id: String in tiles:
-		if t.call("look", id) == "hidden":
-			continue
 		var p: Vector2 = world.position + (tiles[id]["center"] as Vector2) * zoom
 		inside = inside and Rect2(Vector2.ZERO, view.size).has_point(p)
-	_check(inside, "tree: the first visit of a session fits every open Node into the view (zoom %.2f)" % zoom)
-	world.position += Vector2(5000, 0)   # pan the tree far off to the right
-	t.call("_refresh")
-	var marks: Array = t.call("_edge_marks")
-	var right := marks.size() > 0
-	for m: Dictionary in marks:
-		right = right and (m["dir"] as Vector2).x > 0.0
-	_check(right, "tree: open Nodes outside the view get rim arrows pointing toward them (%d)" % marks.size())
-	if marks.size() > 0:
-		var id := str(marks[0]["id"])
-		t.call("_focus_node", id)
-		var p: Vector2 = world.position + (tiles[id]["center"] as Vector2) * zoom
-		_check(p.distance_to(view.size * 0.5) < 1.0 and str(t.get("_selected")) == id,
-			"tree: a rim arrow pans to its Node and selects it")
+	_check(inside and is_equal_approx(zoom, float(t.get("_zoom_min"))),
+		"tree: the wheel zooms out until every Node of the whole tree is in view at once (zoom %.2f)" % zoom)
+	# playtest 13 Dec 2026: the link lines vanished when the tree was panned to an edge (a Control is drawn only while its
+	# own rect is on screen, and the lines were drawn by the zero-size world point); they are on a layer covering the tree
+	var links: Control = t.get("_links")
+	var cover := links != null and links.get_parent() == world and links.get_index() < (tiles["awakening"]["button"] as Control).get_index()
+	for id: String in tiles:
+		cover = cover and Rect2(links.position, links.size).grow(-1.0).has_point(tiles[id]["center"])
+	_check(cover and links.is_connected("draw", Callable(t, "_draw_links")),
+		"tree: the link lines are drawn on a layer under the tiles that covers every Node, so panning to an edge keeps them")
 	var start := world.position
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_LEFT
@@ -316,15 +320,16 @@ func _tree_playtest_fixes() -> void:
 	press.position = view.position + Vector2(300, 300)
 	t.call("_input", press)
 	var move := InputEventMouseMotion.new()
-	move.position = press.position + Vector2(0, 80)   # the cursor goes down ...
-	move.relative = Vector2(0, -80)                   # ... though the event's own relative says up
+	move.position = press.position + Vector2(0, 80)
+	move.relative = Vector2(0, 80)
 	t.call("_input", move)
 	var up := InputEventMouseButton.new()
 	up.button_index = MOUSE_BUTTON_LEFT
 	up.pressed = false
 	up.position = move.position
 	t.call("_input", up)
-	_check((world.position - start).is_equal_approx(Vector2(0, 80)), "tree: dragging down moves the tree down with the cursor (%s)" % str(world.position - start))
+	_check((world.position - start).is_equal_approx(Vector2(0, 80)),
+		"tree: a drag moves the tree by the motion event's relative step (original direction) (%s)" % str(world.position - start))
 	t.queue_free()
 	t_kept_reset()
 
@@ -371,12 +376,27 @@ func _run_playtest_ui() -> void:
 	var tip := tr("ui.tab.tip").format({"name": tr("ui.tab.majimon"), "key": "2"})
 	_check(tip.contains("hotkey 2"), "ui: a tab tooltip says its number is a hotkey (%s)" % tip)
 	_check(tr("ui.nodes.branch.health").contains("Army"), "ui: the Health branch's name covers Recruiter's Majimon price (%s)" % tr("ui.nodes.branch.health"))
-	var lab := Rect2(TestClicker.LABEL_POS, Vector2(220, 30))
-	_check(not lab.intersects(Rect2(16, 584, 868, 120)), "ui: the TEST CLICKER label stays off the Stamina / HP card")
+	TestClicker.call("_show")   # builds the (hidden) label without turning the clicker on
+	var lab_pc: Control = (TestClicker.get("_layer") as CanvasLayer).get_child(0)
+	var lab := Rect2(TestClicker.LABEL_POS, lab_pc.get_combined_minimum_size()).grow(4.0)
+	# HUD text and hint areas (hud.gd): top cards, top buttons, coins / notice, Auto card, Select Card (pulsing),
+	# Merchant, DPS meter and its list, Start Floor and its note, skill bar, both hint bubbles (they grow down from
+	# y 512) and the Stamina / HP card
+	var busy := {"top cards": Rect2(16, 16, 616, 68), "top buttons": Rect2(780, 16, 104, 48),
+		"coins / notice": Rect2(16, 96, 460, 56), "auto card": Rect2(612, 96, 272, 60), "select card": Rect2(770, 72, 124, 114),
+		"merchant": Rect2(748, 184, 136, 40), "dps meter": Rect2(16, 164, 204, 300), "start floor": Rect2(0, 372, 900, 96),
+		"skills": Rect2(700, 456, 184, 52), "left hint": Rect2(16, 512, 340, 208), "right hint": Rect2(624, 512, 260, 208),
+		"stamina / hp card": Rect2(16, 584, 868, 120)}
+	var hit := ""
+	for k: String in busy:
+		if lab.intersects(busy[k]):
+			hit += k + " "
+	_check(hit == "" and Rect2(Vector2.ZERO, Visuals.FIELD_SIZE).encloses(lab) and not TestClicker.on,
+		"ui: the TEST CLICKER label covers no HUD text or hint bubble (%s %s)" % [str(lab), hit])
 	Profile.reset()
 
 
-## Forgets the Node Tree view kept for the session (its first visit fits the open tree again).
+## Forgets the Node Tree view kept for the session (its next visit opens at the default zoom again).
 func t_kept_reset() -> void:
 	var script: GDScript = load("res://scenes/ui/node_tree_screen.gd")
 	script.set("_kept_zoom", 0.0)
@@ -936,7 +956,8 @@ func _run_stamina() -> void:
 	RM.start_run()
 	RM.run.floor_num = 31
 	var cut := 1.0 + float(GameData.node_by_id["steady_pace"]["effects"][0][1]) * steady_max
-	_check(is_equal_approx(RM.stamina_drain_per_s(), Formulas.stamina_drain(31) * cut), "stamina: Steady Pace cuts the drain")
+	var ramp31 := Formulas.start_ramp(31, RM.run.start_floor, float(GameData.P["start_ramp_drain_cut"]))   # region-start ramp
+	_check(is_equal_approx(RM.stamina_drain_per_s(), Formulas.stamina_drain(31) * cut * ramp31), "stamina: Steady Pace cuts the drain")
 	RM.retreat()
 	var base_max: float = RM.run.max_stamina
 	Profile.rebirths = 2
@@ -1281,7 +1302,7 @@ func _run_soft_cap() -> void:
 	Spending.auto_spend(run, true)
 	_check(run.level("mouse_attack") > cap and run.level("hero_vitality") > cap, "soft cap: auto-spend keeps buying above the cap")
 	run.upg["mouse_attack"] = cap - 2
-	run.moncoin = Formulas.upgrade_cost_bulk(base, cap - 2, 5, cap)
+	run.moncoin = Formulas.upgrade_cost_bulk(base, cap - 2, 5, cap) / float(P["buy_max_share"])   # Max spends buy_max_share of it
 	_check(Spending.amount(run, "mouse_attack", -1) == 5, "soft cap: Max counts the surcharged levels (got %d)" % Spending.amount(run, "mouse_attack", -1))
 	# Upgrade Cap Nodes move the cap, which makes the same level cheaper
 	var before := Formulas.upgrade_cost(base, cap + 5, cap)
@@ -1389,6 +1410,7 @@ func _run_climb() -> void:
 	_check(RM.run.blitz_floors == top - 1 and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
 		"climb: %d floors skipped, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
 		% [top - 1, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
+	# no floor record yet: the purse falls back to start_purse_floors floors of income (decision 13 Dec 2026 (4))
 	var want_mc := Formulas.head_start_moncoin(top, 0, Profile.node_stat("head_start") + float(GameData.P["start_purse_floors"]))
 	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == top - 1 and absf(float(done[0][2]) - want_mc) <= 1.0
 		and absf(RM.run.moncoin - want_mc) <= 1.0, "climb: the run starts with the purse and Head Start MonCoin only (%.0f, want %.0f)"
@@ -1412,6 +1434,18 @@ func _run_climb() -> void:
 	_check(RM.run.bosses_passed == 5, "climb: 5 Boss Passes (got %d)" % RM.run.bosses_passed)
 	_check(RM.run.pending_cards() == 5, "climb: 5 card rights waiting (got %d)" % RM.run.pending_cards())
 	_check(Profile.mutatecoin == 0, "climb: Boss Pass gives no MutateCoin")
+	var rec_ok := true
+	var rec_sum := 0.0
+	for f in range(top, 51):
+		rec_ok = rec_ok and float(Profile.floor_coin.get(f, 0.0)) > 0.0
+		rec_sum += float(Profile.floor_coin.get(f, 0.0))
+	_check(rec_ok, "purse: every floor played (F%d-50) records the MonCoin it paid" % top)
+	RM.retreat()
+	RM.start_run(51)
+	var want51: float = float(GameData.P["start_purse_share"]) * rec_sum + Formulas.head_start_moncoin(51, 0, Profile.node_stat("head_start"))
+	_check(RM.run.floor_num == 51 and absf(RM.run.moncoin - want51) <= 2.0,
+		"purse: the next run from F51 starts with start_purse_share of what F%d-50 paid, plus Head Start (%.0f, want %.0f)"
+		% [top, RM.run.moncoin, want51])
 	RM.retreat()
 	RM.start_run(11)
 	_check(RM.run.floor_num == 11 and RM.blitz_to == 10 and RM.run.bosses_passed == 1 and RM.state == RM.State.PREP,
@@ -1728,23 +1762,29 @@ func _run_armor() -> void:
 	_check(soft < 1.0 and is_equal_approx(RM.first_kill_soft(), soft), "armor: enemies hit x%s until the run's first kill" % str(soft))
 	RM.run.packs_killed = 1
 	_check(is_equal_approx(RM.first_kill_soft(), 1.0), "armor: full hits after the first kill")
-	# decision 12 Dec 2026 (4): a cleared floor gives back floor_clear_stamina of Max Stamina (never above it)
+	# decision 13 Dec 2026: a cleared floor gives back floor_refund_share of the Stamina spent in its fight (never above Max)
 	RM.run.stamina = 1.0
+	RM.floor_spent = 40.0
 	RM._refund_stamina()
-	var back: float = float(GameData.P["floor_clear_stamina"]) * RM.run.max_stamina
-	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + back)), "stamina: a cleared floor gives back %s of Max Stamina"
-		% str(GameData.P["floor_clear_stamina"]))
+	var back: float = float(GameData.P["floor_refund_share"]) * 40.0
+	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + back)) and RM.floor_spent == 0.0,
+		"stamina: a cleared floor gives back %s of the Stamina spent on it" % str(GameData.P["floor_refund_share"]))
 	RM.run.stamina = RM.run.max_stamina
+	RM.floor_spent = RM.run.max_stamina
 	RM._refund_stamina()
 	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: the floor refund stops at Max Stamina")
+	RM.run.stamina = 5.0
+	RM._refund_stamina()
+	_check(is_equal_approx(RM.run.stamina, 5.0), "stamina: a floor that cost nothing gives nothing back (no Max Stamina share)")
 	# decision 12 Dec 2026 (5): two regions into a run the refund is smaller and Run Fatigue raises the drain
 	var f_keep: int = RM.run.floor_num
 	RM.run.floor_num = RM.run.start_floor + 2 * int(P["boss_every"])
 	RM.run.stamina = 1.0
+	RM.floor_spent = 40.0
 	RM._refund_stamina()
-	var share: float = maxf(0.0, float(P["floor_clear_stamina"]) - 2.0 * float(P["floor_clear_decay"]))
-	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + share * RM.run.max_stamina)),
-		"stamina: two regions into a run a cleared floor gives back %s" % str(share))
+	var share: float = maxf(0.0, float(P["floor_refund_share"]) - 2.0 * float(P["floor_refund_decay"]))
+	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + share * 40.0)),
+		"stamina: two regions into a run a cleared floor gives back %s of the spent Stamina" % str(share))
 	var plain: float = Formulas.stamina_drain(RM.run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct"))
 	_check(is_equal_approx(RM.stamina_drain_per_s(), plain * pow(float(P["run_fatigue"]), 2.0)),
 		"stamina: two regions into a run the drain is x%s (Run Fatigue)" % str(pow(float(P["run_fatigue"]), 2.0)))
@@ -1753,51 +1793,75 @@ func _run_armor() -> void:
 	_check(is_equal_approx(RM.stamina_drain_per_s(), plain * pow(float(P["run_fatigue"]), 2.0) * 2.0),
 		"stamina: one late_fatigue_double_s past late_fatigue_start_s the drain doubles (Late Fatigue)")
 	RM.run.time = t_keep
+	# decision 13 Dec 2026: a run that starts at a region's first floor above F1 meets lighter first floors (region-start
+	# ramp on enemy HP, damage and Stamina drain); the start purse grows with the region
+	var s_keep: int = RM.run.start_floor
+	var cut := float(P["start_ramp_cut"])
+	var dcut := float(P["start_ramp_drain_cut"])
+	var n_ramp := int(P["start_ramp_floors"])
+	RM.run.start_floor = 21
+	RM.run.floor_num = 21
+	var ramp0: float = RM.floor_ramp()
+	var d0: float = RM.stamina_drain_per_s()
+	RM.run.floor_num = 21 + n_ramp
+	_check(is_equal_approx(ramp0, 1.0 - cut) and is_equal_approx(RM.floor_ramp(), 1.0)
+		and is_equal_approx(d0 / Formulas.stamina_drain(21), RM.stamina_drain_per_s() / Formulas.stamina_drain(21 + n_ramp) * (1.0 - dcut)),
+		"ramp: a run from F21 meets its first floor x%.2f (HP, damage) and drains x%.2f; floor %d is full" % [1.0 - cut, 1.0 - dcut, 21 + n_ramp])
+	RM.run.start_floor = 1
+	RM.run.floor_num = 1
+	_check(is_equal_approx(RM.floor_ramp(), 1.0), "ramp: a run from F1 has no ramp")
+	RM.run.start_floor = s_keep
 	RM.run.floor_num = f_keep
-	# Boss Streak: each new Region Boss of the run multiplies damage and Max HP, up to streak_max stacks
-	var dmg0: float = StatSystem.mult("dmg_all_pct")
-	var hp0: float = StatSystem.mult("hero_hp_pct")
-	var sd: float = Formulas.streak_dmg_per(Profile.streak_balance())
-	RM.run.streak = 1
-	RM.mark_dirty()
-	RM._refresh_stats()
-	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), dmg0 * (1.0 + sd))
-		and is_equal_approx(StatSystem.mult("hero_hp_pct"), hp0 * (1.0 + float(P["streak_hp"]))),
-		"streak: one stack gives damage x%s and Max HP x%s" % [str(1.0 + sd), str(1.0 + float(P["streak_hp"]))])
-	RM.run.streak = int(P["streak_max"]) + 3
-	RM.mark_dirty()
-	RM._refresh_stats()
-	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), dmg0 * pow(1.0 + sd, int(P["streak_max"]))),
-		"streak: stacks stop at %d" % int(P["streak_max"]))
-	# Boss Streak balance (decision 12 Dec 2026 (7)): the weaker of Stamina vs HP / Armor Node investment scales the stack
-	var nodes_keep: Dictionary = Profile.nodes.duplicate()
-	var st_id := ""
-	var hp_id := ""
-	for n: Dictionary in GameData.nodes:
-		if st_id == "" and str(n.get("streak_side", "")) == "stamina" and int(n["max_lv"]) >= 2:
-			st_id = str(n["id"])
-		if hp_id == "" and str(n.get("streak_side", "")) == "survival" and int(n["max_lv"]) >= 2:
-			hp_id = str(n["id"])
-	Profile.nodes = {st_id: 2}
-	_check(is_equal_approx(Profile.streak_balance(), 0.0), "streak balance: a Stamina-only tree has balance 0 (the stack stays at streak_dmg)")
-	Profile.nodes = {st_id: 2, hp_id: 2}
-	var s_nc := float(GameData.node_by_id[st_id]["costs"][0]) + float(GameData.node_by_id[st_id]["costs"][1])
-	var h_nc := float(GameData.node_by_id[hp_id]["costs"][0]) + float(GameData.node_by_id[hp_id]["costs"][1])
-	var bal := minf(s_nc, h_nc) / maxf(s_nc, h_nc)
-	RM.run.streak = 0
-	RM.mark_dirty()
-	RM._refresh_stats()
-	var dmg_b: float = StatSystem.mult("dmg_all_pct")
-	RM.run.streak = 1
-	RM.mark_dirty()
-	RM._refresh_stats()
-	_check(is_equal_approx(Profile.streak_balance(), bal) and bal > 0.0
-		and is_equal_approx(StatSystem.mult("dmg_all_pct") / dmg_b, 1.0 + float(P["streak_dmg"]) + float(P["streak_bal_bonus"]) * bal),
-		"streak balance: the stack is streak_dmg + streak_bal_bonus x balance (balance %.2f)" % bal)
-	Profile.nodes = nodes_keep
-	RM.run.streak = 0
-	RM.mark_dirty()
-	RM._refresh_stats()
+	var full := CombatSim.new()
+	full.add_floor(21, 0, 1.0, false, 0, -1)
+	var light := CombatSim.new()
+	light.add_floor(21, 0, 1.0, false, 0, -1, 0.5)
+	var e_full: Dictionary = full.enemies[0]
+	var e_light: Dictionary = light.enemies[0]
+	_check(is_equal_approx(float(e_light["hp"]), float(e_full["hp"]) * 0.5) and is_equal_approx(float(e_light["dmg"]), float(e_full["dmg"]) * 0.5)
+		and is_equal_approx(CombatSim.floor_hp(21, 0, 0, -1, 0.5), CombatSim.floor_hp(21, 0) * 0.5),
+		"ramp: a ramped floor's enemies have the ramp's share of HP and damage, and so does its Overrun HP")
+	var purse_share := float(P["start_purse_share"])
+	_check(Formulas.start_purse(1, [[1, 5.0]]) == 0.0 and Formulas.start_purse(21, []) == -1.0
+		and Formulas.start_purse(31, [[5, 10.0]]) == -1.0
+		and is_equal_approx(Formulas.start_purse(21, [[15, 100.0], [20, 50.0], [25, 999.0]]), purse_share * 150.0),
+		"purse: the start purse is start_purse_share of the skipped floors' last income; -1 with no record of the region below")
+	# decision 13 Dec 2026 (4): a boss kill heals boss_kill_heal_pct of Max HP, not in full
+	var hp_keep: float = RM.run.hero_hp
+	var heal := Formulas.round_stat(RM.run.max_hp * float(P["boss_kill_heal_pct"]))
+	RM.run.hero_hp = Formulas.round_stat(RM.run.max_hp * 0.1)
+	var low: float = RM.run.hero_hp
+	RM._boss_heal()
+	var healed: float = RM.run.hero_hp
+	RM.run.hero_hp = RM.run.max_hp - 1.0
+	RM._boss_heal()
+	_check(float(P["boss_kill_heal_pct"]) < 1.0 and is_equal_approx(healed, low + heal) and is_equal_approx(RM.run.hero_hp, RM.run.max_hp),
+		"boss heal: a kill adds %s of Max HP (%.0f -> %.0f of %.0f), at most Max HP" % [str(P["boss_kill_heal_pct"]), low, healed, RM.run.max_hp])
+	RM.run.hero_hp = hp_keep
+	# decision 13 Dec 2026 (4): Max spends at most buy_max_share of the balance on one row; Auto-distribute spreads it
+	var mc_keep: float = RM.run.moncoin
+	var upg_keep: Dictionary = RM.run.upg.duplicate()
+	RM.run.moncoin = 1.0e6
+	var line: String = Spending.ALWAYS_LINES[0]
+	var n_max := Spending.amount(RM.run, line, -1)
+	_check(n_max == 1 or Spending.price(RM.run, line, n_max) <= RM.run.moncoin * float(P["buy_max_share"]) * (1.0 + 1e-9),
+		"max buy: Max takes at most buy_max_share of the MonCoin for one row (%d levels)" % n_max)
+	var lv0 := {}
+	for l: String in Spending.ALWAYS_LINES:
+		lv0[l] = RM.run.level(l)
+	_check(Spending.distribute(RM.run) and not Formulas.can_afford(Spending.spendable(RM.run), Spending.cheapest_price(RM.run)),
+		"auto-distribute: spends until no buy is affordable")
+	var rows := 0
+	for l: String in Spending.ALWAYS_LINES:
+		rows += 1 if RM.run.level(l) > int(lv0[l]) else 0
+	_check(rows >= 2, "auto-distribute: the purse goes to more than one row (%d rows)" % rows)
+	RM.run.upg = upg_keep
+	RM.run.moncoin = mc_keep
+	RM.refresh_hero_max_hp()
+	# decision 13 Dec 2026 (2): Boss Streak is gone; a new Region Boss in a run gives no run-long damage or Max HP stack
+	_check(not P.has("streak_dmg") and not P.has("streak_max") and not ("streak" in RM.run)
+		and not RunState.SNAPSHOT_KEYS.has("streak") and not Formulas.new().has_method("streak_pct"),
+		"streak: Boss Streak is removed (no params, no run field, no formula)")
 	RM.retreat()
 	RM.dev_bonus = {}
 
@@ -3233,7 +3297,35 @@ func _run_hero() -> void:
 	timed.call("_process", 0.1)
 	_check(done[0] == 11, "banner: it ends by itself after run_end_pause_s")
 	timed.queue_free()
-	_check(float(P["run_end_pause_s"]) <= 2.5 and float(P["revive_pause_s"]) <= 1.5, "pauses stay short")
+	# designer request 13 Dec 2026: the banner stays at least ~1.5-2 s (clicks and keys in that time are ignored), then a
+	# click or a short timeout closes it
+	var guard := float(P["run_end_skip_after_s"])
+	_check(guard >= 1.5 and guard <= 2.0 and float(P["run_end_pause_s"]) > guard + 0.5 and float(P["run_end_pause_s"]) <= 3.5,
+		"banner: it stays %.1f s before a click counts and closes by itself at %.1f s" % [guard, float(P["run_end_pause_s"])])
+	var held: Control = Banner.new()
+	add_child(held)
+	held.connect("finished", func() -> void: done[0] += 100)
+	var ignored := true
+	for i in 3:   # clicks at 0.5 s, 1.0 s and 1.5 s
+		held.call("_process", 0.5)
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = true
+		held.call("_gui_input", click)
+		var key := InputEventKey.new()
+		key.keycode = KEY_SPACE
+		key.pressed = true
+		held.call("_unhandled_key_input", key)
+		ignored = ignored and done[0] == 11
+	_check(ignored and guard > 1.5, "banner: clicks and keys during the first %.1f s are ignored" % guard)
+	held.call("_process", guard - 1.5 + 0.01)
+	var late := InputEventMouseButton.new()
+	late.button_index = MOUSE_BUTTON_LEFT
+	late.pressed = true
+	held.call("_gui_input", late)
+	_check(done[0] == 111, "banner: a click after the minimum time closes it")
+	held.queue_free()
+	_check(float(P["revive_pause_s"]) <= 1.5, "the Revive pause stays short")
 	Profile.reset()
 
 

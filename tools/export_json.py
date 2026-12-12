@@ -218,7 +218,7 @@ for n in C.NODES:
         parent=n["parent"], max_lv=n["max_lv"], currency=n["currency"], costs=n["costs"], level_tf=n["level_tf"],
         effects=[[s, v] for s, v in n["effects"]], unlocks=n["unlocks"], sealed_until_rebirth=n["sealed_until_rebirth"],
         excludes=n["excludes"], needs=n["needs"], per_class=n["per_class"], req_rebirth=n["req_rebirth"],
-        icon=C.node_icon(n), streak_side=C.streak_side(n)))
+        icon=C.node_icon(n)))
 dump("nodes.json", nodes_out)
 
 dump("rebirth_nodes.json", [dict(id=n["id"], name=n["name"], path=n["path"], cost=n["cost"], parent=n["parent"],
@@ -329,20 +329,26 @@ for lv in range(0, 6):
     for sp in [1.0, 1.5, 2.4, 4.0]:
         tv("auto_strike_rate", [lv, sp], S.auto_strike_rate(lv, sp))
         tv("mouse_rate", [lv, sp], S.mouse_rate(lv, sp))
-for F in [1, 10, 11, 25, 99, 100, 101, 150, 191, 200, 201, 500, 999]:
-    tv("horde_size", [F], S.horde_size(F))
+# Kat basina duzgun zorluk (karar 13 Aralik 2026 (4)): bolge sayaci, ortalama suru uyesi, yuvanin paket boyu, Act 2 basamagi
+for F in [1, 2, 5, 6, 10, 11, 15, 16, 25, 55, 99, 100, 101, 105, 110, 150, 191, 195, 196, 200, 201, 500, 999]:
+    tv("region_pos", [F], S.region_pos(F))
+    tv("horde_members", [F], S.horde_members(F))
+    tv("act2_steps", [F], S.act2_steps(F))
+    tv("floor_groups", [F], S.floor_groups(F))
+    for i in [0, 1, 2, 3, 7, 19, 27, 50, 99]:
+        tv("horde_size", [F, i], S.horde_size(F, i))
 for dens in range(0, 6):
     for F in [1, 2, 3, 4, 5, 6, 999]:
         tv("floor_coin_units", [dens, F], S.floor_coin_units(dens, F))
 # Kat akisi ve harita (GDD §2.3): yuva sayisi, dogus mesafesi, harita kapasitesi
 for dens in range(0, 6):
     tv("floor_slots", [dens], S.floor_slots(dens))
-for F in [1, 9, 10, 11, 25, 51, 91, 100, 101, 150, 191, 200, 201, 500, 999]:
+for F in [1, 5, 6, 9, 10, 11, 16, 25, 51, 91, 100, 101, 150, 191, 200, 201, 500, 999]:
     tv("map_spawn_distance", [F], S.map_spawn_distance(F))
     tv("map_cap", [F], S.map_cap(F))
     tv("map_speed_mult", [F], S.map_speed_mult(F))
 # Kalabalik akis (karar 10 Aralik 2026 (7)): grup boyu (ilk katlarda kucuk) ve yuvanin dogus zamani (Suru grubun arkasindan)
-for F in [1, 2, 3, 4, 5, 6, 10, 15, 20, 21, 25, 101, 200, 201, 999]:   # 20 / 21 ve 200 / 201: yogun kat sinirlari
+for F in [1, 2, 3, 4, 5, 6, 8, 10, 13, 15, 18, 20, 21, 25, 101, 200, 201, 999]:   # grup sayisi F1 -> F21 artar; 200 / 201 Endless siniri
     for slots in [1, 5, 20, 21, 50, 98]:
         tv("group_size", [F, slots], S.group_size(F, slots))
     for slots in [20, 50]:
@@ -383,9 +389,9 @@ for F in [10, 20, 50, 100, 110, 120, 150, 190, 200, 210, 250, 500, 999]:
         tv("boss_hp", [F, asc], with_asc(asc, S.boss_hp, F))
     tv("boss_coin_mult", [F], S.boss_coin_mult(F))
 # Denge v4 (GDD 2.4, 3.4, 7.1): Act 2 Boss carpani, Head Start, Rebirth dusman hasari, Resolve
-for F in [1, 100, 101, 110, 111, 150, 200, 201, 999]:
+for F in [1, 100, 101, 105, 110, 111, 150, 200, 201, 999]:
     tv("boss_act2_mult", [F], S.boss_act2_mult(F))
-for F in [1, 10, 11, 20, 21, 50, 99, 100, 101, 110, 111, 150, 191, 200, 201, 500, 999]:
+for F in [1, 5, 10, 11, 15, 20, 21, 50, 99, 100, 101, 105, 110, 111, 150, 191, 200, 201, 500, 999]:
     tv("horde_hp_mult", [F], S.horde_hp_mult(F))
     tv("pack_hp_mult", [F], S.pack_hp_mult(F))
     tv("act2_ward", [F], S.act2_ward(F))
@@ -396,15 +402,18 @@ for rb in [0, 1, 3, 10]:
 for F, S0 in [(1, 1), (10, 1), (11, 1), (25, 11), (31, 11), (41, 11), (60, 11), (81, 11), (95, 51), (150, 101), (250, 101)]:
     tv("floor_refund", [F, S0], S.floor_refund(F, S0))
     tv("run_fatigue_mult", [F, S0], S.run_fatigue_mult(F, S0))
+# Bolge basi rampasi ve bolgeye gore baslangic kesesi (karar 13 Aralik 2026)
+for F, S0, cut in [(1, 1, 0.5), (2, 1, 0.5), (11, 11, 0.5), (12, 11, 0.5), (13, 11, 0.5), (14, 11, 0.5), (21, 21, 0.25),
+                   (23, 21, 0.25), (10, 11, 0.5), (25, 24, 0.5), (101, 101, 0.5), (191, 191, 0.0), (30, 21, 0.5)]:
+    tv("start_ramp", [F, S0, cut], S.start_ramp(F, S0, cut))
+# Kendi kendini ayarlayan kese (karar 13 Aralik 2026 (4)): [kat, MonCoin] ciftleri; kayitsiz bolge -1 (cagiran eski keseye duser)
+_fc = [[f, 10.0 * f + 3.0] for f in range(1, 31)] + [[45, 900.0], [46, 0.0]]
+for S0, pairs in [(1, _fc), (2, _fc), (11, _fc), (21, _fc), (31, _fc), (41, _fc), (47, _fc), (57, _fc), (11, []),
+                  (21, [[3, 5.0], [9, 7.5]]), (21, [[12, 5.0], [20, 7.5], [21, 99.0]]), (11, [[10, 0.0], [5, 4.0]])]:
+    tv("start_purse", [S0, pairs], S.start_purse(S0, pairs))
 for t in [0.0, 120.0, 599.0, 600.0, 630.0, 660.0, 780.0, 900.0]:
     tv("late_fatigue_mult", [t], S.late_fatigue_mult(t))
-for n, per in [(0, 5.0), (1, 5.0), (2, 1.0), (3, 5.0), (4, 5.0), (7, 1.0), (1, 0.0)]:
-    tv("streak_pct", [n, per], S.streak_pct(n, per))
-# Boss Streak dengesi ve Endless'in Overrun penceresi (karar 12 Aralik 2026 (7))
-for s_nc, h_nc in [(0, 0), (0, 50), (40, 0), (10, 20), (20, 10), (300, 300), (1, 1000)]:
-    tv("streak_balance", [s_nc, h_nc], S.streak_balance(s_nc, h_nc))
-for bal in [0.0, 0.25, 0.5, 1.0]:
-    tv("streak_dmg_per", [bal], S.streak_dmg_per(bal))
+# Endless'in Overrun penceresi (karar 12 Aralik 2026 (7))
 for F in [1, 100, 200, 201, 999]:
     tv("overrun_window", [F], S.overrun_window(F))
 for res, new_boss, lost in [(0, False, True), (3, False, True), (29, False, True), (30, False, True), (12, True, True),
@@ -456,7 +465,7 @@ for add, L, m in [(0.0, 0, 1.0), (5.0, 0, 1.0), (25.0, 3, 1.0), (25.0, 12, 1.35)
 for k in [0, 1, 2, 9, 10, 19, 30, 60]:
     for cm in [1.0, 0.8, 0.5]:
         tv("unit_price", [k, cm], S.unit_price(k, cm))
-for F in [1, 10, 11, 20, 21, 31, 50, 91, 100, 101, 150, 191, 200, 201, 500, 999]:
+for F in [1, 2, 5, 6, 10, 11, 15, 16, 20, 21, 31, 50, 91, 100, 101, 150, 191, 195, 196, 200, 201, 500, 999]:
     tv("region_number", [F], S.region_number(F))
     tv("stamina_drain", [F], S.stamina_drain(F))
     tv("region_advantage", [F], S.region_advantage(F))
@@ -483,12 +492,12 @@ COMBAT_SCENARIOS = [
      {"naji": 10, "fire": 8, "water": 6}, {}),
     (60, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_earth": 1, "unlock_light": 1, "novaji_evolve": 1,
           "fire_passive": 1, "earth_passive": 1},
-     {"mouse_attack": 87, "hero_vitality": 102, "cp:naji": 95, "cp:fire": 95, "cp:earth": 95, "cp:light": 95, "pas:fire": 5, "pas:earth": 5},
+     {"mouse_attack": 90, "hero_vitality": 102, "cp:naji": 99, "cp:fire": 99, "cp:earth": 99, "cp:light": 99, "pas:fire": 5, "pas:earth": 5},
      {"naji": 6, "fire": 14, "earth": 10, "light": 8}, {"naji": (2, 20.0)}),
     (100, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_void": 1, "unlock_death": 1, "unlock_life": 1,
            "novaji_evolve": 1, "evolve_fire": 1, "evolve_death": 1, "life_passive": 1, "death_passive": 1},
-     {"mouse_attack": 172, "hero_vitality": 161, "cp:naji": 198, "cp:fire": 198, "cp:void": 198, "cp:death": 198,
-      "cp:life": 198, "pas:life": 10, "pas:death": 10},
+     {"mouse_attack": 174, "hero_vitality": 161, "cp:naji": 201, "cp:fire": 201, "cp:void": 201, "cp:death": 201,
+      "cp:life": 201, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
 COMBAT = []
@@ -499,7 +508,9 @@ SCEN_RELOAD_S = 2.0   # Godot run_tests.gd SCENARIO_RELOAD_S: her kattan once bo
 # Evolved ordusu) Godot'un ayrik savasi sim'den ~%50-70 fazla hasar aliyor (bilinen model farki, TECHNICAL §9.3); yetenek
 # alanlari (12 Aralik 2026 (3): canavarlar seritlere dagilinca yetenek yalnizca yakindakilere vurur) ~%10-15 daha ekledi,
 # bu yuzden F100 siniri 0.70 -> 1.00. Sure toleransi (%15) her senaryoda gecerlidir. F100 ordusunun Vitality'si 158 -> 161:
-# ilk tohumun ilk kati alansiz hedeflemede de canin %10'uyla bitiyordu (esik testi degil, sapma testi).
+# ilk tohumun ilk kati alansiz hedeflemede de canin %10'uyla bitiyordu (esik testi degil, sapma testi). F60 ordusu Mouse 87 -> 90,
+# sinif gucu 95 -> 99 (13 Aralik 2026 (4): kat basina suru / kapasite ile F60 kati 46 sn surup Kat Ofkesi'ne giriyordu);
+# F100 ordusu Mouse 172 -> 174, sinif gucu 198 -> 201 (paket uyesi 10 -> 10.45: Godot hasari sim'in +%119'u oluyordu, simdi -%6).
 SCEN_DMG_TOL = {30: 0.30, 60: 0.30, 100: 1.00}
 for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     pr = S.Profile()

@@ -80,7 +80,7 @@
 | Armor | **Düşman hasarına göre azaltma (karar 12 Aralık 2026 (3), test raporu):** vuruşların kesilen payı `A / (A + {{P:armor_k}} × katın vuruşu / Max HP)`, en çok {{P:armor_cap}} (Endless {{P:armor_cap_endless}}); A = Σarmor_pts (0.01 = +1 puan, toplamsal), katın vuruşu = Ön Sıra taban hasarı × Rebirth düşman çarpanı (`RunManager.floor_hit`). Her vuruşun en az %25'i (Endless %20) hep geçer. Bölgeler sertleştikçe aynı Armor daha az keser, can yatırımı onu yeniden güçlendirir: ilk Armor seviyesi erken bir vuruşun ~%2'sini keser, Act 1'de tam Armor I ~%20. Pay kat boyunca her vuruşa (Boss dahil) aynıdır; HUD bu payı gösterir (`Formulas.armor_reduction`). Vuruş başına bir eğri de denendi: Boss vuruşları (canın %5–25'i) Armor'u neredeyse sıfırladı ve F200 Milestone'u 15 run'a çıktı. Guard Armor'dan sonra çarpılır. |
 | Alınan vuruş hasarı | `max({{P:min_damage_per_hit}}, düşman_hasarı × (1 − DR) × Öfke × [menzilli ise Π(1+ranged_dmg_taken_pct)] × [run'da henüz kesim yoksa {{P:first_kill_dmg_mult}}])` (ilk kesime dek yumuşak vuruş: yavaş tıklayan yeni oyuncu da ilk NodeCoin'ini alır; 12 Aralık 2026 (3), `RunManager.first_kill_soft`) |
 | Second Wind | Run başına 1 kez: can ≤ 0 olacağı an %{{X:second_wind_pct}} Max HP ile kalır |
-| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir; Stamina dolmaz (12 Aralık 2026 (3), §2.6) |
+| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'i kadar iyileşir, en çok Max HP'ye (13 Aralık 2026 (4): tam dolum yok); Stamina dolmaz (12 Aralık 2026 (3), §2.6) |
 | Stamina | Run saati: 0 olunca run biter (§2.6). Savaş gücünü etkilemez. |
 | Vitality yükseltmesi | Run içinde Hero Vitality seviyesi artınca Max HP artışı kadar mevcut can da artar |
 
@@ -117,7 +117,7 @@
 
 **Majimon (sınıf c, form f)**
 
-- **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + Adv(F) bölge avantajıysa)`. `Adv(F) = {{P:region_advantage_bonus}} + {{P:region_advantage_step}} × ⌊(bölge − 1) / {{P:region_advantage_tier}}⌋` (§10.1): ilerledikçe doğru elementle gelmek daha çok şey değiştirir.
+- **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + Adv(F) bölge avantajıysa)`. `Adv(F) = {{P:region_advantage_bonus}} + {{P:region_advantage_step}} × clamp((bölge sayacı − ({{P:region_advantage_tier}} − 1) / 2) / {{P:region_advantage_tier}}, 0, 3)` (§10.1; kat başına sürekli, karar 13 Aralık 2026 (4); bölge sayacı §2.3): ilerledikçe doğru elementle gelmek daha çok şey değiştirir.
 - **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + 0.35 × ağırlıklı_yıldız`; yalnızca Sovereign's Decree kartı varken uygulanır.
 - **Saldırı hızı:** `rate(c) × Π(1+class_speed_pct:c) × Π(1+speed_all_pct)`
 - **Formun vuruş başı hasarı:** formun gücü (`n` birim × sınıf `dmg`; Evolve ve Fusion için §4) `× CM × ORT`. Bu değer stack'in **tamamını** temsil eder, çünkü sahnede tek sprite vardır.

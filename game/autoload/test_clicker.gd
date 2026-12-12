@@ -9,8 +9,9 @@ const RATES: Array[int] = [4, 6, 8]
 const DEFAULT_CPS := 4
 ## A human's clicks are not evenly spaced: every pause is the mean pause times 1 ± JITTER.
 const JITTER := 0.1
-## Screen spot of the "TEST CLICKER" label: just above the HUD's Stamina / HP card (it starts at y 584), clear of its text.
-const LABEL_POS := Vector2(16, 548)
+## Screen spot of the "TEST CLICKER" label: the right column under the Merchant button (it ends at y 224), clear of every
+## HUD text and of both hint bubbles (they open at y 512; designer request 13 Dec 2026: it covered the hint bubble).
+const LABEL_POS := Vector2(664, 232)
 
 var available := true            # debug builds only (release builds ignore F10 / F11)
 var on := false                  # off when the game starts; never saved

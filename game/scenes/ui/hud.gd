@@ -14,7 +14,6 @@ var _region: Label
 var _floor: Label
 var _zone: PanelContainer
 var _resolve: PanelContainer        # Resolve stacks of this run (hidden at 0; the tooltip explains it)
-var _streak: PanelContainer       # Boss Streak stacks of this run (new Region Bosses killed; hidden at 0)
 var _shop_btn: Button               # Merchant: shown while an offer waits (GDD 5.4.1)
 var _skill_btn: Dictionary = {}     # hero skill id -> Button (GDD 3.10)
 var _skill_shade: Dictionary = {}   # hero skill id -> Panel that covers the button while it cools down
@@ -57,6 +56,7 @@ var _auto_label: Label
 var _auto_tile: Panel
 var _auto_t := 0.0
 var _start: Button                   # Start Wave: shown during the Revive stop (GDD 2.4)
+var _distribute: Button              # Auto-distribute under Start Floor: spends the purse cheapest first (decision 13 Dec 2026 (4))
 var _start_note: Label
 var _tip: HintBubble                 # field hints: click, boss pass, blitz, MutateCoin (GDD 12.4)
 var _panel_tip: HintBubble           # hints that point at the right panel: buy, upgrades, evolve
@@ -140,11 +140,6 @@ func _build_floor_card() -> void:
 	_resolve.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Resolve does
 	_resolve.visible = false
 	row.add_child(_resolve)
-	_streak = UiTheme.pill("", UiTheme.READY, 13)
-	_streak.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_streak.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Boss Streak does
-	_streak.visible = false
-	row.add_child(_streak)
 
 
 ## Merchant button under Select Card: visible while an offer waits; opens the Merchant layer.
@@ -175,7 +170,14 @@ func _build_shop_button() -> void:
 	add_child(_shop_btn)
 
 
-## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it.
+## Auto-distribute: spends the MonCoin cheapest first (Spending.distribute) and sounds the buy.
+func _on_distribute() -> void:
+	if RunManager.run != null and Spending.distribute(RunManager.run):
+		Audio.play(&"buy")
+
+
+## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it
+## and Auto-distribute under it.
 func _build_start_floor() -> void:
 	_start = Button.new()
 	_start.text = tr("ui.hud.start_wave")
@@ -188,6 +190,16 @@ func _build_start_floor() -> void:
 	_start.pressed.connect(RunManager.leave_prep)
 	_start.visible = false
 	add_child(_start)
+	_distribute = Button.new()
+	_distribute.text = tr("ui.hud.auto_distribute")
+	_distribute.tooltip_text = tr("ui.hud.auto_distribute_tip")
+	_distribute.size = Vector2(200, 36)
+	_distribute.position = Vector2((Visuals.FIELD_SIZE.x - _distribute.size.x) * 0.5, 474)   # under Start, above the hint bubbles
+	_distribute.focus_mode = Control.FOCUS_NONE
+	_distribute.add_theme_font_size_override("font_size", 17)
+	_distribute.pressed.connect(_on_distribute)
+	_distribute.visible = false
+	add_child(_distribute)
 	_start_note = UiTheme.label(tr("ui.climb.prep"), 16, UiTheme.TEXT, "body_heavy")
 	_start_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_start_note.size = Vector2(Visuals.FIELD_SIZE.x, 24)
@@ -532,6 +544,9 @@ func _process(delta: float) -> void:
 	var prep := st == RunManager.State.PREP and RunManager.intro_left <= 0.0
 	_start.visible = prep
 	_start_note.visible = prep
+	_distribute.visible = prep
+	if prep:
+		_distribute.disabled = not Formulas.can_afford(Spending.spendable(run), Spending.cheapest_price(run))
 	if prep:   # a slow breath so the eye finds it
 		_start.scale = Vector2.ONE * (1.0 + 0.03 * sin(Time.get_ticks_msec() / 1000.0 * 4.0))
 	if st == RunManager.State.BOSS:
@@ -681,13 +696,10 @@ func _ftue(run: RunState, st: int) -> void:
 	if run.resolve > 0 and not Profile.hints_seen.has("resolve") and run.time > 4.0:
 		_tip.show_once("resolve")
 		return
-	if run.streak > 0 and not Profile.hints_seen.has("streak"):
-		_tip.show_once("streak")
-		return
 
 
 ## Zone badge: CRUISE / New Ground once a Record Boss exists, OVERRUN on a floor the army melts at once; beside
-## it the Resolve and Boss Streak badges while the run has stacks.
+## it the Resolve badge while the run has stacks.
 func _update_zone() -> void:
 	var run := RunManager.run
 	_resolve.visible = run.resolve > 0
@@ -695,16 +707,6 @@ func _update_zone() -> void:
 		(_resolve.get_node("Text") as Label).text = tr("ui.climb.resolve").format({"count": run.resolve})
 		_resolve.tooltip_text = tr("ui.climb.resolve_tip").format({"count": run.resolve,
 			"pct": NumberFormat.fmt(100.0 * float(GameData.P["resolve_per_stack"]) * run.resolve)})
-	_streak.visible = run.streak > 0
-	if run.streak > 0:
-		var n := mini(run.streak, int(GameData.P["streak_max"]))
-		(_streak.get_node("Text") as Label).text = tr("ui.climb.streak").format({"count": n})
-		var tip_key := "ui.climb.streak_tip" if float(GameData.P["streak_hp"]) > 0.0 else "ui.climb.streak_tip_dmg"
-		_streak.tooltip_text = tr(tip_key).format({"count": n, "max": int(GameData.P["streak_max"]),
-			"dmg": NumberFormat.fmt(1.0 + Formulas.streak_pct(run.streak, Formulas.streak_dmg_per(Profile.streak_balance()))),
-			"hp": NumberFormat.fmt(1.0 + Formulas.streak_pct(run.streak, float(GameData.P["streak_hp"])))})
-		if float(GameData.P["streak_bal_bonus"]) > 0.0:   # the balance rule is told only while it is on
-			_streak.tooltip_text += " " + tr("ui.climb.streak_bal")
 	var over := RunManager.state == RunManager.State.OVERRUN
 	var show := run.record_boss > 0 or over
 	_zone.visible = show
