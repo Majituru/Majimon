@@ -8,6 +8,18 @@
 - `hedef` = bir vuruşun vurduğu düşman sayısı; `ikincil` = ek hedeflere hasar oranı; `dot` = Burn/Poison oranı.
 - `mark` / `shred` / `infaz` / `cc` değerleri §3.8'deki etkilerin büyüklüğüdür.
 - **Skill:** `x` = vuruş başı hasar çarpanı, `hedef` = skill'in vurduğu düşman sayısı, `cd` = bekleme süresi (sn).
+- **Skill alanı (karar 12 Aralık 2026 (3), test raporu):** her sınıfın skill'i kendi alanına vurur; birincil hedef (Ana karaktere en yakın ön sıra canavarı) hep vurulur, ek hedefler yalnızca alanın içinden seçilir (`Army.area_targets`). Alan kısa bir süre yerde sınıfın renginde görünür (`P.skill_area_flash_s`). Boyutlar bölge 1 haritası için `content.SKILL_SHAPES`'tedir; Evolved alanı ×{{P:skill_shape_evo_mult}} büyüktür, Fusion iki Evolved alanın birleşimine vurur. **Alan haritayla büyür** (`CombatSim.area_scale` = doğuş mesafesi / {{P:map_spawn_base_px}} px; koninin açısı değil menzili büyür): kamera haritayla uzaklaştığı için alan ekranda her bölgede aynı boyda görünür ve aynı payı kaplar.
+  - **NajiMon (Sekme):** vurulan canavardan yakınındaki vurulmamış canavara seker.
+  - **FajiMon (Koni):** Ana karakterden birincil hedefe açılan koni; menzil birincil hedefin {{P:skill_cone_reach_px}} px ardına kadar.
+  - **WajiMon (Dalga):** birincil hedefin şeridi boyunca dalga.
+  - **EajiMon (Yarık):** birincil hedefin hizasında şeritleri dikine kesen yarık.
+  - **AajiMon (Girdap):** birincil hedefin çevresinde geniş çember (+ çekme).
+  - **LajiMon (Sütun):** birincil hedefin üstünde dar ışık sütunu.
+  - **VajiMon (Kara Delik):** birincil hedefin çevresinde orta çember.
+  - **LiajiMon (Halka):** Ana karakterin çevresindeki halka (yakına gelenleri vurur).
+  - **DajiMon (Hasat):** birincil hedefin çevresindeki en az canlı canavarlar.
+  - **Nişan:** yetenek, kahramana en yakın 3 canavardan alanına en çok hedef sığanın üstüne atılır (`Army._aim`); temel saldırı en yakını hedefler.
+  - **Toplam hasar korunur:** alanda yeterli canavar yoksa bulunamayan ek hedeflerin payı birincil hedefe **ayrı vuruşlar** olarak iner, her biri kendi Overkill taşmasıyla (birincil düşerse sahnedeki sıradaki canlı canavara; yalnızca sahnede o kadar canavar varsa): skill'in toplam hasarı canavarların nerede durduğuna bağlı değildir, alan yalnızca hasarın nereye düştüğünü belirler. Simülasyon değişmez. Ölçülmüş bir payla yaklaşan ilk deneme, canavarların şeritlere dağılıp tek tek geldiği geniş haritalarda (F100) yetenekleri boşa düşürdü ve eşikteki orduları öldürdü (senaryo testi 7).
 - **Evolved form:** `targets`, `sec`, `dot`, `skill` değerleri ayrı tanımlıdır (Excel "Siniflar" sayfası, `classes.json`). NovajiMon ayrıca krit +0.15 ve krit hasarı +0.5 alır.
 
 Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve belirli aralıklarla (Skill Haste ile kısaltılabilen bekleme süresi / vuruş eşiği) tetiklenen aktif skilli vardır:

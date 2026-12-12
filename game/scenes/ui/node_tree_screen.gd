@@ -17,6 +17,13 @@ const TILE := 76.0
 ## Icon box inside a tile: 32 px icon art is drawn at twice its size, a form's sprite is fitted; glyphs use GLYPH.
 const ICON := 56.0
 const GLYPH := 32.0
+## Width of a tile's requirement line: a cell less a gap, so the lines of side-by-side tiles stay apart.
+const REQ_W := CELL - 16.0
+## Smallest zoom the first-visit fit uses (tiles stay readable); a wider tree is centred and the rim arrows show the rest.
+const FIT_ZOOM_MIN := 0.55
+## Rim arrows: distance from the view's edge, and how close two arrows may be before they merge into one.
+const EDGE_PAD := 22.0
+const EDGE_MERGE := 40.0
 ## Tree canvas rect on screen.
 const VIEW_RECT := Rect2(24, 84, 884, 612)
 ## Branch colour and placeholder icon.
@@ -48,6 +55,7 @@ static var _kept_zoom := 0.0          # zoom of the last visit (0 = none yet)
 static var _kept_pos := Vector2.ZERO  # pan of the last visit
 var _drag := false
 var _drag_moved := 0.0
+var _drag_last := Vector2.ZERO      # cursor position at the last drag step
 var _selected := "awakening"
 var _view: Control
 var _world: Control
@@ -61,6 +69,8 @@ var _d: Dictionary = {}             # detail panel widgets
 var _tpl := 0                       # selected Node Template slot (GDD 6.1; Auto-Node Architect buys it)
 var _tpl_ui: Dictionary = {}        # template widgets: title, slots, load
 var _tip: HintBubble
+var _edge: Control                   # rim arrows toward open Nodes outside the view
+var _looks: Dictionary = {}          # id -> look() at the last refresh (the rim arrows redraw every frame)
 
 
 ## Builds the top bar, tree canvas, detail panel and dialogs.
@@ -108,24 +118,32 @@ func _ready() -> void:
 	_confirm.confirmed.connect(Profile.respec)
 	add_child(_confirm)
 	EventBus.nodes_changed.connect(_refresh)
+	_edge = Control.new()   # arrows at the rim of the view toward open Nodes outside it (drawn over the tiles)
+	_edge.position = VIEW_RECT.position
+	_edge.size = VIEW_RECT.size
+	_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_edge.draw.connect(_draw_edge)
+	add_child(_edge)
 	_world.position = VIEW_RECT.size * 0.5
+	_selected = _first_affordable()
+	_refresh()
 	if _kept_zoom > 0.0:   # the view of the last visit (pan and zoom) is kept for the session
 		_zoom = _kept_zoom
 		_world.position = _kept_pos
-	_world.scale = Vector2(_zoom, _zoom)
-	_selected = _first_affordable()
-	_refresh()
+		_world.scale = Vector2(_zoom, _zoom)
+	else:
+		_fit_view()   # first visit: the whole open tree in view
 
 
 ## Start floor picker (GDD 2.4): the highest first (0 in the profile = follow the highest). Shown once a region is
-## finished; without Head Start it stays on F1 and tells which Node opens it. Rebuilt when Nodes change.
+## finished (no Node needed; decision 12 Dec 2026 (3)). Rebuilt when Nodes change.
 func _fill_start_pick() -> void:
 	var floors := RunManager.start_floors()
 	var finished := Formulas.top_start_floor(Profile.cycle_cleared) > 1
 	_start_pick.visible = floors.size() > 1 or finished
 	_start_pick.clear()
 	_start_pick.disabled = floors.size() <= 1
-	_start_pick.tooltip_text = tr("ui.nodes.start_floor_tip" if floors.size() > 1 else "ui.nodes.start_floor_locked")
+	_start_pick.tooltip_text = tr("ui.nodes.start_floor_tip")
 	var sel := 0
 	for i in floors.size():
 		var f: int = floors[floors.size() - 1 - i]
@@ -133,6 +151,79 @@ func _fill_start_pick() -> void:
 		if f == Profile.start_floor:
 			sel = i
 	_start_pick.select(sel)
+
+
+## Zooms and pans so every tile that is not hidden fits the view (zoom between FIT_ZOOM_MIN and 1); a tree too wide
+## for that is centred, and the rim arrows point to what is left outside.
+func _fit_view() -> void:
+	var box := Rect2()
+	var first := true
+	for id: String in _tiles:
+		if look(id) == "hidden":
+			continue
+		var c: Vector2 = _tiles[id]["center"]
+		var r := Rect2(c - Vector2(CELL * 0.5, TILE * 0.5 + 10), Vector2(CELL, TILE + 70))   # tile, name and price lines
+		box = r if first else box.merge(r)
+		first = false
+	if first:
+		box = Rect2(Vector2.ZERO, Vector2(CELL, CELL))
+	_zoom = clampf(minf(VIEW_RECT.size.x / box.size.x, VIEW_RECT.size.y / box.size.y), FIT_ZOOM_MIN, 1.0)
+	_world.scale = Vector2(_zoom, _zoom)
+	_world.position = VIEW_RECT.size * 0.5 - box.get_center() * _zoom
+
+
+## Open Nodes (can buy / not enough coin) whose tile is outside the view, merged into one arrow per stretch of the rim:
+## [{at (point on the rim, view space), dir (toward the Nodes), buy (one of them can be bought now), id (the nearest)}].
+func _edge_marks() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var inner := Rect2(Vector2.ZERO, VIEW_RECT.size).grow(-EDGE_PAD)
+	var mid := VIEW_RECT.size * 0.5
+	for id: String in _tiles:
+		var lk := str(_looks.get(id, "hidden"))
+		if lk != "buy" and lk != "short":
+			continue
+		var p: Vector2 = _world.position + (_tiles[id]["center"] as Vector2) * _zoom
+		if Rect2(Vector2.ZERO, VIEW_RECT.size).grow(-TILE * 0.3 * _zoom).has_point(p):
+			continue
+		var d := (p - mid).normalized()
+		# where the line from the view centre to the tile leaves the inner rect
+		var tx := (inner.size.x * 0.5) / maxf(absf(d.x), 1e-6)
+		var ty := (inner.size.y * 0.5) / maxf(absf(d.y), 1e-6)
+		var at := mid + d * minf(tx, ty)
+		var dist := p.distance_to(mid)
+		var merged := false
+		for m in out:
+			if (m["at"] as Vector2).distance_to(at) < EDGE_MERGE:
+				m["buy"] = bool(m["buy"]) or lk == "buy"
+				if dist < float(m["dist"]):
+					m["id"] = id
+					m["dist"] = dist
+				merged = true
+				break
+		if not merged:
+			out.append({"at": at, "dir": d, "buy": lk == "buy", "id": id, "dist": dist})
+	return out
+
+
+## Rim arrows (GDD 12.1): bright and pulsing toward a Node that can be bought, dim toward the rest; a click pans there.
+func _draw_edge() -> void:
+	var k := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * PULSE_HZ)
+	for m in _edge_marks():
+		var at: Vector2 = m["at"]
+		var d: Vector2 = m["dir"]
+		var side := d.orthogonal()
+		var col := BUY if bool(m["buy"]) else Color(UiTheme.TEXT_DIM, 0.8)
+		var s := 13.0 + (3.0 * k if bool(m["buy"]) else 0.0)
+		_edge.draw_circle(at, s + 5.0, Color(UiTheme.BG_DEEP, 0.85))
+		_edge.draw_colored_polygon(PackedVector2Array([at + d * s, at - d * s * 0.6 + side * s * 0.75,
+			at - d * s * 0.6 - side * s * 0.75]), col)
+
+
+## Centres the view on a Node and selects it (a click on a rim arrow).
+func _focus_node(id: String) -> void:
+	_world.position = VIEW_RECT.size * 0.5 - (_tiles[id]["center"] as Vector2) * _zoom
+	_selected = id
+	_refresh()
 
 
 ## Remembers the view (pan and zoom) for the next visit.
@@ -268,10 +359,15 @@ func _make_tile(n: Dictionary) -> void:
 	name.size = Vector2(160, 20)
 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(name)
-	var req := UiTheme.label("", 12, UiTheme.TEXT_DIM)
-	req.position = Vector2(TILE * 0.5 - 90, TILE + 24)
-	req.size = Vector2(180, 18)
+	# requirement line: narrower than a grid cell and wrapped to two lines, so neighbouring tiles' lines never overlap
+	var req := UiTheme.label("", 11, UiTheme.TEXT_DIM)
+	req.position = Vector2(TILE * 0.5 - REQ_W * 0.5, TILE + 24)
+	req.size = Vector2(REQ_W, 30)
 	req.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	req.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	req.max_lines_visible = 2
+	req.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	req.add_theme_constant_override("line_spacing", -3)
 	b.add_child(req)
 	var price := HBoxContainer.new()   # price of the next level, under the name
 	price.position = Vector2(TILE * 0.5 - 70, TILE + 25)
@@ -357,6 +453,7 @@ func _refresh() -> void:
 		var t: Dictionary = _tiles[id]
 		var n: Dictionary = GameData.node_by_id[id]
 		var lk := look(id)
+		_looks[id] = lk
 		var b: Button = t["button"]
 		b.visible = lk != "hidden"
 		var mc: bool = n["currency"] == "mc"
@@ -440,7 +537,8 @@ func _refresh() -> void:
 		var price: Control = t["price"]
 		price.visible = lk == "buy" or lk == "short"
 		if price.visible:
-			var pcol := accent if lk == "buy" else SHORT
+			# a MutateCoin price keeps its own violet (never the red of "not enough NodeCoin"); dimmed when short
+			var pcol := accent if lk == "buy" else (UiTheme.MUTATECOIN.darkened(0.25) if mc else SHORT)
 			var pi: UiIcon = t["price_icon"]
 			pi.color = pcol
 			pi.queue_redraw()
@@ -735,9 +833,15 @@ func _first_affordable() -> String:
 	return "awakening"
 
 
-## Zoom with the wheel around the cursor.
+## Zoom with the wheel around the cursor; a click on a rim arrow pans to the Node it points to.
 func _view_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
+	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+		for m in _edge_marks():   # a click on a rim arrow pans to the nearest Node it points to
+			if (m["at"] as Vector2).distance_to(mb.position) <= 20.0:
+				_focus_node(str(m["id"]))
+				accept_event()
+				return
 	if mb != null:
 		if mb.pressed and (mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 			var f := 1.1 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1
@@ -747,20 +851,25 @@ func _view_input(event: InputEvent) -> void:
 			_world.scale = Vector2(_zoom, _zoom)
 
 
-## Left-drag pans the tree; tracked globally so presses on node tiles still start a pan.
+## Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. The tree follows the cursor:
+## the step is the change of the cursor position (not the event's relative motion, which some input sources report
+## with the opposite sign).
 func _input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
 			_drag = VIEW_RECT.has_point(mb.position) and not _confirm.visible
 			_drag_moved = 0.0
+			_drag_last = mb.position
 		else:
 			_drag = false
 		return
 	var mm := event as InputEventMouseMotion
 	if mm != null and _drag:
-		_world.position += mm.relative
-		_drag_moved += mm.relative.length()
+		var step := mm.position - _drag_last
+		_drag_last = mm.position
+		_world.position += step
+		_drag_moved += step.length()
 
 
 ## Refreshes the coin pills and pulses the glow of the tiles that can be bought.
@@ -769,5 +878,6 @@ func _process(_delta: float) -> void:
 	for p in _pulse:
 		(p["box"] as StyleBoxFlat).shadow_size = roundi(5.0 + 9.0 * k)
 		(p["mark"] as Control).scale = Vector2.ONE * (1.0 + 0.14 * k)
+	_edge.queue_redraw()
 	_nc.text = "%s %s" % [NumberFormat.fmt(Profile.nodecoin), tr("ui.currency.nodecoin")]
 	_mc.text = "%d %s" % [Profile.mutatecoin, tr("ui.currency.mutatecoin")]

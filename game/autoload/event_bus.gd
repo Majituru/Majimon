@@ -68,6 +68,9 @@ signal floor_overrun(floor_num: int)
 signal majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)
 ## A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect).
 signal majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)
+## A Majimon skill struck its area (GDD 4.1): areas [[shape, size px], ...] (content.SKILL_SHAPES), points = world
+## positions of the struck enemies, the main target first (world_view flashes the area on the ground).
+signal majimon_skill_area(cid: String, evolved: bool, areas: Array, points: Array[Vector2])
 ## The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects.
 signal boss_ability(id: String)
 ## A Mouse strike shot down a boss projectile (world position).
@@ -95,3 +98,5 @@ signal profile_loaded()
 signal moncoin_paid(amount: float)
 ## One node level was bought (cost in its own currency); the balance log writes it.
 signal node_bought(id: String, level: int, cost: float)
+## The TEST-ONLY click simulator was turned on (or changed its rate) or off; the balance log writes it.
+signal test_clicker_toggled(on: bool, cps: int)

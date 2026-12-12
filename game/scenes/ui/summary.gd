@@ -56,7 +56,7 @@ func _ready() -> void:
 	v.add_child(chips)
 	var afford := _affordable_nodes()
 	if afford > 0:
-		chips.add_child(UiTheme.pill(tr("ui.summary.affordable").format({"count": afford}), UiTheme.READY, 15, true))
+		chips.add_child(UiTheme.pill((tr("ui.summary.affordable_one") if afford == 1 else tr("ui.summary.affordable").format({"count": afford})), UiTheme.READY, 15, true))
 	if Profile.rebirth_ready():   # Act 2: rights banked by this cycle's step bosses (GDD 7.1)
 		chips.add_child(UiTheme.pill(tr("ui.summary.rebirth_rights").format({"count": Profile.rebirth_rights()}), UiTheme.REBIRTHCOIN, 15))
 	if run.cards_unpicked > 0:

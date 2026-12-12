@@ -91,9 +91,65 @@ static func max_stamina(stamina_add: float, stamina_mult: float, steps: int) -> 
 	return round_stat((float(P["stamina_base"]) + stamina_add) * stamina_mult * pow(float(P["stamina_step_mult"]), steps))
 
 
+## Armor (GDD 3.5): share of hits it cuts = A / (A + armor_k x hit / Max HP), at most cap (armor points A: 0.05 = +5;
+## hit = the floor's typical hit); the harder the floor hits next to the hero's Max HP, the more gets through.
+static func armor_reduction(pts: float, max_hp: float, hit: float, cap: float) -> float:
+	if pts <= 0.0:
+		return 0.0
+	if hit <= 0.0:
+		return cap
+	return minf(cap, pts / (pts + float(_p()["armor_k"]) * hit / maxf(1.0, max_hp)))
+
+
 ## Stamina drain multiplier from Nodes, never below stamina_drain_min_mult.
 static func stamina_drain_mult(pct_mult: float) -> float:
 	return maxf(float(_p()["stamina_drain_min_mult"]), pct_mult)
+
+
+## Regions entered in this run after its first one (0 in the run's first region).
+static func run_region(F: int, S: int) -> int:
+	var per: int = _p()["boss_every"]
+	@warning_ignore("integer_division")
+	return maxi(0, (F - 1) / per - (S - 1) / per)
+
+
+## Floor-clear Stamina refund share (GDD 2.6, decision 12 Dec 2026 (5)): floor_clear_stamina in the run's first region,
+## floor_clear_decay less in each new region of the run (never below 0).
+static func floor_refund(F: int, S: int) -> float:
+	var P := _p()
+	return maxf(0.0, float(P["floor_clear_stamina"]) - float(P["floor_clear_decay"]) * run_region(F, S))
+
+
+## Run Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): Stamina drain x run_fatigue for each new region of the run.
+static func run_fatigue_mult(F: int, S: int) -> float:
+	return pow(float(_p()["run_fatigue"]), run_region(F, S))
+
+
+## Late Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): after late_fatigue_start_s of a run the drain doubles every late_fatigue_double_s.
+static func late_fatigue_mult(run_seconds: float) -> float:
+	var over := maxf(0.0, run_seconds - float(_p()["late_fatigue_start_s"]))
+	return pow(2.0, over / float(_p()["late_fatigue_double_s"]))
+
+
+## Boss Streak balance (GDD 2.4, decision 12 Dec 2026 (7)): the smaller of the NodeCoin spent on Stamina and on HP / Armor Nodes over the larger (0..1).
+static func streak_balance(stamina_nc: float, survival_nc: float) -> float:
+	var big := maxf(stamina_nc, survival_nc)
+	return 0.0 if big <= 0.0 else minf(stamina_nc, survival_nc) / big
+
+
+## Boss Streak damage per stack: streak_dmg + streak_bal_bonus x balance (a one-sided build stays at the base).
+static func streak_dmg_per(balance: float) -> float:
+	return float(_p()["streak_dmg"]) + float(_p()["streak_bal_bonus"]) * balance
+
+
+## Overrun window in seconds: overrun_s in Acts 1-2, endless_overrun_s above F200 (decision 12 Dec 2026 (7)).
+static func overrun_window(F: int) -> float:
+	return float(_p()["endless_overrun_s"]) if F > int(_p()["act2_last_floor"]) else float(_p()["overrun_s"])
+
+
+## Boss Streak stat value (GDD 2.4, decision 12 Dec 2026 (5)): (1+per)^min(stacks, streak_max) - 1; stacks multiply.
+static func streak_pct(stacks: int, per: float) -> float:
+	return pow(1.0 + per, mini(stacks, int(_p()["streak_max"]))) - 1.0
 
 
 ## Region element advantage: bonus + step x ((region - 1) / tier).
@@ -332,10 +388,11 @@ static func map_speed_mult(F: int) -> float:
 	return map_spawn_distance(F) / float(_p()["map_spawn_base_px"])
 
 
-## Crowd stream (GDD 2.3): slots of one group, ceil(slots / floor_groups), small on the first floors (group_first + F - 1).
+## Crowd stream (GDD 2.3): slots of one group, ceil(slots / groups), small on the first floors (group_first + F - 1); from region dense_from_region up to F200 the floor comes in floor_groups_dense groups.
 static func group_size(F: int, n_slots: int) -> int:
 	var P := _p()
-	var groups := int(P["floor_groups"])
+	var dense := region_number(F) >= int(P["dense_from_region"]) and F <= int(P["act2_last_floor"])
+	var groups := int(P["floor_groups_dense"]) if dense else int(P["floor_groups"])
 	@warning_ignore("integer_division")
 	var g := (n_slots + groups - 1) / groups
 	return maxi(1, mini(g, int(P["group_first"]) + F - 1))
@@ -373,7 +430,7 @@ static func resolve_after_run(resolve: int, new_boss: bool, lost: bool) -> int:
 static func top_start_floor(record_boss: int) -> int:
 	var every := int(_p()["boss_every"])
 	@warning_ignore("integer_division")
-	return maxi(1, (record_boss / every - 1) * every + 1)
+	return maxi(1, (record_boss / every) * every + 1)
 
 
 ## Enemy slots of a Cruise floor with Trail Memory (round half up, at least 1).

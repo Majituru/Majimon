@@ -111,6 +111,7 @@ static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: flo
 		"skill_mult": (float(ca["evo_skill_mult"]) + float(cb["evo_skill_mult"])) * 0.5 * float(P["fusion_skill_mult"])
 			* (Formulas.skill_mastery_mult(run.level("sk:" + str(ab[0]))) + Formulas.skill_mastery_mult(run.level("sk:" + str(ab[1])))) * 0.5 * skill_dmg,
 		"skill_targets": maxi(int(ca["evo_skill_targets"]), int(cb["evo_skill_targets"])) + int(P["fusion_extra_skill_targets"]),
+		"areas": [_area(ca, true), _area(cb, true)],
 		"skill_cd": cd * (1.0 - haste), "base_cd": cd,
 		"backline": backline.has(ab[0]) or backline.has(ab[1]), "volley": true, "atk_t": 0.0, "skill_t": 0.0,
 	}
@@ -142,9 +143,14 @@ static func _form(c: Dictionary, evo: bool, per_hit: float, rate: float, crit: f
 		"dot": float(c[pre + "dot"]), "mark": float(c[pre + "mark"]), "shred": float(c[pre + "shred"]),
 		"execute": float(c[pre + "execute"]), "cc": float(c[pre + "cc"]), "skill_mult": float(c[pre + "skill_mult"]) * skill_dmg,
 		"skill_targets": int(c[pre + "skill_targets"]), "skill_cd": float(c["skill_cd"]) * (1.0 - haste),
-		"base_cd": float(c["skill_cd"]),
+		"base_cd": float(c["skill_cd"]), "areas": [_area(c, evo)],
 		"backline": backline, "volley": false, "atk_t": 0.0, "skill_t": 0.0,
 	}
+
+
+## A class's skill area [shape, size px] (GDD 4.1, content.SKILL_SHAPES); Evolved areas are skill_shape_evo_mult larger.
+static func _area(c: Dictionary, evo: bool) -> Array:
+	return [str(c["skill_shape"]), float(c["skill_size"]) * (float(GameData.P["skill_shape_evo_mult"]) if evo else 1.0)]
 
 
 ## Card mechanics for attacks (GDD 9.5): values from StatSystem; "rate" stats grow 1 + stacks x (value - 1).
@@ -238,7 +244,8 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 		"cc_factor": (1.0 - minf(float(P["sim_cc_cap"]), cc)) * StatSystem.mult("enemy_dps_taken_pct"),
 		"max_hp": max_hp,
 		"regen": minf(regen_cap, StatSystem.raw("regen_pct") * StatSystem.mult("regen_mult_pct") + heal) * max_hp,
-		"dr": minf(float(P["armor_cap_endless" if endless else "armor_cap"]), StatSystem.raw("armor_pts")),
+		"dr": Formulas.armor_reduction(StatSystem.raw("armor_pts"), max_hp, RunManager.floor_hit(F),
+			float(P["armor_cap_endless" if endless else "armor_cap"])),
 	}
 
 
@@ -330,7 +337,10 @@ static func _alive(list: Array[Dictionary]) -> Array[Dictionary]:
 	return out
 
 
-## One attack or skill: primary takes full damage, extra targets (nearest to the primary) take sec (skills: full).
+## One attack or skill: primary takes full damage, extra targets take sec (skills: full). A basic attack's extra targets
+## are the enemies nearest to the primary; a skill's are picked inside its area (area_targets, GDD 4.1), and the share of
+## extra targets the area could not find (of those the pool holds) lands on the primary: a skill's total damage never
+## depends on where the monsters stand (sim.fight's skill flow), only where it falls.
 ## Volley in Spread mode (GDD 4.2): the primary share is split evenly into volley_bolts bolts over the nearest enemies
 ## of the pool; total damage is the same as Focus, only its spread changes. Skills are never split.
 ## Returns the attack's per-hit base (crit and power included) for skill cards. Card hooks: Blinding Radiance (crit vs
@@ -343,11 +353,21 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 	var n := int(f["skill_targets"]) if skill else int(f["targets"])
 	if not skill and bool(fx.get("eternal_fire", false)) and (has_elem(f, "fire") or has_elem(f, "air")):
 		n = pool.size()
+	var areas: Array = scaled_areas(f["areas"], cs.area_scale()) if skill else []
+	if skill and n > 1:
+		primary = _aim(areas, pool, n - 1)
 	var targets: Array[Dictionary] = [primary]
 	if n > 1:
-		targets.append_array(_nearest(pool, primary, n - 1))
+		targets.append_array(area_targets(areas, pool, primary, n - 1) if skill else _nearest(pool, primary, n - 1))
+	if skill:
+		var pts: Array[Vector2] = []
+		for e in targets:
+			pts.append(CombatSim.pos_of(e))
+		EventBus.majimon_skill_area.emit(cid, bool(f["evo"]), areas, pts)
 	var bolts := int(P["volley_bolts"]) if bool(f["volley"]) and not skill else 1
-	var shares := volley_shares(pool, bolts, not skill and bolts > 1 and not Profile.focus_on(str(f["cid"])))
+	var shares: Array[Array] = [[primary, 1.0]]   # a skill strikes its aimed primary
+	if not skill:
+		shares = volley_shares(pool, bolts, bolts > 1 and not Profile.focus_on(str(f["cid"])))
 	var ch := float(f["crit"])
 	if float(primary["mark_t"]) > 0.0:
 		ch += float(fx.get("crit_vs_marked", 0.0))
@@ -385,10 +405,141 @@ func _attack(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, skill: bool,
 		else:
 			_on_hit(f, e, cs, dps * w * boss, false)
 	if skill:
+		# the extra targets the area could not find (of those the pool holds) strike the primary one by one; once it
+		# falls each goes to the next living enemy of the pool, with its own Overkill spill (as a spread skill would)
+		var missing := maxi(0, mini(n - 1, pool.size() - 1) - (targets.size() - 1))
+		for m in missing:
+			var tgt: Dictionary = primary if float(primary["hp"]) > 0.0 else {}
+			if tgt.is_empty():
+				for o in pool:
+					if float(o["hp"]) > 0.0:
+						tgt = o
+						break
+			if tgt.is_empty():
+				carry += base
+				break
+			var boss := StatSystem.mult("boss_dmg_pct") if bool(tgt["boss"]) else 1.0
+			var d := cs.hit(tgt, base * boss, false, true, crit, str(f["key"]))
+			_spill(tgt, base * boss, d, pool, cs, crit, str(f["key"]))
+			EventBus.damage_dealt.emit(CombatSim.pos_of(tgt), d, crit)
 		_on_skill(f, targets, cs, base)
 	elif crit and cid == "naji" and float(fx.get("naji_shock", 0.0)) > 0.0:
 		_kinetic_burst(primary, cs, base * float(fx["naji_shock"]), str(f["key"]))
 	return base
+
+
+## Where a skill aims (GDD 4.1): of the AIM_CANDIDATES enemies nearest the hero, the one whose area holds the most
+## others (the nearest wins a tie).
+static func _aim(areas: Array, pool: Array[Dictionary], k: int) -> Dictionary:
+	var best: Dictionary = pool[0]
+	var most := -1
+	for i in mini(AIM_CANDIDATES, pool.size()):
+		var got := area_targets(areas, pool, pool[i], k).size()
+		if got > most:
+			most = got
+			best = pool[i]
+	return best
+
+
+## Enemies nearest the hero a skill weighs as its aim point.
+const AIM_CANDIDATES := 3
+
+
+## Skill areas grown with the map (CombatSim.area_scale); a cone keeps its angle, its reach grows (third entry).
+static func scaled_areas(areas: Array, scale: float) -> Array:
+	var out: Array = []
+	for a: Array in areas:
+		var shape := str(a[0])
+		out.append([shape, float(a[1]) if shape == "cone" else float(a[1]) * scale, scale])
+	return out
+
+
+## A skill's extra targets (GDD 4.1): up to k enemies of the pool besides the primary inside the form's areas (a Fusion
+## has two and takes from both in turn). Areas use field positions (the camera's far stretch does not change them).
+static func area_targets(areas: Array, pool: Array[Dictionary], primary: Dictionary, k: int) -> Array[Dictionary]:
+	var lists: Array = []
+	for a: Array in areas:
+		lists.append(_area_pick(str(a[0]), float(a[1]), pool, primary, k, float(a[2]) if a.size() > 2 else 1.0))
+	if lists.size() == 1:
+		return lists[0]
+	var out: Array[Dictionary] = []
+	var i := 0
+	var more := true
+	while out.size() < k and more:
+		more = false
+		for l: Array in lists:
+			if i < l.size():
+				more = true
+				if out.size() < k and not _has_same(out, l[i]):
+					out.append(l[i])
+		i += 1
+	return out
+
+
+## The k targets one area picks: a chain hops from body to body; "lowest" takes the weakest inside; the rest the
+## enemies inside nearest to the primary.
+static func _area_pick(shape: String, size: float, pool: Array[Dictionary], primary: Dictionary, k: int, scale := 1.0) -> Array[Dictionary]:
+	if shape == "chain":
+		return _chain(pool, primary, size, k)
+	var p0 := CombatSim.field_pos(primary)
+	var inside: Array[Dictionary] = []
+	for e in pool:
+		if not is_same(e, primary) and in_area(shape, size, CombatSim.field_pos(e), p0, scale):
+			inside.append(e)
+	if shape == "lowest":
+		inside.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["hp"]) < float(b["hp"]))
+		return inside.slice(0, k)
+	return _nearest(inside, primary, k)
+
+
+## True when field point p lies in a skill area aimed at the primary at p0 (content.SKILL_SHAPES): cone from the hero
+## toward p0 (size = half angle, degrees), lane band along p0's row, fissure band across the lanes at p0, ring around
+## the hero, otherwise a circle around p0. scale grows the cone's reach with the map (CombatSim.area_scale).
+static func in_area(shape: String, size: float, p: Vector2, p0: Vector2, scale := 1.0) -> bool:
+	var h := CombatSim.HERO_POS
+	match shape:
+		"cone":
+			var v0 := p0 - h
+			var v := p - h
+			if v.length() > v0.length() + float(GameData.P["skill_cone_reach_px"]) * scale:
+				return false
+			return v.length() < 1.0 or v0.length() < 1.0 or absf(rad_to_deg(v.angle_to(v0))) <= size
+		"lane":
+			return absf(p.y - p0.y) <= size and p.x >= h.x
+		"fissure":
+			return absf(p.x - p0.x) <= size
+		"hero":
+			return p.distance_to(h) <= size
+	return p.distance_to(p0) <= size
+
+
+## Chain (NajiMon): from the primary to the nearest enemy not yet struck within size px of the last one, k hops at most.
+static func _chain(pool: Array[Dictionary], primary: Dictionary, size: float, k: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var last := CombatSim.field_pos(primary)
+	while out.size() < k:
+		var best: Dictionary = {}
+		var bd := size * size
+		for e in pool:
+			if is_same(e, primary) or _has_same(out, e):
+				continue
+			var d2 := CombatSim.field_pos(e).distance_squared_to(last)
+			if d2 <= bd:
+				bd = d2
+				best = e
+		if best.is_empty():
+			break
+		out.append(best)
+		last = CombatSim.field_pos(best)
+	return out
+
+
+## True when the list holds this very enemy record (identity, not equal contents).
+static func _has_same(list: Array, e: Dictionary) -> bool:
+	for o in list:
+		if is_same(o, e):
+			return true
+	return false
 
 
 ## The k enemies of the pool nearest to the primary (extra targets), nearest first; each position is computed once.

@@ -188,7 +188,6 @@ X = {
     "act1_run_len": num(agg["act1_run_len_min_median"]["mean"]),
     "exhausted_pct": num(agg["exhausted_pct"]["mean"]),
     "stamina_min_mult_pct": pct(P["stamina_drain_min_mult"]),
-    "stamina_refill_pct": pct(P["boss_kill_stamina_pct"]),
     "node_count": str(len(C.NODES)),
     "node_level_mix": ", ".join("%d seviyeli %d" % (m, sum(1 for n in C.NODES if n["max_lv"] == m)) for m in range(1, 6)),
     "hs1": num(C.HEAD_START_FLOORS[0]), "hs2": num(C.HEAD_START_FLOORS[1]), "hs3": num(C.HEAD_START_FLOORS[2]),
@@ -265,6 +264,8 @@ POLICY_TR = {
     "priciest": ("En pahalıyı alan", "alabildiğinin en pahalısını alır"),
     "attack_first": ("Saldırıya yüklenen", "önce Attack + NajiMon dalları, artanla diğerleri"),
     "health_first": ("Cana yüklenen", "önce Health dalı, artanla diğerleri"),
+    "stamina_heavy": ("Stamina'ya yüklenen", "Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli)"),
+    "hp_heavy": ("Cana / zırha yüklenen", "can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli)"),
     "no_stamina": ("Stamina almayan", "Stamina gövdesine hiç dokunmaz"),
     "no_build": ("Build yapmayan", "MutateCoin harcamaz: element sınıfı ve Evolve açmaz"),
 }

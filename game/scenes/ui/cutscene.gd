@@ -14,6 +14,8 @@ var label_key := "ui.cutscene.prologue"
 var _i := 0
 var _cards: Array[Control] = []
 var _dots: Control
+## Width one done card takes in the progress row (a long gold bar and its gap).
+const DOT_DONE_W := 36.0
 
 
 ## Builds the title, cards, progress dots and Skip.
@@ -41,11 +43,11 @@ func _ready() -> void:
 		_cards.append(_make_card(i, Vector2(56 + i * (w + 20), 167), Vector2(w, 436)))
 	_dots = Control.new()
 	_dots.position = Vector2(56, 634)
-	_dots.size = Vector2(90, 14)
+	_dots.size = Vector2(keys.size() * DOT_DONE_W, 14)   # wide enough for every card done (all long bars)
 	_dots.draw.connect(_draw_dots)
 	add_child(_dots)
 	var hint := UiTheme.label(tr("ui.cutscene.next"), 14, UiTheme.TEXT, "body_heavy")
-	hint.position = Vector2(152, 631)
+	hint.position = Vector2(_dots.position.x + _dots.size.x + 14, 631)   # after the longest dot row, never under it
 	add_child(hint)
 	_show()
 
@@ -143,7 +145,7 @@ func _draw_dots() -> void:
 	for i in keys.size():
 		if i <= _i:
 			_dots.draw_style_box(UiTheme.box(UiTheme.GOLD, 5), Rect2(Vector2(x, 2), Vector2(28, 10)))
-			x += 36.0
+			x += DOT_DONE_W
 		else:
 			_dots.draw_circle(Vector2(x + 5, 7), 5, Color("#3A4A7A"))
 			x += 18.0

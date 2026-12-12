@@ -281,6 +281,20 @@ func node_level(id: String) -> int:
 	return int(nodes.get(id, 0))
 
 
+## Boss Streak balance of this profile (GDD 2.4, decision 12 Dec 2026 (7)): NodeCoin spent on Stamina vs HP / Armor Nodes (nodes.json streak_side).
+func streak_balance() -> float:
+	var spent := {"stamina": 0.0, "survival": 0.0}
+	for id: String in nodes:
+		var n: Dictionary = GameData.node_by_id.get(id, {})
+		var side := str(n.get("streak_side", ""))
+		if side == "":
+			continue
+		var costs: Array = n["costs"]
+		for L in mini(int(nodes[id]), costs.size()):
+			spent[side] += float(costs[L])
+	return Formulas.streak_balance(float(spent["stamina"]), float(spent["survival"]))
+
+
 ## Record Boss: highest boss floor killed in this rebirth cycle (0 = none).
 func record_boss() -> int:
 	var best := 0

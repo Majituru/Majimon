@@ -41,6 +41,13 @@ func show_once(id: String) -> bool:
 	return true
 
 
+## Shows the hint id now, even when it was seen before (the caller limits how often).
+func show_again(id: String) -> void:
+	_label.text = tr("ui.hint." + id)
+	_t = SHOW_SECONDS
+	visible = true
+
+
 ## Hides the bubble now.
 func dismiss() -> void:
 	_t = 0.0

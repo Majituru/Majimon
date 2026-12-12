@@ -36,7 +36,9 @@
   "skill": "Kinetic Shockwave",
   "evo_basic": "Hyper Pulse",
   "evo_fx": "Overcrit",
-  "evo_skill": "Astral Shockwave"
+  "evo_skill": "Astral Shockwave",
+  "skill_shape": "chain",
+  "skill_size": 80
  },
  {
   "id": "fire",
@@ -75,7 +77,9 @@
   "skill": "Magma Eruption",
   "evo_basic": "Blaze Orb",
   "evo_fx": "Intense Burn",
-  "evo_skill": "Supernova"
+  "evo_skill": "Supernova",
+  "skill_shape": "cone",
+  "skill_size": 32
  },
  {
   "id": "water",
@@ -114,7 +118,9 @@
   "skill": "Tidal Bomb",
   "evo_basic": "Hydro Spear",
   "evo_fx": "Deep Soak",
-  "evo_skill": "Abyssal Tsunami"
+  "evo_skill": "Abyssal Tsunami",
+  "skill_shape": "lane",
+  "skill_size": 36
  },
  {
   "id": "earth",
@@ -153,7 +159,9 @@
   "skill": "Tectonic Rupture",
   "evo_basic": "Blight Boulder",
   "evo_fx": "Corrosive Poison",
-  "evo_skill": "Cataclysmic Quake"
+  "evo_skill": "Cataclysmic Quake",
+  "skill_shape": "fissure",
+  "skill_size": 48
  },
  {
   "id": "air",
@@ -192,7 +200,9 @@
   "skill": "Tempest Vortex",
   "evo_basic": "Cyclone Crescent",
   "evo_fx": "Multi-Pierce",
-  "evo_skill": "Eye of the Hurricane"
+  "evo_skill": "Eye of the Hurricane",
+  "skill_shape": "circle",
+  "skill_size": 110
  },
  {
   "id": "light",
@@ -231,7 +241,9 @@
   "skill": "Solar Pillar",
   "evo_basic": "Solar Lance",
   "evo_fx": "Radiant Mark",
-  "evo_skill": "Heavenly Convergence"
+  "evo_skill": "Heavenly Convergence",
+  "skill_shape": "circle",
+  "skill_size": 48
  },
  {
   "id": "void",
@@ -270,7 +282,9 @@
   "skill": "Singularity",
   "evo_basic": "Abyssal Sphere",
   "evo_fx": "Total Shred",
-  "evo_skill": "Supermassive Collapse"
+  "evo_skill": "Supermassive Collapse",
+  "skill_shape": "circle",
+  "skill_size": 72
  },
  {
   "id": "life",
@@ -309,7 +323,9 @@
   "skill": "Overgrowth",
   "evo_basic": "Briar Volley",
   "evo_fx": "Entangle",
-  "evo_skill": "World Tree's Embrace"
+  "evo_skill": "World Tree's Embrace",
+  "skill_shape": "hero",
+  "skill_size": 180
  },
  {
   "id": "death",
@@ -348,6 +364,8 @@
   "skill": "Reaper's Harvest",
   "evo_basic": "Phantom Cleaver",
   "evo_fx": "Grim Execute",
-  "evo_skill": "Soul Apocalypse"
+  "evo_skill": "Soul Apocalypse",
+  "skill_shape": "lowest",
+  "skill_size": 110
  }
 ]

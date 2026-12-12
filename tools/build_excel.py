@@ -420,13 +420,13 @@ for F in floors:
     put(ws, r, 14, '=IF(D%d="","",K%d*p_boss_coin_mult*IF(D%d="Milestone",p_milestone_boss_coin_mult,1))' % (r, r, r), "calc", FMT_BIG)
     put(ws, r, 15, "=J%d*p_rebirth_moncoin_mult^in_R" % r, "calc", FMT_BIG)
     put(ws, r, 16, "=K%d*p_rebirth_nodecoin_mult^in_R" % r, "calc", FMT_BIG)
-    put(ws, r, 17, '=IF(D%d="","",MAX(1,(INT(%s/p_boss_every)-1)*p_boss_every+1))' % (r, A), "calc")
+    put(ws, r, 17, '=IF(D%d="","",MAX(1,INT(%s/p_boss_every)*p_boss_every+1))' % (r, A), "calc")
     put(ws, r, 18, "=p_fusion_fee_front_drops*J%d" % r, "calc", FMT_BIG)
     if F > 200 and F == 201:
         for cc in range(1, 19):
             ws.cell(row=r, column=cc).border = Border(top=Side(style="medium", color="1F4E79"), bottom=THIN, left=THIN, right=THIN)
 ws.freeze_panes = ws.cell(row=HR + 1, column=4)
-ws.cell(row=r + 2, column=1, value="En yüksek başlangıç katı = Boss'u kesilmiş en yüksek bölgenin ilk katı (Head Start gerekir; atlanan katlar coin vermez; GDD §2.4). "
+ws.cell(row=r + 2, column=1, value="En yüksek başlangıç katı = kesilmiş en yüksek Boss'un ardındaki bölgenin ilk katı (Node gerekmez; atlanan katlar coin vermez; GDD §2.4). "
         "Fusion ücreti çarpansızdır (Rebirth/Coin Gain uygulanmaz).").font = F_NOTE
 
 # ===========================================================================
@@ -563,7 +563,7 @@ wsN = sheet("Nodelar", [18, 24, 9, 6, 18, 7, 7, 6, 7, 6, 6, 7, 7, 8, 40, 16, 14,
 wsL = sheet("Node_Seviyeleri", [18, 8, 7, 12, 10, 14, 14, 14, 14, 10])
 title(wsN, "Node Ağacı (92 Node)", "effects: aynı Node'un seviyeleri TOPLANIR, farklı Node'lar ÇARPILIR. Izgara: 1 birim = 96 px önerilir.")
 title(wsL, "Node Seviye Fiyatları",
-      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale + p_node_cost_stretch × max(0, tf − 10) / 90)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Merdiven: her seviye ≥ önceki × g, g = MAX(p_node_ladder_min, p_node_ladder_ratio − p_node_ladder_drop × LOG10(L1 fiyatı)). Basamak: zincirin üst basamağının L1'i alt basamağın son iki seviyesi arasına itilir (geometrik orta).")
+      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale + p_node_cost_stretch × max(0, tf − 10) / 90)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Merdiven: her seviye ≥ önceki × g, g = MAX(p_node_ladder_min, p_node_ladder_ratio − p_node_ladder_drop × LOG10(L1 fiyatı)). Basamak: zincirin üst basamağının L1'i alt basamağın son iki seviyesi arasına çekilir (geometrik orta); son seviyeyi bir merdiven adımından az aşan da. tf 10–20 arasında +p_node_cost_lift'e yükselen sabit kaldırma eklenir.")
 hdr(wsN, 4, ["id", "Ad", "Dal", "Tier", "Üst Node", "Maks. sv", "Para", "r", "tf (L1)", "d", "l", "Izgara x", "Izgara y",
              "Act 2'ye kadar mühürlü", "Efektler (seviye başı)", "Açtıkları", "L1 fiyatı", "Toplam fiyat", "Açıklama (TR)",
              "Description (EN)"])
@@ -617,17 +617,22 @@ for n in C.NODES:
                                  "INDEX(anc_c,MATCH({t},anc_tf,1))+(INDEX(anc_c,MATCH({t},anc_tf,1)+1)-INDEX(anc_c,MATCH({t},anc_tf,1)))"
                                  "*({t}-INDEX(anc_tf,MATCH({t},anc_tf,1)))/(INDEX(anc_tf,MATCH({t},anc_tf,1)+1)-INDEX(anc_tf,MATCH({t},anc_tf,1)))))"
                     .format(t=D), "calc", "0.0000")
-                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale+p_node_cost_stretch*MAX(0,%s-10)/90)" % (E, D), "calc", FMT_BIG)
+                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale+p_node_cost_stretch*MAX(0,%s-10)/90+p_node_cost_lift*MIN(1,MAX(0,%s-10)/10))"
+                    % (E, D, D), "calc", FMT_BIG)
                 put(wsL, rL, 7, "=" + roundp(Fh), "calc", FMT_INT)
             else:
                 put(wsL, rL, 4, "", "in")
                 put(wsL, rL, 7, "=" + roundp("$G$%d*Nodelar!$H$%d^(B%d-1)" % (first_row, rN, rL)), "calc", FMT_INT)
             cp = chain_parent(n)
-            if L == 1 and cp is not None:   # basamak kurali: L1 alt basamagin son iki seviyesi arasina itilir
+            if L == 1 and cp is not None:   # basamak kurali: L1 alt basamagin son iki seviyesi arasina cekilir
                 lo = "$H$%d" % (LROW[cp["id"]] + cp["max_lv"] - 2)
                 hi = "$H$%d" % (LROW[cp["id"]] + cp["max_lv"] - 1)
-                put(wsL, rL, 8, "=IF(G%d<=%s,MAX(%s+1,%s),G%d)" % (rL, lo, lo, roundp("SQRT(%s*%s)" % (lo, hi)), rL),
-                    "calc", FMT_INT)
+                step = "MAX(p_node_ladder_min,p_node_ladder_ratio-p_node_ladder_drop*LOG10(%s))" % hi
+                if n["id"] in C.CHAIN_ABOVE:   # istisna (12 Aralik 2026 (4)): L1 alt basamagin son seviyesinin ustunde
+                    put(wsL, rL, 8, "=MAX(G%d,%s)" % (rL, roundp("%s*p_chain_above_mult" % hi)), "calc", FMT_INT)
+                else:
+                  put(wsL, rL, 8, "=IF(OR(G{r}<={lo},AND(G{r}>={hi},G{r}<{hi}*{st})),MAX({lo}+1,{m}),G{r})".format(
+                    r=rL, lo=lo, hi=hi, st=step, m=roundp("SQRT(%s*%s)" % (lo, hi))), "calc", FMT_INT)
             elif L == 1:
                 put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
             else:   # merdiven: her seviye en az onceki x g (g L1 fiyatindan), en az +1
