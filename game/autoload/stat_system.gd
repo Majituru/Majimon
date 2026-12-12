@@ -44,6 +44,9 @@ func rebuild(run: RunState) -> void:
 			put("resolve", "dmg_all_pct", rs)
 			put("resolve", "hero_hp_pct", rs)
 			put("resolve", "stamina_pct", rs)
+		if run.streak > 0:   # Boss Streak (GDD 2.4): new Region Bosses of this run; stacks multiply, capped
+			put("streak", "dmg_all_pct", Formulas.streak_pct(run.streak, Formulas.streak_dmg_per(Profile.streak_balance())))
+			put("streak", "hero_hp_pct", Formulas.streak_pct(run.streak, float(GameData.P["streak_hp"])))
 		for cid: String in run.cards:
 			for e: Array in GameData.card_by_id[cid]["effects"]:
 				put("card:" + cid, str(e[0]), float(e[1]) * int(run.cards[cid]))

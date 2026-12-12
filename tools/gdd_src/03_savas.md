@@ -77,10 +77,10 @@
 |---|---|
 | Max HP | `round(({{P:hero_base_hp}} + Σhero_hp_add) × V(L_vitality) × Π(1 + hero_hp_pct))`, `V(L) = (1 + {{P:upg_hp_linear}}·L) × {{P:upg_hp_step}}^(L/10)` |
 | Can yenileme / sn | `min(tavan, Σregen_pct × Π(1+regen_mult_pct)) × MaxHP`. Tavan {{P:regen_cap}} (Endless {{P:regen_cap_endless}}). LiajiMon/VerjiMon skill iyileşmesi (%3 / %6 Max HP) ayrıca eklenir ve tavana tabi değildir. |
-| Armor | `DR = min(tavan, Σarmor_pts)`. 1 puan = 0.01 = %1 hasar azaltma (toplamsal). Tavan {{P:armor_cap}} (Endless {{P:armor_cap_endless}}). |
-| Alınan vuruş hasarı | `max({{P:min_damage_per_hit}}, düşman_hasarı × (1 − DR) × Öfke × [menzilli ise Π(1+ranged_dmg_taken_pct)])` |
+| Armor | **Düşman hasarına göre azaltma (karar 12 Aralık 2026 (3), test raporu):** vuruşların kesilen payı `A / (A + {{P:armor_k}} × katın vuruşu / Max HP)`, en çok {{P:armor_cap}} (Endless {{P:armor_cap_endless}}); A = Σarmor_pts (0.01 = +1 puan, toplamsal), katın vuruşu = Ön Sıra taban hasarı × Rebirth düşman çarpanı (`RunManager.floor_hit`). Her vuruşun en az %25'i (Endless %20) hep geçer. Bölgeler sertleştikçe aynı Armor daha az keser, can yatırımı onu yeniden güçlendirir: ilk Armor seviyesi erken bir vuruşun ~%2'sini keser, Act 1'de tam Armor I ~%20. Pay kat boyunca her vuruşa (Boss dahil) aynıdır; HUD bu payı gösterir (`Formulas.armor_reduction`). Vuruş başına bir eğri de denendi: Boss vuruşları (canın %5–25'i) Armor'u neredeyse sıfırladı ve F200 Milestone'u 15 run'a çıktı. Guard Armor'dan sonra çarpılır. |
+| Alınan vuruş hasarı | `max({{P:min_damage_per_hit}}, düşman_hasarı × (1 − DR) × Öfke × [menzilli ise Π(1+ranged_dmg_taken_pct)] × [run'da henüz kesim yoksa {{P:first_kill_dmg_mult}}])` (ilk kesime dek yumuşak vuruş: yavaş tıklayan yeni oyuncu da ilk NodeCoin'ini alır; 12 Aralık 2026 (3), `RunManager.first_kill_soft`) |
 | Second Wind | Run başına 1 kez: can ≤ 0 olacağı an %{{X:second_wind_pct}} Max HP ile kalır |
-| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir; Stamina tamamen dolar (§2.6) |
+| Boss kesimi | Max HP'nin %{{X:boss_heal_pct}}'üne iyileşir; Stamina dolmaz (12 Aralık 2026 (3), §2.6) |
 | Stamina | Run saati: 0 olunca run biter (§2.6). Savaş gücünü etkilemez. |
 | Vitality yükseltmesi | Run içinde Hero Vitality seviyesi artınca Max HP artışı kadar mevcut can da artar |
 

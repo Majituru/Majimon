@@ -198,6 +198,20 @@ static func pos_of(e: Dictionary) -> Vector2:
 	return Vector2(HERO_POS.x + d + absf(y - HERO_POS.y) / LANE_SPREAD * LANE_ARC, y)
 
 
+## Skill area scale of this map (GDD 4.1): areas grow with the map (spawn distance / map_spawn_base_px, at least 1),
+## so an area covers the same share of the field (and of the screen: the camera pulls back with the map) in every region.
+func area_scale() -> float:
+	return maxf(1.0, spawn_dist / float(GameData.P["map_spawn_base_px"]))
+
+
+## Field position of an enemy record: pos_of without the camera's far stretch (skill areas, GDD 4.1: what the
+## simulation sees, whatever the zoom).
+static func field_pos(e: Dictionary) -> Vector2:
+	var d := float(e["dist"]) + float(e.get("back", 0.0))
+	var y := float(e["y"])
+	return Vector2(HERO_POS.x + d + absf(y - HERO_POS.y) / LANE_SPREAD * LANE_ARC, y)
+
+
 ## Mouse hit radius of an enemy in world px: half its sprite height, fixed per role (it does not depend on the art file).
 static func hit_radius(e: Dictionary) -> float:
 	return float(Visuals.SPRITE_H["boss" if bool(e["boss"]) else str(e["role"])]) * 0.5
@@ -549,7 +563,8 @@ func take_dead() -> Array[Dictionary]:
 
 
 ## Total damage enemies deal to the hero this tick (attack timers fire once per interval; stun stops them).
-## An enemy starts winding up once it first reaches its stop distance (engaged).
+## An enemy starts winding up once it first reaches its stop distance (engaged). dr = share of each hit the hero does not
+## take (RunManager.taken_reduction: armor and Guard).
 func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> float:
 	var P := GameData.P
 	var total := 0.0

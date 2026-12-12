@@ -28,7 +28,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "awakening"
+  "icon": "awakening",
+  "streak_side": ""
  },
  {
   "id": "naji_mastery_1",
@@ -47,9 +48,9 @@
   "costs": [
    65,
    210,
-   690,
-   2300,
-   7500
+   2100,
+   6900,
+   23000
   ],
   "level_tf": [
    10,
@@ -74,7 +75,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "naji_mastery"
+  "icon": "naji_mastery",
+  "streak_side": ""
  },
  {
   "id": "naji_mastery_2",
@@ -91,16 +93,16 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   5700000,
-   20000000,
-   62000000,
-   99000000
+   540000,
+   1100000,
+   2700000,
+   7300000
   ],
   "level_tf": [
-   58,
-   64,
-   70,
-   70
+   42.5,
+   46,
+   50,
+   54
   ],
   "effects": [
    [
@@ -118,7 +120,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "naji_mastery_b"
+  "icon": "naji_mastery_b",
+  "streak_side": ""
  },
  {
   "id": "novaji_evolve",
@@ -149,7 +152,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:naji"
+  "icon": "majimon_evo:naji",
+  "streak_side": ""
  },
  {
   "id": "endurance_1",
@@ -191,7 +195,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_2",
@@ -231,7 +236,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_3",
@@ -248,10 +254,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   2300,
-   6100,
-   16000,
-   42000
+   8200,
+   20000,
+   49000,
+   120000
   ],
   "level_tf": [
    13,
@@ -262,7 +268,7 @@
   "effects": [
    [
     "stamina_pct",
-    1.0
+    0.5
    ]
   ],
   "unlocks": [],
@@ -271,7 +277,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_4",
@@ -288,10 +295,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   26000,
-   58000,
-   130000,
-   290000
+   77000,
+   160000,
+   330000,
+   670000
   ],
   "level_tf": [
    24,
@@ -311,7 +318,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_5",
@@ -328,8 +336,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   190000,
-   360000
+   470000,
+   810000
   ],
   "level_tf": [
    35,
@@ -347,7 +355,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_6",
@@ -364,11 +373,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   250000,
-   460000,
-   850000,
-   1600000,
-   2900000
+   620000,
+   1100000,
+   1900000,
+   3200000,
+   7300000
   ],
   "level_tf": [
    45,
@@ -389,7 +398,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_7",
@@ -406,10 +416,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   2700000,
-   4300000,
-   9400000,
-   20000000
+   4800000,
+   12000000,
+   33000000,
+   69000000
   ],
   "level_tf": [
    55,
@@ -429,7 +439,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_8",
@@ -446,8 +457,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   29000000,
-   260000000
+   48000000,
+   890000000
   ],
   "level_tf": [
    66,
@@ -465,7 +476,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_9",
@@ -482,11 +494,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   350000000,
-   630000000,
-   1100000000,
-   2900000000,
-   4600000000
+   210000000,
+   2100000000,
+   3700000000,
+   9400000000,
+   15000000000
   ],
   "level_tf": [
    76,
@@ -507,7 +519,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_10",
@@ -524,10 +537,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   3500000000,
-   5600000000,
-   19000000000,
-   30000000000
+   11000000000,
+   18000000000,
+   61000000000,
+   98000000000
   ],
   "level_tf": [
    86,
@@ -547,7 +560,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "endurance_11",
@@ -564,11 +578,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   23000000000,
-   37000000000,
-   59000000000,
-   94000000000,
-   150000000000
+   73000000000,
+   120000000000,
+   190000000000,
+   300000000000,
+   480000000000
   ],
   "level_tf": [
    96,
@@ -589,7 +603,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina"
+  "icon": "stamina",
+  "streak_side": "stamina"
  },
  {
   "id": "steady_pace",
@@ -606,10 +621,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   15000,
-   35000,
-   82000,
-   190000
+   57000,
+   120000,
+   250000,
+   520000
   ],
   "level_tf": [
    34,
@@ -620,7 +635,7 @@
   "effects": [
    [
     "stamina_drain_pct",
-    -0.05
+    -0.1
    ]
   ],
   "unlocks": [],
@@ -629,7 +644,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "pace"
+  "icon": "pace",
+  "streak_side": "stamina"
  },
  {
   "id": "deep_breath",
@@ -646,11 +662,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   24000000,
-   38000000,
-   61000000,
-   98000000,
-   160000000
+   83000000,
+   130000000,
+   210000000,
+   340000000,
+   540000000
   ],
   "level_tf": [
    65,
@@ -671,7 +687,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "pace_b"
+  "icon": "pace_b",
+  "streak_side": "stamina"
  },
  {
   "id": "vitality_1",
@@ -713,7 +730,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart"
+  "icon": "heart",
+  "streak_side": "survival"
  },
  {
   "id": "regen_1",
@@ -730,10 +748,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   5600,
-   14000,
-   35000,
-   88000
+   21000,
+   48000,
+   130000,
+   300000
   ],
   "level_tf": [
    30,
@@ -753,7 +771,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "regen"
+  "icon": "regen",
+  "streak_side": "survival"
  },
  {
   "id": "recruit_1",
@@ -770,9 +789,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   5600,
-   35000,
-   88000
+   21000,
+   130000,
+   320000
   ],
   "level_tf": [
    30,
@@ -791,7 +810,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit"
+  "icon": "recruit",
+  "streak_side": ""
  },
  {
   "id": "unlock_water",
@@ -822,7 +842,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:water"
+  "icon": "majimon:water",
+  "streak_side": ""
  },
  {
   "id": "regen_2",
@@ -839,18 +860,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1600000,
-   2600000,
-   4200000,
-   6700000,
-   11000000
+   200000,
+   490000,
+   920000,
+   1700000,
+   3200000
   ],
   "level_tf": [
-   53,
-   53,
-   53,
-   53,
-   53
+   40,
+   42,
+   44,
+   46,
+   48
   ],
   "effects": [
    [
@@ -864,7 +885,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "regen_b"
+  "icon": "regen_b",
+  "streak_side": "survival"
  },
  {
   "id": "vitality_2",
@@ -881,18 +903,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   600000,
-   1000000,
-   1700000,
-   2900000,
-   4900000
+   130000,
+   250000,
+   490000,
+   960000,
+   1900000
   ],
   "level_tf": [
-   49,
-   49,
-   50,
-   50,
-   53
+   37,
+   39,
+   41,
+   43,
+   46
   ],
   "effects": [
    [
@@ -906,7 +928,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b"
+  "icon": "heart_b",
+  "streak_side": "survival"
  },
  {
   "id": "water_passive",
@@ -923,7 +946,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   100000000000
+   310000000000
   ],
   "level_tf": [
    103
@@ -937,7 +960,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_water"
+  "icon": "elem_water",
+  "streak_side": ""
  },
  {
   "id": "unlock_life",
@@ -968,7 +992,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:life"
+  "icon": "majimon:life",
+  "streak_side": ""
  },
  {
   "id": "recruit_2",
@@ -985,8 +1010,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   1600000,
-   2600000
+   5700000,
+   9100000
   ],
   "level_tf": [
    53,
@@ -1004,7 +1029,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit"
+  "icon": "recruit",
+  "streak_side": ""
  },
  {
   "id": "evolve_water",
@@ -1035,7 +1061,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:water"
+  "icon": "majimon_evo:water",
+  "streak_side": ""
  },
  {
   "id": "life_passive",
@@ -1052,7 +1079,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   210000000000
+   640000000000
   ],
   "level_tf": [
    106
@@ -1066,7 +1093,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_life"
+  "icon": "elem_life",
+  "streak_side": ""
  },
  {
   "id": "vitality_3",
@@ -1083,8 +1111,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   840000000,
-   1600000000
+   2800000000,
+   5400000000
   ],
   "level_tf": [
    79,
@@ -1102,7 +1130,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b"
+  "icon": "heart_b",
+  "streak_side": "survival"
  },
  {
   "id": "evolve_life",
@@ -1133,7 +1162,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:life"
+  "icon": "majimon_evo:life",
+  "streak_side": ""
  },
  {
   "id": "second_wind",
@@ -1150,7 +1180,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1600000000
+   5400000000
   ],
   "level_tf": [
    82
@@ -1167,7 +1197,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "second_wind"
+  "icon": "second_wind",
+  "streak_side": "survival"
  },
  {
   "id": "vitality_4",
@@ -1184,10 +1215,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   20000000000000,
-   32000000000000,
-   51000000000000,
-   82000000000000
+   61000000000000,
+   98000000000000,
+   160000000000000,
+   260000000000000
   ],
   "level_tf": [
    null,
@@ -1207,7 +1238,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b"
+  "icon": "heart_b",
+  "streak_side": "survival"
  },
  {
   "id": "recruit_3",
@@ -1224,11 +1256,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   770000000000000,
-   1200000000000000,
-   1900000000000000,
-   3000000000000000,
-   4800000000000000
+   2200000000000000,
+   3500000000000000,
+   5600000000000000,
+   9000000000000000,
+   14000000000000000
   ],
   "level_tf": [
    null,
@@ -1249,7 +1281,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit"
+  "icon": "recruit",
+  "streak_side": ""
  },
  {
   "id": "sharp_click_1",
@@ -1291,7 +1324,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "mouse_dmg"
+  "icon": "mouse_dmg",
+  "streak_side": ""
  },
  {
   "id": "auto_strike",
@@ -1333,7 +1367,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_strike"
+  "icon": "auto_strike",
+  "streak_side": ""
  },
  {
   "id": "swift_strike_1",
@@ -1350,8 +1385,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   3300,
-   35000
+   12000,
+   130000
   ],
   "level_tf": [
    28,
@@ -1369,7 +1404,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "speed"
+  "icon": "speed",
+  "streak_side": ""
  },
  {
   "id": "unlock_fire",
@@ -1400,7 +1436,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:fire"
+  "icon": "majimon:fire",
+  "streak_side": ""
  },
  {
   "id": "sharp_click_2",
@@ -1417,16 +1454,16 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   600000,
-   1000000,
-   1700000,
-   2900000
+   180000,
+   340000,
+   650000,
+   1200000
   ],
   "level_tf": [
-   49,
-   49,
-   50,
-   53
+   38,
+   40,
+   42,
+   45
   ],
   "effects": [
    [
@@ -1440,7 +1477,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "mouse_dmg_b"
+  "icon": "mouse_dmg_b",
+  "streak_side": ""
  },
  {
   "id": "majimon_might_1",
@@ -1457,11 +1495,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   86000,
-   170000,
-   340000,
-   690000,
-   1400000
+   320000,
+   580000,
+   1000000,
+   1800000,
+   3200000
   ],
   "level_tf": [
    40,
@@ -1482,7 +1520,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg"
+  "icon": "majimon_dmg",
+  "streak_side": ""
  },
  {
   "id": "fire_passive",
@@ -1499,7 +1538,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   62000000000
+   190000000000
   ],
   "level_tf": [
    101
@@ -1513,7 +1552,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_fire"
+  "icon": "elem_fire",
+  "streak_side": ""
  },
  {
   "id": "backline_focus",
@@ -1530,9 +1570,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000,
-   2600000,
-   4200000
+   5700000,
+   9100000,
+   15000000
   ],
   "level_tf": [
    53,
@@ -1551,7 +1591,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "backline"
+  "icon": "backline",
+  "streak_side": ""
  },
  {
   "id": "majimon_might_2",
@@ -1568,9 +1609,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000,
-   14000000,
-   42000000
+   5700000,
+   48000000,
+   150000000
   ],
   "level_tf": [
    53,
@@ -1589,7 +1630,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg_b"
+  "icon": "majimon_dmg_b",
+  "streak_side": ""
  },
  {
   "id": "evolve_fire",
@@ -1620,7 +1662,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:fire"
+  "icon": "majimon_evo:fire",
+  "streak_side": ""
  },
  {
   "id": "unlock_air",
@@ -1651,7 +1694,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:air"
+  "icon": "majimon:air",
+  "streak_side": ""
  },
  {
   "id": "swift_strike_2",
@@ -1668,9 +1712,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   110000000,
-   260000000,
-   630000000
+   370000000,
+   890000000,
+   2100000000
   ],
   "level_tf": [
    72,
@@ -1689,7 +1733,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "speed_b"
+  "icon": "speed_b",
+  "streak_side": ""
  },
  {
   "id": "skill_haste_1",
@@ -1706,11 +1751,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1600000000,
-   2600000000,
-   4200000000,
-   6700000000,
-   11000000000
+   5400000000,
+   8600000000,
+   14000000000,
+   22000000000,
+   35000000000
   ],
   "level_tf": [
    82,
@@ -1731,7 +1776,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "skill_haste"
+  "icon": "skill_haste",
+  "streak_side": ""
  },
  {
   "id": "air_passive",
@@ -1748,7 +1794,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   160000000000
+   510000000000
   ],
   "level_tf": [
    105
@@ -1762,7 +1808,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_air"
+  "icon": "elem_air",
+  "streak_side": ""
  },
  {
   "id": "majimon_might_3",
@@ -1779,9 +1826,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   2900000000,
-   16000000000,
-   33000000000
+   9400000000,
+   50000000000,
+   110000000000
   ],
   "level_tf": [
    85,
@@ -1800,7 +1847,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg"
+  "icon": "majimon_dmg",
+  "streak_side": ""
  },
  {
   "id": "evolve_air",
@@ -1831,7 +1879,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:air"
+  "icon": "majimon_evo:air",
+  "streak_side": ""
  },
  {
   "id": "skill_haste_2",
@@ -1848,9 +1897,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   8600000000000000,
-   14000000000000000,
-   22000000000000000
+   24000000000000000,
+   38000000000000000,
+   61000000000000000
   ],
   "level_tf": [
    null,
@@ -1869,7 +1918,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "skill_haste_b"
+  "icon": "skill_haste_b",
+  "streak_side": ""
  },
  {
   "id": "coin_gain_1",
@@ -1888,8 +1938,8 @@
   "costs": [
    51,
    170,
-   560,
-   3300
+   2100,
+   12000
   ],
   "level_tf": [
    9,
@@ -1909,7 +1959,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin"
+  "icon": "coin",
+  "streak_side": ""
  },
  {
   "id": "armor_1",
@@ -1926,9 +1977,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   550,
-   3300,
-   9600
+   2100,
+   12000,
+   32000
   ],
   "level_tf": [
    20,
@@ -1947,7 +1998,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "armor"
+  "icon": "armor",
+  "streak_side": "survival"
  },
  {
   "id": "wave_density_1",
@@ -1964,11 +2016,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   5600,
-   19000,
-   48000,
-   120000,
-   300000
+   21000,
+   72000,
+   160000,
+   360000,
+   820000
   ],
   "level_tf": [
    30,
@@ -1989,7 +2041,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "wave_density"
+  "icon": "wave_density",
+  "streak_side": ""
  },
  {
   "id": "blast_radius_1",
@@ -2006,9 +2059,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   550,
-   5600,
-   19000
+   2100,
+   21000,
+   72000
   ],
   "level_tf": [
    20,
@@ -2027,7 +2080,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blast_radius"
+  "icon": "blast_radius",
+  "streak_side": ""
  },
  {
   "id": "head_start",
@@ -2045,10 +2099,10 @@
   "currency": "nc",
   "costs": [
    65,
-   300,
-   1900,
-   47000,
-   1200000
+   790,
+   7400,
+   180000,
+   4400000
   ],
   "level_tf": [
    10,
@@ -2069,7 +2123,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse"
+  "icon": "ware_coin_purse",
+  "streak_side": ""
  },
  {
   "id": "auto_upgrade",
@@ -2086,7 +2141,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   5600
+   21000
   ],
   "level_tf": [
    30
@@ -2103,7 +2158,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_upgrade"
+  "icon": "auto_upgrade",
+  "streak_side": ""
  },
  {
   "id": "auto_wave_start",
@@ -2120,7 +2176,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   9200
+   35000
   ],
   "level_tf": [
    null
@@ -2137,7 +2193,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blitz"
+  "icon": "blitz",
+  "streak_side": ""
  },
  {
   "id": "coin_gain_2",
@@ -2154,11 +2211,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   390000,
-   690000,
-   1200000,
-   2100000,
-   3700000
+   1400000,
+   2200000,
+   3500000,
+   5600000,
+   9000000
   ],
   "level_tf": [
    47,
@@ -2179,7 +2236,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin_b"
+  "icon": "coin_b",
+  "streak_side": ""
  },
  {
   "id": "unlock_earth",
@@ -2210,7 +2268,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:earth"
+  "icon": "majimon:earth",
+  "streak_side": ""
  },
  {
   "id": "upgrade_cap_1",
@@ -2227,10 +2286,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   550,
-   15000,
-   1600000,
-   4600000
+   2100,
+   57000,
+   5700000,
+   15000000
   ],
   "level_tf": [
    20,
@@ -2250,7 +2309,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "upgrade_cap"
+  "icon": "upgrade_cap",
+  "streak_side": ""
  },
  {
   "id": "node_harvester_1",
@@ -2267,10 +2327,10 @@
   "max_lv": 4,
   "currency": "nc",
   "costs": [
-   750000,
-   1600000,
-   2600000,
-   4300000
+   2700000,
+   5700000,
+   9100000,
+   15000000
   ],
   "level_tf": [
    50,
@@ -2290,7 +2350,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "nodecoin"
+  "icon": "nodecoin",
+  "streak_side": ""
  },
  {
   "id": "earth_passive",
@@ -2307,7 +2368,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   130000000000
+   400000000000
   ],
   "level_tf": [
    104
@@ -2321,7 +2382,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_earth"
+  "icon": "elem_earth",
+  "streak_side": ""
  },
  {
   "id": "head_start_2",
@@ -2338,9 +2400,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   490000,
-   3400000,
-   20000000
+   1800000,
+   12000000,
+   69000000
   ],
   "level_tf": [
    48,
@@ -2359,7 +2421,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse"
+  "icon": "ware_coin_purse",
+  "streak_side": ""
  },
  {
   "id": "swift_march",
@@ -2376,7 +2439,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1600000
+   5700000
   ],
   "level_tf": [
    53
@@ -2393,7 +2456,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "continuous"
+  "icon": "continuous",
+  "streak_side": ""
  },
  {
   "id": "evolve_earth",
@@ -2424,7 +2488,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:earth"
+  "icon": "majimon_evo:earth",
+  "streak_side": ""
  },
  {
   "id": "unlock_void",
@@ -2455,7 +2520,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:void"
+  "icon": "majimon:void",
+  "streak_side": ""
  },
  {
   "id": "wave_rush",
@@ -2472,9 +2538,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   110000000,
-   200000000,
-   470000000
+   370000000,
+   670000000,
+   1600000000
   ],
   "level_tf": [
    72,
@@ -2493,7 +2559,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "wave_rush_b"
+  "icon": "wave_rush_b",
+  "streak_side": ""
  },
  {
   "id": "node_harvester_2",
@@ -2510,11 +2577,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   110000000,
-   180000000,
-   350000000,
-   560000000,
-   900000000
+   370000000,
+   590000000,
+   1200000000,
+   1900000000,
+   3000000000
   ],
   "level_tf": [
    72,
@@ -2535,7 +2602,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "nodecoin_b"
+  "icon": "nodecoin_b",
+  "streak_side": ""
  },
  {
   "id": "void_passive",
@@ -2552,7 +2620,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   260000000000
+   820000000000
   ],
   "level_tf": [
    107
@@ -2566,7 +2634,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_void"
+  "icon": "elem_void",
+  "streak_side": ""
  },
  {
   "id": "merge_mastery",
@@ -2583,11 +2652,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1600000000,
-   2600000000,
-   4200000000,
-   6700000000,
-   11000000000
+   5400000000,
+   8600000000,
+   14000000000,
+   22000000000,
+   35000000000
   ],
   "level_tf": [
    82,
@@ -2608,7 +2677,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "merge_b"
+  "icon": "merge_b",
+  "streak_side": ""
  },
  {
   "id": "coin_gain_3",
@@ -2625,9 +2695,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000000,
-   2600000000,
-   13000000000
+   5400000000,
+   8600000000,
+   42000000000
   ],
   "level_tf": [
    82,
@@ -2646,7 +2716,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin"
+  "icon": "coin",
+  "streak_side": ""
  },
  {
   "id": "evolve_void",
@@ -2677,7 +2748,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:void"
+  "icon": "majimon_evo:void",
+  "streak_side": ""
  },
  {
   "id": "head_start_3",
@@ -2694,8 +2766,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   2900000000,
-   49000000000
+   9400000000,
+   150000000000
   ],
   "level_tf": [
    85,
@@ -2713,7 +2785,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse"
+  "icon": "ware_coin_purse",
+  "streak_side": ""
  },
  {
   "id": "fusion_synergy",
@@ -2730,11 +2803,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   69000000000000,
-   110000000000000,
-   180000000000000,
-   290000000000000,
-   460000000000000
+   200000000000000,
+   320000000000000,
+   510000000000000,
+   820000000000000,
+   1300000000000000
   ],
   "level_tf": [
    null,
@@ -2755,7 +2828,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
-  "icon": "fusion"
+  "icon": "fusion",
+  "streak_side": ""
  },
  {
   "id": "upgrade_cap_2",
@@ -2772,9 +2846,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000000,
-   23000000000,
-   1100000000000
+   5400000000,
+   73000000000,
+   3400000000000
   ],
   "level_tf": [
    82,
@@ -2793,7 +2867,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "upgrade_cap_b"
+  "icon": "upgrade_cap_b",
+  "streak_side": ""
  },
  {
   "id": "crit_chance_1",
@@ -2810,8 +2885,8 @@
   "max_lv": 2,
   "currency": "nc",
   "costs": [
-   550,
-   5600
+   2100,
+   21000
   ],
   "level_tf": [
    20,
@@ -2829,7 +2904,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_chance"
+  "icon": "crit_chance",
+  "streak_side": ""
  },
  {
   "id": "crit_power_1",
@@ -2846,9 +2922,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   5600,
-   47000,
-   120000
+   21000,
+   180000,
+   410000
   ],
   "level_tf": [
    30,
@@ -2867,7 +2943,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage"
+  "icon": "crit_damage",
+  "streak_side": ""
  },
  {
   "id": "card_luck_1",
@@ -2884,11 +2961,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   86000,
-   170000,
-   340000,
-   690000,
-   1400000
+   320000,
+   580000,
+   1000000,
+   1800000,
+   3200000
   ],
   "level_tf": [
    40,
@@ -2909,7 +2986,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_luck"
+  "icon": "card_luck",
+  "streak_side": ""
  },
  {
   "id": "unlock_light",
@@ -2940,7 +3018,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:light"
+  "icon": "majimon:light",
+  "streak_side": ""
  },
  {
   "id": "lucky_drop_1",
@@ -2957,11 +3036,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   750000,
-   1200000,
-   2000000,
-   3300000,
-   5400000
+   2700000,
+   4300000,
+   6900000,
+   11000000,
+   18000000
   ],
   "level_tf": [
    50,
@@ -2982,7 +3061,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "lucky_drop"
+  "icon": "lucky_drop",
+  "streak_side": ""
  },
  {
   "id": "card_reroll",
@@ -2999,9 +3079,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000,
-   2600000,
-   4200000
+   5700000,
+   9100000,
+   15000000
   ],
   "level_tf": [
    53,
@@ -3020,7 +3100,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "reroll_b"
+  "icon": "reroll_b",
+  "streak_side": ""
  },
  {
   "id": "auto_pick_cards",
@@ -3037,7 +3118,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   250000
+   920000
   ],
   "level_tf": [
    45
@@ -3054,7 +3135,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_pick"
+  "icon": "auto_pick",
+  "streak_side": ""
  },
  {
   "id": "light_passive",
@@ -3071,7 +3153,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   79000000000
+   250000000000
   ],
   "level_tf": [
    102
@@ -3085,7 +3167,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_light"
+  "icon": "elem_light",
+  "streak_side": ""
  },
  {
   "id": "crit_chance_2",
@@ -3102,9 +3185,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   42000000,
-   110000000,
-   260000000
+   150000000,
+   370000000,
+   890000000
   ],
   "level_tf": [
    68,
@@ -3123,7 +3206,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_chance_b"
+  "icon": "crit_chance_b",
+  "streak_side": ""
  },
  {
   "id": "trail_memory",
@@ -3140,9 +3224,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   1600000,
-   2600000,
-   4200000
+   5700000,
+   9100000,
+   15000000
   ],
   "level_tf": [
    53,
@@ -3161,7 +3245,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "trail"
+  "icon": "trail",
+  "streak_side": ""
  },
  {
   "id": "evolve_light",
@@ -3192,7 +3277,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:light"
+  "icon": "majimon_evo:light",
+  "streak_side": ""
  },
  {
   "id": "unlock_death",
@@ -3223,7 +3309,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:death"
+  "icon": "majimon:death",
+  "streak_side": ""
  },
  {
   "id": "crit_power_2",
@@ -3240,11 +3327,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   200000000,
-   350000000,
-   560000000,
-   900000000,
-   1400000000
+   670000000,
+   1200000000,
+   1900000000,
+   3000000000,
+   4800000000
   ],
   "level_tf": [
    74,
@@ -3265,7 +3352,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage"
+  "icon": "crit_damage",
+  "streak_side": ""
  },
  {
   "id": "card_choice",
@@ -3282,7 +3370,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1600000000
+   5400000000
   ],
   "level_tf": [
    82
@@ -3299,7 +3387,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_choice"
+  "icon": "card_choice",
+  "streak_side": ""
  },
  {
   "id": "death_passive",
@@ -3316,7 +3405,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   340000000000
+   1000000000000
   ],
   "level_tf": [
    108
@@ -3330,7 +3419,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_death"
+  "icon": "elem_death",
+  "streak_side": ""
  },
  {
   "id": "crit_power_3",
@@ -3347,9 +3437,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   33000000000,
-   430000000000,
-   690000000000
+   110000000000,
+   1300000000000,
+   2100000000000
   ],
   "level_tf": [
    98,
@@ -3368,7 +3458,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage"
+  "icon": "crit_damage",
+  "streak_side": ""
  },
  {
   "id": "card_luck_2",
@@ -3385,11 +3476,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1600000000,
-   2600000000,
-   4200000000,
-   6700000000,
-   11000000000
+   5400000000,
+   8600000000,
+   14000000000,
+   22000000000,
+   35000000000
   ],
   "level_tf": [
    82,
@@ -3410,7 +3501,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_luck_b"
+  "icon": "card_luck_b",
+  "streak_side": ""
  },
  {
   "id": "evolve_death",
@@ -3441,7 +3533,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:death"
+  "icon": "majimon_evo:death",
+  "streak_side": ""
  },
  {
   "id": "fire_affinity",
@@ -3458,11 +3551,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   5600,
-   250000,
-   14000000,
-   1600000000,
-   160000000000
+   21000,
+   920000,
+   48000000,
+   5400000000,
+   510000000000
   ],
   "level_tf": [
    30,
@@ -3483,7 +3576,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_fire_b"
+  "icon": "elem_fire_b",
+  "streak_side": ""
  },
  {
   "id": "air_affinity",
@@ -3500,11 +3594,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   2700000,
-   62000000,
-   4200000000,
-   260000000000,
-   69000000000000
+   9400000,
+   210000000,
+   14000000000,
+   820000000000,
+   200000000000000
   ],
   "level_tf": [
    55,
@@ -3525,7 +3619,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_air_b"
+  "icon": "elem_air_b",
+  "streak_side": ""
  },
  {
   "id": "water_affinity",
@@ -3542,11 +3637,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   47000,
-   1600000,
-   62000000,
-   7400000000,
-   1100000000000
+   180000,
+   5700000,
+   210000000,
+   24000000000,
+   3400000000000
   ],
   "level_tf": [
    38,
@@ -3567,7 +3662,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_water_b"
+  "icon": "elem_water_b",
+  "streak_side": ""
  },
  {
   "id": "life_affinity",
@@ -3584,11 +3680,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   9400000,
-   260000000,
-   11000000000,
-   880000000000,
-   230000000000000
+   33000000,
+   890000000,
+   35000000000,
+   2700000000000,
+   660000000000000
   ],
   "level_tf": [
    60,
@@ -3609,7 +3705,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_life_b"
+  "icon": "elem_life_b",
+  "streak_side": ""
  },
  {
   "id": "earth_affinity",
@@ -3626,11 +3723,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   130000,
-   4400000,
-   200000000,
-   16000000000,
-   3000000000000
+   490000,
+   16000000,
+   670000000,
+   50000000000,
+   9000000000000
   ],
   "level_tf": [
    42,
@@ -3651,7 +3748,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_earth_b"
+  "icon": "elem_earth_b",
+  "streak_side": ""
  },
  {
   "id": "void_affinity",
@@ -3668,11 +3766,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   20000000,
-   840000000,
-   23000000000,
-   2300000000000,
-   600000000000000
+   69000000,
+   2800000000,
+   73000000000,
+   7100000000000,
+   1700000000000000
   ],
   "level_tf": [
    64,
@@ -3693,7 +3791,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_void_b"
+  "icon": "elem_void_b",
+  "streak_side": ""
  },
  {
   "id": "light_affinity",
@@ -3710,11 +3809,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   15000,
-   600000,
-   29000000,
-   3500000000,
-   430000000000
+   57000,
+   2200000,
+   100000000,
+   11000000000,
+   1300000000000
   ],
   "level_tf": [
    34,
@@ -3735,7 +3834,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_light_b"
+  "icon": "elem_light_b",
+  "streak_side": ""
  },
  {
   "id": "death_affinity",
@@ -3752,11 +3852,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   42000000,
-   2000000000,
-   49000000000,
-   6100000000000,
-   1600000000000000
+   150000000,
+   6500000000,
+   150000000000,
+   18000000000000,
+   4500000000000000
   ],
   "level_tf": [
    68,
@@ -3777,7 +3877,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_death_b"
+  "icon": "elem_death_b",
+  "streak_side": ""
  },
  {
   "id": "double_card",
@@ -3794,7 +3895,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   97000000000000000
+   260000000000000000
   ],
   "level_tf": [
    null
@@ -3811,7 +3912,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "double_card"
+  "icon": "double_card",
+  "streak_side": ""
  },
  {
   "id": "kinship",
@@ -3828,11 +3930,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   3300,
-   15000,
-   86000,
+   12000,
+   57000,
    320000,
-   1200000
+   1100000,
+   4400000
   ],
   "level_tf": [
    28,
@@ -3853,7 +3955,8 @@
   "needs": [],
   "per_class": true,
   "req_rebirth": 0,
-  "icon": "kinship_b"
+  "icon": "kinship_b",
+  "streak_side": ""
  },
  {
   "id": "bond_radiant",
@@ -3870,9 +3973,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   130000,
-   390000,
-   1200000
+   490000,
+   1400000,
+   4400000
   ],
   "level_tf": [
    42,
@@ -3898,7 +4001,8 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_radiant_b"
+  "icon": "bond_radiant_b",
+  "streak_side": ""
  },
  {
   "id": "glass_cannon",
@@ -3915,7 +4019,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   750000
+   2700000
   ],
   "level_tf": [
    null
@@ -3938,7 +4042,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "glass_cannon"
+  "icon": "glass_cannon",
+  "streak_side": ""
  },
  {
   "id": "iron_hide",
@@ -3955,7 +4060,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   750000
+   2700000
   ],
   "level_tf": [
    null
@@ -3978,7 +4083,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "iron_hide"
+  "icon": "iron_hide",
+  "streak_side": "survival"
  },
  {
   "id": "bond_wraith",
@@ -3995,9 +4101,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   5700000,
-   17000000,
-   42000000
+   20000000,
+   57000000,
+   150000000
   ],
   "level_tf": [
    58,
@@ -4023,7 +4129,8 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_wraith_b"
+  "icon": "bond_wraith_b",
+  "streak_side": ""
  },
  {
   "id": "spellblade",
@@ -4040,7 +4147,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   20000000
+   69000000
   ],
   "level_tf": [
    null
@@ -4063,7 +4170,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "spellblade_b"
+  "icon": "spellblade_b",
+  "streak_side": ""
  },
  {
   "id": "beastmaster",
@@ -4080,7 +4188,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   20000000
+   69000000
   ],
   "level_tf": [
    null
@@ -4103,7 +4211,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "beastmaster"
+  "icon": "beastmaster",
+  "streak_side": ""
  },
  {
   "id": "bond_mire",
@@ -4120,9 +4229,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   200000000,
-   840000000,
-   2400000000
+   670000000,
+   2800000000,
+   7800000000
   ],
   "level_tf": [
    74,
@@ -4148,7 +4257,8 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_mire"
+  "icon": "bond_mire",
+  "streak_side": ""
  },
  {
   "id": "marathoner",
@@ -4165,7 +4275,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1100000000
+   3700000000
   ],
   "level_tf": [
    null
@@ -4188,7 +4298,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "marathoner"
+  "icon": "marathoner",
+  "streak_side": ""
  },
  {
   "id": "plunderer",
@@ -4205,7 +4316,7 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1100000000
+   3700000000
   ],
   "level_tf": [
    null
@@ -4228,7 +4339,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "plunderer_b"
+  "icon": "plunderer_b",
+  "streak_side": ""
  },
  {
   "id": "bond_cycle",
@@ -4245,9 +4357,9 @@
   "max_lv": 3,
   "currency": "nc",
   "costs": [
-   7400000000,
-   16000000000,
-   33000000000
+   24000000000,
+   50000000000,
+   110000000000
   ],
   "level_tf": [
    90,
@@ -4273,7 +4385,8 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_cycle_b"
+  "icon": "bond_cycle_b",
+  "streak_side": ""
  },
  {
   "id": "echo_might",
@@ -4290,11 +4403,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   62000000,
-   350000000,
-   1600000000,
-   5100000000,
-   16000000000
+   210000000,
+   1200000000,
+   5400000000,
+   17000000000,
+   50000000000
   ],
   "level_tf": [
    70,
@@ -4315,7 +4428,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
-  "icon": "might"
+  "icon": "might",
+  "streak_side": ""
  },
  {
   "id": "echo_vigor",
@@ -4332,11 +4446,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1100000000,
-   3500000000,
+   3700000000,
    11000000000,
-   33000000000,
-   130000000000
+   35000000000,
+   110000000000,
+   400000000000
   ],
   "level_tf": [
    80,
@@ -4357,7 +4471,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 2,
-  "icon": "heart_b"
+  "icon": "heart_b",
+  "streak_side": "survival"
  },
  {
   "id": "echo_fortune",
@@ -4374,11 +4489,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   7400000000,
-   23000000000,
-   79000000000,
-   340000000000,
-   1400000000000
+   24000000000,
+   73000000000,
+   250000000000,
+   1000000000000,
+   4400000000000
   ],
   "level_tf": [
    90,
@@ -4399,7 +4514,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 3,
-  "icon": "lucky_drop_b"
+  "icon": "lucky_drop_b",
+  "streak_side": ""
  },
  {
   "id": "echo_tempo",
@@ -4416,11 +4532,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   49000000000,
-   210000000000,
-   880000000000,
-   3800000000000,
-   16000000000000
+   150000000000,
+   640000000000,
+   2700000000000,
+   11000000000000,
+   48000000000000
   ],
   "level_tf": [
    100,
@@ -4441,7 +4557,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 4,
-  "icon": "speed"
+  "icon": "speed",
+  "streak_side": ""
  },
  {
   "id": "echo_endurance",
@@ -4458,11 +4575,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   1800000000000,
-   7800000000000,
-   33000000000000,
-   140000000000000,
-   600000000000000
+   5600000000000,
+   23000000000000,
+   98000000000000,
+   410000000000000,
+   1700000000000000
   ],
   "level_tf": [
    115,
@@ -4483,7 +4600,8 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 6,
-  "icon": "stamina_b"
+  "icon": "stamina_b",
+  "streak_side": ""
  },
  {
   "id": "echo_legacy",
@@ -4500,11 +4618,11 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   69000000000000,
-   290000000000000,
-   1200000000000000,
-   5300000000000000,
-   23000000000000000
+   200000000000000,
+   840000000000000,
+   3500000000000000,
+   15000000000000000,
+   63000000000000000
   ],
   "level_tf": [
    130,
@@ -4525,6 +4643,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 8,
-  "icon": "nodecoin"
+  "icon": "nodecoin",
+  "streak_side": ""
  }
 ]

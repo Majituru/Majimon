@@ -78,7 +78,7 @@ Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçey
 
 - Savaşılan (atlanmayan ve Overrun olmayan) katlardan numarası `{{P:shop_floor_offset}}` ile bitenlerin (F5, F15, F25, …) son canavarından sonra gelir. Kart hakları 10'lu katlarda geldiği için oyuncu **her 5 katta bir** seçim yapar.
 - {{P:shop_choices}} mal sunar; **yalnızca biri** alınır. Teklif, alınana ya da bir sonraki Tüccar gelene kadar bekler (HUD'daki Merchant düğmesi; ekran oyunu durdurur). Oyuncu parası yetene kadar biriktirebilir.
-- Fiyat = `ware_price` = mal çarpanı × {{P:shop_price_floors}} × teklifin geldiği katın toplam MonCoin geliri (oyuncunun o anki çarpanlarıyla) × {{P:shop_price_growth}}^(o maldan bu run'da alınan). Fiyat teklif anında sabitlenir: ilerledikçe gelir büyür, mal ucuzlar; erken almak pahalıdır.
+- Fiyat = `ware_price` = mal çarpanı × {{P:shop_price_floors}} × teklifin geldiği katın toplam MonCoin geliri (oyuncunun o anki çarpanlarıyla) × {{P:shop_price_growth}}^(o maldan bu run'da alınan). Fiyat teklif anında sabitlenir: ilerledikçe gelir büyür, mal ucuzlar; erken almak pahalıdır. Run'ın **ilk tüccarı** ×{{P:shop_first_mult}} fiyatla satar (12 Aralık 2026 (3), test raporunun önerisi 6: F5'te mallar 153–192 MonCoin, oyuncunun elinde 26).
 - Mallar run boyu sürer; aynı mal üst üste alınırsa bonusları **toplanır** (tek kaynak `shop`).
 - Otomasyon Tüccar'dan alım yapmaz.
 

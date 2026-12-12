@@ -27,7 +27,7 @@ ui.ach.filter_all,All
 ui.ach.filter_done,Unlocked
 ui.ach.filter_todo,Locked
 ui.menu.saved_note,Your progress is saved automatically.
-ui.menu.tip,Menu ({key})
+ui.menu.tip,Menu · hotkey {key}
 ui.menu.best_floor,Best Floor
 ui.menu.record_boss,Record Boss
 ui.menu.rebirth,Rebirth
@@ -48,6 +48,7 @@ ui.menu.deleted,Profile deleted
 ui.telemetry.path,Balance log: {path}
 ui.telemetry.mirror,Copy: {path}
 ui.telemetry.off,Balance log is off in this session
+ui.test_clicker.label,TEST CLICKER: {cps} CPS
 ui.currency.moncoin,MonCoin
 ui.currency.nodecoin,NodeCoin
 ui.currency.mutatecoin,MutateCoin
@@ -59,9 +60,10 @@ ui.hud.hp,HP {hp}/{max_hp}
 ui.hud.regen,+{value}/s
 ui.hud.stamina,Stamina {stamina}/{max_stamina}
 ui.hud.stamina_drain,-{value}/s
-ui.hud.stamina_free,No Stamina cost
 ui.hud.stamina_low,Stamina is running out!
-ui.hud.stamina_refill,Stamina restored!
+ui.hud.fatigue_soon,Tired in {s}s
+ui.hud.fatigue,Tired ×{mult}
+ui.hud.fatigue_tip,"Late Fatigue: after {min} minutes in a run, Stamina drains twice as fast every {double} seconds. Every run ends by about 15 minutes."
 ui.hud.armor,Armor {value}%
 ui.hud.wave_rage,FLOOR RAGE
 ui.hud.boss_rage,BOSS RAGE
@@ -98,7 +100,7 @@ ui.tab.upgrade,Upgrade
 ui.tab.majimon,MajiMon
 ui.tab.fusion,Fusion
 ui.tab.locked,???
-ui.tab.tip,{name} ({key})
+ui.tab.tip,{name} · hotkey {key}
 ui.tab.locked_tip,Unlocks later
 ui.buy.x1,x1
 ui.buy.x10,x10
@@ -211,6 +213,7 @@ ui.summary.tip_exhausted,"Endurance Nodes give you more Stamina, so every run la
 ui.summary.tip_death,Vitality and Attack Nodes keep the Hero standing deeper into the Realm.
 ui.summary.cards_unpicked,Cards left unpicked: {count}
 ui.summary.affordable,You can afford {count} new Nodes.
+ui.summary.affordable_one,You can afford 1 new Node.
 ui.summary.upgrade,Upgrade
 ui.summary.revive,Revive
 ui.nodes.title,Node Tree
@@ -239,7 +242,7 @@ ui.nodes.max,MAX
 ui.nodes.legend_locked,Locked
 ui.nodes.branch.root,Root
 ui.nodes.branch.naji,NajiMon trunk
-ui.nodes.branch.health,Health branch
+ui.nodes.branch.health,Health & Army branch
 ui.nodes.branch.attack,Attack branch
 ui.nodes.branch.utility,Utility branch
 ui.nodes.branch.chance,Chance branch
@@ -257,10 +260,13 @@ ui.climb.blitz_reward,Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin
 ui.climb.prep,"Spend your MonCoin, then start the floor."
 ui.hud.start_wave,Start Floor
 ui.nodes.start_floor,Start: Floor {floor}
-ui.nodes.start_floor_tip,The floor your next run starts on: the first floor of a region whose Boss you have beaten. Skipped floors pay no coins (their cards still come); Head Start gives the MonCoin to rebuild your army.
-ui.nodes.start_floor_locked,Buy Head Start to start on the first floor of a region you have finished.
+ui.nodes.start_floor_tip,The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.
 ui.climb.resolve,Resolve x{count}
 ui.climb.resolve_tip,"Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it."
+ui.climb.streak,Boss Streak x{count}
+ui.climb.streak_tip_dmg,Boss Streak x{count} (up to {max}): damage x{dmg} for the rest of this run. Each new Region Boss you beat in this run adds one. It does not add Max HP: the next region tests your HP and Armor.
+ui.climb.streak_bal,Balanced builds get a bigger streak: invest in both Stamina and HP/Armor Nodes.
+ui.climb.streak_tip,Boss Streak x{count} (up to {max}): damage x{dmg} and Max HP x{hp} for the rest of this run. Each new Region Boss you beat in this run adds one.
 ui.rebirth.title,Rebirth
 ui.rebirth.gain,Gain {rc} Rebirth Coin
 ui.rebirth.multipliers,MonCoin x{mc} · NodeCoin x{nc}
@@ -347,6 +353,8 @@ ui.key.settings,Menu
 ui.hint.click,Click monsters to attack!
 ui.hint.stamina,Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.
 ui.hint.stamina_region,A new region drains Stamina faster. Endurance Nodes take you deeper.
+ui.hint.no_buy,"Nothing to buy for a while: your build has hit a wall here. Retreat ends the run safely and keeps your NodeCoin. Spend it in the Node Tree, then come back stronger."
+ui.hint.late_fatigue,A long run tires you out: from now on Stamina drains faster and faster. Make these floors count!
 ui.hint.awakening,Spend NodeCoin to awaken your first MajiMon.
 ui.guide.ok,Got it
 ui.guide.skip,Skip
@@ -386,6 +394,7 @@ ui.shop.owned,Owned x{count}
 ui.shop.leave,Later
 ui.shop.bought,Bought: {ware}
 ui.hint.resolve,Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.
+ui.hint.streak,Boss Streak! Each new Region Boss you beat makes this run stronger. Push on while your Stamina lasts: every new region of a run drains it faster and gives less back.
 ui.common.confirm,Confirm
 ui.common.cancel,Cancel
 ui.common.back,Back
@@ -443,7 +452,7 @@ node.endurance_1.desc,Max Stamina +10 per level.
 node.endurance_2.name,Endurance II
 node.endurance_2.desc,Max Stamina +45 per level.
 node.endurance_3.name,Endurance III
-node.endurance_3.desc,Max Stamina +100% per level.
+node.endurance_3.desc,Max Stamina +50% per level.
 node.endurance_4.name,Endurance IV
 node.endurance_4.desc,Max Stamina +50% per level.
 node.endurance_5.name,Endurance V
@@ -461,7 +470,7 @@ node.endurance_10.desc,Max Stamina +50% per level.
 node.endurance_11.name,Endurance XI
 node.endurance_11.desc,Max Stamina +40% per level.
 node.steady_pace.name,Steady Pace
-node.steady_pace.desc,Stamina drain -5% per level.
+node.steady_pace.desc,Stamina drain -10% per level.
 node.deep_breath.name,Deep Breath
 node.deep_breath.desc,Stamina drain -5% per level.
 node.vitality_1.name,Vitality I
@@ -533,13 +542,13 @@ node.skill_haste_2.desc,Skill cooldown -10% per level (total cap -55%).
 node.coin_gain_1.name,Coin Gain I
 node.coin_gain_1.desc,MonCoin gain +25% per level.
 node.armor_1.name,Armor I
-node.armor_1.desc,Hero Armor +5 points (5% damage reduction) per level (cap 80%).
+node.armor_1.desc,"Hero Armor +5 points per level. Armor cuts every hit; the harder a floor hits next to your Max HP, the less it cuts (at most 75%)."
 node.wave_density_1.name,Crowd Density I
 node.wave_density_1.desc,Each floor brings 10 more enemy slots per level; the floor pays that much more MonCoin and NodeCoin.
 node.blast_radius_1.name,Blast Radius I
 node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +25% per level.
 node.head_start.name,Head Start I
-node.head_start.desc,"Lets you start on the first floor of any region you have finished (pick it next to Revive in the Node Tree). The run starts with 5 floors' MonCoin income of its start floor per level; skipped floors pay nothing. After Revive, build your army, then press Start Floor."
+node.head_start.desc,"Each run starts with 5 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing: this money rebuilds your army. After Revive, build it, then press Start Floor."
 node.auto_upgrade.name,Auto-Upgrade
 node.auto_upgrade.desc,Buys Realm Upgrades cheapest-first while MonCoin allows (switch on the Auto strip).
 node.auto_wave_start.name,Auto Floor Start
@@ -709,7 +718,7 @@ card.sharpened_focus.desc,Mouse Attack damage +20%
 card.iron_will.name,Iron Will
 card.iron_will.desc,Hero Max HP +20%
 card.stone_skin.name,Stone Skin
-card.stone_skin.desc,Hero Armor +4 points (capped)
+card.stone_skin.desc,Hero Armor +4 points
 card.quick_hands.name,Quick Hands
 card.quick_hands.desc,Mouse & Majimon Attack Speed +12%
 card.keen_eye.name,Keen Eye

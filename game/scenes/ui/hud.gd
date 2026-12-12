@@ -14,6 +14,7 @@ var _region: Label
 var _floor: Label
 var _zone: PanelContainer
 var _resolve: PanelContainer        # Resolve stacks of this run (hidden at 0; the tooltip explains it)
+var _streak: PanelContainer       # Boss Streak stacks of this run (new Region Bosses killed; hidden at 0)
 var _shop_btn: Button               # Merchant: shown while an offer waits (GDD 5.4.1)
 var _skill_btn: Dictionary = {}     # hero skill id -> Button (GDD 3.10)
 var _skill_shade: Dictionary = {}   # hero skill id -> Panel that covers the button while it cools down
@@ -40,6 +41,11 @@ var _hp_fill: Panel
 var _hp_back: Panel
 var _st_text: Label
 var _st_drain: Label
+var _fatigue: PanelContainer      # Late Fatigue badge: countdown in the last minute before it starts, then the drain multiplier
+var _buy_run: RunState = null     # no-purchase hint: the run it watches, MonCoin seen, run time of the last purchase, shown
+var _buy_mc := 0.0
+var _buy_t := 0.0
+var _buy_hinted := false
 var _st_fill: Panel
 var _st_back: Panel
 var _st_warned := false              # the low-Stamina notice fired for this stretch
@@ -134,6 +140,11 @@ func _build_floor_card() -> void:
 	_resolve.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Resolve does
 	_resolve.visible = false
 	row.add_child(_resolve)
+	_streak = UiTheme.pill("", UiTheme.READY, 13)
+	_streak.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_streak.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Boss Streak does
+	_streak.visible = false
+	row.add_child(_streak)
 
 
 ## Merchant button under Select Card: visible while an offer waits; opens the Merchant layer.
@@ -460,6 +471,11 @@ func _build_hp_card() -> void:
 	_st_drain = UiTheme.label("", 14, UiTheme.GOLD, "body_heavy")
 	_st_drain.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sh.add_child(_st_drain)
+	_fatigue = UiTheme.pill("", UiTheme.BLITZ, 13)
+	_fatigue.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_fatigue.mouse_filter = Control.MOUSE_FILTER_STOP   # hover explains Late Fatigue
+	_fatigue.visible = false
+	sh.add_child(_fatigue)
 	_st_back = Panel.new()
 	_st_back.custom_minimum_size = Vector2(0, 12)
 	_st_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -558,15 +574,17 @@ func _process(delta: float) -> void:
 	_ftue(run, st)
 
 
-## Stamina row: whole numbers, the drain rate while it drains ("No Stamina cost" in the Revive stop, Overrun and Boss fights), the bar,
-## and one warning when it drops under 25%.
+## Stamina row: whole numbers, the drain rate while it drains (nothing while it does not: the Revive stop and Overrun
+## floors; decision 12 Dec 2026 (3)), the bar, and one warning when it drops under 25%.
 func _update_stamina(run: RunState) -> void:
 	_st_text.text = tr("ui.hud.stamina").format({"stamina": NumberFormat.fmt(ceilf(run.stamina)),
 		"max_stamina": NumberFormat.fmt(run.max_stamina)})
 	var draining := RunManager.stamina_draining()
 	_st_drain.text = tr("ui.hud.stamina_drain").format({"value": NumberFormat.fmt(RunManager.stamina_drain_per_s())}) \
-		if draining else tr("ui.hud.stamina_free")
-	_st_drain.add_theme_color_override("font_color", UiTheme.GOLD if draining else UiTheme.READY)
+		if draining else ""
+	_st_drain.add_theme_color_override("font_color", UiTheme.GOLD)
+	_update_fatigue(run)
+	_watch_purchases(run)
 	var f := clampf(run.stamina / maxf(1.0, run.max_stamina), 0.0, 1.0)
 	_st_fill.size = Vector2(_st_back.size.x * f, _st_back.size.y)
 	_st_fill.visible = f > 0.01
@@ -576,6 +594,45 @@ func _update_stamina(run: RunState) -> void:
 	elif not _st_warned and RunManager.state != RunManager.State.END and run.time > 12.0:
 		_st_warned = true
 		_notify(tr("ui.hud.stamina_low"), true)
+
+
+## No-purchase hint (decision 12 Dec 2026 (7)): once per run, after no_buy_hint_s of fighting without a purchase while
+## nothing is affordable, the hint suggests Retreat and the Node Tree. A purchase is any drop of MonCoin.
+func _watch_purchases(run: RunState) -> void:
+	if run != _buy_run:
+		_buy_run = run
+		_buy_mc = run.moncoin
+		_buy_t = run.time
+		_buy_hinted = false
+	if run.moncoin < _buy_mc - 0.5:
+		_buy_t = run.time
+	_buy_mc = run.moncoin
+	var fighting := RunManager.state in [RunManager.State.FIGHT, RunManager.State.BOSS, RunManager.State.FLOOR_TRANSITION]
+	if _buy_hinted or not fighting:
+		return
+	if run.time - _buy_t >= float(GameData.P["no_buy_hint_s"]) and Spending.spendable(run) < Spending.cheapest_price(run):
+		_buy_hinted = true
+		_tip.show_again("no_buy")
+
+
+## Late Fatigue badge (GDD 2.6, decision 12 Dec 2026 (6)): an orange countdown in the last minute before it starts, then a red drain multiplier, so the end of a long run never feels arbitrary.
+func _update_fatigue(run: RunState) -> void:
+	var start := float(GameData.P["late_fatigue_start_s"])
+	var left := start - run.time
+	_fatigue.visible = RunManager.state != RunManager.State.END and left <= 60.0
+	if not _fatigue.visible:
+		return
+	var l := _fatigue.get_node("Text") as Label
+	var col := UiTheme.BLITZ if left > 0.0 else UiTheme.HP
+	if left > 0.0:
+		l.text = tr("ui.hud.fatigue_soon").format({"s": str(ceili(left))})
+	else:
+		l.text = tr("ui.hud.fatigue").format({"mult": NumberFormat.fmt(Formulas.late_fatigue_mult(run.time))})
+	l.add_theme_color_override("font_color", col)
+	(_fatigue.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color(col, 0.16)
+	(_fatigue.get_theme_stylebox("panel") as StyleBoxFlat).border_color = Color(col, 0.55)
+	_fatigue.tooltip_text = tr("ui.hud.fatigue_tip").format({"min": NumberFormat.fmt(start / 60.0),
+		"double": NumberFormat.fmt(float(GameData.P["late_fatigue_double_s"]))})
 
 
 ## Screen rectangle of the HUD control a guide points at (empty while it is hidden).
@@ -612,6 +669,9 @@ func _ftue(run: RunState, st: int) -> void:
 			and RunManager.zone == RunManager.Zone.NEW_GROUND:
 		_tip.show_once("stamina_region")
 		return
+	if not Profile.hints_seen.has("late_fatigue") and run.time > float(GameData.P["late_fatigue_start_s"]):
+		_tip.show_once("late_fatigue")
+		return
 	if st == RunManager.State.PREP and RunManager.blitz_to > 0 and RunManager.intro_left <= 0.0:
 		_tip.show_once("blitz")
 		return
@@ -621,10 +681,13 @@ func _ftue(run: RunState, st: int) -> void:
 	if run.resolve > 0 and not Profile.hints_seen.has("resolve") and run.time > 4.0:
 		_tip.show_once("resolve")
 		return
+	if run.streak > 0 and not Profile.hints_seen.has("streak"):
+		_tip.show_once("streak")
+		return
 
 
 ## Zone badge: CRUISE / New Ground once a Record Boss exists, OVERRUN on a floor the army melts at once; beside
-## it the Resolve badge while the run has stacks.
+## it the Resolve and Boss Streak badges while the run has stacks.
 func _update_zone() -> void:
 	var run := RunManager.run
 	_resolve.visible = run.resolve > 0
@@ -632,6 +695,16 @@ func _update_zone() -> void:
 		(_resolve.get_node("Text") as Label).text = tr("ui.climb.resolve").format({"count": run.resolve})
 		_resolve.tooltip_text = tr("ui.climb.resolve_tip").format({"count": run.resolve,
 			"pct": NumberFormat.fmt(100.0 * float(GameData.P["resolve_per_stack"]) * run.resolve)})
+	_streak.visible = run.streak > 0
+	if run.streak > 0:
+		var n := mini(run.streak, int(GameData.P["streak_max"]))
+		(_streak.get_node("Text") as Label).text = tr("ui.climb.streak").format({"count": n})
+		var tip_key := "ui.climb.streak_tip" if float(GameData.P["streak_hp"]) > 0.0 else "ui.climb.streak_tip_dmg"
+		_streak.tooltip_text = tr(tip_key).format({"count": n, "max": int(GameData.P["streak_max"]),
+			"dmg": NumberFormat.fmt(1.0 + Formulas.streak_pct(run.streak, Formulas.streak_dmg_per(Profile.streak_balance()))),
+			"hp": NumberFormat.fmt(1.0 + Formulas.streak_pct(run.streak, float(GameData.P["streak_hp"])))})
+		if float(GameData.P["streak_bal_bonus"]) > 0.0:   # the balance rule is told only while it is on
+			_streak.tooltip_text += " " + tr("ui.climb.streak_bal")
 	var over := RunManager.state == RunManager.State.OVERRUN
 	var show := run.record_boss > 0 or over
 	_zone.visible = show

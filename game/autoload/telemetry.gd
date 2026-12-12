@@ -33,7 +33,9 @@ var _earned := 0.0           # MonCoin paid into the run, its starting balance i
 var _tick_next := 0.0        # run time of the next coins_tick
 var _tick_earned := 0.0      # _earned at the last coins_tick
 var _tick_time := 0.0        # run time of the last coins_tick
-var _boss_t := -1.0          # run time the current boss fight began (-1 = no fight)
+var _boss_t := -1.0          # play time the current boss fight began (-1 = no fight)
+var _prep_s := 0.0           # run seconds spent in the Revive stop (Start Floor screen) this run; not play time
+var _prep_from := -1.0       # run time the current Revive stop began (-1 = not in it)
 var _boss_floor := 0
 var _open: Dictionary = {}       # node id -> true while the node is available
 var _scan_due := false           # a node scan waits for the end of the frame
@@ -93,7 +95,8 @@ func _listen(on: bool) -> void:
 	var links := [[EventBus.run_state_changed, _on_state], [EventBus.run_ended, _on_run_ended],
 		[EventBus.boss_killed, _on_boss_killed], [EventBus.moncoin_paid, _on_paid], [EventBus.node_bought, _on_node_bought],
 		[EventBus.nodes_changed, _on_nodes_changed], [EventBus.profile_loaded, _baseline],
-		[EventBus.rebirth_done, _on_rebirth]]
+		[EventBus.rebirth_done, _on_rebirth], [EventBus.test_clicker_toggled, _on_test_clicker],
+		[EventBus.boss_passed, _on_boss_passed]]
 	for pair: Array in links:
 		var sig: Signal = pair[0]
 		var f: Callable = pair[1]
@@ -142,6 +145,12 @@ func _on_paid(mc: float) -> void:
 	_earned += mc
 
 
+## The TEST-ONLY click simulator went on (or changed its rate) or off: details = clicks per second.
+func _on_test_clicker(on: bool, cps: int) -> void:
+	var r := _run if _run != null and RunManager.run == _run else null
+	_log("test_clicker_on" if on else "test_clicker_off", r, {"details": str(cps)})
+
+
 ## F9 shows the log path for a few seconds.
 func _input(event: InputEvent) -> void:
 	var k := event as InputEventKey
@@ -159,14 +168,15 @@ func _process(delta: float) -> void:
 	if not enabled or _run == null or RunManager.run != _run or not _playing(RunManager.state):
 		return
 	_check_floor()
-	if _run.time >= _tick_next:
-		var span := _run.time - _tick_time
+	var now := play_time(_run)
+	if now >= _tick_next:
+		var span := now - _tick_time
 		var cps := (_earned - _tick_earned) / span if span > 0.0 else 0.0
 		_log("coins_tick", _run, {"coins_per_sec": cps,
 			"details": "nc=%s;kills=%d" % [_num(Profile.nodecoin), _run.kills]})
 		_tick_earned = _earned
-		_tick_time = _run.time
-		while _tick_next <= _run.time:
+		_tick_time = now
+		while _tick_next <= now:
 			_tick_next += TICK_S
 
 
@@ -175,16 +185,38 @@ func _playing(s: int) -> bool:
 	return s != RunManager.State.IDLE and s != RunManager.State.END
 
 
-## A run state change: a new run, the floor it is on, the start of a boss fight.
+## Run seconds of play: the run's clock less the time spent in the Revive stop (the Start Floor screen waits for the
+## player; nothing is played there).
+func play_time(r: RunState) -> float:
+	var waiting := r.time - _prep_from if _prep_from >= 0.0 else 0.0
+	return maxf(0.0, r.time - _prep_s - waiting)
+
+
+## Closes a Revive stop in progress: its seconds join the run's waiting time and a prep_ended row tells how long it was.
+func _end_prep(r: RunState) -> void:
+	if _prep_from < 0.0:
+		return
+	var waited := maxf(0.0, r.time - _prep_from)
+	_prep_s += waited
+	_prep_from = -1.0
+	_log("prep_ended", r, {"details": "prep_s=%s" % _num(waited)})
+
+
+## A run state change: a new run, the floor it is on, the Revive stop, the start of a boss fight.
 func _on_state(s: int) -> void:
 	var r: RunState = RunManager.run
 	if r == null or not _playing(s):
 		return
 	if r != _run:
 		_begin_run(r)
+	if s == RunManager.State.PREP:
+		if _prep_from < 0.0:
+			_prep_from = r.time
+	else:
+		_end_prep(r)
 	_check_floor()
 	if s == RunManager.State.BOSS and (_boss_t < 0.0 or _boss_floor != r.floor_num):
-		_boss_t = r.time
+		_boss_t = play_time(r)
 		_boss_floor = r.floor_num
 		_log("boss_fight_started", r, {"details": _monster(r.floor_num, "boss")})
 
@@ -197,6 +229,8 @@ func _begin_run(r: RunState) -> void:
 	_region = 0
 	_top_floor = 0
 	_earned = r.moncoin
+	_prep_s = 0.0   # a saved run that continues keeps its clock (its earlier waiting is not known)
+	_prep_from = -1.0
 	_tick_earned = _earned
 	_tick_time = r.time
 	_tick_next = r.time + TICK_S
@@ -225,12 +259,19 @@ func _check_floor() -> void:
 func _on_boss_killed(F: int, _first: bool) -> void:
 	if _run == null:
 		return
-	var dur := _run.time - _boss_t if _boss_t >= 0.0 else 0.0
+	var dur := play_time(_run) - _boss_t if _boss_t >= 0.0 else 0.0
 	var details := "%s;%s" % [_monster(F, "boss"), _num(dur)]
 	_log("boss_killed", _run, {"details": details})
 	if Formulas.is_milestone_floor(F):
 		_log("milestone_boss_killed", _run, {"details": details})
 	_boss_t = -1.0
+
+
+## A boss already killed this cycle stepped aside in a Cruise floor (Boss Pass, GDD 2.4): no fight, its own row.
+func _on_boss_passed(F: int) -> void:
+	if _run == null or RunManager.run != _run:
+		return
+	_log("boss_passed", _run, {"details": _monster(F, "boss")})
 
 
 ## The run ended: a lost boss fight, the Endless unlock and the F999 finish, the run_ended row and the run summary.
@@ -240,15 +281,17 @@ func _on_run_ended(reason: StringName, _floor_num: int) -> void:
 		return
 	if r != _run:
 		_begin_run(r)
+	_end_prep(r)   # a Retreat from the Revive stop
 	_check_floor()
 	var why := _end_reason(reason)
 	if _boss_t >= 0.0 and reason in [&"death", &"exhausted", &"retreat"]:
-		_log("boss_failed", r, {"details": "%s;%s;%s" % [_monster(r.floor_num, "boss"), _num(r.time - _boss_t), why]})
+		_log("boss_failed", r, {"details": "%s;%s;%s" % [_monster(r.floor_num, "boss"), _num(play_time(r) - _boss_t), why]})
 	if reason == &"crown":
 		_log("endless_unlocked", r, {})
 	if reason == &"f999":
 		_log("game_finished", r, {})
-	var cps := _earned / r.time if r.time > 0.0 else 0.0
+	var played := play_time(r)
+	var cps := _earned / played if played > 0.0 else 0.0
 	_log("run_ended", r, {"coins_per_sec": cps, "details": why})
 	_write_summary(r, why)
 	_boss_t = -1.0
@@ -356,7 +399,7 @@ func _log(event: String, r: RunState, extra: Dictionary) -> void:
 		"run_id": _run_id if _run_id > 0 else ""}
 	if r != null:
 		var F := r.floor_num
-		row["run_time_s"] = _num(r.time)
+		row["run_time_s"] = _num(play_time(r))
 		row["act"] = 1 if F <= 100 else (2 if F <= 200 else 3)
 		row["region"] = Formulas.region_number(F)
 		row["floor"] = F
@@ -382,7 +425,7 @@ func _write_summary(r: RunState, why: String) -> void:
 		push_warning("telemetry: cannot write %s" % (dir + file_name))
 	var files := [f, _open_mirror(file_name)]
 	_write(files, SUMMARY_COLUMNS)
-	_write(files, [str(_run_id), _num(r.time), str(_top_floor), str(Formulas.region_number(maxi(1, _top_floor))),
+	_write(files, [str(_run_id), _num(play_time(r)), str(_top_floor), str(Formulas.region_number(maxi(1, _top_floor))),
 		_num(_earned), _num(maxf(0.0, _earned - r.moncoin)), str(_bought_for_run), why])
 	for x: FileAccess in files:
 		if x != null:

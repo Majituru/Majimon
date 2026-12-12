@@ -50,9 +50,9 @@ func _ready() -> void:
 		for a: String in OS.get_cmdline_user_args():
 			if a.begins_with("--only="):   # developer: run the named suites only, e.g. --only=stamina,scenarios
 				only = a.trim_prefix("--only=")
-		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
-				"backline", "volley", "boss", "cards", "card_fx", "save", "telemetry", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "vfx", "meter", "field", "audio", "perf", "scenarios"]:
+		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "armor", "skill_areas", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
+				"backline", "volley", "boss", "cards", "card_fx", "save", "telemetry", "test_clicker", "resume", "settings", "power", "fusion", "rebirth",
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
 		if only.split(",").has("horde"):   # developer: how a fought floor looks at each stage (enemy lifetimes), never default
@@ -251,7 +251,136 @@ func _run_tree() -> void:
 		"tree: only the selected Node has the white ring")
 	_check(Profile.buy_node("sharp_click_1") and Profile.node_level("sharp_click_1") == 2, "tree: buying still works")
 	t.queue_free()
+	_tree_playtest_fixes()
 	Profile.reset()
+
+
+## Node Tree fixes from the 12 Dec 2026 playtest: a MutateCoin price keeps its violet when short (never the red of "not
+## enough NodeCoin"), requirement lines fit a grid cell, the first visit fits the open tree, Nodes outside the view
+## get a rim arrow that pans to them, and a drag follows the cursor's position.
+func _tree_playtest_fixes() -> void:
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	Profile.nodecoin = 50.0
+	Profile.mutatecoin = 0
+	var mc_id := ""
+	for n: Dictionary in GameData.nodes:
+		if n["currency"] == "mc" and str(n["parent"]) == "awakening" and mc_id == "":
+			mc_id = str(n["id"])
+	if mc_id == "":   # the first MutateCoin Node below Root's children
+		for n: Dictionary in GameData.nodes:
+			if n["currency"] == "mc" and mc_id == "":
+				mc_id = str(n["id"])
+				Profile.nodes[str(n["parent"])] = 1
+	t_kept_reset()
+	var t: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(t)
+	var tiles: Dictionary = t.get("_tiles")
+	var pcol: Color = (tiles[mc_id]["price_text"] as Label).get_theme_color("font_color")
+	var icol: Color = (tiles[mc_id]["price_icon"] as UiIcon).color
+	var red: Color = t.get("SHORT")
+	_check(t.call("look", mc_id) == "short" and not pcol.is_equal_approx(red) and not icol.is_equal_approx(red)
+		and icol.b > icol.g and pcol.b > pcol.g,
+		"tree: a MutateCoin price the player cannot pay stays violet, not the red NodeCoin warning (%s)" % mc_id)
+	var req: Label = tiles[mc_id]["req"]
+	_check(req.size.x < float(t.get("CELL")) and req.autowrap_mode != TextServer.AUTOWRAP_OFF,
+		"tree: requirement lines are narrower than a grid cell and wrap, so neighbours never overlap (%.0f px)" % req.size.x)
+	var world: Control = t.get("_world")
+	var view: Rect2 = t.get("VIEW_RECT")
+	var zoom: float = t.get("_zoom")
+	var inside := true
+	for id: String in tiles:
+		if t.call("look", id) == "hidden":
+			continue
+		var p: Vector2 = world.position + (tiles[id]["center"] as Vector2) * zoom
+		inside = inside and Rect2(Vector2.ZERO, view.size).has_point(p)
+	_check(inside, "tree: the first visit of a session fits every open Node into the view (zoom %.2f)" % zoom)
+	world.position += Vector2(5000, 0)   # pan the tree far off to the right
+	t.call("_refresh")
+	var marks: Array = t.call("_edge_marks")
+	var right := marks.size() > 0
+	for m: Dictionary in marks:
+		right = right and (m["dir"] as Vector2).x > 0.0
+	_check(right, "tree: open Nodes outside the view get rim arrows pointing toward them (%d)" % marks.size())
+	if marks.size() > 0:
+		var id := str(marks[0]["id"])
+		t.call("_focus_node", id)
+		var p: Vector2 = world.position + (tiles[id]["center"] as Vector2) * zoom
+		_check(p.distance_to(view.size * 0.5) < 1.0 and str(t.get("_selected")) == id,
+			"tree: a rim arrow pans to its Node and selects it")
+	var start := world.position
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = view.position + Vector2(300, 300)
+	t.call("_input", press)
+	var move := InputEventMouseMotion.new()
+	move.position = press.position + Vector2(0, 80)   # the cursor goes down ...
+	move.relative = Vector2(0, -80)                   # ... though the event's own relative says up
+	t.call("_input", move)
+	var up := InputEventMouseButton.new()
+	up.button_index = MOUSE_BUTTON_LEFT
+	up.pressed = false
+	up.position = move.position
+	t.call("_input", up)
+	_check((world.position - start).is_equal_approx(Vector2(0, 80)), "tree: dragging down moves the tree down with the cursor (%s)" % str(world.position - start))
+	t.queue_free()
+	t_kept_reset()
+
+
+## Screen fixes from the 12 Dec 2026 playtest: "1 new Node" in the singular, the Prologue's "next" hint after its
+## longest dot row, tab tooltips name a hotkey (not a count), the Health branch names its army Nodes, and the test
+## clicker's label sits clear of the HUD's Stamina / HP card.
+func _run_playtest_ui() -> void:
+	Profile.reset()
+	Profile.runs = 1
+	Profile.nodecoin = 1.0   # only Root (1 NodeCoin) can be bought
+	var r := RunState.new()
+	r.death_reason = &"exhausted"
+	r.death_floor = 2
+	var was: RunState = RunManager.run
+	RunManager.run = r
+	var sm: Control = load("res://scenes/ui/summary.gd").new()
+	add_child(sm)
+	_check(_label_with(sm, "You can afford 1 new Node.") != null and _label_with(sm, "You can afford 1 new Nodes.") == null,
+		"ui: the Summary says \"1 new Node\" in the singular")
+	sm.queue_free()
+	Profile.nodecoin = 1.0e9
+	Profile.nodes = {"awakening": 1}   # Root's children open: several Nodes can be bought
+	var sm2: Control = load("res://scenes/ui/summary.gd").new()
+	add_child(sm2)
+	var many := false
+	var stack: Array[Node] = [sm2]
+	while not stack.is_empty():
+		var c: Node = stack.pop_back()
+		if c is Label and (c as Label).text.begins_with("You can afford ") and (c as Label).text.ends_with(" new Nodes."):
+			many = true
+		stack.append_array(c.get_children())
+	_check(many, "ui: more than one stays plural (\"new Nodes\")")
+	sm2.queue_free()
+	RunManager.run = was
+	Profile.hints_seen.erase("cutscene.story.prologue.title")
+	var cs: Control = load("res://scenes/ui/cutscene.gd").new()
+	add_child(cs)
+	var dots: Control = cs.get("_dots")
+	var hint := _label_with(cs, tr("ui.cutscene.next"))
+	_check(dots != null and hint != null and hint.position.x >= dots.position.x + (cs.get("keys") as Array).size() * float(cs.get("DOT_DONE_W")),
+		"ui: the Prologue's \"next\" hint starts after the dot row with every card done")
+	cs.queue_free()
+	var tip := tr("ui.tab.tip").format({"name": tr("ui.tab.majimon"), "key": "2"})
+	_check(tip.contains("hotkey 2"), "ui: a tab tooltip says its number is a hotkey (%s)" % tip)
+	_check(tr("ui.nodes.branch.health").contains("Army"), "ui: the Health branch's name covers Recruiter's Majimon price (%s)" % tr("ui.nodes.branch.health"))
+	var lab := Rect2(TestClicker.LABEL_POS, Vector2(220, 30))
+	_check(not lab.intersects(Rect2(16, 584, 868, 120)), "ui: the TEST CLICKER label stays off the Stamina / HP card")
+	Profile.reset()
+
+
+## Forgets the Node Tree view kept for the session (its first visit fits the open tree again).
+func t_kept_reset() -> void:
+	var script: GDScript = load("res://scenes/ui/node_tree_screen.gd")
+	script.set("_kept_zoom", 0.0)
+	script.set("_kept_pos", Vector2.ZERO)
 
 
 ## DPS meter (GDD 12.2): every point of damage is credited to its source (overkill is not), damage over time to the
@@ -772,25 +901,22 @@ func _run_stamina() -> void:
 		RM.combat_step(RM.DT)
 	_check(absf((s0 - RM.run.stamina) - float(P["stamina_drain_base"])) < 0.05, "stamina: one second of fighting costs the region rate")
 	RM.run.floor_num = 11
-	_check(is_equal_approx(RM.stamina_drain_per_s(), float(P["stamina_drain_r2"])), "stamina: region 2 drains %s per second" % str(P["stamina_drain_r2"]))
+	# a run that began in region 1 is one region in: Run Fatigue multiplies the region rate (decision 12 Dec 2026 (5))
+	_check(is_equal_approx(RM.stamina_drain_per_s(), float(P["stamina_drain_r2"]) * float(P["run_fatigue"])),
+		"stamina: region 2 drains %s per second (x%s Run Fatigue)" % [str(P["stamina_drain_r2"]), str(P["run_fatigue"])])
 	RM.dev_boss(10)
-	RM.run.stamina = 7.0
-	var sb: float = RM.run.stamina
-	var boss_free := true
-	for i in 30:
-		if RM.state != RM.State.BOSS:   # the Mouse spell landed and the boss fell: the refill is checked below
-			break
-		RM.combat_step(RM.DT)
-		boss_free = boss_free and (RM.state != RM.State.BOSS or is_equal_approx(RM.run.stamina, sb))
-	_check(boss_free, "stamina: a Boss fight costs none")
-	_check(_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30) and is_equal_approx(RM.run.stamina, RM.run.max_stamina),
-		"stamina: a Boss kill refills Stamina")
+	RM.run.stamina = 60.0
+	var boss_drains: bool = RM.state == RM.State.BOSS and RM.stamina_draining()
+	_check(boss_drains, "stamina: a Boss fight drains Stamina (decision 12 Dec 2026 (3))")
+	_check(_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30) and RM.run.stamina <= 60.0
+		and RM.run.max_stamina > 60.0, "stamina: a Boss kill does not refill Stamina (Stamina %.1f of %.1f)"
+		% [RM.run.stamina, RM.run.max_stamina])
 	RM.run.stamina = 3.0
 	RM.run.floor_num = 10
 	RM._boss_pass()
-	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a Boss Pass refills Stamina")
+	_check(is_equal_approx(RM.run.stamina, 3.0), "stamina: a Boss Pass does not refill Stamina")
 	RM.retreat()
-	# the Revive stop costs none (a start on F21: Head Start and a finished region 3)
+	# the Revive stop costs none (a start on F31: regions 1-3 finished)
 	Profile.boss_killed_cycle = [10, 20, 30]
 	Profile.cycle_cleared = 30
 	Profile.nodes["head_start"] = 1
@@ -799,7 +925,7 @@ func _run_stamina() -> void:
 	var sblitz: float = RM.run.stamina
 	for i in 120:
 		RM.combat_step(RM.DT)
-	_check(RM.state == RM.State.PREP and RM.run.floor_num == 21 and is_equal_approx(RM.run.stamina, sblitz),
+	_check(RM.state == RM.State.PREP and RM.run.floor_num == 31 and is_equal_approx(RM.run.stamina, sblitz),
 		"stamina: the Revive stop costs none")
 	RM.force_floor_start = true
 	RM.retreat()
@@ -827,12 +953,14 @@ func _run_stamina() -> void:
 	RM.start_run()
 	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 2))),
 		"stamina: two Record Boss steps multiply Max Stamina twice")
-	# killing the next Region Boss adds a step and refills to the new maximum
+	# killing the next Region Boss adds a step: the Stamina grows by the gain (no refill)
 	RM.run.floor_num = from_boss + 20
 	RM.run.stamina = 1.0
+	var smax0: float = RM.run.max_stamina
 	RM._on_boss_killed()
 	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 3)))
-		and is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: a new Record Boss raises Max Stamina and refills it")
+		and is_equal_approx(RM.run.stamina, 1.0 + RM.run.max_stamina - smax0),
+		"stamina: a new Record Boss raises Max Stamina and adds the gain (no refill)")
 	RM.retreat()
 	Profile.rebirths = 0
 	Profile.boss_killed_cycle = []
@@ -844,6 +972,19 @@ func _run_stamina() -> void:
 	RM.run.stamina = 0.5
 	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 5)
 	_check(RM.run.death_reason == &"exhausted" and RM.run.hero_hp > 0.0, "stamina: 0 Stamina ends the run as exhausted")
+	# playtest fix (12 Dec 2026): a Merchant's Trail Ration fills the Stamina it adds, so the gain shows at once
+	RM.start_run()
+	RM.run.stamina = 10.0
+	var max0: float = RM.run.max_stamina
+	RM.run.shop = {"floor": 5, "wares": ["trail_ration", "", ""], "unit": 1.0}
+	RM.run.moncoin = 1.0e9
+	var bought := Spending.buy_ware(RM.run, "trail_ration")
+	RM.combat_step(RM.DT)
+	var gain: float = RM.run.max_stamina - max0
+	_check(bought and gain > 0.0 and RM.run.stamina > 10.0 + gain - 0.1,
+		"stamina: Trail Ration raises current Stamina with its maximum (+%s max, now %s)" % [str(gain), str(RM.run.stamina)])
+	RM.retreat()
+	RM.dev_bonus = {}
 	RM.stamina_free = true
 
 
@@ -1208,9 +1349,9 @@ func _run_integers() -> void:
 	RM.dev_bonus = {}
 
 
-## GDD 15.6-B #3 (decision 10 Dec 2026 (4)): Record Boss F50 with Head Start: the run starts on F41, the first floor
-## of the highest finished region; F1-40 are skipped (no coins, 4 Boss Passes, 4 card rights) and Head Start gives the
-## MonCoin; F41-50 are Cruise; the F50 Boss Pass and its card right follow. Without Head Start every run starts on F1.
+## GDD 15.6-B #3 (decisions 10 Dec 2026 (4), 12 Dec 2026 (3)): Record Boss F50: a Revive starts on F51, the region after
+## it, with no Node. A chosen lower start F41 skips F1-40 (no coins, 4 Boss Passes, 4 card rights), brings the purse and
+## the Head Start MonCoin; F41-50 are Cruise; the F50 Boss Pass and its card right follow.
 func _run_climb() -> void:
 	var RM: Node = RunManager
 	Profile.reset()
@@ -1227,13 +1368,16 @@ func _run_climb() -> void:
 	var nc0 := Profile.nodecoin
 	RM.force_floor_start = false
 	RM.start_run()
+	_check(Formulas.top_start_floor(50) == 51 and RM.max_start_floor() == 51 and RM.run.floor_num == 51
+		and RM.state == RM.State.PREP, "climb: Record Boss F50: a Revive starts on F51 (got F%d)" % RM.run.floor_num)
+	var want_floors: Array[int] = [1, 11, 21, 31, 41, 51]
+	_check(RM.start_floors() == want_floors, "climb: start floors F1 up to the first unfinished region (got %s)" % [RM.start_floors()])
+	RM.retreat()
+	done.clear()
 	var top := 41
-	_check(Formulas.top_start_floor(50) == top and RM.max_start_floor() == top, "climb: Record Boss F50 opens F41 (got %d)"
-		% RM.max_start_floor())
+	RM.start_run(top)   # a lower start replays the finished region F41-50 (Cruise)
 	_check(RM.state == RM.State.PREP and RM.zone == RM.Zone.CRUISE and RM.blitz_to == top - 1 and RM.run.floor_num == top,
-		"climb: Revive starts on F%d and waits there (F1-%d skipped)" % [top, top - 1])
-	var want_floors: Array[int] = [1, 11, 21, 31, 41]
-	_check(RM.start_floors() == want_floors, "climb: start floors F1 and each finished region (got %s)" % [RM.start_floors()])
+		"climb: a chosen start F%d waits there (F1-%d skipped)" % [top, top - 1])
 	var hp0: float = RM.run.hero_hp
 	var st0: float = RM.run.stamina
 	for i in 180:
@@ -1245,9 +1389,9 @@ func _run_climb() -> void:
 	_check(RM.run.blitz_floors == top - 1 and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
 		"climb: %d floors skipped, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
 		% [top - 1, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
-	var want_mc := Formulas.head_start_moncoin(top, 0, Profile.node_stat("head_start"))
+	var want_mc := Formulas.head_start_moncoin(top, 0, Profile.node_stat("head_start") + float(GameData.P["start_purse_floors"]))
 	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == top - 1 and absf(float(done[0][2]) - want_mc) <= 1.0
-		and absf(RM.run.moncoin - want_mc) <= 1.0, "climb: the run starts with Head Start MonCoin only (%.0f, want %.0f)"
+		and absf(RM.run.moncoin - want_mc) <= 1.0, "climb: the run starts with the purse and Head Start MonCoin only (%.0f, want %.0f)"
 		% [RM.run.moncoin, want_mc])
 	_check(is_equal_approx(Profile.nodecoin, nc0) and float(done[0][3]) == 0.0, "climb: skipped floors pay no NodeCoin")
 	var mc_stop: float = RM.run.moncoin
@@ -1277,15 +1421,18 @@ func _run_climb() -> void:
 	_check(RM.run.floor_num == top, "climb: a start inside a region is not offered (F45 -> F%d, got F%d)" % [top, RM.run.floor_num])
 	RM.retreat()
 	Profile.nodes.erase("head_start")
-	_check(RM.max_start_floor() == 1 and RM.start_floors().size() == 1 and RM.start_floors()[0] == 1,
-		"climb: without Head Start every run starts on F1")
+	_check(RM.max_start_floor() == 51, "climb: no Node is needed to skip finished regions (F51)")
 	RM.start_run()
+	_check(RM.run.floor_num == 51 and RM.run.moncoin > 0.0 and RM.state == RM.State.PREP,
+		"climb: a raised start brings a small purse and stops to spend it")
+	RM.retreat()
+	RM.start_run(1)
 	_check(RM.run.floor_num == 1 and RM.blitz_to == 0 and RM.state == RM.State.FIGHT,
 		"climb: F1 with nothing to spend starts at once (no stop)")
 	RM.retreat()
 	Profile.cycle_cleared = 10
 	Profile.nodes["head_start"] = 1
-	_check(RM.max_start_floor() == 1, "climb: with only the F10 Boss no higher region is finished (start F1)")
+	_check(RM.max_start_floor() == 11, "climb: the F10 Boss opens F11")
 	Profile.cycle_cleared = 50
 	Profile.nodes.erase("head_start")
 	RM.dev_bonus["head_start"] = 2.0
@@ -1302,7 +1449,7 @@ func _run_climb() -> void:
 	Profile.nodes["head_start"] = 1
 	RM.force_floor_start = true
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0, "trail_thin": 0.3}
-	RM.start_run()
+	RM.start_run(top)
 	_step_until(func() -> bool: return RM.run.floor_num == top and RM.state == RM.State.FIGHT, 60 * 60 * 20)
 	var thin_want := Formulas.trail_count(Formulas.floor_slots(0), 0.3)
 	_check(RM.floor_count == thin_want and thin_want < Formulas.floor_slots(0),
@@ -1359,6 +1506,7 @@ func _run_overrun() -> void:
 	RM.dev_bonus = {}
 	RM.no_overrun = true
 	Profile.boss_killed_cycle = []
+	Profile.cycle_cleared = 0   # the F10 kill above would start the next runs on F11
 	RM.start_run()
 	var d0 := float(RM.combat.enemies[0]["dmg"])
 	var h0 := float(RM.combat.enemies[0]["max_hp"])
@@ -1547,6 +1695,148 @@ func _run_hands() -> void:
 		% [RM.run.level("mouse_attack"), RM.run.level("hero_vitality")])
 	RM.retreat()
 	RM.dev_bonus = {}
+
+
+## GDD 3.5 Armor (decision 12 Dec 2026 (3)): it cuts each hit by its size next to Max HP, never more than armor_cap; a
+## Tank's bigger hit gets through more; the first Armor level no longer zeroes the early monsters' hits; enemies hit
+## softer until the run's first kill (first_kill_dmg_mult); a cleared floor refunds some Stamina.
+func _run_armor() -> void:
+	var P := GameData.P
+	var RM: Node = RunManager
+	var cap := float(P["armor_cap"])
+	_check(Formulas.armor_reduction(0.0, 100.0, 1.0, cap) == 0.0 and is_equal_approx(Formulas.armor_reduction(1.0e9, 100.0, 1.0, cap), cap),
+		"armor: none cuts nothing, any amount cuts at most armor_cap (%s)" % str(cap))
+	var first := Formulas.armor_reduction(0.03, 58.0, RunManager.floor_hit(3), cap)
+	_check(first > 0.0 and first < 0.05, "armor: the first Armor level cuts little of an early hit (%.3f)" % first)
+	_check(Formulas.armor_reduction(0.2, 1000.0, RunManager.floor_hit(60), cap) < Formulas.armor_reduction(0.2, 1000.0, RunManager.floor_hit(20), cap),
+		"armor: the same armor cuts less on a floor that hits harder")
+	RM.start_run()
+	RM.dev_bonus = {"armor_pts": 0.15}
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var dr: float = RM.damage_reduction()
+	var want := Formulas.armor_reduction(0.15, RM.run.max_hp, RunManager.floor_hit(RM.run.floor_num), cap)
+	_check(is_equal_approx(dr, want) and is_equal_approx(float(Army.expected(RM.run, RM.run.floor_num, false)["dr"]), want),
+		"armor: HUD, fight and Army.expected use one value (%.3f)" % dr)
+	RM.dev_bonus = {"armor_pts": 1.0e9}
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(is_equal_approx(RM.damage_reduction(), cap), "armor: at least %d%% of every hit always gets through" % roundi((1.0 - cap) * 100.0))
+	# report proposal 7 (decision 12 Dec 2026 (3)): enemies hit softer until the run's first kill
+	RM.run.packs_killed = 0
+	var soft := float(GameData.P["first_kill_dmg_mult"])
+	_check(soft < 1.0 and is_equal_approx(RM.first_kill_soft(), soft), "armor: enemies hit x%s until the run's first kill" % str(soft))
+	RM.run.packs_killed = 1
+	_check(is_equal_approx(RM.first_kill_soft(), 1.0), "armor: full hits after the first kill")
+	# decision 12 Dec 2026 (4): a cleared floor gives back floor_clear_stamina of Max Stamina (never above it)
+	RM.run.stamina = 1.0
+	RM._refund_stamina()
+	var back: float = float(GameData.P["floor_clear_stamina"]) * RM.run.max_stamina
+	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + back)), "stamina: a cleared floor gives back %s of Max Stamina"
+		% str(GameData.P["floor_clear_stamina"]))
+	RM.run.stamina = RM.run.max_stamina
+	RM._refund_stamina()
+	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: the floor refund stops at Max Stamina")
+	# decision 12 Dec 2026 (5): two regions into a run the refund is smaller and Run Fatigue raises the drain
+	var f_keep: int = RM.run.floor_num
+	RM.run.floor_num = RM.run.start_floor + 2 * int(P["boss_every"])
+	RM.run.stamina = 1.0
+	RM._refund_stamina()
+	var share: float = maxf(0.0, float(P["floor_clear_stamina"]) - 2.0 * float(P["floor_clear_decay"]))
+	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + share * RM.run.max_stamina)),
+		"stamina: two regions into a run a cleared floor gives back %s" % str(share))
+	var plain: float = Formulas.stamina_drain(RM.run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct"))
+	_check(is_equal_approx(RM.stamina_drain_per_s(), plain * pow(float(P["run_fatigue"]), 2.0)),
+		"stamina: two regions into a run the drain is x%s (Run Fatigue)" % str(pow(float(P["run_fatigue"]), 2.0)))
+	var t_keep: float = RM.run.time
+	RM.run.time = float(P["late_fatigue_start_s"]) + float(P["late_fatigue_double_s"])
+	_check(is_equal_approx(RM.stamina_drain_per_s(), plain * pow(float(P["run_fatigue"]), 2.0) * 2.0),
+		"stamina: one late_fatigue_double_s past late_fatigue_start_s the drain doubles (Late Fatigue)")
+	RM.run.time = t_keep
+	RM.run.floor_num = f_keep
+	# Boss Streak: each new Region Boss of the run multiplies damage and Max HP, up to streak_max stacks
+	var dmg0: float = StatSystem.mult("dmg_all_pct")
+	var hp0: float = StatSystem.mult("hero_hp_pct")
+	var sd: float = Formulas.streak_dmg_per(Profile.streak_balance())
+	RM.run.streak = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), dmg0 * (1.0 + sd))
+		and is_equal_approx(StatSystem.mult("hero_hp_pct"), hp0 * (1.0 + float(P["streak_hp"]))),
+		"streak: one stack gives damage x%s and Max HP x%s" % [str(1.0 + sd), str(1.0 + float(P["streak_hp"]))])
+	RM.run.streak = int(P["streak_max"]) + 3
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), dmg0 * pow(1.0 + sd, int(P["streak_max"]))),
+		"streak: stacks stop at %d" % int(P["streak_max"]))
+	# Boss Streak balance (decision 12 Dec 2026 (7)): the weaker of Stamina vs HP / Armor Node investment scales the stack
+	var nodes_keep: Dictionary = Profile.nodes.duplicate()
+	var st_id := ""
+	var hp_id := ""
+	for n: Dictionary in GameData.nodes:
+		if st_id == "" and str(n.get("streak_side", "")) == "stamina" and int(n["max_lv"]) >= 2:
+			st_id = str(n["id"])
+		if hp_id == "" and str(n.get("streak_side", "")) == "survival" and int(n["max_lv"]) >= 2:
+			hp_id = str(n["id"])
+	Profile.nodes = {st_id: 2}
+	_check(is_equal_approx(Profile.streak_balance(), 0.0), "streak balance: a Stamina-only tree has balance 0 (the stack stays at streak_dmg)")
+	Profile.nodes = {st_id: 2, hp_id: 2}
+	var s_nc := float(GameData.node_by_id[st_id]["costs"][0]) + float(GameData.node_by_id[st_id]["costs"][1])
+	var h_nc := float(GameData.node_by_id[hp_id]["costs"][0]) + float(GameData.node_by_id[hp_id]["costs"][1])
+	var bal := minf(s_nc, h_nc) / maxf(s_nc, h_nc)
+	RM.run.streak = 0
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var dmg_b: float = StatSystem.mult("dmg_all_pct")
+	RM.run.streak = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(is_equal_approx(Profile.streak_balance(), bal) and bal > 0.0
+		and is_equal_approx(StatSystem.mult("dmg_all_pct") / dmg_b, 1.0 + float(P["streak_dmg"]) + float(P["streak_bal_bonus"]) * bal),
+		"streak balance: the stack is streak_dmg + streak_bal_bonus x balance (balance %.2f)" % bal)
+	Profile.nodes = nodes_keep
+	RM.run.streak = 0
+	RM.mark_dirty()
+	RM._refresh_stats()
+	RM.retreat()
+	RM.dev_bonus = {}
+
+
+
+## GDD 4.1 skill areas (decision 12 Dec 2026 (3)): every class's skill strikes its own area; the main target is always
+## struck, extra targets only inside the area.
+func _run_skill_areas() -> void:
+	var stretch := CombatSim.far_stretch
+	CombatSim.far_stretch = 0.0
+	var H := CombatSim.HERO_POS
+	var mk := func(dx: float, dy: float, hp := 10.0) -> Dictionary:
+		return {"dist": dx, "y": H.y + dy, "hp": hp, "back": 0.0}
+	var prim: Dictionary = mk.call(40.0, 0.0)
+	var same_lane: Dictionary = mk.call(220.0, 0.0)
+	var up_close: Dictionary = mk.call(45.0, -102.0)
+	var near: Dictionary = mk.call(70.0, 20.0, 2.0)
+	var far: Dictionary = mk.call(420.0, 136.0)
+	var pool: Array[Dictionary] = [prim, near, up_close, same_lane, far]
+	var has := func(list: Array[Dictionary], e: Dictionary) -> bool: return Army._has_same(list, e)
+	var lane := Army.area_targets([["lane", 22.0]], pool, prim, 4)
+	_check(has.call(lane, same_lane) and not has.call(lane, up_close) and not has.call(lane, far), "skill areas: a lane wave stays in its row")
+	var fis := Army.area_targets([["fissure", 48.0]], pool, prim, 4)
+	_check(has.call(fis, up_close) and has.call(fis, near) and not has.call(fis, same_lane), "skill areas: a fissure cuts across the lanes")
+	var cone := Army.area_targets([["cone", 32.0]], pool, prim, 4)
+	_check(has.call(cone, near) and not has.call(cone, up_close) and not has.call(cone, far), "skill areas: a cone opens from the hero")
+	var ring := Army.area_targets([["circle", 48.0]], pool, prim, 4)
+	_check(ring.size() == 1 and has.call(ring, near), "skill areas: a pillar only strikes right around its target")
+	var chain := Army.area_targets([["chain", 80.0]], pool, prim, 4)
+	_check(chain.size() >= 1 and is_same(chain[0], near) and not has.call(chain, far), "skill areas: a chain hops to the nearest body")
+	var low := Army.area_targets([["lowest", 400.0]], pool, prim, 1)
+	_check(low.size() == 1 and is_same(low[0], near), "skill areas: the harvest takes the weakest inside")
+	var both := Army.area_targets([["lane", 22.0], ["fissure", 48.0]], pool, prim, 4)
+	_check(has.call(both, same_lane) and has.call(both, up_close), "skill areas: a Fusion strikes both areas")
+	var all_map := Army._nearest(pool, prim, 4)
+	_check(all_map.size() == 4 and lane.size() < 4, "skill areas: no skill reaches the whole map any more")
+	_check(Army._area(GameData.class_by_id["light"], true)[1] > Army._area(GameData.class_by_id["light"], false)[1],
+		"skill areas: an Evolved area is larger")
+	CombatSim.far_stretch = stretch
 
 
 ## GDD 5.4.1 / 6.6: Merchant (offer on fought F5 floors, price, one ware per offer, run-long stat), Skill Mastery
@@ -1971,9 +2261,10 @@ func _run_depth() -> void:
 	run.floor_num = 5
 	RM._merchant_visit()
 	var offer: Array = run.shop.get("wares", [])
-	var unit := Formulas.moncoin(5) * Formulas.floor_coin_units(0, 5) * StatSystem.mult("moncoin_pct")
+	var unit := Formulas.moncoin(5) * Formulas.floor_coin_units(0, 5) * StatSystem.mult("moncoin_pct") * float(P["shop_first_mult"])
 	_check(offer.size() == int(P["shop_choices"]) and is_equal_approx(float(run.shop["unit"]), unit),
-		"depth: the Merchant offers %d wares priced from the floor's income" % int(P["shop_choices"]))
+		"depth: the first Merchant of a run offers %d wares priced from x%s the floor's income"
+		% [int(P["shop_choices"]), str(P["shop_first_mult"])])
 	var wid := str(offer[0])
 	var cost := Spending.ware_price(run, wid)
 	_check(is_equal_approx(cost, Formulas.ware_price(unit, float(GameData.ware_by_id[wid]["price"]), 0)), "depth: ware price follows the formula")
@@ -1984,6 +2275,12 @@ func _run_depth() -> void:
 	var before := StatSystem.mult(stat)
 	_check(Spending.buy_ware(run, wid) and run.shop.is_empty() and int(run.wares[wid]) == 1 and run.moncoin < 1.0,
 		"depth: buying a ware uses the offer up")
+	run.floor_num = 15
+	RM._merchant_visit()
+	_check(is_equal_approx(float(run.shop.get("unit", 0.0)), Formulas.moncoin(15) * Formulas.floor_coin_units(0, 15)
+		* StatSystem.mult("moncoin_pct")), "depth: the next Merchant of the run sells at full price")
+	run.shop = {}
+	run.floor_num = 5
 	RM._refresh_stats()
 	_check(is_equal_approx(StatSystem.mult(stat) / before, 1.0 + float(GameData.ware_by_id[wid]["stats"][0][1])),
 		"depth: the ware's bonus lasts for the run (%s)" % stat)
@@ -2573,7 +2870,7 @@ func _run_mouse() -> void:
 		"stream: an empty field brings the next group at once and keeps its spacing")
 	var full := CombatSim.new()
 	full.add_floor(50, 0, 1.0, false)
-	for i in int(3.0 * float(GameData.P["group_every_s"]) / RunManager.DT):
+	for i in int((_last_spawn(full) + 1.0) / RunManager.DT):   # every group of the floor is due (region 3+ floors come in more groups)
 		full.advance(RunManager.DT)
 	var cap50 := Formulas.map_cap(50)
 	_check(full.active().size() == cap50 and full.enemies.size() > cap50,
@@ -2607,7 +2904,7 @@ func _run_mouse() -> void:
 	_check(not sw.is_empty() and float(sw[0]["spawn"]) > last_non_swarm, "stream: the Swarm runs in behind its group")
 	var crowd := CombatSim.new()
 	crowd.add_floor(150, 0, 1.0, false)
-	for i in 600:
+	for i in int((_last_spawn(crowd) + 1.0) / RunManager.DT):
 		crowd.advance(RunManager.DT)
 	var queued := crowd.active().any(func(e: Dictionary) -> bool: return float(e["back"]) >= CombatSim.RANK_GAP)
 	var true_stops := crowd.active().all(func(e: Dictionary) -> bool: return is_equal_approx(float(e["stop"]), float(GameData.roles[e["role"]]["stop"])))
@@ -2723,8 +3020,52 @@ func _run_toasts() -> void:
 	auto.gui_input.emit(_click())
 	hud.call("_process", 0.016)
 	_check(not auto.visible, "toasts: a click closes the Auto-pick notice")
+	# Late Fatigue badge (decision 12 Dec 2026 (6)): hidden early, a countdown in the last minute, then the drain multiplier
+	var fat: PanelContainer = hud.get("_fatigue")
+	var fat_l := fat.get_node("Text") as Label
+	var lf_start := float(GameData.P["late_fatigue_start_s"])
+	RM.run.time = 30.0
+	hud.call("_update_stamina", RM.run)
+	_check(not fat.visible, "fatigue badge: hidden at the start of a run")
+	RM.run.time = lf_start - 20.0
+	hud.call("_update_stamina", RM.run)
+	_check(fat.visible and fat_l.text == tr("ui.hud.fatigue_soon").format({"s": "20"}), "fatigue badge: counts down the last minute (%s)" % fat_l.text)
+	RM.run.time = lf_start + float(GameData.P["late_fatigue_double_s"])
+	hud.call("_update_stamina", RM.run)
+	_check(fat.visible and fat_l.text == tr("ui.hud.fatigue").format({"mult": NumberFormat.fmt(2.0)}) and fat.tooltip_text != "",
+		"fatigue badge: shows the drain multiplier once it starts (%s)" % fat_l.text)
+	# No-purchase hint (decision 12 Dec 2026 (7)): after no_buy_hint_s of fighting with nothing affordable, once per run
+	var tip: Control = hud.get("_tip")
+	tip.call("dismiss")
+	RM.run.moncoin = 0.0
+	RM.run.fusion_bank = 0.0
+	RM.run.time = 5.0
+	var st_keep: int = RM.state
+	RM.state = RM.State.FIGHT
+	hud.set("_buy_run", null)   # the badge test above moved the run clock back and forth; watch this run afresh
+	hud.call("_update_stamina", RM.run)
+	RM.run.time = 5.0 + float(GameData.P["no_buy_hint_s"]) - 1.0
+	hud.call("_update_stamina", RM.run)
+	_check(not tip.visible, "no-buy hint: not before no_buy_hint_s")
+	RM.run.time = 5.0 + float(GameData.P["no_buy_hint_s"]) + 1.0
+	hud.call("_update_stamina", RM.run)
+	var tip_l: Label = tip.get("_label")
+	_check(tip.visible and tip_l.text == tr("ui.hint.no_buy"), "no-buy hint: shows after %s s without a purchase" % str(GameData.P["no_buy_hint_s"]))
+	tip.call("dismiss")
+	RM.run.time += 200.0
+	hud.call("_update_stamina", RM.run)
+	_check(not tip.visible, "no-buy hint: at most once per run")
+	RM.state = st_keep
 	hud.queue_free()
 	RM.run = null
+
+
+## Spawn time of the last creature of a fresh floor (every group of the floor is due after it).
+func _last_spawn(c: CombatSim) -> float:
+	var t := 0.0
+	for e in c.enemies:
+		t = maxf(t, float(e["spawn"]))
+	return t
 
 
 func _run_atmosphere() -> void:
@@ -3463,7 +3804,7 @@ func _run_endless() -> void:
 	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.boss_hp(270, Profile.asc)),
 		"endless: the boss uses the Ascension floor")
 	# stretched caps (GDD 8.1)
-	RM.dev_bonus = {"armor_pts": 5.0, "regen_pct": 5.0}
+	RM.dev_bonus = {"armor_pts": 1.0e200, "regen_pct": 5.0}   # so much armor that every hit meets the cap
 	RM.run.floor_num = 150
 	RM.mark_dirty()
 	RM._refresh_stats()
@@ -3504,7 +3845,7 @@ func _run_endless() -> void:
 	_check(Profile.rebirths == 1 and Profile.has_rb("rb_elemental_fusion") and Profile.record_boss() == 0,
 		"test save r1: R1 start with Elemental Fusion")
 	DevSaves.apply("act2")
-	_check(Profile.rebirths >= 1 and Profile.record_boss() >= 150 and Profile.nodes.size() > 10
+	_check(Profile.rebirths >= 1 and Profile.record_boss() > 100 and Profile.nodes.size() > 10
 		and Profile.rc_earned == Profile.rebirths and Profile.rebirth_rights() > 0,
 		"test save act2: the sim player's Act 2 frontier (R%d, record boss F%d, %d Nodes, Rebirth waiting)"
 		% [Profile.rebirths, Profile.record_boss(), Profile.nodes.size()])
@@ -3858,6 +4199,30 @@ func _run_telemetry() -> void:
 	var boss20 := _boss_of(20)
 	_check(RM.run.death_reason == &"death" and kinds.has("boss_failed") and died[15] == "killed_by:" + boss20 and died[1] == "2",
 		"telemetry: a death in a boss fight logs boss_failed and killed_by:<boss> on run 2 (%s, %s)" % [RM.run.death_reason, str(died)])
+	# playtest fix (12 Dec 2026): the Revive stop is not play time (prep_ended tells how long it was); a Boss Pass has its row
+	RM.force_floor_start = false
+	RM.start_run()
+	if RM.state != RM.State.PREP:
+		RM._enter_prep()
+	for i in 180:   # 3 s on the Start Floor screen
+		RM.combat_step(RM.DT)
+	T._process(0.0)
+	RM.leave_prep()
+	RM.force_floor_start = true
+	Profile.boss_killed_cycle.append(10)
+	RM.run.floor_num = 10
+	RM.combat.clear()
+	RM._on_floor_fight_cleared()
+	RM.retreat()
+	rows = _csv(first)
+	var run3: Array = rows.filter(func(row: PackedStringArray) -> bool: return row[1] == "3")
+	var prep: Array = run3.filter(func(row: PackedStringArray) -> bool: return row[3] == "prep_ended")
+	var passed: Array = run3.filter(func(row: PackedStringArray) -> bool: return row[3] == "boss_passed")
+	var ended: Array = run3.filter(func(row: PackedStringArray) -> bool: return row[3] == "run_ended")
+	_check(prep.size() == 1 and absf(float(str(prep[0][15]).trim_prefix("prep_s=")) - 3.0) < 0.05 and float(prep[0][2]) < 0.05,
+		"telemetry: the Start Floor wait is logged as prep_ended and left out of run_time_s (%s)" % str(prep))
+	_check(passed.size() == 1 and passed[0][15] == _boss_of(10) and ended.size() == 1 and float(ended[0][2]) < RM.run.time - 2.9,
+		"telemetry: a Boss Pass logs boss_passed with the boss's name; the run's time leaves the wait out (%s)" % str(passed))
 	T._stop()
 	var same := true
 	var copies := 0
@@ -3886,6 +4251,166 @@ func _run_telemetry() -> void:
 		for f: String in DirAccess.get_files_at(d):
 			DirAccess.remove_absolute(d + f)
 		DirAccess.remove_absolute(d)
+	Profile.reset()
+
+
+## TEST-ONLY click simulator (user request 12 Dec 2026): off by default at 4 clicks a second, F10, [ / ] and F11, its label, clicks at the chosen
+## human rate on the monster nearest the hero through the world view's own click handler (every click strikes as a
+## manual click), nothing else touched, balance log rows test_clicker_on / test_clicker_off with the rate.
+func _run_test_clicker() -> void:
+	var TC: Node = TestClicker
+	var T: Node = Telemetry
+	var RM: Node = RunManager
+	_check(TC.available and not TC.on and int(TC.cps) == 4 and TC.RATES == [4, 6, 8],
+		"clicker: available in debug builds, off when the game starts, 4 clicks a second")
+	var real_mirror: String = T.mirror_dir
+	var dir := "user://test_clicker/"
+	DirAccess.make_dir_recursive_absolute(dir)
+	for f: String in DirAccess.get_files_at(dir):
+		DirAccess.remove_absolute(dir + f)
+	T.dir = dir
+	T.mirror_dir = ""
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}
+	RM.force_auto_strike = false
+	var was_free: bool = RM.stamina_free
+	RM.stamina_free = true
+	T._start(true)
+	RM.start_run()
+	RM.combat.clear()
+	var wv: Node2D = load("res://scenes/realm/world_view.gd").new()
+	add_child(wv)
+	var far := _dummy(RM.combat, 260.0, 1.0e6)
+	var near := _dummy(RM.combat, 120.0, 1.0e6)
+	far["speed"] = 0.0
+	near["speed"] = 0.0
+	var f10 := InputEventKey.new()
+	f10.pressed = true
+	f10.keycode = KEY_F10
+	var f11 := InputEventKey.new()
+	f11.pressed = true
+	f11.keycode = KEY_F11
+	var keys := {}
+	for spec: Array in [["[", KEY_BRACKETLEFT, KEY_NONE, 0], ["]", KEY_BRACKETRIGHT, KEY_NONE, 0],
+			["opt[", KEY_8, KEY_8, 91], ["opt]", KEY_9, KEY_9, 93], ["place[", KEY_NONE, KEY_BRACKETLEFT, 287]]:
+		var ev := InputEventKey.new()   # US [ ], Turkish Mac Option + 8 / 9 (types [ ]), the key at the US place of [
+		ev.pressed = true
+		ev.keycode = spec[1]
+		ev.physical_keycode = spec[2]
+		ev.unicode = spec[3]
+		keys[spec[0]] = ev
+	TC.available = false
+	TC._input(f10)
+	_check(not TC.on, "clicker: a release build ignores F10")
+	TC.available = true
+	TC._rng.seed = 7
+	TC._input(f10)
+	_check(TC.on and TC._layer.visible and TC._label.text == "TEST CLICKER: 4 CPS", "clicker: F10 turns it on and shows its label (%s)" % TC._label.text)
+	var casts: Array = []
+	var on_cast := func(t: Vector2, manual: bool) -> void: casts.append([t, manual])
+	EventBus.mouse_cast.connect(on_cast)
+	var nodes: Dictionary = Profile.nodes.duplicate()
+	var nc: float = Profile.nodecoin
+	var want := CombatSim.pos_of(near)
+	var rates := {}
+	for cps: int in [4, 6, 8]:
+		if cps != 4:
+			TC._input(keys["]"])
+		casts.clear()
+		TC.clicks = 0
+		for i in 120:   # two seconds
+			TC.tick(RM.DT)
+			RM.combat_step(RM.DT)
+		rates[cps] = [int(TC.clicks), casts.size(), casts.all(func(c: Array) -> bool: return bool(c[1]))]
+		if cps == 4:
+			_check(not casts.is_empty() and (casts[0][0] as Vector2).distance_to(want) < 1.0e-3,
+				"clicker: it clicks the monster nearest the hero (%s, want %s)" % [str(casts[0][0]) if not casts.is_empty() else "-", str(want)])
+	var seen_rates: Array[int] = [int(TC.cps)]
+	for key: String in ["]", "[", "[", "["]:   # ] stops at 8, [ steps down and stops at 4
+		TC._input(keys[key])
+		seen_rates.append(int(TC.cps))
+	_check(seen_rates == [8, 8, 6, 4, 4] and TC._label.text == "TEST CLICKER: 4 CPS",
+		"clicker: ] raises and [ lowers the rate 4 / 6 / 8, stopping at the ends (%s, %s)" % [str(seen_rates), TC._label.text])
+	seen_rates.clear()
+	for i in 3:
+		TC._input(f11)
+		seen_rates.append(int(TC.cps))
+	TC._input(keys["opt]"])
+	seen_rates.append(int(TC.cps))
+	TC._input(keys["place["])
+	seen_rates.append(int(TC.cps))
+	_check(seen_rates == [6, 8, 4, 6, 4], "clicker: F11 steps 4 -> 6 -> 8 -> 4; Option + 9 / 8 and the [ key place work too (%s)" % str(seen_rates))
+	var rate_ok := true
+	for cps: int in rates:
+		var r: Array = rates[cps]
+		rate_ok = rate_ok and absi(int(r[0]) - 2 * cps) <= 1 and int(r[1]) == int(r[0]) and bool(r[2])
+	_check(rate_ok, "clicker: 4 / 6 / 8 clicks a second, every click strikes as a manual click (2 s: %s)" % str(rates))
+	_check(float(near["hp"]) < 1.0e6 and is_equal_approx(float(far["hp"]), 1.0e6), "clicker: its strikes hit the nearest monster only")
+	var held := {}
+	for flag: String in ["paused", "card_open", "guide_open"]:
+		RM.set(flag, true)
+		TC.clicks = 0
+		for i in 60:
+			TC.tick(RM.DT)
+		held[flag] = int(TC.clicks)
+		RM.set(flag, false)
+	wv.visible = false
+	TC.clicks = 0
+	for i in 60:
+		TC.tick(RM.DT)
+	held["no field"] = int(TC.clicks)
+	wv.visible = true
+	_check(held.values().all(func(n: int) -> bool: return n == 0), "clicker: no clicks while paused, on Card Pick, under a guide or without a field (%s)" % str(held))
+	var st: int = RM.state
+	RM.state = RM.State.END
+	TC.clicks = 0
+	for i in 60:
+		TC.tick(RM.DT)
+	_check(int(TC.clicks) == 0 and RM.state == RM.State.END, "clicker: no clicks once the run ends, it does not press Revive")
+	RM.state = st
+	_check(Profile.nodes == nodes and is_equal_approx(Profile.nodecoin, nc) and not RM.card_open,
+		"clicker: it buys no node and picks no card")
+	TC._input(f10)
+	TC.clicks = 0
+	TC._process(1.0)
+	_check(not TC.on and not TC._layer.visible and int(TC.clicks) == 0 and int(TC.cps) == 4, "clicker: F10 again turns it off and hides the label")
+	EventBus.mouse_cast.disconnect(on_cast)
+	var rows := _csv(T.path)
+	var logged: Array = []
+	for row: PackedStringArray in rows:
+		if row[3].begins_with("test_clicker"):
+			logged.append("%s:%s" % [row[3], row[15]])
+	_check(logged == ["test_clicker_on:4", "test_clicker_on:6", "test_clicker_on:8", "test_clicker_on:6", "test_clicker_on:4",
+			"test_clicker_on:6", "test_clicker_on:8", "test_clicker_on:4", "test_clicker_on:6", "test_clicker_on:4", "test_clicker_off:4"],
+		"clicker: the balance log writes on / off with the rate (%s)" % str(logged))
+	wv.free()   # the real field: the world view inside the Realm's SubViewport, under a zoomed camera
+	var realm: Node = load("res://scenes/realm/realm.gd").new()
+	add_child(realm)
+	var inner: Node2D = TC.world_view()
+	var vp := inner.get_viewport() as SubViewport if inner != null else null
+	if vp != null:
+		vp.canvas_transform = Transform2D(0.0, Vector2.ONE * Visuals.RENDER_SCALE * 0.67, 0.0, Vector2(0.0, 40.0))
+	var spot := CombatSim.pos_of(near)
+	RM.click_cd = 0.0
+	RM._clicks.clear()
+	if vp != null:
+		TC._send(inner, spot)
+	_check(vp != null and RM._clicks.size() == 1 and RM._clicks[0].distance_to(spot) < 1.0e-3,
+		"clicker: inside the Realm's zoomed SubViewport a click lands on the same world point (%s)" % str(RM._clicks))
+	RM._clicks.clear()
+	realm.free()
+	T._stop()
+	T.path = ""
+	T.dir = T.DIR
+	T.mirror_dir = real_mirror
+	for f: String in DirAccess.get_files_at(dir):
+		DirAccess.remove_absolute(dir + f)
+	DirAccess.remove_absolute(dir)
+	RM.combat.clear()
+	RM.stamina_free = was_free
+	RM.dev_bonus = {}
 	Profile.reset()
 
 

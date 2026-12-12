@@ -18,6 +18,7 @@ from content import (PARAMS as P, BOSS_ABILITIES, ENEMY_ROLES, WAVE_PATTERN, ROL
                      PASSIVES, UPGRADE_LINES, WARES, WARE_BY_ID, NODES, NODE_BY_ID, REBIRTH_NODES, RARITIES, RARITY_BASE_WEIGHTS,
                      CARD_LUCK_1_DELTA, CARD_LUCK_2_DELTA, MYTHIC_AWAKENING_MYTHIC_WEIGHT_MULT, CARDS, CARD_BY_ID,
                      REGIONS, TARGETS, round_price)
+import content as C   # Boss Streak dengesi: content.streak_side
 
 # ===========================================================================
 # 1) TEMEL FORMULLER (Godot: Formulas.gd)
@@ -121,6 +122,103 @@ def stamina_steps(record_boss):
     Act 1'de 0'dir (yalnizca Node'lar); Act 2'de kesilen her Boss siradaki bolgenin tuketim artisini karsilar."""
     every = P["boss_every"]
     return int(max(0, min(P["stamina_step_max"], (record_boss - P["stamina_step_from_boss"]) // every + 1)))
+
+
+def armor_reduction(pts, max_hp, hit, cap):
+    """Armor (GDD 3.5, karar 12 Aralik 2026 (3)): vuruslarin kesilen payi = A / (A + armor_k x hit / Max HP), en cok cap
+    (her vurusun en az %(1 - cap)'i hep gecer). A = armor puani (0.05 = "Armor +5"); hit = katin olagan vurusu
+    (floor_hit). Dusman hasari bolgeyle buyudukce ayni Armor daha az keser; can yatirimi Armor'u yeniden guclendirir."""
+    if pts <= 0.0:
+        return 0.0
+    if hit <= 0.0:
+        return cap
+    return min(cap, pts / (pts + P["armor_k"] * hit / max(1.0, max_hp)))
+
+
+def floor_hit(F, rebirths):
+    """Katin olagan vurusu (Armor'un olcusu): On Sira taban hasari x Rebirth dusman carpani (Godot RunManager.floor_hit)."""
+    return dmg_base(F) * rebirth_enemy_dmg_mult(rebirths)
+
+
+def floor_refund(floor, start_floor):
+    """Savasilan kat bitince geri gelen Max Stamina payi (karar 12 Aralik 2026 (5)): run'in ilk bolgesinde
+    floor_clear_stamina, run icinde girilen her yeni bolgede floor_clear_decay eksik (en az 0). Boylece yalnizca can /
+    zirh alan build de birkac bolge sonra Stamina'sini bitirir."""
+    k = (int(floor) - 1) // P["boss_every"] - (int(start_floor) - 1) // P["boss_every"]
+    return max(0.0, P["floor_clear_stamina"] - P["floor_clear_decay"] * k)
+
+
+def run_fatigue_mult(floor, start_floor):
+    """Run Yorgunlugu (karar 12 Aralik 2026 (5): "even the best build should end by ~15 min"): run icinde girilen her
+    yeni bolgede Stamina tuketimi ayrica x run_fatigue (run'in ilk bolgesinde x1)."""
+    k = (int(floor) - 1) // P["boss_every"] - (int(start_floor) - 1) // P["boss_every"]
+    return P["run_fatigue"] ** max(0, k)
+
+
+def late_fatigue_mult(run_seconds):
+    """Gec Yorgunluk (karar 12 Aralik 2026 (5): "Hard cap: even the best build should end by ~15 min"): run
+    late_fatigue_start_s'yi gecince Stamina tuketimi her late_fatigue_double_s'de iki katina cikar (oncesinde x1).
+    Bolge tabanli Run Yorgunlugu Max Stamina'si cok buyuk, katlari yavas gecen build'leri durdurmuyordu."""
+    over = max(0.0, float(run_seconds) - P["late_fatigue_start_s"])
+    return 2.0 ** (over / P["late_fatigue_double_s"])
+
+
+def late_fatigue_area(t0, seconds):
+    """Run saati t0'dan seconds boyunca Gec Yorgunluk carpaninin integrali (sn): bu aralikta harcanan Stamina =
+    taban tuketim x bu. Godot tuketimi her adimda o anki carpanla harcar; sim bir kat / Boss savasini tek seferde
+    sayar, bu yuzden carpanin aralik icindeki artisi integralle hesaplanir."""
+    T, D = P["late_fatigue_start_s"], P["late_fatigue_double_s"]
+    t1 = t0 + seconds
+    flat = max(0.0, min(t1, T) - t0)
+    a = max(t0, T)
+    if t1 <= a:
+        return flat
+    return flat + (2.0 ** ((t1 - T) / D) - 2.0 ** ((a - T) / D)) * D / math.log(2.0)
+
+
+def late_fatigue_seconds(t0, budget):
+    """late_fatigue_area'nin tersi: run saati t0'dan baslayip Gec Yorgunlukla 'budget' sn'lik taban tuketimi
+    (Stamina / taban tuketim) bitiren sure."""
+    T, D = P["late_fatigue_start_s"], P["late_fatigue_double_s"]
+    base, m0 = 0.0, 2.0 ** (max(0.0, t0 - T) / D)
+    if t0 < T:
+        if budget <= T - t0:
+            return budget
+        budget -= T - t0
+        base, m0 = T - t0, 1.0
+    return base + D * math.log2(1.0 + budget * math.log(2.0) / (D * m0))
+
+
+def streak_balance(stamina_nc, survival_nc):
+    """Boss Streak dengesi (GDD 2.4, karar 12 Aralik 2026 (7)): Stamina ve can / zirh Node'larina harcanan NodeCoin'in
+    kucugu / buyugu (0..1; ikisi de 0 ise 0)."""
+    big = max(float(stamina_nc), float(survival_nc))
+    return 0.0 if big <= 0 else min(float(stamina_nc), float(survival_nc)) / big
+
+
+def streak_dmg_per(balance):
+    """Yuk basina hasar: streak_dmg + streak_bal_bonus x denge (tek yonlu build tabanda kalir)."""
+    return P["streak_dmg"] + P["streak_bal_bonus"] * float(balance)
+
+
+def profile_streak_balance(profile):
+    """Profilin Boss Streak dengesi: NodeCoin Node'larina harcananlar content.streak_side'a gore toplanir."""
+    spent = {"stamina": 0.0, "survival": 0.0}
+    for n in NODES:
+        side = C.streak_side(n)
+        if side:
+            spent[side] += sum(node_level_cost(n, L) for L in range(1, profile.lv(n["id"]) + 1))
+    return streak_balance(spent["stamina"], spent["survival"])
+
+
+def overrun_window(F):
+    """Overrun penceresi (sn): Act 1-2'de overrun_s, Endless'ta (F200 ustu) endless_overrun_s (karar 12 Aralik 2026 (7))."""
+    return P["endless_overrun_s"] if F > P["act2_last_floor"] else P["overrun_s"]
+
+
+def streak_pct(stacks, per):
+    """Boss Streak yukunun yuzde degeri: (1+per)^min(yuk, streak_max) - 1 (yukler birbirini carpar; tek stat kaynagi)."""
+    return (1 + per) ** min(int(stacks), int(P["streak_max"])) - 1
 
 
 def stamina_drain_mult(pct_mult):
@@ -306,9 +404,12 @@ def slot_role(i, F):
 
 
 def group_size(F, n_slots):
-    """Kalabalik akis (GDD 2.3, karar 10 Aralik 2026 (7)): bir grubun yuva sayisi = ceil(yuva / floor_groups); ilk
-    katlarda grup kucuk baslar (en cok group_first + F - 1). En az 1."""
-    G = -(-int(n_slots) // int(P["floor_groups"]))
+    """Kalabalik akis (GDD 2.3, karar 10 Aralik 2026 (7)): bir grubun yuva sayisi = ceil(yuva / floor_groups); bolge
+    dense_from_region'dan itibaren floor_groups_dense grup (12 Aralik 2026 (6): savasilan kat ~25-30 sn; kat suresini
+    grup sayisi x haritayi gecis suresi belirler); ilk katlarda grup kucuk baslar (en cok group_first + F - 1). En az 1."""
+    dense = region_number(F) >= P["dense_from_region"] and F <= P["act2_last_floor"]   # Endless eski grupta (karar (7))
+    groups = P["floor_groups_dense"] if dense else P["floor_groups"]
+    G = -(-int(n_slots) // int(groups))
     return int(max(1, min(G, P["group_first"] + F - 1)))
 
 
@@ -324,10 +425,10 @@ def slot_spawn_s(i, F, n_slots):
 
 
 def top_start_floor(record_boss):
-    """En yuksek baslangic kati (GDD 2.4, karar 10 Aralik 2026 (4)): Boss'u bu dongude kesilmis en yuksek bolgenin
-    ilk kati (Rekor Boss F100 -> F91); bitmis bolge yoksa F1. Bolge bitmeden o bolgeden baslanamaz."""
+    """En yuksek baslangic kati (GDD 2.4, karar 12 Aralik 2026 (3): "bitirilen region'lar tekrar oynatilmasin"):
+    bu dongude oynanarak kesilen en yuksek Boss'un ARDINDAKI bolgenin ilk kati (F10 -> F11, F50 -> F51); Boss yoksa F1."""
     every = P["boss_every"]
-    return max(1, (int(record_boss) // every - 1) * every + 1)
+    return max(1, (int(record_boss) // every) * every + 1)
 
 
 def head_start_moncoin(F, density, floors):
@@ -497,6 +598,7 @@ class RunState:
         self.hero_hp = None
         self.second_wind_used = False
         self.kills = 0
+        self.shops = 0             # bu run'da gelen tuccar sayisi (ilki shop_first_mult ile satar)
         self.nc_earned = 0.0
         self.mc_earned = 0
         self.time = 0.0
@@ -513,6 +615,8 @@ class RunState:
         self.bosses_passed = 0       # Boss Pass ile gecilen Boss sayisi
         self.reclimb_time = None     # Rekor Boss'un ustune (yeni kata) ulasma suresi (sn)
         self.resolve = 0             # run basindaki Resolve yuku (profile.resolve)
+        self.streak = 0            # bu run'da kesilen yeni Region Boss sayisi (Boss Streak yuku)
+        self.streak_dmg = 0.0      # yuk basina hasar (run basinda profilin dengesinden; run icinde Node alinmaz)
         self.pending_cards = 0       # Kart Kilometre Tasi ile biriken, henuz secilmemis kart haklari
         self.cards_unpicked = 0      # run bittiginde secilmeden kalan kart haklari
         self.stamina = 0.0           # kalan Stamina (run basinda Max Stamina)
@@ -638,6 +742,10 @@ def build_stats(profile, run):
     if run.resolve:
         for stat in ("dmg_all_pct", "hero_hp_pct", "stamina_pct"):
             st.put("resolve", stat, P["resolve_per_stack"] * run.resolve)
+    # Boss Streak: run'da kesilen her yeni Region Boss hasari ve Max HP'yi carpar (yukler birbirini carpar; run'a ozel)
+    if run.streak:
+        st.put("streak", "dmg_all_pct", streak_pct(run.streak, run.streak_dmg))
+        st.put("streak", "hero_hp_pct", streak_pct(run.streak, P["streak_hp"]))
     # Rebirth / eternal
     if profile.eternal:
         st.put("eternal", "dmg_all_pct", P["eternal_power_per_rc"] * profile.eternal)
@@ -810,7 +918,7 @@ def compute_power(profile, run, st, F, vs_boss=False):
     regen_cap = P["regen_cap_endless"] if F > P["act2_last_floor"] else P["regen_cap"]
     regen = min(regen_cap, st.a("regen_pct") * st.mult("regen_mult_pct") + heal_skill) * max_hp
     armor_cap = P["armor_cap_endless"] if F > P["act2_last_floor"] else P["armor_cap"]
-    dr = min(armor_cap, st.a("armor_pts"))
+    dr = armor_reduction(st.a("armor_pts"), max_hp, floor_hit(F, profile.rebirths), armor_cap)
     cc_factor = (1.0 - min(P["sim_cc_cap"], cc)) * st.mult("enemy_dps_taken_pct")
     return dict(mouse_st=mouse_st, mouse_aoe=mouse_aoe, maj_st=maj_st, maj_aoe=maj_aoe, skills=skills, mark=mark, shred=shred,
                 execute=execute, cc_factor=cc_factor, max_hp=max_hp, regen=regen, dr=dr,
@@ -830,10 +938,10 @@ def army_total_dps(pw):
     return pw["mouse_st"] + pw["maj_st"] + sum(pw["mouse_aoe"]) + sum(pw["maj_aoe"])
 
 
-def overrun(enemies, pw):
-    """Ezici guc (Overrun): toplam DPS, katin toplam canini overrun_s icinde eritiyor mu (kat aninda duser)."""
+def overrun(enemies, pw, F):
+    """Ezici guc (Overrun): toplam DPS, katin toplam canini overrun_window(F) icinde eritiyor mu (kat aninda duser)."""
     total_hp = sum(e["hp"] for e in enemies)
-    return army_total_dps(pw) * P["overrun_s"] >= total_hp
+    return army_total_dps(pw) * overrun_window(F) >= total_hp
 
 
 def make_floor(F, density, enemy_speed_mult, execute, rebirths=0, count=None):
@@ -997,6 +1105,8 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
         for e in ([] if harmless else alive):
             if e["spawn"] <= t and e["dist"] <= e["stop"] + 0.01:
                 per_hit = e["dmg"] * (1 - pw["dr"]) * rage_mult   # paket: son uyesi dusene dek tek canavar gibi vurur
+                if run.kills == 0 and not killed:   # run'in ilk kesimine dek canavarlar yumusak vurur (rapor onerisi 7)
+                    per_hit *= P["first_kill_dmg_mult"]
                 if e["ranged"]:
                     per_hit *= st.mult("ranged_dmg_taken_pct")
                 per_hit = max(P["min_damage_per_hit"], per_hit)
@@ -1282,8 +1392,9 @@ def rebirth_nc_mult(profile):
     return P["rebirth_nodecoin_mult"] ** profile.rebirths
 
 
-def boss_fight(profile, run, st, F, espeed=1.0):
-    """F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc)."""
+def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
+    """F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc).
+    time_cap: Stamina'nin yettigi sure (karar 12 Aralik 2026 (3): Boss savasinda da Stamina azalir)."""
     pw = with_hero_skills(compute_power(profile, run, st, F, vs_boss=True), profile, boss=True)
     reg_d = REGIONS[region_index(F) - 1]
     rm = rebirth_enemy_dmg_mult(profile.rebirths)
@@ -1297,8 +1408,8 @@ def boss_fight(profile, run, st, F, espeed=1.0):
     poisoned = run.base["earth"] > 0 or run.evo_stars["earth"] > 0 or any(
         f["stars"] > 0 and "earth" in key for key, f in run.fusions.items())
     regen = BOSS_ABILITIES["regen"]["regen_pct"] * bhp if ("regen" in kit and pw["mark"] <= 0 and not poisoned) else 0.0
-    res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen, time_cap=240,
-                           kit=kit)
+    res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen,
+                           time_cap=min(240.0, time_cap), kit=kit)
     return res, t, [e for e in killed if not e.get("add")], pw
 
 
@@ -1307,19 +1418,21 @@ def do_run(profile, rng, start_floor=None, verbose=False):
     bitimi / kapi). Ilk run da normal bir run'dir (Root yokken yalnizca Mouse); Stamina bitince biter."""
     global ENDLESS_SHIFT
     ENDLESS_SHIFT = P["endless_asc_floors"] * profile.asc
-    # Momentum Climb (GDD §2.4, karar 10 Aralik 2026 (4)): Revive 0 Majimon ve 0 MonCoin ile secilen baslangic katindan.
-    # Baslangic yalnizca Boss'u bu dongude kesilmis bir bolgenin ilk kati olabilir ve Head Start Node'u ister; sim
-    # oyuncusu hep en yuksegini secer (start_floor verilirse en cok o kat).
+    # Momentum Climb (GDD §2.4, karar 10 Aralik 2026 (4); 12 Aralik 2026 (3)): Revive 0 Majimon ve 0 MonCoin ile secilen
+    # baslangic katindan. Baslangic yalnizca Boss'u bu dongude kesilmis bir bolgenin ilk kati olabilir; Node istemez
+    # (run kendiliginden en son bitirilen bolgeden baslar, atlanan katlar coin vermez; Head Start yalnizca baslangic
+    # parasi verir). Sim oyuncusu hep en yuksegini secer (start_floor verilirse en cok o kat).
     B = profile.record_boss()
     max_floor = profile.max_floor()
     st = build_stats(profile, RunState(1))
     # Bolge, bu dongude oynanarak bitirilince acilir (Remembered Path'in verdigi Boss'lar baslangic acmaz)
-    top = top_start_floor(profile.cycle_cleared) if st.a("head_start") > 0 else 1
+    top = top_start_floor(profile.cycle_cleared)
     # Gercek oyuncu gibi: en yuksek baslangicta hic kat gecemeden biten run'dan sonra bir bolge asagidan baslar
     top = max(1, top - P["boss_every"] * profile.start_drop)
-    S = max(1, min(start_floor or top, top, max_floor - 1))
+    S = max(1, min(start_floor or top, top, max_floor - P["boss_every"] + 1))   # F100 kesilince en cok F91 (Rebirth bekler)
     run = RunState(S)
     run.resolve = profile.resolve
+    run.streak_dmg = streak_dmg_per(profile_streak_balance(profile))   # Boss Streak dengesi (karar 12 Aralik 2026 (7))
     run.record_at_start = profile.endless_record
     run.record_boss = B
     st = build_stats(profile, run)
@@ -1331,9 +1444,20 @@ def do_run(profile, rng, start_floor=None, verbose=False):
     run.stamina_max = smax
     overflow = "rb_node_overflow" in profile.rb
 
+    def grow_stamina(st_now):
+        """Max Stamina run icinde buyurse (Trail Ration, kart) mevcut Stamina da ayni kadar artar (Godot
+        RunManager.refresh_max_stamina; karar 12 Aralik 2026 (3))."""
+        nonlocal smax
+        new = max_stamina(st_now.a("stamina_add"), st_now.mult("stamina_pct"), stamina_steps(profile.record_boss()))
+        if new > smax:
+            run.stamina = min(new, run.stamina + new - smax)
+            smax = new
+            run.stamina_max = new
+
     def drain(seconds, floor):
         """Stamina harcar; bittiyse True."""
-        run.stamina -= seconds * stamina_drain(floor) * dmult
+        # run.time bu sureyi zaten icerir: aralik [run.time - seconds, run.time]
+        run.stamina -= stamina_drain(floor) * dmult * run_fatigue_mult(floor, S) * late_fatigue_area(run.time - seconds, seconds)
         return run.stamina <= 1e-9
 
     def exhausted(floor):
@@ -1356,7 +1480,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.pending_cards += 1
     run.blitz_floors = S - 1
     # --- Head Start ve Revive duragi: harcanacak coin ya da kart varsa oyuncu alir, sonra Start Floor'a basar
-    hs = st.a("head_start") + (P["swift_return_head_start"] if "rb_swift_return" in profile.rb else 0.0)
+    hs = st.a("head_start") + (P["swift_return_head_start"] if "rb_swift_return" in profile.rb else 0.0) \
+        + (P["start_purse_floors"] if F > 1 else 0.0)   # ordusuz ilk kat asilabilsin (atlanan katlar yine coin vermez)
     if hs > 0:
         run.moncoin += head_start_moncoin(F, density, hs) * st.mult("moncoin_pct") * rebirth_mc_mult(profile)
     if run.moncoin > 0 or run.pending_cards > 0:
@@ -1370,6 +1495,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             ridx = (F - 1) // 10 + 1
             profile.region_first_seen.setdefault((profile.rebirths, ridx), profile.runs)
         st = build_stats(profile, run)
+        grow_stamina(st)
         density = int(st.a("wave_density"))
         espeed = st.mult("enemy_speed_pct")
         nc_mult = st.mult("nodecoin_pct") * rebirth_nc_mult(profile) * (1 + st.a("lucky_drop"))
@@ -1395,7 +1521,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
         cscale = trail_coin_scale(density, F, count)
         pw = compute_power(profile, run, st, F)
         whole = make_floor(F, density, espeed, pw["execute"], profile.rebirths, count)
-        over = overrun(whole, pw)
+        over = overrun(whole, pw, F)
         if over:
             # --- Overrun: ordu katin toplam canini overrun_s icinde eritiyor; kat aninda duser, Stamina azalmaz
             run.time += P["overrun_floor_s"]
@@ -1410,7 +1536,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
         else:
             pw = with_hero_skills(compute_power(profile, run, st, F), profile)
             enemies = make_floor(F, density, espeed, pw["execute"], profile.rebirths, count)
-            cap = run.stamina / (stamina_drain(F) * dmult)
+            cap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S)))
             res, t, killed = fight(enemies, pw, run, profile, st, F, time_cap=min(180.0, cap))
             run.time += t
             b = 0 if t < 5.0 else 1 if t < 15.0 else 2 if t < 40.0 else 3
@@ -1428,6 +1554,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
                 run.death_floor = F
                 run.death_reason = res
                 return finish_run(profile, run, verbose)
+            # savasilan kat bitince Max Stamina'nin bir payi geri gelir (karar 12 Aralik 2026 (4)); Boss kesimi doldurmaz
+            run.stamina = min(smax, run.stamina + floor_refund(F, S) * smax)
             spend(profile, run, st, F)
             st = build_stats(profile, run)
             # Sandik: savasilan katin sonunda dusebilir; oyuncu tiklayinca katin coin'inin bir payini verir (ortalama)
@@ -1437,6 +1565,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             # Tuccar: savasilan F5, F15, ... katlarinin sonunda uc mal sunar; teklif alinana / siradaki tuccara kadar bekler
             if shop_floor(F):
                 unit = moncoin_base(F) * floor_coin_units(density, F) * st.mult("moncoin_pct") * rebirth_mc_mult(profile)
+                unit *= P["shop_first_mult"] if run.shops == 0 else 1.0   # run'in ilk tuccari ucuz (rapor onerisi 6)
+                run.shops += 1
                 run.shop = dict(floor=F, wares=rng.sample([w["id"] for w in WARES], int(P["shop_choices"])), unit=unit)
                 spend(profile, run, st, F)
                 st = build_stats(profile, run)
@@ -1447,15 +1577,18 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.moncoin += moncoin_base(F) * bc * mc_mult
             run.nc_earned += nodecoin_base(F, overflow) * bc * nc_mult
             run.bosses_passed += 1
-            run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
             run.hero_hp = max(run.hero_hp, compute_power(profile, run, st, F)["max_hp"] * P["boss_kill_heal_pct"])
             run.asc_charges += asc_charge(F, run.record_at_start)
             st = build_stats(profile, run)
             spend(profile, run, st, F)
         elif is_boss_floor(F):
-            res, t, killed, pw = boss_fight(profile, run, st, F, espeed)
+            # Boss savasinda da Stamina azalir (karar 12 Aralik 2026 (3)); biterse run Boss katinda "exhausted" biter
+            bcap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S)))
+            res, t, killed, pw = boss_fight(profile, run, st, F, espeed, time_cap=bcap)
             run.time += t
             profile.boss_fights.append((profile.rebirths, F, res, round(t, 1), round(max(0.0, run.hero_hp) / pw["max_hp"], 2)))
+            if (res == "stall" and bcap < 240.0) or (res == "win" and drain(t, F)):
+                return exhausted(F)
             if res != "win":
                 run.death_floor = F
                 run.death_reason = "boss_" + res
@@ -1465,17 +1598,20 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.nc_earned += nodecoin_base(F, overflow) * bc * nc_mult
             run.kills += 1
             run.bosses_killed.append(F)
+            if F not in profile.boss_killed_cycle and F <= P["act2_last_floor"]:
+                # Boss Streak (karar 12 Aralik 2026 (5)): run'da kesilen her yeni Region Boss run sonuna dek hasari ve
+                # Max HP'yi buyutur; bir run birkac Boss gecebilir, uzunlugu build'den gelir. Endless'te yok (kendi
+                # kurallari: dongusel bolgeler, Eternal Ascension)
+                run.streak += 1
+                st = build_stats(profile, run)
             profile.cycle_cleared = max(profile.cycle_cleared, F)
-            run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
             run.hero_hp = max(run.hero_hp, compute_power(profile, run, st, F)["max_hp"] * P["boss_kill_heal_pct"])
             # MC: dongudeki ilk kesim
             if F not in profile.boss_killed_cycle:
                 profile.boss_killed_cycle.add(F)
                 profile.resolve = -1     # yeni Region Boss: Resolve sifirlanir (run sonunda 0 olur)
-                # yeni Rekor Boss: Max Stamina basamagi artabilir; Stamina yeni tavana dolar
-                smax = compute_power(profile, run, st, F)["max_stamina"]
-                run.stamina_max = smax
-                run.stamina = max(run.stamina, smax * P["boss_kill_stamina_pct"])
+                # yeni Rekor Boss: Max Stamina basamagi artabilir; mevcut Stamina eklenen kadar artar (dolum yok)
+                grow_stamina(st)
                 mcg = boss_mutatecoin(profile)
                 profile.mc += mcg
                 run.mc_earned += mcg
@@ -1563,6 +1699,7 @@ def finish_run(profile, run, verbose, rebirth=False):
                             overrun_floors=run.overrun_floors,
                             wave_s=[round(x, 1) for x in run.wave_s], wave_n=list(run.wave_n),
                             bosses_passed=run.bosses_passed, new_s=round(run.new_time, 1), smax=run.stamina_max,
+                            bosses_killed=len(run.bosses_killed),
                             open_levels=open_levels, buys=run.buys, idle_max=round(idle_max, 1), idle_floor=idle_floor,
                             idle_gaps=[(round(g, 1), f) for g, f in gaps if g >= 90.0], moncoin_left=run.moncoin,
                             reclimb_s=None if run.reclimb_time is None else round(run.reclimb_time, 1)))
@@ -1613,10 +1750,22 @@ def node_available(profile, n):
 #   priciest    : alabildiginin en pahalisi ("pahali olan iyidir")
 #   attack_first: once Attack + NajiMon dallari; artan NodeCoin ile diger dallarin en ucuzu (tek dala yuklenen oyuncu)
 #   health_first: once Health dali; artan NodeCoin ile diger dallarin en ucuzu
+#   stamina_heavy: planli, Stamina'ya x2, can / zirh'a x0.25 agirlik ("Stamina'ya yuklenen")
+#   hp_heavy    : planli, can / zirh'a x2, Stamina'ya x0.25 agirlik ("cana / zirha yuklenen")
 #   no_stamina  : planli, ama Stamina gövdesine hic dokunmaz
 #   no_build    : planli, ama MutateCoin harcamaz (element sinifi / Evolve acmaz)
-NODE_POLICIES = ("planned", "cheapest", "random", "priciest", "attack_first", "health_first", "no_stamina", "no_build")
+NODE_POLICIES = ("planned", "cheapest", "random", "priciest", "attack_first", "health_first", "stamina_heavy", "hp_heavy",
+                 "no_stamina", "no_build")
 POLICY_BRANCHES = {"attack_first": ("attack", "naji"), "health_first": ("health",)}
+# Iki sinir testi (karar 12 Aralik 2026 (5)): stamina_heavy Stamina'ya HEAVY_W_OWN kat, can / zirh'a HEAVY_W_OTHER kat
+# agirlik verir; hp_heavy tersi. Ikisi de hasar Node'larini planli oyuncu gibi alir.
+HEAVY_W_OWN, HEAVY_W_OTHER = 2.0, 0.25
+SURVIVAL_STATS = C.STREAK_SURVIVAL_STATS   # Boss Streak dengesiyle ayni tanim (tek kaynak content.py)
+
+
+def is_survival_node(n):
+    """Can / zirh / yenilenme veren Node (etkisi olumlu bir SURVIVAL_STATS stati)."""
+    return any(s in SURVIVAL_STATS and v > 0 for s, v in n["effects"])
 
 
 def nc_candidates(profile):
@@ -1634,14 +1783,18 @@ def pick_node(profile, cands):
     pol = profile.policy
     if not cands:
         return None
-    if pol in ("planned", "no_stamina", "no_build"):
+    if pol in ("planned", "no_stamina", "no_build", "stamina_heavy", "hp_heavy"):
         best = None
         for c, n in cands:
             if pol == "no_stamina" and n["branch"] == "stamina":
                 continue
             w = n["sim_w"]
-            if n["branch"] == "stamina" and profile.last_reason not in (None, "exhausted"):
+            if pol in ("planned", "no_build") and n["branch"] == "stamina" and profile.last_reason not in (None, "exhausted"):
                 w = STAMINA_W_WHEN_KILLED     # can bitip olen oyuncu once guc/can Node'larina bakar
+            if (pol == "stamina_heavy" and n["branch"] == "stamina") or (pol == "hp_heavy" and is_survival_node(n)):
+                w *= HEAVY_W_OWN
+            if (pol == "stamina_heavy" and is_survival_node(n)) or (pol == "hp_heavy" and n["branch"] == "stamina"):
+                w *= HEAVY_W_OTHER
             if best is None or c / w < best[0]:
                 best = (c / w, c, n)
         if best is None or best[1] > profile.nc:

@@ -58,6 +58,15 @@ const FX_HIT_ALPHA := 0.72
 
 var _numbers: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
+var _areas: Array[Dictionary] = []   # Majimon skill areas flashing on the ground: {areas, pts, t, c}
+## Most skill areas on the ground at once (older ones go first).
+const AREA_MAX := 8
+## Peak opacity of a skill area's fill (its edge is drawn twice as strong).
+const AREA_ALPHA := 0.16
+## Half height of a fissure: it cuts across every lane of the widest map.
+const FISSURE_HALF_H := 200.0
+## How far a lane wave runs past its main target (world px).
+const LANE_RUN := 260.0
 var _opened: Array[Dictionary] = []   # chests just opened: {p, t (seconds left), coins: [{v, d, gem}]}
 var _chest_born: Dictionary = {}      # chest position -> clock time it dropped (the drop-in animation)
 ## World height of a chest, its drop-in time, how long an opened one plays and how many coins fly out of it.
@@ -93,6 +102,7 @@ const BG_BASE := Color("#141C2C")
 
 ## Subscribes to combat feedback signals.
 func _ready() -> void:
+	add_to_group(&"world_view")   # the TEST-ONLY click simulator finds the field here (TestClicker)
 	_back = Node2D.new()
 	_back.show_behind_parent = true
 	_back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -111,6 +121,7 @@ func _ready() -> void:
 	EventBus.mouse_struck.connect(_on_strike)
 	EventBus.majimon_attacked.connect(_on_shot)
 	EventBus.majimon_hit.connect(_on_hit_fx)
+	EventBus.majimon_skill_area.connect(_on_skill_area)
 	EventBus.projectile_destroyed.connect(func(p: Vector2) -> void: _on_strike(p, BossAI.PROJECTILE_RADIUS * 2.0))
 	EventBus.card_effect.connect(_on_card_effect)
 	EventBus.hero_skill_used.connect(_on_hero_skill)
@@ -155,6 +166,10 @@ func _process(delta: float) -> void:
 	for r in _rings:
 		r["t"] = float(r["t"]) + delta
 	_rings = _rings.filter(func(r: Dictionary) -> bool: return float(r["t"]) < RING_LIFE)
+	var area_life := float(GameData.P["skill_area_flash_s"])
+	for ar in _areas:
+		ar["t"] = float(ar["t"]) + delta
+	_areas = _areas.filter(func(ar: Dictionary) -> bool: return float(ar["t"]) < area_life)
 	for o: Dictionary in _opened:
 		o["t"] = float(o["t"]) - delta
 	_opened = _opened.filter(func(o: Dictionary) -> bool: return float(o["t"]) > 0.0)
@@ -328,6 +343,7 @@ func _draw() -> void:
 	var foes: Array = [] if RunManager.intro_left > 0.0 else RunManager.combat.active()   # the stream shows after the Revive intro
 	foes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))   # lower lanes in front
 	_draw_shadows(foes, hero_at, hero_h)   # every shadow first: a shadow never covers a body
+	_draw_skill_areas()   # on the ground, under every body
 	_draw_army()
 	if not Visuals.draw_hero(self, _hero.clip(), _hero.time(), hero_at, hero_h, hero_tint):
 		var hero_tex := Visuals.texture("hero", "hero")
@@ -880,6 +896,57 @@ func _on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts:
 		if _rings.size() > 40:
 			_rings.pop_front()
 		_rings.append({"p": target, "r": 24.0, "t": 0.0, "c": Visuals.class_color(first)})
+
+
+## A Majimon skill struck its area (GDD 4.1): the area flashes on the ground for skill_area_flash_s in the class colour.
+func _on_skill_area(cid: String, _evolved: bool, areas: Array, points: Array[Vector2]) -> void:
+	if points.is_empty():
+		return
+	if _areas.size() >= AREA_MAX:
+		_areas.pop_front()
+	_areas.append({"areas": areas, "pts": points.duplicate(), "t": 0.0, "c": Visuals.class_color(cid.get_slice("+", 0))})
+
+
+## Draws the skill areas (GDD 4.1): cone from the hero, lane wave, fissure across the lanes, circles and the hero ring
+## as soft ground shapes; a chain as lines from body to body. They fade out over skill_area_flash_s.
+func _draw_skill_areas() -> void:
+	var life := float(GameData.P["skill_area_flash_s"])
+	var h := CombatSim.HERO_POS
+	for ar in _areas:
+		var k := 1.0 - float(ar["t"]) / life
+		var fill := Color(ar["c"], AREA_ALPHA * k)
+		var edge := Color(ar["c"], AREA_ALPHA * 2.0 * k)
+		var pts: Array = ar["pts"]
+		var p0: Vector2 = pts[0]
+		for a: Array in ar["areas"]:
+			var size := float(a[1])
+			match str(a[0]):
+				"chain":
+					if pts.size() > 1:
+						draw_polyline(PackedVector2Array(pts), edge, 3.0)
+				"cone":
+					var dir := (p0 - h).normalized() if p0.distance_to(h) > 1.0 else Vector2.RIGHT
+					var reach := p0.distance_to(h) + float(GameData.P["skill_cone_reach_px"]) * (float(a[2]) if a.size() > 2 else 1.0)
+					var poly := PackedVector2Array([h])
+					for i in 9:
+						poly.append(h + dir.rotated(deg_to_rad(lerpf(-size, size, i / 8.0))) * reach)
+					draw_colored_polygon(poly, fill)
+					poly.append(h)
+					draw_polyline(poly, edge, 1.5)
+				"lane":
+					var r := Rect2(h.x, p0.y - size, p0.x - h.x + LANE_RUN, size * 2.0)
+					draw_rect(r, fill)
+					draw_rect(r, edge, false, 1.5)
+				"fissure":
+					var r := Rect2(p0.x - size, h.y - FISSURE_HALF_H, size * 2.0, FISSURE_HALF_H * 2.0)
+					draw_rect(r, fill)
+					draw_rect(r, edge, false, 1.5)
+				"hero":
+					draw_circle(h, size, fill)
+					draw_arc(h, size, 0.0, TAU, 48, edge, 1.5)
+				_:
+					draw_circle(p0, size, fill)
+					draw_arc(p0, size, 0.0, TAU, 40, edge, 1.5)
 
 
 ## A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster, and the

@@ -218,7 +218,7 @@ for n in C.NODES:
         parent=n["parent"], max_lv=n["max_lv"], currency=n["currency"], costs=n["costs"], level_tf=n["level_tf"],
         effects=[[s, v] for s, v in n["effects"]], unlocks=n["unlocks"], sealed_until_rebirth=n["sealed_until_rebirth"],
         excludes=n["excludes"], needs=n["needs"], per_class=n["per_class"], req_rebirth=n["req_rebirth"],
-        icon=C.node_icon(n)))
+        icon=C.node_icon(n), streak_side=C.streak_side(n)))
 dump("nodes.json", nodes_out)
 
 dump("rebirth_nodes.json", [dict(id=n["id"], name=n["name"], path=n["path"], cost=n["cost"], parent=n["parent"],
@@ -342,7 +342,7 @@ for F in [1, 9, 10, 11, 25, 51, 91, 100, 101, 150, 191, 200, 201, 500, 999]:
     tv("map_cap", [F], S.map_cap(F))
     tv("map_speed_mult", [F], S.map_speed_mult(F))
 # Kalabalik akis (karar 10 Aralik 2026 (7)): grup boyu (ilk katlarda kucuk) ve yuvanin dogus zamani (Suru grubun arkasindan)
-for F in [1, 2, 3, 4, 5, 6, 10, 25, 101, 999]:
+for F in [1, 2, 3, 4, 5, 6, 10, 15, 20, 21, 25, 101, 200, 201, 999]:   # 20 / 21 ve 200 / 201: yogun kat sinirlari
     for slots in [1, 5, 20, 21, 50, 98]:
         tv("group_size", [F, slots], S.group_size(F, slots))
     for slots in [20, 50]:
@@ -393,6 +393,20 @@ for F, d, n in [(1, 0, 1.0), (1, 2, 3.0), (11, 0, 0.5), (51, 1, 5.0), (121, 3, 2
     tv("head_start_moncoin", [F, d, n], S.head_start_moncoin(F, d, n))
 for rb in [0, 1, 3, 10]:
     tv("rebirth_enemy_dmg_mult", [rb], S.rebirth_enemy_dmg_mult(rb))
+for F, S0 in [(1, 1), (10, 1), (11, 1), (25, 11), (31, 11), (41, 11), (60, 11), (81, 11), (95, 51), (150, 101), (250, 101)]:
+    tv("floor_refund", [F, S0], S.floor_refund(F, S0))
+    tv("run_fatigue_mult", [F, S0], S.run_fatigue_mult(F, S0))
+for t in [0.0, 120.0, 599.0, 600.0, 630.0, 660.0, 780.0, 900.0]:
+    tv("late_fatigue_mult", [t], S.late_fatigue_mult(t))
+for n, per in [(0, 5.0), (1, 5.0), (2, 1.0), (3, 5.0), (4, 5.0), (7, 1.0), (1, 0.0)]:
+    tv("streak_pct", [n, per], S.streak_pct(n, per))
+# Boss Streak dengesi ve Endless'in Overrun penceresi (karar 12 Aralik 2026 (7))
+for s_nc, h_nc in [(0, 0), (0, 50), (40, 0), (10, 20), (20, 10), (300, 300), (1, 1000)]:
+    tv("streak_balance", [s_nc, h_nc], S.streak_balance(s_nc, h_nc))
+for bal in [0.0, 0.25, 0.5, 1.0]:
+    tv("streak_dmg_per", [bal], S.streak_dmg_per(bal))
+for F in [1, 100, 200, 201, 999]:
+    tv("overrun_window", [F], S.overrun_window(F))
 for res, new_boss, lost in [(0, False, True), (3, False, True), (29, False, True), (30, False, True), (12, True, True),
                             (12, True, False), (5, False, False), (0, False, False), (0, True, False)]:
     tv("resolve_after_run", [res, new_boss, lost], S.resolve_after_run(res, new_boss, lost))
@@ -453,6 +467,10 @@ for add, m, steps in [(0.0, 1.0, 0), (8.0, 1.0, 0), (220.0, 1.0, 0), (220.0, 5.0
     tv("max_stamina", [add, m, steps], S.max_stamina(add, m, steps))
 for m in [1.0, 0.8, 0.6, 0.4, 0.3, 0.0]:
     tv("stamina_drain_mult", [m], S.stamina_drain_mult(m))
+# Armor (GDD 3.5, karar 12 Aralik 2026 (3)): katin olagan vurusuna gore kesilen pay, en cok cap
+for pts, hp, hit, cap in [(0.0, 100.0, 5.0, 0.75), (0.05, 100.0, 1.0, 0.75), (0.15, 300.0, 3.0, 0.75), (0.15, 300.0, 12.0, 0.75),
+                          (1.0, 100.0, 1.0, 0.75), (5.0, 1e6, 10.0, 0.8), (0.3, 0.5, 2.0, 0.75), (0.2, 50.0, 0.0, 0.75)]:
+    tv("armor_reduction", [pts, hp, hit, cap], S.armor_reduction(pts, hp, hit, cap))
 
 # Savas senaryolari (GDD §15.6-B test 7): sabit ordu, F30/F60/F100'de SCEN_FLOORS tam kat (tek canavar akisi), her kat
 # tam canla. Ordular katlar Kat Ofkesi'ne girmeden bitecek ve dusmanlar menzilde anlamli sure kalacak sekilde
@@ -469,7 +487,7 @@ COMBAT_SCENARIOS = [
      {"naji": 6, "fire": 14, "earth": 10, "light": 8}, {"naji": (2, 20.0)}),
     (100, {"awakening": 1, "auto_strike": 1, "unlock_fire": 1, "unlock_void": 1, "unlock_death": 1, "unlock_life": 1,
            "novaji_evolve": 1, "evolve_fire": 1, "evolve_death": 1, "life_passive": 1, "death_passive": 1},
-     {"mouse_attack": 172, "hero_vitality": 158, "cp:naji": 198, "cp:fire": 198, "cp:void": 198, "cp:death": 198,
+     {"mouse_attack": 172, "hero_vitality": 161, "cp:naji": 198, "cp:fire": 198, "cp:void": 198, "cp:death": 198,
       "cp:life": 198, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
@@ -478,9 +496,11 @@ SCEN_FLOORS = 4
 SCEN_RELOAD_S = 2.0   # Godot run_tests.gd SCENARIO_RELOAD_S: her kattan once bos sahnede Majimon yetenek sayaclari dolar
 # Hasar toleransi: Majimon yetenekleri patlama oldugu icin (sim.fight, 10 Aralik 2026 (7)) kalabalik akista ana karaktere
 # vuran canavar sayisi yetenek zamanlamasina cok duyarlidir; SCEN_FLOORS kat ortalamasi alinir. F100'de (10 serit, buyuk
-# Evolved ordusu) Godot'un ayrik savasi sim'den hala ~%50-60 fazla hasar aliyor (bilinen model farki, TECHNICAL §9.3);
-# sure toleransi (%15) her senaryoda gecerlidir.
-SCEN_DMG_TOL = {30: 0.30, 60: 0.30, 100: 0.70}
+# Evolved ordusu) Godot'un ayrik savasi sim'den ~%50-70 fazla hasar aliyor (bilinen model farki, TECHNICAL §9.3); yetenek
+# alanlari (12 Aralik 2026 (3): canavarlar seritlere dagilinca yetenek yalnizca yakindakilere vurur) ~%10-15 daha ekledi,
+# bu yuzden F100 siniri 0.70 -> 1.00. Sure toleransi (%15) her senaryoda gecerlidir. F100 ordusunun Vitality'si 158 -> 161:
+# ilk tohumun ilk kati alansiz hedeflemede de canin %10'uyla bitiyordu (esik testi degil, sapma testi).
+SCEN_DMG_TOL = {30: 0.30, 60: 0.30, 100: 1.00}
 for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     pr = S.Profile()
     pr.nodes = dict(nodes)

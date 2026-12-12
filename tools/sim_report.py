@@ -62,18 +62,22 @@ def endless_probe(seed=1):
 DEV_PROFILE_RECORDS = {"f50": (0, 50), "f100": (0, 90), "r1": (1, 0), "act2": (1, 150), "crown": (None, 200)}
 
 
-def _dev_snapshot(prof):
-    """Sim oyuncusunun profili, Godot DevSaves'in yukleyecegi bicimde."""
-    return dict(record=max(prof.boss_killed_cycle, default=0), nodes=dict(prof.nodes), nodecoin=prof.nc,
+def _dev_snapshot(prof, cap=None):
+    """Sim oyuncusunun profili, Godot DevSaves'in yukleyecegi bicimde. cap: R0 profillerinde Rekor bu Boss'ta kesilir
+    (Boss Streak bir run'da birkac Boss gecirir; F100 profili "kapi onde, Rekor F90" olmali)."""
+    keep = (lambda f: True) if cap is None else (lambda f: f <= cap)
+    killed = sorted(f for f in prof.boss_killed_cycle if keep(f))
+    return dict(record=max(killed, default=0), nodes=dict(prof.nodes), nodecoin=prof.nc,
                 mutatecoin=prof.mc, runs=prof.runs, hours=round(prof.time / 3600, 2), resolve=prof.resolve,
                 rebirths=prof.rebirths, rebirthcoin=prof.rc, rc_earned=prof.rc_earned, rb=sorted(prof.rb),
-                killed=sorted(prof.boss_killed_cycle), killed_ever=sorted(prof.boss_killed_ever), crown=prof.crown,
-                cycle_cleared=prof.cycle_cleared)
+                killed=killed, killed_ever=sorted(f for f in prof.boss_killed_ever if keep(f)), crown=prof.crown,
+                cycle_cleared=prof.cycle_cleared if cap is None else min(prof.cycle_cleared, cap))
 
 
 def dev_profiles(seed=1):
     """F12 test profilleri (GDD §12.5): sim oyuncusunun Rekor Boss'u F50 / F90'a ilk ulastigi, ilk Rebirth'i yaptigi,
-    Act 2'de F150'yi ilk gectigi (Rebirth'ten hemen once) ve Crown'u aldigi run'in sonundaki hali (Node'lar,
+    Act 2'de F150'yi ilk gectigi (Rebirth'ten hemen once; olmazsa Act 2'deki en yuksek Rebirth ani) ve Crown'u aldigi run'in sonundaki hali
+    (R0 profilleri, Rebirth ayni run'da olursa Rebirth'ten hemen onceki an; Node'lar,
     coin'ler, Rebirth agaci). Godot DevSaves bunu dev_profiles.json'dan yukler; boylece test profili gercek bir
     oyuncunun o andaki gucundedir, el yapimi bir alim kuralinin degil."""
     import random
@@ -83,12 +87,20 @@ def dev_profiles(seed=1):
     prof.policy = "planned"
     prof.policy_rng = random.Random(seed * 7919 + 13)
     out = {}
+    fallback = {}
     orig = sim.do_rebirth
 
     def before_rebirth(profile):
         rec = max(profile.boss_killed_cycle, default=0)
+        for kind, (R, need) in DEV_PROFILE_RECORDS.items():
+            # Boss Streak bir run'da F90 ve F100'u birlikte gecirebilir: Rebirth run icinde olur, run sonunda profil artik
+            # R0 degildir. R0 profilleri bu yuzden Rebirth'ten hemen onceki anda da yakalanir.
+            if R == 0 and kind not in out and profile.rebirths == 0 and rec >= need:
+                out[kind] = _dev_snapshot(profile, cap=need)
         if "act2" not in out and profile.rebirths >= 1 and rec >= DEV_PROFILE_RECORDS["act2"][1]:
             out["act2"] = _dev_snapshot(profile)
+        elif "act2" not in out and profile.rebirths >= 1 and rec > fallback.get("act2_reb", {}).get("record", 100):
+            fallback["act2_reb"] = _dev_snapshot(profile)   # Act 2'de Rebirth'ten hemen onceki en yuksek an (F150'nin alti)
         return orig(profile)
     sim.do_rebirth = before_rebirth
     try:
@@ -105,7 +117,11 @@ def dev_profiles(seed=1):
                 else:
                     ok = prof.rebirths >= R and record >= rec
                 if ok:
-                    out[kind] = _dev_snapshot(prof)
+                    out[kind] = _dev_snapshot(prof, cap=rec if R == 0 else None)
+            if "crown" in out and "act2" not in out and "act2_reb" in fallback:
+                out["act2"] = fallback["act2_reb"]   # Boss Streak F1xx -> F200'u tek run'da gecer: F150'de Rebirth ani olmayabilir
+            if "crown" in out:
+                break   # Crown'dan sonra beklenecek an yok (eksik profil export_json'da hata verir, dongu takilmaz)
     finally:
         sim.do_rebirth = orig
     return out

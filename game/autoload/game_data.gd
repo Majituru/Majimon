@@ -7,7 +7,7 @@ const SCHEMA_VERSION := "2.0"
 const DATA_DIR := "res://data/"
 ## params.json keys that are written as integers.
 const INT_PARAMS := [
-	"floor_slots", "density_slots", "floor_groups", "group_first", "map_cap_base", "map_cap_step", "map_cap_max", "map_lanes_min", "boss_every", "milestone_every", "act1_last_floor", "act2_last_floor",
+	"floor_slots", "density_slots", "floor_groups", "floor_groups_dense", "dense_from_region", "group_first", "map_cap_base", "map_cap_step", "map_cap_max", "map_lanes_min", "boss_every", "milestone_every", "act1_last_floor", "act2_last_floor",
 	"endless_last_floor", "endless_upgrade_cap_per_floor", "endless_asc_floors", "endless_asc_band",
 	"mouse_base_radius_px", "upgrade_cap_base", "upgrade_cap_per_rebirth", "stack_tier_volley", "stack_tier_trail", "volley_bolts", "volley_focus_default",
 	"evolve_req_base", "evolve_req_min", "card_choices_base", "crown_ascension", "region_advantage_tier",

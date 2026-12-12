@@ -5,6 +5,146 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-12 (37) — Endless eski hızında, alımsız süre ipucu, Boss Streak dengesi (kapalı)
+
+**Neden:** kullanıcı kararı 12 Aralık 2026 (7): (36)'nın önceliği kalır (yalnız Stamina asla en hızlı değil, run başına en çok 3 Boss), run uzunlukları ve Overrun 1.5 sn kabul; isteğe bağlı olarak "scale the Boss Streak reward by the weaker of the two stats (stamina vs HP/armor investment)" (dengeli build ~%10–15 daha sık 2–3 Boss, tek yönlü build kazanmasın); Endless'ın 2.1 → 8.2 sa uzaması yoğun katların yan etkisiyse ~2–3 sa'e dönsün; ~90 sn alımsız kalan oyuncuya Retreat + Node ağacı ipucu.
+
+**Ölçülenler:**
+- Endless'ın uzaması kasıtlı değildi: yoğun katlar 8 grup Endless'ta da geçerliydi (8.2 sa; yalnız F200'e kadar → 3.6 sa) ve dar Overrun penceresi Endless'ta da geçerliydi (3.6 → 2.1 sa, (35)'teki değer).
+- Denge (Stamina ve can / zırh Node'larına harcanan NodeCoin'in küçüğü / büyüğü) build tiplerini ayırıyor: dengeli medyan 0.47, yalnız Stamina 0.02, can / zırh 0.22. Bonus 1 / 2 / 3 → dengeli build'in Boss kesen run'larında 2–3 Boss payı %7 / %12 / %9; yalnız Stamina her ayarda değişmedi (Act 1 4.0 sa). Ama can / zırh build'i ilk Boss run'ında Stamina'ya 85, cana 102 NC harcamış görünüyor (denge 0.83; ucuz can Node'ları erken biter): bonus 2 ile bu run 3–4 Boss geçti, 24–26 kat Overrun. Bonus bu yüzden 0 (kapalı); kod, vektörler ve testler yerinde.
+
+**Ne değişti:**
+- `tools/content.py`: `streak_bal_bonus` 0 (kapalı; yük başına hasar `streak_dmg` + bu × denge), `endless_overrun_s` 5, `no_buy_hint_s` 90; `STREAK_SURVIVAL_STATS` + `streak_side(n)` (sim'in `SURVIVAL_STATS`'ı artık buradan); §11 `ui.hint.no_buy`, `ui.climb.streak_bal` (rozet ipucu, yalnızca bonus açıkken eklenir).
+- `tools/sim.py`: `streak_balance`, `streak_dmg_per`, `profile_streak_balance` (run başında `run.streak_dmg`), `overrun_window(F)` (`overrun(enemies, pw, F)`), `group_size` yoğun katları F200'e kadar uygular. `tools/export_json.py`: `nodes.json` `streak_side` alanı; `streak_balance` / `streak_dmg_per` / `overrun_window` vektörleri, `group_size` / `slot_spawn_s` için F200 / F201.
+- Godot: `game/scripts/systems/formulas.gd` (`streak_balance`, `streak_dmg_per`, `overrun_window`, `group_size`), `game/autoload/profile.gd::streak_balance`, `game/autoload/stat_system.gd` (yük hasarı), `game/autoload/run_manager.gd::_try_overrun`, `game/scripts/systems/spending.gd::cheapest_price`, `game/scenes/ui/hint_bubble.gd::show_again`, `game/scenes/ui/hud.gd::_watch_purchases` (savaşta `no_buy_hint_s` sn alım yok ve hiçbir şeye para yetmiyor → run'da bir kez ipucu) ve rozet ipucundaki yük değeri; testler: denge (yalnız Stamina ağacı 0, iki taraf birlikte yükü büyütür), ipucu (erken çıkmaz, 90 sn sonra çıkar, run'da bir kez).
+- Belgeler: GDD §2.3 (yoğun katlar F200'e kadar), §2.4 (Boss Streak dengesi, Endless Overrun penceresi), §12.4 (alımsız süre ipucu), §18 karar satırı (7); CLAUDE.md; TECHNICAL §4.25, §5 vektör tablosu, §7.
+
+**Doğrulama:** tam hat; crosscheck 48 kontrolün hepsi geçti; `build_map.py --check` temiz; Godot 2613 geçti / 0 kaldı (yeni: denge, alımsız süre ipucu). Sim (dengeli, 6 tohum): Act 1 2.97–3.73 sa (ort. 3.48), F200 5.0–6.1 sa, en kötü normal Boss 10 run, milestone 11, ilk Boss 13.9 dk, ilk run 20 sn, alımsız en çok 111 sn, en uzun run 11.3 dk; **Endless 8.2 → 2.1 sa** (en uzun run 5.2 dk, alımsız en çok 58 sn). Bonus kapalı olduğundan Act 1–2 sayıları (36) ile aynı: yalnız Stamina her tohumda dengeliden yavaş, run başına en çok 3 Boss; can / zırh run'larının %73'ü Stamina ile biter. `playtest.py 4`: en uzun run ≤ 12 dk; random / priciest / health_first / hp_heavy F61–F92 başlangıçlı ölümle biten run'larda 120–161 sn alımsız (ipucu 90 sn'de çıkar).
+
+## 2026-12-12 (36) — Bölge 3+ yoğun katlar, Boss Streak yalnız hasar, Geç Yorgunluk rozeti
+
+**Neden:** kullanıcı kararı 12 Aralık 2026 (6): Boss ölçütleri gevşetilmez (normal ≤12, milestone ≤14 run; (35)'te 20 / 21 run'luk duvar vardı); yeni sistem eklenmeden katlar uzar ("From region 3 on, make floors denser so a fought floor takes ~25–30 s"), Boss Streak sonrası Overrun azalır, dengeli build 2–3 Boss = 8–12 dk; yalnız Stamina build'i Act 1'i en hızlı bitirmez ve 3 Boss'u geçmez; can / zırh build'inin run'larının %60+'ı Stamina ile biter; Geç Yorgunluk kalırsa HUD'da açıkça görünür.
+
+**Ölçülenler (karar için):**
+- Kat süresini can değil grup sayısı belirler: sahne boşalınca sıradaki grup hemen gelir ve canavar haritayı hep aynı sürede geçer. Kat paketinin canı ×1.5 / ×2 → bölge 3+ kat medyanı 19.4 → 20.7 / 21.1 sn (Act 1 4.6 / 5.6 sa'e uzadı). Grup sayısı 4 / 5 / 6 / 7 → 21.1 / 23.2 / 24.6 / 26.6 sn. Can çarpanı (`floor_horde_mult`) bu yüzden eklenmedi.
+- Boss asıl eleme değil: yalnız Stamina build'i Boss'u 6–10 sn'de %90+ canla geçiyor (uzun run → çok upgrade); run'ların çoğu bölgenin kendi katlarında bitiyor. Boss vuruşu ×2–3 (`boss_dmg_mult` 6 / 10) Stamina build'ini ayırmadı, bazı ayarlarda hızlandırdı.
+- Yalnız Stamina build'inin hızlı olmasının nedeni Boss Streak'in Max HP yükü: Boss'u bir kez geçen düşük canlı build, yükün canıyla sonraki bölgeleri de geçiyordu (en hızlı tohum: F1→F41 4 Boss). `streak_hp` 0 olunca sonraki bölge can / zırh kontrolü olur.
+- Build'in ilk Boss'u kestiği run F1'den başlar ve Boss Streak yüküyle F1–F40'ın ~30 katını Overrun'la düşürüyordu (dengeli build 3 Boss / 3 dk, yalnız Stamina 4 Boss / 3.4 dk, 8 tohumun 7'sinde). Yük 0 → Overrun 0 ama run 1 Boss; yük ×2 → 8–15 Overrun katı: sonraki Boss'a taşıyan her yük, 5 sn'lik Overrun penceresinde bölgenin ilk katlarını da eritiyor (5 sn'de kat eriten güç sonraki Boss'u ~15 sn'de keser). Pencere 1.5 sn → ilk Boss run'ında 0–8 Overrun katı, yalnız Stamina en çok 3 Boss.
+- Uzun katlarda dengeli build ikinci bölgesinde Stamina'sız kalıyordu (Max Stamina cephe bölgesinde ~2 katlık tüketim); Run Yorgunluğu 1.5 bunu ağırlaştırıyordu.
+
+**Ne değişti:**
+- `tools/content.py` PARAMS: yeni `dense_from_region` 3, `floor_groups_dense` 8 (Overrun penceresi daralınca kolay katlar da savaşılıyor, 7 grupla medyan 23.6 sn kaldı); `streak_dmg` 5 → 3, `streak_hp` 1.5 → 0; `floor_clear_stamina` 0.15 → 0.25, `floor_clear_decay` 0.03 → 0.07 (run içinde 25 → 18 → 11 → 4 → 0); `run_fatigue` 1.5 → 1.0 (kural yerinde, etkisiz); `late_fatigue_start_s` 600 → 540 (çift 30 sn kalır; olmadan en uzun run 16 dk); `node_cost_lift` 1.0 → 0.6 (katlar uzayınca Act 1 uzadı); `overrun_s` 5 → 1.5 (kullanıcının saydığı dört ayarın dışında, aşağıdaki ölçümle). §11: `ui.hud.fatigue_soon`, `ui.hud.fatigue`, `ui.hud.fatigue_tip`, `ui.climb.streak_tip_dmg`.
+- `tools/sim.py::group_size`: bölge `dense_from_region`'dan itibaren `floor_groups_dense` grup. `tools/export_json.py`: `group_size` / `slot_spawn_s` vektörlerine F15, F20, F21 (sınır).
+- Godot: `game/scripts/systems/formulas.gd::group_size` aynı kural; `game/autoload/game_data.gd` `INT_PARAMS`'a iki anahtar; `game/scenes/ui/hud.gd::_update_fatigue` Stamina satırında Geç Yorgunluk rozeti (son 60 sn turuncu "Tired in 20s" geri sayımı, sonra kırmızı "Tired ×2" çarpanı, üstüne gelince kural), Boss Streak rozetinin ipucu `streak_hp` 0 iken yalnız hasarı anlatır; `game/tests/run_tests.gd` rozet testi (gizli → geri sayım → çarpan).
+- `tools/sim_report.py::dev_profiles`: Boss Streak dengeli build'e F90 ve F100'ü aynı run'da geçirip run içinde Rebirth yaptırınca F100 test profili (R0, Rekor F90) yakalanmıyor, `export_json` duruyordu. R0 profilleri Rebirth'ten hemen önceki anda da alınır; `_dev_snapshot(cap=)` Rekor'u hedef Boss'ta keser (F100 profili kapı önde kalır).
+- Belgeler: GDD §2.3 grup boyu, §2.4 Boss Streak, §2.6 kat iadesi / Run Yorgunluğu / Geç Yorgunluk (HUD), §18 karar satırı (6) ((5) satırına "sayılar bugünkü değerdir" notu); CLAUDE.md özet + karar satırı; TECHNICAL §4.25 (yoğun katlar, rozet), §5 vektör sayısı, §7 satırı.
+
+**Doğrulama:** tam hat; crosscheck 48 kontrolün hepsi geçti; `build_map.py --check` temiz; Godot 2540 geçti / 0 kaldı (iki harita testi katın son grubunun doğuş saatine kadar bekleyecek şekilde düzeltildi: `tests/run_tests.gd::_last_spawn`; yeni rozet testi). Sim (dengeli, 6 tohum): Act 1 2.97–3.73 sa (ort. 3.48), F200 5.0–6.1 sa, en kötü normal Boss 10 run, milestone 11 run, ilk Boss 13.9 dk, ilk run 20 sn, alımsız en çok 111 sn, en uzun run 11.3 dk, yeniden tırmanış medyanı 0.2 dk, Endless 8.2 sa; bölge 3+ savaşılan kat medyanı 25.6 sn (bölge 1–2: 13.2). Yalnız Stamina: Act 1 3.58–4.38 sa (her tohumda dengeli build'den yavaş); ilk Boss run'ı 3 Boss, sonraki Act 1 run'larında en çok 3 Boss (394 run'da 1), 4+ yok. Can / zırh: run'ların %73'ü Stamina ile biter. Dengeli build'in 2–3 Boss geçen run'ı 6.8–10.2 dk ama seyrek (Boss kesen run'ların %4'ü). `playtest.py 4`: 10 tipin hepsinde en uzun run ≤ 12 dk; random / priciest / health_first F61 / F91 başlangıçlı, ölümle biten run'larda 120–161 sn alımsız (açık nokta).
+
+## 2026-12-12 (35) — Bir run birkaç Boss geçebilir: Boss Streak, Run Yorgunluğu, Geç Yorgunluk, azalan kat iadesi
+
+**Neden:** kullanıcı kararı (seçenek 2): "a run can pass several bosses, so run length comes from the build" — zayıf build 2–4 dk'da ilk Boss'ta ölür, dengeli build 2–3 Boss / 8–15 dk, en iyi build de ~15 dk'da biter; "iki sınır" kalır (her Boss can / zırh kontrolü; kat iadesi run içinde bölge bölge azalır); Act 1 2.5–7.5 sa Node fiyatıyla korunur, kat eklenmez. Ölçüm: run içi güç (upgrade seviyeleri) kat başına ~×1.10 büyür, düşman canı ×`hp_growth`; Boss'u geçen run bile sonraki bölgede 3–5 kat sonra ölüyordu (sonsuz Stamina ile de). Büyük Boss MonCoin'i ve yükseltme tavanını kaldırmak işe yaramadı (denendi, geri alındı).
+
+**Ne değişti:**
+- **Boss Streak:** run'da kesilen her yeni Region Boss (döngüde ilk kesim, F200'e kadar; Endless'te yok) run sonuna dek hasar ×(1+`streak_dmg`), Max HP ×(1+`streak_hp`); yükler çarpılır, en çok `streak_max`. Stat kaynağı `streak`; HUD rozeti + ipucu; `run.streak` anlık kayıtta. Endless'te yük, Crown'u erkene çekip Endless'te duvar yaptığı için kapalı.
+- **Kat iadesi azalır:** `floor_clear_stamina` run'ın ilk bölgesinde, her yeni bölgede −`floor_clear_decay` (`Formulas.floor_refund`).
+- **Run Yorgunluğu:** run'ın her yeni bölgesinde tüketim ×`run_fatigue` (`Formulas.run_fatigue_mult`, `Formulas.run_region`).
+- **Geç Yorgunluk:** run `late_fatigue_start_s`'yi geçince tüketim her `late_fatigue_double_s`'de ×2 (`Formulas.late_fatigue_mult`); can odaklı build Act 2'de 20 dk, alımsız oyuncu tipi 17 dk sürüyordu (Max Stamina büyük, kat iadesi tüketimi karşılıyordu). Sim savaşı tek seferde saydığı için çarpanın savaş içindeki artışı integralle hesaplanır (`sim.late_fatigue_area`, tersi `sim.late_fatigue_seconds`; Godot her adımda o anki çarpanla harcar).
+- Act 1 için `node_cost_lift` 0.4 → 1.0. Pacing hedefi en uzun run 30 / 36 → 15 / 15 dk.
+- Sim: iki build tipi `stamina_heavy` (Stamina ×2, can / zırh ×0.25 ağırlık) ve `hp_heavy` (tersi; `SURVIVAL_STATS`, `is_survival_node`); run kaydında `bosses_killed`. Eski `stamina_first` kaldırıldı.
+- Metinler: `ui.climb.streak`, `ui.climb.streak_tip`, `ui.hint.streak`, `ui.hint.late_fatigue`.
+- **F12 test profili `act2`:** Boss Streak ile sim oyuncusu F1xx → F200'ü tek run'da geçtiği için "F150'de Rebirth'ten hemen önce" anı gelmiyordu ve `sim_report.dev_profiles` 40 sa'lik sınıra kadar dönüyordu. Artık o an yoksa Act 2'deki en yüksek Rebirth anı alınır (tohum 1: R1 F140), Crown'dan sonra döngü durur; Godot testi "Act 2 sınırı, bekleyen Rebirth hakkı" (rekor > F100) diye sınar.
+- Godot testi "region 2 drains": F1'den başlayan run'da F11 artık ×`run_fatigue` ile sınanır.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/export_json.py` (vektörler: `floor_refund`, `run_fatigue_mult`, `late_fatigue_mult`, `streak_pct`), `tools/build_gdd.py`, `tools/gdd_src/02_dongu.md`, `tools/gdd_src/18_kararlar.md`, `game/scripts/systems/formulas.gd`, `game/autoload/run_manager.gd`, `game/autoload/stat_system.gd`, `game/scripts/systems/run_state.gd`, `game/scenes/ui/hud.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md` (§4.25, §7), `CLAUDE.md`; üretilenler.
+
+**Doğrulama:** tam hat; crosscheck **48 kontrolde 1 hata** (Excel Akış_Kontrol: en kötü normal Boss başına run 20 > 12, Milestone 21 > 14; Boss Streak ilerlemeyi az sayıda, daha uzun duvarda topluyor; eşik kullanıcıya soruldu, değiştirilmedi). Godot testleri 2459 / 0 (yeni: iki bölge sonra iade ve tüketim, Geç Yorgunluk, Boss Streak yükü ve tavanı); `playtest.py 4` (10 oyuncu tipinin hepsinde en uzun run ≤ 14 dk); üç build tipiyle bölge bölge ölçüm (kullanıcı raporu).
+
+## 2026-12-12 (34) — Run hedefi 8–15 dk: başlangıç kesesi 10 kat, kat başına Stamina iadesi; Endurance III fiyatla sıralanır
+
+**Neden:** kullanıcı yanıtı: "Run length target is 8–15 min (not 4–8). Do NOT add floors to regions. Instead: a) Raise the starting purse … to about 8–10 floors' income … b) Add a stamina refund on floor clear: +10–15% of max Stamina per floor cleared (tune it) … Report run lengths per region after the change." ve "Keep the step rule. Fix the Endurance order by price instead: set Endurance III Lv1 above Endurance II's last level (e.g. 8K) and reduce its effect from +100% to about +50% per level". Karar GDD §18 "12 Aralık 2026 (4)".
+
+**Ne değişti:**
+- `start_purse_floors` 3 → 10; yeni `floor_clear_stamina` 0.15: savaşılan kat bitince Max Stamina'nın %15'i geri gelir (Boss kesimi, Boss Pass, Overrun vermez; `RunManager._refund_stamina`, sim `do_run`).
+- Endurance III: L1 = Endurance II L4 × `chain_above_mult` (2.0) = 8.2K (`CHAIN_ABOVE`, Excel formülü de); etkisi +%100 → +%50/seviye. Basamak kuralı diğer zincirlerde aynı.
+- Pacing: `node_cost_stretch` 1.1 → 0.8, `node_cost_lift` 0.25 → 0.4 (F90 duvarı ≤ 12 run, ilk Node merdiveni aynı).
+- Sim'e `stamina_first` oyuncu tipi eklendi (`NODE_POLICIES`): yalnızca Stamina alan build sınanır.
+- Test: `_run_armor` kat iadesi ve Max sınırı.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/build_excel.py`, `tools/build_gdd.py` (yeni oyuncu tipinin adı), `tools/gdd_src/02_dongu.md`, `06_node.md`, `18_kararlar.md`, `game/autoload/run_manager.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md` §4.25.
+
+**Doğrulama:** `sim_report` (6 tohum): Act 1 2.62 sa (2.55–2.71), F200 4.51 sa (4.37–4.65), ilk Boss 13.8 dk, ilk run 20 sn, normal Boss başına en çok 12 run, Endless 2.09 sa, alımsız süre en çok 86 sn. Bölge başına run medyanı 1–3.5 dk (Act 1 Bölge 2+: 1.6 → 2.0 dk); Bölge 5'ten sonra run'ların %75–100'ü ölümle bitiyor, 8–15 dk hedefi tutmadı. `playtest.py 4`: mantıklı tipler 2 dk'dan uzun alımsız kalmıyor, Crown 4.5–7.4 sa; Stamina'ya yüklenen tip Crown 6.9 sa, en uzun run 12 dk (yalnızca Stamina ile uzun run olmuyor); Stamina almayan tip 1. Rebirth'ten sonra F110'da, build kurmayan R5 F148'de takılıyor. Tam hat ve `crosscheck.py` 48/48.
+
+---
+
+## 2026-12-12 (33) — Test raporu: arayüz hataları, iki sınır (Stamina + Armor), yetenek alanları, bölge atlama, denge
+
+**Neden:** kullanıcı isteği: "klasöre Majimon denge ve bug test raporu adında bir rapor koydum onu incele ve içindekileri yap." Yanıtlar: "Kesince dolmasın", "Atlansın, para verilmesin", "Biraz uzasın, 4–8 dk", ödüller = önemli Node geliştirmeleri (yeni Majimon, büyük geliştirme, 3. / 4. basamak). Karar GDD §18 "12 Aralık 2026 (3)".
+
+**Ne değişti:**
+- **Arayüz hataları (rapor 1–12):** Node ağacında MutateCoin fiyatı mor; sürükleme imleci izler; açılışta açık ağaç sığar, ekran dışındaki alınabilir Node'lar kenarda okla gösterilir; "Requires …" yazıları sarılır; Recruiter "Health & Army branch"; Özet'te "1 new Node" tekil; Prolog noktaları yazının üstüne binmez; sekme ipuçları tuşu gösterir; Trail Ration mevcut Stamina'yı da artırır; telemetri durak süresini saymaz (`prep_ended`) ve Boss Pass'i yazar (`boss_passed`); test tıklayıcısı etiketi can yazısını örtmez.
+- **Stamina (tasarım hedefi 3):** Boss savaşında da azalır; Boss kesimi ve Boss Pass doldurmaz; Max Stamina büyüyünce yalnızca kazanç eklenir; HUD durakta tüketim yazmaz. Tüketim 1 → 3 → 6/sn (`stamina_drain_r2` 5 → 3).
+- **Bitirilen bölge atlanır (öneri 5):** Revive kendiliğinden aşılan en yüksek Boss'un ardındaki bölgeden başlar (`top_start_floor`: F10 → F11), Node gerekmez, istenen kat bölge başına yuvarlanır; atlanan katlar coin vermez. F1 üstü her başlangıç `start_purse_floors` (3) katlık başlangıç kesesiyle gelir: kesesiz denemede F11 run'ı 12 sn'de 0 NodeCoin ile bitti.
+- **Armor (hedef 2):** pay = A / (A + `armor_k` × katın vuruşu / Max HP), en çok `armor_cap` 0.75 (Endless 0.80); vuruş başına pay denendi, Boss'ta zırh sıfıra iniyordu.
+- **Yetenek alanları (hedef 4):** `SKILL_SHAPES` (NajiMon zincir, FajiMon koni, WajiMon hat, EajiMon çatlak, AajiMon / LajiMon / VajiMon çember, LiajiMon kahraman halkası, DajiMon en düşük can); harita ölçeğiyle büyür; nişan en çok hedef sığan; alanda olmayan pay ana hedefe ayrı vuruş (toplam korunur, sim değişmez); yerde kısa parlama.
+- **Denge:** ilk kesime dek canavar vuruşu ×0.5 (öneri 7); run'ın ilk tüccarı ×0.4 (öneri 6); Steady Pace −%10/seviye (öneri 4); Sharp Click II 600K → 97K, Vitality II 600K → 72K, Regeneration II 1.6M → 110K, NajiMon Mastery II 5.7M → 310K (öneri 3; `NODE_LEVEL_TF_FIX`); bitirilen bölge atlanınca Act 1 2.1 sa'e indiği için fiyat eğrisi `node_cost_stretch` 0.9 → 1.1 ve yeni `node_cost_lift` 0.25 (yalnızca tf > 10; ilk Node merdiveni 1 → 4 → 16 → 64 → 260 aynı); Resolve 0.05 → 0.07 (boş orduyla girilen F81–90'da F90 duvarı 14 run'du; 0.08 ilk Boss'u 12.8 dk'ya çekiyordu, ilk Boss'a kadar Resolve'u kapatmak ise 52 dk'ya); Eternal Ascension seviye başına 3 → 2 kat (Endless 1.2 sa'e inmişti); basamak kuralı son seviyeyi bir merdiven adımından az aşan üst basamağı da araya çeker (Excel formülü de).
+- **Değişmeyen:** Endurance II / III sırası (öneri 1: basamak kuralıyla çelişir; ağaçta artık görünür), ilk 10 dakika, zayıf nokta, kartlar, MutateCoin ritmi.
+- Senaryo testi 7: F100 hasar toleransı 0.70 → 1.00, F100 ordusunun Vitality'si 158 → 161.
+
+**Dosyalar:** `tools/content.py`, `tools/sim.py`, `tools/export_json.py`, `tools/build_excel.py`, `tools/build_gdd.py`, `tools/gdd_src/02_dongu.md`, `03_savas.md`, `04_majimon.md`, `05_ekonomi.md`, `06_node.md`, `12_ui.md`, `15_godot.md`, `18_kararlar.md`, `game/autoload/run_manager.gd`, `event_bus.gd`, `telemetry.gd`, `game/scripts/combat/army.gd`, `combat_sim.gd`, `game/scripts/systems/formulas.gd`, `run_state.gd`, `game/scenes/realm/world_view.gd`, `game/scenes/ui/hud.gd`, `node_tree_screen.gd`, `summary.gd`, `cutscene.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md` (§4.23, §4.25, §7.3).
+
+**Doğrulama:** `sim_report` (6 tohum): Act 1 ort. 2.76 sa (2.58–2.86), F200 ort. 4.64 sa, ilk Boss 14.1 dk, normal Boss başına en çok 12 run, Endless 2.06 sa, en uzun alımsız süre 72 sn, Node'suz run en çok %7.8. Act 1 run'larının medyanı 1.8 dk (Bölge 2 ~1 dk; HEAD'de bitirilen bölge yeniden oynandığı için 2.4 dk): 4–8 dk hedefi henüz tutmuyor. `playtest.py 4`: mantıklı oyuncular 2 dk'dan uzun alımsız kalmıyor, Crown 5–7 sa; Stamina almayan oyuncu R1 F110'da, build kurmayan R4 F140'ta takılıyor (tasarım hedefi 1). Tam hat ve `crosscheck.py` (48 kontrolün hepsi geçti); Godot testleri hepsi geçti (perf testi başka iş çalışırken 4.7 ms ölçtü, tek başına 2.9 ms).
+
+---
+
+## 2026-12-12 (32) — Test tıklayıcısı: varsayılan 4 tık / sn, [ / ] tuşları
+
+**Neden:** kullanıcı isteği: "Change the test clicker so it starts at 4 CPS by default (instead of 6). Also add '[' and ']' keys to lower/raise the speed (4 / 6 / 8), because F11 is captured by macOS. Keep everything else the same."
+
+**Ne değişti:**
+- `TestClicker.DEFAULT_CPS` 6 → 4.
+- `[` hızı bir basamak düşürür, `]` yükseltir (4 / 6 / 8; uçlarda durur, hız değişmezse günlük satırı yazılmaz; `step_rate`). F11 aynen döndürmeye devam eder (`next_rate`); ikisi `_set_rate`'i paylaşır.
+- Tuş üç yoldan tanınır (`_is_key`): tuş kodu, yazdığı karakter (Türkçe Mac klavyesinde `[` / `]` Option + 8 / 9 ile yazılır) ve ABD klavyesindeki yeri (Türkçe Q'da Ğ / Ü tuşları).
+- Açıkken hız değişince günlüğe yine yeni hızla `test_clicker_on` yazılır. Başka hiçbir şey değişmedi.
+
+**Test:** `_run_test_clicker` 14 kontrol (varsayılan 4; `]` 8'de, `[` 4'te durur; F11 4 → 6 → 8 → 4; Option + 9 / 8 ve tuş yeri; günlük satırları yeni sırayla).
+
+**Dosyalar:** `game/autoload/test_clicker.gd`, `game/tests/run_tests.gd`, `docs/TECHNICAL.md` (§4.2, §4.5, §4.24, §7), `CLAUDE.md`, `tools/gdd_src/14_teknik.md`, `18_kararlar.md`.
+
+## 2026-12-12 (31) — Test tıklayıcısı (F10 / F11, yalnızca test)
+
+**Neden:** kullanıcı isteği: "Add a TEST-ONLY 'human click simulator' toggled with F10 (off by default) … left-clicks the monster closest to the hero at a realistic human rate, using the exact same input path as a real mouse click … F11: 4 / 6 / 8 clicks per second (default 6) … must NOT buy nodes, pick cards, press Revive or touch any menu … Do not change any game logic or balance values."
+
+**Ne değişti:**
+- **Yeni autoload `TestClicker`** (`game/autoload/test_clicker.gd`, Telemetry'den sonra).
+  - Yalnızca debug sürümünde çalışır, açılışta kapalıdır, kaydedilmez.
+  - F10 açar / kapatır, F11 hızı 4 → 6 → 8 tık / sn arasında döndürür.
+  - Açıkken sol altta "TEST CLICKER: N CPS" etiketi görünür (`ui.test_clicker.label`).
+- **Tıklama yolu:** gerçek tıklamanın dünya görünümüne giren olayının aynısı, sol tuş basılı + bırakılmış, `world_view.gd::_unhandled_input`'a verilir.
+  - Ardından `RunManager.click` → aynı isabet testi, hasar ve tıklama tavanı geçerlidir.
+  - HUD / panel atlanır; menülere dokunulmaz.
+  - Fare imlecinin konumu değişmez.
+  - Hedef: kahramana en yakın canlı canavarın en yakın üyesi.
+- **Ne zaman tıklamaz:** run yokken, Revive durağında, run bitince, duraklamada, Card Pick'te, kılavuz açıkken ve Realm görünmüyorken.
+- **Hız:** gerçek saatle (oyun hızı x2 / x4 elin hızını değiştirmez).
+  - Aralar ±%10 oynar; ortalama hız korunur.
+  - Oyunun tıklama tavanı beklemesi (`RunManager.click_cd`, yalnızca okunur) bitmeden tıklamaz; gönderilen her tık oyuna ulaşır, geciken tık sonraki aralarda telafi edilir.
+  - Kendi RNG'si vardır; oyunun RNG akışlarına dokunmaz.
+- **Denge günlüğü:** yeni sinyal `EventBus.test_clicker_toggled(on, cps)`; `Telemetry` `test_clicker_on` / `test_clicker_off` satırı yazar, `details` = hız. Açıkken hız değişirse yeni hızla `test_clicker_on` yazılır.
+- **Dünya görünümü:** kendini `world_view` grubuna ekler (tek satır; davranış değişmez).
+
+**Test:** `_run_test_clicker`, 13 kontrol:
+- varsayılan değerler; release sürümünde F10 çalışmaz; etiket;
+- 2 sn'de 4 / 6 / 8 tık (±1), hepsi elle vuruş olarak oyuna ulaşır; en yakın canavar vurulur, uzaktaki vurulmaz;
+- duraklama, Card Pick, kılavuz, alan yok ve run sonu durumlarında tık yok; Node ve kart değişmez;
+- günlük satırları;
+- Realm'in yakınlaştırılmış SubViewport'unda tık aynı dünya noktasına düşer.
+
+**Dosyalar:**
+- `game/autoload/test_clicker.gd` (yeni), `game/autoload/event_bus.gd`, `game/autoload/telemetry.gd`, `game/scenes/realm/world_view.gd`, `game/project.godot`, `game/tests/run_tests.gd`;
+- `tools/content.py` (metin); `tools/gdd_src/14_teknik.md`, `18_kararlar.md`;
+- `docs/TECHNICAL.md` (§4.1, §4.2, §4.5, §4.23, yeni §4.24, §7), `CLAUDE.md`.
+
 ## 2026-12-12 (30) — Basamak kilidi kalktı; Node seviye merdiveni ve 1–5 arası seviye sayısı
 
 **Neden:** kullanıcı: "İkinci seviye Node ilk seviye full olmadan alınmıyor gibi birşey olmamalı … ilk run yaklaşık 10 coin veriyorsa 2. seviye bir node min 100 coin falan istemeli. 1. seviye node'ın 4. seviyeside 70 coin falan istemeliki oyuncu hemen bütün node'ları alıp oyunu bitirmesin. Bazı node'lar 5 seviye bazısı 1 bazısı 2-3 yada 4 olmalı …"

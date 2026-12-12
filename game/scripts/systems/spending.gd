@@ -188,6 +188,21 @@ static func spendable(run: RunState) -> float:
 	return run.moncoin - run.fusion_bank
 
 
+## Cheapest next purchase of the run (an upgrade level or a unit; INF when none): the no-purchase hint uses it.
+static func cheapest_price(run: RunState) -> float:
+	var best := INF
+	var lines: Array[String] = []
+	lines.assign(ALWAYS_LINES)
+	lines.append_array(class_lines(run))
+	for line in lines:
+		best = minf(best, price(run, line, 1))
+	for c: Dictionary in GameData.classes:
+		var cid := str(c["id"])
+		if can_recruit(run, cid):
+			best = minf(best, unit_price(run, cid))
+	return best
+
+
 ## Auto-spend (GDD 5.4, same order as sim.spend): Evolve first, then the cheapest affordable candidate, Fusion last. It
 ## has no other limit: it ignores earlier purchases and records (decision 10 Dec 2026 (6)).
 ## Upgrades need Auto-Upgrade; units and Evolve need the Rebirth automation nodes and skip Excluded Classes; the

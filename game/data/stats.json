@@ -85,7 +85,7 @@
  },
  "armor_pts": {
   "kind": "add",
-  "cap": 0.8
+  "cap": null
  },
  "second_wind": {
   "kind": "flag",
