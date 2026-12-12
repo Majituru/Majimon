@@ -42,6 +42,12 @@ ui.menu.slot_empty,Empty — a new journey
 ui.menu.slot_info,Best Floor {floor} · Runs {runs}
 ui.menu.slot_in_run,Run in progress
 ui.menu.slot_active,Active
+ui.menu.delete_save,Delete this profile
+ui.menu.delete_confirm,Click again to delete — this cannot be undone
+ui.menu.deleted,Profile deleted
+ui.telemetry.path,Balance log: {path}
+ui.telemetry.mirror,Copy: {path}
+ui.telemetry.off,Balance log is off in this session
 ui.currency.moncoin,MonCoin
 ui.currency.nodecoin,NodeCoin
 ui.currency.mutatecoin,MutateCoin
@@ -429,41 +435,41 @@ node.awakening.desc,Unlocks NajiMon; reveals the branches of the tree.
 node.naji_mastery_1.name,NajiMon Mastery I
 node.naji_mastery_1.desc,"NajiMon/NovajiMon damage +20%, attack speed +5% per level."
 node.naji_mastery_2.name,NajiMon Mastery II
-node.naji_mastery_2.desc,"NajiMon/NovajiMon damage +40%, attack speed +8% per level."
+node.naji_mastery_2.desc,"NajiMon/NovajiMon damage +50%, attack speed +10% per level."
 node.novaji_evolve.name,NovajiMon Evolve
 node.novaji_evolve.desc,Unlocks NajiMon → NovajiMon evolution.
 node.endurance_1.name,Endurance I
-node.endurance_1.desc,Max Stamina +8 per level.
+node.endurance_1.desc,Max Stamina +10 per level.
 node.endurance_2.name,Endurance II
-node.endurance_2.desc,Max Stamina +36 per level.
+node.endurance_2.desc,Max Stamina +45 per level.
 node.endurance_3.name,Endurance III
-node.endurance_3.desc,Max Stamina +80% per level.
+node.endurance_3.desc,Max Stamina +100% per level.
 node.endurance_4.name,Endurance IV
-node.endurance_4.desc,Max Stamina +40% per level.
+node.endurance_4.desc,Max Stamina +50% per level.
 node.endurance_5.name,Endurance V
-node.endurance_5.desc,Max Stamina +40% per level.
+node.endurance_5.desc,Max Stamina +100% per level.
 node.endurance_6.name,Endurance VI
 node.endurance_6.desc,Max Stamina +40% per level.
 node.endurance_7.name,Endurance VII
-node.endurance_7.desc,Max Stamina +40% per level.
+node.endurance_7.desc,Max Stamina +50% per level.
 node.endurance_8.name,Endurance VIII
-node.endurance_8.desc,Max Stamina +40% per level.
+node.endurance_8.desc,Max Stamina +100% per level.
 node.endurance_9.name,Endurance IX
 node.endurance_9.desc,Max Stamina +40% per level.
 node.endurance_10.name,Endurance X
-node.endurance_10.desc,Max Stamina +40% per level.
+node.endurance_10.desc,Max Stamina +50% per level.
 node.endurance_11.name,Endurance XI
 node.endurance_11.desc,Max Stamina +40% per level.
 node.steady_pace.name,Steady Pace
-node.steady_pace.desc,Stamina drain -4% per level.
+node.steady_pace.desc,Stamina drain -5% per level.
 node.deep_breath.name,Deep Breath
 node.deep_breath.desc,Stamina drain -5% per level.
 node.vitality_1.name,Vitality I
 node.vitality_1.desc,Hero Max HP +5 per level.
 node.regen_1.name,Regeneration I
-node.regen_1.desc,Regenerate 0.4% Max HP/s per level (cap 10%/s).
+node.regen_1.desc,Regenerate 0.5% Max HP/s per level (cap 10%/s).
 node.recruit_1.name,Recruiter I
-node.recruit_1.desc,Majimon unit price -3% per level.
+node.recruit_1.desc,Majimon unit price -5% per level.
 node.unlock_water.name,Unlock: WajiMon
 node.unlock_water.desc,Unlocks the WajiMon class.
 node.regen_2.name,Regeneration II
@@ -475,19 +481,19 @@ node.water_passive.desc,Activates the WajiMon Health Regen passive.
 node.unlock_life.name,Unlock: LiajiMon
 node.unlock_life.desc,Unlocks the LiajiMon class.
 node.recruit_2.name,Recruiter II
-node.recruit_2.desc,Majimon unit price -4% per level.
+node.recruit_2.desc,Majimon unit price -10% per level.
 node.evolve_water.name,Evolve: TsujiMon
 node.evolve_water.desc,Unlocks WajiMon → TsujiMon evolution.
 node.life_passive.name,LiajiMon Passive
 node.life_passive.desc,Activates the LiajiMon Max HP passive.
 node.vitality_3.name,Vitality III
-node.vitality_3.desc,Hero Max HP +50% per level.
+node.vitality_3.desc,Hero Max HP +125% per level.
 node.evolve_life.name,Evolve: VerjiMon
 node.evolve_life.desc,Unlocks LiajiMon → VerjiMon evolution.
 node.second_wind.name,Second Wind
 node.second_wind.desc,"Once per run, survive lethal damage at 30% HP."
 node.vitality_4.name,Vitality IV
-node.vitality_4.desc,Hero Max HP +80% per level.
+node.vitality_4.desc,Hero Max HP +100% per level.
 node.recruit_3.name,Recruiter III
 node.recruit_3.desc,Majimon unit price -5% per level.
 node.sharp_click_1.name,Sharp Click I
@@ -495,11 +501,11 @@ node.sharp_click_1.desc,Mouse Attack damage +1 per level.
 node.auto_strike.name,Auto-Strike
 node.auto_strike.desc,"Strikes under the cursor by itself: 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more."
 node.swift_strike_1.name,Swift Strike I
-node.swift_strike_1.desc,Mouse and all Majimon Attack Speed +10% per level.
+node.swift_strike_1.desc,Mouse and all Majimon Attack Speed +25% per level.
 node.unlock_fire.name,Unlock: FajiMon
 node.unlock_fire.desc,Unlocks the FajiMon class.
 node.sharp_click_2.name,Sharp Click II
-node.sharp_click_2.desc,Mouse Attack damage +40% per level.
+node.sharp_click_2.desc,Mouse Attack damage +50% per level.
 node.majimon_might_1.name,Majimon Might I
 node.majimon_might_1.desc,All Majimon basic and skill damage +25% per level.
 node.fire_passive.name,FajiMon Passive
@@ -507,31 +513,31 @@ node.fire_passive.desc,Activates the FajiMon Attack % passive.
 node.backline_focus.name,Backline Focus
 node.backline_focus.desc,1 / 2 / 3 chosen Majimon classes may target ranged back-row enemies directly.
 node.majimon_might_2.name,Majimon Might II
-node.majimon_might_2.desc,All Majimon damage +45% per level.
+node.majimon_might_2.desc,All Majimon damage +75% per level.
 node.evolve_fire.name,Evolve: InfajiMon
 node.evolve_fire.desc,Unlocks FajiMon → InfajiMon evolution.
 node.unlock_air.name,Unlock: AajiMon
 node.unlock_air.desc,Unlocks the AajiMon class.
 node.swift_strike_2.name,Swift Strike II
-node.swift_strike_2.desc,Mouse and all Majimon Attack Speed +15% per level.
+node.swift_strike_2.desc,Mouse and all Majimon Attack Speed +25% per level.
 node.skill_haste_1.name,Skill Haste I
 node.skill_haste_1.desc,Majimon skill cooldown -5% per level.
 node.air_passive.name,AajiMon Passive
 node.air_passive.desc,Activates the AajiMon Attack Speed % passive.
 node.majimon_might_3.name,Majimon Might III
-node.majimon_might_3.desc,All Majimon damage +75% per level.
+node.majimon_might_3.desc,All Majimon damage +125% per level.
 node.evolve_air.name,Evolve: HurjiMon
 node.evolve_air.desc,Unlocks AajiMon → HurjiMon evolution.
 node.skill_haste_2.name,Skill Haste II
-node.skill_haste_2.desc,Skill cooldown -6% per level (total cap -55%).
+node.skill_haste_2.desc,Skill cooldown -10% per level (total cap -55%).
 node.coin_gain_1.name,Coin Gain I
-node.coin_gain_1.desc,MonCoin gain +20% per level.
+node.coin_gain_1.desc,MonCoin gain +25% per level.
 node.armor_1.name,Armor I
-node.armor_1.desc,Hero Armor +3 points (3% damage reduction) per level (cap 80%).
+node.armor_1.desc,Hero Armor +5 points (5% damage reduction) per level (cap 80%).
 node.wave_density_1.name,Crowd Density I
 node.wave_density_1.desc,Each floor brings 10 more enemy slots per level; the floor pays that much more MonCoin and NodeCoin.
 node.blast_radius_1.name,Blast Radius I
-node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +15% per level.
+node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +25% per level.
 node.head_start.name,Head Start I
 node.head_start.desc,"Lets you start on the first floor of any region you have finished (pick it next to Revive in the Node Tree). The run starts with 5 floors' MonCoin income of its start floor per level; skipped floors pay nothing. After Revive, build your army, then press Start Floor."
 node.auto_upgrade.name,Auto-Upgrade
@@ -543,9 +549,9 @@ node.coin_gain_2.desc,MonCoin gain +35% per level.
 node.unlock_earth.name,Unlock: EajiMon
 node.unlock_earth.desc,Unlocks the EajiMon class.
 node.upgrade_cap_1.name,Upgrade Cap I
-node.upgrade_cap_1.desc,Realm Upgrade cap +16 per level (20 → 100). Levels above the cap cost far more.
+node.upgrade_cap_1.desc,Realm Upgrade cap +20 per level (20 → 100). Levels above the cap cost far more.
 node.node_harvester_1.name,Node Harvester I
-node.node_harvester_1.desc,NodeCoin gain +20% per level.
+node.node_harvester_1.desc,NodeCoin gain +25% per level.
 node.earth_passive.name,EajiMon Passive
 node.earth_passive.desc,Activates the EajiMon Armor passive.
 node.head_start_2.name,Head Start II
@@ -557,7 +563,7 @@ node.evolve_earth.desc,Unlocks EajiMon → QuajiMon evolution.
 node.unlock_void.name,Unlock: VajiMon
 node.unlock_void.desc,Unlocks the VajiMon class.
 node.wave_rush.name,Enemy Rush
-node.wave_rush.desc,Enemy walk speed +12% per level (faster farming).
+node.wave_rush.desc,Enemy walk speed +20% per level (faster farming).
 node.node_harvester_2.name,Node Harvester II
 node.node_harvester_2.desc,NodeCoin gain +35% per level.
 node.void_passive.name,VajiMon Passive
@@ -565,7 +571,7 @@ node.void_passive.desc,Activates the VajiMon Mouse Attack Area passive.
 node.merge_mastery.name,Merge Mastery
 node.merge_mastery.desc,Units needed to Evolve -1 per level (10 → 5). Evolved power scales with units spent.
 node.coin_gain_3.name,Coin Gain III
-node.coin_gain_3.desc,MonCoin gain +60% per level.
+node.coin_gain_3.desc,MonCoin gain +100% per level.
 node.evolve_void.name,Evolve: SinjiMon
 node.evolve_void.desc,Unlocks VajiMon → SinjiMon evolution.
 node.head_start_3.name,Head Start III
@@ -573,11 +579,11 @@ node.head_start_3.desc,Each run starts with 15 more floors' MonCoin income of it
 node.fusion_synergy.name,Fusion Synergy
 node.fusion_synergy.desc,Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.
 node.upgrade_cap_2.name,Upgrade Cap II
-node.upgrade_cap_2.desc,Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.
+node.upgrade_cap_2.desc,Realm Upgrade cap +50 per level (100 → 250). In Endless the cap stretches +1 per floor.
 node.crit_chance_1.name,Crit Chance I
-node.crit_chance_1.desc,Mouse and all Majimon Crit Chance +2% per level.
+node.crit_chance_1.desc,Mouse and all Majimon Crit Chance +5% per level.
 node.crit_power_1.name,Crit Power I
-node.crit_power_1.desc,Crit Damage multiplier +0.15x per level (x1.50 → x2.25 at max level).
+node.crit_power_1.desc,Crit Damage multiplier +0.25x per level (x1.50 → x2.25 at max level).
 node.card_luck_1.name,Card Luck I
 node.card_luck_1.desc,"Card rarity weights: Common -3, Uncommon +1, Rare +2 per level."
 node.unlock_light.name,Unlock: LajiMon
@@ -591,9 +597,9 @@ node.auto_pick_cards.desc,"When a card right arrives, the highest-rarity card in
 node.light_passive.name,LajiMon Passive
 node.light_passive.desc,Activates the LajiMon Crit Chance passive.
 node.crit_chance_2.name,Crit Chance II
-node.crit_chance_2.desc,Crit Chance +3% per level (total cap 100%).
+node.crit_chance_2.desc,Crit Chance +5% per level (total cap 100%).
 node.trail_memory.name,Trail Memory
-node.trail_memory.desc,Cleared floors (up to your Record Boss) bring 6% fewer enemies per level (20 → 14). Floor MonCoin and NodeCoin totals stay the same.
+node.trail_memory.desc,Cleared floors (up to your Record Boss) bring 10% fewer enemies per level (20 → 14). Floor MonCoin and NodeCoin totals stay the same.
 node.evolve_light.name,Evolve: RadjiMon
 node.evolve_light.desc,Unlocks LajiMon → RadjiMon evolution.
 node.unlock_death.name,Unlock: DajiMon
@@ -605,7 +611,7 @@ node.card_choice.desc,Card offers show 4 cards instead of 3.
 node.death_passive.name,DajiMon Passive
 node.death_passive.desc,Activates the DajiMon Crit Damage passive.
 node.crit_power_3.name,Crit Power III
-node.crit_power_3.desc,Crit Damage +0.75x per level.
+node.crit_power_3.desc,Crit Damage +1.25x per level.
 node.card_luck_2.name,Card Luck II
 node.card_luck_2.desc,"Card rarity weights: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 per level."
 node.evolve_death.name,Evolve: ReajiMon

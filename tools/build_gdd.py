@@ -190,6 +190,7 @@ X = {
     "stamina_min_mult_pct": pct(P["stamina_drain_min_mult"]),
     "stamina_refill_pct": pct(P["boss_kill_stamina_pct"]),
     "node_count": str(len(C.NODES)),
+    "node_level_mix": ", ".join("%d seviyeli %d" % (m, sum(1 for n in C.NODES if n["max_lv"] == m)) for m in range(1, 6)),
     "hs1": num(C.HEAD_START_FLOORS[0]), "hs2": num(C.HEAD_START_FLOORS[1]), "hs3": num(C.HEAD_START_FLOORS[2]),
     "tf_auto_strike": str(C.NODE_BY_ID["auto_strike"]["level_tf"][0]),
     "tf_auto_upgrade": str(C.NODE_BY_ID["auto_upgrade"]["level_tf"][0]),

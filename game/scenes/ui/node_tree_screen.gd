@@ -325,6 +325,12 @@ func look(id: String) -> String:
 	return "hidden"
 
 
+## What a node whose parent rule is not met waits for: one level of its parent.
+func _parent_text(id: String) -> String:
+	var n: Dictionary = GameData.node_by_id[id]
+	return tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+
+
 ## True for a node sealed until a later Rebirth (no Act 1 spoilers; the Echo branch opens one node per Rebirth).
 func _sealed(id: String) -> bool:
 	return Profile.rebirths < int(GameData.node_by_id[id].get("req_rebirth", 0))
@@ -430,8 +436,7 @@ func _refresh() -> void:
 		var block := _block_text(id)
 		req.visible = lk == "locked" and (not Profile.node_parent_ok(id) or block != "")
 		if req.visible:
-			req.text = block if block != "" and Profile.node_parent_ok(id) \
-				else tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+			req.text = block if block != "" and Profile.node_parent_ok(id) else _parent_text(id)
 		var price: Control = t["price"]
 		price.visible = lk == "buy" or lk == "short"
 		if price.visible:
@@ -671,7 +676,7 @@ func _update_detail() -> void:
 		return
 	buy.visible = true
 	if not Profile.node_parent_ok(id):
-		(next["a"] as Label).text = tr("ui.nodes.locked").format({"node": tr("node.%s.name" % str(n["parent"]))})
+		(next["a"] as Label).text = _parent_text(id)
 		(next["b"] as Label).text = ""
 		buy.text = tr("ui.nodes.sealed") if sealed else tr("ui.nodes.legend_locked")
 		buy.disabled = true

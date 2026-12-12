@@ -19,8 +19,8 @@ const INT_ARG_FNS := {
 const SCENARIO_SEEDS := 8
 ## Mouse damage bonus of the step-2 loop run (dev stat source; the loop tests the run cycle, not the first-run balance).
 const LOOP_MOUSE_BONUS := 2.0
-## Majimon reload time between scenario floors (the floor transition). sim.fight has no reload (its skills are an
-## average flow), so the scenario keeps the 2 s reference it was calibrated with.
+## Majimon reload time between scenario floors (the floor transition): the skill timers fill on the empty field, as the
+## sim does with export_json.SCEN_RELOAD_S.
 const SCENARIO_RELOAD_S := 2.0
 ## Number format examples from GDD 14.4.
 const FORMAT_CASES := [
@@ -51,7 +51,7 @@ func _ready() -> void:
 			if a.begins_with("--only="):   # developer: run the named suites only, e.g. --only=stamina,scenarios
 				only = a.trim_prefix("--only=")
 		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
-				"backline", "volley", "boss", "cards", "card_fx", "save", "resume", "settings", "power", "fusion", "rebirth",
+				"backline", "volley", "boss", "cards", "card_fx", "save", "telemetry", "resume", "settings", "power", "fusion", "rebirth",
 				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "vfx", "meter", "field", "audio", "perf", "scenarios"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
@@ -700,7 +700,9 @@ func _step_until(pred: Callable, max_steps: int) -> bool:
 
 
 ## GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after about 20 s,
-## pays whole NodeCoin (at least the Root price even with 0 kills); Root opens the branches, the trunk and Stamina.
+## pays whole NodeCoin only for kills (0 kills pay none, decision 12 Dec 2026); Root opens the branches, the trunk and
+## Stamina; one level of Endurance I opens Endurance II, but its price is far above the first run's NodeCoin and above
+## Endurance I level 4 (decision 12 Dec 2026 (2): no lock, prices keep the order).
 func _run_first_run() -> void:
 	var RM: Node = RunManager
 	var P := GameData.P
@@ -717,7 +719,8 @@ func _run_first_run() -> void:
 	var want_s := float(P["stamina_base"]) / float(P["stamina_drain_base"])
 	_check(RM.run.death_reason == &"exhausted" and absf(RM.run.time - want_s) < 0.5,
 		"first run: ends exhausted after ~%d s (%.1f s, %s)" % [int(want_s), RM.run.time, RM.run.death_reason])
-	_check(Profile.nodecoin >= 1.0 and is_equal_approx(Profile.nodecoin, roundf(Profile.nodecoin)) and RM.run.kills > 0,
+	_check(Profile.nodecoin >= 1.0 and is_equal_approx(Profile.nodecoin, roundf(Profile.nodecoin)) and RM.run.kills > 0
+		and is_equal_approx(Profile.nodecoin, RM.run.nc_earned),
 		"first run: kills pay whole NodeCoin (%s NC, %d kills)" % [str(Profile.nodecoin), RM.run.kills])
 	_check(Profile.buy_node("awakening"), "first run: Root bought")
 	var branches := 0
@@ -730,12 +733,21 @@ func _run_first_run() -> void:
 		if int(GameData.node_by_id[id]["costs"][0]) <= 2:
 			cheap += 1
 	_check(cheap == 2, "first run: the first Nodes cost 1-2 NodeCoin")
+	var first_nc := float(RM.run.nc_earned)
+	var e1: Array = GameData.node_by_id["endurance_1"]["costs"]
+	var e2_first := float(GameData.node_by_id["endurance_2"]["costs"][0])
+	Profile.nodecoin = 1000.0
+	_check(Profile.buy_node("endurance_1") and Profile.node_parent_ok("endurance_2") and Profile.can_buy_node("endurance_2"),
+		"first run: one level of Endurance I opens Endurance II (no lock; decision 12 Dec 2026 (2))")
+	_check(e2_first > first_nc * 5.0 and e2_first > float(e1[3]) and e2_first >= 100.0 and float(e1[3]) >= 50.0
+		and float(e1[3]) <= 100.0, "first run: the first run's NodeCoin (%s) is far from Endurance II (%s); Endurance I L4 costs %s"
+		% [str(first_nc), str(e2_first), str(e1[3])])
 	Profile.reset()
 	RM.force_auto_strike = false
 	RM.start_run()
 	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 120)
-	_check(RM.state == RM.State.END and RM.run.kills == 0 and Profile.nodecoin >= 1.0,
-		"first run: 0 kills (falls or runs out) still ends with the Root price (%s, %.2f NC)" % [RM.run.death_reason, Profile.nodecoin])
+	_check(RM.state == RM.State.END and RM.run.kills == 0 and Profile.nodecoin == 0.0 and RM.run.nc_earned == 0.0,
+		"first run: 0 kills (falls or runs out) pay no NodeCoin (%s, %.2f NC)" % [RM.run.death_reason, Profile.nodecoin])
 	RM.stamina_free = true
 
 
@@ -793,10 +805,11 @@ func _run_stamina() -> void:
 	RM.retreat()
 	Profile.nodes.erase("head_start")
 	# drain Nodes, Rebirth and Crown steps
-	Profile.nodes["steady_pace"] = 5
+	var steady_max := int(GameData.node_by_id["steady_pace"]["max_lv"])
+	Profile.nodes["steady_pace"] = steady_max
 	RM.start_run()
 	RM.run.floor_num = 31
-	var cut := 1.0 + float(GameData.node_by_id["steady_pace"]["effects"][0][1]) * 5.0
+	var cut := 1.0 + float(GameData.node_by_id["steady_pace"]["effects"][0][1]) * steady_max
 	_check(is_equal_approx(RM.stamina_drain_per_s(), Formulas.stamina_drain(31) * cut), "stamina: Steady Pace cuts the drain")
 	RM.retreat()
 	var base_max: float = RM.run.max_stamina
@@ -1872,10 +1885,11 @@ func _run_affinity() -> void:
 	RM.retreat()
 
 
-## GDD 4.2, 6.5: every class has its own unit price; a higher tier of a Node chain opens between the last two level
-## prices of the tier under it.
+## GDD 4.2, 6.3: every class has its own unit price; a higher tier of a Node chain costs more than the second-to-last
+## level of the tier under it; every level costs at least the ladder step more; Nodes have 1 to 5 levels.
 func _run_prices() -> void:
 	var RM: Node = RunManager
+	var P := GameData.P
 	Profile.reset()
 	Profile.runs = 2
 	Profile.nodes = {"awakening": 1}
@@ -1908,11 +1922,30 @@ func _run_prices() -> void:
 			continue
 		var costs: Array = n["costs"]
 		var first := float((up["costs"] as Array)[0])
-		if first / float(costs[0]) > 40.0:
+		if costs.size() < 2:
 			continue
-		chains += 1
-		chain_ok = chain_ok and float(costs[costs.size() - 2]) < first and first < float(costs[costs.size() - 1])
-	_check(chain_ok and chains >= 10, "prices: a higher Node tier opens between the last two level prices of the tier under it (%d chains)" % chains)
+		chain_ok = chain_ok and float(costs[costs.size() - 2]) < first
+		if first < float(costs[costs.size() - 1]):
+			chains += 1
+	_check(chain_ok and chains >= 8, "prices: a higher Node tier costs more than the second-to-last level of the tier under it; %d open between its last two" % chains)
+	var ladder_ok := true
+	var bad := ""
+	var levels := {}
+	for n: Dictionary in GameData.nodes:
+		levels[int(n["max_lv"])] = int(levels.get(int(n["max_lv"]), 0)) + 1
+		if str(n["currency"]) != "nc" or n["parent"] == null:
+			continue
+		var c: Array = n["costs"]
+		var g := maxf(float(P["node_ladder_min"]), float(P["node_ladder_ratio"]) - float(P["node_ladder_drop"]) * log(float(c[0])) / log(10.0))
+		for k in range(1, c.size()):
+			if float(c[k]) < float(c[k - 1]) * g * 0.95:
+				ladder_ok = false
+				bad = "%s L%d" % [str(n["id"]), k + 1]
+	_check(ladder_ok, "prices: every Node level costs at least the ladder step more than the one before (%s)" % bad)
+	var spread := true
+	for m in [1, 2, 3, 4, 5]:
+		spread = spread and int(levels.get(m, 0)) >= 5
+	_check(spread, "prices: Nodes have 1, 2, 3, 4 or 5 levels, not all 5 (%s)" % str(levels))
 	var e1: Array = GameData.node_by_id["endurance_1"]["costs"]
 	var e2: Array = GameData.node_by_id["endurance_2"]["costs"]
 	_check(float(e2[0]) > float(e1[1]) * 2.0, "prices: Endurance II is no longer priced like Endurance I level 2 (%s vs %s)" % [str(e2[0]), str(e1[1])])
@@ -3693,9 +3726,197 @@ func _run_save() -> void:
 	Profile.apply_template(2)
 	_check(Profile.node_level("vitality_1") == 2 and Profile.node_level("unlock_fire") == 0, "save: template applied after respec")
 	_check(Profile.hint_once("evolve") and not Profile.hint_once("evolve") and not Profile.hint_once("click"), "save: hints show once")
+	# delete (GDD 14.3, decision 12 Dec 2026): every file of the slot goes, the slot reads empty, a reload is a new profile
+	SM.write_slot(1, SM.build())
+	SM.write_slot(1, SM.build())
+	SM.delete_slot(1)
+	_check(not FileAccess.file_exists(SM.path(1, "json")) and not FileAccess.file_exists(SM.path(1, "bak"))
+		and not FileAccess.file_exists(SM.path(1, "tmp")) and SM.read_slot(1).is_empty() and SM.slot_info(1).is_empty(),
+		"save: delete removes .json, .bak and .tmp; the slot is empty")
+	SM.load_slot(1)
+	_check(Profile.runs == 0 and Profile.hero_name == "" and Profile.nodecoin == 0.0 and Profile.nodes.is_empty(),
+		"save: a deleted slot loads as a new profile")
+	# the picker's Delete button asks twice: the first click arms it, the second emits profile_deleted
+	SM.write_slot(1, SM.build())
+	var menu: Control = load("res://scenes/ui/main_menu.gd").new()
+	add_child(menu)
+	var got: Array[int] = []
+	menu.connect("profile_deleted", func(slot: int) -> void: got.append(slot))
+	var del: Button = (menu.get("_delete_buttons") as Dictionary).get(1)
+	_check(del != null and (menu.get("_delete_buttons") as Dictionary).size() == _filled_slots(),
+		"save: only a filled slot has a Delete button")
+	if del != null:
+		del.pressed.emit()
+		var armed: bool = got.is_empty() and int(menu.get("_delete_slot")) == 1
+		del.pressed.emit()
+		_check(armed and got == [1], "save: Delete needs a second click to delete (%s)" % str(got))
+	menu.queue_free()
+	SM.delete_slot(1)
 	for ext: String in ["json", "bak"]:
 		DirAccess.remove_absolute(SM.path(1, ext))
 	SM.slot = 0
+
+
+## Balance log (test telemetry): the test scene writes no log; a forced session writes one CSV with a header and a row per
+## event (run, floors, region, coins every 5 s, boss start / kill, death cause, end) and one summary per run, flushed at once,
+## node purchases and newly available nodes, a fresh file per session (old ones kept) and the F9 path notice.
+func _run_telemetry() -> void:
+	var T: Node = Telemetry
+	var RM: Node = RunManager
+	_check(not T.enabled and T.path == "", "telemetry: the test scene writes no balance log")
+	_check(str(T.mirror_dir).ends_with("/Documents/Majimon_Telemetry/"), "telemetry: copies go to ~/Documents/Majimon_Telemetry/ (%s)" % T.mirror_dir)
+	var real_mirror: String = T.mirror_dir
+	var dir := "user://test_telemetry/"
+	var mirror := dir + "mirror/"
+	for d: String in [dir, mirror]:
+		DirAccess.make_dir_recursive_absolute(d)
+		for f: String in DirAccess.get_files_at(d):
+			DirAccess.remove_absolute(d + f)
+	T.dir = dir
+	T.mirror_dir = mirror
+	Profile.reset()
+	RM.dev_bonus = {}
+	RM.stamina_free = false
+	RM.force_auto_strike = true
+	T._start(true)
+	var first: String = T.path
+	_check(T.enabled and first.get_file().begins_with("balance_log_") and first.get_file().length() == len("balance_log_20261212_120000.csv"),
+		"telemetry: a session opens balance_log_<YYYYMMDD_HHMMSS>.csv (%s)" % first.get_file())
+	RNG.seed_run(4242)
+	RM.start_run()
+	_step_until(func() -> bool:
+		T._process(0.0)
+		return RM.state == RM.State.END, 60 * 120)
+	var rows := _csv(first)
+	var head := ",".join(T.COLUMNS)
+	_check(rows.size() > 0 and ",".join(rows[0]) == head, "telemetry: the log starts with its 16 columns")
+	var events := {}
+	var widths := true
+	for row: PackedStringArray in rows.slice(1):
+		widths = widths and row.size() == T.COLUMNS.size()
+		events[row[3]] = row
+	_check(widths, "telemetry: every row has 16 cells")
+	var want := ["game_started", "run_started", "floor_reached", "region_reached", "coins_tick", "run_ended"]
+	var missing := want.filter(func(e: String) -> bool: return not events.has(e))
+	_check(missing.is_empty(), "telemetry: a first run logs start, floor, region, coin ticks and its end (missing %s)" % str(missing))
+	var end: PackedStringArray = events.get("run_ended", PackedStringArray())
+	var top := str(RM.run.floor_num)
+	_check(end.size() == 16 and end[15] == "stamina_out" and end[1] == "1" and end[6] == top and end[4] == "1",
+		"telemetry: run_ended says stamina_out on run 1, Act 1, F%s (%s)" % [top, str(end)])
+	var ticks := 0
+	for row: PackedStringArray in rows.slice(1):
+		if row[3] == "coins_tick":
+			ticks += 1
+	var want_ticks := int(RM.run.time / T.TICK_S)
+	_check(ticks >= want_ticks - 1 and ticks <= want_ticks, "telemetry: one coins_tick per 5 run seconds (%d in %.1f s)" % [ticks, RM.run.time])
+	var sums := Array(DirAccess.get_files_at(dir)).filter(func(f: String) -> bool: return f.begins_with("run_summary_"))
+	var summary := _csv(dir + str(sums[0])) if sums.size() == 1 else []
+	_check(summary.size() == 2 and ",".join(summary[0]) == ",".join(T.SUMMARY_COLUMNS) and summary[1].size() == 8
+		and summary[1][0] == "1" and summary[1][2] == top and summary[1][7] == "stamina_out"
+		and absf(float(summary[1][4]) - RM.run.moncoin - float(summary[1][5])) < 0.02,
+		"telemetry: the run leaves run_summary_<time>.csv (id, time, floor, region, earned = spent + left, end) %s" % str(summary))
+	Profile.nodes["endurance_1"] = int(GameData.node_by_id["endurance_1"]["max_lv"])   # as a profile load does
+	EventBus.nodes_changed.emit()
+	T._scan_later()
+	var loaded := _csv(first).filter(func(r: PackedStringArray) -> bool: return r[3] == "node_unlocked").size()
+	Profile.nodes.erase("endurance_1")
+	EventBus.nodes_changed.emit()
+	T._scan_later()
+	_check(loaded == 0, "telemetry: nodes changed without a purchase (a load, a respec) log no node_unlocked (%d)" % loaded)
+	Profile.nodecoin = 10.0
+	Profile.buy_node("awakening")
+	T._scan_later()
+	rows = _csv(first)
+	var bought: Array = rows.filter(func(r: PackedStringArray) -> bool: return r[3] == "node_purchased")
+	var opened: Array = rows.filter(func(r: PackedStringArray) -> bool: return r[3] == "node_unlocked")
+	_check(bought.size() == 1 and bought[0][13] == tr("node.awakening.name") and float(bought[0][14]) == 1.0
+		and float(bought[0][7]) == 9.0, "telemetry: node_purchased writes the name, cost and NodeCoin left (%s)" % str(bought))
+	var names: Array = opened.map(func(r: PackedStringArray) -> String: return r[15])
+	_check(names.has("id=endurance_1") and not names.has("id=awakening") and not names.has("id=endurance_2"),
+		"telemetry: buying Root logs the nodes it opens, not the chain steps (%d)" % opened.size())
+	RM.force_auto_strike = false
+	RM.stamina_free = true
+	RM.start_run()
+	RM.dev_boss(10)
+	T._process(0.0)
+	RM.combat.clear()
+	RM.run.time += 3.0
+	RM._on_boss_killed()
+	RM.dev_boss(20)
+	RM.run.hero_hp = 1.0
+	_step_until(func() -> bool:
+		T._process(0.0)
+		return RM.state == RM.State.END, 60 * 60)
+	rows = _csv(first)
+	var kinds := {}
+	for row: PackedStringArray in rows.slice(1):
+		kinds[row[3]] = row
+	var boss_name := _boss_of(10)
+	_check(kinds.has("boss_fight_started") and kinds.has("boss_killed") and str(kinds["boss_killed"][15]).begins_with(boss_name + ";3."),
+		"telemetry: a boss fight logs its start and kill with the name and fight time (%s)" % str(kinds.get("boss_killed", "")))
+	var died: PackedStringArray = kinds.get("run_ended", PackedStringArray())
+	var boss20 := _boss_of(20)
+	_check(RM.run.death_reason == &"death" and kinds.has("boss_failed") and died[15] == "killed_by:" + boss20 and died[1] == "2",
+		"telemetry: a death in a boss fight logs boss_failed and killed_by:<boss> on run 2 (%s, %s)" % [RM.run.death_reason, str(died)])
+	T._stop()
+	var same := true
+	var copies := 0
+	for f: String in DirAccess.get_files_at(dir):
+		copies += 1
+		same = same and FileAccess.file_exists(mirror + f) and FileAccess.get_file_as_string(dir + f) == FileAccess.get_file_as_string(mirror + f)
+	_check(same and copies == DirAccess.get_files_at(mirror).size() and copies >= 3,
+		"telemetry: every log and summary has a same-named, same-content copy in the mirror folder (%d files)" % copies)
+	var taken := "balance_log_20000101_000000"
+	FileAccess.open(mirror + taken + ".csv", FileAccess.WRITE).store_line("old copy")
+	_check(T._unique(taken) == taken + "_2.csv", "telemetry: a name taken in the mirror folder is not reused (%s)" % T._unique(taken))
+	T._start(true)
+	_check(T.path != first and FileAccess.file_exists(first) and _csv(first).size() == rows.size(),
+		"telemetry: a new session opens a new file and keeps the old one (%s)" % T.path.get_file())
+	T._show_path()
+	var shown: String = T._notice_text.text
+	_check(T._notice.visible and shown.contains(ProjectSettings.globalize_path(T.path)) and not shown.contains("user://")
+		and shown.contains(ProjectSettings.globalize_path(T.mirror_path)), "telemetry: F9 shows the absolute log path and its copy (%s)" % shown)
+	T._notice.visible = false
+	T._notice_left = 0.0
+	T._stop()
+	T.path = ""
+	T.dir = T.DIR
+	T.mirror_dir = real_mirror
+	for d: String in [mirror, dir]:
+		for f: String in DirAccess.get_files_at(d):
+			DirAccess.remove_absolute(d + f)
+		DirAccess.remove_absolute(d)
+	Profile.reset()
+
+
+## Name of the boss of the region of floor F (regions.json).
+func _boss_of(F: int) -> String:
+	for m: Dictionary in GameData.region_for_floor(F)["monsters"]:
+		if str(m["role"]) == "boss":
+			return str(m["name"])
+	return ""
+
+
+## Rows of a CSV file written by the balance log (no quoted commas in test data).
+func _csv(file: String) -> Array:
+	var out: Array = []
+	var f := FileAccess.open(file, FileAccess.READ)
+	if f == null:
+		return out
+	while not f.eof_reached():
+		var line := f.get_line()
+		if line != "":
+			out.append(line.split(","))
+	return out
+
+
+## Number of profile slots with a save file in the test folder.
+func _filled_slots() -> int:
+	var n := 0
+	for k in SaveManager.SLOTS:
+		if not SaveManager.read_slot(k).is_empty():
+			n += 1
+	return n
 
 
 ## GDD 15.6-B test 9: leave with an offer open -> same offer and rights after loading; leave mid-floor -> the floor

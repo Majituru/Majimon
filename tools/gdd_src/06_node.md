@@ -17,6 +17,7 @@
   - **Utility:** Earth, Void.
   - **Chance:** Light, Death.
 - **Satın alma koşulu:** bir Node'un ilk seviyesi için **üst Node'unun en az 1 seviyesi** alınmış olmalıdır. Seviyeler tek tek alınır.
+- **Kilit yok, fiyat sıralar (kullanıcı kararı 12 Aralık 2026 (2), §18):** üst basamak (Endurance II …) da alt basamağın 1 seviyesiyle açılır. Onu uzak tutan fiyattır: seviye merdiveni ve basamak kuralı (§6.3) üst basamağın ilk seviyesini alt basamağın son iki seviyesinin arasına koyar, ilk run'ın NodeCoin'i ona yetmez. (12 Aralık 2026'daki "alt basamak tam dolmadan açılmaz" kilidi kaldırıldı.)
 - **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir.
 - **Ne zaman alınır:** yalnızca Node ekranında, yani run dışında (ölüm, Retreat veya Rebirth sonrası).
 - **Respec (ücretsiz):** Node ekranında "Sıfırla" Root dışındaki bütün Node'ların NC ve MC bedelini tam iade eder. Respec yalnızca **run'lar arasında** yapılır. Run içinde ağaç değişmez; böylece run'daki birim fiyatı, Second Wind ve pasiflerle ilgili belirsizlik oluşmaz (inceleme s.8).
@@ -35,7 +36,7 @@
 
 1. Yeni profilde **Revive**'a basılınca önce "Realm Collapse" ara sahnesi oynar (§11.4). Ara sahne bitince ilk run başlar.
 2. İlk run **sıradan bir run'dır**: F1'den başlar, LunaMon ana karakterin yanındadır ve oyuncu Mouse ile savaşır. Run, can ya da Stamina bitince sona erer; Node'suz ~{{X:first_run_s}} sn sürer (§2.6).
-3. Özet ekranından sonra Node ekranında yalnızca parlayan Root görünür: **MajiMon Awakening (1 NC)**. İlk run, oyuncu hiç düşman kesemese bile Root'un fiyatını garanti eder.
+3. Özet ekranından sonra Node ekranında yalnızca parlayan Root görünür: **MajiMon Awakening (1 NC)**. NodeCoin yalnızca kesimle gelir: hiç kesim yapamayan oyuncu Root'u bir sonraki run'da alır (kullanıcı kararı 12 Aralık 2026).
 4. Root alınınca NajiMon satın alımı, 4 dal ve Stamina gövdesi açılır.
 
 Ara sahne yalnızca profilin ilk run'ından önce oynanır. Simülasyon da ilk run'ı bu kuralla oynar.
@@ -47,8 +48,9 @@ Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyu
 - **Fiyat:** `Fiyat(L) = yuvarla(10^(C(tf_L) + {{P:node_cost_scale}}))`.
 - **C(tf):** dayanak noktaları arasında doğrusal enterpolasyondur. Dayanaklar, o katta biten bir run'ın beklenen NodeCoin gelirinin sabit bir payıdır (`calibrate.py --fit`, `COST_FRACTION`); böylece her run birkaç Node seviyesi aldırır: {{X:node_anchors}}.
 - **F100 sonrası:** kat başına +{{P:node_cost_slope_after}} (Act 2 Node'ları; efektif kat = kat + 6.64 × Rebirth).
-- **Artış koruması:** bir seviye, önceki seviyenin en az ×1.10'u ve en az 1 fazlası olacak şekilde düzeltilir (küçük fiyatlarda da her seviye bir öncekinden pahalıdır).
-- **Basamak kuralı (kullanıcı kararı 10 Aralık 2026 (2), §18):** aynı ailenin bir üst basamağı doğrudan alt basamağa bağlıysa (Endurance I → II → … → XI, Majimon Might I → II), üst basamağın **ilk seviyesinin fiyatı, alt basamağın son iki seviyesinin fiyatları arasındadır** (5 seviyeli Node'da 4. ile 5. seviye arası). Böylece alt basamağı dört seviye alan oyuncu "biraz daha verip üst basamağı açayım mı" seçimini yapar; üst basamak hiçbir zaman alt basamağın 2. seviyesi kadar ucuz olmaz. Hesap: iki basamağın ilk fiyatları hedef kattan gelir ve korunur; alt basamağın ara seviyeleri sabit oranla dizilir (oran = (üst / alt)^(1 / (seviye − 1,5)); `content.apply_chain_prices`). Ağacın uzak yerlerindeki aynı adlı basamaklar (ilk fiyatları arasında 40 kattan fazla fark olanlar, örn. Vitality I → II) kapsam dışıdır: orada üst basamak zaten çok daha pahalıdır.
+- **Seviye merdiveni (kullanıcı kararı 12 Aralık 2026 (2), §18):** bir seviye, önceki seviyenin en az ×g'si ve en az 1 fazlasıdır; hedef kattan gelen fiyat daha yüksekse o kalır. g = max({{P:node_ladder_min}}, {{P:node_ladder_ratio}} − {{P:node_ladder_drop}} × log10(L1 fiyatı)): ilk seviyesi 1 NC olan Node'da ×{{P:node_ladder_ratio}} (1 → 4 → 16 → 64 → 260), pahalı Node'larda en az ×{{P:node_ladder_min}}. Böylece bir Node'un seviyeleri tek run'da değil birkaç run'a yayılarak alınır; ilk run (~10 NC) Endurance I'in 4. seviyesine (64 NC) ve Endurance II'ye (130 NC) yetmez (`content.apply_ladders`).
+- **Basamak kuralı (kullanıcı kararı 10 Aralık 2026 (2), §18):** aynı ailenin bir üst basamağı doğrudan alt basamağa bağlıysa (Endurance I → II → … → XI, Majimon Might I → II), üst basamağın **ilk seviyesinin fiyatı, alt basamağın son iki seviyesinin fiyatları arasındadır** (5 seviyeli Node'da 4. ile 5. seviye arası). Böylece alt basamağı dört seviye alan oyuncu "biraz daha verip üst basamağı açayım mı" seçimini yapar; alt basamak neredeyse dolmadan üst basamağa para yetmez. Hesap (12 Aralık 2026 (2)): alt basamağın merdiveni önce kurulur; üst basamağın hedef kattan gelen ilk fiyatı alt basamağın sondan bir önceki seviyesini geçmiyorsa ikisinin geometrik ortasına itilir (yalnızca yukarı; `content.apply_ladders`). Hedef kat fiyatı zaten daha yüksekse (ağacın uzak yerlerindeki aynı adlı basamaklar, ileri Endurance basamakları) o kalır.
+- **Seviye sayısı (kullanıcı kararı 12 Aralık 2026 (2), §18):** Node'lar 1, 2, 3, 4 ya da 5 seviyelidir ({{X:node_level_mix}}); oyuncu her Node'da 5 seviye almaz. Seviye sayısı değişen Node'larda toplam etki korunur, seviye başına değer büyür (örn. Endurance V: 2 × %100, Crit Chance I: 2 × %5; `content.RELEVEL`).
 - **Oyun başı (karar §18):** ilk Node'lar 1–2 NodeCoin'dir (Endurance I ve Sharp Click I'in ilk seviyeleri 1 NC); fiyatlar hedef katla birlikte üstel büyür.
 - **Yuvarlama:**
   - 100'ün altı tam sayıya yuvarlanır.

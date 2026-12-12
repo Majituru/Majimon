@@ -111,6 +111,15 @@ func load_slot(s: int) -> Variant:
 	return data.get("run")
 
 
+## Deletes a slot's save files (.json, .bak, .tmp): the slot is empty again (GDD 14.3). The caller reloads the active
+## slot when it is the one deleted. Settings and Steam achievements are not part of a slot and stay.
+func delete_slot(s: int) -> void:
+	for ext: String in ["json", "bak", "tmp"]:
+		var p := path(s, ext)
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+
+
 ## Short facts of a slot for the profile picker ({} when empty).
 func slot_info(s: int) -> Dictionary:
 	var data := read_slot(s)

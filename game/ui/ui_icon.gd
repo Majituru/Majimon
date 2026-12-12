@@ -2,7 +2,7 @@
 class_name UiIcon
 extends Control
 
-## Glyph id: moncoin, nodecoin, mutatecoin, rebirthcoin, fusion, heart, shield, flag, pause, cycle, cursor, lock, check, play, star, chevrons, bolt, waves, card, tree, person, sliders, exit, back, down, infinity, trophy, bars.
+## Glyph id: moncoin, nodecoin, mutatecoin, rebirthcoin, fusion, heart, shield, flag, pause, cycle, cursor, lock, check, play, star, chevrons, bolt, waves, card, tree, person, sliders, exit, back, down, infinity, trophy, bars, trash.
 var kind := "moncoin"
 ## Main colour.
 var color := Color.WHITE
@@ -151,6 +151,12 @@ func _draw() -> void:
 				draw_line(c + Vector2(-r * 0.75, r * dy), c + Vector2(r * 0.75, r * dy), color, w * 1.3, true)
 		"back":
 			_line([c + Vector2(r * 0.25, -r * 0.6), c + Vector2(-r * 0.35, 0), c + Vector2(r * 0.25, r * 0.6)], w * 1.3)
+		"trash":
+			draw_line(c + Vector2(-r * 0.8, -r * 0.55), c + Vector2(r * 0.8, -r * 0.55), color, w, true)
+			_line([c + Vector2(-r * 0.25, -r * 0.55), c + Vector2(-r * 0.25, -r * 0.85), c + Vector2(r * 0.25, -r * 0.85), c + Vector2(r * 0.25, -r * 0.55)], w)
+			_line([c + Vector2(-r * 0.6, -r * 0.4), c + Vector2(-r * 0.45, r * 0.85), c + Vector2(r * 0.45, r * 0.85), c + Vector2(r * 0.6, -r * 0.4)], w)
+			for dx: float in [-0.2, 0.2]:
+				draw_line(c + Vector2(r * dx, -r * 0.2), c + Vector2(r * dx, r * 0.6), color, w * 0.8, true)
 		"exit":
 			_line([c + Vector2(r * 0.1, -r * 0.75), c + Vector2(r * 0.7, -r * 0.75), c + Vector2(r * 0.7, r * 0.75), c + Vector2(r * 0.1, r * 0.75)], w)
 			draw_line(c + Vector2(-r * 0.75, 0), c + Vector2(r * 0.25, 0), color, w, true)

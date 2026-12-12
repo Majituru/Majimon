@@ -5,6 +5,147 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-12 (30) — Basamak kilidi kalktı; Node seviye merdiveni ve 1–5 arası seviye sayısı
+
+**Neden:** kullanıcı: "İkinci seviye Node ilk seviye full olmadan alınmıyor gibi birşey olmamalı … ilk run yaklaşık 10 coin veriyorsa 2. seviye bir node min 100 coin falan istemeli. 1. seviye node'ın 4. seviyeside 70 coin falan istemeliki oyuncu hemen bütün node'ları alıp oyunu bitirmesin. Bazı node'lar 5 seviye bazısı 1 bazısı 2-3 yada 4 olmalı …"
+
+**Ölçüm (eski fiyatlar, kilitsiz):**
+- Run gelirleri 8 → 22 → 72 → 109 → 331 → 694 → 2907 NC.
+- Fiyatlar seviye başına yalnızca ×1,1–×2 artıyordu (Endurance I 1, 2, 3, 5, 9; Steady Pace 15 000 … 23 000). Run başına 4–9 seviye alınıyordu; Endurance II 2. run'da 7 NC'ye alınıyordu.
+
+**Ne değişti:**
+- **Kilit kalktı.** `parent_full`, `apply_chain_locks` ve `ui.nodes.locked_full` silindi; üst basamak da üst Node'un 1 seviyesiyle açılır.
+- **Seviye merdiveni** (`content.apply_ladders`, `content.ladder_ratio`; yeni parametreler `node_ladder_ratio` 4,0, `node_ladder_drop` 0,4, `node_ladder_min` 1,6):
+  - Her seviye öncekinin en az g katıdır: L1'i 1 NC olan Node'da ×4, pahalılarda en az ×1,6.
+  - Endurance I ve Sharp Click I: 1 → 4 → 16 → 64 → 260 NC.
+  - Eski ×1,10 kuralının yerine geçti; Excel `p_node_level_min_ratio` kaldırıldı.
+- **Basamak kuralı artık ileri yönde çalışır.** Üst basamağın ilk fiyatı alt basamağın sondan bir önceki seviyesini geçmiyorsa son iki seviyenin geometrik ortasına itilir; `apply_chain_prices` ve `CHAIN_MAX_GAP` kaldırıldı.
+  - Endurance II 130 NC'den başlar (eskiden 7).
+  - Endurance III 2300, IV 26 000, V 190 000; VI'dan sonra kalibre fiyatlar geçerli.
+- **Seviye sayısı** (`content.RELEVEL`, `content.apply_relevel`): 33 Node 2–4 seviyeye indi; seviye başına değer toplam etki korunacak şekilde büyüdü ve açıklamalar da değişti.
+  - Örnekler: Endurance II 4 × 45, Endurance V 2 × %100, Crit Chance I 2 × %5, Coin Gain I 4 × %25, Armor I 3 × 5 puan.
+  - Dağılım: 1 seviyeli 39, 2 seviyeli 7, 3 seviyeli 21, 4 seviyeli 13, 5 seviyeli 39.
+  - Hedef katlar eski listeden eşit aralıkla örneklenir (`apply_level_costs`).
+- **Endurance I** seviye başına +8'den +10 Stamina'ya çıktı; ilk Boss 13. run'dan 11. run'a geldi ("Normal Boss başına run ≤ 12" hedefi).
+- **Excel** Node_Seviyeleri H sütunu aynı kuralla kuruldu; crosscheck seviye seviye eşleşiyor.
+
+**Sonuç** (sim, 10 tohum):
+- İlk run 20 sn, ilk Boss 15,3 dk (11. run).
+- Act 1: 3,1–3,4 sa (eskiden 3,4–3,7). F200: 4,7–5,2 sa.
+- Alımsız run %1,8–3,8; Rekor Boss'a yeniden tırmanış medyanı 0,2 dk.
+- Erken oyun (tohum 1): 1. run 8 NC; Endurance I L4 6. run'da (~5 dk), Endurance II 10. run'da (~10 dk).
+
+`playtest.py 4`:
+- Planlı oyuncu: Crown 4,9 sa. En ucuzu alan 6,3 sa, rastgele alan 7,0 sa, en pahalıyı alan 8,2 sa.
+- Run içi alımsız süre Act 1'de hiç 120 sn'yi geçmedi; Act 2'de tek bir 123 sn var (attack_first, F180).
+
+**Testler:**
+- İlk run: Endurance II 1 seviyeyle açılır, fiyatı ilk run'ın NC'sinin 5 katından ve Endurance I L4'ten fazladır, ≥100; Endurance I L4 50–100 arası.
+- Basamak: üst basamak alt basamağın sondan bir önceki seviyesinden pahalı.
+- Merdiven: her seviye en az g katı. Seviye dağılımı: 1–5'in her biri ≥ 5 Node.
+- Steady Pace testi seviye sayısını veriden okur.
+
+**Doğrulama:**
+- Tam hat EXIT 0; crosscheck "48 kontrolün hepsi geçti"; `build_map.py --check` temiz.
+- Godot "TESTS: 2359 passed, 1 failed": tek hata, playtest ile aynı anda koşan performans testiydi (4,29 ms / 4 ms); tek başına "1 passed, 0 failed".
+
+**Dosyalar:**
+- `tools/content.py`, `tools/build_excel.py`, `tools/build_gdd.py`, `tools/export_json.py`, `tools/sim.py`;
+- `tools/gdd_src/03_savas.md`, `05_ekonomi.md`, `06_node.md`, `15_godot.md`, `18_kararlar.md`;
+- `game/autoload/profile.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/tests/run_tests.gd`;
+- `docs/TECHNICAL.md`, `CLAUDE.md`; üretilenler (GDD, Excel, `godot_data/`, `game/data/`, `sim_results.json`, CODE_MAP).
+
+## 2026-12-12 (29) — Denge günlüğünün Documents kopyası
+
+**Neden:** kullanıcı her telemetri dosyasının bir kopyasını da istedi: "Also write a mirror copy of every telemetry file (balance_log_*.csv and run_summary_*.csv) to: ~/Documents/Majimon_Telemetry/ … Logging only — do not change any game logic or balance."
+
+**Ne değişti:**
+- `Telemetry`, her `balance_log_*.csv` ve `run_summary_*.csv` dosyasını aynı ad ve içerikle `~/Documents/Majimon_Telemetry/` klasörüne de yazar; klasör yoksa açılır. Her satır iki dosyaya birden yazılır, ikisi de hemen boşaltılır (flush). `user://telemetry/` dosyaları olduğu gibi kalır.
+- Ad seçimi iki klasöre birden bakar: kopya klasöründe aynı adlı eski bir dosya varsa `_2` eki alınır, hiçbir dosya ezilmez.
+- F9 iki yolu da gösterir (`ui.telemetry.mirror`).
+- Kopya açılamazsa yalnızca uyarı verilir, asıl günlük sürer.
+- Oyun mantığı değişmedi.
+
+**Testler:** `_run_telemetry` 18 kontrol:
+- kopya klasörünün `~/Documents/Majimon_Telemetry/` olduğunu, her dosyanın aynı adlı ve aynı içerikli kopyasını;
+- kopyada alınmış adın kullanılmadığını, F9'da iki yolu;
+- test klasörlerini test sonunda kaldırdığını.
+
+Gerçek ana sahnede başsız denemede günlük ve özet iki klasörde bayt bayt aynı çıktı (`cmp`).
+
+**Dosyalar:** `game/autoload/telemetry.gd`, `game/tests/run_tests.gd`, `tools/content.py` (`ui.telemetry.mirror`), `tools/gdd_src/14_teknik.md`, `tools/gdd_src/18_kararlar.md`, `docs/TECHNICAL.md` (§4.23), `CLAUDE.md`.
+
+## 2026-12-12 (28) — Denge günlüğü (test telemetrisi)
+
+**Neden:** kullanıcı gerçek oyunda denge notu almak için bir test telemetrisi istedi: "Add a test telemetry log to the game. Do NOT change any game logic, balance values, or behavior — logging only."
+
+**Ne değişti:**
+- Yeni `Telemetry` autoload'u (`game/autoload/telemetry.gd`, autoload sırasında son). Her oyun açılışında `user://telemetry/balance_log_<YYYYMMDD_HHMMSS>.csv` açılır; eski dosyalar ezilmez (aynı saniyede `_2`). 16 sütun, her satırdan sonra `flush`.
+- Yazılan olaylar:
+  - `game_started`, `run_started`, `coins_tick` (run saatinin her 5 sn'si);
+  - `floor_reached`, `region_reached`;
+  - `boss_fight_started`, `boss_killed` (ad; süre), `milestone_boss_killed`, `boss_failed`;
+  - `endless_unlocked`, `game_finished`;
+  - `run_ended` (`stamina_out` / `killed_by:<canavar>` / öteki nedenler);
+  - `node_purchased`, `node_unlocked`.
+- Her run bitişinde `run_summary_<zaman>.csv` (8 sütun) yazılır. F9 günlüğün tam yolunu 5 sn gösterir (`ui.telemetry.path`).
+- Oyun mantığı değişmedi. Yalnızca iki yayın satırı eklendi: `RunManager._pay` → `EventBus.moncoin_paid`, `Profile.buy_node` → `EventBus.node_bought`.
+- `node_unlocked` yalnızca bir alımdan ya da Rebirth'ten sonra yazılır. Kayıt / test profili yükleme ve respec sessizce taban alır; ilk denemede test profili yüklenince 50 sahte satır çıkmıştı, bu düzeltildi.
+- Test sahnesi günlük yazmaz (komut satırında `res://tests/`).
+
+**Sonuç:** gerçek ana sahnede başsız denemeler (`--autoplay --skip-story` ve `--test-save=f50 --autoplay --start=41`, kayıtlar scratch klasörüne) beklenen satırları yazdı:
+- ilk run: 20 sn, `stamina_out`, 6 MonCoin kazanıldı / 4 harcandı;
+- F41–F50 run'ı: `killed_by:Ember Beetle`.
+
+**Testler:** yeni `_run_telemetry` süiti (15 kontrol) sınar:
+- test sahnesinin yazmadığını, dosya adını, başlığı, satır genişliğini ve 5 sn'lik satırları;
+- `run_ended` ve özet dosyasını;
+- Node alımı / açılmasını ve yüklemenin sessiz kaldığını;
+- Boss başlangıcı, kesimi ve süresini, Boss savaşında ölümü (`boss_failed`, `killed_by:<Boss>`);
+- yeni oturum dosyasını ve F9 yazısını.
+
+**Doğrulama:** metin hattı EXIT 0; crosscheck "48 kontrolün hepsi geçti"; `build_map.py --check` temiz; Godot "TESTS: 2355 passed, 0 failed"; test koşusu gerçek `telemetry` klasörüne dosya yazmadı. Denge değişmediği için `playtest.py` çalıştırılmadı.
+
+**Dosyalar:**
+- `game/autoload/telemetry.gd` (yeni), `game/project.godot`, `game/autoload/event_bus.gd`, `game/autoload/run_manager.gd`, `game/autoload/profile.gd`, `game/tests/run_tests.gd`;
+- `tools/content.py` (`ui.telemetry.*`), `tools/gdd_src/14_teknik.md`, `tools/gdd_src/18_kararlar.md`;
+- `docs/TECHNICAL.md` (§4.1, §4.2, §4.5, §4.23, §7), `CLAUDE.md`.
+
+## 2026-12-12 (27) — Kayıt silme, kesimsiz NodeCoin yok, basamak kilidi
+
+**Neden (kullanıcı, 12 Aralık 2026):** "Oyuna Save silme getirmelisin. Oyuna başlar başlamaz 1 adet Nodecoin veriyoruz ve her revive'a hiç yaratık kesmese bile 1 node coin alıyor bu saçma olmuş bunu düzelt. yaratık kesmeden node coin vermeyelim. … 20 stamina var ve yaklaşık 20 sn canlı kalıyoruz. 10 tane falan yaratık kesebiliyoruz ve bu 10 node coin ile Endurance II'yi alabiliyoruz. ikinci seviye bir Node oyuna başladığımız ilk andan itibaren alınıyor olması mantıksız. … Oyuncu 2. seviyelere geçmek için azda olsa uğraşmalı."
+
+**Ölçüm (değişiklikten önce, Godot, tıklamasız ve otomatik vuruşlu run'lar):**
+- Yeni profilde ilk run hiç kesmeden 1 NC veriyordu (ilk run'ın Root garantisi). Sonraki kesimsiz run'lar 0 veriyordu.
+- İlk 20 sn'lik run'da 7–8 kesim 10 NC getiriyordu (tam sayı kuralı: her paket en az 1 NC).
+- Endurance II'nin üst şartı Endurance I'de 1 seviyeydi. İlk run'dan sonra Root (1) + Endurance I L1 (1) + Endurance II L1 (7) alınabiliyordu.
+
+**Ne değişti:**
+- **Kesimsiz NodeCoin yok:** ilk run'ın Root garantisi kalktı (`RunManager._end`, `sim.finish_run`). NodeCoin yalnızca canavar kesimiyle gelir.
+- **Basamak kilidi (GDD §6.1):** bir ailenin üst basamağı alt basamak tam dolmadan açılmaz. `content.apply_chain_locks` her zincir çocuğuna `parent_full` yazar: Endurance II–XI, Majimon Might II, Regen II, Naji Mastery II, Crit Power III. Uygulayanlar: `sim.node_parent_ok`, `Profile.node_parent_ok`. Ağaçta "Requires <Node> at max level" yazar (`ui.nodes.locked_full`, `node_tree_screen.gd::_parent_text`).
+- **Kayıt silme (GDD §14.3):** Ana Menü → Profile seçicisinde dolu her yuvanın yanında çöp kutusu düğmesi var.
+  - İlk tıklama düğmeyi kırmızı yapar ve "Click again to delete — this cannot be undone" yazar; 3 sn içindeki ikinci tıklama siler.
+  - `SaveManager.delete_slot` `.json` / `.bak` / `.tmp` dosyalarını kaldırır.
+  - Etkin yuva silinirse yeni profil olarak başlar, bekleyen run da gider (`main.gd::_delete_profile`). Menü "Profile deleted" yazısıyla seçici açık döner.
+  - Yeni çöp kutusu simgesi: `UiIcon` `trash`.
+
+**Sonuç (sim, planlı oyuncu):**
+- 1. run 8 NC: Root + Endurance I ×2 + Sharp Click I.
+- 2. run 22 NC: Endurance I tamamlanır.
+- Endurance II ilk kez 3. run'da alınır (~1 dk oyun).
+- Pacing değişmedi: ilk run 20 sn, ilk Boss 12,6 dk, Act 1 3,5 sa, F200 5,4 sa, Endless 2,6 sa, en kötü normal Boss 10–11 run.
+
+**Testler:**
+- İlk run: kesimsiz run NodeCoin vermez; Endurance II, Endurance I dolmadan alınamaz; diğer çocuklar bir seviyeyle açılır.
+- Kayıt: silme üç dosyayı da kaldırır; silinen yuva yeni profil olarak yüklenir; yalnızca dolu yuvada sil düğmesi var; düğme iki tıklama ister.
+
+**Dosyalar:**
+- Kod: `tools/content.py`, `tools/sim.py`, `tools/export_json.py`, `game/autoload/profile.gd`, `game/autoload/run_manager.gd`, `game/autoload/save_manager.gd`, `game/scenes/main.gd`, `game/scenes/ui/main_menu.gd`, `game/scenes/ui/node_tree_screen.gd`, `game/ui/ui_icon.gd`, `game/tests/run_tests.gd`.
+- GDD: `tools/gdd_src/05_ekonomi.md`, `06_node.md`, `12_ui.md`, `14_teknik.md`, `15_godot.md`, `18_kararlar.md`.
+- Belgeler: `docs/TECHNICAL.md`, `CLAUDE.md`.
+
+**Doğrulama:** tam hat EXIT 0; crosscheck "48 kontrolün hepsi geçti"; `build_map.py --check` temiz; Godot "TESTS: 2340 passed, 0 failed"; `playtest.py 4`: planlı oyuncu ilk Boss 12,6 dk / Crown 5,4 sa, en ucuzu alan 6,9 sa, rastgele alan 7,6 sa; run içi alımsız süre planlı oyuncuda ≤ 120 sn. Yalnızca "en pahalıyı alan" tipte, 4 tohumun birinde F180'de (R4) bir kez 125 sn çıktı.
+
 ## 2026-12-10 (26) — Kalabalık akış: canavarlar saate bağlı gruplar hâlinde gelir
 
 **Neden (kullanıcı, 10 Aralık 2026 (7)):** "Hala testlerde canavar ölüm süresi 0.5 sn falan diyor … oyuncu yaratığı görmeden ölmüş falan oluyor … yaratıklar herzaman tek tek geliyor. Biri ölünce diğeri spawn oluyor … Özellikle Region'ların ilk floorlarında düz yaratıklar biraz uzun yaşamalı bir çoğu gelip karaktere vurabilmeli … hızlı yaratıklar slow yemediği sürece gelip ana karaktere vuracak cana falan sahip olmalı." Kök neden: akış ordunun öldürme hızına bağlıydı (sahne boşalınca sıradaki tek yuva hemen doğuyordu, 1. bölgede kapasite 1). Zayıf ordu canavarları yığılmıyor, yalnızca yavaş geliyordu. Kat 60–100 canavarın tek tek gelip 0,2–0,5 sn'de ölmesiyle geçiyordu ve canavarların %1–4'ü ana karaktere ulaşıyordu.

@@ -698,6 +698,7 @@ func _pay(units: float, of_floor := 0, acc: Dictionary = {}, last := true) -> fl
 		mc = pay_mc
 		nc = pay_nc
 	run.moncoin += mc
+	EventBus.moncoin_paid.emit(mc)   # balance log only (Telemetry)
 	if FusionTable.unlocked():   # Fusion Reserve: this share of income is kept for Fusion fees (GDD 5.4)
 		run.fusion_bank += mc * float(Profile.automation["fusion_reserve"])
 	# a resumed floor pays only the NodeCoin above what this floor already paid before the quit (GDD 14.3)
@@ -1132,18 +1133,14 @@ func _card_right(F: int, pick_now: bool) -> void:
 	SaveManager.request_save()
 
 
-## Ends the run and updates the profile. The very first run always leaves at least the Root price (GDD 6.2).
+## Ends the run and updates the profile. NodeCoin comes only from kills: a run with no kill pays none (decision
+## 12 Dec 2026; the first run's Root guarantee is gone).
 func _end(reason: StringName) -> void:
 	run.death_reason = reason
 	run.death_floor = run.floor_num
 	run.cards_unpicked = run.pending_cards()
 	card_open = false
 	intro_left = 0.0
-	if Profile.runs == 0 and Profile.node_level("awakening") == 0:
-		var root_cost := float(GameData.node_by_id["awakening"]["costs"][0])
-		if Profile.nodecoin < root_cost:
-			run.nc_earned += root_cost - Profile.nodecoin
-			Profile.add_nodecoin(root_cost - Profile.nodecoin)
 	Profile.runs += 1
 	Profile.resolve = Formulas.resolve_after_run(Profile.resolve, run.new_boss, reason == &"death" or reason == &"exhausted")
 	Profile.best_floor = maxi(Profile.best_floor, run.floor_num)

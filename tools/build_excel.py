@@ -253,13 +253,6 @@ ROW_FCU = r  # formul Dusmanlar sayfasi yazilinca baglanir
 put(ws, r, 4, "p_floor_coin_units")
 put(ws, r, 5, "Bir katın p_floor_slots yuvasının toplam coin birimi (Ön Sıra kesimi = 1), Crowd Density 0.", "note")
 name("p_floor_coin_units", ws, absref(3, r))
-r += 1
-put(ws, r, 1, "Node fiyat uretici")
-put(ws, r, 2, "node_level_min_ratio")
-put(ws, r, 3, 1.10, "in")
-put(ws, r, 4, "p_node_level_min_ratio")
-put(ws, r, 5, "Bir Node'un her seviyesi bir öncekinden en az ×1.10 pahalıdır (content.apply_level_costs).", "note")
-name("p_node_level_min_ratio", ws, absref(3, r))
 
 r += 2
 sub(ws, r, "Node fiyat dayanakları (node_cost_anchors): hedef kat → log10(fiyat)")
@@ -570,7 +563,7 @@ wsN = sheet("Nodelar", [18, 24, 9, 6, 18, 7, 7, 6, 7, 6, 6, 7, 7, 8, 40, 16, 14,
 wsL = sheet("Node_Seviyeleri", [18, 8, 7, 12, 10, 14, 14, 14, 14, 10])
 title(wsN, "Node Ağacı (92 Node)", "effects: aynı Node'un seviyeleri TOPLANIR, farklı Node'lar ÇARPILIR. Izgara: 1 birim = 96 px önerilir.")
 title(wsL, "Node Seviye Fiyatları",
-      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale + p_node_cost_stretch × max(0, tf − 10) / 90)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Her seviye ≥ önceki × p_node_level_min_ratio.")
+      "Fiyat = yuvarla(10^(C(tf) + p_node_cost_scale + p_node_cost_stretch × max(0, tf − 10) / 90)); C = dayanak enterpolasyonu. Hedef katı olmayan seviyeler: yuvarla(L1 fiyatı × r^(L−1)). Merdiven: her seviye ≥ önceki × g, g = MAX(p_node_ladder_min, p_node_ladder_ratio − p_node_ladder_drop × LOG10(L1 fiyatı)). Basamak: zincirin üst basamağının L1'i alt basamağın son iki seviyesi arasına itilir (geometrik orta).")
 hdr(wsN, 4, ["id", "Ad", "Dal", "Tier", "Üst Node", "Maks. sv", "Para", "r", "tf (L1)", "d", "l", "Izgara x", "Izgara y",
              "Act 2'ye kadar mühürlü", "Efektler (seviye başı)", "Açtıkları", "L1 fiyatı", "Toplam fiyat", "Açıklama (TR)",
              "Description (EN)"])
@@ -586,12 +579,10 @@ for _n in C.NODES:
     _r += _n["max_lv"]
 
 
-def chain_target(n):
-    """Basamak kurali (content.apply_chain_prices) bu Node'a uygulaniyorsa ust basamak, yoksa None."""
-    c = C.node_chain_child(n)
-    if c is None or n["max_lv"] < 3 or not (n["costs"][0] < c["costs"][0] <= n["costs"][0] * C.CHAIN_MAX_GAP):
-        return None
-    return c
+def chain_parent(n):
+    """Basamak kurali (content.apply_ladders) bu Node'un L1'ini alt basamaga gore itiyorsa alt basamak, yoksa None."""
+    p = C.chain_parent(n)
+    return p if p is not None and p["max_lv"] >= 2 else None
 for n in C.NODES:
     rN += 1
     NROW[n["id"]] = rN
@@ -631,16 +622,18 @@ for n in C.NODES:
             else:
                 put(wsL, rL, 4, "", "in")
                 put(wsL, rL, 7, "=" + roundp("$G$%d*Nodelar!$H$%d^(B%d-1)" % (first_row, rN, rL)), "calc", FMT_INT)
-            ch = chain_target(n)
-            if L == 1:
-                put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
-            elif ch is not None:   # basamak kurali: ust basamagin ilk fiyati son iki seviyenin arasina duser
-                ratio = "(Node_Seviyeleri!$H$%d/$H$%d)^(1/(Nodelar!$F$%d-1.5))" % (LROW[ch["id"]], first_row, rN)
-                put(wsL, rL, 8, "=MAX(%s,H%d+1)" % (roundp("$H$%d*%s^(B%d-1)" % (first_row, ratio, rL)), rL - 1), "calc", FMT_INT)
-            else:
-                prev = "H%d*p_node_level_min_ratio" % (rL - 1)
-                put(wsL, rL, 8, "=IF(G%d<MAX(%s,H%d+1),MAX(%s,H%d+1),G%d)" % (rL, prev, rL - 1, roundp(prev), rL - 1, rL),
+            cp = chain_parent(n)
+            if L == 1 and cp is not None:   # basamak kurali: L1 alt basamagin son iki seviyesi arasina itilir
+                lo = "$H$%d" % (LROW[cp["id"]] + cp["max_lv"] - 2)
+                hi = "$H$%d" % (LROW[cp["id"]] + cp["max_lv"] - 1)
+                put(wsL, rL, 8, "=IF(G%d<=%s,MAX(%s+1,%s),G%d)" % (rL, lo, lo, roundp("SQRT(%s*%s)" % (lo, hi)), rL),
                     "calc", FMT_INT)
+            elif L == 1:
+                put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
+            else:   # merdiven: her seviye en az onceki x g (g L1 fiyatindan), en az +1
+                g = "MAX(p_node_ladder_min,p_node_ladder_ratio-p_node_ladder_drop*LOG10($H$%d))" % first_row
+                need = "MAX(%s,H%d+1)" % (roundp("H%d*%s" % (rL - 1, g)), rL - 1)
+                put(wsL, rL, 8, "=IF(G%d>=%s,G%d,%s)" % (rL, need, rL, need), "calc", FMT_INT)
         put(wsL, rL, 9, n["costs"][L - 1], "note", FMT_INT)
         put(wsL, rL, 10, '=IF(ABS(H%d-I%d)<=1E-9*MAX(1,ABS(I%d)),"✔","✘")' % (rL, rL, rL), "calc")
     last_row = rL

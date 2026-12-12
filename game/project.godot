@@ -28,6 +28,7 @@ SaveManager="*res://autoload/save_manager.gd"
 RunManager="*res://autoload/run_manager.gd"
 SteamBridge="*res://autoload/steam_bridge.gd"
 Audio="*res://autoload/audio.gd"
+Telemetry="*res://autoload/telemetry.gd"
 
 [debug]
 

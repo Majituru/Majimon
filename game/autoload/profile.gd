@@ -347,7 +347,8 @@ func add_mutatecoin(v: int) -> void:
 	EventBus.currency_changed.emit(&"mutatecoin", float(mutatecoin))
 
 
-## True when the parent of a node has at least one level (root has no parent).
+## True when the parent of a node has at least one level (root has no parent; GDD 6.2). A chain step (Endurance II) has
+## no stricter rule: its price keeps it out of reach until the lower step is nearly full (decision 12 Dec 2026 (2)).
 func node_parent_ok(id: String) -> bool:
 	var n: Dictionary = GameData.node_by_id[id]
 	return n["parent"] == null or node_level(str(n["parent"])) > 0
@@ -400,6 +401,7 @@ func buy_node(id: String) -> bool:
 	if first:
 		for e: Array in n["effects"]:
 			_auto_toggle_on(str(e[0]))
+	EventBus.node_bought.emit(id, node_level(id), cost)   # balance log only (Telemetry)
 	EventBus.nodes_changed.emit()
 	SaveManager.request_save()
 	return true

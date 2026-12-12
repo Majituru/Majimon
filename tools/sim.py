@@ -1533,9 +1533,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
 def finish_run(profile, run, verbose, rebirth=False):
     """Run sonu: NC/Ascension/rekor guncellemesi ve istatistikler."""
     run.cards_unpicked = run.pending_cards
-    if profile.runs == 0:
-        # ilk run en az Root fiyati kadar NodeCoin verir (oyuncu hic vurmasa da Node ekraninda Root alinabilir)
-        run.nc_earned = max(run.nc_earned, float(NODE_BY_ID["awakening"]["costs"][0]))
+    # NodeCoin yalnizca canavar kesimiyle gelir (karar 12 Aralik 2026: ilk run'in Root garantisi kalkti)
     profile.nc += run.nc_earned
     if profile.crown and run.death_reason != "crown":
         profile.asc += run.asc_charges
@@ -1589,6 +1587,12 @@ RC_PRIORITY = ["rb_elemental_fusion", "rb_mutate_abundance_1", "rb_remembered_pa
                "rb_auto_fusion", "rb_auto_node"]
 
 
+def node_parent_ok(profile, n):
+    """Ust Node sarti (GDD 6.2): ust Node en az 1 seviye. Basamak zincirinin ust basamagi icin daha siki kural yoktur
+    (kullanici karari 12 Aralik 2026 (2)): fiyat onu alt basamak neredeyse dolana dek uzakta tutar."""
+    return not n["parent"] or profile.lv(n["parent"]) > 0
+
+
 def node_available(profile, n):
     """Node satin alinabilir mi (maks seviye, muhur, ust Node)."""
     if profile.lv(n["id"]) >= n["max_lv"]:
@@ -1597,7 +1601,7 @@ def node_available(profile, n):
         return False                         # muhurlu / Rebirth dali (Echo)
     if any(profile.lv(x) > 0 for x in n["excludes"]):
         return False                         # birbirini dislayan yollar
-    if n["parent"] and profile.lv(n["parent"]) <= 0:
+    if not node_parent_ok(profile, n):
         return False
     return True
 

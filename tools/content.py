@@ -149,6 +149,11 @@ PARAMS = {
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
     # ---- Denge v4 adim 5: MonCoin'e anlamli harcama (9 Aralik 2026 (7))
     "node_cost_stretch": 0.9,          # Node fiyat egrisine tf 10'dan sonra eklenen log10 (tf 100'de bu kadar; sonra ayni egimle surer)
+    # ---- Node seviye merdiveni (kullanici karari 12 Aralik 2026 (2)): bir Node'un seviyeleri run'lara yayilir, ilk run
+    #      ikinci basamagi (Endurance II) almaya yetmez; basamak kilidi yok, fiyat belirler
+    "node_ladder_ratio": 4.0,          # L1'i 1 NC olan Node'da her seviye oncekinin en az bu kati (1 -> 4 -> 16 -> 64 -> 256)
+    "node_ladder_drop": 0.4,           # L1 fiyatinin her 10 katinda oran bu kadar duser (pahali Node'larda seviyeler daha yakin)
+    "node_ladder_min": 1.6,            # en dusuk seviye orani
     "skill_mastery_bonus": 0.10,       # Skill Mastery (sk:<sinif>): seviye basina o sinifin skill hasari +%10 (pahali: fiyat x4 / seviye)
     "shop_every_floors": 10,           # Tuccar: savasilan katlarda, kat no'su shop_floor_offset ile biten her katta (F5, F15, ...)
     "shop_floor_offset": 5,            #   (kart haklari 10'larda gelir; boylece her 5 katta bir karar var)
@@ -538,8 +543,8 @@ NODES = [
     # ---------------- STAMINA (Kuzey-Bati diyagonali; run saati) ----------------
     # Endurance I-II: 1. bolge (duz ek). Endurance III: 2. bolge (x5). Endurance IV-XI: 3.-10. bolgeler (her biri x3).
     # Her bolgenin tuketimi bir oncekinin kati oldugu icin o bolgenin Endurance Node'u alinmadan Boss'a yurunemez.
-    N("endurance_1", "stamina", 1, 1, 0, "awakening", 5, 1, R_STD, [("stamina_add", 8)], "Endurance I",
-      "Max Stamina +8 (seviye başına).", "Max Stamina +8 per level.", sim_w=2),
+    N("endurance_1", "stamina", 1, 1, 0, "awakening", 5, 1, R_STD, [("stamina_add", 10)], "Endurance I",
+      "Max Stamina +10 (seviye başına).", "Max Stamina +10 per level.", sim_w=2),
     N("endurance_2", "stamina", 1, 2, 0, "endurance_1", 5, 1, R_STD, [("stamina_add", 36)], "Endurance II",
       "Max Stamina +36 (seviye başına).", "Max Stamina +36 per level.", sim_w=2),
     N("endurance_3", "stamina", 1, 3, 0, "endurance_2", 5, 1, R_STD, [("stamina_pct", 0.8)], "Endurance III",
@@ -839,6 +844,64 @@ NODES = [
       "NodeCoin kazancı +%8 (seviye başına). 8. Rebirth'te açılır.", "NodeCoin gain +8% per level. Opens with Rebirth 8.",
       req_rebirth=8, grid=(-6, 6)),
 ]
+# Seviye sayisi cesitliligi (kullanici karari 12 Aralik 2026 (2)): "Bazi node'lar 5 seviye bazisi 1 bazisi 2-3 yada 4
+# olmali ki oyuncu surekli 5 seviye aliyor ve basit bir node agaci gibi hissetmesin." Node'un TOPLAM etkisi korunur
+# (seviye basina deger x eski / yeni seviye); aciklamadaki seviye basina sayi birlikte degisir.
+#   id: (yeni seviye sayisi, seviye basina yeni degerler (efekt sirasiyla), [(TR eski, TR yeni)], [(EN eski, EN yeni)])
+RELEVEL = {
+    "naji_mastery_2": (4, (0.5, 0.1), [("+%40", "+%50"), ("+%8", "+%10")], [("+40%", "+50%"), ("+8%", "+10%")]),
+    "endurance_2": (4, (45,), [("+36", "+45")], [("+36", "+45")]),
+    "endurance_3": (4, (1.0,), [("+%80", "+%100")], [("+80%", "+100%")]),
+    "endurance_4": (4, (0.5,), [("+%40", "+%50")], [("+40%", "+50%")]),
+    "endurance_5": (2, (1.0,), [("+%40", "+%100")], [("+40%", "+100%")]),
+    "endurance_7": (4, (0.5,), [("+%40", "+%50")], [("+40%", "+50%")]),
+    "endurance_8": (2, (1.0,), [("+%40", "+%100")], [("+40%", "+100%")]),
+    "endurance_10": (4, (0.5,), [("+%40", "+%50")], [("+40%", "+50%")]),
+    "steady_pace": (4, (-0.05,), [("-%4", "-%5")], [("-4%", "-5%")]),
+    "regen_1": (4, (0.005,), [("%0.4'ü", "%0.5'i")], [("0.4%", "0.5%")]),
+    "recruit_1": (3, (-0.05,), [("-%3", "-%5")], [("-3%", "-5%")]),
+    "recruit_2": (2, (-0.10,), [("-%4", "-%10")], [("-4%", "-10%")]),
+    "vitality_3": (2, (1.25,), [("+%50", "+%125")], [("+50%", "+125%")]),
+    "vitality_4": (4, (1.0,), [("+%80", "+%100")], [("+80%", "+100%")]),
+    "swift_strike_1": (2, (0.25,), [("+%10", "+%25")], [("+10%", "+25%")]),
+    "sharp_click_2": (4, (0.5,), [("+%40", "+%50")], [("+40%", "+50%")]),
+    "majimon_might_2": (3, (0.75,), [("+%45", "+%75")], [("+45%", "+75%")]),
+    "swift_strike_2": (3, (0.25,), [("+%15", "+%25")], [("+15%", "+25%")]),
+    "majimon_might_3": (3, (1.25,), [("+%75", "+%125")], [("+75%", "+125%")]),
+    "skill_haste_2": (3, (0.10,), [("-%6", "-%10")], [("-6%", "-10%")]),
+    "coin_gain_1": (4, (0.25,), [("+%20", "+%25")], [("+20%", "+25%")]),
+    "armor_1": (3, (0.05,), [("+3 puan (= %3", "+5 puan (= %5")], [("+3 points (3%", "+5 points (5%")]),
+    "blast_radius_1": (3, (0.25,), [("+%15", "+%25")], [("+15%", "+25%")]),
+    "upgrade_cap_1": (4, (20,), [("+16", "+20")], [("+16", "+20")]),
+    "node_harvester_1": (4, (0.25,), [("+%20", "+%25")], [("+20%", "+25%")]),
+    "wave_rush": (3, (0.20,), [("+%12", "+%20")], [("+12%", "+20%")]),
+    "coin_gain_3": (3, (1.0,), [("+%60", "+%100")], [("+60%", "+100%")]),
+    "upgrade_cap_2": (3, (50,), [("+30", "+50")], [("+30", "+50")]),
+    "crit_chance_1": (2, (0.05,), [("+%2", "+%5")], [("+2%", "+5%")]),
+    "crit_power_1": (3, (0.25,), [("+0.15x", "+0.25x")], [("+0.15x", "+0.25x")]),
+    "crit_chance_2": (3, (0.05,), [("+%3", "+%5")], [("+3%", "+5%")]),
+    "trail_memory": (3, (0.10,), [("-%6", "-%10")], [("6%", "10%")]),
+    "crit_power_3": (3, (1.25,), [("+0.75x", "+1.25x")], [("+0.75x", "+1.25x")]),
+}
+
+
+def apply_relevel():
+    """RELEVEL tablosunu uygular: seviye sayisi, seviye basina deger ve aciklama; toplam etki (seviye x deger) korunur."""
+    for nid, (m, vals, tr_sub, en_sub) in RELEVEL.items():
+        n = next(x for x in NODES if x["id"] == nid)
+        old_m = n["max_lv"]
+        assert len(vals) == len(n["effects"]), nid
+        for (stat, v0), v1 in zip(n["effects"], vals):
+            assert abs(v0 * old_m - v1 * m) <= 1e-9 * max(1.0, abs(v0 * old_m)), (nid, stat, v0, v1)
+        n["effects"] = [(stat, v1) for (stat, _), v1 in zip(n["effects"], vals)]
+        n["max_lv"] = m
+        for key, subs in (("desc_tr", tr_sub), ("desc_en", en_sub)):
+            for a, b in subs:
+                assert n[key].count(a) == 1, (nid, key, a)
+                n[key] = n[key].replace(a, b)
+
+
+apply_relevel()
 NODE_BY_ID = {n["id"]: n for n in NODES}
 
 # Node simgeleri (GDD 13, karar 10 Aralik 2026): simge Node'un DALINA gore degil VERDIGI OZELLIGE gore secilir.
@@ -976,8 +1039,8 @@ def apply_node_tf():
 
 
 def apply_level_costs():
-    """content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin fiyati.
-    Fiyatlar seviye icinde en az x1.10 ve en az +1 artacak sekilde duzeltilir ve her biri AYRI yuvarlanir."""
+    """content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin ham fiyati (her biri AYRI
+    yuvarlanir). Seviye merdiveni ve basamak kurali apply_ladders'ta uygulanir."""
     import json, os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content_levels.json")
     lv = json.load(open(path)) if os.path.exists(path) else {}
@@ -987,6 +1050,9 @@ def apply_level_costs():
             n["level_tf"] = [None] * n["max_lv"]
             continue
         tfs = list(lv.get(n["id"], NODE_LEVEL_TF.get(n["id"], [])))
+        if len(tfs) > n["max_lv"]:   # seviye sayisi azaldi (RELEVEL): eski hedef katlardan esit aralikla ornek (ilk ve son kalir)
+            k = len(tfs) - 1
+            tfs = [tfs[round(i * k / (n["max_lv"] - 1))] for i in range(n["max_lv"])] if n["max_lv"] > 1 else tfs[:1]
         if n["id"] == "awakening":
             tfs = [1]
         base_tf = tfs[0] if tfs else n["tf"]
@@ -1001,15 +1067,10 @@ def apply_level_costs():
                 c = round_price(node_cost_from_tf(base_tf) * n["r"] ** k)
             else:
                 c = node_cost_from_tf(t)
-            if costs and c < max(costs[-1] * 1.10, costs[-1] + 1):
-                c = max(round_price(costs[-1] * 1.10), costs[-1] + 1)   # en az x1.10 ve en az +1 (kucuk fiyatlarda 1 -> 2)
-            costs.append(c)
+            costs.append(c)   # seviye merdiveni ve basamak kurali sonra (apply_ladders)
         n["costs"] = costs
         n["level_tf"] = tfs
         n["cost"] = costs[0]
-
-
-CHAIN_MAX_GAP = 40.0   # ust basamagin ilk fiyati alt basamagin ilk fiyatinin en cok bu kati ise zincir kurali uygulanir
 
 
 def node_chain_child(n):
@@ -1022,33 +1083,55 @@ def node_chain_child(n):
     return c if c and c["parent"] == n["id"] and c["currency"] == "nc" and n["currency"] == "nc" else None
 
 
-def apply_chain_prices():
-    """Kullanici karari (10 Aralik 2026 (2)): ust basamagin ilk seviyesi, alt basamagin SON IKI seviyesinin fiyatlari
-    arasinda olur (5 seviyeli Node'da 4. ile 5. seviye arasi). Alt basamagin ilk fiyati ve ust basamagin ilk fiyati
-    (ikisi de hedef kattan gelir) korunur; aradaki seviyeler sabit oranla dizilir: oran = (ust / alt)^(1 / (max_lv - 1.5)).
-    Aralarinda CHAIN_MAX_GAP kattan fazla fark olan aileler (agacin uzak yerlerindeki basamaklar) kapsam disidir:
-    orada ust basamak zaten cok daha pahalidir."""
+def chain_parent(n):
+    """Basamak zincirinde bu Node'un alt basamagi (endurance_2 -> endurance_1), yoksa None."""
+    p = NODE_BY_ID_EARLY.get(n["parent"]) if n["parent"] else None
+    return p if p is not None and node_chain_child(p) is n else None
+
+
+def ladder_ratio(c1):
+    """Seviye merdiveni orani (kullanici karari 12 Aralik 2026 (2)): L1 fiyati 1 NC iken node_ladder_ratio, L1'in her 10
+    katinda node_ladder_drop eksik, en az node_ladder_min."""
+    import math
+    P = PARAMS
+    return max(P["node_ladder_min"], P["node_ladder_ratio"] - P["node_ladder_drop"] * math.log10(c1))
+
+
+def apply_ladders():
+    """Seviye merdiveni ve basamak kurali (kullanici kararlari 10 Aralik 2026 (2) ve 12 Aralik 2026 (2)).
+    1) Basamak kurali: zincirin ust basamaginin ilk seviyesi (Endurance II L1) alt basamagin son iki seviyesinin arasindadir;
+       ham fiyat alt basamagin sondan bir onceki seviyesini gecmiyorsa ikisinin geometrik ortasina itilir (yalnizca yukari).
+       Boylece alt basamak neredeyse dolmadan ust basamaga para yetmez; kilit yoktur.
+    2) Merdiven: her seviye oncekinin en az ladder_ratio(L1) kati ve en az +1; ham fiyat daha yuksekse o kalir.
+    NODES sirasiyla islenir: alt basamak her zaman ust basamaktan once gelir."""
+    import math
+    seen = set()
     for n in NODES:
-        c = node_chain_child(n)
-        if c is None or n["max_lv"] < 3:
+        seen.add(n["id"])
+        if n["currency"] != "nc" or n["id"] == "awakening":
             continue
-        c1, target = n["costs"][0], c["costs"][0]
-        if target <= c1 or target / c1 > CHAIN_MAX_GAP:
-            continue
-        m = n["max_lv"]
-        r = (target / c1) ** (1.0 / (m - 1.5))
+        raw = list(n["costs"])
+        c1 = raw[0]
+        p = chain_parent(n)
+        if p is not None and p["max_lv"] >= 2:
+            assert p["id"] in seen, (p["id"], n["id"])
+            lo, hi = p["costs"][-2], p["costs"][-1]
+            if c1 <= lo:
+                c1 = max(lo + 1, round_price(math.sqrt(lo * hi)))
+                assert lo < c1 < hi, (n["id"], lo, c1, hi)
+        g = ladder_ratio(c1)
         costs = [c1]
-        for k in range(1, m):
-            costs.append(max(round_price(c1 * r ** k), costs[-1] + 1))
-        # (Excel ayni formulu kurar; yuvarlama kurali bozarsa veri duzeltilmelidir: assert yakalar)
-        assert all(a < b for a, b in zip(costs, costs[1:])) and costs[-2] < target < costs[-1], (n["id"], costs, target)
+        for k in range(1, n["max_lv"]):
+            need = max(round_price(costs[-1] * g), costs[-1] + 1)
+            costs.append(raw[k] if raw[k] >= need else need)
         n["costs"] = costs
+        n["cost"] = c1
 
 
 NODE_BY_ID_EARLY = {n["id"]: n for n in NODES}
 apply_node_tf()
 apply_level_costs()
-apply_chain_prices()
+apply_ladders()
 
 
 def node_grid_pos(n):
@@ -1545,6 +1628,12 @@ UI_STRINGS = {
     "ui.menu.slot_info": "Best Floor {floor} · Runs {runs}",
     "ui.menu.slot_in_run": "Run in progress",
     "ui.menu.slot_active": "Active",
+    "ui.menu.delete_save": "Delete this profile",
+    "ui.menu.delete_confirm": "Click again to delete — this cannot be undone",
+    "ui.menu.deleted": "Profile deleted",
+    "ui.telemetry.path": "Balance log: {path}",
+    "ui.telemetry.mirror": "Copy: {path}",
+    "ui.telemetry.off": "Balance log is off in this session",
     # Para birimleri
     "ui.currency.moncoin": "MonCoin",
     "ui.currency.nodecoin": "NodeCoin",

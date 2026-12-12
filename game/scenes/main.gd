@@ -298,9 +298,10 @@ func _dev_args(args: PackedStringArray) -> bool:
 	return false
 
 
-## Opens the main menu (Continue when a saved run waits).
-func show_menu() -> void:
+## Opens the main menu (Continue when a saved run waits); a notice opens its profile picker with that line.
+func show_menu(notice := "") -> void:
 	var m: Control = load("res://scenes/ui/main_menu.gd").new()
+	m.set("notice", notice)
 	if _saved_run is Dictionary:
 		m.set("saved_floor", int(_saved_run["snapshot"]["run"]["floor_num"]))
 	_set_screen(m)
@@ -325,6 +326,20 @@ func revive() -> void:
 	RNG.seed_run(Profile.run_seed())
 	RunManager.start_run(Profile.start_floor)
 	RunManager.begin_intro(&"get_up" if last == &"death" else &"revive")   # a short beat: the hero rises, then the start floor
+
+
+## Deletes a profile slot (its Delete button clicked twice, GDD 14.3): the files go; the active slot starts over as a new
+## profile (a waiting run is dropped), another slot just becomes empty. The menu reopens on the picker with a notice.
+func _delete_profile(slot: int) -> void:
+	if slot == SaveManager.slot:
+		RunManager.suspend()
+		_saved_run = null
+		SaveManager.delete_slot(slot)
+		_saved_run = SaveManager.load_slot(slot)
+		GameSettings.apply_all()
+	else:
+		SaveManager.delete_slot(slot)
+	show_menu(tr("ui.menu.deleted"))
 
 
 ## Switches the active profile slot: the current one is saved, the chosen one loaded.
@@ -564,6 +579,8 @@ func _set_screen(c: Control) -> void:
 		c.connect("revive_pressed", revive)
 	if c.has_signal("profile_selected"):
 		c.connect("profile_selected", _select_profile)
+	if c.has_signal("profile_deleted"):
+		c.connect("profile_deleted", _delete_profile)
 	if c.has_signal("settings_requested"):
 		c.connect("settings_requested", open_settings)
 	if c.has_signal("quit_requested"):

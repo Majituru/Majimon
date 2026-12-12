@@ -44,7 +44,7 @@
 - **Gerçek düşüm:** `düşüm = temel × rol.coin × Π(1+moncoin_pct veya nodecoin_pct) × Rebirth çarpanı`. Lucky Drop tetiklenirse x2, Golden Crit varsa kritik öldürmede +%.
 - **Rebirth çarpanı:** MonCoin için `10^R`, NodeCoin için `3^R`.
 - **Tam sayı:** her düşüm Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9). Arayüz kısaltılmış biçimde gösterir (§14.4).
-- **Oyun başı ölçeği:** F1'de Ön Sıra {{X:f1_enemy_hp}} can ve vuruş başı {{X:f1_enemy_dmg}} hasar; Mouse tabanı {{P:mouse_base_damage}} hasardır. İlk Node'lar düz (+1 hasar, +5 can, +8 Stamina) verir; yüzde çarpanları sonradan gelir.
+- **Oyun başı ölçeği:** F1'de Ön Sıra {{X:f1_enemy_hp}} can ve vuruş başı {{X:f1_enemy_dmg}} hasar; Mouse tabanı {{P:mouse_base_damage}} hasardır. İlk Node'lar düz (+1 hasar, +5 can, +10 Stamina) verir; yüzde çarpanları sonradan gelir.
 
 **Örnek katlar** (çarpansız temel değerler; tam F1–F200 tablosu Excel "Kat_Tablosu" sayfasındadır):
 

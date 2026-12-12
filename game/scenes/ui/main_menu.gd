@@ -10,13 +10,23 @@ signal nodes_pressed
 signal achievements_pressed
 ## Player chose another profile slot.
 signal profile_selected(slot: int)
+## Player deleted a profile slot (second click of its Delete button).
+signal profile_deleted(slot: int)
 ## Player opened Settings.
 signal settings_requested
 
 var saved_floor := 0       # floor of the saved run in progress (0 = none): the gold button reads Continue
+var notice := ""           # one line shown in the profile picker when the menu opens (e.g. a profile was deleted)
 var _stage: Control
+var _delete_slot := -1     # slot whose Delete button is armed (-1 = none)
+var _delete_left := 0.0    # seconds the armed Delete button waits for its second click
+var _delete_buttons := {}  # slot -> its Delete button
+var _delete_note: Label
 var _slots: PanelContainer
 var _name: Label
+
+## Seconds a profile's Delete button stays armed after its first click (a second click deletes, as Retreat).
+const DELETE_ARM_S := 3.0
 
 
 ## Builds the menu.
@@ -168,7 +178,18 @@ func _build_slots() -> void:
 		b.pressed.connect(func() -> void:
 			if s != SaveManager.slot:
 				profile_selected.emit(s))
-		v.add_child(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.add_child(b)
+		if not info.is_empty():
+			row.add_child(_delete_button(s))
+		v.add_child(row)
+	_delete_note = UiTheme.label(notice, 14, Color("#E07A8C") if notice == "" else UiTheme.TEXT_DIM, "body_heavy")
+	_delete_note.visible = notice != ""
+	v.add_child(_delete_note)
+	if notice != "":
+		_slots.visible = true
 	v.add_child(UiTheme.label(tr("ui.menu.hero_name"), 15, UiTheme.TEXT_DIM, "body_heavy"))
 	var ed := LineEdit.new()
 	ed.text = Profile.hero_name
@@ -185,6 +206,56 @@ func _build_slots() -> void:
 	close.custom_minimum_size = Vector2(0, 44)
 	close.pressed.connect(func() -> void: _slots.visible = false)
 	v.add_child(close)
+
+
+## A slot's Delete button: the first click arms it (red, a notice asks for a second click), a second click within
+## DELETE_ARM_S deletes the profile.
+func _delete_button(s: int) -> Button:
+	var d := Button.new()
+	d.custom_minimum_size = Vector2(56, 64)
+	d.tooltip_text = tr("ui.menu.delete_save")
+	var ic := UiIcon.make("trash", UiTheme.TEXT_DIM, 22)
+	ic.position = Vector2(17, 21)
+	d.add_child(ic)
+	d.pressed.connect(func() -> void:
+		if _delete_slot == s and _delete_left > 0.0:
+			_disarm_delete()
+			profile_deleted.emit(s)
+			return
+		_disarm_delete()
+		_delete_slot = s
+		_delete_left = DELETE_ARM_S
+		for st: String in ["normal", "hover", "pressed"]:
+			d.add_theme_stylebox_override(st, UiTheme.box(UiTheme.RETREAT, 14, Color("#B4475F"), 2))
+		(d.get_child(0) as UiIcon).color = Color.WHITE
+		(d.get_child(0) as UiIcon).queue_redraw()
+		_delete_note.text = tr("ui.menu.delete_confirm")
+		_delete_note.add_theme_color_override("font_color", Color("#E07A8C"))
+		_delete_note.visible = true)
+	_delete_buttons[s] = d
+	return d
+
+
+## Returns the armed Delete button (if any) to its normal look.
+func _disarm_delete() -> void:
+	if _delete_buttons.has(_delete_slot):
+		var d: Button = _delete_buttons[_delete_slot]
+		for st: String in ["normal", "hover", "pressed"]:
+			d.remove_theme_stylebox_override(st)
+		(d.get_child(0) as UiIcon).color = UiTheme.TEXT_DIM
+		(d.get_child(0) as UiIcon).queue_redraw()
+	_delete_slot = -1
+	_delete_left = 0.0
+	if _delete_note != null and _delete_note.text == tr("ui.menu.delete_confirm"):
+		_delete_note.visible = false
+
+
+## Counts down an armed Delete button.
+func _process(delta: float) -> void:
+	if _delete_slot >= 0:
+		_delete_left -= delta
+		if _delete_left <= 0.0:
+			_disarm_delete()
 
 
 ## One inset "label ... value" row; returns the value label.

@@ -35,6 +35,8 @@
 ### 14.3. Kayıt Sistemi
 
 - **Dosya:** `user://save_0.json` ve yedeği `user://save_0.bak`. Profil yuvası 3'tür (0–2).
+- **Kayıt silme (kullanıcı kararı 12 Aralık 2026):** Ana Menü'deki profil seçicide dolu her yuvanın yanında çöp kutusu düğmesi vardır (`ui.menu.delete_save`). İlk tıklama düğmeyi kırmızı yapar ve "Click again to delete — this cannot be undone" yazar; 3 sn içindeki ikinci tıklama yuvanın `.json`, `.bak` ve `.tmp` dosyalarını siler (`SaveManager.delete_slot`). Etkin yuva silinirse yeni bir profil olarak yeniden başlar (bekleyen run da gider). Ayarlar ve Steam başarımları yuvaya bağlı değildir, kalır.
+- **Denge günlüğü (test telemetrisi, kullanıcı isteği 12 Aralık 2026):** `Telemetry` autoload'u her oyun açılışında `user://telemetry/balance_log_<YYYYMMDD_HHMMSS>.csv` dosyasını açar (eski dosyalar ezilmez), run, kat, bölge, Boss, ölüm nedeni, 5 sn'lik coin özeti ve Node alım / açılma satırlarını yazar ve her satırdan sonra diske boşaltır; her run sonunda `run_summary_<YYYYMMDD_HHMMSS>.csv` yazar. Her dosyanın aynı adlı, aynı içerikli kopyası `~/Documents/Majimon_Telemetry/` klasörüne de yazılır (klasör yoksa açılır). F9 günlüğün tam yolunu ekranda gösterir. Günlük yalnızca dinler: oyun mantığını, dengeyi ve davranışı değiştirmez. Test sahnesi günlük yazmaz.
 - **Atomik yazma:**
   1. Kayıt `save_0.tmp` dosyasına yazılır ve kapatılır.
   2. Eski `save_0.json` dosyasının adı `save_0.bak` olarak değiştirilir.

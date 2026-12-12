@@ -91,3 +91,7 @@ signal rb_bought(id: String)
 signal achievement_unlocked(id: String)
 ## A profile slot was loaded (or started fresh).
 signal profile_loaded()
+## MonCoin was paid into the run (kills, Boss reward, Boss Pass, chest); the balance log counts income from it.
+signal moncoin_paid(amount: float)
+## One node level was bought (cost in its own currency); the balance log writes it.
+signal node_bought(id: String, level: int, cost: float)

@@ -12,7 +12,7 @@
 - **Taban eğriler:** `MonCoinBase(F) = {{P:moncoin_base}} × {{P:moncoin_growth}}^(F−1)`, `NodeCoinBase(F) = {{P:nodecoin_base}} × {{P:nodecoin_growth}}^(F−1)` (Node Overflow ile taban {{P:nodecoin_growth_overflow}}).
 - **Rol coin çarpanı:** §3.2 tablosundaki `coin` sütunu (Ön Sıra 1.0, Tank 2.0, Arka Sıra 1.2, Sürü 0.4 × 3 kişi).
 - **Tam sayı:** her düşüm Tam Sayı Kuralı ile tam sayıya çevrilir (§3.9); bakiyeler float tutulur ama küçük sayılarda hep tamdır. Ekranda §14.4 sayı biçimiyle gösterilir.
-- **İlk run:** ilk run ne kadar kısa sürerse sürsün Root Node'unun fiyatını (1 NC) garanti eder (§6.2).
+- **İlk run:** NodeCoin yalnızca canavar kesimiyle gelir; hiç kesim yapmayan run NodeCoin vermez, ilk run da dahil (kullanıcı kararı 12 Aralık 2026, §18). Root 1 NC'dir; ilk kesimde gelir (§6.2).
 - **Endless:** coin'ler her zaman **gerçek kattan** hesaplanır; Eternal Ascension yalnızca düşman statlarını aşağı çeker (§8).
 
 ### 5.2. Realm Upgrade Menüsü (MonCoin, run içi)
@@ -95,7 +95,7 @@ Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçey
   - Oyuncu Mouse, ordu, Güç ve Pasif satırlarını birlikte büyütür, ama run içi toplam büyüme düşman canının ×{{P:hp_growth}}'ünün altında kalır.
   - Bu açık her katta birikir ve run'ı bitirir. Bu bir **koşu içi açık** (in-run deficit) tasarımıdır (Pecorella, Math of Idle Games I).
 - **İkinci fren, Stamina:** savaş açığına ek olarak her bölge bir Stamina bütçesi ister (§2.6). Tüketim bölge başına ×{{P:stamina_drain_growth}} artar; yalnızca hasara yatırım yapan oyuncu güçlü olsa da derine inemez.
-- **Düşük sayılı oyun başı:** ilk Node'lar 1–2 NodeCoin'dir ve düz bonus verir (+1 Mouse hasarı, +5 can, +8 Stamina); fiyatlar ilerledikçe üstel büyür (§6.3). Benzer oyunların (Nodebuster vb.) "küçük tam sayılarla başla" yaklaşımıdır (§18).
+- **Düşük sayılı oyun başı:** ilk Node'lar 1–2 NodeCoin'dir ve düz bonus verir (+1 Mouse hasarı, +5 can, +10 Stamina); fiyatlar ilerledikçe üstel büyür (§6.3). Benzer oyunların (Nodebuster vb.) "küçük tam sayılarla başla" yaklaşımıdır (§18).
 - **Açığı kapatan kalıcı güç:** Node'lar, MC ile açılan sınıflar, Rebirth çarpanları. Node fiyatları her seviyenin hedef katından üretilir (§6.3). Böylece neredeyse her ölümde en az 1 Node seviyesi alınır.
 - **NodeCoin ×{{P:nodecoin_growth}} < HP ×{{P:hp_growth}}:** aşağı katta farm yapmak NC/HP oranında verimsizdir (F100'de F1'in ~%1.6'sı). İlerlemenin yolu yeni katlardır.
 - **Momentum Climb ekonomisi:** her run F1'den başladığı için oyuncu alt katların coin'ini de toplar. MonCoin ×{{P:moncoin_growth}} büyüdüğü için F1 – B−10 arasının toplamı son katların küçük bir kısmıdır. Trail Memory dalga azaltsa da katın toplam coin'i korunur (§2.4).
