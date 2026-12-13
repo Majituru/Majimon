@@ -147,6 +147,7 @@ func guide_prepare(id: String) -> void:
 
 ## Screen rectangle of the control a guide points at (empty while it is not on screen yet).
 func guide_rect(id: String) -> Rect2:
+	guide_prepare(id)   # keep the guide's tab open while it waits (MC Round 23: a tab key hid the row it pointed at)
 	var c: Control = null
 	match id:
 		"upgrades":

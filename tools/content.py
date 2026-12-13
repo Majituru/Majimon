@@ -1136,7 +1136,8 @@ NODE_LEVEL_TF_FIX = {
     "sharp_click_2": [38, 40, 42, 45], "vitality_2": [37, 39, 41, 43, 46], "regen_2": [40, 42, 44, 46, 48],
     "naji_mastery_2": [42.5, 46, 50, 54],
     # karar 13 Aralik 2026 (6) (MC Round 3): Upgrade Cap I'in 3. seviyesi F40'ta gerekir (Mouse / Vitality / Power tavanda kaliyordu)
-    "upgrade_cap_1": [20, 34, 40, 50],
+    # MC Round 23: L1 -> L2 x27 (2.1K -> 57K) tam tavana takilinan yerde (F21); 2. / 3. / 4. seviye F26 / F31 / F37 (~x3.5 adim)
+    "upgrade_cap_1": [20, 26, 31, 37],
     # karar 13 Aralik 2026 (7) (MC Round 4): Head Start I 7.4K -> 180K (x24) sicramasi; 4. / 5. seviye ayni cepheye (F34 / F42)
     "head_start": [10, 17, 26, 34, 42],
 }

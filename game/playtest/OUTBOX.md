@@ -394,3 +394,17 @@ After finishing a task or a round, append:
   click (that is why only a fast double-click worked). The armed button has no tooltip now, and the confirm window
   is 5 s (was 3 s). Two single clicks 1-2 s apart should delete.
 - No tests; all scripts load, all text keys translate (translation rebuilt).
+
+## Round 23 – fresh profile notes – DONE (v0.44)
+- Upgrade Cap I: 2.1K / 57K / 230K / 2.7M -> 2.1K / 7.4K / 27K / 110K. The x4 rule only covers levels whose target
+  floors are close together; this node's level 2 was aimed at F34 while every row hits the cap around F21. Its levels
+  now aim at F20 / F26 / F31 / F37. Quick sim (3 seeds): Act 1 3.0-3.3 h, F200 5.8-7.3 h, normal boss <= 8 runs.
+- Guide on the wrong tab: while a guide is open its tab now stays open (a tab key could hide the Mouse Attack row).
+- MajiMon unit price: by design, not a bug. Each class's own count k sets the price: 20 x 1.20^k x 1.04^(k^2)
+  x the class factor. The k^2 term makes each unit ~x3 the last one by k = 12 (x6 by k = 20): it is the soft army
+  limit, so money moves to Power / Vitality / other classes and to Evolve (Evolve needs units + the next unit price).
+  Naji 245 (6) -> 2.47K (9) -> 50.6K (12) is exactly that curve. If it feels too steep in play, tell me where it
+  stops being fun (e.g. "the 10th unit"), and I will ask the user before changing the army curve.
+- Guides all came back on the fresh profile: that was v0.42; v0.43 fixed it (once per computer, Show guides again).
+- First run, died on F1 in 11 s: intended onboarding (target ~20 s; the run teaches dying -> NodeCoin -> Node Tree).
+  You probably clicked fewer times than the sim player; nothing to change.

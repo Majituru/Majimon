@@ -432,3 +432,16 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Context: on my fresh Profile 1 (after deleting the old one) every guide showed again and paused the game.
 - Small UX note from the same test: the profile delete confirm ("Click again to delete") only worked with a fast
   double-click; two single clicks ~1-2 s apart did not delete. Maybe the confirm window is very short.
+
+## Round 23 – MC fresh profile on v0.42 (Profile 1 recreated, 11 runs, best F28, ~35 min)
+- Good: early pacing feels right under the user principle: runs 1-4 min, floors 10-20 s, I buy something every few
+  seconds. Region 1-3 spawns no longer stack: at most 2-3 bodies partly overlap (fine); no 5-stacks seen in region 3.
+  x-count labels sharp. Class prices differ (Naji 57 vs Faji 54 at start; later Waji 2.98K vs Faji 3.39K).
+- Price spike: Upgrade Cap I level 1 costs 2.10K, level 2 costs 57.0K (x27), level 3 230K. You had a "max x4 per
+  level" rule for Node prices (v0.12); this one breaks it and it sits right when every upgrade goes "over cap" at
+  cap 20 (around F21). Please smooth it (e.g. 2.1K / 8K / 30K / 110K).
+- MajiMon unit price jumps: NajiMon "Buy" went 245 (6 owned) -> 2.47K (9 owned) -> 50.6K (12 owned); WajiMon 7.6K and
+  FajiMon 8.5K at 10 owned. The Naji step at 12 owned (x20) looks like a spike too – please check the unit curve.
+- Guides on the fresh profile: all came back (see Round 22). One guide pointed at Mouse Attack while I was on the
+  MajiMon tab (target not visible) – minor.
+- First run: died on Floor 1 in 11 s (HP 20). OK as onboarding? It does unlock the Node Tree right away.
