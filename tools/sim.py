@@ -151,6 +151,15 @@ def stamina_steps(record_boss):
     return int(max(0, min(P["stamina_step_max"], (record_boss - P["stamina_step_from_boss"]) // every + 1)))
 
 
+def crowd_hit_mult(n):
+    """Saldiran sinir (13 Aralik 2026 (15), MC Round 18): kahramana ayni anda n canavar vuruyorsa ilk attacker_cap tam,
+    fazlasi attacker_extra_share vurur; her vurus ortalama carpanla olceklenir (Godot CombatSim.enemy_attacks ayni)."""
+    cap = P["attacker_cap"]
+    if n <= cap:
+        return 1.0
+    return (cap + P["attacker_extra_share"] * (n - cap)) / n
+
+
 def armor_reduction(pts, max_hp, hit, cap):
     """Armor (GDD 3.5, karar 12 Aralik 2026 (3)): vuruslarin kesilen payi = A / (A + armor_k x hit / Max HP), en cok cap
     (her vurusun en az %(1 - cap)'i hep gecer). A = armor puani (0.05 = "Armor +5"); hit = katin olagan vurusu
@@ -1162,9 +1171,11 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
         elif not is_boss and t - paused > P["floor_rage_start_s"]:
             rage_mult = P["floor_rage_mult"] ** (1 + int((t - paused - P["floor_rage_start_s"]) // P["floor_rage_step_s"]))
         incoming = 0.0
-        for e in ([] if harmless else alive):
-            if e["spawn"] <= t and e["dist"] <= e["stop"] + 0.01:
-                per_hit = e["dmg"] * (1 - pw["dr"]) * rage_mult   # paket: son uyesi dusene dek tek canavar gibi vurur
+        hitters = [] if harmless else [e for e in alive if e["spawn"] <= t and e["dist"] <= e["stop"] + 0.01]
+        crowd = crowd_hit_mult(len(hitters))   # saldiran siniri (MC Round 18)
+        for e in hitters:
+            if True:
+                per_hit = e["dmg"] * (1 - pw["dr"]) * rage_mult * crowd   # paket: son uyesi dusene dek tek canavar gibi vurur
                 if run.kills == 0 and not killed:   # run'in ilk kesimine dek canavarlar yumusak vurur (rapor onerisi 7)
                     per_hit *= P["first_kill_dmg_mult"]
                 if e["ranged"]:

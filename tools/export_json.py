@@ -480,6 +480,9 @@ for add, m, steps in [(0.0, 1.0, 0), (8.0, 1.0, 0), (220.0, 1.0, 0), (220.0, 5.0
     tv("max_stamina", [add, m, steps], S.max_stamina(add, m, steps))
 for m in [1.0, 0.8, 0.6, 0.4, 0.3, 0.0]:
     tv("stamina_drain_mult", [m], S.stamina_drain_mult(m))
+# Saldiran siniri (MC Round 18)
+for n in [0, 1, 4, 5, 8, 20]:
+    tv("crowd_hit_mult", [n], S.crowd_hit_mult(n))
 # Armor (GDD 3.5, karar 12 Aralik 2026 (3)): katin olagan vurusuna gore kesilen pay, en cok cap
 for pts, hp, hit, cap in [(0.0, 100.0, 5.0, 0.75), (0.05, 100.0, 1.0, 0.75), (0.15, 300.0, 3.0, 0.75), (0.15, 300.0, 12.0, 0.75),
                           (1.0, 100.0, 1.0, 0.75), (5.0, 1e6, 10.0, 0.8), (0.3, 0.5, 2.0, 0.75), (0.2, 50.0, 0.0, 0.75)]:

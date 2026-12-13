@@ -583,6 +583,11 @@ func take_dead() -> Array[Dictionary]:
 func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> float:
 	var P := GameData.P
 	var total := 0.0
+	var hitters := 0   # attacker cap (MC Round 18): bodies in reach that can hit right now
+	for e in active():
+		if float(e["dist"]) <= float(e["stop"]) + 0.01 and not bool(e["harmless"]):
+			hitters += 1
+	var crowd := Formulas.crowd_hit_mult(hitters)
 	for e in active():
 		var in_range := float(e["dist"]) <= float(e["stop"]) + 0.01
 		if in_range:
@@ -599,7 +604,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		e["atk"] = float(e["atk"]) - float(e["interval"])
 		e["struck"] = true   # display: the follow-through of its attack clip may play
-		var per := float(e["dmg"]) * (1.0 - dr) * rage   # a pack strikes as one monster until its last member falls
+		var per := float(e["dmg"]) * (1.0 - dr) * rage * crowd   # a pack strikes as one monster until its last member falls
 		if bool(e["ranged"]):
 			per *= ranged_mult
 		total += whole(maxf(float(P["min_damage_per_hit"]), per))

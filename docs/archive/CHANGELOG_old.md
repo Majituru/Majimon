@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.33 ile taşındı) update-v0.28 – Round 14 (boss HP without horde, later Boss Rage) (2026-12-13)
+- MC Round 14: Boss canı sürü çarpanıyla büyümüyor (`sim.py::boss_hp`, `Formulas.boss_hp`; F60 195M → 60M, F50 27M → 9,9M); `boss_rage_start_s` 45 → 60.
+- Hızlı sim (analyze, 4 tohum, MC'nin isteğiyle): Act 1 3,3–3,6 sa, normal Boss en çok 8 run, ilk Boss 14 dk; pacing değişmedi (sim oyuncusu Boss'larda duvara çarpmıyordu).
+- Doğrulama: Godot testi yok (MC kuralı); betikler derlendi; F120 Boss canı testi yeni formüle uyarlandı. v0.22 girdisi arşive taşındı.
+
+
 ## (özet, update-v0.32 ile taşındı) update-v0.27 – Round 13 (later skill guides never showed) (2026-12-13)
 - MC Round 13: Rally / Guard kılavuzu açılmıyordu: `realm.gd::guide_rect` onları HUD yerine sağ panele soruyordu, hedef bulunamayınca kılavuz görünmeden kapanıp "görüldü" yazılıyordu.
 - Düzeltme: HUD'a yönlendirildi; kimlikler "new_skill_rally" / "new_skill_guard" oldu (eski profillerde yanlışlıkla görüldü sayılanlar yeniden açılır).

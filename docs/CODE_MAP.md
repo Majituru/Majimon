@@ -747,6 +747,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `stamina_drain(F)` | def | Saniyelik taban Stamina tuketimi (kat basina, karar 13 Aralik 2026 (4)): dogrusal kisim stamina_drain_base + |
 | `max_stamina(stamina_add, stamina_mult, steps)` | def | Max Stamina = round((stamina_base + duz ek) x yuzde carpani x stamina_step_mult^basamak). |
 | `stamina_steps(record_boss)` | def | Max Stamina basamagi: Rekor Boss stamina_step_from_boss'tan itibaren her Region Boss icin 1 (en cok stamina_step_max). |
+| `crowd_hit_mult(n)` | def | Saldiran sinir (13 Aralik 2026 (15), MC Round 18): kahramana ayni anda n canavar vuruyorsa ilk attacker_cap tam, |
 | `armor_reduction(pts, max_hp, hit, cap)` | def | Armor (GDD 3.5, karar 12 Aralik 2026 (3)): vuruslarin kesilen payi = A / (A + armor_k x hit / Max HP), en cok cap |
 | `floor_hit(F, rebirths)` | def | Katin olagan vurusu (Armor'un olcusu): On Sira taban hasari x Rebirth dusman carpani (Godot RunManager.floor_hit). |
 | `floor_refund(floor, start_floor)` | def | Kat iadesi payi (karar 13 Aralik 2026): savasilan kat bitince o katta harcanan Stamina'nin floor_refund_share'i |
@@ -2168,6 +2169,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `stamina_drain(F: int)` | static func | Base Stamina drain per second on floor F (decision 13 Dec 2026 (4), grows every floor): the larger of the linear part |
 | `stamina_steps(record_boss: int)` | static func | Max Stamina steps: one per Region Boss from stamina_step_from_boss up to the Record Boss (0 in Act 1, capped). |
 | `max_stamina(stamina_add: float, stamina_mult: float, steps: int)` | static func | Max Stamina = round((stamina_base + flat adds) x percent multiplier x stamina_step_mult^steps). |
+| `crowd_hit_mult(n: int)` | static func | Attacker cap (MC Round 18): with n enemies hitting the hero, the first attacker_cap hit fully and the rest hit for |
 | `armor_reduction(pts: float, max_hp: float, hit: float, cap: float)` | static func | Armor (GDD 3.5): share of hits it cuts = A / (A + armor_k x hit / Max HP), at most cap (armor points A: 0.05 = +5; |
 | `stamina_drain_mult(pct_mult: float)` | static func | Stamina drain multiplier from Nodes, never below stamina_drain_min_mult. |
 | `run_region(F: int, S: int)` | static func | Regions entered in this run after its first one (0 in the run's first region). |
@@ -2907,7 +2909,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 268 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 270 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

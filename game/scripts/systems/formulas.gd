@@ -114,6 +114,15 @@ static func max_stamina(stamina_add: float, stamina_mult: float, steps: int) -> 
 	return round_stat((float(P["stamina_base"]) + stamina_add) * stamina_mult * pow(float(P["stamina_step_mult"]), steps))
 
 
+## Attacker cap (MC Round 18): with n enemies hitting the hero, the first attacker_cap hit fully and the rest hit for
+## attacker_extra_share; every hit is scaled by this mean multiplier.
+static func crowd_hit_mult(n: int) -> float:
+	var cap := float(_p()["attacker_cap"])
+	if float(n) <= cap:
+		return 1.0
+	return (cap + float(_p()["attacker_extra_share"]) * (float(n) - cap)) / float(n)
+
+
 ## Armor (GDD 3.5): share of hits it cuts = A / (A + armor_k x hit / Max HP), at most cap (armor points A: 0.05 = +5;
 ## hit = the floor's typical hit); the harder the floor hits next to the hero's Max HP, the more gets through.
 static func armor_reduction(pts: float, max_hp: float, hit: float, cap: float) -> float:

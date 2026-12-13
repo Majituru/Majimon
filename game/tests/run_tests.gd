@@ -14,7 +14,7 @@ const INT_ARG_FNS := {
 	"enemy_hp": [0, 1], "hero_max_hp": [1], "unit_price": [0], "region_number": [0], "stamina_drain": [0], "horde_size": [0, 1],
 	"region_pos": [0], "horde_members": [0], "act2_steps": [0], "floor_groups": [0], "start_purse": [0],
 	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
-	"boss_act2_mult": [0], "head_start_moncoin": [0, 1], "horde_hp_mult": [0], "pack_hp_mult": [0], "act2_ward": [0], "rebirth_enemy_dmg_mult": [0], "resolve_after_run": [0],
+	"boss_act2_mult": [0], "head_start_moncoin": [0, 1], "horde_hp_mult": [0], "crowd_hit_mult": [0], "pack_hp_mult": [0], "act2_ward": [0], "rebirth_enemy_dmg_mult": [0], "resolve_after_run": [0],
 }
 ## Seeds per combat scenario (test 7): the Godot average over all of them is compared with the sim.
 const SCENARIO_SEEDS := 8

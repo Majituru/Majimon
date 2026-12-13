@@ -125,6 +125,8 @@ PARAMS = {
     "min_damage_per_hit": 1.0,
     "boss_floor_stream": 0.6,          # karar 13 Aralik 2026 (11) (MC Round 10): Boss katlarinda Boss'tan onceki akis yuvalarin bu kadari
                                        #   (katin coin'i ayni, Trail Memory gibi); oyuncu bolgenin son katinda Boss'u gormeden olmesin
+    "attacker_cap": 4,                 # 13 Aralik 2026 (15) MC Round 18: kahramana ayni anda tam vuran canavar sayisi; fazlasi
+    "attacker_extra_share": 0.3,       #   vurusunun bu payini verir (5-8 govdelik yigilma Max HP'nin %50-60'ini 5 sn'de eritiyordu)
     "crowd_pause_at": 8,               # karar 13 Aralik 2026 (8) (MC Round 6b, AG Review 19): sahnede bu kadar govde varken bekleyen
                                        #   gruplarin saati durur (ordu yetisemeyince gruplar ust uste binip ani olum getiriyordu)
     "armor_floor_share": 0.5,          # karar 13 Aralik 2026 (7) (MC Round 5): Armor'un kestigi pay en az puaninin bu kati (Armor +19

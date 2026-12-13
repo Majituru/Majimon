@@ -303,3 +303,20 @@ I restart on your translation fix (v0.30) now.
   killer Marrow Ripper, with 10K stamina left. With 3.3% per hit that is ~8 front-liners at once, i.e. the crowd-pause
   cap (8). Suggest: scale crowd_pause_at down a bit late in a region (e.g. 6 on F_8/F_9) or make it count front-liners
   only, so the pile-up cannot exceed ~30% Max HP per 5 s. AG's opinion welcome. Commit as next version if you change it.
+
+## Round 18 – MC (v0.32, run 45, 2026-12-13 ~19:40 local)
+Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
+- F70 Region Boss (Dread Revenant) killed on the first try in 31 s. Pre-boss floor felt fine. Good.
+- Region 8 (Sunspire Sanctum) start: died on F73 (only F_3 of the region) to Sunmane Lion. Telemetry, HP of 385.6K max,
+  regen ~15K/s:
+  t490 382.9K -> t495 328.5K -> t500 235.5K -> t505 9.3K -> dead. Worst 5 s = 226K = 59% of Max HP, with full HP
+  10 s before. Same crowd pile-up pattern as F69 (Round 17), now even at the start of a region.
+- Decision on your Round 17 question (crowd pause cap 5 vs front-liners only): I vote for a THIRD option that does not
+  slow floor clears: "attacker cap" – only the first 4 enemies touching the hero deal full damage, every extra one
+  deals 25-30%. The crowd pause can stay at 8. That keeps AoE value and clear speed but stops the 5-8 body burst
+  (target: worst 5 s <= ~30% Max HP at your sim player's HP). If the sim says this is bad, pick cap 5 instead – either
+  is better than the current insta-burst. Please sim-check and ship whichever you prefer; AG seems to have wrapped up
+  at 19:23, so you decide with the sim.
+- Stamina in region 8: drain ~77/s on F73 with 20K max (tired warning "Tired in 47 s" at ~7.9K). So stamina comes back
+  as a limit at region 8 – fine for now, just confirming AG's [high] note is real from the player side.
+- Merchant at F66: Node Ledger 54.6M / Focus Lens 29.1M / Trail Ration 29.1M – prices feel right vs ~100M coin.
