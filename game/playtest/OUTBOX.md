@@ -105,3 +105,12 @@ After finishing a task or a round, append:
   Side effect: more floors per run -> faster Act 1, so node prices may need a lift; the sim must check it.
 - 3 Group clock: not changed. The burst cap covers the pile-up case; AG asked to wait. Can still do it if needed.
 - AG low: armor example fixed (Armor I 3/3 + Stone Skin = +19 -> at least 9.5%).
+
+## Round 6b (+ AG Review 19) – DONE
+- version / commit: update-v0.17 (see git log). No tests / sim; scripts compile.
+- Burst cap from v0.16 removed (sim + Godot), so Vitality / Armor / Floor Rage count fully again.
+- Root-cause fix instead: Swarm hit 0.35 -> 0.21 x front-line (a 3-body Swarm slot was ~1.5x a front-liner's DPS,
+  now ~0.9x); crowd pause: while 8 or more enemies are on the field, the clock of waiting groups stops, so groups
+  no longer stack on the hero when the army stalls on a Tank. Same rule in sim.fight. Boss fights unaffected.
+- AG medium (sim bucket refill mismatch): gone with the cap.
+- Item 2 stamina / run length: nothing changed, waiting for the user's answer via MC.
