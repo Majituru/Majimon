@@ -69,8 +69,7 @@ PARAMS = {
     # --- Boss ---
     "boss_hp_mult": 20.0,              # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
-    "milestone_boss_hp_mult": 1.0,     # F50/F100/F150/F200 boss'larina EK carpan; 13 Aralik 2026 (12) MC Round 11: 1.3 -> 1.0 (F40 -> F50
-                                       #   Boss cani x12.6 idi, diger bolge adimlari x10-11; Milestone farki Faz 2 + yetenekleriyle kalir)
+    "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan (MC Round 11b: v0.23'un 1.0'i geri alindi)
     "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
                                        #   buyur, kahraman cani ~x2.5: F30 / F40 Boss'lari Max HP'nin ~%10-12'sini vuruyordu; bolge bazli
                                        #   boss_dmg istisnalari kaldirildi, tek duzgun egri)

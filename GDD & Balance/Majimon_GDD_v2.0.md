@@ -234,7 +234,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 4. Boss bu döngüde ilk kez kesildiyse **Rekor Boss** güncellenir (§2.4).
 5. Bölge değişir.
 
-**Milestone Boss:** her 50 katta bir (F50, F100, F150, F200 ve Endless'ta F250, F300 … F999) gelir. Canı ek x1, ödülü ek x2'dir ve %50 HP'de Faz 2'ye geçer (§3.4).
+**Milestone Boss:** her 50 katta bir (F50, F100, F150, F200 ve Endless'ta F250, F300 … F999) gelir. Canı ek x1.3, ödülü ek x2'dir ve %50 HP'de Faz 2'ye geçer (§3.4).
 
 ### 2.4. Momentum Climb: Revive, Rekor Boss, Boss Pass ve başlangıç katı
 
@@ -423,22 +423,22 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 | F20 | 766 | 14.5 | 18.8K | 59.6 | 29 | 34.1 | Brambledeep Wilds |
 | F30 | 6.07K | 53.6 | 209K | 512 | 152 | 194 | Tidebreak Coast |
 | F40 | 48.1K | 199 | 2.14M | 4.4K | 795 | 1.1K | Windspire Ridge |
-| F50 | 381K | 737 | 20.8M | 37.8K | 4.16K | 6.29K | Cinderfall Caldera |
+| F50 | 381K | 737 | 27M | 37.8K | 4.16K | 6.29K | Cinderfall Caldera |
 | F60 | 3.02M | 2.73K | 195M | 325K | 21.8K | 35.8K | Elderbloom Canopy |
 | F70 | 24M | 10.1K | 1.79B | 2.79M | 114K | 204K | Ashen Hollow |
 | F80 | 190M | 37.6K | 16B | 24M | 596K | 1.16M | Sunspire Sanctum |
 | F90 | 1.51B | 139K | 142B | 206M | 3.12M | 6.62M | Nullveil Expanse |
-| F100 | 11.9B | 516K | 1.25T | 1.77B | 16.3M | 37.7M | Shattered Hearthwood |
+| F100 | 11.9B | 516K | 1.62T | 1.77B | 16.3M | 37.7M | Shattered Hearthwood |
 | F110 | 94.6B | 1.91M | 13T | 15.2B | 85.5M | 215M | Ironwall Bastion |
 | F120 | 750B | 7.09M | 134T | 131B | 448M | 1.22B | Stonebloom Keep |
-| F150 | 373T | 361M | 143Qa | 83.1T | 64.2B | 226B | Pyreforge Foundry |
+| F150 | 373T | 361M | 187Qa | 83.1T | 64.2B | 226B | Pyreforge Foundry |
 | F190 | 1.47Qi | 68.3B | 1.48Sx | 454Qa | 48.2T | 237T | Riftwatch Outpost |
-| F200 | 11.7Qi | 253B | 14.5Sx | 3.9Qi | 252T | 1.35Qa | Aurelia Capital |
-| F250 | 365Sx | 2.3Qa | 452Sp | 183Sx | 990Qa | 8.09Qi | Cinderfall Caldera |
-| F300 | 11.4Oc | 21Qi | 14.1No | 8.57Oc | 3.89Sx | 48.5Sx | Shattered Hearthwood |
-| F500 | 1.09e46 | 144Dc | 1.35e49 | 4.14e46 | 925Dc | 6.24e37 | Shattered Hearthwood |
-| F750 | 3.27e68 | 8.97e54 | 4.05e71 | 9.39e69 | 8.64e53 | 4.80e56 | Pyreforge Foundry |
-| F999 | 7.97e90 | 4.67e74 | 9.87e93 | 1.72e93 | 6.84e71 | 3.11e75 | Aurelia Capital |
+| F200 | 11.7Qi | 253B | 18.8Sx | 3.9Qi | 252T | 1.35Qa | Aurelia Capital |
+| F250 | 365Sx | 2.3Qa | 588Sp | 183Sx | 990Qa | 8.09Qi | Cinderfall Caldera |
+| F300 | 11.4Oc | 21Qi | 18.4No | 8.57Oc | 3.89Sx | 48.5Sx | Shattered Hearthwood |
+| F500 | 1.09e46 | 144Dc | 1.76e49 | 4.14e46 | 925Dc | 6.24e37 | Shattered Hearthwood |
+| F750 | 3.27e68 | 8.97e54 | 5.27e71 | 9.39e69 | 8.64e53 | 4.80e56 | Pyreforge Foundry |
+| F999 | 7.97e90 | 4.67e74 | 1.28e94 | 1.72e93 | 6.84e71 | 3.11e75 | Aurelia Capital |
 
 Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F − 4L` katından okunur.
 
@@ -446,7 +446,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 
 | Kural | Değer |
 |---|---|
-| Boss HP | `HP(F) × 20` (Milestone: ek x1) |
+| Boss HP | `HP(F) × 20` (Milestone: ek x1.3) |
 | Boss normal vuruşu | `DMG(F) × 2` (karar 13 Aralık 2026 (9): 3 → 2, bölge istisnaları kaldırıldı), 1.5 sn arayla, direnç 0.25, hız 60 px/sn, durma 50 px |
 | Boss Öfkesi | Savaş 45 sn'yi geçerse Boss hasarı `x1.5^(1 + ⌊(t − 45) / 10⌋)` |
 | Kat Öfkesi | Bir katın canavar akışı 45 sn'de temizlenmezse (kalabalık duraklamasının tuttuğu süre sayılmaz, karar 13 Aralık 2026 (11)) tüm düşman hasarı `x1.5^(1 + ⌊(t − 45) / 5⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
@@ -3172,7 +3172,6 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Round 7: Boss hasarı tek eğri** (13 Aralık 2026 (9), test oyuncusu MC Round 7, AG Review 22 / 23) | Boss vuruşu `DMG(F) × 2` (önce 3): Boss vuruşu bölge başına ×3,7 büyür, kahraman canı ~×2,5; F30 / F40 Boss'ları Max HP'nin ~%10–12'sini vuruyordu. v0.13 / v0.18'in bölge bazlı `boss_dmg` istisnaları (Kraken ×0,7, Tempest Roc / Vulcan Wyrm ×0,6) kaldırıldı (F50 → F60'ta ×6 uçurum yapıyordu). Projectile Volley 0,8 sn uyarı halkası gösterir; yetenekler arası 3 sn ara (v0.14) kalır. | MC: Tempest Roc 2827 → 0 can 15 sn'de. |
 | **Round 9b: Upgrade Cap kılavuzu** (13 Aralık 2026 (10), test oyuncusu MC Round 9b) | Mouse ya da Vitality satırı ilk kez tavanı aşınca bir kez bilgi kılavuzu açılır: satırı gösterir ve Node ağacındaki Upgrade Cap'i (Utility dalı, solda) anlatır; satırın fiyat ipucu da dalı söyler. Resolve ve düşman hasarı büyümesi değişmedi (kullanıcıya soruluyor). | MC 28 run boyunca Upgrade Cap I'i görmemiş, bütün satırlar tavanda kalmıştı. |
 | **Round 10: kalabalık duraklaması Kat Öfkesi'ni saymaz** (13 Aralık 2026 (11), test oyuncusu MC Round 10) | Kalabalık duraklamasının bekleyen grupları tuttuğu saniyeler Kat Öfkesi saatinden düşülür (`CombatSim.paused_t`, sim aynı). Boss katlarında Boss'tan önceki akış yuvaların 0.6'i (katın coin'i aynı, Trail Memory gibi; `Formulas.boss_floor_count`). | MC: F49 / F50 katları 45–54 sn sürdü (Kat Öfkesi başladı), run 32 F50'de Boss'tan önce öldü. Duraklama (v0.17) katı uzatıp öfkeyi tetikliyordu. |
-| **Round 11: Milestone Boss canı** (13 Aralık 2026 (12), test oyuncusu MC Round 11) | Milestone Boss'larının ek can çarpanı 1 (önce 1,3): F40 → F50 Boss canı ×12,6 idi (diğer bölge adımları ×10–11). Milestone farkı Faz 2 (hız, kısa bekleme) ve yetenekleriyle kalır. Boss canı eğrisinin oyuncunun tek hedef DPS'ine göre yeniden ayarı sim ister. | MC: Vulcan Wyrm'e 59 sn'de canının yalnızca %10–15'i vurulabildi. |
 | **Kayıt silme** (12 Aralık 2026) | Kullanıcı: "Oyuna Save silme getirmelisin." Profil seçicide dolu her yuvanın yanında çöp kutusu düğmesi; iki tıklama ister (Retreat gibi); etkin yuva silinince yeni profil olarak başlar. | §14.3 |
 | **Denge günlüğü** (12 Aralık 2026) | Kullanıcı: "Add a test telemetry log to the game. Do NOT change any game logic, balance values, or behavior — logging only." Oturum başına bir CSV (`balance_log_<zaman>.csv`), run başına bir özet (`run_summary_<zaman>.csv`), `user://telemetry/` altında; her yazımda flush; F9 tam yolu gösterir (GDD §14.3, TECHNICAL §4.23). Ek istek: "Also write a mirror copy of every telemetry file … to: ~/Documents/Majimon_Telemetry/": aynı ad, aynı içerik, her yazımda flush; asıl dosyalar yerinde kalır. |
 | **Test tıklayıcısı** (12 Aralık 2026) | Kullanıcı: "Add a TEST-ONLY 'human click simulator' toggled with F10 (off by default). When ON, during a run it automatically left-clicks the monster closest to the hero at a realistic human rate, using the exact same input path as a real mouse click (same damage, same hit detection, no extra bonuses). Click rate selectable with F11: 4 / 6 / 8 clicks per second (default 6) … It must NOT buy nodes, pick cards, press Revive or touch any menu … Do not change any game logic or balance values." Yalnızca debug sürümünde; gerçek saatle tıklar (oyun hızı x2 / x4 elin hızını değiştirmez); oyunun tıklama tavanı beklemesini bekler, böylece her tık oyuna ulaşır. Ek istek (12 Aralık 2026 (2)): "Change the test clicker so it starts at 4 CPS by default (instead of 6). Also add '[' and ']' keys to lower/raise the speed (4 / 6 / 8), because F11 is captured by macOS." | §14 |

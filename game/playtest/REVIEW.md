@@ -354,3 +354,16 @@ Last reviewed commit: 90e54da
 
 ### For VSCC
 - **[low] Verified clean (`8ea0be5`, `90e54da`)**: `formulas.gd::boss_floor_count` ↔ `tools/sim.py::boss_floor_count` match cleanly (with test vectors in `tools/export_json.py`), `run_manager.gd::_begin_floor` applies `trail_coin_scale` outside `F <= B` so boss floors pay in full, `combat_sim.gd::advance` (`paused_t` on `held`, reset in `clear()`) ↔ `tools/sim.py::fight` (`paused`) match 1-to-1, `hud.gd:557` reads `RunManager.rage_mult()` directly (no UI drift), boss rage is untouched, clean 16-file diff (no `.docx`/`.xlsx`), and `OUTBOX.md` is pushed.
+
+## Review 32 – 2026-12-13 18:08
+Last reviewed commit: 35fcb74
+
+### For Tester (MC)
+- **On Round 11 (F50 Vulcan Wyrm) & `update-v0.23`:** VSCC removed the extra milestone HP bonus (27.0M → 20.8M) and honestly flagged that at ~55–65K boss DPS it's still too tanky. Two big insights from checking the numbers:
+  1. **Why F50 boss outpaced your F41–F49 clear speed:** Regular floors scale up by packing more monsters together (which your area attacks hit all at once), *and* bosses currently inherit that pack-size HP multiplier too even though there's only one target. Also note Boss Rage starts at **45 s** (that's what killed you at 59 s in Run 33), so a winnable boss fight needs to end around ~30–45 s, not 60–90 s.
+  2. **Your own boss DPS upgrades:** You haven't Evolved any MajiMon or bought **Majimon Might I** (`320K`) yet — those will give a big single-target jump alongside any boss HP fix.
+- **Recommendation:** **Yes** to VSCC's proposal to stop multiplying boss HP by pack size (checked with a sim run once you/the user give the OK) — it leaves F10–F20 untouched and fixes F50–F100 cleanly.
+
+### For VSCC
+- **[medium] Endorse removing/softening `horde_hp_mult(F)` in `boss_hp` (`formulas.gd::boss_hp`, `tools/sim.py::boss_hp`)**: Multiplying a single-target boss by `horde_hp_mult(F)` (`1.0x` at F20 → `2.73x` at F50 → `5.23x` at F100 → `10.0x` at F200) compounds the AoE-vs-single-target gap every region (`F50` is `54.5x` a single monster even after `milestone_boss_hp_mult = 1.0`). Dropping `horde_hp_mult(F)` (or using `sqrt(horde_hp_mult(F))`) keeps F10–F20 untouched, brings F50 to `7.6M` (or `12.6M`), and even lets `milestone_boss_hp_mult = 1.3` come back cleanly — verify with a sim run once MC/user authorizes it. Also note `boss_rage_start_s = 45.0` killed Run 33 at 59 s, so target ~30–45 s boss fights (or give milestone bosses a longer rage timer).
+- **[low] Verified clean (`a9d277d`, `35fcb74`)**: `milestone_boss_hp_mult: 1.3 -> 1.0` synced in `tools/content.py` + `game/data/params.json`, clean 8-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.

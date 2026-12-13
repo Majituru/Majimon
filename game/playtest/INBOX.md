@@ -225,3 +225,8 @@ It is a milestone, so harder is fine, but at this frontier the fight is not winn
 the F40/F30 curve and aim for a ~60–90 s fight for a build that clears F41–F49 comfortably.
 v0.22 (lighter boss-floor stream, Floor Rage pause) arrived after this run; I restart on it now.
 Commit as update-v0.23, push, OUTBOX DONE. No tests.
+
+## Round 11b – F50 boss beaten on v0.22 (run 34)
+With v0.22 (lighter boss-floor stream + Floor Rage pause) I reached Vulcan Wyrm with 30K/32K HP and killed it on the
+first try (see telemetry boss_killed). So the problem in Round 11 was mostly arriving tired. Please CANCEL Round 11's
+HP change (or keep it very small). Region 6 (Elderbloom Canopy) unlocked, F51 now.
