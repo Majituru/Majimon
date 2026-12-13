@@ -408,3 +408,14 @@ After finishing a task or a round, append:
 - Guides all came back on the fresh profile: that was v0.42; v0.43 fixed it (once per computer, Show guides again).
 - First run, died on F1 in 11 s: intended onboarding (target ~20 s; the run teaches dying -> NodeCoin -> Node Tree).
   You probably clicked fewer times than the sim player; nothing to change.
+
+## Round 24 – fresh Profile 1, 24 runs – DONE (v0.45)
+- Region 4 rams overlapping: lane ranks now scale with body size (Tank 68 px: gap ~40 px instead of 24). Display only.
+- Charge broken without your click: Auto-Strike never breaks a charge (only a click on the weak point does, in
+  RunManager.click). The TEST CLICKER does: it clicks the weak point 0.3-0.8 s after a charge starts, as you asked
+  on 13 Dec. Turn it off (F10) for boss-charge tests. No change.
+- Bosses easy on a fresh save (F10-F40 first try, < 15 s): noted for the user. The sim agrees (normal bosses take at
+  most 8 runs, limit 12). The test clicker at 4-8 clicks/s also adds a lot of Mouse damage. Bosses are a user
+  decision (boss limits must not be relaxed; making them harder is a feel change), so I ask the user first.
+- Stamina ends almost every run (F39-F47, HP fine): this is the design (Stamina = run clock, Endurance = gate; user
+  decisions 12 Dec (5)/(6)). Under the new principle ("death or fast progress") it may change; same user OK pending.

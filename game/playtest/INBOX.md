@@ -445,3 +445,17 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Guides on the fresh profile: all came back (see Round 22). One guide pointed at Mouse Attack while I was on the
   MajiMon tab (target not visible) – minor.
 - First run: died on Floor 1 in 11 s (HP 20). OK as onboarding? It does unlock the Node Tree right away.
+
+## Round 24 – MC fresh Profile 1 on v0.44 (24 runs, best F47, ~1 h 40 min of play)
+- Pacing so far matches the user principle: every run 2-5 min, ends by stamina (sometimes death), floors ~10-25 s,
+  constant buying. Bosses F10/F20/F30/F40 each died on the first try in < 15 s once reached (Kraken, Tempest Roc).
+  Maybe bosses are a bit too easy now on a fresh save? Each one was a 1-run event; no "boss wall" feeling at all.
+- Boss charge: on F30 the Kraken charge was broken ("Charge broken! The Boss is staggered") without me clicking the
+  weak point – Auto-Strike / test clicker hit it. If Auto-Strike can break charges by itself, the weak-point mechanic
+  plays itself. Intended?
+- Spawns: regions 1-5 look fine. Region 4 big rams can still overlap ~50% when 2-3 arrive together (large sprite,
+  same lane spacing) – minor.
+- Guides: no guide re-appeared after the v0.43/v0.44 restart. Good.
+- Upgrade Cap I now 2.1K / 7.4K / 27K / 110K – smooth, good.
+- Stamina is the main limiter every run (Endurance nodes = progress gate). That is OK, but runs 20-24 all ended at
+  F39-F47 by stamina with HP fine – the "death or fast progress" part is rarely the end reason.

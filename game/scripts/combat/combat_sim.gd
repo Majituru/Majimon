@@ -31,6 +31,8 @@ const RANK_GAP := 24.0
 const RANK_MAX := 3
 ## Ranks past RANK_MAX stand RANK_TIGHT x RANK_GAP apart, up to RANK_LIMIT ranks (user bug list #1: no stacked bodies).
 const RANK_TIGHT := 0.6
+## Body height RANK_GAP is made for; taller bodies get a wider gap (x (h / RANK_BODY_H)^1.5).
+const RANK_BODY_H := 48.0
 const RANK_LIMIT := 12
 ## Per-body display jitter: across the lane (share of LANE_SPREAD, centred) and along it (share of RANK_GAP).
 const JITTER_Y := 0.35
@@ -368,7 +370,9 @@ func _place(e: Dictionary, on: Array[Dictionary]) -> void:
 	# display spread (user bug list #1, MC Round 21): full ranks first, tighter ones after (no two bodies on one spot),
 	# plus a small fixed jitter per body so a crowd never lines up exactly
 	var rank := mini(int(used[best]), RANK_LIMIT)
-	var rank_px := float(mini(rank, RANK_MAX)) * RANK_GAP + float(maxi(0, rank - RANK_MAX)) * RANK_GAP * RANK_TIGHT
+	# big bodies (Tank rams, 68 px) stand further apart than the 48 px ones (MC Round 24: rams overlapped ~50%)
+	var gap := RANK_GAP * pow(maxf(1.0, hit_radius(e) * 2.0 / RANK_BODY_H), 1.5)
+	var rank_px := float(mini(rank, RANK_MAX)) * gap + float(maxi(0, rank - RANK_MAX)) * gap * RANK_TIGHT
 	var seq := int(e.get("seq", 0))
 	e["y"] = lane_y(best, lanes) + (jitter(seq, 1) - 0.5) * LANE_SPREAD * JITTER_Y
 	e["back"] = float(e.get("back", 0.0)) + rank_px + jitter(seq, 2) * RANK_GAP * JITTER_X

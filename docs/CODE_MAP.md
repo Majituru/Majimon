@@ -2030,6 +2030,7 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | `RANK_GAP` | const | A body that shares a lane with earlier ones stands this much further back per rank, up to RANK_MAX ranks (display |
 | `RANK_MAX` | const |  |
 | `RANK_TIGHT` | const | Ranks past RANK_MAX stand RANK_TIGHT x RANK_GAP apart, up to RANK_LIMIT ranks (user bug list #1: no stacked bodies). |
+| `RANK_BODY_H` | const | Body height RANK_GAP is made for; taller bodies get a wider gap (x (h / RANK_BODY_H)^1.5). |
 | `RANK_LIMIT` | const |  |
 | `JITTER_Y` | const | Per-body display jitter: across the lane (share of LANE_SPREAD, centred) and along it (share of RANK_GAP). |
 | `JITTER_X` | const |  |
