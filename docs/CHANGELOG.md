@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.42 – Round 21 #3 step 1 (regen cap 3%) (2026-12-13)
+- Kullanıcı ilkesi (MC Round 21): "ölmeyen + Stamina'sı düşmeyen + yavaş kat" run'ı olmamalı → `regen_cap` 0,10 → 0,03, `regen_cap_endless` 0,12 → 0,04; Regeneration I metni tavanı parametreden yazar.
+- Hızlı sim (3 tohum): Act 1 3,1–3,4 sa, F200 5,9–6,5 sa, normal Boss en çok 8 run, en uzun alımsız süre 117–129 sn (önce 119–153).
+- Doğrulama: Godot testi yok; 1285 anahtar çevriliyor, 54 betik yüklendi. v0.36 arşive.
+
 ## update-v0.41 – Round 21 #5–#6 (Chilling Field label, crisp army tags) (2026-12-13)
 - #5: kahramanın önündeki büyük çember Chilling Field kartının yavaşlatma alanıdır; artık üstünde kartın adı yazar (`world_view.gd::_draw`).
 - #6: Majimon'ların altındaki "x9" / "★5" etiketleri dünya dokusunun kendi piksel boyutunda çizilir (`world_view.gd::_crisp_text`: yazı tipi × kamera ölçeği, sonra geri ölçek); önce küçük bitmap büyütülüyordu.
@@ -21,8 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 19b: Crowd Density I açıklaması "Floors last longer, so Floor Rage comes sooner" der. Kat Öfkesi adımı (5 → 10 sn) MC'nin oyu, ama GDD §18 kararı: kullanıcıya soruldu, değişmedi.
 - MC Round 20: F80 Boss'u 18 sn'de kesildi, F81 duvarı normal adım (vuruş ×1,14/kat); yalnızca yanıt.
 - Doğrulama: test yok; 1285 anahtar çevriliyor, 54 betik yüklendi. v0.32 arşive.
-
-## update-v0.36 – Round 19 (boss_failed hp_left) (2026-12-13)
-- MC Round 19: `boss_failed` satırı Boss'un kalan canını da yazar (`hp_left=93%`, `Telemetry._boss_left`).
-- F80 Solar Griffin incelendi: sıçrama yok (F70 → F80 Boss canı ×8,44, F60 → F70 ×8,52); sim oyuncusu F80'i 10 sn'de keser (~780M/sn), MC'nin Boss hasarı ~15M/sn: Passive → Evolve dalı hiç alınmamış (yalnızca Naji Evolved), Iron Hide −%15. Oyun kuralı değişmedi.
-- Doğrulama: test yok; 54 betik yüklendi. v0.31 arşive.

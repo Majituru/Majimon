@@ -135,8 +135,8 @@ PARAMS = {
     "armor_cap_endless": 0.80,         #   Endless'ta en az %20
     "armor_k": 60.0,                   # Armor egrisi: kesilen pay = A / (A + armor_k x katin olagan vurusu / Max HP); A = armor
                                        #   puani (0.05 = +5). Act 1'de olagan vurus Max HP'nin ~%1'i: tam Armor I (+15) ~%20 keser
-    "regen_cap": 0.10,                 # Max HP'nin %10'u / sn
-    "regen_cap_endless": 0.12,
+    "regen_cap": 0.03,                 # Max HP'nin %3'u / sn (13 Aralik 2026 (16) kullanici ilkesi, MC Round 21: 0.10 -> 0.03;
+    "regen_cap_endless": 0.04,         #   "olmeyen + Stamina'si dusmeyen + yavas kat" run'i olmamali; Endless 0.12 -> 0.04)
     "crit_chance_cap": 1.0,
     "crit_damage_base": 1.5,
     "skill_haste_cap": 0.55,
@@ -692,7 +692,8 @@ NODES = [
     N("vitality_1", "health", 1, 1, 0, "awakening", 5, 5, R_STD, [("hero_hp_add", 5)], "Vitality I",
       "Ana karakter Max HP +5 (seviye başına).", "Hero Max HP +5 per level."),
     N("regen_1", "health", 1, 2, -1, "vitality_1", 5, 15, R_STD, [("regen_pct", 0.004)], "Regeneration I",
-      "Saniyede Max HP'nin %0.4'ü kadar can yenileme (seviye başına; tavan %10/sn).", "Regenerate 0.4% Max HP/s per level (cap 10%/s)."),
+      "Saniyede Max HP'nin %%0.4'ü kadar can yenileme (seviye başına; tavan %%%s/sn)." % fmt_tr(100 * PARAMS["regen_cap"]),
+      "Regenerate 0.4%% Max HP/s per level (cap %s%%/s)." % fmt_en(100 * PARAMS["regen_cap"])),
     N("recruit_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("unit_cost_pct", -0.03)], "Recruiter I",
       "Majimon birim fiyatı -%3 (seviye başına).", "Majimon unit price -3% per level."),
     N("unlock_water", "health", 1, 2, 1, "vitality_1", 1, 1, 1.0, [], "Unlock: WajiMon",

@@ -479,7 +479,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 | Değer | Formül / Kural |
 |---|---|
 | Max HP | `round((20 + Σhero_hp_add) × V(L_vitality) × Π(1 + hero_hp_pct))`, `V(L) = (1 + 0.1·L) × 2^(L/10)` |
-| Can yenileme / sn | `min(tavan, Σregen_pct × Π(1+regen_mult_pct)) × MaxHP`. Tavan 0.1 (Endless 0.12). LiajiMon/VerjiMon skill iyileşmesi (%3 / %6 Max HP) ayrıca eklenir ve tavana tabi değildir. |
+| Can yenileme / sn | `min(tavan, Σregen_pct × Π(1+regen_mult_pct)) × MaxHP`. Tavan 0.03 (Endless 0.04). LiajiMon/VerjiMon skill iyileşmesi (%3 / %6 Max HP) ayrıca eklenir ve tavana tabi değildir. |
 | Armor | **Düşman hasarına göre azaltma (karar 12 Aralık 2026 (3), test raporu):** vuruşların kesilen payı `A / (A + 60 × katın vuruşu / Max HP)`, en az `0.5 × A` (karar 13 Aralık 2026 (7)), en çok 0.75 (Endless 0.8); A = Σarmor_pts (0.01 = +1 puan, toplamsal), katın vuruşu = Ön Sıra taban hasarı × Rebirth düşman çarpanı (`RunManager.floor_hit`). Her vuruşun en az %25'i (Endless %20) hep geçer. Bölgeler sertleştikçe aynı Armor daha az keser, can yatırımı onu yeniden güçlendirir: ilk Armor seviyesi erken bir vuruşun ~%2'sini keser, Act 1'de tam Armor I ~%20. Pay kat boyunca her vuruşa (Boss dahil) aynıdır; HUD bu payı gösterir (`Formulas.armor_reduction`). Vuruş başına bir eğri de denendi: Boss vuruşları (canın %5–25'i) Armor'u neredeyse sıfırladı ve F200 Milestone'u 15 run'a çıktı. Guard Armor'dan sonra çarpılır. |
 | Saldıran sınırı | **Karar 13 Aralık 2026 (15), test oyuncusu MC Round 18:** kahramana aynı anda n canavar vuruyorsa ilk 4 tam, fazlası vuruşunun 0.3 payını verir; her vuruş `(cap + pay × (n − cap)) / n` ile ölçeklenir (`Formulas.crowd_hit_mult`). Kalabalık duraklaması (8) kalır; amaç 5–8 gövdelik yığılmanın kahramanı birkaç saniyede eritmemesi, katın temizlenme hızı değişmez. |
 | Alınan vuruş hasarı | `max(1, düşman_hasarı × (1 − DR) × Öfke × [menzilli ise Π(1+ranged_dmg_taken_pct)] × [run'da henüz kesim yoksa 0.5])` (ilk kesime dek yumuşak vuruş: yavaş tıklayan yeni oyuncu da ilk NodeCoin'ini alır; 12 Aralık 2026 (3), `RunManager.first_kill_soft`) |
@@ -1327,7 +1327,7 @@ Sütunlar:
 | Node | id | üst | sv | para | fiyatlar (L1…) | hedef kat | etki | ızgara |
 |---|---|---|---|---|---|---|---|---|
 | Vitality I | `vitality_1` | MajiMon Awakening | 5 | NC | 23 / 79 / 270 / 930 / 3.2K | 6 / 9 / 10 / 10 / 20 | Ana karakter Max HP +5 (seviye başına). | (0,-1) |
-| Regeneration I | `regen_1` | Vitality I | 4 | NC | 21K / 48K / 130K / 300K | 30 / 30 / 37 / 38 | Saniyede Max HP'nin %0.5'i kadar can yenileme (seviye başına; tavan %10/sn). | (-1,-2) |
+| Regeneration I | `regen_1` | Vitality I | 4 | NC | 21K / 48K / 130K / 300K | 30 / 30 / 37 / 38 | Saniyede Max HP'nin %0.5'i kadar can yenileme (seviye başına; tavan %3/sn). | (-1,-2) |
 | Recruiter I | `recruit_1` | Vitality I | 3 | NC | 21K / 84K / 320K | 30 / 37 / 40 | Majimon birim fiyatı -%5 (seviye başına). | (0,-2) |
 | Unlock: WajiMon | `unlock_water` | Vitality I | 1 | MC | 1 MC | — | WajiMon sınıfını açar. | (1,-2) |
 | Regeneration II | `regen_2` | Regeneration I | 5 | NC | 200K / 490K / 920K / 1.7M / 3.2M | 40 / 42 / 44 / 46 / 48 | Tüm Health Regen etkisi +%25 (seviye başına; can yenilemeyi çarpar). | (-1,-3) |
@@ -1582,7 +1582,7 @@ Sütunlar:
 |---|---|---|
 | Realm Upgrade yumuşak tavanı (§5.2) | 20 / 100 / 250 | + 1 × (F − 200) |
 | Armor (hasar azaltma) | %75 | %80 |
-| Health Regen | Max HP %10/sn | Max HP %12/sn |
+| Health Regen | Max HP %3/sn | Max HP %4/sn |
 | Skill Haste | %55 (Chrono Overdrive ile %65) | %65 |
 | Kritik şansı | %100 | %100 (esnemez) |
 
@@ -3178,7 +3178,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Round 14: Boss canında sürü çarpanı yarım, Boss Öfkesi geç** (13 Aralık 2026 (13), test oyuncusu MC Round 14 / 14b) | Boss canı = taban can × 20 (Milestone ek ×1.3) × Act 2 çarpanı × sürü çarpanı^0.5 (Boss tek gövdedir; önce tam çarpan; F60 195M → 109M, F50 27M → 16M; v0.28'deki 0 F60'ı kartla çok kolaylaştırdı). Boss Öfkesi 60. saniyede başlar (önce 45). Hızlı sim (4 tohum): Act 1 3,3–3,6 sa, normal Boss en çok 8 run, pacing değişmedi. | MC: F60 Boss'una 55 sn'de canının %10'u bile vurulamadı, Öfke 45 sn'de geldi. |
 | **Resolve yarılanır, run süresi kalır** (kullanıcı kararı 13 Aralık 2026 (14), AG Review aracılığıyla) | Yeni bir Region Boss kesilince Resolve sıfırlanmaz, yarıya iner (aşağı yuvarlanır; 8 → 4); Rebirth'te yine sıfırlanır. Run süresi şimdiki hâliyle kalır (Stamina / 8–15 dk değişikliği yok). | MC run 35: sıfırlama yeni bölgenin ilk run'ını üçte bir kısalttı (Max Stamina −%36). |
 | **Round 18: saldıran sınırı** (13 Aralık 2026 (15), test oyuncusu MC Round 18) | Kahramana aynı anda vuran ilk 4 canavar tam, fazlası vuruşunun 0.3 payını verir. Kalabalık duraklaması 8'de kalır (katlar yavaşlamaz, alan hasarı değerini korur). Hızlı sim (4 tohum): Act 1 3,1–3,4 sa, F200 6,4–6,7 sa, normal Boss en çok 8 run. | MC: F69 ve F73'te 5 sn'de Max HP'nin %50–59'u gitti (5–8 Ön Sıra aynı anda). |
-| **Round 21: kullanıcı hata listesi** (13 Aralık 2026 (16), kullanıcıdan MC aracılığıyla) | #1 canavarlar üst üste çizilmez (sıra + gövde başına kaydırma, ayrı yürüme fazı); #2 Boss yeteneğinin her vuruşu görünür; #4 her sınıfın Güç satırı kendi fiyatıyla (taban × `price`, büyüme × `price_step`^0.3). İlke: run süresi hedef değildir, denge oyuncunun ne sıklıkla anlamlı bir şey yaptığına göre kurulur (ayrı tur). | Kullanıcı: aynı seviyede bütün sınıflar aynı fiyat (348M / 435M); 5–10 canavar iç içe doğuyor. |
+| **Round 21: kullanıcı hata listesi** (13 Aralık 2026 (16), kullanıcıdan MC aracılığıyla) | #1 canavarlar üst üste çizilmez (sıra + gövde başına kaydırma, ayrı yürüme fazı); #2 Boss yeteneğinin her vuruşu görünür; #4 her sınıfın Güç satırı kendi fiyatıyla (taban × `price`, büyüme × `price_step`^0.3). İlke: run süresi hedef değildir, denge oyuncunun ne sıklıkla anlamlı bir şey yaptığına göre kurulur; ilk adım: can yenileme tavanı 0.03 Max HP/sn (Endless 0.04; önce 0,10 / 0,12). Kat süresi ve alımsız süre hedefleri ayrı tur. | Kullanıcı: aynı seviyede bütün sınıflar aynı fiyat (348M / 435M); 5–10 canavar iç içe doğuyor. |
 | **Kayıt silme** (12 Aralık 2026) | Kullanıcı: "Oyuna Save silme getirmelisin." Profil seçicide dolu her yuvanın yanında çöp kutusu düğmesi; iki tıklama ister (Retreat gibi); etkin yuva silinince yeni profil olarak başlar. | §14.3 |
 | **Denge günlüğü** (12 Aralık 2026) | Kullanıcı: "Add a test telemetry log to the game. Do NOT change any game logic, balance values, or behavior — logging only." Oturum başına bir CSV (`balance_log_<zaman>.csv`), run başına bir özet (`run_summary_<zaman>.csv`), `user://telemetry/` altında; her yazımda flush; F9 tam yolu gösterir (GDD §14.3, TECHNICAL §4.23). Ek istek: "Also write a mirror copy of every telemetry file … to: ~/Documents/Majimon_Telemetry/": aynı ad, aynı içerik, her yazımda flush; asıl dosyalar yerinde kalır. |
 | **Test tıklayıcısı** (12 Aralık 2026) | Kullanıcı: "Add a TEST-ONLY 'human click simulator' toggled with F10 (off by default). When ON, during a run it automatically left-clicks the monster closest to the hero at a realistic human rate, using the exact same input path as a real mouse click (same damage, same hit detection, no extra bonuses). Click rate selectable with F11: 4 / 6 / 8 clicks per second (default 6) … It must NOT buy nodes, pick cards, press Revive or touch any menu … Do not change any game logic or balance values." Yalnızca debug sürümünde; gerçek saatle tıklar (oyun hızı x2 / x4 elin hızını değiştirmez); oyunun tıklama tavanı beklemesini bekler, böylece her tık oyuna ulaşır. Ek istek (12 Aralık 2026 (2)): "Change the test clicker so it starts at 4 CPS by default (instead of 6). Also add '[' and ']' keys to lower/raise the speed (4 / 6 / 8), because F11 is captured by macOS." | §14 |
@@ -3811,7 +3811,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Steady Pace | Stamina drain -10% per level. |
 | Deep Breath | Stamina drain -5% per level. |
 | Vitality I | Hero Max HP +5 per level. |
-| Regeneration I | Regenerate 0.5% Max HP/s per level (cap 10%/s). |
+| Regeneration I | Regenerate 0.5% Max HP/s per level (cap 3%/s). |
 | Recruiter I | Majimon unit price -5% per level. |
 | Unlock: WajiMon | Unlocks the WajiMon class. |
 | Regeneration II | All Health Regen +25% per level (multiplicative). |

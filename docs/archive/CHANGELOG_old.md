@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.42 ile taşındı) update-v0.36 – Round 19 (boss_failed hp_left) (2026-12-13)
+- MC Round 19: `boss_failed` satırı Boss'un kalan canını da yazar (`hp_left=93%`, `Telemetry._boss_left`).
+- F80 Solar Griffin incelendi: sıçrama yok (F70 → F80 Boss canı ×8,44, F60 → F70 ×8,52); sim oyuncusu F80'i 10 sn'de keser (~780M/sn), MC'nin Boss hasarı ~15M/sn: Passive → Evolve dalı hiç alınmamış (yalnızca Naji Evolved), Iron Hide −%15. Oyun kuralı değişmedi.
+- Doğrulama: test yok; 54 betik yüklendi. v0.31 arşive.
+
+
 ## (özet, update-v0.41 ile taşındı) update-v0.35 – Round 18c (rage multiplier on the HUD) (2026-12-13)
 - MC Round 18c: "Sunmane Lion hücumu" yok (normal canavarların yeteneği yok; turuncu koni ateş Majimon'unun Magma Eruption'ı). F76 83 sn, F77 93 sn sürdü: Kat Öfkesi 80. sn'de ×25,6; ölümleri Öfke yaptı.
 - HUD'daki Öfke rozeti çarpanı da yazar (`ui.hud.rage_mult`: "FLOOR RAGE ×25.6"); oyun kuralı değişmedi, Öfke eğrisi kararı kullanıcıya soruldu.

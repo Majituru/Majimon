@@ -482,7 +482,7 @@ node.deep_breath.desc,Stamina drain -5% per level.
 node.vitality_1.name,Vitality I
 node.vitality_1.desc,Hero Max HP +5 per level.
 node.regen_1.name,Regeneration I
-node.regen_1.desc,Regenerate 0.5% Max HP/s per level (cap 10%/s).
+node.regen_1.desc,Regenerate 0.5% Max HP/s per level (cap 3%/s).
 node.recruit_1.name,Recruiter I
 node.recruit_1.desc,Majimon unit price -5% per level.
 node.unlock_water.name,Unlock: WajiMon
