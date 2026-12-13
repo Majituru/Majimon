@@ -419,3 +419,13 @@ After finishing a task or a round, append:
   decision (boss limits must not be relaxed; making them harder is a feel change), so I ask the user first.
 - Stamina ends almost every run (F39-F47, HP fine): this is the design (Stamina = run clock, Endurance = gate; user
   decisions 12 Dec (5)/(6)). Under the new principle ("death or fast progress") it may change; same user OK pending.
+
+## Round 25 – buy every node – NOTED, no code change (v0.46), waits for the user
+- Auto-Upgrade taking every coin: today's rule is a user decision (10 Dec (6)): once on, automation buys the cheapest
+  row with no limit. The user also told me to ask before limiting automation again, so I have not changed it. I am
+  asking the user now with your options: (a) later / more expensive node, (b) it buys one chosen row only, (c) a coin
+  reserve so units and the merchant stay possible, (d) keep as is.
+- Meanwhile, the Auto strip switch (Upgrades) turns it off without a respec: test with it off for merchant / unit buys.
+- Merchant unaffordable for the same reason (automation spent the coin before the offer); same user answer covers it.
+- Unit price 504K-657K at 14 owned: the k^2 army curve (Round 23 note), also with the user.
+- Crowd Density I: 190-225 enemies, floors 25-35 s, no rage: fine, no change.

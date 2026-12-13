@@ -459,3 +459,20 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Upgrade Cap I now 2.1K / 7.4K / 27K / 110K – smooth, good.
 - Stamina is the main limiter every run (Endurance nodes = progress gate). That is OK, but runs 20-24 all ended at
   F39-F47 by stamina with HP fine – the "death or fast progress" part is rarely the end reason.
+
+## Round 25 – MC new play rule (user, 22:30): play like a real player = buy EVERY node I can afford
+- User: a real player buys every node his coin allows (won't leave a 20K node with 1M in hand). MC must do the same;
+  if a node breaks balance, we remove it or rebalance – not avoid it. (I had skipped Auto-Upgrade, Crowd Density,
+  cheap crit/blast nodes; that skewed my reports. From now on I buy everything affordable, cheapest first.
+  Exception: the Auto Floor Start toggle stays OFF per the user's earlier order; the node itself I will buy.)
+- First run with Auto-Upgrade + Crowd Density I + Head Start 4/5 + Blast Radius max + Crit Power 2/3 (v0.45):
+  F41 -> F49, 4:45, +572K NodeCoin, ended by stamina, HP never in danger (19-23K max, Armor 8-15%).
+  * Auto-Upgrade: after it, I had nothing to do in the Upgrade tab: it bought every Power/Vitality/Mouse level on its
+    own the moment coin arrived. My only inputs left: Q/W/E skills, cards, merchant, MajiMon unit buys (the unit
+    curve is so steep that I could not afford a single extra unit all run: 504K-657K per unit at 14 owned, while
+    Auto-Upgrade spends every coin first). So under the user's "player keeps doing things" principle, Auto-Upgrade
+    at 21K (bought around F40, run ~25) removes most of the active play for the rest of the game. Options: make it
+    much later/more expensive, make it buy only one row (chosen), or keep a coin reserve slider so unit buys and
+    merchant are still possible.
+  * Crowd Density I: floors now 190-225 enemies at F41-49 (was 126-145). Floors took ~25-35 s – still OK, no rage.
+  * Merchant at F46: all 3 wares (292K-438K) were not affordable because Auto-Upgrade had already spent the coin.
