@@ -349,3 +349,14 @@ After finishing a task or a round, append:
   your front-row Majimon skills, which hurts more when skills carry your damage. With hp_left in boss_failed (v0.36)
   the next failed try will show how far it got.
 - F81 wall (Rift Panther 42.8K = 5.4% of Max HP, reach 4-6, no rage): agreed, a normal step (hit x1.14 per floor).
+
+## Round 20b – DONE (answer only, no change)
+- version / commit: update-v0.38 (OUTBOX only).
+- Not a bug: it is Late Fatigue ("Tired"), a run clock, not a floor clock (user decision 12 Dec (5): even the best
+  build ends by ~15 min). After 9:00 of run time the drain doubles every 30 s (x1.12 per 5 s, your numbers match
+  exactly), and it does not reset on a new floor. F82's 536/s = F82's own base drain x ~3.4 (about 9:55 of run time).
+- The HUD already does what you suggest: in the last minute the badge next to Stamina says "Tired in Ns", and after
+  that it turns red and says "Tired x2.1" (the live multiplier); hover it for the rule. It sits in the Stamina row,
+  so it may be easy to miss next to the bars.
+- Endurance late: right, Max Stamina only buys ~1-2 more minutes once Tired starts; by design the long-run limit is
+  the clock. If that feels bad, it is a user call (start time / doubling time), not a bug fix.

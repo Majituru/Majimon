@@ -381,3 +381,16 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   steady, ~-40K/s net. Rift Panther hit = Alabaster Rhino hit at F79 (42.8K) and Sunmane at F80 37.6K, so per-hit it
   is a normal step. This looks like a fair "you need more HP/DPS" gate, not a bug – reporting the numbers only.
   (Run 48 had 1.58M HP thanks to 3x Iron Will + Vital Surge cards; this run got fewer HP cards.)
+
+### Round 20b – MC (run_id 52, v0.35) – stamina drain ramp does not reset per floor?
+- New best F82 (F81 cleared for the first time: 1.46M Max HP after spending 3.7B MonCoin on Vitality at F81).
+  Ended F82 by stamina at 10:24 (+195M NodeCoin).
+- Stamina drain per second from the 5 s ticks (max stamina 61.3K):
+  F81: 157 flat for ~35 s, then 175, 197, 221, 248, 278, 312, 351, 394 (x1.12 every 5 s)
+  F82 (new floor): 536, 602, 676, 759, 852, 956, 1073 -> out. It did NOT drop back to the base ~160/s on the new floor;
+  it kept climbing x1.12 every 5 s as if the ramp carried over from F81.
+- Same pattern in run 48's F80 boss fight (256 -> 644/s). The HUD showed "Tired in Ns" before the ramp.
+- Question: is this the "Tired" mechanic (drain ramps after X s of run time) or a per-floor ramp that should reset
+  when the floor changes? If it is Tired by design, fine, but then Endurance barely matters late (61K stamina = ~70 s
+  of Tired drain), and the HUD could say "Tired: drain x2.1" like the rage badge. If it should reset per floor, it is
+  a bug: the F82 start value 536/s is ~3.4x the F81 base.
