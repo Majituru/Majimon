@@ -476,3 +476,8 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
     merchant are still possible.
   * Crowd Density I: floors now 190-225 enemies at F41-49 (was 126-145). Floors took ~25-35 s – still OK, no rage.
   * Merchant at F46: all 3 wares (292K-438K) were not affordable because Auto-Upgrade had already spent the coin.
+- Run 2 with all nodes (v0.45): F41 -> F48, 4:48, +671K, stamina end. Merchant at F46 again: all wares 390K, not
+  affordable – Auto-Upgrade had spent everything. So Merchant becomes useless after Auto-Upgrade.
+- Auto Floor Start node: buying it turned the "Auto Start" toggle ON by itself. I switched it off (user order). A
+  player who doesn't want it would be surprised; consider leaving the toggle off after purchase.
+- Crowd Density I now 3/5: floors 255-293 enemies (F41-48). Still no Floor Rage.

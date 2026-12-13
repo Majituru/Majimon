@@ -8,8 +8,8 @@ const STAT_KEYS := ["play_seconds", "kills", "evolves", "fusions_made", "cards_p
 	"best_boss_kill_seconds", "best_run_blitz_floors",
 	"skills_used", "charges_broken", "chests_opened", "wares_bought"]
 ## Automation choices kept in the profile (GDD 5.4): Realm Auto switches, Auto-Fusion Favorite, Fusion Reserve share,
-## Excluded Classes.
-const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "strike": true, "wave": true, "fusion": true,
+## Excluded Classes. Auto Floor Start ("wave") starts off, the other switches on (MC Round 25).
+const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "strike": true, "wave": false, "fusion": true,
 	"fusion_reserve": 0.0,
 	"exclude": []}
 ## Settings that do not change the game (GDD 12.3); the Settings screen edits them.

@@ -429,3 +429,9 @@ After finishing a task or a round, append:
 - Merchant unaffordable for the same reason (automation spent the coin before the offer); same user answer covers it.
 - Unit price 504K-657K at 14 owned: the k^2 army curve (Round 23 note), also with the user.
 - Crowd Density I: 190-225 enemies, floors 25-35 s, no rage: fine, no change.
+
+## Round 25b – DONE (v0.47)
+- Auto Floor Start: the Start switch now starts OFF when the node is bought (new profiles, and profiles that never
+  saved the switch); the player turns it on in the Auto strip. Your saved switch (off) stays as it is.
+- Merchant useless after Auto-Upgrade (390K wares, coin already spent): same open user question as Round 25.
+- Crowd Density 3/5, 255-293 enemies, no Floor Rage: fine.

@@ -1476,6 +1476,7 @@ func _run_climb() -> void:
 		"climb: Head Start 2 gives two floors of F1 MonCoin (%.1f, want %.1f)" % [RM.run.moncoin, hs_want])
 	RM.retreat()
 	RM.dev_bonus["auto_wave_start"] = 1.0
+	Profile.automation["wave"] = true   # the switch starts off (MC Round 25)
 	RM.start_run(1)
 	RM.combat_step(RM.DT)
 	_check(RM.state == RM.State.FIGHT, "climb: Auto Floor Start leaves the stop by itself")

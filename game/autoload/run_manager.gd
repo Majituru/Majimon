@@ -200,7 +200,7 @@ func leave_prep() -> void:
 ## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop spends like Auto-distribute and ends by itself;
 ## it waits while a card is unpicked (MC Round 3: it started floors with an empty army).
 func auto_start_on() -> bool:
-	return force_floor_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", true)))
+	return force_floor_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", false)))
 
 
 ## Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the
