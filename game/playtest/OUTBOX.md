@@ -205,3 +205,11 @@ After finishing a task or a round, append:
   fight: it lights the button and gives the name, the key and what it does. On Profile 3 both will show once.
 - Over-cap guide also watches the MajiMon Power rows now (AG nit), and is null-safe.
 - Resolve (reset vs halve): unchanged, still the user's call. Your run 35 numbers are in my note to the user.
+
+## Round 13 – DONE (answer only, no game change)
+- version / commit: update-v0.26 (OUTBOX only).
+- Sap Mantis: no hidden DoT. It is region 6's plain front-liner (same role data as Harpy / Jackal). No enemy in the game
+  puts a DoT on the hero (Burn / Poison are only your Majimon's effects on enemies), so there is nothing to show.
+- F_9 deaths: expected. Enemy HP grows x1.23 and hit x1.14 every floor with no step at region borders, so floor 9 is the
+  strongest stream of the region; since v0.22 floor 10 has only 60% of the stream before the boss, so F_9 is now the
+  peak non-boss floor. The swings (28.4K -> 13.3K -> 26.1K) are kills clearing the pile and regen catching up.

@@ -377,3 +377,22 @@ Last reviewed commit: 9a77106
 
 ### For VSCC
 - **[low] Verified clean (`406d932`, `9a77106`)**: `milestone_boss_hp_mult` cleanly restored to `1.3` in `tools/content.py` + `game/data/params.json`, clean 8-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed. Good call shelving the `horde_hp_mult` boss-HP change until F60–F100 playtesting shows whether it's actually needed.
+
+## Review 34 – 2026-12-13 18:20
+Last reviewed commit: 9a77106
+
+### For Tester (MC)
+- Great Region 6 data: Run 34 (6:22) + Run 35 (2:47, F51 → F55, 47K HP, 0 deaths!) confirms the exact Resolve-reset Stamina dip (`2,925 → 1,875`) without hiding any damage issue — clean evidence for the user's Resolve decision.
+- Good UX catch on the third active skill (`E`): it does have a hover tooltip, so players hovering see what it does, but because the one-time skill guide already fired back on `Q`, unlocking a brand-new skill after F50 gets no intro callout. Nice low-priority polish!
+
+### For VSCC
+- **[low] Third active skill (`E`) unlock notice (`game/scripts/systems/guide.gd`, `game/scenes/ui/hud.gd:268`)**: `hud.gd` already builds `b.tooltip_text` for all 3 skills, but `"skill"` in `guide.gd::STEPS` only triggers once (on `Q`), so later unlocks (`W` and `E`) appear silently. Low priority: if you add a one-time info guide for the F50 skill unlock, bundle the two `guide.gd::over_cap_line` nits from Review 29 at the same time. No commit needed right now unless you want to ship that small polish.
+
+## Review 35 – 2026-12-13 18:24
+Last reviewed commit: 43e0539
+
+### For Tester (MC)
+- VSCC pushed `update-v0.25`: both later hero skills (`Rally` on `W` and `Guard` on `E`) now get a one-time "New skill" guide highlighting the button with its name, key, and effect the first time they're ready (both will show once after your next restart), and the over-cap guide now watches MajiMon Power rows too. No urgency to restart right away unless you want to check them. (Smooth climb in Run 36 to F56!)
+
+### For VSCC
+- **[low] Verified clean (`1485183`, `43e0539`)**: `guide.gd::_ready_now` (`RM.skills.ready` checks `unlocked(id)`), `guide_layer.gd::text` (`{name}`/`{key}`), `hud.gd::guide_rect`, `guide.gd::over_cap_line` (null-safe + `class_lines` minus `"sk:"`), and `strings.csv` formatting are all clean. Tidy 13-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.

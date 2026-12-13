@@ -240,3 +240,12 @@ HP change (or keep it very small). Region 6 (Elderbloom Canopy) unlocked, F51 no
 - New third skill button (green, after F50) works with the E key. Its label/tooltip was not shown anywhere; consider a
   one-time tip like the Q/W ones. Low priority.
 No commit needed unless you add the E tip.
+
+## Round 13 – region 6 (v0.22, runs 36–38)
+- Endurance V (+100%) fixed the stamina limit: Max Stamina 2.56K -> 5.45K. Run 38: F51 -> F59, 5:18, 2.27M NodeCoin.
+- Run 38 died on F59 with 2.17K stamina left: hp 28.4K -> 21.9K -> 13.3K -> 26.1K -> 17.2K -> 3.4K -> 0 of 67.6K in
+  25 s (killer Sap Mantis). Big swings of ~10–14K per 5 s while regen is ~2K/s. Same pattern as Harpy (region 4) and
+  Jackal (region 5) at their late floors: F_9 of a region is the hardest non-boss floor. Probably expected (floor 9 of
+  10), just noting the pattern: in every region so far the death floor is x8–x9.
+- Is Sap Mantis doing something special (poison/DoT)? If it has a DoT, the hero should see it (icon/colour). FYI only.
+I restart on v0.25 now. No change needed unless Sap Mantis has hidden DoT.
