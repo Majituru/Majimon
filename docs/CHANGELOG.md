@@ -5,6 +5,10 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-13 (42) — update-v0.07: Git akışı doğrudan `main` üzerinde
+
+**Ne / neden:** kullanıcı isteği. Artık feature branch açılmıyor. Her biten değişiklik `main`'e "update-vX.YY – <kısa başlık>" mesajıyla commit edilip `git push origin main` yapılıyor. Kural, her oturumda geçerli olsun diye `CLAUDE.md`'ye "Git" başlığıyla yazıldı. Dış oyun testçisinin not dosyaları `game/playtest/INBOX.md` ve `OUTBOX.md` de depoya alındı. **Dosyalar:** `CLAUDE.md`, `docs/CHANGELOG.md`, `game/playtest/`. **Doğrulama:** `build_map.py --check` çalıştırıldı; oyun kodunda ve dengede değişiklik yok.
+
 ## 2026-12-13 (41) — Kat başına düzgün zorluk, %25 Boss iyileşmesi, kendini ayarlayan kese, Auto-distribute
 
 **Neden:** kullanıcı kararı 13 Aralık 2026 (4): oyun testindeki "stuck, jump, drop back" deseni (bölge sınırında takılma, sonraki bölgeye atlama, geri düşme). Zorluk bölge basamağıyla değil kat başına artsın; Boss kesimi canı tam doldurmasın (ör. %25); sınırdan başlayan run'ın kesesi önceki run'ın o katlarda kazandığının ~%70'i olsun (kendini ayarlasın) + 2–3 katlık rampa; Revive durağında Auto-distribute düğmesi; Max keseyi tek satıra boşaltmasın; kat iadesi katta harcananın %40–60'ı. Node fiyatları bu turda değişmez. Karar GDD §18 "13 Aralık 2026 (4)".

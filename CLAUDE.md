@@ -112,6 +112,11 @@ Godot testleri (eklentisiz; tüm formül vektörleri + NumberFormat; çıkış k
 - **Görseller:** konsept PNG'ler oyuna doğrudan girmez; `game/art/` ÜRETİLİR (`tools/art_import.py`), elle düzenlenmez. PixelLab anahtarı depoya yazılmaz. **9 Aralık 2026 (5):** dış çizgi düzeltmesi her karakter görseline uygulanır; yeni karakter referans değiştirilmeden, v3 + 8 yön + low top-down ile üretilir; PixelLab'in görsel araçları (reduce_colors, image_to_pixelart vb.) kullanılmaz, görsel işlemleri yerelde yapılır; hiçbir karakter sorulmadan silinmez. Yeni kullanıcı kararları (9 Aralık 2026): PixelLab ile üretim, üretim sırası, tek yön ve animasyonsuz, "Detaylı" sprite, üç katmanlı harita, yazısız kart, PixelLab kütüphanesi, bakış yönü; **9 Aralık 2026 (4):** Act 2'de kat sınırı yok, biriken Rebirth hakları, F999 finali kalır; **9 Aralık 2026 (3):** ana karakter animasyonları (yalnızca bakış yönü), run bitişinde kısa es + yazı + bitişe özel animasyon, Revive esi; **9 Aralık 2026 (2):** Mouse önce tek hedef sonra alan, ana karakterden kavisli büyü, geç vuruşsuz tıklama, Sürü ayrı noktalardan, uzaklaşan kamera, Node'da çift tıklama, oyuna özel imleç (GDD §18.1).
 - **Godot:** `Formulas` ve `NumberFormat` statik `class_name`'dir, autoload değildir. Dosya adları `snake_case.gd`. Her üst seviye tanımın üstünde `##` İngilizce tek satır özet bulunur (CODE_MAP bunu okur). Ayrıntılar TECHNICAL §4 ve §8'de.
 
+## Git
+
+- Feature branch açılmaz; her iş doğrudan `main` üzerinde yapılır.
+- Her biten değişiklikten sonra `main`'e "update-vX.YY – <kısa başlık>" mesajıyla commit edilir (sürüm her seferinde bir artar) ve hemen `git push origin main` yapılır.
+
 ## Ortam
 
 - Python araçları: `openpyxl`, `python-docx`, `formulas` (`tools/requirements.txt`). Node: npm `docx`. `build_map.py` yalnızca standart kütüphaneyle çalışır.

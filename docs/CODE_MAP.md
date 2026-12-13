@@ -2656,7 +2656,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 
 ## 5. Belge bölümleri
 
-### CLAUDE.md (119 satır)
+### CLAUDE.md (124 satır)
 
 | Satır | Başlık |
 |---|---|
@@ -2666,7 +2666,8 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | 63–70 | Bir şey yaptıktan SONRA |
 | 71–104 | Komutlar (ayrıntı: TECHNICAL §2.2, §9) |
 | 105–114 | Kesin kurallar |
-| 115–119 | Ortam |
+| 115–119 | Git |
+| 120–124 | Ortam |
 
 ### docs/TECHNICAL.md (1057 satır)
 
