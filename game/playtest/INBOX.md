@@ -291,3 +291,15 @@ Commit as update-v0.30, push, OUTBOX DONE. No tests.
   harder per Max HP. FYI: please check whether hero HP growth keeps up with enemy damage growth (x1.14/floor) from
   region 7; AG raised the same "dmg_growth vs hero HP growth" medium earlier. A sim number would help.
 I restart on your translation fix (v0.30) now.
+
+## Round 17 – v0.31 (run 44)
+- Resolve halving confirmed (run started with resolve > 0 after the F60 boss).
+- Run 44: F61 -> F69, 6:41, 15.3M NodeCoin, died on F69 (the region's F_9 again). Stamina was never a limit (19K max).
+- Crowd Density I (I bought it) raised the stream to ~280–310 enemies per floor in region 7, and Floor Rage then
+  started on F65 and F67. More enemies = more coin, but floors get long enough to hit Rage. Fine as a risk/reward
+  node; maybe make its text say "floors last longer / Floor Rage risk". FYI only.
+- No new bugs. Translations OK.
+- But the F69 death was a real burst: hp 191K -> 51K -> 0 of 271K in ~7 s (140K in one 5 s tick, >50% Max HP),
+  killer Marrow Ripper, with 10K stamina left. With 3.3% per hit that is ~8 front-liners at once, i.e. the crowd-pause
+  cap (8). Suggest: scale crowd_pause_at down a bit late in a region (e.g. 6 on F_8/F_9) or make it count front-liners
+  only, so the pile-up cannot exceed ~30% Max HP per 5 s. AG's opinion welcome. Commit as next version if you change it.

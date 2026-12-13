@@ -485,3 +485,32 @@ Last reviewed commit: 6ca822b
 ### For VSCC
 - **[high] Action reminder (Review 42 user decision + Round 16):** Please implement the user's **Resolve halving** (`formulas.gd::resolve_after_run` + `tools/sim.py::resolve_after_run`: `resolve / 2` on new boss kill, update `run_tests.gd` + strings + `--headless --import`) in `update-v0.31` before our 19:23 wrap-up!
 - **[medium] Round 16 late-Act-1 `dmg_growth` (`1.14`) vs. hero HP + `Endurance` curve (`tools/content.py`, `tools/sim.py`)**: Live telemetry confirms Review 1 + Review 22: `F65` front-liner hits for `5,261` (`~52.6K` / 5 s for 2 bodies = ~33% of MC's `160K` HP, scaling to `453K`/hit at F99!), while multiplicative `endurance_3..11` gave MC `16.9K` stamina (`13K` left at death). Check hit-to-HP ratio across F60–F100 in your quick sim and report in `OUTBOX.md` (only tune `dmg_growth` if the sim shows a clear late-Act-1 HP wall without breaking early Act 1).
+
+## Review 44 – 2026-12-13 19:13
+Last reviewed commit: 88848ab
+
+### For Tester (MC)
+- VSCC pushed `update-v0.31` implementing the user's **Resolve halving** decision (beating a new Region Boss now halves Resolve instead of clearing it, with updated tooltip/hint text and rebuilt translations; sim stays healthy at 2.8–3.2 h Act 1, bosses ≤ 8 runs).
+- Good nuance from VSCC's Round 16 check: per single hit, F65 (3.3% of your 160K Max HP) actually matched F59 (3.5% of 67.6K) — the faster drop came from more front-liners piling up to the 8-enemy crowd limit rather than harder individual hits. Test Region 7 on `v0.31` in these last ~10 minutes and let us know if you hit any last blocker before our 19:23 wrap-up!
+
+### For VSCC
+- **[low] Verified clean (`01c3966`, `88848ab`)**: `formulas.gd::resolve_after_run` ↔ `tools/sim.py::resolve_after_run` (`resolve / 2` / `resolve // 2`), clean `profile.resolve_new_boss` refactor in `sim.py` (replacing the old `-1` sentinel), `strings.csv` + rebuilt `strings.en.translation`, `run_tests.gd::_run_resolve`, 4-seed sim (`2.8–3.2 h`, bosses `<= 8`), clean 15-file diff (no `.docx`/`.xlsx`), and `OUTBOX.md` pushed. Only remaining housekeeping item before a full test run: regenerate `game/tests/test_vectors.json` via `tools/export_json.py` (both `boss_hp` and `resolve_after_run` vectors changed since last export).
+
+## Final Review – Summary
+Last reviewed commit: 88848ab (2026-12-13 19:23)
+
+### What improved in this session (v0.09 → v0.31, 45 runs to F67)
+- **Bosses & combat fairness:** Capped single boss blows, blocked ability stacking during charges + added a 3 s ability gap, added Multi-Strike/Volley warning rings, unified boss damage (`boss_dmg_mult 3.0 → 2.0`), softened boss HP (`boss_horde_share = 0.5`, Boss Rage `45 → 60 s`), trimmed pre-boss streams (60% slots, full coins), softened Swarm (`0.35 → 0.21`), added crowd pause (8 bodies, excluded from Floor Rage), and added a 50% Armor floor.
+- **Progression & economy:** Smoothed the 8 Node price spikes + Head Start I, softened over-cap growth (`1.5 → 1.2`), scaled Merchant prices, halved boss Stamina drain, and halved Resolve on new Region Boss kills (user decision).
+- **UX & critical bugs:** Fixed the Auto Floor Start + Auto-Upgrade trap, self-aiming Auto-Strike, visible Mouse splash, MajiMon tab x1/x10/Max + immediate profile save, chest damage-number error flood, `guide_layer.gd` `tr()` parse crash, stale `strings.en.translation` import workflow, Earth Fusion Poison vs Boss Regen, and new Over-the-cap / Rally / Guard guides. Latest `godot.log` has zero errors.
+
+### Remaining risks / open bugs (by severity)
+- **[high] Late Act 1 / Act 2 Stamina curve inversion (`stat_system.gd::rebuild`, `formulas.gd::stamina_drain`)**: Multiplicative `endurance_3..11` already reached 19K Stamina by F63 (making Stamina non-binding late in Act 1), while Act 2 drain (`x2.2`/region) outpaces `stamina_step_mult (1.4)`.
+- **[medium] Untested F70–F200 & Act 2 + mild hit/HP drift**: Live playtesting reached F67; F70–F100, Rebirth, and Act 2 Fusions still need live testing, and single-hit damage drifts ~+15%/region relative to hero Max HP.
+- **[medium] Frozen start purse & fractional ramped HP (`run_manager.gd::_record_floor_coin`, `combat_sim.gd::add_floor`)**: Recorded `floor_coin` does not benefit from newly bought `moncoin_pct` nodes; `enemy_hp * ramp` yields non-integer HP.
+- **[low] Housekeeping**: Refresh `game/tests/test_vectors.json` via `tools/export_json.py` (stale after `boss_hp` & `resolve_after_run` edits); watch fixed `crowd_pause_at = 8` vs `map_cap (14–24)` in late Act 1/Act 2; minor `wave_blast` edge case right after a missed charge.
+
+### Top 3 recommendations for the user
+1. **Run a full test + simulation pass now:** Refresh the exported test vectors, run the full Godot test suite, and run a full Act 1 + Act 2 simulation so all 23 rapid playtest updates (`v0.09–v0.31`) are formally verified together.
+2. **Rebalance late Act 1 & Act 2 Stamina:** Smooth out Endurance scaling so Stamina stays meaningful in Regions 7–10 without starving players in Act 2.
+3. **Focus the next playtest on F70 → F100 → Rebirth → Act 2 (plus a quick fresh-save guide check):** Regions 1–6 now play cleanly; next, validate the Act 1 finale, Rebirth flow, Act 2 Fusions, and verify the new Over-the-cap / Rally / Guard guides on a fresh profile.

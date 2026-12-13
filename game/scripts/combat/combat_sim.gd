@@ -110,7 +110,7 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		var h := Formulas.horde_size(F, i)   # pack size of this slot (grows a little every floor)
 		for k in cnt:
-			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F)) * ramp
+			var hp := Formulas.round_stat(Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F)) * ramp)   # integer rule (AG)
 			var e := {
 				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult * ramp,
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * vm,
