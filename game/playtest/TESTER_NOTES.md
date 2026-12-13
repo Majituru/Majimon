@@ -38,3 +38,7 @@ Sent to VSCC as INBOX Round 3. Please review, especially the price-curve target 
 Round 3 fixes verified in game (see INBOX Round 4 top line). New: F30 Kraken is a ~4x spike over F20
 (1.4K HP gone in 16.7 s); Head Start lv4 still x24; over-cap doubling leaves coins unspent at F30.
 Sent as INBOX Round 4. Please check whether the Kraken numbers back this up.
+
+## Note 5 – v0.13
+Kraken fix confirmed (F30 first try). Next wall: F35–36 in region 4. Two deaths on F36 with stamina left, after a
+~550 HP hit in one 5 s window on reaching F35. Armor shows only 4–6% there. Sent as INBOX Round 5.

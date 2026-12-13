@@ -159,7 +159,8 @@ def armor_reduction(pts, max_hp, hit, cap):
         return 0.0
     if hit <= 0.0:
         return cap
-    return min(cap, pts / (pts + P["armor_k"] * hit / max(1.0, max_hp)))
+    # MC Round 5: en az puanin armor_floor_share kati (gec katlarda Armor etkisiz kalmasin)
+    return min(cap, max(P["armor_floor_share"] * pts, pts / (pts + P["armor_k"] * hit / max(1.0, max_hp))))
 
 
 def floor_hit(F, rebirths):

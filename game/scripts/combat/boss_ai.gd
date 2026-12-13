@@ -114,6 +114,7 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 	var a := ab(id)
 	if _damaging(id):
 		boss["atk"] = float(boss["atk"]) - budget(id) * float(boss["interval"])
+		gap_left = float(GameData.P["boss_ability_gap_s"])   # instant ones (Wave Blast) arm the gap too (AG Review 17)
 	match id:
 		"heavy_strike":
 			warn_total = float(a["warn_s"])

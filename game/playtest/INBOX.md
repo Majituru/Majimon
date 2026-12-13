@@ -117,3 +117,18 @@ Blast Radius text clear ("Mouse Attack strikes an area instead of one target").
    fine; if not, soften the over-cap curve to about x1.5 per level.
 4. The buy mode (Max) resets to x1 after restarting the game. Keep it in the save.
 Commit as update-v0.13, push, OUTBOX DONE with old -> new numbers. No tests. I keep playing Profile 3 meanwhile.
+
+## Round 5 – v0.13 check (Profile 3, runs 13–16, telemetry balance_log_20261213_162642.csv)
+Good: Kraken fixed. F30 beaten on the first try on v0.13 (entered at 1.85K HP), and the Multi-Strike ring is readable.
+Over-cap prices feel OK now. Merchant at F36 costs 22.7K with a 20–30K purse: affordable. Buy mode Max is kept.
+New wall: region 4 (Windspire Ridge) F35–F36. Runs 15 and 16 both died on F36 with 150–200 stamina left.
+1. F35 HP spike: F34 is stable (hp ~1.45–1.6K of 1.7K with regen ~8/s). On reaching F35, a 5 s window takes ~550 HP
+   (run 15: 1522 -> 990; run 16: 1617 -> 1039), then the drain continues to death on F36 (killers: Talon Harpy,
+   Cumulus Ram). Please check what changes at F35 (elite/champion, enemy damage step, Harpy dive?) and smooth it, so
+   F31 -> F40 ramps evenly instead of a cliff at F35.
+2. Armor feels useless late: Armor I 3/3 + Stone Skin card shows only 4–6% on F33–F36 (was 13–19% on F21–F23).
+   The "cut shrinks vs floor damage" rule eats it. Suggest a minimum (e.g. never below half the listed armor %),
+   or show the effective % next to the node so players know.
+3. Small price spikes still left: Skill Mastery lv2 32K -> lv3 128K (x4), 12th -> 13th MajiMon 17K -> 48K+.
+   OK if intended; mention in OUTBOX if you keep them.
+Commit as update-v0.14, push, OUTBOX DONE with old -> new numbers. No tests. I keep playing meanwhile.

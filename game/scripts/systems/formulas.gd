@@ -121,7 +121,8 @@ static func armor_reduction(pts: float, max_hp: float, hit: float, cap: float) -
 		return 0.0
 	if hit <= 0.0:
 		return cap
-	return minf(cap, pts / (pts + float(_p()["armor_k"]) * hit / maxf(1.0, max_hp)))
+	return minf(cap, maxf(float(_p()["armor_floor_share"]) * pts,   # floor: MC Round 5
+		pts / (pts + float(_p()["armor_k"]) * hit / maxf(1.0, max_hp))))
 
 
 ## Stamina drain multiplier from Nodes, never below stamina_drain_min_mult.
