@@ -291,6 +291,7 @@
    "Skill Clean": "special attack: it rears its head high, then lunges its head forward with its jaws wide open, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "sap_mantis": {
+    "scrub_attack": [5, 7],
    "body": "bug",
    "subject": "a giant emerald green praying mantis with leaf-shaped wings and two sharp scythe arms, on thin legs",
    "Attack": "attacking: it raises both scythe arms and slashes them forward one after the other in a quick double cut, then folds them back, then returns to its ready stance",
@@ -302,6 +303,7 @@
    "Attack": "attacking: it lowers its horns, charges a short step and tosses its head upward in a goring strike, then returns to its ready stance"
   },
   "nectar_moth": {
+    "scrub_attack": [3, 6],
    "body": "float",
    "subject": "a giant fluffy cream moth with dark pink wings patterned with glowing flowers, hovering",
    "Attack": "attacking: it flutters its wings hard and fires a beam of glowing golden pollen forward from its body, then returns to its ready stance",
@@ -324,6 +326,7 @@
    "Skill Clean": "special attack: it rears up on its hind legs, then stamps its front hooves down hard, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "marrow_ripper": {
+    "scrub_attack": [4, 6],
    "body": "biped",
    "subject": "a hunched pale grave ghoul with bony ribs and very long bone claws, crouching on two legs with its claws near the ground",
    "Attack": "attacking: it raises one long clawed arm and swings it down forward in a heavy raking slash, then returns to its ready stance",
@@ -332,6 +335,7 @@
    "Attack Clean": "attacking with its body only: it slashes forward with one long bony claw, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ossuary_hulk": {
+    "scrub_attack": [4, 6],
    "body": "biped",
    "subject": "a hulking dark golem covered in plates of broken white bone armour, with big fists, standing upright",
    "Attack": "attacking: it lifts one huge bone-plated fist and hammers it down forward, then returns to its ready stance",
@@ -353,6 +357,7 @@
    "Attack": "attacking: it folds its wings and dives forward in a quick swooping bite, then flaps back up, then returns to its ready stance"
   },
   "dread_revenant": {
+    "scrub_attack": [6, 7],
    "body": "float",
    "subject": "a giant floating wraith lord in dark robes with a broken crown and a skull face, wrapped in purple spirit flames, with clawed hands",
    "Attack": "attacking: it raises one clawed hand wreathed in dark purple fire and swings it down forward in a heavy slash, then returns to its ready stance",
@@ -389,6 +394,7 @@
    "Attack Clean": "attacking with its body only: it darts forward and jabs with its tail, then darts back, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "solar_griffin": {
+    "scrub_attack": [3, 5],
    "body": "quad",
    "subject": "a giant griffin with a white eagle head, a golden sun halo, golden wings and a white lion body with gold markings, standing on four legs",
    "Attack": "attacking: it rears up and slashes forward with its two front talons one after the other, then returns to its ready stance",
@@ -404,12 +410,14 @@
    "Attack Clean": "attacking with its body only: it crouches, then pounces a short way forward and swipes with one paw, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "nebula_crab": {
+    "scrub_attack": [4, 6],
    "body": "bug",
    "subject": "a huge crab with a shell of jagged purple crystals with glowing cracks, two heavy claws and thick legs",
    "Attack": "attacking: it raises one heavy crystal claw glowing with purple energy and smashes it down forward, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
    "Attack Clean": "attacking with its body only: it raises one heavy crystal claw and smashes it down forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "star_beholder": {
+    "scrub_attack": [2, 6],
    "body": "float",
    "subject": "a floating dark purple orb covered in many pink eyes with one giant central eye, surrounded by orbiting crystal shards",
    "Attack": "attacking: its big central eye glows bright, then three thin straight purple laser beams shoot out of the eye horizontally to the left edge of the image, then the glow fades and it returns to its ready pose; nothing is drawn on the right side of the orb",
@@ -447,6 +455,7 @@
    "walk_reverse": true
   },
   "hex_crow": {
+    "scrub_attack": [3, 6],
    "body": "float",
    "subject": "a giant raven with black feathers edged in dark magenta flames and red eyes, its wings spread, in flight",
    "Attack": "attacking: it beats its wings forward and flings several small bolts of black and magenta fire forward one after another, then returns to its ready stance",
@@ -459,6 +468,7 @@
    "Attack Clean": "attacking with its body only: it crouches, then lunges forward and snaps its jaws in a fast bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ruinbringer_beast": {
+    "scrub_attack": [4, 6], "scrub_skill": [3, 7],
    "body": "quad",
    "subject": "a giant horned beast with a dark stone-like hide, glowing crimson cracks and a mane of black and crimson flames, on four clawed legs",
    "Attack": "attacking: it rears up on its hind legs and smashes both clawed front paws down in front of it, cracks of crimson fire burst from the ground, then returns to its ready stance",

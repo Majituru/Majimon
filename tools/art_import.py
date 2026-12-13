@@ -27,6 +27,7 @@ Ham ciktilar saklanir: son islem (kesme, ayna) uretim hakki harcamadan yeniden y
 """
 import glob
 import json
+import math
 import os
 import re
 import subprocess
@@ -996,14 +997,13 @@ def unit_anims(keys=None):
         clips = sorted(os.listdir(src))
         for clip in clips:
             out_clip = clip
-            if slug(CLEAN_CLIPS.get(clip, "-")) in clips:
-                continue   # the clean remake of this clip (no baked-in effect, MC Round 27) replaces it
-            for game_clip, clean in CLEAN_CLIPS.items():
-                if clip == slug(clean):
-                    out_clip = game_clip
+            if clip in [slug(c) for c in CLEAN_CLIPS.values()]:
+                continue   # PixelLab's "clean" remakes still drew effects (MC Round 27); scrub_effects cleans the original
             frames = [Image.open(f).convert("RGBA") for f in sorted(glob.glob(os.path.join(src, clip, "*.png")))]
             if len(frames) < 4:
                 continue
+            if needs_scrub(k, clip):
+                frames = scrub_effects(frames, scrub_span(k, clip))
             if any(im.size != (CHAR_CANVAS, CHAR_CANVAS) for im in frames):
                 print("UYARI: beklenmeyen kare boyu", k, clip)
             step = sum(_frame_diff(frames[i], frames[i + 1]) for i in range(len(frames) - 1)) / (len(frames) - 1)
@@ -1025,6 +1025,78 @@ def unit_anims(keys=None):
             sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, out_clip)))
             n += 1
     print("birim animasyon sayfalari:", n)
+
+
+def needs_scrub(key, clip):
+    """art_anims.json'da "Attack Clean" / "Skill Clean" tarifi olan canavarin saldiri / yetenek klibinde gomulu efekt
+    (ates, su, isin, kesik izi) vardir: scrub_effects temizler (MC Round 27)."""
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    return clip in CLEAN_CLIPS and CLEAN_CLIPS[clip] in spec
+
+
+SCRUB_REACH = 25       # MaxFilter boyu: govdenin ilk / son karedeki siluetinden bu kadar (yaricap ~12 px) disari tasan
+SCRUB_SHARE = 0.025    # piksel govdenin bu payini asarsa kare efektlidir
+SCRUB_NOVEL = 0.02     # ya da govdenin bu payi duran pozda hic olmayan renkteyse (govdenin ustune boyanmis efekt)
+SCRUB_LUNGE = 12       # efektli karelerin yerine giren pozun sola (kahramana) en cok atilma miktari (ham px)
+
+
+def _q(c):
+    """Renk kovasi (kanal basina 32'lik adim): scrub_effects'in "duran pozda bu renk var mi" sorusu icin."""
+    return (c[0] >> 5, c[1] >> 5, c[2] >> 5)
+
+
+def scrub_span(key, clip):
+    """art_anims.json "scrub_<klip>": [ilk, son] ham kare: efekti govdenin kendi renginde olan (scrub_effects'in
+    goremedigi) karelerin elle verilen araligi; yoksa None."""
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    return spec.get("scrub_" + clip)
+
+
+def scrub_effects(frames, span=None):
+    """Saldiri / yetenek klibindeki gomulu efekti yerelde temizler (MC Round 27; PixelLab'in yeniden urettigi klipler de
+    efekt cizdi): govdenin ilk ve son karedeki siluetinin disina SCRUB_SHARE'den cok tasan kare efektli sayilir ve
+    yerine ondan onceki son temiz kare gecer, kahramana dogru SCRUB_LUNGE px'e kadar atilarak (yumusak bir hamle;
+    vurusun efektini Godot cizer). Ilk ve son kare (duran poz) degismez."""
+    from PIL import ImageChops, ImageFilter
+    def mask(im):
+        return im.getchannel("A").point(lambda a: 255 if a > 40 else 0)
+    ref = ImageChops.lighter(mask(frames[0]), mask(frames[-1])).filter(ImageFilter.MaxFilter(SCRUB_REACH))
+    body = max(1, sum(1 for v in mask(frames[0]).getdata() if v))
+    def spill(im):
+        out = ImageChops.subtract(mask(im), ref)
+        return sum(1 for v in out.getdata() if v) / body
+    pal = set()
+    for im in (frames[0], frames[-1]):
+        pal.update(_q(c) for c, a in zip(im.convert("RGB").getdata(), im.getchannel("A").getdata()) if a > 40)
+    def novel(im):   # share of the body in colours the standing pose never shows (an effect painted over the body)
+        return sum(1 for c, a in zip(im.convert("RGB").getdata(), im.getchannel("A").getdata())
+                   if a > 40 and _q(c) not in pal) / body
+    dirty = [0 < i < len(frames) - 1 and (spill(im) > SCRUB_SHARE or novel(im) > SCRUB_NOVEL)
+             for i, im in enumerate(frames)]
+    if span:
+        dirty = [d or span[0] <= i <= span[1] for i, d in enumerate(dirty)]
+    if any(dirty):   # one held lunge from the first effect frame to the last (no flicker back to a dirty pose)
+        lo = dirty.index(True)
+        hi = len(dirty) - 1 - dirty[::-1].index(True)
+        dirty = [lo <= i <= hi for i in range(len(frames))]
+    out = list(frames)
+    i = 0
+    while i < len(frames):
+        if not dirty[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(frames) and dirty[j]:
+            j += 1
+        pose = out[i - 1]
+        m = j - i
+        for t in range(m):
+            dx = int(round(SCRUB_LUNGE * math.sin(math.pi * (t + 1) / (m + 1))))
+            im = Image.new("RGBA", pose.size, (0, 0, 0, 0))
+            im.paste(pose, (-dx, 0))
+            out[i + t] = im
+        i = j
+    return out
 
 
 def walk_reverse(key):

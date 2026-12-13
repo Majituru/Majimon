@@ -471,7 +471,7 @@ After finishing a task or a round, append:
 - WajiMon panel icon: the panel draws the same still sprite as the field (game/art/majimon/water.png) and in the file
   the face is on the RIGHT; the big wave-shaped tail curls up on the LEFT and at icon size it reads like a head.
   Mirroring it would make it really face left, so I left it as is and will ask the user in the morning summary
-  whether he wants a new icon pose. TsujiMon (evolved) is the same shape and also faces right.
+  whether they want a new icon pose. TsujiMon (evolved) is the same shape and also faces right.
 
 ## Round 27 items 2+3 – part 1 (v0.51)
 - MajiMon skills are now CAST: a glowing spell in the class colour flies from the MajiMon to its target on a bent path
@@ -481,3 +481,9 @@ After finishing a task or a round, append:
 - The sprite part (no fire / water / beams baked into monster attack clips): 31 attack + 10 boss skill clips are being
   remade on PixelLab without effects (old clips are kept). They land in the next build (v0.52).
 - Please check: skills visibly fly from each MajiMon, damage numbers appear on arrival, nothing looks doubled.
+
+## Round 27 item 2 – no baked-in effects in monster sprites – DONE (v0.52)
+- PixelLab's remade "clean" clips still drew fire / slashes, so they are not used. Instead the effect frames of
+  31 monster attack clips and 10 boss skill clips are cleaned locally: the creature now holds its wind-up pose and
+  lunges toward the hero, and Godot draws the hit (shot or burst in the region colour, v0.51).
+- Please check in play: no fire / water / beams / slash arcs coming out of monsters; attacks still read as attacks.

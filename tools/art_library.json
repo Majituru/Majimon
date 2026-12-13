@@ -2969,6 +2969,11 @@
      "group": "56937240-6b34-4322-bfe7-cd3c61b7609f",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "2fc364d5-43f0-4a05-bfac-193006275cec",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "7fbd3bbd-152f-4448-8ea9-d8112a71141b",
@@ -2982,6 +2987,11 @@
     "Skill": {
      "frames": 9,
      "group": "4cfec534-2e7d-439c-8b99-a29e19509aa1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "0c0c42e3-1714-42e3-bda2-0c1effde7599",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -3009,6 +3019,11 @@
     "Attack": {
      "frames": 9,
      "group": "20341101-edf1-4274-947d-805804e10551",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "89ad1a32-7a36-4ec2-994a-b1ed73df0ca3",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3090,6 +3105,11 @@
      "group": "9548cb8b-50f4-42ca-a069-dec0d1c7b67d",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "b6ba5098-895f-4c1a-81f0-1a9b3c271e2b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Walk": {
      "frames": 9,
      "group": "a414ca27-9a07-4560-bdac-80bb4ebca541",
@@ -3115,6 +3135,11 @@
     "Attack": {
      "frames": 9,
      "group": "aecb8077-6a02-4e72-9be5-32ac1cb36fff",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "10010b7e-d238-43b7-ab8a-89d1b1a98ae1",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3147,6 +3172,11 @@
     "Attack": {
      "frames": 9,
      "group": "1bb05e21-8b9c-4b97-90e0-29953c94ea20",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "9a2d46bd-0f9c-4cf7-b055-4bc4a92a1864",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3213,6 +3243,11 @@
      "group": "e5f2fa61-8c65-4f72-b6b3-20429cd32e4b",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "739add6f-534a-41da-9b61-96ba85172eac",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "97dc0c19-3ba0-4b7f-b30c-e9e93315f7c8",
@@ -3243,6 +3278,11 @@
     "Attack": {
      "frames": 9,
      "group": "88436e03-0dee-42a6-8258-f7c5d7d54a97",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "131e6244-fb4c-494c-ac52-7673ca46ab6a",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3277,6 +3317,11 @@
      "group": "24e021d9-fe2b-4ec8-a9a0-112b9f7bfaeb",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "5e631d65-2e03-4282-8c2a-52b492bdfc76",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "2cab1169-4427-455f-a29b-b1bbf00e01a1",
@@ -3307,6 +3352,11 @@
     "Attack": {
      "frames": 9,
      "group": "8e22e355-0679-42a9-ad09-3f88233958b5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "345fe5f2-eeab-491c-8105-be8b72a80cdc",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3341,6 +3391,11 @@
      "group": "9939cc06-605b-47d7-8d4d-d3075891358e",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "80749373-5a75-408f-8f23-d693c77bc8ba",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "5d0b1c5c-8e8d-4c35-accf-1fb87b1ce642",
@@ -3354,6 +3409,11 @@
     "Skill": {
      "frames": 9,
      "group": "7cb34612-5dc0-4943-9e97-35eab71097bd",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "5a8b6a2a-3a67-4f49-b618-92f76db511c2",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -3415,6 +3475,11 @@
      "group": "855fb04d-9b8b-48ef-9632-70f1a6d7068a",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "b9e68b96-4670-444e-8444-d3cc081a2339",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 6,
      "group": "bff821c0-c692-47f8-bd1e-dc83df9fa502",
@@ -3445,6 +3510,11 @@
     "Attack": {
      "frames": 9,
      "group": "0cc14e20-fba7-47b7-aed4-c692069f4c1b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "caf4b3c4-0e30-46c2-93ae-b1771019a27d",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3511,6 +3581,11 @@
      "group": "179d4383-2f63-4128-a51b-b45edfe1e5ab",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "3a4d7f1b-7c10-4864-a041-f456814340ec",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "8d3a293f-50f0-41ff-90ea-65389e83892d",
@@ -3575,6 +3650,11 @@
      "group": "245089e3-1bc6-44e8-af41-e7ad1e73ddc0",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "8453da9a-a6da-4734-944c-c03576c42788",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "1302f102-f6f6-47dc-8384-adec7bfa557c",
@@ -3622,6 +3702,11 @@
      "group": "17c34586-ebe3-40b6-88aa-3dc4dfc6c285",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "c96aed86-a719-49d5-b8ae-e883c188a3d3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Walk": {
      "frames": 9,
      "group": "a2a458ee-7050-408e-bc3d-2c404e34abc5",
@@ -3647,6 +3732,11 @@
     "Attack": {
      "frames": 9,
      "group": "d0cce24f-4695-421c-883a-54bfd02b65a4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "d5aa1c5f-3172-4eb6-93da-aa5f5da07f45",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3679,6 +3769,11 @@
     "Attack": {
      "frames": 9,
      "group": "537496a4-1962-4198-af1c-b8c91a82a4e4",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "c27da58a-ae29-447d-9972-91d5b76f8e87",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3745,6 +3840,11 @@
      "group": "7d6aba1c-6cf4-4a93-92a1-8c23f594997e",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "6521b656-ee72-4cf7-b1a4-9b812f128c3b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "ba634fca-5b4a-416e-bee1-33092e11536a",
@@ -3777,6 +3877,11 @@
      "group": "b6515335-9e20-4068-b9cc-ce008679db4d",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "83b1db49-0587-4da4-92b7-2c27239062a3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "487a7abb-2aa8-4595-b873-a6c865b74d2b",
@@ -3807,6 +3912,11 @@
     "Attack": {
      "frames": 9,
      "group": "d93d3c62-b5c8-4faf-b89c-6b89752746c1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "a751bc30-b0d0-4c14-ab88-1796371ddcbb",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -3873,6 +3983,11 @@
      "group": "95d56abe-0f10-40e0-8c2a-9f34bbc49b1a",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "16e5c47f-840d-4c30-b1e8-96f741cf2e92",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 6,
      "group": "403c0629-10b4-4eff-a1c4-605b95b3a308",
@@ -3937,6 +4052,11 @@
      "group": "c074d173-f150-4778-a1d3-70c56298b462",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "b58b92dc-dc24-4eca-bbbc-66fd00006424",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 6,
      "group": "450183b2-bd60-4eab-85af-71b4c6dfeecb",
@@ -3969,6 +4089,11 @@
      "group": "ff6a119f-1a93-42a4-8ac7-02ca5419020a",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "788aac83-c2da-4915-a376-0e600a655e56",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "7aa78473-3e5a-4471-bfdb-6d35d460268a",
@@ -3982,6 +4107,11 @@
     "Skill": {
      "frames": 9,
      "group": "f7b64211-7ca5-48a5-8256-60b5d989306f",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "fa123efd-ed96-446e-ad96-87bcce14e5d7",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4009,6 +4139,11 @@
     "Attack": {
      "frames": 9,
      "group": "bf30b298-a68a-4a68-8272-6a2a096b04c0",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "d7bb31e2-cf34-4b3c-975c-c26c7549c9c7",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -4075,6 +4210,11 @@
      "group": "013a351c-8e26-40dc-b660-731e9f771d68",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "d810eff6-423a-40d0-a798-e8d51d65bfde",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "337f880b-851c-441b-9863-a5a325daf473",
@@ -4088,6 +4228,11 @@
     "Skill": {
      "frames": 9,
      "group": "2d22b07c-e6b7-4e6d-9a53-f83efc9bb9e6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "ee86e9b7-808e-4a81-b17b-4e9fa32ef741",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4115,6 +4260,11 @@
     "Attack": {
      "frames": 9,
      "group": "536b4c2b-81f4-4d8b-ad8c-4fa212c103a9",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "93237a61-6eda-4880-83c9-4efc346b86e1",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -4149,6 +4299,11 @@
      "group": "d985b119-9b82-489e-8c35-acab083e3367",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "b82c7622-0a4e-43db-94e9-f14d637d5b27",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "2a490253-f80c-4f74-8559-e57977b43774",
@@ -4179,6 +4334,11 @@
     "Attack": {
      "frames": 9,
      "group": "55c6df72-cf3a-452d-bd54-69ea8c1ad89b",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "55146b42-f7f5-4625-af20-d8abff8e6079",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -4245,6 +4405,11 @@
      "group": "6e224db1-a9a0-4d02-9843-d967be5e7485",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "2998ec91-73fc-40df-92fe-6453a22a40f5",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "154b7cda-66b7-466d-b08f-e892260330c9",
@@ -4258,6 +4423,11 @@
     "Skill": {
      "frames": 9,
      "group": "055d5784-94b4-40c4-82b5-5f791ee71ab6",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "2a46ac3f-257f-407f-a495-5297291e3a2d",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4332,6 +4502,11 @@
     "Skill": {
      "frames": 9,
      "group": "c7ba77ab-7f14-4a81-8666-bc59a806a585",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "34ea22c7-3c32-48eb-825c-b0c171d4e12b",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4425,6 +4600,11 @@
      "group": "330784ed-9fba-49e5-a57a-47d3d87cabf5",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "ceb4cbfa-01f3-4607-8329-5206ca5310cd",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "058fd4ad-f0fc-4c17-8d09-c0103330b55b",
@@ -4438,6 +4618,11 @@
     "Skill": {
      "frames": 9,
      "group": "b3eac92d-3510-48f4-adc2-771a54a0d670",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "2452ccda-7f0f-4489-ad9b-bac63eb98313",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4499,6 +4684,11 @@
      "group": "0057c0b5-ffa7-48f6-bff0-45769cbaec50",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "fe9dbba6-ac60-480b-932e-494fe72fa8d3",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
     "Death": {
      "frames": 7,
      "group": "94d2e3ce-52a7-4d9e-9a18-27156caacdd6",
@@ -4512,6 +4702,11 @@
     "Skill": {
      "frames": 9,
      "group": "6ac7cd15-411d-4189-9e42-3c83c0456ee1",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Skill Clean": {
+     "frames": 9,
+     "group": "8fd684a1-3000-45c8-ae6b-77a2788692f1",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Walk": {
@@ -4539,6 +4734,11 @@
     "Attack": {
      "frames": 9,
      "group": "3ce7377b-020d-43e8-8bbf-81ba01fe576a",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "74e443cb-cd46-434b-a2b9-e490e2546cf3",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
@@ -4571,6 +4771,11 @@
     "Attack": {
      "frames": 9,
      "group": "5a9e9fa6-9b3a-4796-9b52-609931bfbb94",
+     "made_with": "pixminimax custom, ends at the rest pose"
+    },
+    "Attack Clean": {
+     "frames": 9,
+     "group": "0fd94a67-9aab-47b7-888c-080b35554f43",
      "made_with": "pixminimax custom, ends at the rest pose"
     },
     "Death": {
