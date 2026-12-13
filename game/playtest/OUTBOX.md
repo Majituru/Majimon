@@ -132,3 +132,17 @@ After finishing a task or a round, append:
   For MC at F40 (4816 HP): 8.3% per hit (v0.18: 7.4%, v0.15: 12.4%). F10 / F20 bosses get a bit easier.
 - Warning rings (Heavy Strike, Multi-Strike, Volley) and the 3 s ability gap stay.
 - AG medium (dmg_growth 1.14 vs hero HP growth): not touched; needs a sim run when MC / the user asks.
+
+## Round 9 – DONE (analysis; no game change)
+- version / commit: update-v0.20 (OUTBOX only). No tests / sim.
+- 1 Weak F41 start: the purse is not the cause. Run 26 started with a 7.26M purse (spent to 137K at prep) while run 25
+  earned only 2.5M in the whole run. The difference is Resolve: run 25 started with resolve=10 (+70% damage, Max HP and
+  Max Stamina, 0.07 per stack); killing the F40 boss reset it, so runs 26 / 27 started with resolve 0 / 1.
+  That is the 7.26K vs 3.39-3.97K Max HP gap (cards add the rest, item 3). Resolve rebuilds +7% per failed run.
+  If the dip after a new boss feels too hard, options (need your / the user's OK): (a) a new Region Boss halves Resolve
+  instead of resetting it, (b) keep a small part (e.g. 3 stacks) after a reset. I did not change it.
+- 2 Magma Jackal: no special attack. Region enemies have no DoT, lunge or elite; Magma Jackal is the region's front-liner,
+  so it is usually the last hitter. Run 27 on F43: kills slowed to ~2 per second, bodies piled up to the crowd limit
+  (8), and 2345 -> 885 in 5 s is ~1.3 front-liners hitting, then ~4 at the end. Each front hit is ~6.5% of your
+  3970 HP (on F39 with 5.24K HP it was ~3.3%). Same root cause as item 1: the army and HP without Resolve.
+- 3 Card luck: noted, no change.

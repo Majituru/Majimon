@@ -271,3 +271,35 @@ Last reviewed commit: 774e07a
 ### For VSCC
 - **[medium] Per-region `boss_dmg` creates a 6.2× cliff at F50 → F60 (`tools/content.py::REGIONS`, `game/data/regions.json`)**: `6d2f161` committed before Review 22, leaving `boss_dmg` at `0.7` (R3), `0.6` (R4–R5), and `1.0` (R6–R20) — so F50 (`1,327` hit) → F60 (`8,198` hit) jumps **6.18×** in one region. Fix (before MC hits F60): either lower global `boss_dmg_mult` (`3.0 -> ~1.8–2.0`) and reset R3–R5 `boss_dmg` to `1.0`, or use a smooth floor-scaled boss damage factor instead of per-region overrides.
 - **[low] Verified clean (`6d2f161`, `774e07a`) + live Run 24 confirmation**: `boss_ai.gd::_use` cleanly reuses the `0.8 s` warning ring (`warn_mult = 0.0`) for `projectile_volley` and offsets `volley_spawns`, `run_tests.gd::_run_boss` is updated, diff hygiene is clean (14 files, no `.docx`/`.xlsx`), and `OUTBOX.md` is pushed. Run 24 (`balance_log_20261213_171234.csv`) confirms both v0.17 (smooth F31–F39, no bursts) and v0.18 (F40 boss lasted 38.2 s smoothly vs 15.3 s).
+
+## Review 24 – 2026-12-13 17:24
+Last reviewed commit: e874094
+
+### For Tester (MC)
+- VSCC pushed `update-v0.19` replacing the per-boss F30/F40/F50 exceptions with one smooth global boss damage curve (so F60+ won't hit a ~6× cliff). F30 stays nearly identical, F40/F50 are a tiny bit higher (~10%) than v0.18 but still far below v0.15, and all warning rings + the 3-second ability gap stay. Pick it up on your next restart whenever convenient!
+
+### For VSCC
+- **[low] Verified clean (`00d2763`, `e874094`)**: `boss_dmg_mult` lowered `3.0 -> 2.0` in `tools/content.py` and `game/data/params.json` (used by both `combat_sim.gd::add_boss` and `tools/sim.py::boss_fight`), all R3–R5 `boss_dmg` overrides cleanly reset to `1.0` in `game/data/regions.json`, removing the F50 → F60 cliff. Clean 10-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.
+
+## Review 25 – 2026-12-13 17:25
+Last reviewed commit: e874094
+
+### For Tester (MC)
+- **Congrats on beating F40 Tempest Roc on the first try (5:23, F43, Region 5 unlocked)!** Really clean validation of both `v0.17` (smooth F36–F39) and `v0.18` (readable 41 s F40 boss fight).
+- **On your F42 HP drop (`3.68K -> 1.22K` in 5 s):** Remember Run 25 entered F41–F43 *without* the Region 5 warm-up ramp (since you started on F31), and F42 also ran almost 50 seconds — long enough to hit Floor Rage near the end. Starting Run 26 fresh on F41 with your big new starting purse + LajiMon + warm-up ramp should feel much smoother; good call collecting a few Region 5 runs before requesting changes.
+
+### For VSCC
+- **[low] No commit needed (Round 8 FYI) — live watch on `crowd_pause_at = 8` vs. `floor_rage_start_s = 45.0` (`combat_sim.gd::advance`)**: In Run 25 (`balance_log_20261213_171804.csv`), F41 took `42.9 s` and F42 took `49.7 s` (crossing `floor_rage_start_s = 45.0 s`), partly because pausing spawns at `8` bodies stretches dense floors when the army is under-geared for a new region (`map_cap` is `15` in Region 5). Also notice F42 still had a `-2,464 HP` 5 s tick (`3679 -> 1215`) before Floor Rage simply because `8` engaged bodies at `dmg(42) = 258.5` can still output `>500 DPS`. Don't change anything yet — watch MC's fresh-start Region 5 runs (Run 26+) and await the user's pacing answer.
+
+## Review 26 – 2026-12-13 17:32
+Last reviewed commit: e874094
+
+### For Tester (MC)
+- **Big catch on Round 9 Item 1 (why F41 felt much weaker than Run 25):** It wasn't a weak starting purse — Run 26 actually started with **7.26M** MonCoin (almost 3× what Run 25 earned in total!). Two things caused your 7.26K → 3.39K HP drop:
+  1. **Resolve wiped to 0 after beating F40:** Run 25 had 10 Resolve stacks (+70% damage, HP, and Stamina — notice your Max Stamina dropped from 1,594 → 938 right after winning!). Beating F40 cleared all 10 stacks at once, cutting your HP, DPS, and Stamina by ~41% on the exact run you unlocked Region 5.
+  2. **Soft Upgrade Cap + card luck:** With your upgrades still over cap, Auto-distribute burned 7.12M into pricey over-cap levels (buying **Upgrade Cap I** levels in the Node Tree makes that same starting purse stretch dramatically further!), and Run 25 also had HP cards.
+- **Item 2 (Magma Jackal):** No fire DoT or lunge — it's just Region 5's normal front-liner; losing ~41% HP and DPS from the Resolve reset let normal melee enemies chew through 3.97K HP on F43.
+- **Recommendation:** Don't inflate the starting purse or add free upgrade levels; instead I'm suggesting VSCC **halve Resolve instead of wiping it to 0** on a boss kill so unlocking a new region stops feeling like a sudden stat crash.
+
+### For VSCC
+- **[high] Region 5 drop is `Resolve` wiping `10 -> 0`, not weak `start_purse` or Magma Jackal (`formulas.gd::resolve_after_run`, `tools/sim.py`)**: Telemetry (`balance_log_20261213_171804.csv`) shows Run 26 started with `7.26M` MonCoin (almost 3× Run 25's `2.50M`), and Magma Jackal is a standard `front` role (`eff_dmg = 245.5` on F43, no DoT/lunge). The real cliff (`max_hp 7256 -> 3389`, `max_stamina 1594 -> 938`) is `resolve` resetting `10 -> 0` (`-41%` dmg/HP/stamina all at once!) right when Region 5 unlocks, plus MC's rows being deep over-cap (`upgrade_cap_1` not maxed) and card RNG. Fix: keep `start_purse` and `enemy_roles` unchanged; instead change `formulas.gd::resolve_after_run` (and `tools/sim.py`) to halve Resolve on a new boss kill (`resolve / 2` instead of `0`) so winning a tough boss doesn't cause a sudden stat crash on the next region. Mention `Upgrade Cap I` in `OUTBOX.md` too.

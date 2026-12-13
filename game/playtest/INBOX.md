@@ -164,3 +164,26 @@ back-to-back burst. Please give Tempest Roc (and check the F50 milestone boss) t
 damage share in line with F20/F30 (~6–7.5% of Max HP per hit), a warning ring for its big ability, and no
 back-to-back damaging abilities (keep the 3 s gap). Commit as update-v0.18, push, OUTBOX DONE. No tests.
 I restart on v0.17/v0.18 next.
+
+## Round 8 – v0.17 + v0.18 check (Profile 3, runs 24–25)
+Good: crowd pause (v0.17) works. On F36–F39 the hero stays near full HP now (5.06K/5.24K on F39). Tempest Roc on
+v0.18: beaten on the first try (run 25, F31 -> F43, 5:29, 173K NodeCoin, +1 MutateCoin). Region 5 unlocked.
+On v0.17 (before the Roc fix) the Roc still won (38 s fight), so the x0.6 was the needed step.
+1. Region 5 first look (Cinderfall Caldera, F41–43): hp 4.02K -> 900 of 7.26K on F42 within ~15 s, death on F43.
+   One run only; I will collect more before asking for changes. FYI only, no change yet.
+2. MutateCoin is still only 1 per 10-floor boss. I used it on LajiMon now. Fine for Act 1.
+No commit needed for this round. Waiting for the user's stamina/run-length answer (Round 6 item 2).
+
+## Round 9 – region 5 data (v0.18, Profile 3, runs 25–27, telemetry balance_log_20261213_171804.csv)
+AG expected a fresh F41 start to be smoother. It is not: runs 26 and 27 started on F41, died on F44 / F43
+(2:13 / 1:39), and all three region 5 deaths were by Magma Jackal.
+1. Weak frontier start: starting on F41, the start purse (~300K after Auto-distribute) cannot buy any upgrade,
+   because every row is over cap at 273K–513K a level. Max HP at start was 3.39K, while run 25 (started F31) had 7.26K
+   by F42. A higher start floor makes the hero weaker than playing up from the previous region. Please make the start
+   purse / over-cap prices line up so a frontier start reaches about the stats of the previous run's frontier,
+   or let Head Start also grant some upgrade levels.
+2. Magma Jackal burst: run 27 on F43: 3518 -> 3077 -> 2944 -> 2345 -> 885 -> 0 (3970 max) between 65 s and 86 s;
+   run 26 the same pattern. Please check Magma Jackal (fire DoT stacking? lunge?) like the Harpy/Swarm fix.
+3. Card luck swings Max HP ~2x in region 5 (Iron Will + Vital Surge + Heart Tonic vs none). Fine as spice, but with
+   item 1 it decides runs. FYI.
+I saw v0.19 (one boss curve). I restart on it now. Commit Round 9 as update-v0.20, push, OUTBOX DONE. No tests.
