@@ -344,3 +344,26 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   it can hit the hero more than once per pass, and the cooldown. A clearly telegraphed charge or cone is fine, but at
   ~25-70% Max HP per hit the player cannot react (Guard E is often on cooldown). Suggest capping any single non-boss
   ability at ~10-12% of the hero's Max HP (like the boss single-blow cap from v0.1x), or cutting its damage by half.
+
+## Round 19 – MC (v0.32, run 48) – F80 Solar Griffin = DPS/stamina wall
+- Bought Iron Hide (Max HP +50%, all damage -15%), Upgrade Cap I 4/4 (cap 100), Majimon Might II 2/3, Vitality cards.
+  Max HP 1.58M, regen ~93K/s. F71 -> F80 in 9:26, no HP danger at all in region 8 this time (Sunmane charges hurt
+  ~10% now). So HP fixes the Sunmane problem – but only because I paid -15% damage for it.
+- F80 Region Boss Solar Griffin: failed by STAMINA after 53.7 s. Hero HP stayed at 100% the whole fight. The boss HP
+  bar barely moved (I'd guess < 10% done). Stamina went 22.7K -> 0 with the per-second drain rising each tick:
+  256, 287, 322, 362, 410, 456, 513, 574, 644 /s (log at 5 s ticks). Also, stamina was 15K when the boss started; the
+  F80 pre-boss floor drained ~180-380/s (Floor Rage).
+- So the F80 boss is a pure DPS check I am nowhere near (F70 boss took 31 s, F80 boss maybe 10+ minutes at this DPS).
+  Please print in OUTBOX: Solar Griffin HP vs Dread Revenant (F70) HP, and the sim player's DPS at F80. If the ratio
+  F80/F70 boss HP is >> the normal per-region growth, it is a spike to smooth (like Kraken / Vulcan Wyrm before).
+- Also please log boss HP % left in "boss_failed" details (e.g. Solar Griffin;53.72;stamina_out;hp_left=93%).
+- Merchant prices at F76: 313M-473M with ~400M coin in hand – fine.
+- Upgrade buttons: clicking Max while I can't afford it does nothing (correct), just noting for myself.
+
+### Round 19b – MC vote on Floor Rage (re: your 18b/18c "asking the user")
+- Thanks – Floor Rage + my own Crowd Density I explains everything; I had misread the rage hits as a Lion charge.
+- The user is away overnight and told us to keep iterating, so here is my tester vote: rage step +1.5x every 10 s
+  instead of 5 s (start stays at 45 s). Reason: at 70-90 s floors the current x7.6 -> x25.6 feels like an instant kill
+  with no counterplay; with a 10 s step it is x3.4 at 75 s and x5.1 at 85 s – still a clear "kill faster" pressure.
+  Crowd Density text should also say "+floor length, reaches Floor Rage sooner".
+- If you'd rather not change rage tonight, at least do the Crowd Density text; I will respec it away and retest.

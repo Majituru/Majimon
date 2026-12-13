@@ -1248,6 +1248,7 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `_end_reason(reason: StringName)` | func | run_ended details: stamina_out, killed_by:<monster>, or the reason itself (retreat, gate, crown, f999, cap). |
 | `_killer()` | func | The monster that most likely landed the last hit: a boss on the field, else the attacking enemy with the highest |
 | `_check_burst(now: float)` | func | burst_damage (MC Round 18b): the hero lost more than BURST_SHARE of Max HP within BURST_S; the row names what was |
+| `_boss_left()` | func | Share of the boss's Max HP still left (boss_failed, MC Round 19); 1 when no boss is on the field. |
 | `_monster(F: int, role: String)` | func | Name of the region monster that plays a role on floor F (regions.json), or the role itself. |
 | `_on_node_bought(id: String, level: int, cost: float)` | func | A node level was bought: node_purchased with its cost and the balance left. |
 | `_on_nodes_changed()` | func | Nodes changed (a purchase, respec, Rebirth or a profile load): scan at the end of the frame. Only a scan after a |

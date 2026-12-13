@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.36 – Round 19 (boss_failed hp_left) (2026-12-13)
+- MC Round 19: `boss_failed` satırı Boss'un kalan canını da yazar (`hp_left=93%`, `Telemetry._boss_left`).
+- F80 Solar Griffin incelendi: sıçrama yok (F70 → F80 Boss canı ×8,44, F60 → F70 ×8,52); sim oyuncusu F80'i 10 sn'de keser (~780M/sn), MC'nin Boss hasarı ~15M/sn: Passive → Evolve dalı hiç alınmamış (yalnızca Naji Evolved), Iron Hide −%15. Oyun kuralı değişmedi.
+- Doğrulama: test yok; 54 betik yüklendi. v0.31 arşive.
+
 ## update-v0.35 – Round 18c (rage multiplier on the HUD) (2026-12-13)
 - MC Round 18c: "Sunmane Lion hücumu" yok (normal canavarların yeteneği yok; turuncu koni ateş Majimon'unun Magma Eruption'ı). F76 83 sn, F77 93 sn sürdü: Kat Öfkesi 80. sn'de ×25,6; ölümleri Öfke yaptı.
 - HUD'daki Öfke rozeti çarpanı da yazar (`ui.hud.rage_mult`: "FLOOR RAGE ×25.6"); oyun kuralı değişmedi, Öfke eğrisi kararı kullanıcıya soruldu.
@@ -21,8 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - AG Final Review (orta): bölge başı rampasında canavar canı kesirliydi (`CombatSim.add_floor`: can × ramp) → `Formulas.round_stat` (Tam Sayı Kuralı).
 - MC Round 17 (kalabalık patlaması, Crowd Density metni): yalnızca yanıt, değişiklik yok (OUTBOX).
 - Doğrulama: test yok; 54 betik yüklendi. v0.27 arşive.
-
-## update-v0.31 – Resolve halves on a new Region Boss (user decision) (2026-12-13)
-- Kullanıcı kararı 13 Aralık 2026 (14) (AG Review ile iletildi): yeni Region Boss Resolve'u sıfırlamaz, yarıya indirir (`Formulas.resolve_after_run`, `sim.py::resolve_after_run`; sim'in -1 işareti yerine `resolve_new_boss`); run süresi değişmez.
-- Metinler (`ui.climb.resolve_tip`, `ui.hint.resolve`), GDD 2.4 / 18, test "halves it"; çeviri yeniden derlendi.
-- Hızlı sim (4 tohum): Act 1 2,8–3,2 sa (önce 3,3–3,7; hedef 2,5–7,5), normal Boss en çok 8 run, en uzun Act 1 run'ı 10,9 dk. 1284 anahtar çevriliyor, 54 betik yüklendi. v0.25 arşive.

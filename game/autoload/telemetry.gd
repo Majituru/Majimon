@@ -295,7 +295,8 @@ func _on_run_ended(reason: StringName, _floor_num: int) -> void:
 	_check_floor()
 	var why := _end_reason(reason)
 	if _boss_t >= 0.0 and reason in [&"death", &"exhausted", &"retreat"]:
-		_log("boss_failed", r, {"details": "%s;%s;%s" % [_monster(r.floor_num, "boss"), _num(play_time(r) - _boss_t), why]})
+		_log("boss_failed", r, {"details": "%s;%s;%s;hp_left=%s%%" % [_monster(r.floor_num, "boss"), _num(play_time(r) - _boss_t),
+			why, _num(100.0 * _boss_left())]})
 	if reason == &"crown":
 		_log("endless_unlocked", r, {})
 	if reason == &"f999":
@@ -367,6 +368,14 @@ func _check_burst(now: float) -> void:
 		parts.append("%s x%d hit=%s" % [n, int(by[n][0]), _num(float(by[n][1]))])
 	_log("burst_damage", _run, {"details": "lost=%s;share=%s;reach=%d;rage=%s;crowd=%s;%s" % [_num(lost),
 		_num(lost / _run.max_hp), reach, _num(RunManager.rage_mult()), _num(Formulas.crowd_hit_mult(reach)), "|".join(parts)]})
+
+
+## Share of the boss's Max HP still left (boss_failed, MC Round 19); 1 when no boss is on the field.
+func _boss_left() -> float:
+	for e: Dictionary in RunManager.combat.enemies:
+		if bool(e.get("boss", false)) and float(e.get("max_hp", 0.0)) > 0.0:
+			return clampf(float(e["hp"]) / float(e["max_hp"]), 0.0, 1.0)
+	return 1.0
 
 
 ## Name of the region monster that plays a role on floor F (regions.json), or the role itself.
