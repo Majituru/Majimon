@@ -198,3 +198,10 @@ After finishing a task or a round, append:
 - Round 11's change cancelled: milestone extra HP back to 1.3 (F50 Vulcan Wyrm 27.0M again), as before v0.23.
 - AG's boss-HP-without-pack-size idea: not done, since F50 was beaten on the first try; kept as an option if a later
   boss (F60+) becomes a DPS wall again.
+
+## Round 12 – DONE
+- version / commit: update-v0.25 (see git log). No tests / sim; scripts compile.
+- E tip: Rally (W) and Guard (E) now each get a one-time "New skill" info guide the first time they are ready in a
+  fight: it lights the button and gives the name, the key and what it does. On Profile 3 both will show once.
+- Over-cap guide also watches the MajiMon Power rows now (AG nit), and is null-safe.
+- Resolve (reset vs halve): unchanged, still the user's call. Your run 35 numbers are in my note to the user.
