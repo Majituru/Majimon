@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.39 – Round 21 #1–#2 (no stacked enemies, every boss blow shown) (2026-12-13)
+- Kullanıcı hata listesi #1: canavarlar üst üste çizilmez: şeritte 3 sıradan sonrası aynı noktaya düşüyordu; artık 12 sıraya dek sıkışık sıra + gövde başına sabit küçük kaydırma (`CombatSim._place`, `CombatSim.jitter`, RNG kullanmaz) ve her gövdenin kendi yürüme fazı (`UnitAnim.enemy_pose`).
+- #2: Boss yeteneğinin her vuruşu (Multi-Strike 3 vuruş, Volley, Laser Rain …) vuruş klibini yeniden oynatır (`EventBus.boss_blow`); önce yalnızca ilk vuruş görünüyordu. Hasar değişmedi.
+- Doğrulama: test yok; 54 betik yüklendi. v0.33 arşive.
+
 ## update-v0.37 – Round 19b / 20 (Crowd Density text) (2026-12-13)
 - MC Round 19b: Crowd Density I açıklaması "Floors last longer, so Floor Rage comes sooner" der. Kat Öfkesi adımı (5 → 10 sn) MC'nin oyu, ama GDD §18 kararı: kullanıcıya soruldu, değişmedi.
 - MC Round 20: F80 Boss'u 18 sn'de kesildi, F81 duvarı normal adım (vuruş ×1,14/kat); yalnızca yanıt.
@@ -21,8 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 18b: denge günlüğüne `burst_damage` olayı (`Telemetry._check_burst`): kahraman 1 sn'de Max HP'nin %10'undan fazlasını kaybedince menzildeki canavarlar (ad × sayı, tek vuruş), Öfke çarpanı ve saldıran sınırı çarpanı yazılır; yalnızca dinler.
 - Sunmane Lion incelendi: sıradan Ön Sıra (vuruş ×1,0, 1 sn), yeteneği yok; F74 ölümü katın 51. sn'sinde (Kat Öfkesi 45 sn) + yığılma (v0.32, saldıran sınırından önce). Oyun kuralı değişmedi.
 - Doğrulama: test yok; 54 betik yüklendi. v0.29 arşive.
-
-## update-v0.33 – Round 18 (attacker cap) (2026-12-13)
-- MC Round 18: saldıran sınırı: kahramana aynı anda vuran ilk `attacker_cap` (4) canavar tam, fazlası `attacker_extra_share` (0,3) vurur (`Formulas.crowd_hit_mult`, `sim.py::crowd_hit_mult`, `CombatSim.enemy_attacks`, `sim.py::fight`); kalabalık duraklaması 8'de kalır.
-- Nedeni: F69 / F73'te 5–8 Ön Sıra aynı anda vurunca 5 sn'de Max HP'nin %50–59'u gidiyordu (8 gövde artık 5,2 gövde kadar vurur, ×0,65).
-- Hızlı sim (4 tohum): Act 1 3,1–3,4 sa, F200 6,4–6,7 sa, normal Boss en çok 8 run; alımsız süre bir tohumda 124 sn (önce de 126 sn). Test vektörleri eklendi; Godot testi yok, betikler yüklendi. v0.28 arşive.

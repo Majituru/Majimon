@@ -417,6 +417,7 @@ func _boss_kit_tick(dt: float) -> float:
 	for m: float in res["hits"]:
 		var per := minf(float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult(), boss_hit_cap())
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
+		EventBus.boss_blow.emit()   # each ability hit plays its own strike (user bug list #2)
 	return total
 
 

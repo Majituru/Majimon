@@ -90,7 +90,9 @@ static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t :=
 		if nw == 0:
 			return ["", 0]
 		var stride := float(GameData.roles[str(e["role"])]["speed"]) * float(Visuals.UNIT_CLIP_S["walk"])
-		return ["walk", int(fposmod(-float(e["dist"]) / stride + phase, 1.0) * nw) % nw]
+		# each body its own step phase (user bug list #1: a crowd that walks in step looks like one stacked sprite)
+		var own := CombatSim.jitter(int(e.get("seq", 0)), 3)
+		return ["walk", int(fposmod(-float(e["dist"]) / stride + phase + own, 1.0) * nw) % nw]
 	var na := Visuals.unit_frames("enemy", enemy_id, "attack")
 	if na > 0 and bool(e["engaged"]) and not bool(e["harmless"]):
 		var interval := float(e["interval"])
@@ -108,4 +110,4 @@ static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t :=
 		var ni := Visuals.unit_frames("enemy", enemy_id, "idle")
 		if ni > 0:
 			return ["idle", Visuals.unit_frame("idle", clock, ni, true)]
-	return ["walk", 0] if nw > 0 else ["", 0]
+	return ["walk", int(CombatSim.jitter(int(e.get("seq", 0)), 3) * nw) % nw] if nw > 0 else ["", 0]

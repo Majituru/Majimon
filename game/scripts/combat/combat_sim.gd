@@ -29,6 +29,12 @@ const LANE_ARC := 8.0
 ## only: it stops and is targeted as if it stood in the first rank, as in sim.fight).
 const RANK_GAP := 24.0
 const RANK_MAX := 3
+## Ranks past RANK_MAX stand RANK_TIGHT x RANK_GAP apart, up to RANK_LIMIT ranks (user bug list #1: no stacked bodies).
+const RANK_TIGHT := 0.6
+const RANK_LIMIT := 12
+## Per-body display jitter: across the lane (share of LANE_SPREAD, centred) and along it (share of RANK_GAP).
+const JITTER_Y := 0.35
+const JITTER_X := 0.5
 ## Horde packs (GDD 2.3): world px between members along the walk and across it, and rows of a pack at most.
 const MEMBER_DX := 12.0
 const MEMBER_DY := 8.0
@@ -359,8 +365,20 @@ func _place(e: Dictionary, on: Array[Dictionary]) -> void:
 		if int(used[j]) < int(used[best]):
 			best = j
 	e["lane"] = best
-	e["y"] = lane_y(best, lanes)
-	e["back"] = float(e.get("back", 0.0)) + mini(int(used[best]), RANK_MAX) * RANK_GAP
+	# display spread (user bug list #1, MC Round 21): full ranks first, tighter ones after (no two bodies on one spot),
+	# plus a small fixed jitter per body so a crowd never lines up exactly
+	var rank := mini(int(used[best]), RANK_LIMIT)
+	var rank_px := float(mini(rank, RANK_MAX)) * RANK_GAP + float(maxi(0, rank - RANK_MAX)) * RANK_GAP * RANK_TIGHT
+	var seq := int(e.get("seq", 0))
+	e["y"] = lane_y(best, lanes) + (jitter(seq, 1) - 0.5) * LANE_SPREAD * JITTER_Y
+	e["back"] = float(e.get("back", 0.0)) + rank_px + jitter(seq, 2) * RANK_GAP * JITTER_X
+
+
+## A fixed pseudo-random number in [0, 1) for body seq (display spread and animation phase; uses no RNG stream, so
+## the fight stays the same for a seed).
+static func jitter(seq: int, salt: int) -> float:
+	var v := sin(float(seq) * 12.9898 + float(salt) * 78.233) * 43758.5453
+	return v - floorf(v)
 
 
 ## Spawned enemies sorted by distance to the hero (primary target first); bodies at the same distance keep their

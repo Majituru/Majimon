@@ -77,6 +77,8 @@ signal boss_ability(id: String)
 signal projectile_destroyed(pos: Vector2)
 ## A Milestone Boss entered Phase 2 (GDD 3.4).
 signal boss_phase()
+## One blow of a boss ability landed on the hero (Multi-Strike, Volley, Laser Rain …: each hit is shown; user bug list #2).
+signal boss_blow()
 ## A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world
 ## position with an optional radius; the world view draws a ring.
 signal card_effect(kind: StringName, pos: Vector2, radius: float)

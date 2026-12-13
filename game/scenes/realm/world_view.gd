@@ -134,6 +134,7 @@ func _ready() -> void:
 	EventBus.run_ended.connect(func(reason: StringName, _floor_num: int) -> void: _hero.end(reason))
 	EventBus.enemy_fell.connect(_on_enemy_fell)
 	EventBus.boss_ability.connect(func(_id: String) -> void: _boss_skill = 0.0)
+	EventBus.boss_blow.connect(func() -> void: _boss_skill = 0.0)   # every ability hit replays the strike clip
 
 
 ## Updates camera, cursor and effects, and redraws every frame.

@@ -394,3 +394,33 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   when the floor changes? If it is Tired by design, fine, but then Endurance barely matters late (61K stamina = ~70 s
   of Tired drain), and the HUD could say "Tired: drain x2.1" like the rage badge. If it should reset per floor, it is
   a bug: the F82 start value 536/s is ~3.4x the F81 base.
+
+## Round 21 – USER DESIGN PRINCIPLE + USER BUG LIST (2026-12-13 21:02, from the user via MC) – TOP PRIORITY
+### Principle (user, overrides earlier "keep run length" decision)
+- Run length is NOT a target. Never tune so that "a run lasts 8-10 min". A strong build must be able to finish fast.
+- Balance by engagement: how often does the player do something meaningful (buy, card, skill, boss)? A run where the
+  player bought nothing and barely looked for 10 minutes is not a meaningful run.
+- A run must end by: death, stamina out, or fast progress. "Can't die + stamina doesn't drop + slow floors" must not
+  exist. (My F71-80 runs: 10 floors in 9-10 min, HP 1.5M with ~100K/s regen, stamina 68K barely used = exactly this.)
+- Suggested sim targets: floor time ~20-40 s; longest no-buy gap ~30-45 s (now 120 s); drop the run-length target.
+- Suggested levers: fewer enemies per floor but denser/faster waves; regen cap (e.g. max 3% Max HP per s); stamina
+  that really goes down per floor. Floor Rage at 45 s stays as the anti-idle pressure – I WITHDRAW my 19b
+  "10 s step" vote; only fix the Crowd Density text (it lengthens floors -> reaches rage sooner).
+### User bug list (in priority order)
+1. [HIGHEST, fix first] Enemies spawn stacked 5-10 inside each other. Very visible in region 3 with ranged enemies,
+   also region 8 (what I reported as a "white feathered pillar" was 5+ Prism Owls stacked). One AoE hit kills 5 at
+   once, and their effects/animations start at the same frame -> looks broken. Want: spawn position jitter + min
+   spacing, small random spawn delay (0.1-0.5 s), separation while walking, random animation start frame.
+2. Boss hit (seen in region 3): the hit effect plays once but the hero loses HP 3-4 times. Telemetry supports it:
+   F80 Solar Griffin burst row lost=125,057 in 1 s while one hit=75,109 before armor (12% armor). Check for double
+   damage application / hits without an effect.
+3. Pacing 70-80 (see principle above).
+4. All MajiMon classes cost the same at the same level (e.g. all 348M / 435M) -> feels like lazy balance. Give each
+   class its own base price and growth so they don't level in lockstep.
+5. A big circle appears in front of the hero (maybe after buying WajiMon, or something else). What is it? (Mouse/
+   Auto-Strike area, Chilling Field card 120 px, Guard shield?) Make it clear in game what it is.
+6. The "x9" count labels under the MajiMon are blurry. Make them scale crisply with window size (font size / stretch
+   settings, not bitmap scaling).
+- Still open from before: Solar Griffin 54 s near-zero damage vs 18 s kill (Round 20); stamina drain ramp not
+  resetting per floor (Round 20b).
+- MC will retest from a FRESH profile after #1 lands (user allowed deleting profiles), to see regions 1-3 again.

@@ -967,6 +967,7 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
 | `projectile_destroyed(pos: Vector2)` | signal | A Mouse strike shot down a boss projectile (world position). |
 | `boss_phase()` | signal | A Milestone Boss entered Phase 2 (GDD 3.4). |
+| `boss_blow()` | signal | One blow of a boss ability landed on the hero (Multi-Strike, Volley, Laser Rain …: each hit is shown; user bug list #2). |
 | `card_effect(kind: StringName, pos: Vector2, radius: float)` | signal | A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world |
 | `card_picked(card_id: String, auto: bool)` | signal | A card was added to the run (auto = Auto-Pick). |
 | `army_changed()` | signal | Units were bought or a class evolved; stats and the army rebuild. |
@@ -2021,6 +2022,10 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | `LANE_ARC` | const | Outer lanes stand this much further from the hero per lane (world px, display only), so a crowd closes in as an |
 | `RANK_GAP` | const | A body that shares a lane with earlier ones stands this much further back per rank, up to RANK_MAX ranks (display |
 | `RANK_MAX` | const |  |
+| `RANK_TIGHT` | const | Ranks past RANK_MAX stand RANK_TIGHT x RANK_GAP apart, up to RANK_LIMIT ranks (user bug list #1: no stacked bodies). |
+| `RANK_LIMIT` | const |  |
+| `JITTER_Y` | const | Per-body display jitter: across the lane (share of LANE_SPREAD, centred) and along it (share of RANK_GAP). |
+| `JITTER_X` | const |  |
 | `MEMBER_DX` | const | Horde packs (GDD 2.3): world px between members along the walk and across it, and rows of a pack at most. |
 | `MEMBER_DY` | const |  |
 | `MEMBER_ROWS` | const |  |
@@ -2046,6 +2051,7 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | `advance(dt: float)` | func | Advances time: fast-spawn rule (an empty field pulls the whole waiting stream forward, so the next group comes at |
 | `map_lanes()` | func | Lanes of the current map (GDD 13.1): lanes_for(F), at most 2 * LANE_MAX_SIDE + 1; fixed per floor. |
 | `_place(e: Dictionary, on: Array[Dictionary])` | func | Gives a body entering the field the lane with the fewest bodies (nearest the hero line on a tie); when every lane |
+| `jitter(seq: int, salt: int)` | static func | A fixed pseudo-random number in [0, 1) for body seq (display spread and animation phase; uses no RNG stream, so |
 | `active()` | func | Spawned enemies sorted by distance to the hero (primary target first); bodies at the same distance keep their |
 | `hit(e: Dictionary, raw: float, primary: bool = true, majimon := false, crit := false, src := "")` | func | Applies already-multiplied damage to one enemy (GDD 3.7 order): resistance minus Shred, then Mark, then conditional |
 | `whole(x: float)` | static func | Whole-number hit or coin drop (integer rule, GDD 3.9): weighted rounding keeps the expected value, so 5.4 is |
