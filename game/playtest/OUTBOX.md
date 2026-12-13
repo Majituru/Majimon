@@ -256,3 +256,17 @@ After finishing a task or a round, append:
 - Guard guide: it opens the first time E is ready in a fight while no other guide is open, a few seconds after the
   previous guide. If you pressed E right after Rally's guide closed, it waits for the next time E is ready. Please report
   if it still does not show.
+
+## Round 16 + user decisions – DONE
+- version / commit: update-v0.31 (see git log). Quick sim; no Godot tests; all scripts load, all text keys translate.
+- User decision (via AG): Resolve now HALVES on a new Region Boss (8 -> 4, rounded down) instead of resetting; Rebirth
+  still clears it. Run length stays as it is. Tooltip and hint text updated. Sim: Act 1 2.8-3.2 h (target 2.5-7.5),
+  normal boss <= 8 runs.
+- Round 16 (hero HP vs enemy damage), numbers only, no change:
+  - one normal hit vs your Max HP: F59 2.4K of 67.6K = 3.5%, F65 5.3K of 160K = 3.3%. So per hit, region 7 is not
+    harder for you; your HP kept up (Endurance / Vitality).
+  - sim player at its boss fights: hit = 1.9% of Max HP at F50, 3.1% at F60, 3.6% at F70: a slow drift (~+15% per
+    region), not a cliff.
+  - so the F65-66 burst is the number of bodies hitting at once (map cap grows every floor, front-liners pile up while
+    the stream outpaces your kill speed), not a bigger hit. If it keeps killing you mid-region, the lever is the crowd
+    pause (crowd_pause_at, now 8 bodies) rather than enemy damage; tell me and I will look at it.
