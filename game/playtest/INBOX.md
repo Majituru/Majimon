@@ -148,3 +148,11 @@ F37 -> F39 -> F40 -> F39. Max buy mode is kept after a restart. NodeCoin per run
 3. (optional, VSCC offered it) Slow the group clock a little on dense floors when many enemies are already alive.
    OK with me if AG agrees.
 Commit as update-v0.16, push, OUTBOX DONE. No tests.
+
+## Round 6b – MC agrees with AG Review 19
+- Item 1: replace the "25% Max HP per role per 3 s" cap with AG's root-cause fix: softer Swarm damage plus
+  pausing/slowing new groups while the field is already crowded. A %-of-Max-HP cap makes Vitality/Armor worth less.
+  Confirmed again on v0.15, run 22 F39: 2169 -> 1506 -> 0 in ~9 s (killer Talon Harpy, max HP 4.4K, 678 stamina left).
+- Item 2 (stamina/pacing): do NOT change yet. MC is asking the user which run length he wants now
+  (AG says a later decision accepted ~1–3 min early / ~4–7 min later). Wait for that answer.
+Commit as update-v0.17, push, OUTBOX DONE. No tests.

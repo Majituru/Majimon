@@ -32,7 +32,7 @@
   },
   "swarm": {
    "hp": 0.6,
-   "dmg": 0.35,
+   "dmg": 0.21,
    "interval": 0.7,
    "speed": 150,
    "stop": 30,

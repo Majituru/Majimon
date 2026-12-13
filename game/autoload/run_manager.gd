@@ -392,7 +392,7 @@ func combat_step(dt: float) -> void:
 	_collect_dead()
 	# 8-10 rage, enemy attacks, hero health
 	var incoming := combat.enemy_attacks(dt, rage_mult() * first_kill_soft() * first_run_soft(), taken_reduction(),
-		StatSystem.mult("ranged_dmg_taken_pct"), run.max_hp)   # burst cap per role (MC Round 6)
+		StatSystem.mult("ranged_dmg_taken_pct"))
 	incoming += _boss_kit_tick(dt)
 	incoming += _charge_tick(dt, incoming)
 	_hero_tick(dt, incoming)

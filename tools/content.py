@@ -119,9 +119,8 @@ PARAMS = {
     # --- Ana karakter ---
     "hero_base_hp": 20.0,              # + hero_hp_add (Vitality I: duz +can) ; sonra V(L) ve yuzde carpanlari
     "min_damage_per_hit": 1.0,
-    "enemy_burst_cap_pct": 0.25,       # karar 13 Aralik 2026 (8) (MC Round 6): bir canavar rolu (Ön / Tank / Arka / Sürü) ana karaktere
-    "enemy_burst_window_s": 3.0,       #   bu kadar sn'de en cok Max HP'nin bu payini vurur (kova: dolu baslar, payi / pencere hizla dolar;
-                                       #   Boss haric). Sürü yigilinca 5 sn'de dolu candan olum yoktu artik (F39: 1966 -> 108)
+    "crowd_pause_at": 8,               # karar 13 Aralik 2026 (8) (MC Round 6b, AG Review 19): sahnede bu kadar govde varken bekleyen
+                                       #   gruplarin saati durur (ordu yetisemeyince gruplar ust uste binip ani olum getiriyordu)
     "armor_floor_share": 0.5,          # karar 13 Aralik 2026 (7) (MC Round 5): Armor'un kestigi pay en az puaninin bu kati (Armor +19
                                        #   en az %9.5 keser; gec katlarda %3-4'e dusup etkisiz kaliyordu)
     "armor_cap": 0.75,                 # Armor'un bir vurustan kestigi en buyuk pay (karar 12 Aralik 2026 (3): en az %25 hep gecer)
@@ -438,7 +437,7 @@ ENEMY_ROLES = {
     "front": dict(hp=1.0, dmg=1.0, interval=1.0, speed=100, stop=30, resist=0.00, coin=1.0, ranged=False, name_tr="Ön Sıra"),
     "tank":  dict(hp=2.5, dmg=1.3, interval=1.6, speed=60, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
     "back":  dict(hp=0.7, dmg=0.3, interval=1.8, speed=90, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
-    "swarm": dict(hp=0.6, dmg=0.35, interval=0.7, speed=150, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
+    "swarm": dict(hp=0.6, dmg=0.21, interval=0.7, speed=150, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
     "boss":  dict(hp=None, dmg=None, interval=1.5, speed=60, stop=50, resist=0.25, coin=None, ranged=False, name_tr="Region Boss"),
 }
 

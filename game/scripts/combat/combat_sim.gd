@@ -50,8 +50,6 @@ const STATUS := {
 const WHOLE_LIMIT := 1.0e6
 
 var enemies: Array[Dictionary] = []
-## Burst cap buckets: role -> damage it may still deal now (MC Round 6; full at the start, refill cap / window per s).
-var burst := {}
 var t := 0.0
 ## Execute threshold of the army (share of max HP); normal enemies below it die (GDD 3.8).
 var execute := 0.0
@@ -86,7 +84,6 @@ var _seq := 0
 ## Removes every enemy and resets the segment clock.
 func clear() -> void:
 	enemies.clear()
-	burst.clear()
 	t = 0.0
 	boss_ai = null
 	cap = 0
@@ -317,6 +314,10 @@ func advance(dt: float) -> void:
 		for e: Dictionary in by_age.slice(cap):
 			e["spawn"] = t + dt
 		on = active()
+	if cap > 0 and on.size() >= int(GameData.P["crowd_pause_at"]):
+		for e in enemies:   # crowd pause (MC Round 6b): the clock of waiting groups stops while the field is full
+			if float(e["spawn"]) > t:
+				e["spawn"] = float(e["spawn"]) + dt
 	for e in on:
 		if int(e.get("lane", 0)) < 0:
 			_place(e, on)
@@ -572,13 +573,9 @@ func take_dead() -> Array[Dictionary]:
 ## Total damage enemies deal to the hero this tick (attack timers fire once per interval; stun stops them).
 ## An enemy starts winding up once it first reaches its stop distance (engaged). dr = share of each hit the hero does not
 ## take (RunManager.taken_reduction: armor and Guard).
-func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float, max_hp := 0.0) -> float:
+func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> float:
 	var P := GameData.P
 	var total := 0.0
-	var bcap := float(P["enemy_burst_cap_pct"]) * max_hp   # 0: no cap (tests)
-	if bcap > 0.0:
-		for role: String in burst:
-			burst[role] = minf(bcap, float(burst[role]) + bcap / float(P["enemy_burst_window_s"]) * dt)
 	for e in active():
 		var in_range := float(e["dist"]) <= float(e["stop"]) + 0.01
 		if in_range:
@@ -598,15 +595,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float, max_hp
 		var per := float(e["dmg"]) * (1.0 - dr) * rage   # a pack strikes as one monster until its last member falls
 		if bool(e["ranged"]):
 			per *= ranged_mult
-		per = maxf(float(P["min_damage_per_hit"]), per)
-		var role := str(e["role"])
-		if bcap > 0.0 and role != "boss":   # one role deals at most bcap per window (bucket)
-			var left := float(burst.get(role, bcap))
-			per = minf(per, left)
-			burst[role] = left - per
-			if per < 0.5:
-				continue
-		total += whole(per)
+		total += whole(maxf(float(P["min_damage_per_hit"]), per))
 	return total
 
 
