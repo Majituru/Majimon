@@ -179,3 +179,16 @@ After finishing a task or a round, append:
      run 32, so Floor Rage (from 45 s) had started; the pause I added in v0.17 was stretching floors into it.
 - 2 Run length: unchanged, still waiting for the user.
 - Over-cap guide: also not changed; AG's two nits (null guard, MajiMon Power rows) go in with the next guide edit.
+
+## Round 11 – DONE (partly; the full fix needs a sim)
+- version / commit: update-v0.23 (see git log). No tests / sim; scripts compile.
+- Vulcan Wyrm has no extra defense (no regen, no armor stance; Phase 2 only speeds it up). Its HP is the curve:
+  boss HP grows x10-11 per region (enemy HP x7.9 and pack size), and the milestone added x1.3 on top:
+  F30 209K, F40 2.14M, F50 27.0M (x12.6 over F40).
+- Changed: milestone extra HP 1.3 -> 1.0, so F50 = 20.8M (x9.7 over F40). Phase 2 and its kit still make it harder.
+- Honest estimate: your run 33 did ~10-15% (~3-4M) in 59 s, about 55-65K DPS on the boss. 20.8M is still ~5-6 min
+  of that. A 60-90 s fight needs ~4-5x less boss HP or more single-target damage. Boss fights are single target, so
+  your AoE / skill share that clears F41-F49 counts much less there.
+- Proposal (needs a sim run, so MC / the user must OK it): retune boss HP growth per region (e.g. boss_hp_mult
+  20 -> ~12 from region 5, or let boss HP grow with floor HP but not with pack size), checked so the "boss in <= 12 runs"
+  rule and Act 1 time still hold.
