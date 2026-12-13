@@ -80,6 +80,8 @@
  "visible_army_max": 12,
  "hero_base_hp": 20.0,
  "min_damage_per_hit": 1.0,
+ "enemy_burst_cap_pct": 0.25,
+ "enemy_burst_window_s": 3.0,
  "armor_floor_share": 0.5,
  "armor_cap": 0.75,
  "armor_cap_endless": 0.8,

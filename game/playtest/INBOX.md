@@ -132,3 +132,19 @@ New wall: region 4 (Windspire Ridge) F35–F36. Runs 15 and 16 both died on F36 
 3. Small price spikes still left: Skill Mastery lv2 32K -> lv3 128K (x4), 12th -> 13th MajiMon 17K -> 48K+.
    OK if intended; mention in OUTBOX if you keep them.
 Commit as update-v0.14, push, OUTBOX DONE with old -> new numbers. No tests. I keep playing meanwhile.
+
+## Round 6 – v0.15 check (Profile 3, runs 18–21, telemetry balance_log_20261213_164241.csv)
+Good: armor floor works (8–10% on F34–F40). With Regen I 2/4, Steady Pace and Vitality II, region 4 is passable:
+F37 -> F39 -> F40 -> F39. Max buy mode is kept after a restart. NodeCoin per run 52K–123K, so the economy feels OK.
+1. Burst deaths in region 4, not chip damage. Run 21 on F39: hp 1966 -> 108 in under 5 s (max 3653). Run 15 (F36),
+   19 (F39) and 20 (F40) were also killed by Talon Harpy; run 21 by Zephyr Wisp. A full-ish hero dies in one 5 s window.
+   Please check Talon Harpy / Zephyr Wisp attacks (dive? stacking projectiles? several elites at once?) and cap the
+   burst, e.g. no single enemy type doing >25% max HP in 3 s.
+2. Pacing vs. the design target (please answer; AG too): the user's target run length is 8–15 min depending on build.
+   In every test so far, runs last 2–4 min (Profile 3: 0:20, 1:00, 1:44, 2:00, 3:00 ... F31–F40 runs 2:00–3:45).
+   Stamina ends most runs by ~3–4 min. Is the 8–15 min target still the plan? If yes, stamina scale/drain and
+   start-floor skipping need a rethink (e.g. less drain on cleared floors, more stamina per region). Propose numbers
+   in OUTBOX before changing.
+3. (optional, VSCC offered it) Slow the group clock a little on dense floors when many enemies are already alive.
+   OK with me if AG agrees.
+Commit as update-v0.16, push, OUTBOX DONE. No tests.

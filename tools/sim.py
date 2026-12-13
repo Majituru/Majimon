@@ -1031,6 +1031,7 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
     maj_aoe_b = [max(0.0, x) for x in maj_aoe_b]
     sk_t = {k: min(run.skill_t.get(k, 0.0) + run.skill_idle, cd) for k, cd, _, _ in skills}
     run.skill_idle = 0.0
+    burst = {}   # rol -> kova (MC Round 6: rol basina pencerede en cok Max HP'nin enemy_burst_cap_pct'i; Boss haric)
     hp = run.hero_hp
     mark_f = 1 + pw["mark"]
     alive = list(enemies)
@@ -1143,6 +1144,7 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
         elif not is_boss and t > P["floor_rage_start_s"]:
             rage_mult = P["floor_rage_mult"] ** (1 + int((t - P["floor_rage_start_s"]) // P["floor_rage_step_s"]))
         incoming = 0.0
+        by_role = {}
         for e in ([] if harmless else alive):
             if e["spawn"] <= t and e["dist"] <= e["stop"] + 0.01:
                 per_hit = e["dmg"] * (1 - pw["dr"]) * rage_mult   # paket: son uyesi dusene dek tek canavar gibi vurur
@@ -1152,7 +1154,16 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
                     per_hit *= st.mult("ranged_dmg_taken_pct")
                 per_hit = max(P["min_damage_per_hit"], per_hit)
                 cc = pw["cc_factor"] if not is_boss else (1 - (1 - pw["cc_factor"]) * 0.25)
-                incoming += per_hit / e["interval"] * cc
+                by_role[e["role"]] = by_role.get(e["role"], 0.0) + per_hit / e["interval"] * cc
+        bcap = P["enemy_burst_cap_pct"] * pw["max_hp"]
+        for role, rate in by_role.items():
+            if role == "boss":
+                incoming += rate
+                continue
+            b = min(bcap, burst.get(role, bcap) + bcap / P["enemy_burst_window_s"] * DT)
+            take = min(rate * DT, b)
+            burst[role] = b - take
+            incoming += take / DT
         hp = min(pw["max_hp"], hp + pw["regen"] * DT) - incoming * DT
         if hp <= 0:
             if pw["second_wind"] and not run.second_wind_used:

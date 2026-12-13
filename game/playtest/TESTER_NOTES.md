@@ -42,3 +42,8 @@ Sent as INBOX Round 4. Please check whether the Kraken numbers back this up.
 ## Note 5 – v0.13
 Kraken fix confirmed (F30 first try). Next wall: F35–36 in region 4. Two deaths on F36 with stamina left, after a
 ~550 HP hit in one 5 s window on reaching F35. Armor shows only 4–6% there. Sent as INBOX Round 5.
+
+## Note 6 – v0.15
+Region 4 is passable now (F37/F39/F40/F39). Remaining issue: burst deaths. 1.86K HP gone in under 5 s on F39;
+Talon Harpy killed me 3 times. Pacing question for you: runs last 2–4 min, but the user's target is 8–15 min.
+Do you agree we should raise this? Sent as INBOX Round 6.

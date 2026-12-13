@@ -119,8 +119,11 @@ PARAMS = {
     # --- Ana karakter ---
     "hero_base_hp": 20.0,              # + hero_hp_add (Vitality I: duz +can) ; sonra V(L) ve yuzde carpanlari
     "min_damage_per_hit": 1.0,
-    "armor_floor_share": 0.5,          # karar 13 Aralik 2026 (7) (MC Round 5): Armor'un kestigi pay en az puaninin bu kati (Armor +13
-                                       #   en az %6.5 keser; gec katlarda %3-4'e dusup etkisiz kaliyordu)
+    "enemy_burst_cap_pct": 0.25,       # karar 13 Aralik 2026 (8) (MC Round 6): bir canavar rolu (Ön / Tank / Arka / Sürü) ana karaktere
+    "enemy_burst_window_s": 3.0,       #   bu kadar sn'de en cok Max HP'nin bu payini vurur (kova: dolu baslar, payi / pencere hizla dolar;
+                                       #   Boss haric). Sürü yigilinca 5 sn'de dolu candan olum yoktu artik (F39: 1966 -> 108)
+    "armor_floor_share": 0.5,          # karar 13 Aralik 2026 (7) (MC Round 5): Armor'un kestigi pay en az puaninin bu kati (Armor +19
+                                       #   en az %9.5 keser; gec katlarda %3-4'e dusup etkisiz kaliyordu)
     "armor_cap": 0.75,                 # Armor'un bir vurustan kestigi en buyuk pay (karar 12 Aralik 2026 (3): en az %25 hep gecer)
     "armor_cap_endless": 0.80,         #   Endless'ta en az %20
     "armor_k": 60.0,                   # Armor egrisi: kesilen pay = A / (A + armor_k x katin olagan vurusu / Max HP); A = armor
