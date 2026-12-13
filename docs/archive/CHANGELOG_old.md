@@ -7,6 +7,13 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.53 ile taşındı) update-v0.48 – Round 26 (boss wall, stamina reach, army stretch) (2026-12-14)
+- Kullanıcı kararları (MC aracılığıyla): Boss ilk denemede düşmez (`boss_hp_mult` 20 → 65, `boss_horde_share` 0,5 → 0,9, `nodecoin_base` 1,25 → 1,6, `horde_member_hp` 0,5 → 0,3: duvar normal katlar değil Boss); en iyi alınabilir build Boss'a varır (`floor_refund_share` 0,6 → 0,75); Auto-Upgrade aynı.
+- Ordu esnetmesi ×2,5 (`content.ARMY_STRETCH`): birim 2,5 kat zayıf, fiyat eğrisi aynı kat esner; sınıf başına F50'de ~38, F100'de ~59 birim (önce 15 / 23). `export_json.COMBAT_SCENARIOS` orduları da ×2,5.
+- Sim (her Node'u alan oyuncu, 3 tohum): Boss başına deneme çoğunlukla 2–3 (ölümle biter), seyrek 4–5 (F30/F40); Boss'a varamadan biten run bölge başına 0–2; katlar bölge 1–5'te 10–25 sn, 6–10'da 30–45 sn. Planlı oyuncu: Act 1 2,7–3,0 sa, F200 4,8–5,2 sa, alımsız en uzun 81–94 sn; playtest.py (2 tohum): Node alan 8 tipin hepsi Crown'a 4,8–10,8 sa.
+- Doğrulama: Godot testi yok; 54 betik yüklendi, 1288 anahtar çevriliyor. v0.42 arşive.
+
+
 ## (özet, update-v0.52 ile taşındı) update-v0.47 – Round 25 (Auto Floor Start switch starts off) (2026-12-13)
 - MC: Auto Floor Start Node'u alınınca Auto şeridindeki Start anahtarı kendiliğinden açılıyor, Revive durağı atlanıyordu; artık kapalı başlar (`Profile.DEFAULT_AUTOMATION`, `RunManager` varsayılanı), oyuncu açar. Kayıtlı anahtarlar değişmez.
 - Auto-Upgrade'in bütün parayı harcaması (tüccar / birim alınamıyor): kullanıcı kararı, kullanıcıya soruldu; kod değişmedi.

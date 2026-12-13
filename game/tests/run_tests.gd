@@ -1670,6 +1670,7 @@ func _run_hands() -> void:
 	var hits: Array = events.filter(func(e: Array) -> bool: return e[0] == &"hit")
 	_check(hits.size() >= 1 and absf(float(hits[0][1]) - float(P["boss_charge_hp_pct"]) * RM.run.max_hp) <= 1.0,
 		"hands: a charge left alone deals boss_charge_hp_pct of Max HP")
+	RM.run.hero_hp = RM.run.max_hp   # a missed charge never kills (13 Dec 2026 (5)): full HP so the cap does not clip it
 	_step_until(func() -> bool:
 		return events.filter(func(e: Array) -> bool: return e[0] == &"hit").size() >= 2 or RM.state != RM.State.BOSS, 60 * 60)
 	hits = events.filter(func(e: Array) -> bool: return e[0] == &"hit")
@@ -2684,7 +2685,10 @@ func _run_boss() -> void:
 	cs6.boss_ai.kit.clear()
 	cs6.boss_ai.kit.append("projectile_volley")
 	cs6.boss_ai.tick(float(pv["cd"]) + 0.01, cs6)
-	cs6.boss_ai.tick(float(pv.get("warn_s", 0.0)) + 0.01, cs6)   # the first projectile leaves after the warning ring
+	for i in int((float(pv.get("warn_s", 0.0)) + 0.1) / RunManager.DT):   # the first projectile leaves after the warning ring
+		cs6.boss_ai.tick(RunManager.DT, cs6)   # small steps: one long step would fly it into the hero at once
+		if not cs6.boss_ai.projectiles.is_empty():
+			break
 	var n0 := cs6.boss_ai.projectiles.size()
 	var p0: Vector2 = cs6.boss_ai.projectiles[0]["pos"] if n0 > 0 else Vector2.ZERO
 	var gone := cs6.boss_ai.mouse_hit(p0, 4.0, float(b6["max_hp"]))
