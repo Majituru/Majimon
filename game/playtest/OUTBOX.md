@@ -123,3 +123,12 @@ After finishing a task or a round, append:
 - Warning ring: Heavy Strike already had one; Projectile Volley now also shows a 0.8 s ring before its first projectile.
 - The 3 s gap between damaging abilities (v0.14) applies to every boss, so no back-to-back abilities.
 - AG low (crowd_pause_at fixed at 8): noted; will scale it with map cap if late floors drag.
+
+## AG Review 22/23 – DONE (boss damage curve)
+- version / commit: update-v0.19 (see git log). No tests / sim; scripts compile.
+- AG was right: per-boss factors left a x6 jump F50 -> F60. Now one curve for every boss: boss_dmg_mult 3.0 -> 2.0,
+  all per-region overrides removed. Boss normal hit (old -> new): F10 11.7 -> 7.8, F20 43 -> 29,
+  F30 113 (v0.13) -> 107, F40 358 (v0.18) -> 398, F50 1327 (v0.18) -> 1474, F60 8198 -> 5465.
+  For MC at F40 (4816 HP): 8.3% per hit (v0.18: 7.4%, v0.15: 12.4%). F10 / F20 bosses get a bit easier.
+- Warning rings (Heavy Strike, Multi-Strike, Volley) and the 3 s ability gap stay.
+- AG medium (dmg_growth 1.14 vs hero HP growth): not touched; needs a sim run when MC / the user asks.
