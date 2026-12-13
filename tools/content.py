@@ -51,7 +51,7 @@ PARAMS = {
     "dmg_growth": 1.14,
     "moncoin_base": 1.0,
     "moncoin_growth": 1.24,
-    "nodecoin_base": 1.6,              # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 1.25 -> 1.6 (Boss'a yenilen run'dan sonra alinacak bir Node olsun; bolge 3'te run basina
+    "nodecoin_base": 1.45,             # 14 Aralik 2026 (2), MC Round 28: 1.6 -> 1.45 (Node kaldirmasi yayildi, Act 1 >= 2.5 sa kalsin); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 1.25 -> 1.6 (Boss'a yenilen run'dan sonra alinacak bir Node olsun; bolge 3'te run basina
                                        #   ~1 Node seviyesi F30 Boss'unu 5 denemeye uzatiyordu). 10 Aralik 2026 (7): 1.0 -> 1.25 (Majimon yetenekleri sim'de patlama; run basina Node ilerlemesi yavaslamisti)
     "nodecoin_growth": 1.18,
     "nodecoin_growth_overflow": 1.19,  # Rebirth: Node Overflow
@@ -68,7 +68,7 @@ PARAMS = {
                                         #   altindaki (veya ustundeki) her Endless Boss kesimi = +1 seviye (run sonunda uygulanir)
 
     # --- Boss ---
-    "boss_hp_mult": 65.0,              # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 20 -> 65 (Boss ilk denemede dusmez: alabildigi her Node'u alan
+    "boss_hp_mult": 72.0,              # 14 Aralik 2026 (2), MC Round 28: 65 -> 72 (Node kaldirmasi yayilinca F20 ilk denemede dusuyordu); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 20 -> 65 (Boss ilk denemede dusmez: alabildigi her Node'u alan
                                        #   sim oyuncusu Boss'a 1-2 kez yenilir, 2.-3. denemede keser; sim.py cheapest politikasi)
                                        # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
@@ -189,6 +189,8 @@ PARAMS = {
                                        #   uzak katlar arasindaki fark gelirin buyumesidir, sicrama degil)
     "node_cost_stretch": 0.8,          # Node fiyat egrisine tf 10'dan sonra eklenen log10 (tf 100'de bu kadar; sonra ayni egimle surer)
     "chain_above_mult": 2.0,           # CHAIN_ABOVE Node'larinin L1'i = alt basamagin son seviyesi x bu (Endurance III ~8K; 12 Aralik 2026 (4))
+    "node_cost_lift_span": 25.0,       # 14 Aralik 2026 (2), MC Round 28: 10 -> 25 (kaldirma tf 10-20'de degil 10-35'te yukselir; F30 duvari
+                                       #   tf 20-30 Node'larinin bir anda ~4 kat pahalanmasiydi: run basina 28K NC ile 20-50K'lik tek seviye)
     "node_cost_lift": 0.6,             # 12 Aralik 2026 (5): 0.4 -> 1.0 (Boss Streak); (6): 1.0 -> 0.6 (katlar uzadi, Act 1 de uzadi). tf 10-20 arasinda yukselip sonra sabit kalan log10 kaldirma: ilk Node'lar (tf <= 10) ayni kalir
                                        #   (12 Aralik 2026 (3)-(4): bitirilen bolge atlaninca Act 1 2.1 sa'e inmisti; yalniz stretch'le
                                        #   yapilinca F90 duvari 14 run'a cikti: stretch 0.9 -> 0.8 + lift 0.4)
@@ -358,7 +360,9 @@ PARAMS = {
     #   Yeni bir Region Boss kesilmeden biten her run (olum, yorulma, Boss yenilgisi) 1 Resolve yuku verir; yuk basina
     #   tum hasar, Max HP ve Max Stamina +resolve_per_stack (tek kaynak, toplanir). Yeni Region Boss kesilince ve
     #   Rebirth'te sifirlanir. Retreat yuk vermez.
-    "resolve_per_stack": 0.07,         # 10 Aralik 2026 (7): 0.03 -> 0.05 (uzun duvarlar: en kotu normal Boss <= 12 run);
+    "resolve_per_stack": 0.15,         # 14 Aralik 2026 (2), MC Round 28: 0.07 -> 0.15 (F30 Boss'u her Node'u alan oyuncuya 7-10 deneme
+                                       #   suruyordu; basarisiz her run bir sonraki denemeyi belirgin guclendirir, ilk deneme ayni kalir);
+                                       #   10 Aralik 2026 (7): 0.03 -> 0.05 (uzun duvarlar: en kotu normal Boss <= 12 run);
                                        #   12 Aralik 2026 (3): 0.05 -> 0.07 (bos orduyla girilen yeni bolgede F90 duvari 14 run'du;
                                        #   0.08 ilk Boss'u 12.8 dk'ya cekiyordu)
     "resolve_max": 30,
@@ -1168,7 +1172,7 @@ def node_cost_log10(tf):
                 break
     # Denge v4 son ayar: tf 10'un ustundeki fiyatlar gerilir (ilk Node'lar 1-2 NC kalir; ileri Node'lar pahalanir)
     return c + PARAMS["node_cost_scale"] + PARAMS["node_cost_stretch"] * max(0.0, tf - 10.0) / 90.0 \
-        + PARAMS["node_cost_lift"] * min(1.0, max(0.0, tf - 10.0) / 10.0)
+        + PARAMS["node_cost_lift"] * min(1.0, max(0.0, tf - 10.0) / PARAMS["node_cost_lift_span"])
 
 
 def node_cost_from_tf(tf):

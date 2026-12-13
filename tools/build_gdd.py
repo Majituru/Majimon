@@ -137,6 +137,7 @@ X = {
     "eternal_power": str(END["eternal_power"]),
     "boss_heal_pct": pct(P["boss_kill_heal_pct"]),
     "resolve_pct": pct(P["resolve_per_stack"]),
+    "node_lift_end": "%d" % round(10 + P["node_cost_lift_span"]),
     "ward_pct": pct(P["act2_ward_per_region"]),
     "ward_max_pct": pct(P["act2_ward_max"]),
     "skill_mastery_pct": pct(P["skill_mastery_bonus"]),

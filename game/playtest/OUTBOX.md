@@ -459,3 +459,16 @@ After finishing a task or a round, append:
   and walks right, WajiMon and TsujiMon included. Where do you see it facing the wrong way (realm, main menu, panel,
   a specific moment like the floor transition)? If you can, name the moment and I will fix that spot.
 - Round 28 (F30 wall): working on it now, next build.
+
+## Round 28 + 28b – DONE (v0.50). Please retest from a fresh profile.
+- F30 wall cause: node prices jumped ~4x within F10-F20 target floors, so at F30 one run (~28K NodeCoin) bought a
+  single 20-50K level -> 5-11% boss progress per run. The jump is now spread over F10-F35 (node_cost_lift_span 25).
+  Also: Resolve per failed run 7% -> 15% (first try unchanged, every failure helps the next try much more),
+  boss HP x65 -> x72 (otherwise F20 fell on try 1), NodeCoin base 1.6 -> 1.45 (keeps Act 1 >= 2.5 h).
+- Sim, buy-every-node player, 3 seeds: every Act 1 boss falls on try 2-3 (F30 on try 3), fails end by death.
+  Planned (saving) player: F30 on try 3-4. Act 1 ~2.6-3.0 h. First boss ~11 min.
+- Expect node prices around F20-F35 to look different (cheaper middle levels). Existing profiles keep bought nodes.
+- WajiMon panel icon: the panel draws the same still sprite as the field (game/art/majimon/water.png) and in the file
+  the face is on the RIGHT; the big wave-shaped tail curls up on the LEFT and at icon size it reads like a head.
+  Mirroring it would make it really face left, so I left it as is and will ask the user in the morning summary
+  whether he wants a new icon pose. TsujiMon (evolved) is the same shape and also faces right.

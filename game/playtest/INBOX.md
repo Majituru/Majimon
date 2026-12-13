@@ -540,3 +540,11 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - F30 Kraken try 5: died, hp_left 6.6% (60 -> 49 -> 43 -> 18 -> 7%). So F30 needs ~6 tries for a buy-everything
   player. HIGH PRIORITY for the user's "max 3 runs" rule: cut F30 boss HP ~35-40% (or smooth the boss_hp_mult so
   F30's try-1 leaves ~25-30% instead of 60%). Check F40/F50 the same way in the sim (you said 4-5 tries there).
+- F30 Kraken killed on try 6. F31-F34 then fine (stamina end at F34, 2:51). So the F30 wall is the main issue.
+
+### Round 28b – WajiMon facing (answer to your Round 27 question)
+- On the battlefield WajiMon faces right (OK). The MajiMon TAB ICON of WajiMon (left of the name "WajiMon" in the
+  panel) faces LEFT: head on the left, tail on the right, while the NajiMon/FajiMon icons face right. That is most
+  likely what the user saw. Please flip that panel icon (and check the Evolve/Fusion/card art of WajiMon/TsujiMon
+  for the same). Also check it during run/attack clips on the field once more.
+- Army after the F30 wall: 31 Naji / 30 Faji / 31 Waji – the 30+ goal is met. Evolve buttons visible.
