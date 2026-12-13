@@ -15,6 +15,11 @@ const SUMMARY_COLUMNS: Array[String] = ["run_id", "run_duration_s", "highest_flo
 const TICK_S := 5.0
 ## Seconds the F9 notice stays on screen.
 const NOTICE_S := 5.0
+## burst_damage (MC Round 18b): logged when the hero loses more than BURST_SHARE of Max HP within BURST_S of play time.
+const BURST_S := 1.0
+const BURST_SHARE := 0.10
+## Least play time between two burst_damage rows (one burst is one row).
+const BURST_GAP_S := 2.0
 
 var enabled := true          # off when the test scene runs (no files are written)
 var dir := DIR               # folder this session writes to
@@ -41,6 +46,8 @@ var _open: Dictionary = {}       # node id -> true while the node is available
 var _scan_due := false           # a node scan waits for the end of the frame
 var _scan_logs := false          # that scan follows a purchase or a Rebirth (a load or respec only takes a baseline)
 var _bought_since := 0           # node levels bought since the last run began
+var _hp_trail: Array = []         # [play time, hero HP] samples of the last BURST_S (burst_damage)
+var _burst_next := 0.0            # play time before which no new burst_damage row is written
 var _bought_for_run := 0         # node levels bought before this run began (its build)
 var _notice: CanvasLayer
 var _notice_text: Label
@@ -169,6 +176,7 @@ func _process(delta: float) -> void:
 		return
 	_check_floor()
 	var now := play_time(_run)
+	_check_burst(now)
 	if now >= _tick_next:
 		var span := now - _tick_time
 		var cps := (_earned - _tick_earned) / span if span > 0.0 else 0.0
@@ -225,6 +233,8 @@ func _on_state(s: int) -> void:
 func _begin_run(r: RunState) -> void:
 	_run = r
 	_run_id = Profile.runs + 1
+	_hp_trail.clear()
+	_burst_next = 0.0
 	_floor = 0
 	_region = 0
 	_top_floor = 0
@@ -327,6 +337,36 @@ func _killer() -> String:
 	if best == "":
 		return _monster(F, "boss") if _boss_t >= 0.0 else "unknown"
 	return _monster(F, best)
+
+
+## burst_damage (MC Round 18b): the hero lost more than BURST_SHARE of Max HP within BURST_S; the row names what was
+## hitting: monster x count (one hit each, before armor), the rage multiplier and the bodies in reach. Listens only.
+func _check_burst(now: float) -> void:
+	_hp_trail.append([now, _run.hero_hp])
+	while not _hp_trail.is_empty() and now - float(_hp_trail[0][0]) > BURST_S:
+		_hp_trail.pop_front()
+	var top := 0.0
+	for s: Array in _hp_trail:
+		top = maxf(top, float(s[1]))
+	var lost := top - _run.hero_hp
+	if now < _burst_next or _run.max_hp <= 0.0 or lost <= BURST_SHARE * _run.max_hp:
+		return
+	_burst_next = now + BURST_GAP_S
+	var F := _run.floor_num
+	var by: Dictionary = {}   # monster name -> [count, one hit]
+	var reach := 0
+	for e: Dictionary in RunManager.combat.enemies:
+		if float(e.get("hp", 0.0)) <= 0.0 or bool(e.get("harmless", false)) or float(e["dist"]) > float(e["stop"]) + 0.01:
+			continue
+		reach += 1
+		var name := _monster(F, "boss") if bool(e.get("boss", false)) else _monster(F, str(e.get("role", "")))
+		var cur: Array = by.get(name, [0, 0.0])
+		by[name] = [int(cur[0]) + 1, maxf(float(cur[1]), float(e.get("dmg", 0.0)))]
+	var parts: Array[String] = []
+	for n: String in by:
+		parts.append("%s x%d hit=%s" % [n, int(by[n][0]), _num(float(by[n][1]))])
+	_log("burst_damage", _run, {"details": "lost=%s;share=%s;reach=%d;rage=%s;crowd=%s;%s" % [_num(lost),
+		_num(lost / _run.max_hp), reach, _num(RunManager.rage_mult()), _num(Formulas.crowd_hit_mult(reach)), "|".join(parts)]})
 
 
 ## Name of the region monster that plays a role on floor F (regions.json), or the role itself.

@@ -320,3 +320,14 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Stamina in region 8: drain ~77/s on F73 with 20K max (tired warning "Tired in 47 s" at ~7.9K). So stamina comes back
   as a limit at region 8 – fine for now, just confirming AG's [high] note is real from the player side.
 - Merchant at F66: Node Ledger 54.6M / Focus Lens 29.1M / Trail Ration 29.1M – prices feel right vs ~100M coin.
+
+### Round 18b – MC (run 46, v0.32)
+- Endurance VI 5/5 + Endurance VII 2/4: stamina 46.2K. Stamina is no longer a limit at all (ended with 37.9K left).
+- Died on F74 at 3:46, killed by Sunmane Lion AGAIN (2 of 2 region 8 deaths). HP max 390K, regen 17.6K/s:
+  t175 307K -> t180 163K -> t185 64K -> recovered to 210K -> t200 183K -> t202.5 DEAD. That is 183K (47% Max HP) in
+  2.5 s. That is faster than the crowd pile-up I saw on F69; it looks like one Sunmane Lion hit/ability, or a few lions
+  at once.
+- Please check Sunmane Lion's numbers: hit damage vs a normal F74 enemy, attack speed, any charge/pounce/ability,
+  and how many can stand next to the hero. If it is an elite type, one hit should not take ~25%+ of Max HP.
+- Telemetry ask (cheap, helps me a lot): when the hero takes > 10% Max HP within 1 s, log a "burst_damage" event with the
+  top sources (enemy name x count, damage). Right now I only see 5 s HP ticks and the killer's name.

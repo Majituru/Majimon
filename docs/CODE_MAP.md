@@ -1222,6 +1222,9 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `SUMMARY_COLUMNS` | const | Columns of a run summary. |
 | `TICK_S` | const | Run seconds between two coins_tick rows. |
 | `NOTICE_S` | const | Seconds the F9 notice stays on screen. |
+| `BURST_S` | const | burst_damage (MC Round 18b): logged when the hero loses more than BURST_SHARE of Max HP within BURST_S of play time. |
+| `BURST_SHARE` | const |  |
+| `BURST_GAP_S` | const | Least play time between two burst_damage rows (one burst is one row). |
 | `_ready()` | func | Opens the log before the main scene starts its first run (the test scene writes nothing); F9 works while the game |
 | `_start(force := false)` | func | Creates this session's log file and starts listening; `force` opens it in the test scene too. |
 | `_listen(on: bool)` | func | Connects (or disconnects) the EventBus signals the log listens to. |
@@ -1244,6 +1247,7 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `_on_run_ended(reason: StringName, _floor_num: int)` | func | The run ended: a lost boss fight, the Endless unlock and the F999 finish, the run_ended row and the run summary. |
 | `_end_reason(reason: StringName)` | func | run_ended details: stamina_out, killed_by:<monster>, or the reason itself (retreat, gate, crown, f999, cap). |
 | `_killer()` | func | The monster that most likely landed the last hit: a boss on the field, else the attacking enemy with the highest |
+| `_check_burst(now: float)` | func | burst_damage (MC Round 18b): the hero lost more than BURST_SHARE of Max HP within BURST_S; the row names what was |
 | `_monster(F: int, role: String)` | func | Name of the region monster that plays a role on floor F (regions.json), or the role itself. |
 | `_on_node_bought(id: String, level: int, cost: float)` | func | A node level was bought: node_purchased with its cost and the balance left. |
 | `_on_nodes_changed()` | func | Nodes changed (a purchase, respec, Rebirth or a profile load): scan at the end of the frame. Only a scan after a |

@@ -7,6 +7,13 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.34 ile taşındı) update-v0.29 – Round 14b (guide parse error, boss HP between) (2026-12-13)
+- AG Review 39 (yüksek): `guide_layer.gd::text` statik fonksiyonda `tr()` çağırıyordu; betik derlenmiyor, hiçbir kılavuz açılmıyordu → `TranslationServer.translate`.
+- MC Round 14b: Boss canı sürü çarpanının ^`boss_horde_share` (0,5) üssüyle büyür (v0.28'de 0; F60 60M → 109M, F50 16M); kartsız da 2–4 run'da kesilebilmeli.
+- AG Review 38: `BossAI.poisoned` Earth Fusion zehrini de (`<fusion>~earth`) sayar (sim zaten sayıyordu).
+- Doğrulama: hızlı sim (4 tohum) Act 1 3,3–3,7 sa, normal Boss en çok 8 run; 54 oyun betiği autoload'larla yüklendi (yeni kontrol, eski hatayı yakalıyor). v0.23 arşive.
+
+
 ## (özet, update-v0.33 ile taşındı) update-v0.28 – Round 14 (boss HP without horde, later Boss Rage) (2026-12-13)
 - MC Round 14: Boss canı sürü çarpanıyla büyümüyor (`sim.py::boss_hp`, `Formulas.boss_hp`; F60 195M → 60M, F50 27M → 9,9M); `boss_rage_start_s` 45 → 60.
 - Hızlı sim (analyze, 4 tohum, MC'nin isteğiyle): Act 1 3,3–3,6 sa, normal Boss en çok 8 run, ilk Boss 14 dk; pacing değişmedi (sim oyuncusu Boss'larda duvara çarpmıyordu).
