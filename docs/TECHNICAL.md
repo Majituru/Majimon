@@ -304,7 +304,7 @@ IDLE → START (başlangıç katı S, 0 MonCoin, tam Stamina, B = Rekor Boss)
   - Kart hakkı yalnızca `floor_num > last_card_floor` iken doğar; tekrar oynanan kat ikinci hak vermez. Teklif, Later ya da çıkıştan sonra aynı gelir.
   - JSON sayıları float döner. `RunState.unpack` ve `Profile.from_dict`, alanın tipine göre `int()` çevirir.
   - Okuma `JSON.new().parse` ile yapılır; bozuk `.json` motor hatası basmaz, `.bak` denenir. `migrate` her sürümü sırayla yükseltir (şimdilik sürüm 1).
-  - Profil yuvaları: `user://save_{0..2}.json`, son yuva `user://meta.json`. Ana Menü → Profile ile yuva seçilir; seçimde önce mevcut yuva yazılır.
+  - Profil yuvaları: `user://save_{0..2}.json`, son yuva `user://meta.json`, profiller arası veri (görülen kılavuzlar) `user://account.json` (`SaveManager.guides_seen` / `mark_guide`; dosya yoksa yuvaların görülen kılavuzlarından kurulur). Ana Menü → Profile ile yuva seçilir; seçimde önce mevcut yuva yazılır.
   - Kayıt silme (karar 12 Aralık 2026, GDD §14.3): `game/scenes/ui/main_menu.gd::_delete_button` dolu yuvanın yanına çöp kutusu koyar. İlk tıklama `DELETE_ARM_S` (3 sn) kurar, ikinci tıklama `profile_deleted` sinyalini verir. `game/scenes/main.gd::_delete_profile` `game/autoload/save_manager.gd::delete_slot` ile `.json` / `.bak` / `.tmp` dosyalarını siler; etkin yuvada önce `RunManager.suspend`, sonra `load_slot` (yeni profil). Menü `show_menu(notice)` ile seçici açık ve "Profile deleted" yazısıyla döner.
   - Run tohumu `Profile.run_seed()` = `hash([profile_seed, runs])`.
 

@@ -11,6 +11,8 @@ var dir := "user://"          # tests point this at a scratch folder
 var slot := 0                  # active profile slot
 var autosave := true           # off in tests and developer runs
 var _pending := false
+var _account: Dictionary = {}    # account.json: data shared by every profile (guides seen)
+var _account_dir := ""           # dir the account data was read from ("" = not read yet)
 
 
 ## Saves on quit (window close) so the floor's NodeCoin guard and card state are current.
@@ -130,6 +132,56 @@ func slot_info(s: int) -> Dictionary:
 		"name": str(data.get("hero_name", "")), "best_floor": int(data.get("best_floor", 0)),
 		"runs": int(st.get("runs", 0)), "rebirths": int(data.get("rebirths", 0)), "in_run": data.get("run") != null,
 	}
+
+
+## Guides already shown on this computer (MC Round 22, user: once per account, not per profile): id -> true. Kept in
+## account.json beside the slots, so deleting or making a profile does not show them again.
+func guides_seen() -> Dictionary:
+	if _account_dir != dir:
+		_account_dir = dir
+		_account = {}
+		var p := dir + "account.json"
+		if FileAccess.file_exists(p):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))
+			if parsed is Dictionary:
+				_account = parsed
+		else:   # first start with account data: guides any existing profile has seen count as seen
+			var g0 := {}
+			for s in SLOTS:
+				var hs: Variant = read_slot(s).get("hints_seen", {})
+				if hs is Dictionary:
+					for k: String in hs:
+						if k.begins_with("guide_"):
+							g0[k.trim_prefix("guide_")] = true
+			_account["guides_seen"] = g0
+	var g: Variant = _account.get("guides_seen", {})
+	return g if g is Dictionary else {}
+
+
+## Records a shown guide for every profile (only when saving is on: tests and the test profile write nothing).
+func mark_guide(id: String) -> void:
+	if not autosave:
+		return
+	var g := guides_seen()
+	g[id] = true
+	_account["guides_seen"] = g
+	_write_account()
+
+
+## Forgets every shown guide (Settings: Show guides again).
+func reset_guides() -> void:
+	guides_seen()
+	_account["guides_seen"] = {}
+	_write_account()
+
+
+## Writes account.json (data shared by all profiles).
+func _write_account() -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open(dir + "account.json", FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_account))
+		f.close()
 
 
 ## Remembers the last active slot.

@@ -424,3 +424,11 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Still open from before: Solar Griffin 54 s near-zero damage vs 18 s kill (Round 20); stamina drain ramp not
   resetting per floor (Round 20b).
 - MC will retest from a FRESH profile after #1 lands (user allowed deleting profiles), to see regions 1-3 again.
+
+## Round 22 – USER REQUEST (21:18): guides once per account
+- Guides/tutorial pop-ups must show only once per ACCOUNT (not once per profile): after a guide has been seen on any
+  profile, a new/deleted-and-recreated profile must not show it again. Add a Settings option so the player can turn
+  guides back on (e.g. "Show tutorials again" / reset seen guides).
+- Context: on my fresh Profile 1 (after deleting the old one) every guide showed again and paused the game.
+- Small UX note from the same test: the profile delete confirm ("Click again to delete") only worked with a fast
+  double-click; two single clicks ~1-2 s apart did not delete. Maybe the confirm window is very short.

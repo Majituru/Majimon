@@ -1,5 +1,6 @@
 ## Guides (GDD 12.4): the first time the player can use a feature the game stops, lights the place up and says how.
-## An action guide ends when the player does the thing; an info guide ends with "Got it". Each shows once per profile.
+## An action guide ends when the player does the thing; an info guide ends with "Got it". Each shows once on this
+## computer, for every profile (MC Round 22); Settings can show them again.
 class_name Guide
 extends RefCounted
 
@@ -16,14 +17,23 @@ static var enabled := true
 static var _start: Dictionary = {}   # values remembered when a guide opens (levels, counters)
 
 
-## The guide was already shown on this profile.
+## The guide was already shown on this profile or on any other profile of this computer.
 static func seen(id: String) -> bool:
-	return Profile.hints_seen.has("guide_" + id)
+	return Profile.hints_seen.has("guide_" + id) or SaveManager.guides_seen().has(id)
 
 
-## Marks a guide as shown.
+## Marks a guide as shown, on this profile and for the whole account.
 static func mark(id: String) -> void:
 	Profile.hints_seen["guide_" + id] = true
+	SaveManager.mark_guide(id)
+	SaveManager.request_save()
+
+
+## Settings: every guide shows once more (account list and this profile's marks are cleared).
+static func reset_seen() -> void:
+	SaveManager.reset_guides()
+	for id: String in STEPS:
+		Profile.hints_seen.erase("guide_" + id)
 	SaveManager.request_save()
 
 

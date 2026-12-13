@@ -26,7 +26,7 @@ var _slots: PanelContainer
 var _name: Label
 
 ## Seconds a profile's Delete button stays armed after its first click (a second click deletes, as Retreat).
-const DELETE_ARM_S := 3.0
+const DELETE_ARM_S := 5.0
 
 
 ## Builds the menu.
@@ -225,6 +225,7 @@ func _delete_button(s: int) -> Button:
 		_disarm_delete()
 		_delete_slot = s
 		_delete_left = DELETE_ARM_S
+		d.tooltip_text = ""   # a tooltip that opens over the armed button swallowed a slow second click (MC Round 22)
 		for st: String in ["normal", "hover", "pressed"]:
 			d.add_theme_stylebox_override(st, UiTheme.box(UiTheme.RETREAT, 14, Color("#B4475F"), 2))
 		(d.get_child(0) as UiIcon).color = Color.WHITE
@@ -240,6 +241,7 @@ func _delete_button(s: int) -> Button:
 func _disarm_delete() -> void:
 	if _delete_buttons.has(_delete_slot):
 		var d: Button = _delete_buttons[_delete_slot]
+		d.tooltip_text = tr("ui.menu.delete_save")
 		for st: String in ["normal", "hover", "pressed"]:
 			d.remove_theme_stylebox_override(st)
 		(d.get_child(0) as UiIcon).color = UiTheme.TEXT_DIM

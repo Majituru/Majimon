@@ -127,6 +127,17 @@ func _build_display(v: VBoxContainer) -> void:
 	gsw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	gsw.toggled.connect(func(on: bool) -> void: _set_value("guides", on, false))
 	gh.add_child(gsw)
+	# guides show once per computer; this brings them all back (MC Round 22)
+	var rb := Button.new()
+	rb.text = tr("ui.settings.guides_reset")
+	rb.tooltip_text = tr("ui.settings.guides_reset_tip")
+	rb.focus_mode = Control.FOCUS_NONE
+	rb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rb.pressed.connect(func() -> void:
+		Guide.reset_seen()
+		rb.text = tr("ui.settings.guides_reset_done")
+		rb.disabled = true)
+	gh.add_child(rb)
 
 
 ## Label and a row of choice buttons in an inset; the current value is gold.

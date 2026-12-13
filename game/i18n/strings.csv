@@ -388,7 +388,10 @@ ui.guide.auto_strike,"The hero now aims and strikes by itself: no need to keep t
 ui.guide.start_wave.title,Ready when you are
 ui.guide.start_wave,"Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Floor to begin."
 ui.settings.guides,Guides
-ui.settings.guides_tip,Pause the game and show how a new feature works the first time you can use it.
+ui.settings.guides_tip,"Pause the game and show how a new feature works the first time you can use it. Each guide shows once on this computer, for every profile."
+ui.settings.guides_reset,Show guides again
+ui.settings.guides_reset_tip,"Every guide shows once more, on every profile."
+ui.settings.guides_reset_done,Guides will show again
 ui.hint.mutatecoin,Region Bosses drop MutateCoin. Use it on special Nodes.
 ui.hint.boss_pass,Bosses you have beaten step aside. Their rewards are still yours.
 ui.hint.blitz,"The regions below your start floor are finished: you skip them. Their cards are yours and Head Start gave you MonCoin. Build your army, then press Start Floor."

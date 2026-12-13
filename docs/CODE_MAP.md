@@ -1183,6 +1183,10 @@ _extends Node — Save files (GDD 14.3): one JSON per profile slot, atomic write
 | `load_slot(s: int)` | func | Loads a slot into Profile (a fresh profile when the slot is empty) and makes it active; returns the saved run or null. |
 | `delete_slot(s: int)` | func | Deletes a slot's save files (.json, .bak, .tmp): the slot is empty again (GDD 14.3). The caller reloads the active |
 | `slot_info(s: int)` | func | Short facts of a slot for the profile picker ({} when empty). |
+| `guides_seen()` | func | Guides already shown on this computer (MC Round 22, user: once per account, not per profile): id -> true. Kept in |
+| `mark_guide(id: String)` | func | Records a shown guide for every profile (only when saving is on: tests and the test profile write nothing). |
+| `reset_guides()` | func | Forgets every shown guide (Settings: Show guides again). |
+| `_write_account()` | func | Writes account.json (data shared by all profiles). |
 | `_write_meta()` | func | Remembers the last active slot. |
 | `last_slot()` | func | Last active slot (0 when unknown). |
 
@@ -2304,8 +2308,9 @@ _class_name Guide · extends RefCounted — Guides (GDD 12.4): the first time th
 | `STEPS` | const | Guide ids in the order they are checked. |
 | `INFO` | const | Guides that only explain (closed with "Got it"); the others wait for the player's action. |
 | `GAP_S` | const | Seconds between two guides, so they never chain without a breath. |
-| `seen(id: String)` | static func | The guide was already shown on this profile. |
-| `mark(id: String)` | static func | Marks a guide as shown. |
+| `seen(id: String)` | static func | The guide was already shown on this profile or on any other profile of this computer. |
+| `mark(id: String)` | static func | Marks a guide as shown, on this profile and for the whole account. |
+| `reset_seen()` | static func | Settings: every guide shows once more (account list and this profile's marks are cleared). |
 | `active()` | static func | Guides are on in the settings and for this session. |
 | `due(run: RunState, st: int)` | static func | The first guide whose moment has come ("" when none): the run is in play and the feature can be used right now. |
 | `_ready_now(id: String, run: RunState, fighting: bool)` | static func | The moment of one guide has come. |
@@ -2876,7 +2881,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 406 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 409 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)
