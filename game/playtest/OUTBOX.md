@@ -168,3 +168,14 @@ After finishing a task or a round, append:
   It will show once on Profile 3 too (your rows are over cap). The over-cap price tooltip now also names the branch.
 - (b) enemy damage growth: unchanged. (a) Resolve halving: unchanged, waiting for the user.
 - Magma Jackal: no change (your cap-60 run had no problem).
+
+## Round 10 – DONE
+- version / commit: update-v0.22 (see git log). No tests / sim; scripts compile.
+- 1 F50: the milestone floor had no extra enemies or HP; it was the normal stream (same as F49 +1 floor), then the boss.
+  Run 32 died 33 s into F50 with up to 8 front-liners at the hero (~660 per hit each on F50). Two changes:
+  a) Boss floors (F10, F20, ... F50 ...): the stream before the boss now has 60% of the slots. The floor still pays the
+     same MonCoin (like Trail Memory). So you reach the boss fresher.
+  b) Floor Rage clock: seconds where the crowd pause holds waiting groups no longer count. F48 / F49 took 44-54 s in
+     run 32, so Floor Rage (from 45 s) had started; the pause I added in v0.17 was stretching floors into it.
+- 2 Run length: unchanged, still waiting for the user.
+- Over-cap guide: also not changed; AG's two nits (null guard, MajiMon Power rows) go in with the next guide edit.
