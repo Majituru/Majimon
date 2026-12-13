@@ -54,11 +54,26 @@ static func hero_max_hp(hp_add: float, vitality_level: int, hp_mult: float) -> f
 	return round_stat((float(_p()["hero_base_hp"]) + hp_add) * V(vitality_level) * hp_mult)
 
 
-## Horde (GDD 2.3): pack size of one wave slot. Region 1 is 1, then +horde_per_region a region, at most horde_max.
-## A pack has the damage and coin of one monster and pack_hp_mult times its HP; its members carry equal shares.
-static func horde_size(F: int) -> int:
+## Per-floor difficulty (decision 13 Dec 2026 (4)): region counter that is a whole number mid-region (F5.5 = 0,
+## F15.5 = 1 ...); above F200 (Endless) it stays at the middle of region 20.
+static func region_pos(F: int) -> float:
 	var P := _p()
-	return mini(int(P["horde_max"]), 1 + (region_number(F) - 1) * int(P["horde_per_region"]))
+	var every := float(P["boss_every"])
+	var f := minf(float(F), float(P["act2_last_floor"]) - (every - 1.0) / 2.0)
+	return (f - 1.0 - (every - 1.0) / 2.0) / every
+
+
+## Mean horde members per floor slot (continuous): 1 + horde_per_region x region_pos, at least 1, at most horde_max.
+static func horde_members(F: int) -> float:
+	var P := _p()
+	return minf(float(P["horde_max"]), maxf(1.0, 1.0 + float(P["horde_per_region"]) * region_pos(F)))
+
+
+## Horde (GDD 2.3): pack size of floor slot i. The mean is horde_members(F); its fraction spreads over the slots
+## (slot i rounds up with offset ((37 i) mod 100) / 100), so every floor has a few more monsters than the last.
+## A pack has the damage and coin of one monster and pack_hp_mult times its HP; its members carry equal shares.
+static func horde_size(F: int, i: int = 0) -> int:
+	return int(minf(float(_p()["horde_max"]), floorf(horde_members(F) + float((37 * i) % 100) / 100.0)))
 
 
 ## Non-cycling region number 1..20 (Endless stays at 20); drives Stamina drain and the element advantage.
@@ -69,13 +84,14 @@ static func region_number(F: int) -> int:
 	return mini((F - 1) / per + 1, int(P["act2_last_floor"]) / per)
 
 
-## Base Stamina drain per second on floor F (region 1: base; region r: round(r2 x growth^(r-2))).
+## Base Stamina drain per second on floor F (decision 13 Dec 2026 (4), grows every floor): the larger of the linear part
+## base + per_floor x (F - 1) and the exponential part r2 x growth^(region_pos - 1) (from mid region 2 on); flat above F200.
 static func stamina_drain(F: int) -> float:
 	var P := _p()
-	var r := region_number(F)
-	if r <= 1:
-		return float(P["stamina_drain_base"])
-	return floorf(float(P["stamina_drain_r2"]) * pow(float(P["stamina_drain_growth"]), r - 2) + 0.5)
+	var lin := float(P["stamina_drain_base"]) + float(P["stamina_drain_per_floor"]) * (minf(float(F), float(P["act2_last_floor"])) - 1.0)
+	var x := region_pos(F)
+	var expo := float(P["stamina_drain_r2"]) * pow(float(P["stamina_drain_growth"]), x - 1.0) if x >= 1.0 else 0.0
+	return maxf(lin, expo)
 
 
 ## Max Stamina steps: one per Region Boss from stamina_step_from_boss up to the Record Boss (0 in Act 1, capped).
@@ -113,11 +129,41 @@ static func run_region(F: int, S: int) -> int:
 	return maxi(0, (F - 1) / per - (S - 1) / per)
 
 
-## Floor-clear Stamina refund share (GDD 2.6, decision 12 Dec 2026 (5)): floor_clear_stamina in the run's first region,
-## floor_clear_decay less in each new region of the run (never below 0).
+## Floor-clear Stamina refund share (GDD 2.6, decision 13 Dec 2026): of the Stamina spent on the fought floor,
+## floor_refund_share comes back, floor_refund_decay less in each new region of the run (never below 0).
 static func floor_refund(F: int, S: int) -> float:
 	var P := _p()
-	return maxf(0.0, float(P["floor_clear_stamina"]) - float(P["floor_clear_decay"]) * run_region(F, S))
+	return maxf(0.0, float(P["floor_refund_share"]) - float(P["floor_refund_decay"]) * run_region(F, S))
+
+
+## Region-start ramp (GDD 2.4, decision 13 Dec 2026): a run that starts at a region's first floor above F1 meets lighter
+## first start_ramp_floors floors, factor 1 - cut x (n - k) / n (k = F - S; 1 afterwards). Enemy HP and damage use
+## start_ramp_cut, Stamina drain start_ramp_drain_cut.
+static func start_ramp(F: int, S: int, cut: float) -> float:
+	var P := _p()
+	var k := F - S
+	var n := int(P["start_ramp_floors"])
+	if S <= 1 or (S - 1) % int(P["boss_every"]) != 0 or k < 0 or k >= n:
+		return 1.0
+	return 1.0 - cut * float(n - k) / float(n)
+
+
+## Start purse (GDD 2.4, decision 13 Dec 2026 (4), self-adjusting): a run above F1 starts with start_purse_share of the
+## MonCoin earned the last time on the skipped floors (f < S). `pairs` are [floor, MonCoin] records (Profile.floor_coin);
+## -1 when no floor of the region below S is recorded (the caller falls back to start_purse_floors floors of income); 0 on F1.
+static func start_purse(S: int, pairs: Array) -> float:
+	var P := _p()
+	if S <= 1:
+		return 0.0
+	var below := 0.0
+	var recent := false
+	for pr: Variant in pairs:
+		var f := int((pr as Array)[0])
+		var c := float((pr as Array)[1])
+		if f < S and c > 0.0:
+			below += c
+			recent = recent or f >= S - int(P["boss_every"])
+	return float(P["start_purse_share"]) * below if recent else -1.0
 
 
 ## Run Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): Stamina drain x run_fatigue for each new region of the run.
@@ -131,32 +177,18 @@ static func late_fatigue_mult(run_seconds: float) -> float:
 	return pow(2.0, over / float(_p()["late_fatigue_double_s"]))
 
 
-## Boss Streak balance (GDD 2.4, decision 12 Dec 2026 (7)): the smaller of the NodeCoin spent on Stamina and on HP / Armor Nodes over the larger (0..1).
-static func streak_balance(stamina_nc: float, survival_nc: float) -> float:
-	var big := maxf(stamina_nc, survival_nc)
-	return 0.0 if big <= 0.0 else minf(stamina_nc, survival_nc) / big
-
-
-## Boss Streak damage per stack: streak_dmg + streak_bal_bonus x balance (a one-sided build stays at the base).
-static func streak_dmg_per(balance: float) -> float:
-	return float(_p()["streak_dmg"]) + float(_p()["streak_bal_bonus"]) * balance
-
-
 ## Overrun window in seconds: overrun_s in Acts 1-2, endless_overrun_s above F200 (decision 12 Dec 2026 (7)).
 static func overrun_window(F: int) -> float:
 	return float(_p()["endless_overrun_s"]) if F > int(_p()["act2_last_floor"]) else float(_p()["overrun_s"])
 
 
-## Boss Streak stat value (GDD 2.4, decision 12 Dec 2026 (5)): (1+per)^min(stacks, streak_max) - 1; stacks multiply.
-static func streak_pct(stacks: int, per: float) -> float:
-	return pow(1.0 + per, mini(stacks, int(_p()["streak_max"]))) - 1.0
-
-
-## Region element advantage: bonus + step x ((region - 1) / tier).
+## Region element advantage (continuous per floor, decision 13 Dec 2026 (4)): bonus + step x clamp((region_pos -
+## (tier - 1) / 2) / tier, 0, 3); the old step value sits in the middle of each tier-region band.
 static func region_advantage(F: int) -> float:
 	var P := _p()
-	@warning_ignore("integer_division")
-	return float(P["region_advantage_bonus"]) + float(P["region_advantage_step"]) * float((region_number(F) - 1) / int(P["region_advantage_tier"]))
+	var tier := float(P["region_advantage_tier"])
+	var steps := minf(3.0, maxf(0.0, (region_pos(F) - (tier - 1.0) / 2.0) / tier))
+	return float(P["region_advantage_bonus"]) + float(P["region_advantage_step"]) * steps
 
 
 ## Front-row enemy damage per hit on floor F.
@@ -209,32 +241,34 @@ static func boss_hp(F: int, asc: int = 0) -> float:
 	return round_stat(hp(F, asc) * m * boss_act2_mult(F) * horde_hp_mult(F))
 
 
-## Horde HP multiplier (Balance v5, GDD 2.3): members carry their own HP, max(1, pack size x horde_member_hp); bosses
+## Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses
 ## grow with it too. Coins do not change (a pack splits its slot's coin among its members).
 static func horde_hp_mult(F: int) -> float:
-	return maxf(1.0, horde_size(F) * float(_p()["horde_member_hp"]))
+	return maxf(1.0, horde_members(F) * float(_p()["horde_member_hp"]))
 
 
-## HP multiplier of a wave pack: the horde multiplier x act2_wave_growth per region above F100 (bosses: boss_act2_mult).
-static func pack_hp_mult(F: int) -> float:
+## Act 2 step (continuous, decision 13 Dec 2026 (4)): 0 up to F100, then 0.1 a floor (F110 = 1, F200 = 10; the old
+## whole step on Boss floors), at most boss_act2_steps_max.
+static func act2_steps(F: int) -> float:
 	var P := _p()
-	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
-	return horde_hp_mult(F) * pow(float(P["act2_wave_growth"]), steps)
+	return minf(float(P["boss_act2_steps_max"]), maxf(0.0, float(F - int(P["act1_last_floor"])) / float(P["boss_every"])))
+
+
+## HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) (bosses: boss_act2_mult).
+static func pack_hp_mult(F: int) -> float:
+	return horde_hp_mult(F) * pow(float(_p()["act2_wave_growth"]), act2_steps(F))
 
 
 ## Elemental Ward (Balance v5, GDD 3.1): Act 2 monsters cut the damage of Majimon that are not Fusions by
-## act2_ward_per_region per region above F100 (at most act2_ward_max); Fusions and the Mouse hit in full. 1 in Act 1.
+## act2_steps(F) x act2_ward_per_region (at most act2_ward_max); Fusions and the Mouse hit in full. 1 in Act 1.
 static func act2_ward(F: int) -> float:
 	var P := _p()
-	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
-	return 1.0 - minf(float(P["act2_ward_max"]), float(P["act2_ward_per_region"]) * steps)
+	return 1.0 - minf(float(P["act2_ward_max"]), float(P["act2_ward_per_region"]) * act2_steps(F))
 
 
-## Act 2 Boss HP multiplier (GDD 7.1): boss_act2_growth per region above F100, at most boss_act2_steps_max steps.
+## Act 2 Boss HP multiplier (GDD 7.1): boss_act2_growth^act2_steps(F) (F110 = 1 step ... F200 = 10; flat in Endless).
 static func boss_act2_mult(F: int) -> float:
-	var P := _p()
-	var steps := mini(int(P["boss_act2_steps_max"]), maxi(0, (F - 1) / 10 - 9))
-	return pow(float(P["boss_act2_growth"]), steps)
+	return pow(float(_p()["boss_act2_growth"]), act2_steps(F))
 
 
 ## Enemy damage multiplier after `rebirths` Rebirths (GDD 7.1); enemy HP does not change.
@@ -377,10 +411,12 @@ static func map_spawn_distance(F: int) -> float:
 	return minf(float(P["map_spawn_max_px"]), float(P["map_spawn_base_px"]) + float(P["map_spawn_step_px"]) * (region_number(F) - 1))
 
 
-## Capacity of floor F's map (GDD 2.3): at most this many packs on the field at once; the rest wait at the gate.
+## Capacity of floor F's map (GDD 2.3): at most this many packs on the field at once; the rest wait at the gate. Per floor:
+## round(map_cap_base + map_cap_step x region_pos), at least map_cap_base, at most map_cap_max.
 static func map_cap(F: int) -> int:
 	var P := _p()
-	return int(minf(float(P["map_cap_max"]), float(P["map_cap_base"]) + float(P["map_cap_step"]) * (region_number(F) - 1)))
+	var base := float(P["map_cap_base"])
+	return int(minf(float(P["map_cap_max"]), maxf(base, floorf(base + float(P["map_cap_step"]) * region_pos(F) + 0.5))))
 
 
 ## Speed multiplier of floor F's map (GDD 2.3): creatures cross every map in the same time (spawn distance / base).
@@ -388,11 +424,21 @@ static func map_speed_mult(F: int) -> float:
 	return map_spawn_distance(F) / float(_p()["map_spawn_base_px"])
 
 
-## Crowd stream (GDD 2.3): slots of one group, ceil(slots / groups), small on the first floors (group_first + F - 1); from region dense_from_region up to F200 the floor comes in floor_groups_dense groups.
+## Groups of floor F (decision 13 Dec 2026 (4)): floor_groups on F1, rising evenly to floor_groups_dense on the first floor
+## of region dense_from_region (rounded); Endless (above F200) floor_groups (decision 12 Dec 2026 (7)).
+static func floor_groups(F: int) -> int:
+	var P := _p()
+	if F > int(P["act2_last_floor"]):
+		return int(P["floor_groups"])
+	var span := float(P["boss_every"]) * (float(P["dense_from_region"]) - 1.0)
+	var x := minf(1.0, maxf(0.0, float(F - 1) / span))
+	return int(floorf(float(P["floor_groups"]) + (float(P["floor_groups_dense"]) - float(P["floor_groups"])) * x + 0.5))
+
+
+## Crowd stream (GDD 2.3): slots of one group, ceil(slots / floor_groups(F)), small on the first floors (group_first + F - 1).
 static func group_size(F: int, n_slots: int) -> int:
 	var P := _p()
-	var dense := region_number(F) >= int(P["dense_from_region"]) and F <= int(P["act2_last_floor"])
-	var groups := int(P["floor_groups_dense"]) if dense else int(P["floor_groups"])
+	var groups := floor_groups(F)
 	@warning_ignore("integer_division")
 	var g := (n_slots + groups - 1) / groups
 	return maxi(1, mini(g, int(P["group_first"]) + F - 1))

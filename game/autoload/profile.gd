@@ -29,6 +29,7 @@ var rebirths := 0
 var crown := false
 var boss_killed_cycle: Array[int] = []
 var cycle_cleared := 0                 # highest boss floor a run of this cycle went past by play (kill or Boss Pass): start floors
+var floor_coin: Dictionary = {}       # floor -> MonCoin earned the last time it was finished (the start purse, decision 13 Dec 2026 (4))
 var runs := 0
 var best_floor := 0                    # highest floor reached in any run (main menu)
 var start_floor := 0                   # Revive start floor chosen in the Node Tree (0 = the highest; GDD 2.4)
@@ -69,6 +70,7 @@ func reset() -> void:
 	crown = false
 	boss_killed_cycle = []
 	cycle_cleared = 0
+	floor_coin = {}
 	runs = 0
 	best_floor = 0
 	start_floor = 0
@@ -155,12 +157,28 @@ func to_dict() -> Dictionary:
 		"endless": {"asc": asc, "record": endless_record, "rewarded": endless_rewarded, "complete": eternity_complete},
 		"fusion_collection": fusion_collection.duplicate(), "fusion_favorites": fusion_favorites.duplicate(),
 		"boss_killed_cycle": boss_killed_cycle.duplicate(), "boss_killed_ever": boss_killed_ever.duplicate(),
-		"cycle_cleared": cycle_cleared,
+		"cycle_cleared": cycle_cleared, "floor_coin": _floor_coin_json(),
 		"best_floor": best_floor, "start_floor": start_floor, "crown": crown, "prologue_done": prologue_done,
 		"automation": automation.duplicate(true), "backline": backline.duplicate(), "focus": focus.duplicate(),
 		"hints_seen": hints_seen.duplicate(), "settings": settings.duplicate(true), "stats": st,
 		"achievements": achievements.duplicate(), "evolved_classes": evolved_classes.duplicate(),
 	}
+
+
+## floor_coin with string keys (JSON object keys are strings).
+func _floor_coin_json() -> Dictionary:
+	var out := {}
+	for f: int in floor_coin:
+		out[str(f)] = floor_coin[f]
+	return out
+
+
+## The floor records as [floor, MonCoin] pairs for Formulas.start_purse.
+func floor_coin_pairs() -> Array:
+	var out := []
+	for f: int in floor_coin:
+		out.append([f, float(floor_coin[f])])
+	return out
 
 
 ## Restores the profile from save JSON (JSON numbers come back as float: ints are converted).
@@ -207,6 +225,9 @@ func from_dict(d: Dictionary) -> void:
 	for f in d.get("boss_killed_ever", []):
 		boss_killed_ever.append(int(f))
 	cycle_cleared = int(d.get("cycle_cleared", record_boss()))
+	var fc: Dictionary = d.get("floor_coin", {})
+	for k: String in fc:
+		floor_coin[int(k)] = float(fc[k])
 	best_floor = int(d.get("best_floor", 0))
 	start_floor = int(d.get("start_floor", 0))
 	crown = bool(d.get("crown", false))
@@ -279,20 +300,6 @@ func node_stat(stat: String) -> float:
 ## Current level of a Normal Node (0 if not bought).
 func node_level(id: String) -> int:
 	return int(nodes.get(id, 0))
-
-
-## Boss Streak balance of this profile (GDD 2.4, decision 12 Dec 2026 (7)): NodeCoin spent on Stamina vs HP / Armor Nodes (nodes.json streak_side).
-func streak_balance() -> float:
-	var spent := {"stamina": 0.0, "survival": 0.0}
-	for id: String in nodes:
-		var n: Dictionary = GameData.node_by_id.get(id, {})
-		var side := str(n.get("streak_side", ""))
-		if side == "":
-			continue
-		var costs: Array = n["costs"]
-		for L in mini(int(nodes[id]), costs.size()):
-			spent[side] += float(costs[L])
-	return Formulas.streak_balance(float(spent["stamina"]), float(spent["survival"]))
 
 
 ## Record Boss: highest boss floor killed in this rebirth cycle (0 = none).
@@ -519,6 +526,7 @@ func do_rebirth() -> void:
 	mutatecoin = int(P["mutate_abundance_rebirth_mc"]) if has_rb("rb_mutate_abundance_2") else 0
 	boss_killed_cycle = []
 	cycle_cleared = 0   # Remembered Path's bosses below do not open start floors: the player must play the region
+	floor_coin = {}     # the new cycle's floors pay more: the start purse is measured again
 	if has_rb("rb_remembered_path"):
 		var every := int(P["boss_every"])
 		for f in range(every, Formulas.remembered_path_floor(rebirths) + 1, every):

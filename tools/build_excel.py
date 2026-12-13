@@ -168,7 +168,7 @@ SHEETS_DOC = [
     ("Kat_Tablosu", "F1–F200 ve Endless örnek katları: düşman HP/hasar, Boss HP, taban ve oyuncu (Rebirth çarpanlı) düşümleri, Stipend, Fusion ücreti."),
     ("Upgrade", "Realm Upgrade satırları, seviye fiyatları ve M(L)/V(L)/P(L) güç eğrileri."),
     ("Birimler", "Majimon birim fiyatı (sınıf başına k. birim) ve kümülatif maliyet."),
-    ("Stamina", "Stamina (run saati): bölge başına saniyelik tüketim, element avantajı ve Rebirth başına taban Max Stamina."),
+    ("Stamina", "Stamina (run saati): bölgenin ilk ve son katındaki saniyelik tüketim, element avantajı ve Rebirth başına taban Max Stamina."),
     ("Siniflar", "9 sınıfın temel/evolved statları, temel DPS ve 8 pasif."),
     ("Fusion", "28 Fusion tarifi; malzeme Evolved adları formülle bulunur."),
     ("Nodelar", "92 Node: dal, konum, efekt, açıklama ve toplam fiyat."),
@@ -480,22 +480,39 @@ ws.freeze_panes = "A5"
 # ===========================================================================
 # 7b) Stamina
 # ===========================================================================
-ws = sheet("Stamina", [10, 14, 16, 18, 4, 12, 20, 22])
+ws = sheet("Stamina", [10, 14, 16, 16, 18, 12, 20, 22])
 title(ws, "Stamina (run saati)", "Max Stamina = round((p_stamina_base + düz eklemeler) × yüzde çarpanı × p_stamina_step_mult^basamak). Basamak: Rekor Boss F100 ve üstüyse (Rekor Boss − p_stamina_step_from_boss)/10 + 1, en çok p_stamina_step_max (Act 1'de 0). "
-      "Tüketim kat savaşında ve kat geçişinde işler; Overrun katlarında, Revive durağında ve Boss savaşında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurur.")
-hdr(ws, 4, ["Bölge", "Katlar", "Tüketim (/sn)", "Element avantajı", "", "Basamak (Rekor Boss)", "Taban Max Stamina", "Node'suz süre, bölge 1 (sn)"])
+      "Tüketim kat başına büyür (karar 13 Aralık 2026 (4)): doğrusal kısım p_stamina_drain_base + p_stamina_drain_per_floor × (F − 1) ile üstel kısım p_stamina_drain_r2 × p_stamina_drain_growth^(bölge sayacı − 1)'in büyüğü; bölge sayacı = (F − 1 − 4,5) / 10 (bölge ortasında tam sayı). "
+      "Tüketim kat savaşında, Boss savaşında ve kat geçişinde işler; Overrun katlarında ve Revive durağında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurmaz; savaşılan kat o katta harcananın p_floor_refund_share'ini geri verir.")
+hdr(ws, 4, ["Bölge", "Katlar", "Tüketim, ilk kat (/sn)", "Tüketim, son kat (/sn)", "Element avantajı, son kat", "Basamak (Rekor Boss)", "Taban Max Stamina", "Node'suz süre, bölge 1 (sn)"])
+
+
+def _rpos(f):
+    """Bolge sayaci (sim.region_pos) Excel formulu: f kat ifadesi."""
+    return "((MIN(%s,p_act2_last_floor-(p_boss_every-1)/2)-1-(p_boss_every-1)/2)/p_boss_every)" % f
+
+
+def _drain(f):
+    """sim.stamina_drain Excel formulu."""
+    rp = _rpos(f)
+    return ("MAX(p_stamina_drain_base+p_stamina_drain_per_floor*(MIN(%s,p_act2_last_floor)-1),"
+            "IF(%s>=1,p_stamina_drain_r2*p_stamina_drain_growth^(%s-1),0))" % (f, rp, rp))
+
+
 r = 4
 for g in range(1, 21):
     r += 1
     put(ws, r, 1, g, "in")
     put(ws, r, 2, "F%d–F%d" % ((g - 1) * 10 + 1, g * 10))
-    put(ws, r, 3, "=IF(A{0}=1,p_stamina_drain_base,p_stamina_drain_r2*p_stamina_drain_growth^(A{0}-2))".format(r), "calc", FMT_BIG)
-    put(ws, r, 4, "=p_region_advantage_bonus+p_region_advantage_step*INT((A%d-1)/p_region_advantage_tier)" % r, "calc", "0%")
+    put(ws, r, 3, "=" + _drain("((A%d-1)*p_boss_every+1)" % r), "calc", "0.00")
+    put(ws, r, 4, "=" + _drain("(A%d*p_boss_every)" % r), "calc", "0.00")
+    put(ws, r, 5, "=p_region_advantage_bonus+p_region_advantage_step*MIN(3,MAX(0,(%s-(p_region_advantage_tier-1)/2)/p_region_advantage_tier))"
+        % _rpos("(A%d*p_boss_every)" % r), "calc", "0%")
     if g <= 11:
         put(ws, r, 6, g - 1, "in")
         put(ws, r, 7, "=MAX(1,FLOOR(p_stamina_base*p_stamina_step_mult^F%d+0.5,1))" % r, "calc", FMT_BIG)
         put(ws, r, 8, "=G%d/p_stamina_drain_base" % r, "calc", FMT_BIG)
-put(ws, r + 2, 1, "Endless katları F191–200 bölgesinin tüketimini kullanır. Node tüketim çarpanı en az p_stamina_drain_min_mult olabilir.", "note")
+put(ws, r + 2, 1, "Endless katları F195.5'in (bölge 20'nin ortası) tüketimini ve F200'ün doğrusal kısmını kullanır. Node tüketim çarpanı en az p_stamina_drain_min_mult olabilir.", "note")
 ws.freeze_panes = "A5"
 
 # ===========================================================================

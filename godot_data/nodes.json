@@ -28,8 +28,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "awakening",
-  "streak_side": ""
+  "icon": "awakening"
  },
  {
   "id": "naji_mastery_1",
@@ -75,8 +74,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "naji_mastery",
-  "streak_side": ""
+  "icon": "naji_mastery"
  },
  {
   "id": "naji_mastery_2",
@@ -120,8 +118,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "naji_mastery_b",
-  "streak_side": ""
+  "icon": "naji_mastery_b"
  },
  {
   "id": "novaji_evolve",
@@ -152,8 +149,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:naji",
-  "streak_side": ""
+  "icon": "majimon_evo:naji"
  },
  {
   "id": "endurance_1",
@@ -195,8 +191,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_2",
@@ -236,8 +231,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_3",
@@ -277,8 +271,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_4",
@@ -318,8 +311,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_5",
@@ -355,8 +347,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_6",
@@ -398,8 +389,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_7",
@@ -439,8 +429,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_8",
@@ -476,8 +465,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_9",
@@ -519,8 +507,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_10",
@@ -560,8 +547,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "endurance_11",
@@ -603,8 +589,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "stamina",
-  "streak_side": "stamina"
+  "icon": "stamina"
  },
  {
   "id": "steady_pace",
@@ -644,8 +629,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "pace",
-  "streak_side": "stamina"
+  "icon": "pace"
  },
  {
   "id": "deep_breath",
@@ -687,8 +671,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "pace_b",
-  "streak_side": "stamina"
+  "icon": "pace_b"
  },
  {
   "id": "vitality_1",
@@ -730,8 +713,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart",
-  "streak_side": "survival"
+  "icon": "heart"
  },
  {
   "id": "regen_1",
@@ -771,8 +753,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "regen",
-  "streak_side": "survival"
+  "icon": "regen"
  },
  {
   "id": "recruit_1",
@@ -810,8 +791,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit",
-  "streak_side": ""
+  "icon": "recruit"
  },
  {
   "id": "unlock_water",
@@ -842,8 +822,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:water",
-  "streak_side": ""
+  "icon": "majimon:water"
  },
  {
   "id": "regen_2",
@@ -885,8 +864,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "regen_b",
-  "streak_side": "survival"
+  "icon": "regen_b"
  },
  {
   "id": "vitality_2",
@@ -928,8 +906,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b",
-  "streak_side": "survival"
+  "icon": "heart_b"
  },
  {
   "id": "water_passive",
@@ -960,8 +937,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_water",
-  "streak_side": ""
+  "icon": "elem_water"
  },
  {
   "id": "unlock_life",
@@ -992,8 +968,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:life",
-  "streak_side": ""
+  "icon": "majimon:life"
  },
  {
   "id": "recruit_2",
@@ -1029,8 +1004,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit",
-  "streak_side": ""
+  "icon": "recruit"
  },
  {
   "id": "evolve_water",
@@ -1061,8 +1035,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:water",
-  "streak_side": ""
+  "icon": "majimon_evo:water"
  },
  {
   "id": "life_passive",
@@ -1093,8 +1066,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_life",
-  "streak_side": ""
+  "icon": "elem_life"
  },
  {
   "id": "vitality_3",
@@ -1130,8 +1102,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b",
-  "streak_side": "survival"
+  "icon": "heart_b"
  },
  {
   "id": "evolve_life",
@@ -1162,8 +1133,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:life",
-  "streak_side": ""
+  "icon": "majimon_evo:life"
  },
  {
   "id": "second_wind",
@@ -1197,8 +1167,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "second_wind",
-  "streak_side": "survival"
+  "icon": "second_wind"
  },
  {
   "id": "vitality_4",
@@ -1238,8 +1207,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "heart_b",
-  "streak_side": "survival"
+  "icon": "heart_b"
  },
  {
   "id": "recruit_3",
@@ -1281,8 +1249,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "recruit",
-  "streak_side": ""
+  "icon": "recruit"
  },
  {
   "id": "sharp_click_1",
@@ -1324,8 +1291,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "mouse_dmg",
-  "streak_side": ""
+  "icon": "mouse_dmg"
  },
  {
   "id": "auto_strike",
@@ -1367,8 +1333,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_strike",
-  "streak_side": ""
+  "icon": "auto_strike"
  },
  {
   "id": "swift_strike_1",
@@ -1404,8 +1369,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "speed",
-  "streak_side": ""
+  "icon": "speed"
  },
  {
   "id": "unlock_fire",
@@ -1436,8 +1400,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:fire",
-  "streak_side": ""
+  "icon": "majimon:fire"
  },
  {
   "id": "sharp_click_2",
@@ -1477,8 +1440,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "mouse_dmg_b",
-  "streak_side": ""
+  "icon": "mouse_dmg_b"
  },
  {
   "id": "majimon_might_1",
@@ -1520,8 +1482,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg",
-  "streak_side": ""
+  "icon": "majimon_dmg"
  },
  {
   "id": "fire_passive",
@@ -1552,8 +1513,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_fire",
-  "streak_side": ""
+  "icon": "elem_fire"
  },
  {
   "id": "backline_focus",
@@ -1591,8 +1551,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "backline",
-  "streak_side": ""
+  "icon": "backline"
  },
  {
   "id": "majimon_might_2",
@@ -1630,8 +1589,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg_b",
-  "streak_side": ""
+  "icon": "majimon_dmg_b"
  },
  {
   "id": "evolve_fire",
@@ -1662,8 +1620,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:fire",
-  "streak_side": ""
+  "icon": "majimon_evo:fire"
  },
  {
   "id": "unlock_air",
@@ -1694,8 +1651,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:air",
-  "streak_side": ""
+  "icon": "majimon:air"
  },
  {
   "id": "swift_strike_2",
@@ -1733,8 +1689,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "speed_b",
-  "streak_side": ""
+  "icon": "speed_b"
  },
  {
   "id": "skill_haste_1",
@@ -1776,8 +1731,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "skill_haste",
-  "streak_side": ""
+  "icon": "skill_haste"
  },
  {
   "id": "air_passive",
@@ -1808,8 +1762,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_air",
-  "streak_side": ""
+  "icon": "elem_air"
  },
  {
   "id": "majimon_might_3",
@@ -1847,8 +1800,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_dmg",
-  "streak_side": ""
+  "icon": "majimon_dmg"
  },
  {
   "id": "evolve_air",
@@ -1879,8 +1831,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:air",
-  "streak_side": ""
+  "icon": "majimon_evo:air"
  },
  {
   "id": "skill_haste_2",
@@ -1918,8 +1869,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "skill_haste_b",
-  "streak_side": ""
+  "icon": "skill_haste_b"
  },
  {
   "id": "coin_gain_1",
@@ -1959,8 +1909,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin",
-  "streak_side": ""
+  "icon": "coin"
  },
  {
   "id": "armor_1",
@@ -1998,8 +1947,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "armor",
-  "streak_side": "survival"
+  "icon": "armor"
  },
  {
   "id": "wave_density_1",
@@ -2041,8 +1989,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "wave_density",
-  "streak_side": ""
+  "icon": "wave_density"
  },
  {
   "id": "blast_radius_1",
@@ -2080,8 +2027,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blast_radius",
-  "streak_side": ""
+  "icon": "blast_radius"
  },
  {
   "id": "head_start",
@@ -2123,8 +2069,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse",
-  "streak_side": ""
+  "icon": "ware_coin_purse"
  },
  {
   "id": "auto_upgrade",
@@ -2158,8 +2103,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_upgrade",
-  "streak_side": ""
+  "icon": "auto_upgrade"
  },
  {
   "id": "auto_wave_start",
@@ -2193,8 +2137,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "blitz",
-  "streak_side": ""
+  "icon": "blitz"
  },
  {
   "id": "coin_gain_2",
@@ -2236,8 +2179,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin_b",
-  "streak_side": ""
+  "icon": "coin_b"
  },
  {
   "id": "unlock_earth",
@@ -2268,8 +2210,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:earth",
-  "streak_side": ""
+  "icon": "majimon:earth"
  },
  {
   "id": "upgrade_cap_1",
@@ -2309,8 +2250,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "upgrade_cap",
-  "streak_side": ""
+  "icon": "upgrade_cap"
  },
  {
   "id": "node_harvester_1",
@@ -2350,8 +2290,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "nodecoin",
-  "streak_side": ""
+  "icon": "nodecoin"
  },
  {
   "id": "earth_passive",
@@ -2382,8 +2321,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_earth",
-  "streak_side": ""
+  "icon": "elem_earth"
  },
  {
   "id": "head_start_2",
@@ -2421,8 +2359,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse",
-  "streak_side": ""
+  "icon": "ware_coin_purse"
  },
  {
   "id": "swift_march",
@@ -2456,8 +2393,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "continuous",
-  "streak_side": ""
+  "icon": "continuous"
  },
  {
   "id": "evolve_earth",
@@ -2488,8 +2424,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:earth",
-  "streak_side": ""
+  "icon": "majimon_evo:earth"
  },
  {
   "id": "unlock_void",
@@ -2520,8 +2455,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:void",
-  "streak_side": ""
+  "icon": "majimon:void"
  },
  {
   "id": "wave_rush",
@@ -2559,8 +2493,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "wave_rush_b",
-  "streak_side": ""
+  "icon": "wave_rush_b"
  },
  {
   "id": "node_harvester_2",
@@ -2602,8 +2535,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "nodecoin_b",
-  "streak_side": ""
+  "icon": "nodecoin_b"
  },
  {
   "id": "void_passive",
@@ -2634,8 +2566,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_void",
-  "streak_side": ""
+  "icon": "elem_void"
  },
  {
   "id": "merge_mastery",
@@ -2677,8 +2608,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "merge_b",
-  "streak_side": ""
+  "icon": "merge_b"
  },
  {
   "id": "coin_gain_3",
@@ -2716,8 +2646,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "coin",
-  "streak_side": ""
+  "icon": "coin"
  },
  {
   "id": "evolve_void",
@@ -2748,8 +2677,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:void",
-  "streak_side": ""
+  "icon": "majimon_evo:void"
  },
  {
   "id": "head_start_3",
@@ -2785,8 +2713,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "ware_coin_purse",
-  "streak_side": ""
+  "icon": "ware_coin_purse"
  },
  {
   "id": "fusion_synergy",
@@ -2828,8 +2755,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
-  "icon": "fusion",
-  "streak_side": ""
+  "icon": "fusion"
  },
  {
   "id": "upgrade_cap_2",
@@ -2867,8 +2793,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "upgrade_cap_b",
-  "streak_side": ""
+  "icon": "upgrade_cap_b"
  },
  {
   "id": "crit_chance_1",
@@ -2904,8 +2829,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_chance",
-  "streak_side": ""
+  "icon": "crit_chance"
  },
  {
   "id": "crit_power_1",
@@ -2943,8 +2867,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage",
-  "streak_side": ""
+  "icon": "crit_damage"
  },
  {
   "id": "card_luck_1",
@@ -2986,8 +2909,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_luck",
-  "streak_side": ""
+  "icon": "card_luck"
  },
  {
   "id": "unlock_light",
@@ -3018,8 +2940,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:light",
-  "streak_side": ""
+  "icon": "majimon:light"
  },
  {
   "id": "lucky_drop_1",
@@ -3061,8 +2982,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "lucky_drop",
-  "streak_side": ""
+  "icon": "lucky_drop"
  },
  {
   "id": "card_reroll",
@@ -3100,8 +3020,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "reroll_b",
-  "streak_side": ""
+  "icon": "reroll_b"
  },
  {
   "id": "auto_pick_cards",
@@ -3135,8 +3054,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "auto_pick",
-  "streak_side": ""
+  "icon": "auto_pick"
  },
  {
   "id": "light_passive",
@@ -3167,8 +3085,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_light",
-  "streak_side": ""
+  "icon": "elem_light"
  },
  {
   "id": "crit_chance_2",
@@ -3206,8 +3123,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_chance_b",
-  "streak_side": ""
+  "icon": "crit_chance_b"
  },
  {
   "id": "trail_memory",
@@ -3245,8 +3161,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "trail",
-  "streak_side": ""
+  "icon": "trail"
  },
  {
   "id": "evolve_light",
@@ -3277,8 +3192,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:light",
-  "streak_side": ""
+  "icon": "majimon_evo:light"
  },
  {
   "id": "unlock_death",
@@ -3309,8 +3223,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon:death",
-  "streak_side": ""
+  "icon": "majimon:death"
  },
  {
   "id": "crit_power_2",
@@ -3352,8 +3265,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage",
-  "streak_side": ""
+  "icon": "crit_damage"
  },
  {
   "id": "card_choice",
@@ -3387,8 +3299,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_choice",
-  "streak_side": ""
+  "icon": "card_choice"
  },
  {
   "id": "death_passive",
@@ -3419,8 +3330,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_death",
-  "streak_side": ""
+  "icon": "elem_death"
  },
  {
   "id": "crit_power_3",
@@ -3458,8 +3368,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "crit_damage",
-  "streak_side": ""
+  "icon": "crit_damage"
  },
  {
   "id": "card_luck_2",
@@ -3501,8 +3410,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "card_luck_b",
-  "streak_side": ""
+  "icon": "card_luck_b"
  },
  {
   "id": "evolve_death",
@@ -3533,8 +3441,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "majimon_evo:death",
-  "streak_side": ""
+  "icon": "majimon_evo:death"
  },
  {
   "id": "fire_affinity",
@@ -3576,8 +3483,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_fire_b",
-  "streak_side": ""
+  "icon": "elem_fire_b"
  },
  {
   "id": "air_affinity",
@@ -3619,8 +3525,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_air_b",
-  "streak_side": ""
+  "icon": "elem_air_b"
  },
  {
   "id": "water_affinity",
@@ -3662,8 +3567,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_water_b",
-  "streak_side": ""
+  "icon": "elem_water_b"
  },
  {
   "id": "life_affinity",
@@ -3705,8 +3609,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_life_b",
-  "streak_side": ""
+  "icon": "elem_life_b"
  },
  {
   "id": "earth_affinity",
@@ -3748,8 +3651,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_earth_b",
-  "streak_side": ""
+  "icon": "elem_earth_b"
  },
  {
   "id": "void_affinity",
@@ -3791,8 +3693,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_void_b",
-  "streak_side": ""
+  "icon": "elem_void_b"
  },
  {
   "id": "light_affinity",
@@ -3834,8 +3735,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_light_b",
-  "streak_side": ""
+  "icon": "elem_light_b"
  },
  {
   "id": "death_affinity",
@@ -3877,8 +3777,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "elem_death_b",
-  "streak_side": ""
+  "icon": "elem_death_b"
  },
  {
   "id": "double_card",
@@ -3912,8 +3811,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "double_card",
-  "streak_side": ""
+  "icon": "double_card"
  },
  {
   "id": "kinship",
@@ -3955,8 +3853,7 @@
   "needs": [],
   "per_class": true,
   "req_rebirth": 0,
-  "icon": "kinship_b",
-  "streak_side": ""
+  "icon": "kinship_b"
  },
  {
   "id": "bond_radiant",
@@ -4001,8 +3898,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_radiant_b",
-  "streak_side": ""
+  "icon": "bond_radiant_b"
  },
  {
   "id": "glass_cannon",
@@ -4042,8 +3938,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "glass_cannon",
-  "streak_side": ""
+  "icon": "glass_cannon"
  },
  {
   "id": "iron_hide",
@@ -4083,8 +3978,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "iron_hide",
-  "streak_side": "survival"
+  "icon": "iron_hide"
  },
  {
   "id": "bond_wraith",
@@ -4129,8 +4023,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_wraith_b",
-  "streak_side": ""
+  "icon": "bond_wraith_b"
  },
  {
   "id": "spellblade",
@@ -4170,8 +4063,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "spellblade_b",
-  "streak_side": ""
+  "icon": "spellblade_b"
  },
  {
   "id": "beastmaster",
@@ -4211,8 +4103,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "beastmaster",
-  "streak_side": ""
+  "icon": "beastmaster"
  },
  {
   "id": "bond_mire",
@@ -4257,8 +4148,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_mire",
-  "streak_side": ""
+  "icon": "bond_mire"
  },
  {
   "id": "marathoner",
@@ -4298,8 +4188,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "marathoner",
-  "streak_side": ""
+  "icon": "marathoner"
  },
  {
   "id": "plunderer",
@@ -4339,8 +4228,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "plunderer_b",
-  "streak_side": ""
+  "icon": "plunderer_b"
  },
  {
   "id": "bond_cycle",
@@ -4385,8 +4273,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
-  "icon": "bond_cycle_b",
-  "streak_side": ""
+  "icon": "bond_cycle_b"
  },
  {
   "id": "echo_might",
@@ -4428,8 +4315,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
-  "icon": "might",
-  "streak_side": ""
+  "icon": "might"
  },
  {
   "id": "echo_vigor",
@@ -4471,8 +4357,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 2,
-  "icon": "heart_b",
-  "streak_side": "survival"
+  "icon": "heart_b"
  },
  {
   "id": "echo_fortune",
@@ -4514,8 +4399,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 3,
-  "icon": "lucky_drop_b",
-  "streak_side": ""
+  "icon": "lucky_drop_b"
  },
  {
   "id": "echo_tempo",
@@ -4557,8 +4441,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 4,
-  "icon": "speed",
-  "streak_side": ""
+  "icon": "speed"
  },
  {
   "id": "echo_endurance",
@@ -4600,8 +4483,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 6,
-  "icon": "stamina_b",
-  "streak_side": ""
+  "icon": "stamina_b"
  },
  {
   "id": "echo_legacy",
@@ -4643,7 +4525,6 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 8,
-  "icon": "nodecoin",
-  "streak_side": ""
+  "icon": "nodecoin"
  }
 ]

@@ -64,7 +64,7 @@ DEV_PROFILE_RECORDS = {"f50": (0, 50), "f100": (0, 90), "r1": (1, 0), "act2": (1
 
 def _dev_snapshot(prof, cap=None):
     """Sim oyuncusunun profili, Godot DevSaves'in yukleyecegi bicimde. cap: R0 profillerinde Rekor bu Boss'ta kesilir
-    (Boss Streak bir run'da birkac Boss gecirir; F100 profili "kapi onde, Rekor F90" olmali)."""
+    (bir run birkac Boss gecebilir; F100 profili "kapi onde, Rekor F90" olmali)."""
     keep = (lambda f: True) if cap is None else (lambda f: f <= cap)
     killed = sorted(f for f in prof.boss_killed_cycle if keep(f))
     return dict(record=max(killed, default=0), nodes=dict(prof.nodes), nodecoin=prof.nc,
@@ -93,7 +93,7 @@ def dev_profiles(seed=1):
     def before_rebirth(profile):
         rec = max(profile.boss_killed_cycle, default=0)
         for kind, (R, need) in DEV_PROFILE_RECORDS.items():
-            # Boss Streak bir run'da F90 ve F100'u birlikte gecirebilir: Rebirth run icinde olur, run sonunda profil artik
+            # bir run F90 ve F100'u birlikte gecebilir: Rebirth run icinde olur, run sonunda profil artik
             # R0 degildir. R0 profilleri bu yuzden Rebirth'ten hemen onceki anda da yakalanir.
             if R == 0 and kind not in out and profile.rebirths == 0 and rec >= need:
                 out[kind] = _dev_snapshot(profile, cap=need)
@@ -119,7 +119,7 @@ def dev_profiles(seed=1):
                 if ok:
                     out[kind] = _dev_snapshot(prof, cap=rec if R == 0 else None)
             if "crown" in out and "act2" not in out and "act2_reb" in fallback:
-                out["act2"] = fallback["act2_reb"]   # Boss Streak F1xx -> F200'u tek run'da gecer: F150'de Rebirth ani olmayabilir
+                out["act2"] = fallback["act2_reb"]   # guclu bir run F1xx -> F200'u tek run'da gecebilir: F150'de Rebirth ani olmayabilir
             if "crown" in out:
                 break   # Crown'dan sonra beklenecek an yok (eksik profil export_json'da hata verir, dongu takilmaz)
     finally:

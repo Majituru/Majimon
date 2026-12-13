@@ -92,11 +92,11 @@ func clear() -> void:
 ## Adds the stream of floor F (GDD 2.3; no waves, crowd groups): slot i spawns at t + Formulas.slot_spawn_s from the
 ## map's spawn distance, speed x Formulas.map_speed_mult. count: Trail Memory's thinned slot count (-1 = every slot).
 ## A body takes its lane when it enters the field. Attack timers start at a random phase (combat_rng), so on average
-## they match sim.py's continuous damage.
-func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int = 0, count: int = -1) -> void:
+## they match sim.py's continuous damage. ramp: Formulas.start_ramp on enemy HP and damage (region-start ramp).
+func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int = 0, count: int = -1,
+		ramp: float = 1.0) -> void:
 	var P := GameData.P
 	var slots := Formulas.floor_slots(density) if count < 0 else count
-	var h := Formulas.horde_size(F)
 	spawn_dist = Formulas.map_spawn_distance(F)
 	cap = Formulas.map_cap(F)
 	lanes = lanes_for(F)
@@ -105,10 +105,11 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 		var role := Formulas.slot_role(i, F)
 		var r: Dictionary = GameData.roles[role]
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
+		var h := Formulas.horde_size(F, i)   # pack size of this slot (grows a little every floor)
 		for k in cnt:
-			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F))
+			var hp := Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F)) * ramp
 			var e := {
-				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult,
+				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult * ramp,
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * vm,
 				"stop": float(r["stop"]), "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
@@ -123,8 +124,9 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 			enemies.append(e)
 
 
-## Total HP of the first `count` slots of floor F (Overrun check, GDD 2.4; -1 = every slot); no enemy is made, no RNG.
-static func floor_hp(F: int, density: int, asc: int = 0, count: int = -1) -> float:
+## Total HP of the first `count` slots of floor F (Overrun check, GDD 2.4; -1 = every slot) x ramp (region-start
+## ramp); no enemy is made, no RNG.
+static func floor_hp(F: int, density: int, asc: int = 0, count: int = -1, ramp: float = 1.0) -> float:
 	var P := GameData.P
 	var slots := Formulas.floor_slots(density) if count < 0 else count
 	var total := 0.0
@@ -132,17 +134,18 @@ static func floor_hp(F: int, density: int, asc: int = 0, count: int = -1) -> flo
 		var role := Formulas.slot_role(i, F)
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		total += cnt * Formulas.enemy_hp(F, asc, float(GameData.roles[role]["hp"]) * Formulas.pack_hp_mult(F))
-	return total
+	return total * ramp
 
 
-## Creatures of the first `count` slots of floor F (-1 = every slot): bodies (a Swarm slot is swarm_group_size of
-## them) times the pack size; the HUD counts them down.
+## Creatures of the first `count` slots of floor F (-1 = every slot): each slot's bodies (a Swarm slot is
+## swarm_group_size of them) times its pack size; the HUD counts them down.
 static func floor_members(F: int, density: int, count: int = -1) -> int:
 	var slots := Formulas.floor_slots(density) if count < 0 else count
-	var bodies := 0
+	var total := 0
 	for i in slots:
-		bodies += int(GameData.P["swarm_group_size"]) if Formulas.slot_role(i, F) == "swarm" else 1
-	return bodies * Formulas.horde_size(F)
+		var bodies: int = int(GameData.P["swarm_group_size"]) if Formulas.slot_role(i, F) == "swarm" else 1
+		total += bodies * Formulas.horde_size(F, i)
+	return total
 
 
 ## Adds the floor boss and its region kit (BossAI).

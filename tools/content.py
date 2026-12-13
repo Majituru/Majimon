@@ -67,21 +67,12 @@ PARAMS = {
                                         #   altindaki (veya ustundeki) her Endless Boss kesimi = +1 seviye (run sonunda uygulanir)
 
     # --- Boss ---
-    "boss_hp_mult": 25.0,
+    "boss_hp_mult": 20.0,              # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
+                                       #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan
     "boss_dmg_mult": 3.0,
     "boss_coin_mult": 10.0,            # Boss MonCoin & NodeCoin = 10x normal (Front) dusum
     "milestone_boss_coin_mult": 2.0,   # Milestone boss: ek x2
-    "streak_bal_bonus": 0.0,           # (7) "scale the Boss Streak reward by the weaker of the two stats": yuk hasari
-                                       #   streak_dmg + bu x denge; denge = Stamina ve can / zirh Node'larina harcanan NodeCoin'in
-                                       #   kucugu / buyugu (0..1). KAPALI (0): 2 ile dengeli build %4 -> %12 2-3 Boss, ama can build'i
-                                       #   ilk Boss run'inda 85 / 102 NC ile "dengeli" (0.83) gorunup 4 Boss geciyordu (ucuz can
-                                       #   Node'lari erken biter, Stamina'ya gecer); olcu erken oyunda tek yonlu build'i yakalamiyor
-    "streak_dmg": 3.0,                 # Boss Streak (12 Aralik 2026 (5)): run'da kesilen her yeni Region Boss hasari x(1+bu) yapar
-    "streak_hp": 0.0,                  #   ve Max HP'yi x(1+bu); yukler birbirini carpar, run bitince sifirlanir (F200'e kadar).
-                                       #   (6): 5 / 1.5 -> 3 / 0: yuk can vermeyince sonraki bolgenin canavarlari can / zirh kontrolu
-                                       #   olur (dusuk canli build yukle gecemez); x6 hasar sonraki bolgenin ilk katlarini Overrun'la dusuruyordu
-    "streak_max": 3,                   #   en cok bu kadar yuk (sonraki Boss'lar yuk vermez: run en cok ~4 bolge surer)
     "late_fatigue_start_s": 540.0,     # Gec Yorgunluk (12 Aralik 2026 (5), "even the best build should end by ~15 min"): run bu
     "late_fatigue_double_s": 30.0,     #   sureyi gecince Stamina tuketimi her bu kadar saniyede x2 (sim.late_fatigue_mult; 60 sn Max Stamina'si
                                        #   cok buyuk build'lerde 17 dk run birakiyordu: Max Stamina x2 = run +bu kadar sn)
@@ -156,6 +147,8 @@ PARAMS = {
     "upgrade_cap_base": 20,            # Upgrade Cap I/II ile 20 -> 100 -> 250; Endless'ta +1/kat esner
     "upgrade_cap_per_rebirth": 0,
     "upgrade_overcap_growth": 1.5,     # YUMUSAK TAVAN: tavanin ustundeki n. seviye fiyati ayrica x1.5^n (alim hic durmaz, ama pahalanir)
+    "buy_max_share": 0.5,              # sag panelin Max alimi tek tiklamada bir satira MonCoin'in en cok bu payini harcar, en az 1 seviye
+                                       #   (karar 13 Aralik 2026 (4): "Max must not dump the whole purse into one row")
     "upgrade_cost_growth": 1.25,       # fiyat(L) = taban * 1.25^L  (MonCoin 1.24/kat -> kat basina ~1 seviye)
     "upg_dmg_linear": 0.10,            # M(L) = (1+0.10L) * 2^(L/10)   (surekli us; Godot: pow(2.0, L/10.0))
     "upg_dmg_step": 2.0,
@@ -201,15 +194,22 @@ PARAMS = {
     "fusion_skill_mult": 1.3,          # Fusion skill carpani = Evolved skill carpanlarinin ortalamasi x1.3
     "fusion_extra_targets": 1,         # Fusion hedefi = buyuk Evolved hedef sayisi + 1
     "fusion_extra_skill_targets": 2,   # Fusion skill hedefi = buyuk Evolved skill hedefi + 2
-    "start_purse_floors": 10.0,         # F1'in ustunden baslayan run, baslangic katinin bu kadar katlik MonCoin geliriyle baslar:
-                                       #   ordusuz ilk kat asilabilsin (atlanan katlar yine coin vermez; Head Start bunun ustune
-                                       #   ekler; karar 12 Aralik 2026 (3))
+    "start_purse_floors": 10.0,         # kat kaydi olmayan baslangicta (eski kayit, test profili) kese = baslangic katinin bu kadar
+                                       #   katlik MonCoin geliri (karar 12 Aralik 2026 (3)); Head Start bunun ustune ekler
+    "start_purse_share": 0.7,          # karar 13 Aralik 2026 (4) ("starting purse = ~70% of the MonCoin the player earned on those
+                                       #   floors in their previous run (self-adjusting)"): kese = atlanan katlarin son oynanisinda
+                                       #   kazanilan MonCoin'in bu payi (Profile.floor_coin; kayit yoksa start_purse_floors kat geliri)
+    "start_ramp_floors": 3,            # karar 13 Aralik 2026: bolge basindan baslayan run'in ilk bu kadar kati hafif gelir (rampa;
+                                       #   "her run en az 3-5 floor ilerlesin"; Formulas.start_ramp)
+    "start_ramp_cut": 0.5,             # rampanin ilk katinda canavar cani ve hasari bu kadar az; sonraki katlarda esit adimla 0'a iner
+    "start_ramp_drain_cut": 0.5,       # rampanin ilk katinda Stamina tuketimi bu kadar az (kat suresini grup saati belirler; can
+                                       #   indirimi tek basina Stamina'yi kurtarmiyordu)
     "run_fatigue": 1.0,                # Run Yorgunlugu: run icinde girilen her yeni bolgede Stamina tuketimi x bu (12 Aralik 2026 (5); (6): 1.5 -> 1.0,
                                        #   uzun katlarda dengeli build 2. bolgede Stamina'siz kaliyordu; sinir azalan iade + Gec Yorgunluk)
-    "floor_clear_decay": 0.07,         # run icinde girilen her yeni bolgede iade bu kadar azalir (karar 12 Aralik 2026 (5); (6): 25 -> 18 -> 11 -> 4 -> 0)
-    "floor_clear_stamina": 0.25,       # (6): 0.15 -> 0.25 (bolge 3+ katlari ~1.4 kat uzun; can build'i yine %60+ Stamina'yla biter)
-                                       # savasilan her kat bitince Max Stamina'nin bu payi geri gelir (karar 12 Aralik 2026 (4):
-                                       #   run'lar 8-15 dk, uzunluk iyi oynamaktan gelsin; Boss kesimi ve Overrun kati vermez)
+    "floor_refund_share": 0.6,         # karar 13 Aralik 2026: savasilan her kat bitince o katta harcanan Stamina'nin bu payi geri
+                                       #   gelir (eskiden Max Stamina'nin %25'i: bolge 1 bedavaydi, bolge 3'te iade harcamanin
+                                       #   gerisinde kaliyordu); Boss kesimi ve Overrun kati vermez
+    "floor_refund_decay": 0.0,         # run icinde girilen her yeni bolgede pay bu kadar azalir (karar 12 Aralik 2026 (5); en az 0)
     "first_kill_dmg_mult": 0.5,        # run'in ilk kesimine dek canavarlarin vurusu bu carpanla (rapor onerisi 7: yavas tiklayan
                                        #   yeni oyuncu da ilk NodeCoin'ini alir; karar 12 Aralik 2026 (3))
     "shop_first_mult": 0.4,            # run'in ilk tuccari bu carpanla satar (rapor onerisi 6: F5'te 153-192 -> ~60-80 MonCoin)
@@ -229,8 +229,11 @@ PARAMS = {
     #   0 = run biter ("Exhausted").
     "stamina_base": 20.0,
     "stamina_drain_base": 1.0,
-    "stamina_drain_r2": 3.0,           # rapor onerisi 2 (karar 12 Aralik 2026 (3)): 1 -> 3 -> 6/sn (onceden 5; Bolge 2 platosu)
-    "stamina_drain_growth": 2.0,        # Denge v5: bolge basina x2 (onceden x3; savaslar uzadi, run Boss duvarinda biter)
+    "stamina_drain_per_floor": 0.05,   # karar 13 Aralik 2026 (4): tuketim kat basina buyur (dogrusal kisim base + bu x (F-1); ustel
+                                       #   kisim r2 x growth^(bolge sayaci - 1), eski bolge degeri bolge ortasina oturur). Kullanicinin
+                                       #   ornegi 0.25 idi; R2 run'lari 1.6 dk kaliyordu (hedef 3-5 dk), 0.05 + r2 1.5 ile 3.0 dk
+    "stamina_drain_r2": 1.5,           # bolge 2'nin ortasindaki tuketim (13 Aralik 2026 (4): 3 -> 1.5, R2 run'lari 3-5 dk; once 12 Aralik 2026 (3))
+    "stamina_drain_growth": 2.2,        # bolge basina (13 Aralik 2026 (4): 2 -> 2.2, dusuk R2 tuketimiyle gec bolgelerde olum payi %70'i asmasin)
     "stamina_drain_min_mult": 0.4,
     "stamina_step_mult": 1.4,          # Rekor Boss basamagi: F100'den itibaren kesilen her Region Boss Max Stamina'yi x1.4 yapar
                                        #   (Denge v5: tuketimden yavas buyur, Rebirth sonrasi run'lar 36 dk'yi asmaz)
@@ -360,8 +363,10 @@ PARAMS = {
     # --- Zaman / sahne (sim ve oyun) ---
     "floor_transition_s": 2.0,
     "swift_march_transition_s": 0.5,   # Swift March Node'u: kat gecisi 2.0 -> 0.5 sn
-    "run_end_pause_s": 1.8,            # run bitince (olum, yorulma, Retreat...) Ozet'ten once bitis yazisi + animasyon; tiklama atlar
-    "run_end_skip_after_s": 0.35,      # bitis yazisi en az bu kadar gorunur (yanlis tiklama atlamasin)
+    "run_end_pause_s": 3.0,            # run bitince (olum, yorulma, Retreat...) Ozet'ten once bitis yazisi + animasyon; en cok bu
+                                       #   kadar kalir, sonra kendiliginden kapanir (tasarimci istegi 13 Aralik 2026: 1.8 -> 3.0)
+    "run_end_skip_after_s": 1.6,       # bitis yazisi en az bu kadar gorunur; bu surede tiklama ve tus yok sayilir, sonra tiklama
+                                       #   kapatir (tasarimci istegi 13 Aralik 2026: "do not dismiss them instantly"; 0.35 -> 1.6)
     "revive_pause_s": 0.9,             # Revive: ilk kattan once ana karakterin dogus animasyonu (yalniz goruntu)
     "swarm_group_size": 3,
     "horde_per_region": 1,             # Suru (karar 10 Aralik 2026 (3)): her kat yuvasi bir paket; paket boyu bolge basina +1
@@ -376,7 +381,8 @@ PARAMS = {
     "act2_wave_growth": 1.15,          # Denge v5: Act 2'de F100 ustundeki her bolge icin kat dusmanlarinin cani x bu deger
     "act2_ward_per_region": 0.1,       # Denge v5 Elemental Ward: Act 2'de F100 ustundeki her bolge, Fusion olmayan Majimon hasari -bu kadar
     "act2_ward_max": 0.9,              #   en cok bu kadar (Fusion ve Mouse tam vurur)
-    "boss_kill_heal_pct": 1.0,         # Region Boss kesilince ana karakter Max HP'nin %100'une iyilesir
+    "boss_kill_heal_pct": 0.25,        # Region Boss kesilince (ve Boss Pass'te) ana karakter Max HP'nin bu payi kadar iyilesir
+                                       #   (karar 13 Aralik 2026 (4): "A boss kill should not fully refill HP (e.g. restore 25%)"; once %100)
 
     # --- Node fiyat uretici (tf = hedef efektif kat) ---
     # Node seviye fiyati = 10^C(tf); C, asagidaki (tf, log10 fiyat) dayanak noktalari arasinda DOGRUSAL enterpolasyondur.
@@ -1002,20 +1008,6 @@ NODE_ICON_BY_ID = {   # ozel simgeler: takaslar, baglar ve ayni ozelligin ust ba
 }
 
 
-# Boss Streak dengesi (karar 12 Aralik 2026 (7)): can / zirh / yenilenme veren Node'lar (etkisi olumlu bir stat)
-STREAK_SURVIVAL_STATS = {"hero_hp_add", "hero_hp_pct", "regen_pct", "regen_mult_pct", "armor_pts", "second_wind",
-                         "ranged_dmg_taken_pct", "enemy_dps_taken_pct", "heal_per_10_kills", "execute_heal"}
-
-
-def streak_side(n):
-    """Node'un Boss Streak dengesindeki tarafi: "stamina" (Stamina govdesi), "survival" (can / zirh / yenilenme) ya da ""."""
-    if n["currency"] != "nc":
-        return ""
-    if n["branch"] == "stamina":
-        return "stamina"
-    return "survival" if any(s in STREAK_SURVIVAL_STATS and v > 0 for s, v in n["effects"]) else ""
-
-
 def node_icon(n):
     """Node'un simge anahtari: ozel kayit -> sinif Node'lari (Unlock = temel sprite, Evolve = Evolved sprite,
     Passive = element amblemi) -> ilk etkinin stat'i."""
@@ -1519,7 +1511,7 @@ TARGETS = {
     "endless_hours": (1.5, 14.0),       # Crown'dan F999'a (alt sinir 7 -> 1.5; kullanici karari 10 Aralik 2026: simdilik kisa)
     "idle_seconds_max": 120.0,          # kullanici kurali: run icinde 2 dk'dan uzun alimsiz sure olmamali (playtest.py olcer)
     "run_minutes_max": 15.0,            # karar 12 Aralik 2026 (5): "even the best build should end by ~15 min" (Act 1 / Endless; once 30)
-    "run_minutes_max_act2": 15.0,       # Act 2 de ayni tavan (once 36; Run Yorgunlugu ve Boss Streak tavani 3 yuk bunu saglar)
+    "run_minutes_max_act2": 15.0,       # Act 2 de ayni tavan (once 36; Gec Yorgunluk bunu saglar)
     "reclimb_minutes": (0.0, 5.0),      # Momentum Climb: run basindan Rekor Boss'un ustune cikis, medyan (dk)
 }
 
@@ -1955,14 +1947,12 @@ UI_STRINGS = {
     "ui.climb.blitz_reward": "Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin",
     "ui.climb.prep": "Spend your MonCoin, then start the floor.",
     "ui.hud.start_wave": "Start Floor",
+    "ui.hud.auto_distribute": "Auto-distribute",
+    "ui.hud.auto_distribute_tip": "Spend your MonCoin on the cheapest buys first, across every row.",
     "ui.nodes.start_floor": "Start: Floor {floor}",
     "ui.nodes.start_floor_tip": "The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.",
     "ui.climb.resolve": "Resolve x{count}",
     "ui.climb.resolve_tip": "Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it.",
-    "ui.climb.streak": "Boss Streak x{count}",
-    "ui.climb.streak_tip_dmg": "Boss Streak x{count} (up to {max}): damage x{dmg} for the rest of this run. Each new Region Boss you beat in this run adds one. It does not add Max HP: the next region tests your HP and Armor.",
-    "ui.climb.streak_bal": "Balanced builds get a bigger streak: invest in both Stamina and HP/Armor Nodes.",
-    "ui.climb.streak_tip": "Boss Streak x{count} (up to {max}): damage x{dmg} and Max HP x{hp} for the rest of this run. Each new Region Boss you beat in this run adds one.",
     # Rebirth
     "ui.rebirth.title": "Rebirth",
     "ui.rebirth.gain": "Gain {rc} Rebirth Coin",
@@ -2096,7 +2086,6 @@ UI_STRINGS = {
     "ui.shop.leave": "Later",
     "ui.shop.bought": "Bought: {ware}",
     "ui.hint.resolve": "Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.",
-    "ui.hint.streak": "Boss Streak! Each new Region Boss you beat makes this run stronger. Push on while your Stamina lasts: every new region of a run drains it faster and gives less back.",
     # Genel
     "ui.common.confirm": "Confirm",
     "ui.common.cancel": "Cancel",

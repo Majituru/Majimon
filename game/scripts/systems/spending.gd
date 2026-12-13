@@ -60,10 +60,12 @@ static func price(run: RunState, line: String, n: int) -> float:
 const MAX_BULK := 500
 
 
-## How many levels a buy mode gives: 1, 10 or -1 (Max = as many as the balance allows, at least 1).
+## How many levels a buy mode gives: 1, 10 or -1 (Max = as many as buy_max_share of the balance allows, at least 1:
+## one click never pours the whole purse into one row; decision 13 Dec 2026 (4)).
 static func amount(run: RunState, line: String, mode: int) -> int:
 	if mode < 0:
-		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), run.moncoin, MAX_BULK, line_cap(run, line),
+		var budget := run.moncoin * float(GameData.P["buy_max_share"])
+		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), budget, MAX_BULK, line_cap(run, line),
 			growth(line)))
 	return mode
 
@@ -220,6 +222,15 @@ static func auto_spend(run: RunState, force := false) -> void:
 		FusionTable.auto_fuse(run, false)
 	elif Profile.has_rb("rb_auto_fusion") and bool(Profile.automation["fusion"]):
 		FusionTable.auto_fuse(run, true)
+
+
+## Auto-distribute (Revive stop button, decision 13 Dec 2026 (4)): the auto-spend's cheapest-first loop over upgrades,
+## units and Evolve, without the automation nodes; Excluded Classes and the Fusion Reserve are kept. Returns true when
+## something was bought.
+static func distribute(run: RunState) -> bool:
+	var before := run.moncoin
+	_buy_loop(run, false, true, true, true)
+	return run.moncoin < before
 
 
 ## Steps 1-2 of the auto-spend: Evolve when ready, else the cheapest open candidate, until nothing is affordable.

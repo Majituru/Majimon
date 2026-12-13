@@ -5,6 +5,77 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## 2026-12-13 (41) — Kat başına düzgün zorluk, %25 Boss iyileşmesi, kendini ayarlayan kese, Auto-distribute
+
+**Neden:** kullanıcı kararı 13 Aralık 2026 (4): oyun testindeki "stuck, jump, drop back" deseni (bölge sınırında takılma, sonraki bölgeye atlama, geri düşme). Zorluk bölge basamağıyla değil kat başına artsın; Boss kesimi canı tam doldurmasın (ör. %25); sınırdan başlayan run'ın kesesi önceki run'ın o katlarda kazandığının ~%70'i olsun (kendini ayarlasın) + 2–3 katlık rampa; Revive durağında Auto-distribute düğmesi; Max keseyi tek satıra boşaltmasın; kat iadesi katta harcananın %40–60'ı. Node fiyatları bu turda değişmez. Karar GDD §18 "13 Aralık 2026 (4)".
+
+**Ölçülenler (sim; dengeli = `planned` 6 tohum, zayıf = `random` 4 tohum, Act 1, 10 sa):**
+- Düzgün zorluk + %25 iyileşme + kese, eski tüketimle: bölge 2 run medyanı 1.6 dk (hedef 3–5), bölge 3+ 3.8 dk (hedef 4–8). Run'lar bölge 2–4'te Stamina ile bitiyordu (Max Stamina 115–355, tüketim ~3.5–6/sn).
+- Kullanıcının örnek eğimi (`stamina_drain_per_floor` 0.25) ve 0.1 bölge 2'yi 3 dk'ya çıkarmadı; 0.05 + bölge 2 ortası 1.5/sn ile 3.0 dk. Büyüme ×2.0 → ×2.2: düşük bölge 2 tüketimiyle geç bölgelerde ölüm payı %70'i aşmasın.
+- Boss canı 25 → 20: F20 / F30 Boss'ları aynı katın akışından 2.4–2.8 kat güç istiyordu; duvar en çok 4 → 3 run.
+- Boss / kat tehdit oranı (Boss'u yenmek için gereken güç çarpanı / aynı katın akışını temizlemek için gereken, ikiye bölme ile): medyan 1.24 (F10 1.6, F20 2.3, F30 2.0, F50 1.2, F60–F90 0.8–1.1). Hedef ~3–4; Boss canı 50 ya da vuruşu ×2 (oran ~1.9) Boss duvarını 7–9 run'a çıkardı. Kalabalık kapasitesiyle büyüyen Boss vuruşu da denendi, aynı sonuç; kod geri alındı.
+- Son değerler: rekor en geç 4 run'da bir (dengeli; >2 rekorsuz seri %2), zayıf 5. NodeCoin'in önceki run'a göre %30'dan çok düştüğü run %4.3 (zayıf %4.7; düşüşler yeni bölge başından başlayan ilk run'larda). Sınırdan başlayan run medyan 7 kat (p10 4; zayıf p10 3). Boss duvarı en çok 3 run (zayıf 6, >3 olan %3). Run medyanı bölge 1 / 2 / 3+ = 1.4 / 3.0 / 4.0 dk (zayıf 1.4 / 3.0 / 3.6), en uzun 9.8 dk. Ölümle biten %62 (zayıf %55). Node'suz run %0.3.
+- `sim_report`: Act 1 3.86 sa, F200 7.55 sa, Boss başına en çok 9 run (Milestone 9), alımsız süre en çok 100 sn, en uzun run 10.9 dk, Node'suz run %2.2; Endless 1.9 sa.
+
+**Ne değişti:**
+- `tools/content.py`: yeni `stamina_drain_per_floor` 0.05, `start_purse_share` 0.7, `buy_max_share` 0.5; `stamina_drain_r2` 3 → 1.5, `stamina_drain_growth` 2 → 2.2, `boss_hp_mult` 25 → 20, `boss_kill_heal_pct` 1 → 0.25; `start_purse_per_region` / `start_purse_max` silindi (`start_purse_floors` yalnızca kayıtsız profil için). Metinler `ui.hud.auto_distribute`, `ui.hud.auto_distribute_tip`.
+- `tools/sim.py`: yeni `region_pos`, `horde_members`, `horde_size(F, i)`, `act2_steps`, `floor_groups`; `horde_hp_mult`, `act2_ward`, `pack_hp_mult`, `boss_act2_mult`, `stamina_drain`, `region_advantage`, `map_cap`, `group_size` kat başına; `make_floor` yuva başına paket boyu; `start_purse(S, kayıtlar)` ve `Profile.floor_coin` (kat bitince o katın öldürme + Boss MonCoin'i; sandık hariç; Rebirth siler); Boss kesimi / Boss Pass +%25 can.
+- `tools/export_json.py`: `region_pos`, `horde_members`, `act2_steps`, `floor_groups` vektörleri; `horde_size` [F, i]; `start_purse` [S, kayıtlar]; daha çok bölge ortası kat. Savaş senaryosu orduları biraz güçlendi: F60 Mouse 87 → 90, sınıf gücü 95 → 99 (kat 46 sn sürüp Kat Öfkesi'ne giriyordu); F100 Mouse 172 → 174, sınıf gücü 198 → 201 (paket üyesi 10 → 10.45 ile Godot'un aldığı hasar sim'in +%119'u oluyordu, şimdi −%6). `tools/crosscheck.py`: yeni fonksiyon eşlemeleri, liste argümanlı vektörler kat tablosu anahtarından çıkarıldı. `tools/build_excel.py`: Stamina sayfası bölgenin ilk / son katındaki tüketimi ve son katın avantajını yeni formülle hesaplar.
+- Godot: `game/scripts/systems/formulas.gd` (aynı fonksiyonlar), `game/scripts/combat/combat_sim.gd` (`add_floor` / `floor_members` yuva başına paket boyu), `game/autoload/run_manager.gd` (`floor_mc`, `_record_floor_coin`, `_boss_heal`, kese `Formulas.start_purse(S, Profile.floor_coin_pairs())`), `game/autoload/profile.gd` (`floor_coin` kayıt / yükleme / Rebirth), `game/scripts/systems/spending.gd` (`amount` Max payı, `distribute`), `game/scenes/ui/hud.gd` (Start Floor'un altında Auto-distribute; alınacak bir şey yoksa kapalı).
+- Testler: kat başına tüketimle rampa testi oranla karşılaştırır; soft cap testinin Max bütçesi `buy_max_share`'e bölünür; yeni vektörler; kese (kayıtsız → eski kese; F41–50 oynanınca her kat kaydedilir, F51 run'ı kaydın %70'i + Head Start ile başlar; formül kuralları), Boss iyileşmesi (+%25, Max'ı aşmaz), Max payı, Auto-distribute (alınabilir bir şey kalmaz, birden çok satıra dağılır).
+- Belgeler: GDD §2.3 (kat başına zorluk, sürü, kapasite, grup sayısı), §2.4 (kese, Revive durağı, Max), §2.6 (tüketim, dolum, ritim), §3.5 ve §15.5 (Boss iyileşmesi), §3.7 (avantaj), §18 (karar satırı; (2) satırında silinen kese parametreleri son değerleriyle); CLAUDE.md; TECHNICAL (§4 paragrafları, §5, §7).
+
+**Doğrulama:** tam hat (sim_report → build_gdd → docx → Excel → export_json → build_map) çıkış kodu 0, crosscheck 48 / 48, `build_map.py --check` temiz, Godot testleri 3035 geçti / 0 kaldı (senaryolar: süre −%11 / −%9 / −%13, hasar −%26 / −%14 / −%6). `playtest.py 4`: planlı oyuncu Act 1 3.9 sa, Crown 7.5 sa, Node'suz run %2.0, run medyanı 3.8 dk, en uzun 11 dk; Stamina / can build'i Act 1 4.9 / 4.6 sa; can build'inde Act 2'de iki kez 121–140 sn alımsız an (sim_report'un en uzunu 100 sn); Stamina'sız ve build'siz oyuncu beklendiği gibi takılıyor.
+
+## 2026-12-13 (40) — Boss Streak kaldırıldı
+
+**Neden:** kullanıcı kararı 13 Aralık 2026 (3): "Bu arada boss Streak özelliğini kaldır." Karar GDD §18 "13 Aralık 2026 (3)".
+
+**Ne değişti:**
+- `tools/content.py`: `streak_dmg`, `streak_hp`, `streak_max`, `streak_bal_bonus`, `STREAK_SURVIVAL_STATS`, `streak_side` ve `ui.climb.streak*` / `ui.hint.streak` metinleri silindi.
+- `tools/sim.py`: `streak_balance`, `streak_dmg_per`, `profile_streak_balance`, `streak_pct`, `Run.streak` / `streak_dmg`, `build_stats`'taki `streak` kaynağı ve Boss kesimindeki yük silindi; build tipleri can / zırh statlarını kendi `SURVIVAL_STATS` kümesinden okur. `tools/export_json.py`: `streak_*` vektörleri ve `nodes.json` `streak_side` silindi. `tools/sim_report.py`: yorumlar.
+- Godot: `game/scripts/systems/formulas.gd` (`streak_balance`, `streak_dmg_per`, `streak_pct`), `game/autoload/stat_system.gd` (`streak` kaynağı), `game/autoload/run_manager.gd` (`_on_boss_killed` yükü), `game/scripts/systems/run_state.gd` (`streak` alanı ve SNAPSHOT_KEYS; eski kayıttaki alanı `unpack` yok sayar), `game/autoload/profile.gd` (`streak_balance`), `game/scenes/ui/hud.gd` (rozet, ipucu), `game/autoload/test_clicker.gd` (yorum).
+- Testler: Boss Streak testleri yerine "kaldırıldı" denetimi (parametre, run alanı, formül yok).
+- Belgeler: GDD §2.4 (Boss Streak maddesi kaldırma notu oldu, Overrun cümlesi), §18 (karar satırı; eski satırlarda `{{P:streak_*}}` son değerleriyle yazıldı), CLAUDE.md, TECHNICAL (§4 paragrafları, §5, §7).
+
+**Doğrulama:** tam hat çıkış kodu 0, crosscheck 48 / 48, Godot testleri 2625 geçti / 0 kaldı, `playtest.py 4` (planlı: Node'suz run %4.8, run medyanı 2.9 dk; Stamina / can build'i Act 1 4.6 / 4.2 sa; Stamina'sız ve build'siz oyuncu beklendiği gibi takılıyor). Ölçümler GDD §18 satırında.
+
+## 2026-12-13 (39) — Kat iadesi harcanan Stamina'dan, bölge başı rampası, bölgeye göre kese; Node ağacı çizgileri
+
+**Neden:** kullanıcı kararı 13 Aralık 2026 (2): "Asıl sorun hızlanmanın kendisi değil, ilerlemenin dengesiz dağılması": bölge 1 neredeyse bedava, bölge 3'te kat başına ~175 Stamina harcanıp ~100 geri geliyor, bölge başından başlayan run 1–4 kat ilerleyip bitiyor. İstenen: iade katta harcanan Stamina'nın %40–60'ı olsun, bölge başından başlayan run'ın ilk 2–3 katı hafif gelsin ("her run en az 3–5 floor ilerlesin"), başlangıç kesesi bölgeyle büyüsün. Ayrıca "Node Tree'de ekranı kenarlara çekince Nodeları bağlayan çizgiler kayboluyor". Karar GDD §18 "13 Aralık 2026 (2)".
+
+**Ölçülenler (sim, tune: dengeli 6 tohum, Stamina / can 4 tohum):**
+- Taban (önceki hâl): dengeli build kat başına harcama / iade bölge 1 17 / 17, bölge 2 18 / 25, bölge 3 77 / 87 (simin build'i büyük Max Stamina'lı; oyuncunun örneğinde tersi). Bölge başından başlayan run'ların %6'sı 3, %27'si 5 kattan az ilerliyor; can build'inde %28 / %44.
+- Yalnız iade değişince (%50): Act 1 3.48 → 3.75 sa (erken oyun yavaşlar), 3 kattan az %5.
+- Rampa can / hasara uygulanınca yetmedi: kat süresini grup saati belirler; can build'inin kısa run'ları ölümle değil Stamina'yla bitiyordu (F41'de 2 kat, 40–90 sn). Rampa Stamina tüketimine de uygulanınca can build'inde 3 kattan az %18 → %8–10.
+- Kese bölge başına +5 kat (en çok 40 / 20) F91'de run başında ~1070 alım yaptırıp sonraki alımı 145–170 sn geciktirdi (alımsız süre sınırı 120 sn). +2.5 kat, en çok 15 ile 113 sn.
+- Pay %50 ve %60 ikisi de ölçütleri geçti; %60 kullanıcının bölge 3 örneğinde iadeyi 100 → 105 yapar ("Region 3'te run'lar biraz uzar"), seçildi.
+
+**Ne değişti:**
+- `tools/content.py`: `floor_clear_stamina` / `floor_clear_decay` → `floor_refund_share` 0.6 / `floor_refund_decay` 0; yeni `start_purse_per_region` 2.5, `start_purse_max` 15, `start_ramp_floors` 3, `start_ramp_cut` 0.5, `start_ramp_drain_cut` 0.5.
+- `tools/sim.py`: `floor_refund` payı katın savaşında harcanan Stamina'ya uygulanır; yeni `start_ramp(F, S, kesinti)` (`make_floor` `ramp`: can ve hasar; `drain` ve süre sınırı: tüketim) ve `start_purse(F)`. `tools/export_json.py`: `start_ramp` (13) ve `start_purse` (12) vektörleri.
+- Godot: `game/scripts/systems/formulas.gd` (`floor_refund`, `start_ramp`, `start_purse`), `game/autoload/run_manager.gd` (`floor_spent` FIGHT'ta birikir, `_refund_stamina` onun payını verir, `floor_ramp`, `stamina_drain_per_s` rampası, `_start_fight` / `_try_overrun` rampalı kat, kese `Formulas.start_purse`), `game/scripts/combat/combat_sim.gd` (`add_floor` / `floor_hp` `ramp`), `game/autoload/game_data.gd` (`start_ramp_floors` tam sayı).
+- Node ağacı: çizgiler ağacın bütün hücrelerini kaplayan `_links` katmanında (`game/scenes/ui/node_tree_screen.gd::_build_links_layer`); eskiden boyutsuz `_world` noktasının çizimiydi, nokta ekran dışına çıkınca Godot hepsini çizmiyordu.
+- Testler: iade (harcananın payı, sıfır harcama → sıfır iade, Max'ı aşmaz, iki bölge sonra küçük pay), rampa (F21 ilk katı ×0.5 can / hasar / tüketim, 4. kat tam, F1'de yok, rampalı katın düşmanları ve Overrun canı), kese (bölge 3'ten büyür, tavan), Node ağacı çizgi katmanı; Steady Pace testi rampayı hesaba katar.
+- Belgeler: GDD §2.4 (kese, rampa), §2.6 (kat iadesi), §18 (karar satırı; eski satırlarda silinen parametreler o günün değeriyle yazıldı); CLAUDE.md; TECHNICAL (başlangıç katı, kat iadesi, rampa, Node ağacı çizgileri, §5, §7).
+
+**Doğrulama:** Godot testleri 2646 geçti / 0 kaldı (Steady Pace testi rampayla düzeltildi); tam hat ve crosscheck (40) ve (41) ile birlikte yeniden çalıştırıldı.
+
+## 2026-12-13 (38) — Tasarımcı isteği: Node ağacı görünümü, uzun bitiş yazısı, test etiketi (denge değişmedi)
+
+**Neden:** kullanıcının ilettiği tasarımcı isteği (13 Aralık 2026): "UI/UX changes. Do NOT change any balance values." (1) Node ağacında 12 Aralık 2026 (3)'ün iki değişikliği geri alınsın (sürükleme yönü, açılışta sığdırma + kenar okları), bunun yerine bütün ağaç görülecek kadar uzaklaşılabilsin; (2) run bitiş yazıları tıklamayla anında kapanmasın, en az ~1.5–2 sn kalsın; (3) "TEST CLICKER" etiketi sol alttaki Boss Streak ipucunu örtmesin. 4–10. maddeler (geçen turun düzeltmeleri) yalnızca doğrulandı. Karar GDD §18 "13 Aralık 2026".
+
+**Ne değişti:**
+- `game/scenes/ui/node_tree_screen.gd`: `_fit_view`, `_edge_marks`, `_draw_edge`, `_focus_node`, `_edge`, `_looks`, `FIT_ZOOM_MIN`, `EDGE_PAD`, `EDGE_MERGE` kalktı; ilk ziyaret yeniden varsayılan yakınlıkta (0.8) açılır, görünüm oturum boyunca hatırlanır. Sürükleme yeniden `mm.relative` ile (v0.03'teki özgün kod). Tekerlek en çok `_whole_tree_zoom()`'a kadar uzaklaşır: ağacın bütün karoları ad ve fiyat satırlarıyla görünüme sığar (17 × 15 hücrelik ağaçta ~0.25; önceki alt sınır 0.35 `ZOOM_MIN_CAP` olarak tavan kaldı), en çok `ZOOM_MAX` 1.4.
+- Run bitiş yazısı (`game/scenes/ui/run_end_banner.gd`, kod değişmedi): `P.run_end_skip_after_s` 0.35 → 1.6 (bu sürede tıklama ve tuşlar yok sayılır), `P.run_end_pause_s` 1.8 → 3.0 (dokunulmazsa kendiliğinden kapanır). Sim bu iki değeri kullanmaz; denge ve pacing sayıları aynı.
+- `game/autoload/test_clicker.gd::LABEL_POS` (16, 548) → (664, 232): sağ sütun, Merchant düğmesinin altı; iki ipucu balonu (y 512'den aşağı büyür), üst kartlar, coin / bildirim satırı, Auto kartı, Select Card, DPS metre, Start Floor ve yetenek çubuğundan uzak.
+- Testler (`game/tests/run_tests.gd`): Node ağacı (varsayılan yakınlıkta açılır, sığdırma / ok yok; tekerlek bütün ağacı sığdırır; sürükleme olayın `relative` adımıyla), bitiş yazısı (0.5 / 1.0 / 1.5 sn'deki tıklama ve tuş yok sayılır, sonra tıklama kapatır; süre aralığı), etiket (gerçek boyutu HUD'un bütün yazı ve ipucu alanlarıyla kesişmez).
+- Belgeler: GDD §2.5 (bitiş anı), §12 (Node Tree görünümü), §18 karar satırı; CLAUDE.md; TECHNICAL (Node ağacı görünümü, run bitişi, §4.24).
+
+**Dosyalar:** `tools/content.py`, `tools/gdd_src/02_dongu.md`, `12_ui.md`, `18_kararlar.md`, `game/scenes/ui/node_tree_screen.gd`, `game/autoload/test_clicker.gd`, `game/tests/run_tests.gd`, `CLAUDE.md`, `docs/TECHNICAL.md`.
+
+**Doğrulama:** tam hat; crosscheck 48 kontrolün hepsi geçti; `build_map.py --check` temiz; `sim_results.json` bayt bayt aynı (denge değişmedi; yalnızca `params.json`'da iki yazı süresi). Godot 2615 geçti / 0 kaldı. Bütün ağacı gösteren en küçük yakınlık 0.26. 4–10. maddelerin testleri geçti: MutateCoin fiyatı mor, "Requires" satırı hücreden dar ve sarılır, "Health & Army branch", "1 new Node" / "new Nodes", Prolog'da "next" yazısı nokta sırasından sonra, "MajiMon · hotkey 2", telemetride `prep_ended` + `run_time_s` durağı saymaz ve `boss_passed` satırı. İpucunun takılı kalmadığı headless'ta görülemez: Godot'un kendi ipucudur, fare çıkınca kapanır; elle testte bakılmalı.
+
 ## 2026-12-12 (37) — Endless eski hızında, alımsız süre ipucu, Boss Streak dengesi (kapalı)
 
 **Neden:** kullanıcı kararı 12 Aralık 2026 (7): (36)'nın önceliği kalır (yalnız Stamina asla en hızlı değil, run başına en çok 3 Boss), run uzunlukları ve Overrun 1.5 sn kabul; isteğe bağlı olarak "scale the Boss Streak reward by the weaker of the two stats (stamina vs HP/armor investment)" (dengeli build ~%10–15 daha sık 2–3 Boss, tek yönlü build kazanmasın); Endless'ın 2.1 → 8.2 sa uzaması yoğun katların yan etkisiyse ~2–3 sa'e dönsün; ~90 sn alımsız kalan oyuncuya Retreat + Node ağacı ipucu.
