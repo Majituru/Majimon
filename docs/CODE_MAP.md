@@ -1117,7 +1117,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `taken_reduction()` | func | Share of a normal hit the hero does not take: armor and, on top of it, the Guard skill while it is up. |
 | `skill_usable(id: String)` | func | The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its floors (not in the |
 | `use_skill(id: String)` | func | Uses a hero skill by hand (GDD 3.10). Nova hits every enemy on the field for skill_nova_seconds of the expected |
-| `_charge_tick(dt: float)` | func | Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for |
+| `_charge_tick(dt: float, other := 0.0)` | func | Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for |
 | `_break_charge()` | func | The player clicked the weak point in time: the charge is broken and the Boss is staggered (it does not attack and |
 | `dev_chest(open := false)` | func | Developer: drops a chest now, or opens the first waiting one (screenshots of the chest animations). |
 | `_drop_chest(force := false)` | func | Chest (GDD 3.10): a fought floor may drop one when its last enemy falls; it waits chest_life_s for a manual click. |
@@ -1978,6 +1978,7 @@ _class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ab
 | `_init(e: Dictionary, F: int, ascension: int)` | func | Sets up the kit of the boss on floor F. |
 | `ab(id: String)` | static func | Ability data row. |
 | `busy()` | func | True while a damaging ability is still playing out (no overlap). |
+| `pending()` | func | True while any ability damage is still on its way (a wind-up, queued hits, a breath or a flying projectile): a |
 | `tick(dt: float, cs: CombatSim)` | func | One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "skill_delay": seconds}. |
 | `_damaging(id: String)` | static func | Abilities that hit the hero (the damage budget applies to them). |
 | `budget(id: String)` | static func | Total damage of an ability in normal-hit multiples (its budget). |

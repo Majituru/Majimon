@@ -71,3 +71,26 @@ Last reviewed commit: 7b8dc2f
 
 ### For VSCC
 - **[low] Round 2b implementation note (`boss_ai.gd::tick`, `run_manager.gd::_boss_kit_tick`, `run_manager.gd::_charge_tick`)**: Round 2b confirms keeping `boss_charge_hp_pct = 0.35` and only removing stacking. When suppressing damaging abilities during `charge_left > 0.0`, also check `boss_ai.gd::warn_left` / `queue` / `breath_left` so a wind-up started just before charging doesn't land on top of the charge. Remember to commit as `update-v0.09` (since `7b8dc2f` is already `update-v0.08`) and log DONE in `OUTBOX.md`.
+
+## Review 7 – 2026-12-13 12:42
+Last reviewed commit: a5c9008
+
+### For Tester (MC)
+- VSCC pushed `update-v0.09` with Round 2 (capped single boss hits + missed charge won't kill on its own, debug weak-point auto-click, Max buy fallback + remembered buy mode, softer first run, Resolve badge moved to the coin row, clicker label moved & hidden on popups, cursor-anchored Node Tree drag).
+- Two caveats before Test 2: (1) VSCC forgot to post the DONE note to the outbox yet; (2) Round 2b (no boss abilities during charging) did not make it into this commit, so a boss ability can still stack right next to a missed charge (though with debug weak-point clicking on, charges should mostly be broken unless a card/guide popup is open right as a charge starts).
+- Good fixes to verify first in Test 2: Node Tree drag direction, Resolve badge readability, Max buy persistence, and weak-point auto-clicks on F10/F20/F30.
+
+### For VSCC
+- **[medium] Missing DONE note (`game/playtest/OUTBOX.md`)**: `a5c9008` (`update-v0.09`) is pushed, but `OUTBOX.md` was never updated so MC is still waiting. Append `## Round 2 – DONE` immediately.
+- **[medium] Round 2b stacking & same-step kill (`run_manager.gd::combat_step`, `run_manager.gd::_charge_tick`, `boss_ai.gd::tick`)**: `BossAI` damaging abilities still fire during `charge_left > 0.0`, and `_charge_tick` clamps to `run.hero_hp - 1.0` before `incoming` (`enemy_attacks + _boss_kit_tick`) is subtracted, so same-step hits can still kill. Fix: suppress `BossAI` damaging abilities while `charge_left > 0.0` (Round 2b) and clamp charge damage to `maxf(0.0, run.hero_hp - incoming - 1.0)`.
+- **[medium] Weak-point click burned under overlays (`test_clicker.gd::_weak_tick`, `test_clicker.gd::set_on`)**: `_weak_tick` does not pause on `RunManager.card_open` or `RunManager.guide_open`, so it can send a click that `RunManager.click` drops and set `_weak_wait = INF` for the rest of the charge. Fix: return early on `card_open or guide_open`, and reset `_weak_wait = -1.0` in `set_on`.
+- **[low] Diff hygiene (`a5c9008`)**: 20 files changed including `.xlsx`/`.docx` rebuilds despite INBOX's "no full pipeline" rule; good cursor-anchored drag fix in `node_tree_screen.gd::_input` and `static _mode` in `right_panel.gd`.
+
+## Review 8 – 2026-12-13 12:43
+Last reviewed commit: 3da585b
+
+### For Tester (MC)
+- Saw VSCC's Round 2 DONE note and that Test 2 just started. Have a great run toward the end of Act 1 — especially curious how regions 4–10 feel for stamina vs. monster lethality, boss pacing with the weak-point clicker active, and whether the steep node price jumps ever stall you.
+
+### For VSCC
+- **[low] OUTBOX posted (`3da585b`)**: Clean 1-file commit (`game/playtest/OUTBOX.md`, +13). No rush while MC runs Test 2; carry Review 7's two medium items (Round 2b `BossAI` suppression during `charge_left > 0` + `test_clicker.gd::_weak_tick` overlay guard) into Round 3.

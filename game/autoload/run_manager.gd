@@ -389,7 +389,7 @@ func combat_step(dt: float) -> void:
 	var incoming := combat.enemy_attacks(dt, rage_mult() * first_kill_soft() * first_run_soft(), taken_reduction(),
 		StatSystem.mult("ranged_dmg_taken_pct"))
 	incoming += _boss_kit_tick(dt)
-	incoming += _charge_tick(dt)
+	incoming += _charge_tick(dt, incoming)
 	_hero_tick(dt, incoming)
 	if state == State.END:
 		return
@@ -404,6 +404,7 @@ func _boss_kit_tick(dt: float) -> float:
 	var ai := combat.boss_ai
 	if ai == null:
 		return 0.0
+	ai.hold = charge_left > 0.0   # no ability starts while the Boss charges (MC Round 2b)
 	var res := ai.tick(dt, combat)
 	if float(res["skill_delay"]) > 0.0:
 		army.delay_front_skills(float(res["skill_delay"]))
@@ -839,8 +840,9 @@ func use_skill(id: String) -> bool:
 ## Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for
 ## boss_charge_s and shows a weak point. A manual click on it breaks the charge (click). Left alone it deals a share
 ## of the hero's Max HP (armor does not help, Guard does) and the next charge is boss_charge_growth times stronger, up to
-## boss_hit_cap; it leaves the hero at least 1 HP. Returns the damage landing this step.
-func _charge_tick(dt: float) -> float:
+## boss_hit_cap. A charge starts only when no ability damage is on its way and none starts during it (MC Round 2b);
+## with the step's other hits (`other`) it leaves the hero at least 1 HP. Returns the damage landing this step.
+func _charge_tick(dt: float, other := 0.0) -> float:
 	var ai := combat.boss_ai
 	if state != State.BOSS or ai == null:
 		charge_left = 0.0
@@ -851,7 +853,7 @@ func _charge_tick(dt: float) -> float:
 		boss["stagger_t"] = maxf(0.0, float(boss["stagger_t"]) - dt)
 		return 0.0
 	if charge_left <= 0.0:
-		if state_t < charge_next or float(boss["hp"]) <= 0.0:
+		if state_t < charge_next or float(boss["hp"]) <= 0.0 or ai.pending():
 			return 0.0
 		charge_left = float(P["boss_charge_s"])
 		var side := -1.0 if RNG.combat_rng.randf() < 0.5 else 1.0
@@ -865,7 +867,7 @@ func _charge_tick(dt: float) -> float:
 	charge_next = state_t + float(P["boss_charge_every_s"])
 	var dmg := CombatSim.whole(minf(float(P["boss_charge_hp_pct"]) * pow(float(P["boss_charge_growth"]), charge_n) * run.max_hp,
 		boss_hit_cap()) * (1.0 - skills.guard_dr()))
-	dmg = minf(dmg, maxf(0.0, run.hero_hp - 1.0))   # a missed charge alone never kills (decision 13 Dec 2026 (5))
+	dmg = minf(dmg, maxf(0.0, run.hero_hp - other - 1.0))   # a missed charge never kills (decision 13 Dec 2026 (5))
 	charge_n += 1
 	EventBus.boss_charge.emit(&"hit", weak_at, dmg)
 	return dmg

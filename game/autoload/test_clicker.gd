@@ -65,6 +65,7 @@ func set_on(value: bool) -> void:
 		return
 	on = value
 	_wait = 0.0
+	_weak_wait = -1.0
 	_show()
 	EventBus.test_clicker_toggled.emit(on, cps)
 
@@ -128,8 +129,8 @@ func _weak_tick(dt: float) -> void:
 	if _weak_wait < 0.0:
 		_weak_wait = _rng.randf_range(WEAK_DELAY.x, WEAK_DELAY.y)
 		return
-	if _weak_wait == INF or RunManager.paused or get_tree().paused:
-		return
+	if _weak_wait == INF or _overlay_open():
+		return   # waits: a click under a guide, the Card Pick or a pause would be dropped
 	_weak_wait -= dt
 	var world := world_view()
 	if _weak_wait > 0.0 or world == null:

@@ -17,6 +17,8 @@ var cd_mult := 1.0
 var phase2 := false
 ## Seconds left of Armor Stance.
 var stance_left := 0.0
+## True while the Boss charges its attack (RunManager sets it): no damaging ability starts then (MC Round 2b, 13 Dec 2026).
+var hold := false
 ## Pending hits in normal-damage multiples: {"t": delay, "mult": m, "id": ability}.
 var queue: Array[Dictionary] = []
 ## Heavy Strike wind-up: seconds left (<= 0: none) and its length (for the warning ring).
@@ -55,6 +57,12 @@ func busy() -> bool:
 	return warn_left > 0.0 or breath_left > 0.0 or not queue.is_empty() or not volley_spawns.is_empty()
 
 
+## True while any ability damage is still on its way (a wind-up, queued hits, a breath or a flying projectile): a
+## charge waits for it, so nothing lands on top of a missed charge.
+func pending() -> bool:
+	return busy() or not projectiles.is_empty()
+
+
 ## One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "skill_delay": seconds}.
 func tick(dt: float, cs: CombatSim) -> Dictionary:
 	var out := {"hits": [], "skill_delay": 0.0}
@@ -73,7 +81,7 @@ func tick(dt: float, cs: CombatSim) -> Dictionary:
 		timers[id] = float(timers[id]) + (0.0 if stunned else dt)
 		if float(timers[id]) < cd * cd_mult:
 			continue
-		if _damaging(id) and (busy() or not bool(boss["engaged"]) or stunned):
+		if _damaging(id) and (busy() or hold or not bool(boss["engaged"]) or stunned):
 			timers[id] = cd * cd_mult   # ready, waits for its moment
 			continue
 		timers[id] = 0.0
