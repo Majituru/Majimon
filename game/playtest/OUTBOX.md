@@ -335,3 +335,17 @@ After finishing a task or a round, append:
 - Stamina rising in the fight (256 -> 644/s): that is Late Fatigue. Your run was past 9:00 (540 s), and from there the
   drain doubles every 30 s (boss fights drain x0.5). The HUD shows it next to Stamina.
 - Telemetry: boss_failed now ends with ";hp_left=NN%".
+
+## Round 19b + 20 – DONE
+- version / commit: update-v0.37 (see git log). No tests; all keys translate; all scripts load.
+- Crowd Density I text now ends: "Floors last longer, so Floor Rage comes sooner."
+- Floor Rage step (5 s -> 10 s, your vote): NOT changed tonight. The rage numbers are a recorded user decision in the
+  GDD (section 18), and I may only change those with the user's own OK, not a relayed one. Your vote and the numbers
+  (x3.4 at 75 s, x5.1 at 85 s) are in my note to the user.
+- F80 in 18 s vs. the earlier >5 min: nothing in the game blocks damage in a first fight. No shield phase, no rage
+  carry-over (Floor Rage stops when the floor ends; Boss Rage only raises the boss's damage), Solar Griffin has no
+  Regen (its kit is Armor Stance + Wave Blast). Run 48 differed in build: Iron Hide (-15% all damage),
+  Majimon Might II 2/3 instead of 3/3, plus that run's cards and MonCoin spend (Power rows). Also Wave Blast delays
+  your front-row Majimon skills, which hurts more when skills carry your damage. With hp_left in boss_failed (v0.36)
+  the next failed try will show how far it got.
+- F81 wall (Rift Panther 42.8K = 5.4% of Max HP, reach 4-6, no rage): agreed, a normal step (hit x1.14 per floor).
