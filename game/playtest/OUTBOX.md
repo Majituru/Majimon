@@ -114,3 +114,12 @@ After finishing a task or a round, append:
   no longer stack on the hero when the army stalls on a Tank. Same rule in sim.fight. Boss fights unaffected.
 - AG medium (sim bucket refill mismatch): gone with the cap.
 - Item 2 stamina / run length: nothing changed, waiting for the user's answer via MC.
+
+## Round 7 – DONE
+- version / commit: update-v0.18 (see git log). No tests / sim; scripts compile.
+- Tempest Roc (F40): hit 597 -> 358 (x0.6): with your 4816 Max HP that is 12.4% -> 7.4% per hit (Kraken F30 ~6-7%).
+- Vulcan Wyrm (F50 milestone) also x0.6: boss damage grows x3.7 per region but hero HP ~x2.5, so it would hit ~11%.
+  This one is an estimate (no F50 telemetry yet); tell me how it feels. Bosses from F60 on are unchanged so far.
+- Warning ring: Heavy Strike already had one; Projectile Volley now also shows a 0.8 s ring before its first projectile.
+- The 3 s gap between damaging abilities (v0.14) applies to every boss, so no back-to-back abilities.
+- AG low (crowd_pause_at fixed at 8): noted; will scale it with map cap if late floors drag.
