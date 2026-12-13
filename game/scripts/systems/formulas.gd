@@ -378,6 +378,11 @@ static func class_cost_mult(price: float, step: float, k: int) -> float:
 	return price * pow(step, k)
 
 
+## A MajiMon Power row's own price growth (user bug list #4): upgrade_cost_growth x price_step^class_power_growth_share.
+static func class_power_growth(step: float) -> float:
+	return float(_p()["upgrade_cost_growth"]) * pow(step, float(_p()["class_power_growth_share"]))
+
+
 ## Auto-Strike strikes per second (GDD 3.7): step x (1 + Node level) x Attack Speed, capped at auto_strike_max_mult
 ## times a normal player's click rate; 0 without the Node.
 static func auto_strike_rate(level: int, speed_all: float = 1.0) -> float:

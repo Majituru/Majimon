@@ -26,6 +26,7 @@
 - **Yumuşak tavan (Denge v3.1, §18.2):** her satırın tavanı `{{P:upgrade_cap_base}} + Upgrade Cap I/II`'dir; sırasıyla 20 → 100 → 250. Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner. **Tavan alımı durdurmaz, pahalılaştırır:** tavanın üstündeki n. seviyenin fiyatı ayrıca `{{P:upgrade_overcap_growth}}^n` ile çarpılır (`UpgradeCost(satır, L, tavan) = round_coin(taban × {{P:upgrade_cost_growth}}^L × {{P:upgrade_overcap_growth}}^max(0, L − tavan + 1))`).
   - **Neden:** sert tavanda, Rebirth MonCoin çarpanı yüzünden Act 2'de tüm satırlar ilk 15–30 katta doluyor, oyuncu 5–40 dakika boyunca hiçbir şey satın alamıyordu (oyuncu tipi testi, §16.8). Yumuşak tavanla MonCoin her an bir işe yarar; run içinde en uzun alımsız süre {{X:idle_max_s}} sn'dir (hedef ≤ {{X:idle_target_s}} sn).
   - Arayüzde satır tavana yaklaşınca "cap N" yazar; tavanın üstünde bu ayrıntı satırı altın olur ve fiyat ipucu ek çarpanı açıklar.
+- **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^{{P:class_power_growth_share}}`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
 
 {{T:upgrade_curve}}

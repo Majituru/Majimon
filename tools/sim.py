@@ -384,6 +384,20 @@ def class_cost_mult(price, step, k):
     """Sinifin fiyat carpani: taban carpan x adim^k (ucuz baslayip dik artan / pahali baslayip yumusak artan siniflar)."""
     return price * step ** k
 
+def class_power_cost(cid, L, cap=None):
+    """MajiMon Power satiri (cp:<sinif>) fiyati (kullanici hata listesi #4, 13 Aralik 2026 (16)): taban x sinifin price'i,
+    buyume upgrade_cost_growth x price_step^class_power_growth_share; tavan ustu ayni (Godot Spending.price)."""
+    c = CLASS_BY_ID[cid]
+    over = 0 if cap is None else max(0, L - cap + 1)
+    g = class_power_growth(c["price_step"])
+    return round_coin(UPGRADE_LINES["class_power"]["base_cost"] * c["price"] * g ** L * P["upgrade_overcap_growth"] ** over)
+
+
+def class_power_growth(step):
+    """MajiMon Power satirinin kendi fiyat buyumesi: upgrade_cost_growth x price_step^class_power_growth_share."""
+    return P["upgrade_cost_growth"] * step ** P["class_power_growth_share"]
+
+
 def class_price_mult(cid, k):
     c = CLASS_BY_ID[cid]
     return class_cost_mult(c["price"], c["price_step"], k)
@@ -1266,7 +1280,7 @@ def spend(profile, run, st, F):
             cands.append((unit_price(run.purchased[cid], ucm * class_price_mult(cid, run.purchased[cid])), "unit", cid))
             if cid in pres:
                 key = "cp:" + cid
-                cands.append((upgrade_cost("class_power", run.upg.get(key, 0), cap_u), "upg", key))
+                cands.append((class_power_cost(cid, run.upg.get(key, 0), cap_u), "upg", key))
                 key = "sk:" + cid        # Skill Mastery: tavansiz, pahali (fiyat x2 / seviye)
                 cands.append((upgrade_cost("skill_mastery", run.upg.get(key, 0)), "upg", key))
                 if cid != "naji" and passive_active(profile, cid):

@@ -113,6 +113,7 @@
  "upgrade_cap_per_rebirth": 0,
  "upgrade_overcap_growth": 1.2,
  "buy_max_share": 0.5,
+ "class_power_growth_share": 0.3,
  "upgrade_cost_growth": 1.25,
  "upg_dmg_linear": 0.1,
  "upg_dmg_step": 2.0,

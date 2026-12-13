@@ -168,6 +168,8 @@ PARAMS = {
                                        #   13 Aralik 2026 (7) MC Round 4: 1.5 -> 1.2 (1.25 x 1.5 = seviye basina x1.9 idi, F30'da 15K harcanamiyordu)
     "buy_max_share": 0.5,              # sag panelin Max alimi tek tiklamada bir satira MonCoin'in en cok bu payini harcar, en az 1 seviye
                                        #   (karar 13 Aralik 2026 (4): "Max must not dump the whole purse into one row")
+    "class_power_growth_share": 0.3,   # 13 Aralik 2026 (16) kullanici hata listesi #4: MajiMon Power satiri sinifin kendi fiyatiyla:
+                                       #   taban x classes.price, buyume upgrade_cost_growth x price_step^bu (siniflar birlikte seviye atlamaz)
     "upgrade_cost_growth": 1.25,       # fiyat(L) = taban * 1.25^L  (MonCoin 1.24/kat -> kat basina ~1 seviye)
     "upg_dmg_linear": 0.10,            # M(L) = (1+0.10L) * 2^(L/10)   (surekli us; Godot: pow(2.0, L/10.0))
     "upg_dmg_step": 2.0,

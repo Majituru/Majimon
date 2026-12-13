@@ -22,8 +22,10 @@ static func line_data(line: String) -> Dictionary:
 	return GameData.upgrade_lines[line]
 
 
-## Own price growth of a line (0 = the common upgrade_cost_growth).
+## Own price growth of a line (0 = the common upgrade_cost_growth); a MajiMon Power row grows by its class's own rate.
 static func growth(line: String) -> float:
+	if line.begins_with("cp:"):
+		return Formulas.class_power_growth(float(GameData.class_by_id[line.trim_prefix("cp:")]["price_step"]))
 	return float(line_data(line).get("growth", 0.0))
 
 
@@ -32,8 +34,10 @@ static func line_cap(run: RunState, line: String) -> int:
 	return -1 if line.begins_with("sk:") else level_cap(run)
 
 
-## Base price of an upgrade line.
+## Base price of an upgrade line; a MajiMon Power row costs base x its class's price (user bug list #4).
 static func base_cost(line: String) -> float:
+	if line.begins_with("cp:"):
+		return float(line_data(line)["base_cost"]) * float(GameData.class_by_id[line.trim_prefix("cp:")]["price"])
 	return float(line_data(line)["base_cost"])
 
 
