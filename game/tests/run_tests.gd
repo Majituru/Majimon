@@ -1551,7 +1551,8 @@ func _run_overrun() -> void:
 		and is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), h0), "overrun: R2 enemies hit x%s^2, same HP" % str(P["rebirth_enemy_dmg_mult"]))
 	RM.dev_boss(120)
 	_check(is_equal_approx(float(RM.combat.enemies[0]["max_hp"]), Formulas.round_stat(Formulas.hp(120, 0) * float(P["boss_hp_mult"])
-		* pow(float(P["boss_act2_growth"]), 2.0))), "overrun: the F120 boss has boss_act2_growth^2 HP (no horde multiplier)")
+		* pow(float(P["boss_act2_growth"]), 2.0) * pow(Formulas.horde_hp_mult(120), float(P["boss_horde_share"])))),
+		"overrun: the F120 boss has boss_act2_growth^2 HP")
 	RM.retreat()
 	Profile.rebirths = 0
 	RM.stamina_free = true

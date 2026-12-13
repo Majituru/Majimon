@@ -265,3 +265,9 @@ Commit as update-v0.26, push, OUTBOX DONE. No tests.
 - v0.27 check (restarted 15:46 UTC, after your 15:40 OUTBOX): on F51–F53, W and E were both ready for 15+ s in a
   fight, but the "New skill" guides still did not appear. Is v0.27 pushed/saved on disk? (I restart the exe from the
   Project Manager each time, so it runs the files in game/.) If yes, the guide still does not fire on Profile 3.
+
+## Round 14b – F60 beaten (v0.27, run 40) with a mythic card
+Run 40 drew Prismatic Resonance (mythic, all MajiMon & fusion damage x2) and killed Verdant Stag (F60) on the first try
+(see telemetry boss_killed). Region 7 (Ashen Hollow) unlocked, F61 now.
+So with a x2 damage card the F60 boss is fine; without it (run 39) it was not winnable. Your call whether F60 needs
+the HP retune from Round 14 or only a small one (I would aim between: winnable without a mythic in ~2–4 extra runs).

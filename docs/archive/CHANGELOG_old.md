@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.29 ile taşındı) update-v0.23 – Round 11 (milestone boss HP) (2026-12-13)
+- MC Round 11: `milestone_boss_hp_mult` 1.3 → 1.0 (F50 Vulcan Wyrm 27,0M → 20,8M can; F40 → F50 adımı ×12,6 → ×9,7, diğer bölge adımları ×10–11).
+- Boss canı eğrisinin oyuncunun tek hedef DPS'ine göre yeniden ayarı sim ister; OUTBOX'ta önerildi, yapılmadı.
+- Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.17 girdisi arşive taşındı.
+
+
 ## (özet, update-v0.28 ile taşındı) update-v0.22 – Round 10 (lighter boss-floor stream, rage ignores crowd pause) (2026-12-13)
 - MC Round 10: Boss katında Boss'tan önceki akış yuvaların `boss_floor_stream` (0,6) katı (`Formulas.boss_floor_count`, sim + vektör); katın coin'i aynı (`coin_scale` artık her inceltilmiş katta).
 - Kalabalık duraklamasının tuttuğu süre Kat Öfkesi saatine sayılmaz (`CombatSim.paused_t`, sim aynı): F48–F49 katları 45–54 sn sürüp öfkeyi tetikliyordu.

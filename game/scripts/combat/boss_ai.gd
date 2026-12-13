@@ -244,9 +244,9 @@ func _regen(dt: float) -> void:
 	boss["hp"] = minf(float(boss["max_hp"]), float(boss["hp"]) + pts)
 
 
-## True when an Earth form's Poison is on the enemy.
+## True when an Earth form's Poison is on the enemy (an Earth Fusion's Poison is keyed "<fusion>~earth").
 static func poisoned(e: Dictionary) -> bool:
 	for k: String in (e["dots"] as Dictionary):
-		if k.begins_with("earth"):
+		if k.begins_with("earth") or k.ends_with("~earth"):
 			return true
 	return false

@@ -69,6 +69,8 @@ PARAMS = {
     # --- Boss ---
     "boss_hp_mult": 20.0,              # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
+    "boss_horde_share": 0.5,           # Boss cani suru carpaninin bu ussuyle buyur (13 Aralik 2026 (13) MC Round 14/14b: 1 -> 0 -> 0.5;
+                                       #   Boss tek govdedir; 0 F60'i kartla cok kolaylastirdi, F60 195M -> 109M)
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan (MC Round 11b: v0.23'un 1.0'i geri alindi)
     "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
                                        #   buyur, kahraman cani ~x2.5: F30 / F40 Boss'lari Max HP'nin ~%10-12'sini vuruyordu; bolge bazli

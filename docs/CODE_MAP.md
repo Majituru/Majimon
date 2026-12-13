@@ -739,7 +739,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `region_pos(F)` | def | Kat basina duzgun zorluk (karar 13 Aralik 2026 (4), "difficulty must grow per floor, not in steps at region |
 | `horde_members(F)` | def | Kat yuvasi basina ortalama suru uyesi (surekli): 1 + horde_per_region x region_pos, en az 1, en cok horde_max. |
 | `horde_size(F, i)` | def | Suru (GDD 2.3): kat yuvasi i'nin paket boyu (tam sayi). Ortalama horde_members(F); kesir payi yuvalara dagilir |
-| `horde_hp_mult(F)` | def | Suru can carpani (Denge v5, GDD 2.3): max(1, ortalama uye x horde_member_hp), kat basina surekli. Boss bununla |
+| `horde_hp_mult(F)` | def | Suru can carpani (Denge v5, GDD 2.3): max(1, ortalama uye x horde_member_hp), kat basina surekli. Boss bunun |
 | `act2_steps(F)` | def | Act 2 basamagi (surekli, karar 13 Aralik 2026 (4)): F100'e dek 0, sonra kat basina 0.1 (F110 = 1, F200 = 10; |
 | `mouse_floor_area(F)` | def | Mouse'un yerlesik alani (karar 13 Aralik 2026 (6), MC Round 3): region_pos(F) mouse_area_from_pos'u gecince bolge |
 | `act2_ward(F)` | def | Elemental Ward (Denge v5, GDD 3.1): Act 2 canavarlari Fusion olmayan Majimon'un hasarini act2_steps(F) x |
@@ -771,7 +771,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `is_milestone_floor(F)` | def | Her 50. kat ve F999 Milestone Boss katidir. |
 | `region_index(F)` | def | 1..20; Endless (F201+) bolgeleri 1'den itibaren dongusel tekrar eder. |
 | `boss_act2_mult(F)` | def | Act 2 Boss dayanikliligi: x boss_act2_growth^act2_steps(F) (F110 = 1 basamak ... F200 = 10; Endless'ta F200 |
-| `boss_hp(F)` | def | Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani. Suru carpani yok (13 Aralik 2026 |
+| `boss_hp(F)` | def | Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani^boss_horde_share |
 | `boss_coin_mult(F)` | def | Boss coin carpani (Milestone ise ek carpan). |
 | `upg_dmg_mult(L)` | def | Upgrade hasar egrisi M(L) (Mouse Attack / Majimon Damage). |
 | `upg_hp_mult(L)` | def | Hero Vitality egrisi V(L). |
@@ -1995,7 +1995,7 @@ _class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ab
 | `PROJECTILE_RADIUS` | const | Projectile body radius for Mouse hits and drawing. |
 | `_phase_check()` | func | Milestone Phase 2 at phase_hp: faster attacks and shorter cooldowns (GDD 3.4). |
 | `_regen(dt: float)` | func | Regeneration kit: heals regen_pct of Max HP per second unless Marked or Poisoned (GDD 3.4). |
-| `poisoned(e: Dictionary)` | static func | True when an Earth form's Poison is on the enemy. |
+| `poisoned(e: Dictionary)` | static func | True when an Earth form's Poison is on the enemy (an Earth Fusion's Poison is keyed "<fusion>~earth"). |
 
 ### game/scripts/combat/combat_sim.gd
 
@@ -2184,7 +2184,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `is_boss_floor(F: int)` | static func | True on boss floors (every boss_every floors and the final floor). |
 | `is_milestone_floor(F: int)` | static func | True on milestone boss floors. |
 | `region_index(F: int)` | static func | Region index 1..20; Endless floors cycle back to region 1. |
-| `boss_hp(F: int, asc: int = 0)` | static func | Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body, so no horde multiplier (MC Round 14). |
+| `boss_hp(F: int, asc: int = 0)` | static func | Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body: only horde^boss_horde_share (MC Round 14). |
 | `horde_hp_mult(F: int)` | static func | Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses |
 | `act2_steps(F: int)` | static func | Act 2 step (continuous, decision 13 Dec 2026 (4)): 0 up to F100, then 0.1 a floor (F110 = 1, F200 = 10; the old |
 | `pack_hp_mult(F: int)` | static func | HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) (bosses: boss_act2_mult). |
@@ -2907,7 +2907,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 267 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 268 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

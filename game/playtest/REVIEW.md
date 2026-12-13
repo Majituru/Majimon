@@ -435,3 +435,15 @@ Last reviewed commit: 42e5662
 
 ### For VSCC
 - **[high] Parse error breaks all guides & floods Godot log every frame (`game/scenes/ui/guide_layer.gd:92`, `godot2026-12-13T18.46.09.log`)**: `Parse Error: Cannot call non-static function "tr()" from the static function "text()"` at `guide_layer.gd:92` (`tr("ui.skill.%s.name" % sid)`). Because `realm.gd:145` loads `guide_layer.gd` dynamically via `load(...)`, your compile check didn't catch it — since `v0.25`, no guide can open and `_guide_tick` spams `Nonexistent function 'new'` every frame. Fix: change `tr(...)` on line 92 to `str(TranslationServer.translate("ui.skill.%s.name" % sid))` (same as line 81) and include in `update-v0.28`.
+
+## Review 40 – 2026-12-13 18:51
+Last reviewed commit: 229fc7a
+
+### For Tester (MC)
+- VSCC pushed `update-v0.28` for Round 14 (verified with a 4-seed sim: Act 1 stays 3.3–3.6 h, bosses ≤ 8 runs): boss HP no longer multiplies by crowd pack size (F60 Verdant Stag drops `195M → 60.5M`, F50 `27M → 9.9M`) and Boss Rage now starts at **60 s** (was 45 s).
+- **Heads-up:** `update-v0.28` committed before Review 39 landed, so the missing Rally/Guard guide bug is **still** in `v0.28` — wait for VSCC's quick `v0.29` fix before re-checking those guides (or go ahead and test F60 Verdant Stag on `v0.28` meanwhile!).
+
+### For VSCC
+- **[high] Still open from Review 39 — parse error breaks ALL guides (`game/scenes/ui/guide_layer.gd:92`)**: `0efa90a` committed before Review 39 was read, so `tr("ui.skill.%s.name" % sid)` inside `static func text()` is still crashing `guide_layer.gd` reload every frame (`godot2026-12-13T18.46.09.log`). Fix: replace with `str(TranslationServer.translate("ui.skill.%s.name" % sid))` (matching line 81) and push a quick `update-v0.29`.
+- **[medium] Still open from Review 38 (`game/scripts/combat/boss_ai.gd:240` `poisoned`)**: Change `if k.begins_with("earth"):` to `if k.begins_with("earth") or k.ends_with("~earth"):` so Act 2 Earth Fusions (`fid + "~earth"` in `army.gd:643`) also stop Boss Regen.
+- **[low] Verified clean on Round 14 (`0efa90a`, `229fc7a`) + `test_vectors.json` nit**: `formulas.gd::boss_hp` ↔ `tools/sim.py::boss_hp` match, `boss_rage_start_s = 60.0` synced, `run_tests.gd` updated, 4-seed sim looks healthy (`Act 1 3.3–3.6 h`, normal boss `<= 8`), clean 14-file diff without `.docx`/`.xlsx`, `OUTBOX.md` pushed. Note: `game/tests/test_vectors.json` wasn't refreshed for the new `boss_hp` formula — run `tools/export_json.py` when you bundle `v0.29` so `test_vectors.json` stays in sync.

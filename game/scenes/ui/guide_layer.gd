@@ -89,7 +89,7 @@ static func text(guide_id: String) -> String:
 		t = t.format({"key": key})
 	elif guide_id.begins_with("new_skill_"):   # a later skill: its name and key
 		var sid := guide_id.trim_prefix("new_skill_")
-		t = t.format({"name": tr("ui.skill.%s.name" % sid), "key": GameSettings.key_text("skill_" + sid)})
+		t = t.format({"name": str(TranslationServer.translate("ui.skill.%s.name" % sid)), "key": GameSettings.key_text("skill_" + sid)})
 	return t
 
 
