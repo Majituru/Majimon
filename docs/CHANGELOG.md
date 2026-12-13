@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.37 – Round 19b / 20 (Crowd Density text) (2026-12-13)
+- MC Round 19b: Crowd Density I açıklaması "Floors last longer, so Floor Rage comes sooner" der. Kat Öfkesi adımı (5 → 10 sn) MC'nin oyu, ama GDD §18 kararı: kullanıcıya soruldu, değişmedi.
+- MC Round 20: F80 Boss'u 18 sn'de kesildi, F81 duvarı normal adım (vuruş ×1,14/kat); yalnızca yanıt.
+- Doğrulama: test yok; 1285 anahtar çevriliyor, 54 betik yüklendi. v0.32 arşive.
+
 ## update-v0.36 – Round 19 (boss_failed hp_left) (2026-12-13)
 - MC Round 19: `boss_failed` satırı Boss'un kalan canını da yazar (`hp_left=93%`, `Telemetry._boss_left`).
 - F80 Solar Griffin incelendi: sıçrama yok (F70 → F80 Boss canı ×8,44, F60 → F70 ×8,52); sim oyuncusu F80'i 10 sn'de keser (~780M/sn), MC'nin Boss hasarı ~15M/sn: Passive → Evolve dalı hiç alınmamış (yalnızca Naji Evolved), Iron Hide −%15. Oyun kuralı değişmedi.
@@ -21,8 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 18: saldıran sınırı: kahramana aynı anda vuran ilk `attacker_cap` (4) canavar tam, fazlası `attacker_extra_share` (0,3) vurur (`Formulas.crowd_hit_mult`, `sim.py::crowd_hit_mult`, `CombatSim.enemy_attacks`, `sim.py::fight`); kalabalık duraklaması 8'de kalır.
 - Nedeni: F69 / F73'te 5–8 Ön Sıra aynı anda vurunca 5 sn'de Max HP'nin %50–59'u gidiyordu (8 gövde artık 5,2 gövde kadar vurur, ×0,65).
 - Hızlı sim (4 tohum): Act 1 3,1–3,4 sa, F200 6,4–6,7 sa, normal Boss en çok 8 run; alımsız süre bir tohumda 124 sn (önce de 126 sn). Test vektörleri eklendi; Godot testi yok, betikler yüklendi. v0.28 arşive.
-
-## update-v0.32 – ramped enemy HP whole (AG final review) (2026-12-13)
-- AG Final Review (orta): bölge başı rampasında canavar canı kesirliydi (`CombatSim.add_floor`: can × ramp) → `Formulas.round_stat` (Tam Sayı Kuralı).
-- MC Round 17 (kalabalık patlaması, Crowd Density metni): yalnızca yanıt, değişiklik yok (OUTBOX).
-- Doğrulama: test yok; 54 betik yüklendi. v0.27 arşive.

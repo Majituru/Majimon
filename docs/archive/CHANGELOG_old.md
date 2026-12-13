@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.37 ile taşındı) update-v0.32 – ramped enemy HP whole (AG final review) (2026-12-13)
+- AG Final Review (orta): bölge başı rampasında canavar canı kesirliydi (`CombatSim.add_floor`: can × ramp) → `Formulas.round_stat` (Tam Sayı Kuralı).
+- MC Round 17 (kalabalık patlaması, Crowd Density metni): yalnızca yanıt, değişiklik yok (OUTBOX).
+- Doğrulama: test yok; 54 betik yüklendi. v0.27 arşive.
+
+
 ## (özet, update-v0.36 ile taşındı) update-v0.31 – Resolve halves on a new Region Boss (user decision) (2026-12-13)
 - Kullanıcı kararı 13 Aralık 2026 (14) (AG Review ile iletildi): yeni Region Boss Resolve'u sıfırlamaz, yarıya indirir (`Formulas.resolve_after_run`, `sim.py::resolve_after_run`; sim'in -1 işareti yerine `resolve_new_boss`); run süresi değişmez.
 - Metinler (`ui.climb.resolve_tip`, `ui.hint.resolve`), GDD 2.4 / 18, test "halves it"; çeviri yeniden derlendi.

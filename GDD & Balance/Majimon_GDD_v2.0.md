@@ -1374,7 +1374,7 @@ Sütunlar:
 |---|---|---|---|---|---|---|---|---|
 | Coin Gain I | `coin_gain_1` | MajiMon Awakening | 4 | NC | 51 / 170 / 2.1K / 12K | 9 / 10 / 20 / 28 | MonCoin kazanımı +%25 (seviye başına). | (-1,0) |
 | Armor I | `armor_1` | Coin Gain I | 3 | NC | 2.1K / 12K / 32K | 20 / 28 / 30 | Ana karakter Armor +5 puan (seviye başına). Armor her vuruşu keser; katın vuruşu canına göre büyüdükçe daha az keser (en çok %75). | (-2,-1) |
-| Crowd Density I | `wave_density_1` | Coin Gain I | 5 | NC | 21K / 72K / 160K / 360K / 820K | 30 / 35 / 37 / 39 / 40 | Her katta 10 canavar yuvası daha gelir (seviye başına); katın MonCoin ve NodeCoin'i de o oranda artar. | (-2,0) |
+| Crowd Density I | `wave_density_1` | Coin Gain I | 5 | NC | 21K / 72K / 160K / 360K / 820K | 30 / 35 / 37 / 39 / 40 | Her katta 10 canavar yuvası daha gelir (seviye başına); katın MonCoin ve NodeCoin'i de o oranda artar. Katlar uzar: Kat Öfkesi'ne daha çabuk varırsın. | (-2,0) |
 | Blast Radius I | `blast_radius_1` | Coin Gain I | 3 | NC | 2.1K / 21K / 72K | 20 / 30 / 35 | Mouse vuruşun (yalnızca Mouse, Majimon'ların değil) tek hedef yerine bir çemberdeki her düşmana vurur; çember vurduğu yerde parlar. Yarıçap +%25 (seviye başına). | (-2,1) |
 | Head Start I | `head_start` | Armor I | 5 | NC | 65 / 790 / 7.4K / 30K / 120K | 10 / 17 / 26 / 34 / 42 | Run, başlangıç katının 5 katlık MonCoin geliriyle başlar (seviye başına). Revive kendiliğinden son bitirdiğin bölgenin ilk katından başlar ve atlanan katlar coin vermez: bu para ordunu yeniden kurar. Revive'dan sonra ordunu kurup Start Floor'a basarsın. | (-3,-1) |
 | Auto-Upgrade | `auto_upgrade` | Head Start I | 1 | NC | 21K | 30 | Realm Upgrade menüsünü MonCoin oldukça en ucuzdan başlayarak otomatik alır (Auto şeridinden aç/kapa). | (-3,-2) |
@@ -3843,7 +3843,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Skill Haste II | Skill cooldown -10% per level (total cap -55%). |
 | Coin Gain I | MonCoin gain +25% per level. |
 | Armor I | Hero Armor +5 points per level. Armor cuts every hit; the harder a floor hits next to your Max HP, the less it cuts (at most 75%). |
-| Crowd Density I | Each floor brings 10 more enemy slots per level; the floor pays that much more MonCoin and NodeCoin. |
+| Crowd Density I | Each floor brings 10 more enemy slots per level; the floor pays that much more MonCoin and NodeCoin. Floors last longer, so Floor Rage comes sooner. |
 | Blast Radius I | Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +25% per level. |
 | Head Start I | Each run starts with 5 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing: this money rebuilds your army. After Revive, build it, then press Start Floor. |
 | Auto-Upgrade | Buys Realm Upgrades cheapest-first while MonCoin allows (switch on the Auto strip). |

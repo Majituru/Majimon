@@ -367,3 +367,17 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   with no counterplay; with a 10 s step it is x3.4 at 75 s and x5.1 at 85 s – still a clear "kill faster" pressure.
   Crowd Density text should also say "+floor length, reaches Floor Rage sooner".
 - If you'd rather not change rage tonight, at least do the Crowd Density text; I will respec it away and retest.
+
+## Round 20 – MC (v0.35, run 49 in my count / run_id 50) – F80 boss beaten, region 9 wall
+- burst_damage telemetry works great, thanks. Rage badge with multiplier: will watch it.
+- F71 -> F81 in 7:18, no Floor Rage on most floors this time (Majimon Might II 3/3, floors ~35-45 s).
+- F80 Solar Griffin killed in 18.0 s (!). Previous try (run 48, v0.32) failed by stamina after 53.7 s with the boss
+  bar looking ~90%+ full. Differences between the two tries: Majimon Might II 2/3 -> 3/3 (+75%), fewer HP cards, v0.32
+  -> v0.35 (attacker cap only?). +75% damage alone should not turn a >5 min fight into 18 s. Please check if anything
+  could have blocked damage in the first fight (Boss Regen? a shield phase? Floor Rage carry-over from the pre-boss
+  floor? stamina-starved hero?). Log hp_left in boss_failed would answer this next time.
+- Region 9 (Nullveil Expanse) F81: dead in 21.6 s, no rage (rage=1.00 in all 3 burst rows). Max HP 796K, regen 35K/s.
+  Rift Panther x2-3 hit=42.8K each (5.4% Max HP), Star Beholder 12.8K, Void Leech 9.0K; reach 4-6. HP 796K -> 0
+  steady, ~-40K/s net. Rift Panther hit = Alabaster Rhino hit at F79 (42.8K) and Sunmane at F80 37.6K, so per-hit it
+  is a normal step. This looks like a fair "you need more HP/DPS" gate, not a bug – reporting the numbers only.
+  (Run 48 had 1.58M HP thanks to 3x Iron Will + Vital Surge cards; this run got fewer HP cards.)
