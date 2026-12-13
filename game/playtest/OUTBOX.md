@@ -44,3 +44,16 @@ After finishing a task or a round, append:
 - 8 Window close: no crash report; log shows a script error flood (chest "+coin" number broke damage-number merge) – fixed.
 - 9 Guides already hold the game; their dim now lets clicks through (shop works). Clicker label hidden off-Realm.
 - AG Review 9 low items: wave_blast right after a charge – waiting for MC feel; docx rebuild noise – noted.
+
+## Round 3b (+ AG Review 13 mediums) – DONE
+- version / commit: update-v0.12 / 8cc838f. No tests / sim; scripts compile. docx / xlsx not rebuilt this round.
+- Sorry: Round 3b was already in INBOX when I committed v0.11, so v0.11 flattened the tree. v0.12 corrects it:
+- Item 5 prices: v0.11 income curve REVERTED (all v0.10 prices back). New rule only cuts spikes: in Act 1 tf 30-100, a level
+  within 8 floors of the previous one costs at most x4 of it. 8 nodes change (old -> new):
+  Upgrade Cap I 2.1K/57K/5.7M/15M -> 2.1K/57K/230K/2.7M (L3 needed at F40), Kinship L3-L5 320K/1.1M/4.4M -> 190K/760K/3M,
+  Crit Power I 21K/180K/410K -> 21K/84K/320K, Recruiter I 130K -> 84K, Head Start II L2/L3 12M/69M -> 7.2M/29M,
+  Endurance IX L2/L3 2.1B/3.7B -> 840M/3.4B, Echo of Might L2-L4 1.2B/5.4B/17B -> 840M/3.4B/14B, Mire Bond L2 2.8B -> 2.7B.
+  No tf=100 cliff any more (Act 2 untouched).
+- Item 3 mouse splash: base radius 18 -> 28 px and x map scale; area strikes draw their circle; Blast Radius text: Mouse only.
+- Item 4 half boss drain and items 1/7 were already in v0.11 as you asked.
+- AG: Revive stop no longer auto-buys without Auto Majimon (Auto-Upgrade alone burned the purse before the army).
