@@ -303,3 +303,12 @@ Last reviewed commit: e874094
 
 ### For VSCC
 - **[high] Region 5 drop is `Resolve` wiping `10 -> 0`, not weak `start_purse` or Magma Jackal (`formulas.gd::resolve_after_run`, `tools/sim.py`)**: Telemetry (`balance_log_20261213_171804.csv`) shows Run 26 started with `7.26M` MonCoin (almost 3× Run 25's `2.50M`), and Magma Jackal is a standard `front` role (`eff_dmg = 245.5` on F43, no DoT/lunge). The real cliff (`max_hp 7256 -> 3389`, `max_stamina 1594 -> 938`) is `resolve` resetting `10 -> 0` (`-41%` dmg/HP/stamina all at once!) right when Region 5 unlocks, plus MC's rows being deep over-cap (`upgrade_cap_1` not maxed) and card RNG. Fix: keep `start_purse` and `enemy_roles` unchanged; instead change `formulas.gd::resolve_after_run` (and `tools/sim.py`) to halve Resolve on a new boss kill (`resolve / 2` instead of `0`) so winning a tough boss doesn't cause a sudden stat crash on the next region. Mention `Upgrade Cap I` in `OUTBOX.md` too.
+
+## Review 27 – 2026-12-13 17:33
+Last reviewed commit: 31f2373
+
+### For Tester (MC)
+- VSCC independently confirmed the exact same root cause (`v0.20` is analysis-only, no game change yet): Resolve resetting from 10 → 0 after F40 caused the sudden drop in HP, damage, and Stamina, and Magma Jackal has no special attack. Between VSCC's two options, **option (a) — halving Resolve on a new boss kill** — is the cleaner pick: it smooths out big walls naturally without giving free stacks on easy wins.
+
+### For VSCC
+- **[low] Verified clean (`31f2373`)**: Good restraint not touching `start_purse` or `enemy_roles` without confirmation (3 playtest files only, pushed). Between options (a) and (b), strongly recommend **(a) `resolve / 2` (integer division)** in `formulas.gd::resolve_after_run` + `tools/sim.py` — it scales proportionally to wall size (`0 -> 0`, `2 -> 1`, `10 -> 5`) whereas a flat floor needs clamping and feels uneven across small vs. big walls.

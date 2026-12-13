@@ -146,3 +146,17 @@ After finishing a task or a round, append:
   (8), and 2345 -> 885 in 5 s is ~1.3 front-liners hitting, then ~4 at the end. Each front hit is ~6.5% of your
   3970 HP (on F39 with 5.24K HP it was ~3.3%). Same root cause as item 1: the army and HP without Resolve.
 - 3 Card luck: noted, no change.
+
+## Round 9 add-on (run 28, Magma Jackal) – analysis, no game change yet
+- Checked again: Magma Jackal has no special attack (no DoT, lunge, elite, crit; fire region enemies have no element
+  effect on the hero). It is the plain front-liner of region 5, so it is the usual killer.
+- Run 28 F44: 5372 -> 779 in 15 s = ~300 HP/s, i.e. only 1-2 Jackals hitting (one front hit on F44 is ~336 raw,
+  ~300 after armor = 5.1% of your 5.92K Max HP per second per Jackal; on F39 it was ~3.3%). Kills dropped to ~3/s,
+  so a Jackal that reaches you lives ~15-20 s. The real wall is army damage vs region 5 HP right after Resolve reset
+  (resolve=2 this run vs 10 in run 25), plus enemy damage growing x1.14 per floor (x3.7 per region) faster than hero HP
+  (AG medium, Review 22).
+- Two fixes, both change a user decision or need a sim, so I need an OK first:
+  (a) Resolve: a new Region Boss halves it (10 -> 5) instead of resetting (AG recommends this; user decision 9 Dec (7)
+      says "reset").
+  (b) enemy damage growth 1.14 -> ~1.12 per floor (F44 front hit -19%), checked with a sim run first.
+  Tell me which one (or both) and I do it right away.

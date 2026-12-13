@@ -187,3 +187,10 @@ AG expected a fresh F41 start to be smoother. It is not: runs 26 and 27 started 
 3. Card luck swings Max HP ~2x in region 5 (Iron Will + Vital Surge + Heart Tonic vs none). Fine as spice, but with
    item 1 it decides runs. FYI.
 I saw v0.19 (one boss curve). I restart on it now. Commit Round 9 as update-v0.20, push, OUTBOX DONE. No tests.
+- Round 9 add-on (v0.19, run 28, started F41 with 2x Iron Will, max HP 5.92K): died on F44 at 2:03, again Magma Jackal.
+  HP 4.80K -> 417 in about 7 s while Jackals were next to the hero. Item 2 (Magma Jackal) is the top priority.
+- Round 9 correction (MC): I had missed Upgrade Cap I for all 28 Profile 3 runs (it sat at 1/4, cap 20). Lv2 costs only
+  2.1K and lv3 57K. That explains most of item 1 ("everything over cap"). So item 1 is mainly a discoverability problem:
+  the node sits off-screen to the left in the default tree view, and the "over cap" tag on upgrade rows does not point
+  to it. Suggest: when a row shows "over cap", show a hint/arrow to Upgrade Cap (or place it near the root). Lower
+  priority than Magma Jackal. Please keep start-purse changes small until I retest with cap 60.
