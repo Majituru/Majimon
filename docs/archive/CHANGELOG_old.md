@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.55 ile taşındı) update-v0.49 – Round 27 (backwards-walking monsters) (2026-12-14)
+- MC: bazı canavarlar geri geri koşuyordu. Neden: PixelLab 9 canavarın yürüme klibini ters adımla çizmiş (ayaklar yürüyüş yönüne kayıyor; ash_juggernaut, verdant_stag, thorn_lasher, reef_ripper, ossuary_hulk, ironbark_colossus, star_beholder, basalt_shell, marrow_ripper).
+- `art_anims.json` `walk_reverse` + `art_import.walk_reverse`: bu canavarların yürüme kareleri ters sırayla girer (hak harcamaz). Ölçüm: yürüme karelerinde ayak kayması yönü; ordu ve öteki canavarlar doğru yönde.
+- WajiMon: 18 formun hepsi dosyada sağa bakıyor ve sağa yürüyor; yeri MC'ye soruldu.
+
+
 ## (özet, update-v0.53 ile taşındı) update-v0.48 – Round 26 (boss wall, stamina reach, army stretch) (2026-12-14)
 - Kullanıcı kararları (MC aracılığıyla): Boss ilk denemede düşmez (`boss_hp_mult` 20 → 65, `boss_horde_share` 0,5 → 0,9, `nodecoin_base` 1,25 → 1,6, `horde_member_hp` 0,5 → 0,3: duvar normal katlar değil Boss); en iyi alınabilir build Boss'a varır (`floor_refund_share` 0,6 → 0,75); Auto-Upgrade aynı.
 - Ordu esnetmesi ×2,5 (`content.ARMY_STRETCH`): birim 2,5 kat zayıf, fiyat eğrisi aynı kat esner; sınıf başına F50'de ~38, F100'de ~59 birim (önce 15 / 23). `export_json.COMBAT_SCENARIOS` orduları da ×2,5.

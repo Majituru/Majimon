@@ -564,6 +564,13 @@ def chest_bonus():
 RESOLVE_LOST = ("exhausted", "dead", "stall", "boss_dead", "boss_stall")   # yenilgiyle biten run'lar (Retreat, kapi, Crown degil)
 
 
+def resolve_bonus(stacks):
+    """Resolve yukunun hasar / Max HP / Max Stamina payi (GDD 2.4): ilk resolve_late_from yuk resolve_per_stack, sonraki
+    her yuk resolve_late_per_stack verir (MC Round 29: 3. yenilgiden sonra her deneme belirgin guclenir)."""
+    first = min(stacks, int(P["resolve_late_from"]))
+    return P["resolve_per_stack"] * first + P["resolve_late_per_stack"] * max(0, stacks - first)
+
+
 def resolve_after_run(resolve, new_boss, lost):
     """Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse yariya iner (asagi yuvarlanir;
     kullanici karari 13 Aralik 2026 (14), once 0); run yenilgiyle (olum, yorulma) bittiyse +1 (en cok resolve_max);
@@ -818,7 +825,7 @@ def build_stats(profile, run):
     # Resolve: yeni Region Boss kesilmeden biten her run 1 yuk; yuk basina hasar, Max HP ve Max Stamina (run basinda sabitlenir)
     if run.resolve:
         for stat in ("dmg_all_pct", "hero_hp_pct", "stamina_pct"):
-            st.put("resolve", stat, P["resolve_per_stack"] * run.resolve)
+            st.put("resolve", stat, resolve_bonus(run.resolve))
     # Rebirth / eternal
     if profile.eternal:
         st.put("eternal", "dmg_all_pct", P["eternal_power_per_rc"] * profile.eternal)
@@ -1688,15 +1695,16 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             st = build_stats(profile, run)
             spend(profile, run, st, F)
         elif is_boss_floor(F):
-            # Boss savasinda da Stamina azalir (karar 12 Aralik 2026 (3)), yari hizla (13 Aralik 2026 (6), boss_stamina_drain_mult);
-            # biterse run Boss katinda "exhausted" biter
+            # Boss savasinda da Stamina azalir (karar 12 Aralik 2026 (3)), yari hizla (13 Aralik 2026 (6), boss_stamina_drain_mult),
+            # ama savasta 1'in altina inmez: Boss'a yenilgi yalnizca olumle olur (14 Aralik 2026 (3), MC Round 29)
             bmult = P["boss_stamina_drain_mult"]
-            bcap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S) * bmult))
-            res, t, killed, pw = boss_fight(profile, run, st, F, espeed, time_cap=bcap)
+            res, t, killed, pw = boss_fight(profile, run, st, F, espeed)
             run.time += t
             profile.boss_fights.append((profile.rebirths, F, res, round(t, 1), round(max(0.0, run.hero_hp) / pw["max_hp"], 2)))
-            if (res == "stall" and bcap < 240.0) or (res == "win" and drain(t, F, bmult)):
-                return exhausted(F)
+            if res == "win":
+                floor_st = min(run.stamina, 1.0)
+                drain(t, F, bmult)
+                run.stamina = max(run.stamina, floor_st)
             if res != "win":
                 run.death_floor = F
                 run.death_reason = "boss_" + res

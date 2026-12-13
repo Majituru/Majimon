@@ -40,7 +40,7 @@ func rebuild(run: RunState) -> void:
 			for e: Array in GameData.ware_by_id[wid]["stats"]:
 				put("shop", str(e[0]), float(e[1]) * int(run.wares[wid]))
 		if run.resolve > 0:   # Resolve (GDD 2.4): one source, stacks add up; fixed when the run starts
-			var rs := float(GameData.P["resolve_per_stack"]) * run.resolve
+			var rs := Formulas.resolve_bonus(run.resolve)
 			put("resolve", "dmg_all_pct", rs)
 			put("resolve", "hero_hp_pct", rs)
 			put("resolve", "stamina_pct", rs)

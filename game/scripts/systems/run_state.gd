@@ -29,6 +29,7 @@ var rc_earned := 0                # Endless RC thresholds paid this run (GDD 8.1
 var asc_charges := 0              # Eternal Ascension charges, added to the profile when the run ends (GDD 8.2)
 var record_at_start := 0          # Endless record when the run began (the Ascension band is measured from it)
 var time := 0.0
+var prep_time := 0.0                # seconds spent at the Revive stop (nothing is played there; the Run Summary leaves them out)
 var record_boss := 0
 var card_floors: Array[int] = []  # floors whose card right still waits, oldest first (GDD 9.1)
 var offer: Array[String] = []     # offer shown for the oldest right; kept until a pick (Later keeps it)

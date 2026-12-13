@@ -1587,7 +1587,10 @@ func _run_resolve() -> void:
 	_check(Profile.resolve == 1, "resolve: a Retreat adds none")
 	Profile.resolve = int(P["resolve_max"])
 	RM.start_run()
-	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), 1.0 + per * int(P["resolve_max"])), "resolve: stacks add up in one source")
+	var late := int(P["resolve_late_from"])
+	_check(is_equal_approx(StatSystem.mult("dmg_all_pct"), 1.0 + per * late
+		+ float(P["resolve_late_per_stack"]) * (int(P["resolve_max"]) - late)),
+		"resolve: stacks add up in one source (past resolve_late_from each stack gives resolve_late_per_stack)")
 	RM._end(&"death")
 	_check(Profile.resolve == int(P["resolve_max"]), "resolve: capped at resolve_max")
 	var saved := Profile.to_dict()

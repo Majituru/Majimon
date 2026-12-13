@@ -492,6 +492,14 @@ static func head_start_moncoin(F: int, density: int, floors: float) -> float:
 	return moncoin(F) * floor_coin_units(density, F) * floors
 
 
+## Share of damage, Max HP and Max Stamina from Resolve stacks (GDD 2.4): the first resolve_late_from stacks give
+## resolve_per_stack each, every later one resolve_late_per_stack (MC Round 29: past the 3rd loss each try grows more).
+static func resolve_bonus(stacks: int) -> float:
+	var P := _p()
+	var first := mini(stacks, int(P["resolve_late_from"]))
+	return float(P["resolve_per_stack"]) * first + float(P["resolve_late_per_stack"]) * maxi(0, stacks - first)
+
+
 ## Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it
 ## was lost (death, exhaustion); unchanged after a Retreat, a gate, the Crown or the floor cap.
 static func resolve_after_run(resolve: int, new_boss: bool, lost: bool) -> int:

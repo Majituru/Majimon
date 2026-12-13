@@ -423,6 +423,8 @@ for F in [1, 100, 200, 201, 999]:
 for res, new_boss, lost in [(0, False, True), (3, False, True), (29, False, True), (30, False, True), (12, True, True),
                             (12, True, False), (5, False, False), (0, False, False), (0, True, False)]:
     tv("resolve_after_run", [res, new_boss, lost], S.resolve_after_run(res, new_boss, lost))
+for s in [0, 1, 3, 4, 7, 30]:
+    tv("resolve_bonus", [s], S.resolve_bonus(s))
 for L in [0, 1, 5, 10, 30, 250]:
     tv("passive_mult", [L], S.upg_passive_mult(L))
 for ch, cd in [(0.0, 1.5), (0.05, 1.5), (0.3, 2.0), (0.95, 3.1), (1.4, 2.5), (-0.2, 1.5)]:

@@ -51,7 +51,7 @@ PARAMS = {
     "dmg_growth": 1.14,
     "moncoin_base": 1.0,
     "moncoin_growth": 1.24,
-    "nodecoin_base": 1.45,             # 14 Aralik 2026 (2), MC Round 28: 1.6 -> 1.45 (Node kaldirmasi yayildi, Act 1 >= 2.5 sa kalsin); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 1.25 -> 1.6 (Boss'a yenilen run'dan sonra alinacak bir Node olsun; bolge 3'te run basina
+    "nodecoin_base": 1.2,              # 14 Aralik 2026 (3), MC Round 29: 1.45 -> 1.2 (Boss savasinda Stamina bitmez, F10 ilk denemede kesiliyor; Act 1 >= 2.5 sa kalsin); 14 Aralik 2026 (2), MC Round 28: 1.6 -> 1.45 (Node kaldirmasi yayildi, Act 1 >= 2.5 sa kalsin); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 1.25 -> 1.6 (Boss'a yenilen run'dan sonra alinacak bir Node olsun; bolge 3'te run basina
                                        #   ~1 Node seviyesi F30 Boss'unu 5 denemeye uzatiyordu). 10 Aralik 2026 (7): 1.0 -> 1.25 (Majimon yetenekleri sim'de patlama; run basina Node ilerlemesi yavaslamisti)
     "nodecoin_growth": 1.18,
     "nodecoin_growth_overflow": 1.19,  # Rebirth: Node Overflow
@@ -368,6 +368,9 @@ PARAMS = {
                                        #   12 Aralik 2026 (3): 0.05 -> 0.07 (bos orduyla girilen yeni bolgede F90 duvari 14 run'du;
                                        #   0.08 ilk Boss'u 12.8 dk'ya cekiyordu)
     "resolve_max": 30,
+    "resolve_late_from": 3,            # 14 Aralik 2026 (3), MC Round 29: F30'un 4. denemesi 3.'den ileri gitmedi; bu kadar yukten
+    "resolve_late_per_stack": 0.30,    #   sonraki her yuk resolve_late_per_stack verir (kullanici kurali: Boss basina en cok 3 run;
+                                       #   3. yenilgiden sonra her deneme belirgin guclenir, ilk 3 deneme ayni kalir)
 
     # --- Bolge element avantaji ---
     #   Avantaj(F) = region_advantage_bonus + region_advantage_step x ((bolge-1) // region_advantage_tier), bolge en fazla 20

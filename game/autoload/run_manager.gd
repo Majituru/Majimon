@@ -330,11 +330,13 @@ func floor_ramp() -> float:
 	return Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_cut"]))
 
 
-## Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended.
+## Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended. In a Region Boss fight
+## Stamina still drains but stops at 1: a Boss is only lost by death (decision 14 Dec 2026 (3), MC Round 29).
 func _stamina_tick(dt: float) -> bool:
 	if not stamina_draining():
 		return false
-	var spent := minf(run.stamina, stamina_drain_per_s() * dt)
+	var room := maxf(0.0, run.stamina - 1.0) if state == State.BOSS else run.stamina
+	var spent := minf(room, stamina_drain_per_s() * dt)
 	run.stamina -= spent
 	if state == State.FIGHT:
 		floor_spent += spent
@@ -358,6 +360,7 @@ func combat_step(dt: float) -> void:
 		return
 	match state:
 		State.PREP:
+			run.prep_time += dt
 			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Floor
 			_mouse_tick(dt, false)
 			if auto_start_on() and run.pending_cards() == 0 and not card_open:

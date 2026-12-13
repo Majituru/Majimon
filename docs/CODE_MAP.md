@@ -814,6 +814,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `hero_skills(profile)` | def | Acik ana karakter yetenekleri (GDD 3.10): [nova, rally, guard]. skill_unlock_boss[i] katinin Boss'u bir kez kesilince |
 | `with_hero_skills(pw, profile, boss)` | def | Savas gucune oyuncunun ELLE kullandigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_skill_use verim, |
 | `chest_bonus()` | def | Savasilan bir katin sandiktan gelen ortalama ek coin payi (sim oyuncusu sim_chest_collect kadarini toplar). |
+| `resolve_bonus(stacks)` | def | Resolve yukunun hasar / Max HP / Max Stamina payi (GDD 2.4): ilk resolve_late_from yuk resolve_per_stack, sonraki |
 | `resolve_after_run(resolve, new_boss, lost)` | def | Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse yariya iner (asagi yuvarlanir; |
 | `trail_count(slots, trail_thin)` | def | Trail Memory ile gecilmis bir katin canavar yuvasi: round_half_up(yuva x (1 - azaltma)), azaltma tavanli. |
 | `boss_floor_count(F, count)` | def | Boss katinda Boss'tan onceki akis (karar 13 Aralik 2026 (11)): yuvalarin boss_floor_stream'i (en az 1); diger katlar ay… |
@@ -1104,7 +1105,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `stamina_draining()` | func | Stamina is draining now: floor fights, Boss fights (decision 12 Dec 2026 (3)) and floor transitions cost Stamina; |
 | `stamina_drain_per_s()` | func | Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue x region-start ramp x |
 | `floor_ramp()` | func | Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026). |
-| `_stamina_tick(dt: float)` | func | Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended. |
+| `_stamina_tick(dt: float)` | func | Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended. In a Region Boss fight |
 | `combat_step(dt: float)` | func | One fixed combat step in the GDD 15.4 order. |
 | `_boss_kit_tick(dt: float)` | func | Boss kit step (GDD 3.4): ability hits in normal-hit multiples go through armor and rage like normal hits; |
 | `click(at: Vector2)` | func | A manual click at a world point: one Mouse strike, at once (GDD 3.7). The player strikes as often as they click; |
@@ -1452,6 +1453,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | func | A Majimon form cast its skill (MC Round 27): its body plays the skill clip and a spell in the class colour flies |
 | `_on_enemy_struck(enemy: Dictionary)` | func | An enemy's attack landed (MC Round 27): a back-row monster's shot flies to the hero, a melee blow flashes a small |
 | `_draw_strikes()` | func | Draws the enemy strikes: shots as a short glowing dart with a tail, blows as a star burst that fades out. |
+| `_draw_hero(hero_at: Vector2, hero_h: float, hero_tint: Color)` | func | Draws the hero (its clip, or the still sprite, or the shape) and LunaMon at its heel. |
 | `_draw_casts()` | func | Majimon skill spells in flight: a glowing orb in the class colour with a fading trail on a bent path. |
 | `_on_skill_area(cid: String, _evolved: bool, areas: Array, points: Array[Vector2])` | func | A Majimon skill struck its area (GDD 4.1): the area flashes on the ground for skill_area_flash_s in the class colour. |
 | `_draw_skill_areas()` | func | Draws the skill areas (GDD 4.1): cone from the hero, lane wave, fissure across the lanes, circles and the hero ring |
@@ -2259,6 +2261,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `group_size(F: int, n_slots: int)` | static func | Crowd stream (GDD 2.3): slots of one group, ceil(slots / floor_groups(F)), small on the first floors (group_first + F - 1). |
 | `slot_spawn_s(i: int, F: int, n_slots: int)` | static func | Seconds from the floor's start to slot i's spawn (GDD 2.3): group k comes at k * group_every_s, members spread over |
 | `head_start_moncoin(F: int, density: int, floors: float)` | static func | Head Start (GDD 6): base MonCoin a run starts with, `floors` floors' income of its start floor F (before multipliers). |
+| `resolve_bonus(stacks: int)` | static func | Share of damage, Max HP and Max Stamina from Resolve stacks (GDD 2.4): the first resolve_late_from stacks give |
 | `resolve_after_run(resolve: int, new_boss: bool, lost: bool)` | static func | Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it |
 | `top_start_floor(record_boss: int)` | static func | Highest start floor (GDD 2.4): the first floor of the highest region whose boss fell this cycle (Record Boss F100 -> |
 | `trail_count(slots: int, trail_thin: float)` | static func | Enemy slots of a Cruise floor with Trail Memory (round half up, at least 1). |
@@ -2950,7 +2953,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 273 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 275 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

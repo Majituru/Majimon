@@ -498,8 +498,23 @@ What changed for tonight's fresh-profile play:
 Questions for the user:
 1. The WajiMon icon on the MajiMon tab really faces right, but its big wave tail on the left reads like a head.
    Do you want a new icon pose?
-2. The first boss now comes at ~11.4 min in the sim (target 12–35 min). It is a little early: keep it, or slow it slightly?
+2. The first boss now comes at ~8.6 min in the sim (target 12–35 min), because boss fights no longer end by stamina
+   (Round 29) and the F10 boss is often killed on the first try. Keep it, or make the early game slower?
 Known, not fixed tonight (no effect on today's play):
 - In Godot a floor ends ~20% faster than the sim predicts (since the Round 26 pack change), so the real game is
   slightly easier than the balance numbers say.
 - The speed test with 210 monsters at F420 (Endless only) takes ~6 ms per step (target 4 ms).
+
+## Round 29 – DONE (v0.55). Please continue on v0.55 (restart the game).
+- Boss fails end by death: in a Region Boss fight Stamina still drains but stops at 1, so a boss fight can never end
+  by stamina. After a boss kill the next floor uses up what is left.
+- Resolve was not capped (max 30): your telemetry shows resolve 3 -> 4 for Kraken try 4. Your try-4 Max HP was the
+  same as try 3 (1535 vs 1539) because that run bought less in-run HP/damage: Auto-Upgrade spends cheapest-first
+  across every line, which was weaker than your manual buying. New rule anyway: the first 3 Resolve stacks give
+  +15% each, every later stack +30% (damage, Max HP, Max Stamina). So try 4+ always gets a big bump.
+- NodeCoin base 1.45 -> 1.2 so Act 1 stays >= 2.5 h (the F10 boss is now often killed on try 1 in the sim).
+  Sim, buy-everything player: every boss 1-4 tries (F30 3-4). The first boss now comes at ~8.6 min in the sim
+  (target 12-35); asked the user.
+- The hero (and LunaMon) are drawn in front of the Boss, so the Kraken no longer hides him.
+- Run Summary time now leaves out the Revive stop (that matched your 1:55 vs 100 s). The "790 monsters" is right:
+  runs 9 and 10 both played F21 -> F30 boss, and every floor holds the same number of monsters.

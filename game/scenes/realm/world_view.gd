@@ -356,15 +356,7 @@ func _draw() -> void:
 	_draw_shadows(foes, hero_at, hero_h)   # every shadow first: a shadow never covers a body
 	_draw_skill_areas()   # on the ground, under every body
 	_draw_army()
-	if not Visuals.draw_hero(self, _hero.clip(), _hero.time(), hero_at, hero_h, hero_tint):
-		var hero_tex := Visuals.texture("hero", "hero")
-		if hero_tex != null:
-			Visuals.draw_sprite(self, hero_tex, hero_at, hero_h, hero_tint)
-		else:
-			Visuals.draw_shape(self, "hero", CombatSim.HERO_POS, Visuals.HERO_COLOR)
-	if Visuals.draw_unit(self, "companion", "lunamon", _luna.clip(), _luna.frame(), CombatSim.HERO_POS + Visuals.LUNAMON_HEEL,
-			float(Visuals.SPRITE_H["lunamon"])) == Vector2.ZERO:
-		Visuals.draw_lunamon(self, CombatSim.HERO_POS, _clock)
+	_draw_hero(hero_at, hero_h, hero_tint)
 	for c in _corpses:   # fallen monsters lie under the living ones
 		var cid := str(c["id"])
 		var cf := Visuals.unit_frame("death", float(c["t"]), Visuals.unit_frames("enemy", cid, "death"), false)
@@ -406,6 +398,8 @@ func _draw() -> void:
 			Visuals.draw_shape(self, role, p, c)
 		if float(b[3]) == 0.0:   # one bar per enemy, over its front body
 			bars.append([e, p, r])
+	if foes.any(func(e: Dictionary) -> bool: return bool(e["boss"])):
+		_draw_hero(hero_at, hero_h, hero_tint)   # a wide Boss stands close: the hero stays in front of it (MC Round 29)
 	for bar: Array in bars:
 		var e: Dictionary = bar[0]
 		var p: Vector2 = bar[1]
@@ -982,6 +976,19 @@ func _draw_strikes() -> void:
 			for i in 5:
 				var dir := Vector2.from_angle(float(s["a"]) + i * TAU / 5.0)
 				draw_line(p + dir * (3.0 + 8.0 * k), p + dir * (6.0 + 12.0 * k), Color(col, 1.0 - k), 1.6)
+
+
+## Draws the hero (its clip, or the still sprite, or the shape) and LunaMon at its heel.
+func _draw_hero(hero_at: Vector2, hero_h: float, hero_tint: Color) -> void:
+	if not Visuals.draw_hero(self, _hero.clip(), _hero.time(), hero_at, hero_h, hero_tint):
+		var hero_tex := Visuals.texture("hero", "hero")
+		if hero_tex != null:
+			Visuals.draw_sprite(self, hero_tex, hero_at, hero_h, hero_tint)
+		else:
+			Visuals.draw_shape(self, "hero", CombatSim.HERO_POS, Visuals.HERO_COLOR)
+	if Visuals.draw_unit(self, "companion", "lunamon", _luna.clip(), _luna.frame(), CombatSim.HERO_POS + Visuals.LUNAMON_HEEL,
+			float(Visuals.SPRITE_H["lunamon"])) == Vector2.ZERO:
+		Visuals.draw_lunamon(self, CombatSim.HERO_POS, _clock)
 
 
 ## Majimon skill spells in flight: a glowing orb in the class colour with a fading trail on a bent path.

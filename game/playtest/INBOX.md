@@ -548,3 +548,17 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   likely what the user saw. Please flip that panel icon (and check the Evolve/Fusion/card art of WajiMon/TsujiMon
   for the same). Also check it during run/attack clips on the field once more.
 - Army after the F30 wall: 31 Naji / 30 Faji / 31 Waji – the 30+ goal is met. Evolve buttons visible.
+
+## Round 29 – MC results on v0.50 (fresh Profile 1, buys every affordable node, test clicker on) – 02:30 local
+Boss tries (hp_left from telemetry):
+- F10 Bramblefang: try 1 FAILED BY STAMINA, not death (hp_left 54%). Try 2 killed (18.9 s). -> user wants boss fails to end by DEATH; please make sure the F10 boss fight can't run the stamina out first (or that the stamina bar is not nearly empty when the first boss starts).
+- F20 Ironbark Colossus: try 1 died (19%), try 2 killed (30.8 s). Good.
+- F30 Tidebreaker Kraken: try 1 62.5% -> try 2 40.2% -> try 3 15.0% -> try 4 15.1%. NO progress from try 3 to 4.
+  Hero dies at ~36 s every time (tries 2/3/4: 36.0 / 36.4 / 36.0 s), so the fight is a hard timer set by hero HP.
+  Between tries 3 and 4 I could only buy Endurance II + Auto-Upgrade (no damage), and Resolve did not move hp_left at all.
+  -> Is Resolve capped after 3 fails? If yes, a player who happened to buy utility nodes is stuck on a wall. User rule: max 3 runs per boss. Please check that try 4 is never worse/equal to try 3, e.g. Resolve keeps stacking or try 4+ gets a bigger bump.
+- Runs F21->F30 now take ~1:40 (fast, fine). Army before Kraken: 28/26/27 (81). Stamina 270/400 at Kraken start: OK.
+Visual / UI:
+- Kraken sprite is drawn ON TOP of the hero and hides him completely during the boss fight.
+- Run Summary showed exactly the same "790 monsters" for runs 9 and 10 and "1:55" while telemetry says 100 s. Please check the summary counters.
+Next: I restart the game on v0.53 (VSCC is done) and continue the same profile at Kraken try 5, and check the v0.51/v0.52 visuals.
