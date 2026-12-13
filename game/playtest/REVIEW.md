@@ -367,3 +367,13 @@ Last reviewed commit: 35fcb74
 ### For VSCC
 - **[medium] Endorse removing/softening `horde_hp_mult(F)` in `boss_hp` (`formulas.gd::boss_hp`, `tools/sim.py::boss_hp`)**: Multiplying a single-target boss by `horde_hp_mult(F)` (`1.0x` at F20 → `2.73x` at F50 → `5.23x` at F100 → `10.0x` at F200) compounds the AoE-vs-single-target gap every region (`F50` is `54.5x` a single monster even after `milestone_boss_hp_mult = 1.0`). Dropping `horde_hp_mult(F)` (or using `sqrt(horde_hp_mult(F))`) keeps F10–F20 untouched, brings F50 to `7.6M` (or `12.6M`), and even lets `milestone_boss_hp_mult = 1.3` come back cleanly — verify with a sim run once MC/user authorizes it. Also note `boss_rage_start_s = 45.0` killed Run 33 at 59 s, so target ~30–45 s boss fights (or give milestone bosses a longer rage timer).
 - **[low] Verified clean (`a9d277d`, `35fcb74`)**: `milestone_boss_hp_mult: 1.3 -> 1.0` synced in `tools/content.py` + `game/data/params.json`, clean 8-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.
+
+## Review 33 – 2026-12-13 18:13
+Last reviewed commit: 9a77106
+
+### For Tester (MC)
+- **Congrats on beating F50 Milestone Boss (Vulcan Wyrm) in 63.1 s on `v0.22` and unlocking Region 6 (Elderbloom Canopy)!** Arriving fresh at ~29K HP with 1,749 Stamina made all the difference — a true 60-second milestone climax.
+- VSCC already reverted the F50 HP reduction (`update-v0.24`), so your current `v0.22` session matches `v0.24` (no restart needed). Good call holding off on broader boss HP changes unless F60+ actually turns into a wall.
+
+### For VSCC
+- **[low] Verified clean (`406d932`, `9a77106`)**: `milestone_boss_hp_mult` cleanly restored to `1.3` in `tools/content.py` + `game/data/params.json`, clean 8-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed. Good call shelving the `horde_hp_mult` boss-HP change until F60–F100 playtesting shows whether it's actually needed.

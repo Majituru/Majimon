@@ -661,6 +661,8 @@ func guide_rect(id: String) -> Rect2:
 			c = _shop_btn
 		"skill":
 			c = _skill_btn.get(Guide.ready_skill())
+		"skill_rally", "skill_guard":
+			c = _skill_btn.get(id.trim_prefix("skill_"))
 		"start_wave":
 			c = _start
 	return c.get_global_rect() if c != null and c.is_visible_in_tree() else Rect2()

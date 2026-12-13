@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.25 ile taşındı) update-v0.19 – AG Review 22/23: one boss damage curve (2026-12-13)
+- `boss_dmg_mult` 3.0 → 2.0 (sim + Godot aynı parametreyi okur); bölge bazlı `boss_dmg` istisnaları (Kraken ×0,7, Tempest Roc / Vulcan Wyrm ×0,6) kaldırıldı.
+- Neden: istisnalar F50 → F60'ta ×6 uçurum bırakıyordu; Boss vuruşu bölge başına ×3,7, kahraman canı ~×2,5 büyür.
+- Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.14 girdisi arşive taşındı.
+
+
 ## (özet, update-v0.24 ile taşındı) update-v0.18 – Round 7 (F40 / F50 boss damage, volley warning) (2026-12-13)
 - MC Round 7: Tempest Roc (F40) ve Vulcan Wyrm (F50 Milestone) `boss_dmg` ×0,6 (vuruş Max HP'nin ~%12'si → ~%7).
 - Projectile Volley 0,8 sn uyarı halkası gösterir (Multi-Strike gibi); yetenekler arası 3 sn ara (v0.14) kalır.

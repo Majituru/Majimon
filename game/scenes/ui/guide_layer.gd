@@ -87,6 +87,9 @@ static func text(guide_id: String) -> String:
 				key = OS.get_keycode_string((ev as InputEventKey).physical_keycode if (ev as InputEventKey).keycode == 0 else (ev as InputEventKey).keycode)
 				break
 		t = t.format({"key": key})
+	elif guide_id.begins_with("skill_"):   # a later skill: its name and key
+		var sid := guide_id.trim_prefix("skill_")
+		t = t.format({"name": tr("ui.skill.%s.name" % sid), "key": GameSettings.key_text("skill_" + sid)})
 	return t
 
 

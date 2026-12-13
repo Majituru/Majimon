@@ -376,6 +376,10 @@ ui.guide.charge.title,The Boss is charging!
 ui.guide.charge,"Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard."
 ui.guide.shop.title,The Merchant is here
 ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
+ui.guide.skill_rally.title,New skill: Rally
+ui.guide.skill_rally,{name} is ready ({key}): your Majimon hit harder for a while. Press {key} or click the button; hover it to read the details.
+ui.guide.skill_guard.title,New skill: Guard
+ui.guide.skill_guard,"{name} is ready ({key}): it heals you and cuts the damage you take for a while, and softens a Boss's charged attack. Press {key} or click the button; hover it for details."
 ui.guide.over_cap.title,Over the cap
 ui.guide.over_cap,"This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives."
 ui.guide.auto_strike.title,Auto-Strike

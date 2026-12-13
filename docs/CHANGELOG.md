@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.25 – Round 12 (later skill guides) (2026-12-13)
+- MC Round 12: Rally ve Guard ilk kez hazır olunca birer kez bilgi kılavuzu (`Guide` "skill_rally" / "skill_guard"; adı, tuşu, ne yaptığı, düğmeyi gösterir).
+- AG Review 24: `Guide.over_cap_line` run yokken boş döner ve MajiMon Power satırlarına da bakar.
+- Resolve değişmedi (kullanıcının kararı bekleniyor). Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.19 girdisi arşive taşındı.
+
 ## update-v0.24 – Round 11b (milestone boss HP change reverted) (2026-12-13)
 - MC Round 11b: F50 Boss v0.22 ile ilk denemede kesildi (sorun Boss'a yorgun varmaktı); v0.23'ün `milestone_boss_hp_mult` 1.0'ı geri alındı (yine 1.3).
 - Doğrulama: test / sim yok (MC kuralı). v0.18 girdisi arşive taşındı.
@@ -20,8 +25,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 9b: Mouse / Vitality satırı ilk kez tavanı aşınca bir kez bilgi kılavuzu (`Guide` "over_cap", `Guide.over_cap_line`): satırı gösterir, Node ağacındaki Upgrade Cap'i (Utility dalı, sol) anlatır.
 - Tavan üstü fiyat ipucu (`ui.buy.overcap`) da dalı söyler. Resolve ve düşman hasarı büyümesi değişmedi (kullanıcıya soruluyor).
 - Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.20 yalnızca OUTBOX notuydu. v0.15 girdisi arşive taşındı.
-
-## update-v0.19 – AG Review 22/23: one boss damage curve (2026-12-13)
-- `boss_dmg_mult` 3.0 → 2.0 (sim + Godot aynı parametreyi okur); bölge bazlı `boss_dmg` istisnaları (Kraken ×0,7, Tempest Roc / Vulcan Wyrm ×0,6) kaldırıldı.
-- Neden: istisnalar F50 → F60'ta ×6 uçurum bırakıyordu; Boss vuruşu bölge başına ×3,7, kahraman canı ~×2,5 büyür.
-- Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.14 girdisi arşive taşındı.

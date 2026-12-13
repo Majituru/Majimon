@@ -230,3 +230,13 @@ Commit as update-v0.23, push, OUTBOX DONE. No tests.
 With v0.22 (lighter boss-floor stream + Floor Rage pause) I reached Vulcan Wyrm with 30K/32K HP and killed it on the
 first try (see telemetry boss_killed). So the problem in Round 11 was mostly arriving tired. Please CANCEL Round 11's
 HP change (or keep it very small). Region 6 (Elderbloom Canopy) unlocked, F51 now.
+
+## Round 12 – region 6 first runs (v0.22, runs 34–35) – data for the open Resolve question
+- Run 34: F41 -> F52, 6:30 (longest run so far), 925K NodeCoin, +1 MutateCoin (used on NovajiMon Evolve).
+- Run 35 (first run starting F51): resolve 8 -> 0 after the F50 boss, Max Stamina 2925 -> 1875 (-36%), so the run
+  lasted only 2:47 (F51 -> F55, stamina). HP was fine (47K max). The Resolve reset after a new region boss costs about
+  a third of the run length right when a new region starts. That is the "dip" AG mentioned. Still waiting for the
+  user's choice (reset vs halve); no change until then.
+- New third skill button (green, after F50) works with the E key. Its label/tooltip was not shown anywhere; consider a
+  one-time tip like the Q/W ones. Low priority.
+No commit needed unless you add the E tip.

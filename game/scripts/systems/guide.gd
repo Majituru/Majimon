@@ -5,9 +5,9 @@ extends RefCounted
 
 ## Guide ids in the order they are checked.
 const STEPS: Array[String] = ["charge", "chest", "upgrades", "buy_majimon", "evolve", "card_ready", "start_wave", "shop",
-	"skill", "fusion", "auto_strike", "over_cap"]
+	"skill", "fusion", "auto_strike", "over_cap", "skill_rally", "skill_guard"]
 ## Guides that only explain (closed with "Got it"); the others wait for the player's action.
-const INFO: Array[String] = ["fusion", "auto_strike", "over_cap"]
+const INFO: Array[String] = ["skill_rally", "skill_guard", "fusion", "auto_strike", "over_cap"]
 ## Seconds between two guides, so they never chain without a breath.
 const GAP_S := 2.5
 
@@ -75,6 +75,8 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 			return RM.state == RunManager.State.PREP
 		"over_cap":
 			return over_cap_line(run) != ""
+		"skill_rally", "skill_guard":   # a later skill's first ready moment: its name and key (MC Round 12)
+			return fighting and seen("skill") and RM.skills.ready(id.trim_prefix("skill_"))
 	return false
 
 
@@ -121,8 +123,13 @@ static func evolve_class(run: RunState) -> String:
 
 ## The first always-visible Upgrade row over its soft cap ("" when none): the Upgrade Cap hint (MC Round 9b).
 static func over_cap_line(run: RunState) -> String:
-	for line: String in Spending.ALWAYS_LINES:
-		if Spending.over_cap(run, line):
+	if run == null:
+		return ""
+	var lines: Array[String] = []
+	lines.assign(Spending.ALWAYS_LINES)
+	lines.append_array(Spending.class_lines(run))   # MajiMon Power rows too (AG Review 24)
+	for line: String in lines:
+		if not line.begins_with("sk:") and Spending.over_cap(run, line):
 			return line
 	return ""
 
