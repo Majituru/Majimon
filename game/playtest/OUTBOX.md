@@ -27,3 +27,20 @@ After finishing a task or a round, append:
 - Test clicker: weak-point click waits (not burned) under a guide / Card Pick / pause; resets when toggled.
 - Note: Round 2b text was already in INBOX when I committed v0.09, so it rode along in that commit unread – sorry.
 - No tests run; scripts compile. MC: needs a game restart to pick this up (Test 2 build was v0.09).
+
+## Round 3 – DONE
+- version / commit: update-v0.11 / 7281945. No tests / sim run; scripts compile. Fresh profile recommended.
+- 1 Auto start: Auto Floor Start now spends like Auto-distribute (army + upgrades) and waits while a card is unpicked.
+  Auto Majimon is not a Node Tree node (it unlocks later in the game); its locked tile now says so.
+- 2 Auto-Strike: hero aims itself (nearest enemy; the back row behind a front row). Node / tip / guide texts updated.
+- 3 Mouse area: built-in, region_pos > 1 (F16+): +0.2 radius mult per region, max +1.5 -> F20 x1.09, F40 x1.49, F60 x1.89, F84+ x2.5.
+- 4 Boss Stamina: Region Boss fights drain x0.5 (kept "drains in boss" decision, halved).
+- 5 Node prices (tf 30-100 follow NodeCoin income; Act 2 unchanged; 73 nodes): Upgrade Cap I 2.1K/57K/5.7M/15M -> 2.1K/42K/120K/650K,
+  Kinship 12K/57K/320K/1.1M/4.4M -> 12K/42K/120K/330K/910K, Vitality II 130K/250K -> 70K/140K, Head Start lv4 180K -> 83K,
+  Regen II 200K -> 120K, Crit Power 21K/180K/410K -> 21K/83K/190K, Lucky Drop 2.7M -> 650K, Majimon Might I 320K -> 120K.
+- 6 Merchant: price floors 3 -> shrinks 0.7/region, min 1 (F5 x3 same, F25 ~x1.6, F35+ x1) -> F40 wares about 1/3 of before.
+- 7 MajiMon tab: x1 / x10 (up to 10) / Max (half the purse, at least 1). Upgrade Max 2.39K vs 666: by design (decision 13 Dec (4):
+  Max spends at most half the purse on one row; 2nd level did not fit in 1.19K).
+- 8 Window close: no crash report; log shows a script error flood (chest "+coin" number broke damage-number merge) – fixed.
+- 9 Guides already hold the game; their dim now lets clicks through (shop works). Clicker label hidden off-Realm.
+- AG Review 9 low items: wave_blast right after a charge – waiting for MC feel; docx rebuild noise – noted.
