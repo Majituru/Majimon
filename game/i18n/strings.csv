@@ -118,6 +118,7 @@ ui.majimon.evolve_ready,Evolve ready!
 ui.majimon.army,Army {count}
 ui.majimon.only_unlocked,Only unlocked classes
 ui.majimon.buy,Buy · {cost}
+ui.majimon.buy_n,Buy x{count} · {cost}
 ui.majimon.evolve_progress,Evolve {have}/{req}
 ui.majimon.evolve_cost,Evolve · {cost}
 ui.majimon.on_field,{form} ★{stars} on the field
@@ -171,7 +172,7 @@ ui.auto.buy,Auto-buy
 ui.auto.pick,Auto-pick
 ui.auto.auto,Auto
 ui.auto.strike,Strike
-ui.auto.strike_tip,"Strikes under the cursor by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off."
+ui.auto.strike_tip,"The hero aims and strikes by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off."
 ui.hud.auto_strike_on,Auto-Strike on
 ui.hud.auto_strike_off,Auto-Strike off
 ui.auto.upgrades,Upgrades
@@ -181,8 +182,9 @@ ui.auto.upgrades_tip,"Buys Realm Upgrades, cheapest first, while you have MonCoi
 ui.auto.units_tip,"Buys and evolves Majimon, cheapest first, while you have MonCoin. Skips Excluded Classes."
 ui.auto.cards_tip,Takes the highest-rarity card for you.
 ui.auto.wave,Start
-ui.auto.wave_tip,"After Revive, starts the floor by itself once auto-buy has spent."
+ui.auto.wave_tip,"After Revive, spends your MonCoin like Auto-distribute (Majimon and upgrades), then starts the floor by itself. Waits while a card is waiting."
 ui.auto.locked,Unlock: {node}
+ui.auto.locked_later,Not in the Node Tree: this switch unlocks later in your journey.
 ui.cutscene.skip,Skip
 ui.cutscene.prologue,Prologue
 ui.cutscene.act1,Act 1 Complete
@@ -375,7 +377,7 @@ ui.guide.charge,"Click the glowing weak point before the ring closes. The attack
 ui.guide.shop.title,The Merchant is here
 ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
 ui.guide.auto_strike.title,Auto-Strike
-ui.guide.auto_strike,"Keep the cursor over the monsters and it strikes by itself. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
+ui.guide.auto_strike,"The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
 ui.guide.start_wave.title,Ready when you are
 ui.guide.start_wave,"Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Floor to begin."
 ui.settings.guides,Guides
@@ -505,7 +507,7 @@ node.recruit_3.desc,Majimon unit price -5% per level.
 node.sharp_click_1.name,Sharp Click I
 node.sharp_click_1.desc,Mouse Attack damage +1 per level.
 node.auto_strike.name,Auto-Strike
-node.auto_strike.desc,"Strikes under the cursor by itself: 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more."
+node.auto_strike.desc,"The hero aims and strikes by itself (the nearest enemy, or the back row behind a front row): 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more."
 node.swift_strike_1.name,Swift Strike I
 node.swift_strike_1.desc,Mouse and all Majimon Attack Speed +25% per level.
 node.unlock_fire.name,Unlock: FajiMon

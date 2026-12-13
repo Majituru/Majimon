@@ -113,6 +113,13 @@ def act2_steps(F):
     return min(float(P["boss_act2_steps_max"]), max(0.0, (F - P["act1_last_floor"]) / P["boss_every"]))
 
 
+def mouse_floor_area(F):
+    """Mouse'un yerlesik alani (karar 13 Aralik 2026 (6), MC Round 3): region_pos(F) mouse_area_from_pos'u gecince bolge
+    basina mouse_area_per_region, en cok mouse_area_max. Mouse alan carpani = mult(mouse_area_pct) x (1 + bu); 0'in
+    ustunde vurus alana doner (Blast Radius'suz da)."""
+    return min(P["mouse_area_max"], max(0.0, P["mouse_area_per_region"] * (region_pos(F) - P["mouse_area_from_pos"])))
+
+
 def act2_ward(F):
     """Elemental Ward (Denge v5, GDD 3.1): Act 2 canavarlari Fusion olmayan Majimon'un hasarini act2_steps(F) x
     act2_ward_per_region azaltir (en cok act2_ward_max); Fusion ve Mouse tam vurur. Act 1'de 1."""
@@ -348,6 +355,12 @@ def skill_mastery_mult(L):
 def shop_floor(F):
     """Bu katin sonunda Tuccar gelir mi (savasilan katlarda; F5, F15, ...)."""
     return F % int(P["shop_every_floors"]) == int(P["shop_floor_offset"])
+
+def shop_price_scale(F):
+    """Tuccar fiyatinin kat olcegi (karar 13 Aralik 2026 (6)): shop_price_floors kat sayisi bolge sayaci basina
+    shop_price_floors_step azalir, en az shop_price_floors_min; teklifin unit'i bu oranla carpilir (F5'te 1)."""
+    floors = max(P["shop_price_floors_min"], P["shop_price_floors"] - P["shop_price_floors_step"] * max(0.0, region_pos(F)))
+    return floors / P["shop_price_floors"]
 
 def ware_price(unit, price, count):
     """Tuccar malinin fiyati: unit = teklifin geldigi katin toplam MonCoin geliri; count = bu run'da ayni maldan alinan."""
@@ -830,7 +843,7 @@ def compute_power(profile, run, st, F, vs_boss=False):
     m_rate = mouse_rate(int(st.a("auto_strike")), speed_all)
     m_cf = crit_factor(P["mouse_crit_base"] + crit_add, cdmg)
     mouse_st = m_dmg * m_rate * m_cf
-    area = st.mult("mouse_area_pct")
+    area = st.mult("mouse_area_pct") * (1.0 + mouse_floor_area(F))
     extra = max(0.0, P["sim_mouse_aoe_per_area"] * (area - 1.0))
     mouse_aoe = []
     j = 0
@@ -1480,11 +1493,11 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             smax = new
             run.stamina_max = new
 
-    def drain(seconds, floor):
-        """Stamina harcar; bittiyse True."""
+    def drain(seconds, floor, mult=1.0):
+        """Stamina harcar; bittiyse True. mult: Boss savasinda boss_stamina_drain_mult."""
         # run.time bu sureyi zaten icerir: aralik [run.time - seconds, run.time]
         run.stamina -= stamina_drain(floor) * dmult * run_fatigue_mult(floor, S) * start_ramp(floor, S, P["start_ramp_drain_cut"]) \
-            * late_fatigue_area(run.time - seconds, seconds)
+            * late_fatigue_area(run.time - seconds, seconds) * mult
         return run.stamina <= 1e-9
 
     def exhausted(floor):
@@ -1606,7 +1619,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.nc_earned += nodecoin_base(F, overflow) * cu * nc_mult
             # Tuccar: savasilan F5, F15, ... katlarinin sonunda uc mal sunar; teklif alinana / siradaki tuccara kadar bekler
             if shop_floor(F):
-                unit = moncoin_base(F) * floor_coin_units(density, F) * st.mult("moncoin_pct") * rebirth_mc_mult(profile)
+                unit = moncoin_base(F) * floor_coin_units(density, F) * st.mult("moncoin_pct") * rebirth_mc_mult(profile) \
+                    * shop_price_scale(F)   # gec katlarda ~1 katin geliri (karar 13 Aralik 2026 (6))
                 unit *= P["shop_first_mult"] if run.shops == 0 else 1.0   # run'in ilk tuccari ucuz (rapor onerisi 6)
                 run.shops += 1
                 run.shop = dict(floor=F, wares=rng.sample([w["id"] for w in WARES], int(P["shop_choices"])), unit=unit)
@@ -1627,12 +1641,14 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             st = build_stats(profile, run)
             spend(profile, run, st, F)
         elif is_boss_floor(F):
-            # Boss savasinda da Stamina azalir (karar 12 Aralik 2026 (3)); biterse run Boss katinda "exhausted" biter
-            bcap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S)))
+            # Boss savasinda da Stamina azalir (karar 12 Aralik 2026 (3)), yari hizla (13 Aralik 2026 (6), boss_stamina_drain_mult);
+            # biterse run Boss katinda "exhausted" biter
+            bmult = P["boss_stamina_drain_mult"]
+            bcap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S) * bmult))
             res, t, killed, pw = boss_fight(profile, run, st, F, espeed, time_cap=bcap)
             run.time += t
             profile.boss_fights.append((profile.rebirths, F, res, round(t, 1), round(max(0.0, run.hero_hp) / pw["max_hp"], 2)))
-            if (res == "stall" and bcap < 240.0) or (res == "win" and drain(t, F)):
+            if (res == "stall" and bcap < 240.0) or (res == "win" and drain(t, F, bmult)):
                 return exhausted(F)
             if res != "win":
                 run.death_floor = F

@@ -29,7 +29,7 @@ func _ready() -> void:
 	for i in 4:
 		var d := ColorRect.new()
 		d.color = Color(0.02, 0.03, 0.08, 0.72)
-		d.mouse_filter = Control.MOUSE_FILTER_STOP   # clicks outside the lit place do nothing
+		d.mouse_filter = Control.MOUSE_FILTER_IGNORE   # clicks pass through (the game is held; MC Round 3: the dim blocked the shop)
 		add_child(d)
 		_dims.append(d)
 	_frame = Control.new()

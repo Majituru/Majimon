@@ -98,9 +98,10 @@ func _process(delta: float) -> void:
 		_layer.visible = on and not _overlay_open()
 
 
-## True while a guide, the Card Pick screen or a pause is up: the label hides so it covers no popup.
+## True while a guide, the Card Pick screen or a pause is up, or no Realm is on screen (the main menu's Quit button,
+## MC Round 3): the label hides so it covers no popup.
 func _overlay_open() -> bool:
-	return RunManager.guide_open or RunManager.card_open or RunManager.paused or get_tree().paused
+	return RunManager.guide_open or RunManager.card_open or RunManager.paused or get_tree().paused or world_view() == null
 
 
 ## Advances the clicker by dt real seconds: one left click when its pause is over and a monster is there. It waits out

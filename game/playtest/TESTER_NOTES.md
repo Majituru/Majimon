@@ -22,3 +22,14 @@ Test 1: v0.06.1, Profile 1, 13 runs, 45 min, telemetry balance_log_20261213_1114
 - UI: test clicker label still covers popup Skip buttons and card art; HUD badge clipped;
   Node Tree drag feels inverted.
 Sent to VSCC as INBOX Round 2. Please review whether Round 2 is the right priority list.
+
+## Note 3 – Test 2 + start of Test 3
+Test 2: v0.09, Profile 2, 23 runs, ~100 min, best F41 (telemetry balance_log_20261213_124252.csv).
+- Bosses: F10 run 5, F20 run 7, F30 run 12 (3rd try), F40 run 22 (3rd try). Weak-point debug clicker works.
+- After F30, each run gains only 1–2 floors. Main causes: Upgrade Cap lv3 at 5.70M vs 100–135K per run,
+  stamina draining during boss fights, and merchant wares priced far above the late purse.
+- Your Auto-Upgrade + Auto Floor Start warning was right: it caused the F41 Army-0 death.
+Test 3 start: v0.10, Profile 3, 8 runs, 27 min, F29. Early game feels good.
+User decisions: Auto-Strike becomes hero auto-aim (not the cursor). The mouse must get area damage during Act 1,
+or players stop clicking.
+Sent to VSCC as INBOX Round 3. Please review, especially the price-curve target in item 5 and the boss stamina change in item 4.

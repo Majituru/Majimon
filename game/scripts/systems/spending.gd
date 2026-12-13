@@ -148,6 +148,38 @@ static func buy_unit(run: RunState, cid: String) -> bool:
 	return true
 
 
+## Units one MajiMon buy click takes in a buy mode (MC Round 3): x1 = 1, x10 = up to 10, Max = as many as
+## buy_max_share of the balance allows, at least 1. Returns [count, total price]; count 0 when not even one is affordable.
+static func unit_batch(run: RunState, cid: String, mode: int) -> Array:
+	if not can_recruit(run, cid):
+		return [0, unit_price(run, cid)]
+	var want := 1 if mode == 1 else (10 if mode == 10 else MAX_BULK)
+	var budget := run.moncoin if mode != -1 else run.moncoin * float(GameData.P["buy_max_share"])
+	var cls: Dictionary = GameData.class_by_id[cid]
+	var pct := StatSystem.mult("unit_cost_pct")
+	var k := int(run.purchased[cid])
+	var n := 0
+	var total := 0.0
+	while n < want:
+		var p := Formulas.unit_price(k + n, pct * Formulas.class_cost_mult(float(cls["price"]), float(cls["price_step"]), k + n))
+		if not Formulas.can_afford(budget if n > 0 else run.moncoin, total + p):
+			break
+		total += p
+		n += 1
+	return [n, total if n > 0 else unit_price(run, cid)]
+
+
+## Buys a MajiMon buy click's units (unit_batch); returns true when at least one was bought.
+static func buy_units(run: RunState, cid: String, mode: int) -> bool:
+	var n := int(unit_batch(run, cid, mode)[0])
+	var bought := false
+	for i in n:
+		if not buy_unit(run, cid):
+			break
+		bought = true
+	return bought
+
+
 ## Base units needed for Evolve.
 static func evolve_req() -> int:
 	return Formulas.evolve_req(StatSystem.add("evolve_req"))

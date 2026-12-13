@@ -7,6 +7,13 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.11 ile taşındı) update-v0.06.1 – small-diff workflow (2026-12-13)
+- Küçük düzenleme küçük diff versin diye: `CODE_MAP.md`'den satır numaraları kaldırıldı (`build_map.py` yalnızca dosya / sembol / başlık yazar).
+- Üretilmiş dosyalar git'ten çıktı (`.gitignore`): `godot_data/`, `game/tests/test_vectors.json`, `tools/sim_results.json`, `tools/gdd_blocks.json`.
+- `TECHNICAL.md` kısaldı (ayrıntılar `docs/archive/TECHNICAL_details.md`), CHANGELOG sürüm başına 5 satıra indi (eskiler arşivde).
+- CLAUDE.md'ye "Düzenleme kuralları" eklendi. Doğrulama: `build_map.py --check` geçti; tek satırlık deneme commit'i 1 dosyaya dokundu. Oyun ve denge değişmedi.
+
+
 ## (özet, update-v0.10 ile taşındı) update-v0.06 – Smooth difficulty & frontier starts (2026-12-13)
 - Zorluk bölge basamağıyla değil kat başına artar (`Formulas.region_pos`); Boss kesimi canın %25'ini verir; Boss Streak kaldırıldı; Boss canı ×20.
 - Kendini ayarlayan kese (`Profile.floor_coin`, önceki run'ın o katlardaki MonCoin'inin %70'i) + bölge başı rampası; kat iadesi katta harcanan Stamina'nın %60'ı.

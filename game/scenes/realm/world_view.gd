@@ -872,6 +872,8 @@ func _on_damage(pos: Vector2, amount: float, crit: bool) -> void:
 		return
 	for i in range(_numbers.size() - 1, maxi(-1, _numbers.size() - 12), -1):   # hits on the same spot add up
 		var n: Dictionary = _numbers[i]
+		if not n.has("o"):
+			continue   # a chest's +MonCoin number never merges (it has no origin; its key error flooded the log, MC Round 3)
 		if float(n["t"]) < NUMBER_MERGE_S and (n["o"] as Vector2).distance_to(pos) < NUMBER_MERGE_PX:
 			n["v"] = float(n["v"]) + amount
 			n["s"] = NumberFormat.fmt(float(n["v"]))

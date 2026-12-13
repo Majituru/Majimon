@@ -334,6 +334,8 @@ for F in [1, 2, 5, 6, 10, 11, 15, 16, 25, 55, 99, 100, 101, 105, 110, 150, 191, 
     tv("region_pos", [F], S.region_pos(F))
     tv("horde_members", [F], S.horde_members(F))
     tv("act2_steps", [F], S.act2_steps(F))
+    tv("mouse_floor_area", [F], S.mouse_floor_area(F))
+    tv("shop_price_scale", [F], S.shop_price_scale(F))
     tv("floor_groups", [F], S.floor_groups(F))
     for i in [0, 1, 2, 3, 7, 19, 27, 50, 99]:
         tv("horde_size", [F, i], S.horde_size(F, i))

@@ -439,7 +439,11 @@ func _build_majimon_page() -> void:
 	hint.size = Vector2(_majimon_page.size.x - 2, 20)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_majimon_page.add_child(hint)
-	var sc := _scroll(Vector2(0, 30), Vector2(_majimon_page.size.x, _majimon_page.size.y - 30))
+	var modes := _build_modes()   # the same x1/x10/Max choice as the Upgrade tab (MC Round 3)
+	modes.position = Vector2(0, 28)
+	modes.size = Vector2(_majimon_page.size.x, 44)
+	_majimon_page.add_child(modes)
+	var sc := _scroll(Vector2(0, 80), Vector2(_majimon_page.size.x, _majimon_page.size.y - 80))
 	_majimon_page.add_child(sc)
 	_cards_box = VBoxContainer.new()
 	_cards_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -511,7 +515,7 @@ func _make_card(cid: String) -> Control:
 	var buy := _gold_button(Vector2(0, 40))
 	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.pressed.connect(func() -> void:
-		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_unit(RunManager.run, cid):
+		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_units(RunManager.run, cid, _mode):
 			_flash(pc))
 	btns.add_child(buy)
 	var evo := Button.new()
@@ -565,9 +569,11 @@ func _refresh_card(cid: String) -> void:
 	ps.content_margin_bottom = 10
 	(d["panel"] as PanelContainer).add_theme_stylebox_override("panel", ps)
 	var buy: Button = d["buy"]
-	var cost := 0.0 if run == null else Spending.unit_price(run, cid)
-	buy.text = tr("ui.majimon.buy").format({"cost": NumberFormat.fmt(cost)})
-	buy.disabled = ended or not Formulas.can_afford(run.moncoin, cost)
+	var batch: Array = [1, 0.0] if run == null else Spending.unit_batch(run, cid, _mode)
+	var cost := float(batch[1])
+	buy.text = tr("ui.majimon.buy").format({"cost": NumberFormat.fmt(cost)}) if int(batch[0]) <= 1 \
+		else tr("ui.majimon.buy_n").format({"count": int(batch[0]), "cost": NumberFormat.fmt(cost)})
+	buy.disabled = ended or int(batch[0]) <= 0
 	var evo: Button = d["evo"]
 	var can := false
 	if not Profile.evolve_unlocked(cid):
@@ -673,9 +679,9 @@ func _flash(c: Control) -> void:
 
 ## Restyles the x1/x10/Max buttons after a mode change.
 func _style_modes() -> void:
-	for i in MODES.size():
-		var b := _mode_buttons[i]
-		if MODES[i] == _mode:
+	for j in _mode_buttons.size():   # one bar on the Upgrade tab, one on the MajiMon tab
+		var b := _mode_buttons[j]
+		if MODES[j % MODES.size()] == _mode:
 			UiTheme.make_gold(b, 11)
 		else:
 			for st: String in ["normal", "hover", "pressed"]:
@@ -780,7 +786,7 @@ func _refresh_auto() -> void:
 		if key == "strike":
 			tip = tip.format({"rate": NumberFormat.fmt(RunManager.auto_strike_rate() if RunManager.run != null
 				else Formulas.auto_strike_rate(Profile.node_level("auto_strike")))})
-		b.tooltip_text = tip if unlocked else tr("ui.auto.locked").format({"node": tr(_unlock_name_key(str(a[4])))})
+		b.tooltip_text = tip if unlocked else _locked_tip(str(a[4]))
 
 
 ## True when the node (or rebirth node) behind a switch is owned.
@@ -788,6 +794,14 @@ func _unlocked(id: String) -> bool:
 	if id.begins_with("rb_"):
 		return Profile.has_rb(id)
 	return Profile.node_level(id) > 0
+
+
+## Tooltip of a locked Auto tile: the Node that unlocks it; a later unlock (not in the Node Tree) says so without naming
+## it before the first Rebirth (no Act 1 spoiler; MC Round 3 could not find the Auto Majimon node).
+func _locked_tip(id: String) -> String:
+	if id.begins_with("rb_") and Profile.rebirths == 0:
+		return tr("ui.auto.locked_later")
+	return tr("ui.auto.locked").format({"node": tr(_unlock_name_key(id))})
 
 
 ## String key of the unlocking node's name.

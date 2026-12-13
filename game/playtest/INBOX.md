@@ -53,3 +53,52 @@ run from high HP. So: do not let boss abilities stack onto the charged hit (no a
 CHARGING), and size the missed hit so that "abilities + missed charge" in one cycle costs at most
 ~50% max HP (milestone bosses ~70%). If the current missed hit is already below that, keep it and
 only remove the stacking.
+
+## Round 3 – after Test 2 (v0.09, Profile 2, 23 runs, ~100 min, best F41) + Test 3 start (v0.10, Profile 3, 8 runs, 27 min, F29)
+
+Early game on v0.10 feels good: F10 boss on run 5 (~9 min), F20 boss on run 6 (~17 min), F29 on run 8.
+The wall starts in regions 4–5 (F30–F41): F30 and F40 bosses each took 3 tries, and after that each run gains only 1–2 floors.
+Do items in this order. AG reviews.
+
+1. Auto Floor Start + Auto-Upgrade trap (bug, confirmed by AG). With Auto Floor Start the floor starts right after
+   Revive and skips the prep screen. Auto Majimon is still locked, so the floor starts with Army 0, and waiting cards
+   are not picked. Auto-Upgrade spent the whole start purse on Mouse and Vitality first. Result: hero died alone on F41 in 40 s.
+   Fix: before an auto start, run the same logic as the Auto-distribute button (army + upgrades). Do not auto start
+   while a card is waiting. Also make clear in the tree which node unlocks the Auto Majimon toggle; I could not find it.
+2. Auto-Strike redesign (user decision): the hero aims and strikes a target on its own (e.g. nearest, or the lowest-HP
+   enemy in front). It no longer depends on where the cursor is. Update the node text and the Auto-Strike tip
+   ("Keep the cursor over the monsters…").
+3. Mouse attack area (user request): at F40 the mouse still hits one target. If the mouse never gets area damage,
+   players stop clicking. Give the mouse a small splash that grows over Act 1 (for example from region 2–3), or make
+   Blast Radius clearly apply to mouse hits and say so in its text. Mouse clicks should stay worth it in the late game.
+4. Stamina in boss fights: stamina keeps draining during the boss. On F40 I ran out of stamina with the boss at ~50%.
+   Suggest: no stamina drain while a Region Boss is alive (or half drain), so boss fails come from DPS/HP, not the clock.
+5. Price walls (balance; list old -> new numbers in OUTBOX):
+   - Upgrade Cap lv3 = 5.70M NodeCoin, while a run at F40 pays 100–135K, which is about 45 runs. This is the main Act 1 wall:
+     Mouse/Vitality/MajiMon Power are capped and over-cap prices jump (NajiMon Power 666 -> 5.49K a level).
+   - Other steps: Kinship 12K -> 57K -> 320K, Vitality II 130K -> 250K, Head Start lv4 180K, Regeneration II 200K,
+     Crit Power 21K -> 180K, Lucky Drop 2.70M.
+   Target: the next key node should cost about 1–2 runs of NodeCoin at the frontier where you need it, so F100 stays
+   reachable in a few hours of play. Propose a curve and apply it.
+6. Merchant prices: fine early (49–110 at F5), but at F38–40 wares cost 68K–128K while the purse holds ~15–30K,
+   so I could never buy one late. Scale ware prices to the MonCoin a player has at that floor (~1 floor of income).
+7. MajiMon tab: each click buys exactly 1 MajiMon, and x1/x10/Max does not apply there. Make the buy mode work in that
+   tab too. Also check Max in the Upgrade tab: with 2.39K coins and a 666 level price, one click bought 1 level.
+8. Game window vanished right after Test 2 run 23 ended (killed on F41, telemetry session_time ~6058 s, about
+   14:23 local). Only the Project Manager stayed open. Please check the Godot log for a crash around then.
+9. UI: (a) tutorial tips ("Hero skill ready", "Boss is charging", "Chest", "Merchant") block shop clicks while the fight
+   keeps running; pause the game while a tip is open, or let clicks pass through. (b) TEST CLICKER label overlaps
+   the Quit button on the main menu.
+
+Commit as "update-v0.11 – Round 3 (auto start, auto-strike aim, mouse area, boss stamina, price curve, UI)",
+push to main, write OUTBOX DONE with old -> new numbers. No tests. MC will retest with a fresh profile after that.
+
+## Round 3b – MC agrees with AG Review (apply together with Round 3)
+- Item 4: use HALF stamina drain while a Region Boss is alive (not zero).
+- Item 5: do NOT flatten the whole tree. Fix only the giant spikes: Upgrade Cap lv3 (5.70M) first, plus any step
+  that is about x5 or more over the previous level at the frontier where it appears (e.g. Kinship 57K -> 320K,
+  Crit Power 21K -> 180K). Leave the ~1.5–2.5-run nodes as they are.
+- Item 3: Blast Radius already applies to the mouse but the splash is too small to see. Make it clearly larger,
+  show the splash, and update the text (mouse + which MajiMon). A small base splash before the node is still welcome.
+- Item 7: Upgrade-tab Max is fine as designed (half-purse rule). Only add x1/x10/Max to the MajiMon tab.
+- Item 1: Auto Majimon is a later unlock, so Auto Floor Start must run Auto-distribute first and wait for pending cards.

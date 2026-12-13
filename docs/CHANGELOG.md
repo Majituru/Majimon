@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.11 – Round 3 (auto start, auto-strike aim, mouse area, boss stamina, price curve, UI) (2026-12-13)
+- Auto Floor Start durakta Auto-distribute gibi harcar, bekleyen kartta başlamaz; Auto-Strike kendisi nişan alır; Mouse'a bölgeyle büyüyen yerleşik alan (`Formulas.mouse_floor_area`).
+- Region Boss'ta Stamina ×0,5; Node fiyat eğrisi tf 30–100 arasında NodeCoin gelirini izler (73 Node ucuzladı, Act 2 aynı); tüccar geç katlarda ~1 katın geliri (`Formulas.shop_price_scale`).
+- MajiMon sekmesinde x1 / x10 / Max; kılavuz karartması tıklamayı geçirir; test etiketi Realm dışında gizli; sandık coin sayısının log'u dolduran anahtar hatası düzeldi.
+- Doğrulama: test / sim yok (MC kuralı); betikler derlendi, `build_map --check` temiz. v0.06.1 girdisi arşive taşındı.
+
 ## update-v0.10 – Round 2b: no boss ability during a charge (2026-12-13)
 - MC Round 2b + AG Review 7: yüklü saldırı sürerken Boss hasar yeteneği başlatmaz (`BossAI.hold`); yüklü saldırı süren yetenek / uçan mermi inmeden başlamaz (`BossAI.pending`).
 - Kaçırılan yüklü vuruş aynı adımın diğer vuruşlarıyla birlikte en az 1 can bırakır; `boss_charge_hp_pct` 0,35 kaldı.
@@ -17,12 +23,6 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 ## update-v0.08 – no full reads of CODE_MAP / TECHNICAL (2026-12-13)
 - CLAUDE.md "Düzenleme kuralları": `docs/CODE_MAP.md` ve `docs/TECHNICAL.md` asla baştan sona okunmaz, bölüm `grep` ile bulunur.
 - v0.04 girdisi buradan çıktı (ayrıntısı `docs/archive/CHANGELOG_old.md` (27)–(30)).
-
-## update-v0.06.1 – small-diff workflow (2026-12-13)
-- Küçük düzenleme küçük diff versin diye: `CODE_MAP.md`'den satır numaraları kaldırıldı (`build_map.py` yalnızca dosya / sembol / başlık yazar).
-- Üretilmiş dosyalar git'ten çıktı (`.gitignore`): `godot_data/`, `game/tests/test_vectors.json`, `tools/sim_results.json`, `tools/gdd_blocks.json`.
-- `TECHNICAL.md` kısaldı (ayrıntılar `docs/archive/TECHNICAL_details.md`), CHANGELOG sürüm başına 5 satıra indi (eskiler arşivde).
-- CLAUDE.md'ye "Düzenleme kuralları" eklendi. Doğrulama: `build_map.py --check` geçti; tek satırlık deneme commit'i 1 dosyaya dokundu. Oyun ve denge değişmedi.
 
 ## update-v0.07 – Git workflow on main + playtest notes (2026-12-13)
 - Feature branch yok: her biten değişiklik `main`'e "update-vX.YY – <kısa>" olarak commit edilip push edilir (CLAUDE.md "Git").

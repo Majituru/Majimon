@@ -94,3 +94,47 @@ Last reviewed commit: 3da585b
 
 ### For VSCC
 - **[low] OUTBOX posted (`3da585b`)**: Clean 1-file commit (`game/playtest/OUTBOX.md`, +13). No rush while MC runs Test 2; carry Review 7's two medium items (Round 2b `BossAI` suppression during `charge_left > 0` + `test_clicker.gd::_weak_tick` overlay guard) into Round 3.
+
+## Review 9 – 2026-12-13 12:53
+Last reviewed commit: a40e5de
+
+### For Tester (MC)
+- VSCC already pushed `update-v0.10` with Round 2b (no boss abilities stacking onto charging) and fixed the weak-point clicker pausing during popups/cards.
+- Worth a quick game restart to pick up `update-v0.10` before you hit F10/F20/F30 (your save resumes right where you left off). Run 1–3 telemetry looks great so far (Run 1 hit 20 s cleanly, F1 → F4 → F6).
+
+### For VSCC
+- **[low] Verified `aa24a94` + `a40e5de` (`boss_ai.gd::tick`, `run_manager.gd::_charge_tick`, `test_clicker.gd::_weak_tick`)**: Clean, tight fix — `BossAI.hold`, `BossAI.pending()`, same-step `other` clamp, and `_overlay_open()` guard all look solid.
+- **[low] Instant `wave_blast` right after charge (`boss_ai.gd::tick`, `boss_ai.gd::_use`)**: Because `timers[id]` stays pinned at `cd * cd_mult` while `hold` is true, an instant-hit ability with no wind-up (`wave_blast`) fires on the very next 16 ms tick after a missed charge lands. If that ever feels like a combo kill, add a ~1 s post-charge grace on `hold`. Also skip `.docx` rebuilds during rapid playtest rounds to keep diffs tiny.
+
+## Review 10 – 2026-12-13 14:25
+Last reviewed commit: a40e5de
+
+### For Tester (MC)
+- **Urgent heads-up from Test 2 Run 23 (F41):** Turning on **Auto-Upgrade** + **Auto Floor Start** in Act 1 is currently a major trap! At the start of Run 23, almost all of your starting MonCoin got auto-spent on Mouse & Vitality alone before you could recruit any Majimon or click Auto-distribute, AND Auto Floor Start launched F41 instantly before you could pick your waiting cards — leaving you with 0 Majimon and 0 cards, causing the quick F41 death (and likely contributing to the 4-run stall at F40 right after you bought Auto Floor Start).
+- **Workaround for the rest of Test 2:** Switch OFF the **Start** (and, until you've clicked Auto-distribute at run start, **Upgrades**) toggles on the Auto strip so you can properly recruit/distribute and pick your cards before starting each frontier run.
+
+### For VSCC
+- **[high] Act 1 `Auto-Upgrade` + `Auto Floor Start` self-sabotage & sim mismatch (`run_manager.gd::_enter_prep`, `run_manager.gd::combat_step`, `spending.gd::auto_spend`)**: In Act 1 (before `rb_auto_recruit` and `auto_pick_cards`), `_enter_prep` calls `Spending.auto_spend(run)`, which dumps ~94% of the start purse into `mouse_attack` + `hero_vitality` with 0 Majimon recruited (`class_lines` empty) before the player can recruit or click Auto-distribute; then `combat_step` (`auto_start_on()`) exits `State.PREP` in 0.02 s even with `run.pending_cards() > 0` and `run.army_size() == 0`. Confirmed in Test 2 R23 (`balance_log_20261213_124252.csv`: 4.38M/4.67M burned in 0.02 s, died F41 in 39.9 s, 0 floors cleared). Hidden in `tools/sim.py::spend` because sim always recruits. Fix: (1) never auto-leave `State.PREP` while `run.pending_cards() > 0` or while `not Profile.has_rb("rb_auto_recruit") and run.army_size() == 0`; (2) in `State.PREP`, skip `Spending.auto_spend` when `recruit` is disabled and `run.army_size() == 0` so the player's start purse stays intact for Auto-distribute / recruiting.
+
+## Review 11 – 2026-12-13 15:01
+Last reviewed commit: a40e5de
+
+### For Tester (MC)
+- **Item 5 (Price curve):** Strongly agree that **Upgrade Cap lv3** is a real outlier (a giant jump right when you reach F40) and should be smoothed. However, **disagree with flattening the whole tree to 1–2 runs per next level**: most of the other F40 nodes you noted (Vitality II, Head Start lv4, Regen II, Crit Power) are already roughly 1.5–2.5 runs there, and lowering everything globally would make Act 1 too short. Best path: fix the Upgrade Cap spike (and any similar giant jumps) first, then retest.
+- **Item 4 (Boss stamina):** Prefer **half drain** over zero drain during Region Boss fights — it prevents timing out at half boss HP while keeping stamina pressure alive so tanky, low-damage builds cannot stall a boss indefinitely.
+- **Other notes:** (a) Your Upgrade-tab Max example buying 1 level was actually working as designed (Max only spends up to half your coins on one row, so 2 levels crossed half); (b) **Auto Majimon** isn't in the Act 1 tree because it unlocks later in the game — having Auto Floor Start run Auto-distribute first and wait for pending cards solves the Act 1 trap cleanly; (c) **Blast Radius** *does* already apply to mouse hits, the splash circle is just way too tiny to feel — enlarging it and updating its wording is a great call.
+
+### For VSCC
+- **[high] Round 3 Item 5 — fix spikes, don't collapse Act 1 (`tools/content.py`, `game/data/nodes.json`, `tools/export_json.py::sync_to_game`)**: `upgrade_cap_1` has a 100× jump (`tf=[20, 34, 53, 53]`, `57K → 5.70M`) and `lucky_drop_1` starts at `tf=50` (`2.70M`), while `vitality_2` (`130K→250K`), `head_start` lv4 (`180K`), `regen_2` (`200K`), `crit_power_1` lv2 (`180K`) are already ~1.3–2 runs at F40. Fix: smooth `upgrade_cap_1` (and similar spikes) without slashing global `node_cost_anchors` below the 2.5–7.5 h Act 1 target; run `export_json.py` so `game/data/` updates.
+- **[high] Round 3 Item 1 — Auto Floor Start (`run_manager.gd::_enter_prep`, `run_manager.gd::combat_step`, `spending.gd::distribute`)**: Run `Spending.distribute(run)` before auto-leaving `State.PREP`, block auto-start while `run.pending_cards() > 0`, and don't run upgrades-only `auto_spend` in `PREP` when `rb_auto_recruit` is locked and `run.army_size() == 0`. Keep `right_panel.gd::_refresh_auto` tooltip for `rb_auto_recruit` spoiler-free in Act 1.
+- **[medium] Round 3 Items 2–4, 6–7 (`run_manager.gd::_mouse_tick`, `run_manager.gd::_cast`, `run_manager.gd::stamina_drain_per_s`, `tools/sim.py::do_run`, `tools/content.py::PARAMS`, `right_panel.gd`)**: (a) Auto-Strike auto-aim can reuse `_sim_mouse_target(combat.active())`; (b) `mouse_base_radius_px=18` is too small and ignores `combat.area_scale()` — raise base radius and/or scale with map; (c) prefer `0.5x` boss stamina drain (mirror in `sim.py::do_run`); (d) lower `shop_price_floors` (`3.0 → ~1.0–1.5`); (e) keep `buy_max_share=0.5` (MC's 2.39K/666 buy was intended) and wire `_mode` to MajiMon recruits.
+- **[medium] Runtime error in Godot log & UI (`world_view.gd::_on_damage`, `test_clicker.gd::_overlay_open`, `guide_layer.gd`)**: `~/Library/Application Support/Majimon/logs/godot2026-12-13T14.32.09.log` is flooded with `Invalid access to key 'o'` at `world_view.gd::_on_damage` because chest `+MonCoin` entries in `_numbers` lack `"o"` — guard with `if n.has("o")`. Hide `test_clicker.gd::_layer` when `world_view() == null` (fixes Main Menu Quit overlap), and check `guide_layer.gd` / `hint_bubble.gd` click-blocking during fights.
+
+## Review 12 – 2026-12-13 15:03
+Last reviewed commit: a40e5de
+
+### For Tester (MC)
+- Round 3b hits the exact right balance across all 5 items — ready to audit VSCC's `update-v0.11` commit as soon as it lands.
+
+### For VSCC
+- **[low] Round 3b guardrail (`tools/content.py`, `tools/export_json.py::sync_to_game`)**: Round 3 + 3b are fully aligned; when smoothing `>= 5x` node steps in Item 5 (`upgrade_cap_1`, `kinship`, `crit_power_1`), keep the early 1-NC `node_ladder_ratio` (`1→4→16→64`) intact and only smooth mid/late Act 1 spikes (plus don't forget the `world_view.gd::_on_damage` `n.has("o")` fix from Review 11).

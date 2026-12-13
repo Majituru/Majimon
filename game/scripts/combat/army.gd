@@ -227,7 +227,7 @@ static func expected(run: RunState, F: int, vs_boss: bool, force_auto := false) 
 		* StatSystem.mult("dmg_all_pct") * boss_mult
 	var mouse_st := m_dmg * m_rate * Formulas.crit_factor(float(P["mouse_crit_base"]) + StatSystem.raw("crit_chance_add"),
 		float(P["crit_damage_base"]) + StatSystem.raw("crit_damage_add"))
-	var extra := maxf(0.0, float(P["sim_mouse_aoe_per_area"]) * (StatSystem.mult("mouse_area_pct") - 1.0))
+	var extra := maxf(0.0, float(P["sim_mouse_aoe_per_area"]) * (StatSystem.mult("mouse_area_pct") * (1.0 + Formulas.mouse_floor_area(F)) - 1.0))
 	var mouse_aoe := 0.0
 	var j2 := 0
 	while extra > 1e-6 and j2 < int(P["sim_mouse_aoe_max"]):

@@ -176,7 +176,8 @@ func _enter_prep(snap: Dictionary = {}) -> void:
 	floor_creatures = CombatSim.floor_members(run.floor_num, int(StatSystem.add("wave_density")), floor_count)
 	_enter(State.PREP)
 	auto_pick_cards()
-	Spending.auto_spend(run)
+	if not auto_start_on():   # Auto Floor Start spends like Auto-distribute instead (army first; MC Round 3)
+		Spending.auto_spend(run)
 
 
 ## Start Floor (HUD button, Auto Floor Start): the Revive stop ends; the hero enters at full health and Stamina
@@ -194,7 +195,8 @@ func leave_prep() -> void:
 	_begin_floor()
 
 
-## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself after auto-buy spent.
+## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop spends like Auto-distribute and ends by itself;
+## it waits while a card is unpicked (MC Round 3: it started floors with an empty army).
 func auto_start_on() -> bool:
 	return force_floor_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", true)))
 
@@ -313,11 +315,12 @@ func stamina_draining() -> bool:
 
 
 ## Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue x region-start ramp x
-## Late Fatigue); also shown on the HUD.
+## Late Fatigue x boss_stamina_drain_mult in a Region Boss fight); also shown on the HUD.
 func stamina_drain_per_s() -> float:
 	return Formulas.stamina_drain(run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct")) \
 		* Formulas.run_fatigue_mult(run.floor_num, run.start_floor) * Formulas.late_fatigue_mult(run.time) \
-		* Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_drain_cut"]))
+		* Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_drain_cut"])) \
+		* (float(GameData.P["boss_stamina_drain_mult"]) if state == State.BOSS else 1.0)   # half drain in a Region Boss fight
 
 
 ## Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026).
@@ -355,8 +358,8 @@ func combat_step(dt: float) -> void:
 		State.PREP:
 			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Floor
 			_mouse_tick(dt, false)
-			if auto_start_on():
-				Spending.auto_spend(run)
+			if auto_start_on() and run.pending_cards() == 0 and not card_open:
+				Spending.distribute(run)   # army + upgrades cheapest first, like the Auto-distribute button (MC Round 3)
 				leave_prep()
 			return
 		State.FLOOR_TRANSITION:
@@ -452,8 +455,11 @@ func _mouse_tick(dt: float, fighting := true) -> void:
 		if not act.is_empty():
 			target = CombatSim.pos_of(_sim_mouse_target(act))
 			rate = Formulas.mouse_rate(int(StatSystem.add("auto_strike")), StatSystem.mult("speed_all_pct"))
-	elif cursor_inside and auto_strike_on():
-		rate = auto_strike_rate()
+	elif auto_strike_on():   # the hero aims by itself, wherever the cursor is (user decision, MC Round 3)
+		var act := combat.active()
+		if not act.is_empty():
+			target = CombatSim.pos_of(_sim_mouse_target(act))
+			rate = auto_strike_rate()
 	if rate <= 0.0:
 		auto_cd = 0.0
 		return
@@ -485,7 +491,12 @@ func toggle_auto_strike() -> bool:
 
 ## True while the Mouse strike hits one target only: no Mouse area bonus yet (GDD 3.7).
 func mouse_single() -> bool:
-	return StatSystem.mult("mouse_area_pct") <= 1.0 + 1.0e-6
+	return mouse_area() <= 1.0 + 1.0e-6
+
+
+## Mouse area multiplier: the mouse_area_pct bonuses x the floor's built-in area (Formulas.mouse_floor_area).
+func mouse_area() -> float:
+	return StatSystem.mult("mouse_area_pct") * (1.0 + Formulas.mouse_floor_area(1 if run == null else run.floor_num))
 
 
 ## Casts one Mouse strike at a world point: the spell leaves the hero and lands after mouse_bolt_s. A single-target
@@ -498,7 +509,7 @@ func _cast(target: Vector2, manual := false) -> void:
 	if single and not (combat.boss_ai != null and combat.boss_ai.projectile_near(target, base)):
 		aimed = combat.pick(target)
 	bolts.append({
-		"at": target, "e": aimed, "single": single, "radius": base * StatSystem.mult("mouse_area_pct"),
+		"at": target, "e": aimed, "single": single, "radius": base * mouse_area(),
 		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]), "manual": manual,
 	})
 	EventBus.mouse_cast.emit(target, manual)
@@ -929,7 +940,8 @@ func _open_offer() -> void:
 		ids.remove_at(j)
 	var F := run.floor_num
 	var unit := Formulas.moncoin(F) * Formulas.floor_coin_units(int(StatSystem.add("wave_density")), F) \
-		* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths)
+		* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths) \
+		* Formulas.shop_price_scale(F)   # late floors: about one floor's income (decision 13 Dec 2026 (6))
 	if run.shops == 0:
 		unit *= float(GameData.P["shop_first_mult"])   # the first Merchant of a run sells cheap (decision 12 Dec 2026 (3))
 	run.shops += 1

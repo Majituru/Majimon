@@ -63,6 +63,13 @@ static func region_pos(F: int) -> float:
 	return (f - 1.0 - (every - 1.0) / 2.0) / every
 
 
+## The Mouse's built-in area on floor F (decision 13 Dec 2026 (6)): mouse_area_per_region per region past
+## mouse_area_from_pos, at most mouse_area_max; the Mouse area multiplier is x(1 + this), above 0 the strike hits an area.
+static func mouse_floor_area(F: int) -> float:
+	var P := _p()
+	return minf(float(P["mouse_area_max"]), maxf(0.0, float(P["mouse_area_per_region"]) * (region_pos(F) - float(P["mouse_area_from_pos"]))))
+
+
 ## Mean horde members per floor slot (continuous): 1 + horde_per_region x region_pos, at least 1, at most horde_max.
 static func horde_members(F: int) -> float:
 	var P := _p()
@@ -318,6 +325,15 @@ static func skill_mastery_mult(L: int) -> float:
 static func shop_floor(F: int) -> bool:
 	var P := _p()
 	return F % int(P["shop_every_floors"]) == int(P["shop_floor_offset"])
+
+
+## Merchant price scale on floor F (decision 13 Dec 2026 (6)): shop_price_floors floors less shop_price_floors_step per
+## region past the first, at least shop_price_floors_min; the offer's unit is multiplied by it (1 on F5).
+static func shop_price_scale(F: int) -> float:
+	var P := _p()
+	var floors := maxf(float(P["shop_price_floors_min"]),
+		float(P["shop_price_floors"]) - float(P["shop_price_floors_step"]) * maxf(0.0, region_pos(F)))
+	return floors / float(P["shop_price_floors"])
 
 
 ## Price of a Merchant ware: unit = the whole MonCoin income of the offer's floor, price = the ware's factor,

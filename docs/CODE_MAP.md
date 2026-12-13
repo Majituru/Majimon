@@ -604,7 +604,8 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | `NODE_TF` | sabit | Hedef efektif kat (tf): Node'un 1. seviyesinin "tipik oyuncu" tarafindan alinmasi beklenen kat. |
 | `NODE_LEVEL_TF` | sabit | Yeni Node'larin (Denge v4 adim 6) seviye hedef katlari: content_levels.json'da (calibrate.py) kaydi olmayan Node'lar ic… |
 | `NODE_LEVEL_TF_FIX` | sabit | Rapor onerisi 3 (karar 12 Aralik 2026 (3)): 2. kademe duvarlari x10-20 (onceden x100+) — bu Node'larin seviye hedef kat… |
-| `node_cost_log10(tf)` | def |  |
+| `node_cost_log10(tf)` | def | Node fiyat egrisinin log10'u; tf node_cost_follow_from ile node_cost_follow_to arasinda NodeCoin gelirini izler |
+| `_node_cost_log10_old(tf)` | def |  |
 | `node_cost_from_tf(tf)` | def |  |
 | `apply_node_tf()` | def |  |
 | `apply_level_costs()` | def | content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin ham fiyati (her biri AYRI |
@@ -741,6 +742,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `horde_size(F, i)` | def | Suru (GDD 2.3): kat yuvasi i'nin paket boyu (tam sayi). Ortalama horde_members(F); kesir payi yuvalara dagilir |
 | `horde_hp_mult(F)` | def | Suru can carpani (Denge v5, GDD 2.3): max(1, ortalama uye x horde_member_hp), kat basina surekli. Boss da |
 | `act2_steps(F)` | def | Act 2 basamagi (surekli, karar 13 Aralik 2026 (4)): F100'e dek 0, sonra kat basina 0.1 (F110 = 1, F200 = 10; |
+| `mouse_floor_area(F)` | def | Mouse'un yerlesik alani (karar 13 Aralik 2026 (6), MC Round 3): region_pos(F) mouse_area_from_pos'u gecince bolge |
 | `act2_ward(F)` | def | Elemental Ward (Denge v5, GDD 3.1): Act 2 canavarlari Fusion olmayan Majimon'un hasarini act2_steps(F) x |
 | `pack_hp_mult(F)` | def | Kat paketinin can carpani: suru carpani x act2_wave_growth^act2_steps(F) (Boss'larda boss_act2_mult). |
 | `stamina_drain(F)` | def | Saniyelik taban Stamina tuketimi (kat basina, karar 13 Aralik 2026 (4)): dogrusal kisim stamina_drain_base + |
@@ -778,6 +780,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `upgrade_cost(line, L, cap)` | def | Realm Upgrade satirinin (L+1). seviyesinin fiyati (L = mevcut seviye; round_coin ile tam sayi). |
 | `skill_mastery_mult(L)` | def | Skill Mastery (sk:<sinif>) egrisi: o sinifin skill hasari x(1 + bonus x L). |
 | `shop_floor(F)` | def | Bu katin sonunda Tuccar gelir mi (savasilan katlarda; F5, F15, ...). |
+| `shop_price_scale(F)` | def | Tuccar fiyatinin kat olcegi (karar 13 Aralik 2026 (6)): shop_price_floors kat sayisi bolge sayaci basina |
 | `ware_price(unit, price, count)` | def | Tuccar malinin fiyati: unit = teklifin geldigi katin toplam MonCoin geliri; count = bu run'da ayni maldan alinan. |
 | `unit_cost(k)` | def | Bir sinifin k. biriminin carpansiz MonCoin fiyati (yuvarlanmamis egri). |
 | `class_cost_mult(price, step, k)` | def | Sinifin fiyat carpani: taban carpan x adim^k (ucuz baslayip dik artan / pahali baslayip yumusak artan siniflar). |
@@ -1075,7 +1078,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `start_floors()` | func | Floors the Node Tree offers as the start (GDD 2.4): F1 and the first floor of every region up to the first unfinished one. |
 | `_enter_prep(snap: Dictionary = {})` | func | Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Floor |
 | `leave_prep()` | func | Start Floor (HUD button, Auto Floor Start): the Revive stop ends; the hero enters at full health and Stamina |
-| `auto_start_on()` | func | Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself after auto-buy spent. |
+| `auto_start_on()` | func | Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop spends like Auto-distribute and ends by itself; |
 | `begin_intro(kind: StringName)` | func | Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the |
 | `_reset_run_side()` | func | Clears the per-run helpers of RunManager (combat, army, card timers). |
 | `resume(saved: Dictionary)` | func | Continues a saved run from the start of its floor (GDD 14.3): the floor snapshot, then the live card state and |
@@ -1096,6 +1099,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `auto_strike_on()` | func | Auto-Strike is owned and its switch is on (Realm Auto strip; right click in the field toggles it). |
 | `toggle_auto_strike()` | func | Turns the Auto-Strike switch on or off (right click, Auto strip); false when the Node is not owned. |
 | `mouse_single()` | func | True while the Mouse strike hits one target only: no Mouse area bonus yet (GDD 3.7). |
+| `mouse_area()` | func | Mouse area multiplier: the mouse_area_pct bonuses x the floor's built-in area (Formulas.mouse_floor_area). |
 | `_cast(target: Vector2, manual := false)` | func | Casts one Mouse strike at a world point: the spell leaves the hero and lands after mouse_bolt_s. A single-target |
 | `_bolt_tick(dt: float)` | func | Moves the spells in flight (a single-target spell follows its enemy) and lands those that arrive. |
 | `_land(b: Dictionary)` | func | A Mouse spell lands: damage to its target (single) or to every enemy in its circle (area), Chain Strike, and boss |
@@ -1273,7 +1277,7 @@ _extends Node — TEST-ONLY human click simulator (balance testing, debug builds
 | `step_rate(dir: int)` | func | One rate slower (dir = -1, [) or faster (dir = +1, ]); stops at the slowest and the fastest. |
 | `_set_rate(value: int)` | func | Sets the rate; when it changes while on, the balance log writes test_clicker_on with the new rate. |
 | `_process(delta: float)` | func | Clicks in real time (the player's hand does not follow the x2 / x4 game speed). |
-| `_overlay_open()` | func | True while a guide, the Card Pick screen or a pause is up: the label hides so it covers no popup. |
+| `_overlay_open()` | func | True while a guide, the Card Pick screen or a pause is up, or no Realm is on screen (the main menu's Quit button, |
 | `tick(dt: float)` | func | Advances the clicker by dt real seconds: one left click when its pause is over and a monster is there. It waits out |
 | `_weak_tick(dt: float)` | func | The Boss weak point: a charge that starts gets one click on its weak point after WEAK_DELAY seconds (real time). |
 | `target()` | func | The world point to click: the standing member nearest the hero of the live monster nearest the hero; INF when the |
@@ -1846,6 +1850,7 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_refresh_rows()` | func | Upgrade rows: level detail and the buy button for the current mode. |
 | `_refresh_auto()` | func | Auto strip tiles: lock state, switch and tooltip. |
 | `_unlocked(id: String)` | func | True when the node (or rebirth node) behind a switch is owned. |
+| `_locked_tip(id: String)` | func | Tooltip of a locked Auto tile: the Node that unlocks it; a later unlock (not in the Node Tree) says so without naming |
 | `_unlock_name_key(id: String)` | func | String key of the unlocking node's name. |
 
 ### game/scenes/ui/run_end_banner.gd
@@ -2156,6 +2161,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `enemy_hp(F: int, asc: int, role_mult: float)` | static func | Whole-number HP of one enemy: round(HP(F) x role multiplier). |
 | `hero_max_hp(hp_add: float, vitality_level: int, hp_mult: float)` | static func | Hero Max HP = round((hero_base_hp + flat adds) x V(L) x percent multiplier). |
 | `region_pos(F: int)` | static func | Per-floor difficulty (decision 13 Dec 2026 (4)): region counter that is a whole number mid-region (F5.5 = 0, |
+| `mouse_floor_area(F: int)` | static func | The Mouse's built-in area on floor F (decision 13 Dec 2026 (6)): mouse_area_per_region per region past |
 | `horde_members(F: int)` | static func | Mean horde members per floor slot (continuous): 1 + horde_per_region x region_pos, at least 1, at most horde_max. |
 | `horde_size(F: int, i: int = 0)` | static func | Horde (GDD 2.3): pack size of floor slot i. The mean is horde_members(F); its fraction spreads over the slots |
 | `region_number(F: int)` | static func | Non-cycling region number 1..20 (Endless stays at 20); drives Stamina drain and the element advantage. |
@@ -2192,6 +2198,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `upgrade_cost(base_cost: float, L: int, cap: int = -1, growth: float = 0.0)` | static func | Price of the next Realm Upgrade level (L = current level). The cap is soft: with cap >= 0 every level above it |
 | `skill_mastery_mult(L: int)` | static func | Skill Mastery curve (GDD 5.4.1): a class's skill damage x (1 + skill_mastery_bonus x L). |
 | `shop_floor(F: int)` | static func | The Merchant comes at the end of this floor when it is fought (F5, F15, ...; GDD 5.4.1). |
+| `shop_price_scale(F: int)` | static func | Merchant price scale on floor F (decision 13 Dec 2026 (6)): shop_price_floors floors less shop_price_floors_step per |
 | `ware_price(unit: float, price: float, count: int)` | static func | Price of a Merchant ware: unit = the whole MonCoin income of the offer's floor, price = the ware's factor, |
 | `upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1, growth: float = 0.0)` | static func | Price of n consecutive Realm Upgrade levels starting at L (sum of the rounded level prices). |
 | `upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1, growth: float = 0.0)` | static func | Largest n such that n levels from L are affordable (capped by max_n). |
@@ -2392,6 +2399,8 @@ _class_name Spending · extends RefCounted — Realm purchases and the single au
 | `class_mult(run: RunState, cid: String)` | static func | The class's own price multiplier for its next unit (classes.json price, price_step). |
 | `can_recruit(_run: RunState, cid: String)` | static func | The class is unlocked (the army has no cap; GDD 4.2, 18). |
 | `buy_unit(run: RunState, cid: String)` | static func | Buys one unit of a class if possible; returns true on success. |
+| `unit_batch(run: RunState, cid: String, mode: int)` | static func | Units one MajiMon buy click takes in a buy mode (MC Round 3): x1 = 1, x10 = up to 10, Max = as many as |
+| `buy_units(run: RunState, cid: String, mode: int)` | static func | Buys a MajiMon buy click's units (unit_batch); returns true when at least one was bought. |
 | `evolve_req()` | static func | Base units needed for Evolve. |
 | `evolve_fee(run: RunState, cid: String)` | static func | Evolve fee: the next unit's price x evolve_fee_units (GDD 4.3). |
 | `evolve_ready(run: RunState, cid: String)` | static func | Evolve node owned and enough base units (the fee is checked separately). |
@@ -2848,7 +2857,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 397 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 399 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)
@@ -2896,7 +2905,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 253 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 262 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

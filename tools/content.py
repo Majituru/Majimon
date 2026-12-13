@@ -139,6 +139,11 @@ PARAMS = {
     "mouse_click_cap_cps": 10.0,       # elle vurus tavani (tik/sn): daha hizli gelen tiklamalar yok sayilir (otomatik tiklayiciya karsi)
     "auto_strike_step": 0.5,           # Auto-Strike hizi = adim x (1 + Node seviyesi) x Attack Speed (sv1 1.0/sn ... sv5 3.0/sn)
     "auto_strike_max_mult": 2.0,       # Auto-Strike tavani = mouse_normal_cps x bu (6/sn)
+    "mouse_area_per_region": 0.2,      # karar 13 Aralik 2026 (6) (kullanici, MC Round 3: "the mouse must get area damage during
+                                       #   Act 1"): Mouse'un yerlesik alani region_pos mouse_area_from_pos'u gecince bolge basina
+                                       #   bu kadar buyur (Formulas.mouse_floor_area; alan carpanina x(1 + bu) olarak girer)
+    "mouse_area_from_pos": 1.0,        # yerlesik alan bolge 2'nin ortasindan (F15-16) baslar
+    "mouse_area_max": 1.5,             # yerlesik alan en cok +%150 (yaricap x2.5; ~F84'te dolar)
     "mouse_base_radius_px": 18,        # alan vurusunun taban yaricapi; mouse_area_pct yokken vurus TEK hedeflidir (imlecin altindaki dusman)
     "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
     "mouse_crit_base": 0.05,
@@ -156,6 +161,11 @@ PARAMS = {
     "upg_hp_step": 2.0,
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
     # ---- Denge v4 adim 5: MonCoin'e anlamli harcama (9 Aralik 2026 (7))
+    "node_cost_follow_from": 30.0,     # karar 13 Aralik 2026 (6) (MC Round 3 fiyat duvarlari: F40'ta Upgrade Cap III ~45 run'luk
+                                       #   NodeCoin'di): tf bu katin ustunde Node fiyat egrisi NodeCoin gelirini izler
+    "node_cost_follow_slope": 0.0743,  # log10 / kat: gelirin egimi (nodecoin_growth 1.18 -> bolge basina x5.23 = 0.0718) + az bir
+                                       #   artis (kilit seviye cephede tf 30'da ~1, tf 100'de ~1.5 run'luk NodeCoin)
+    "node_cost_follow_to": 100.0,      # yalnizca Act 1 (tf <= 100); Act 2 / Endless fiyatlari (tf > 100) degismedi
     "node_cost_stretch": 0.8,          # Node fiyat egrisine tf 10'dan sonra eklenen log10 (tf 100'de bu kadar; sonra ayni egimle surer)
     "chain_above_mult": 2.0,           # CHAIN_ABOVE Node'larinin L1'i = alt basamagin son seviyesi x bu (Endurance III ~8K; 12 Aralik 2026 (4))
     "node_cost_lift": 0.6,             # 12 Aralik 2026 (5): 0.4 -> 1.0 (Boss Streak); (6): 1.0 -> 0.6 (katlar uzadi, Act 1 de uzadi). tf 10-20 arasinda yukselip sonra sabit kalan log10 kaldirma: ilk Node'lar (tf <= 10) ayni kalir
@@ -171,6 +181,9 @@ PARAMS = {
     "shop_floor_offset": 5,            #   (kart haklari 10'larda gelir; boylece her 5 katta bir karar var)
     "shop_choices": 3,                 # uc maldan biri alinir; teklif alinana ya da siradaki tuccara kadar bekler
     "shop_price_floors": 3.0,          # fiyat = mal.price x bu kadar katin toplam MonCoin'i (teklifin geldigi katin geliriyle)
+    "shop_price_floors_step": 0.7,     # karar 13 Aralik 2026 (6) (MC Round 3: F38-40'ta mallar 68-128K, kese 15-30K): kat sayisi
+                                       #   bolge sayaci basina bu kadar azalir (Formulas.shop_price_scale; F5'te 3, F35'ten sonra 1)
+    "shop_price_floors_min": 1.0,      # en az ~1 katin geliri
     "shop_price_growth": 1.5,          # ayni mal bu run'da her alindiginda fiyati x1.5
     "sim_shop_save": 0.3,              # sim oyuncusu teklif acikken gelirinin %30'unu mal icin biriktirir
 
@@ -237,6 +250,9 @@ PARAMS = {
                                        #   ornegi 0.25 idi; R2 run'lari 1.6 dk kaliyordu (hedef 3-5 dk), 0.05 + r2 1.5 ile 3.0 dk
     "stamina_drain_r2": 1.5,           # bolge 2'nin ortasindaki tuketim (13 Aralik 2026 (4): 3 -> 1.5, R2 run'lari 3-5 dk; once 12 Aralik 2026 (3))
     "stamina_drain_growth": 2.2,        # bolge basina (13 Aralik 2026 (4): 2 -> 2.2, dusuk R2 tuketimiyle gec bolgelerde olum payi %70'i asmasin)
+    "boss_stamina_drain_mult": 0.5,    # karar 13 Aralik 2026 (6) (MC Round 3: F40'ta Boss %50 canda Stamina bitti): Region Boss
+                                       #   savasinda Stamina tuketimi bu carpanla (yari hiz; karar 12 Aralik 2026 (3)'teki "Boss'ta
+                                       #   Stamina azalir" korunur, Boss basarisizligi daha cok DPS / candan gelir)
     "stamina_drain_min_mult": 0.4,
     "stamina_step_mult": 1.4,          # Rekor Boss basamagi: F100'den itibaren kesilen her Region Boss Max Stamina'yi x1.4 yapar
                                        #   (Denge v5: tuketimden yavas buyur, Rebirth sonrasi run'lar 36 dk'yi asmaz)
@@ -692,7 +708,7 @@ NODES = [
       "Mouse Attack hasarı +1 (seviye başına).", "Mouse Attack damage +1 per level."),
     N("auto_strike", "attack", 1, 2, -1, "sharp_click_1", 5, 20, 3.0, [("auto_strike", 1)], "Auto-Strike",
       "İmlecin altına kendiliğinden vurur: 1. seviyede saniyede 1 vuruş, her seviye +0,5 (Attack Speed ile hızlanır). Elle tıklamak her zaman ek vuruştur.",
-      "Strikes under the cursor by itself: 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more.", sim_w=5),
+      "The hero aims and strikes by itself (the nearest enemy, or the back row behind a front row): 1 strike per second at level 1, +0.5 per level (Attack Speed makes it faster). Your own clicks always add more.", sim_w=5),
     N("swift_strike_1", "attack", 1, 2, 0, "sharp_click_1", 5, 35, R_STD, [("speed_all_pct", 0.10)], "Swift Strike I",
       "Mouse ve tüm Majimon Attack Speed +%10 (seviye başına).", "Mouse and all Majimon Attack Speed +10% per level."),
     N("unlock_fire", "attack", 1, 2, 1, "sharp_click_1", 1, 1, 1.0, [], "Unlock: FajiMon",
@@ -1098,10 +1114,21 @@ NODE_LEVEL_TF = {
 NODE_LEVEL_TF_FIX = {
     "sharp_click_2": [38, 40, 42, 45], "vitality_2": [37, 39, 41, 43, 46], "regen_2": [40, 42, 44, 46, 48],
     "naji_mastery_2": [42.5, 46, 50, 54],
+    # karar 13 Aralik 2026 (6) (MC Round 3): Upgrade Cap I'in 3. seviyesi F40'ta gerekir (Mouse / Vitality / Power tavanda kaliyordu)
+    "upgrade_cap_1": [20, 34, 40, 50],
 }
 
 
 def node_cost_log10(tf):
+    """Node fiyat egrisinin log10'u; tf node_cost_follow_from ile node_cost_follow_to arasinda NodeCoin gelirini izler
+    (karar 13 Aralik 2026 (6)), digerleri eski egri."""
+    P = PARAMS
+    if P["node_cost_follow_from"] < tf <= P["node_cost_follow_to"]:
+        return _node_cost_log10_old(P["node_cost_follow_from"]) + P["node_cost_follow_slope"] * (tf - P["node_cost_follow_from"])
+    return _node_cost_log10_old(tf)
+
+
+def _node_cost_log10_old(tf):
     a = PARAMS["node_cost_anchors"]
     if tf <= a[0][0]:
         c = a[0][1]
@@ -1807,6 +1834,7 @@ UI_STRINGS = {
     "ui.majimon.army": "Army {count}",
     "ui.majimon.only_unlocked": "Only unlocked classes",
     "ui.majimon.buy": "Buy · {cost}",
+    "ui.majimon.buy_n": "Buy x{count} · {cost}",
     "ui.majimon.evolve_progress": "Evolve {have}/{req}",
     "ui.majimon.evolve_cost": "Evolve · {cost}",
     "ui.majimon.on_field": "{form} ★{stars} on the field",
@@ -1862,7 +1890,7 @@ UI_STRINGS = {
     "ui.auto.pick": "Auto-pick",
     "ui.auto.auto": "Auto",
     "ui.auto.strike": "Strike",
-    "ui.auto.strike_tip": "Strikes under the cursor by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off.",
+    "ui.auto.strike_tip": "The hero aims and strikes by itself, {rate} times a second. Your own clicks add more. Right-click the battlefield to turn it on or off.",
     "ui.hud.auto_strike_on": "Auto-Strike on",
     "ui.hud.auto_strike_off": "Auto-Strike off",
     "ui.auto.upgrades": "Upgrades",
@@ -1872,8 +1900,9 @@ UI_STRINGS = {
     "ui.auto.units_tip": "Buys and evolves Majimon, cheapest first, while you have MonCoin. Skips Excluded Classes.",
     "ui.auto.cards_tip": "Takes the highest-rarity card for you.",
     "ui.auto.wave": "Start",
-    "ui.auto.wave_tip": "After Revive, starts the floor by itself once auto-buy has spent.",
+    "ui.auto.wave_tip": "After Revive, spends your MonCoin like Auto-distribute (Majimon and upgrades), then starts the floor by itself. Waits while a card is waiting.",
     "ui.auto.locked": "Unlock: {node}",
+    "ui.auto.locked_later": "Not in the Node Tree: this switch unlocks later in your journey.",
     # Ara sahne
     "ui.cutscene.skip": "Skip",
     "ui.cutscene.prologue": "Prologue",
@@ -2076,7 +2105,7 @@ UI_STRINGS = {
     "ui.guide.shop.title": "The Merchant is here",
     "ui.guide.shop": "Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.",
     "ui.guide.auto_strike.title": "Auto-Strike",
-    "ui.guide.auto_strike": "Keep the cursor over the monsters and it strikes by itself. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off.",
+    "ui.guide.auto_strike": "The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off.",
     "ui.guide.start_wave.title": "Ready when you are",
     "ui.guide.start_wave": "Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Floor to begin.",
     "ui.settings.guides": "Guides",
