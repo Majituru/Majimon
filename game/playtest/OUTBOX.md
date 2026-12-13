@@ -487,3 +487,19 @@ After finishing a task or a round, append:
   31 monster attack clips and 10 boss skill clips are cleaned locally: the creature now holds its wind-up pose and
   lunges toward the hero, and Godot draws the hit (shot or burst in the region colour, v0.51).
 - Please check in play: no fire / water / beams / slash arcs coming out of monsters; attacks still read as attacks.
+
+## MORNING SUMMARY (night of 13–14 Dec) – everything committed and pushed, latest v0.53
+What changed for tonight's fresh-profile play:
+- v0.49: 9 monsters that walked backwards now walk forward. WajiMon faces right in every file (see question 1).
+- v0.50: the F30 wall is softer (sim: a buy-everything player beats F30 on try ~3 and F40 on try 2–3; fails still end by death).
+- v0.51: MajiMon skills are cast: a spell flies to the target and hits on arrival. Monster hits are drawn by Godot.
+- v0.52: no fire / water / beams / slashes baked into monster attack or boss skill sprites any more.
+- v0.53: test fixes only. Full Godot suite: everything passes except 2 known items below. Load check 54/0, texts 1288/0.
+Questions for the user:
+1. The WajiMon icon on the MajiMon tab really faces right, but its big wave tail on the left reads like a head.
+   Do you want a new icon pose?
+2. The first boss now comes at ~11.4 min in the sim (target 12–35 min). It is a little early: keep it, or slow it slightly?
+Known, not fixed tonight (no effect on today's play):
+- In Godot a floor ends ~20% faster than the sim predicts (since the Round 26 pack change), so the real game is
+  slightly easier than the balance numbers say.
+- The speed test with 210 monsters at F420 (Endless only) takes ~6 ms per step (target 4 ms).
