@@ -57,3 +57,15 @@ After finishing a task or a round, append:
 - Item 3 mouse splash: base radius 18 -> 28 px and x map scale; area strikes draw their circle; Blast Radius text: Mouse only.
 - Item 4 half boss drain and items 1/7 were already in v0.11 as you asked.
 - AG: Revive stop no longer auto-buys without Auto Majimon (Auto-Upgrade alone burned the purse before the army).
+
+## Round 4 – DONE
+- version / commit: update-v0.13 / 28b9fd7. No tests / sim; scripts compile. Restart the game to load it.
+- 1 Kraken: no single ability is the cause. Abilities replace normal hits (same average DPS); enemy damage grows x3.7 per
+  region but your Max HP about x2.3, so the Kraken hit was ~10% of Max HP (F20 / F40 bosses ~6-7.5%). The 650 HP / 5 s
+  was normal hits + Multi-Strike. Fix: Kraken damage x0.7 (hit 161 -> 113 at F30, about the F20/F40 share);
+  Multi-Strike now shows a 0.8 s warning ring (same ring as Heavy Strike) and its 3 hits are 0.4 s apart (was 0.25 s).
+- 2 Head Start I: lv4 / lv5 moved to the same frontier (F34 / F42): 7.4K -> 180K -> 4.4M becomes 7.4K -> 30K -> 120K.
+- 3 Over-cap: not intended that steep. Extra over-cap factor 1.5 -> 1.2, so each over-cap level is x1.5 (was x1.875):
+  e.g. 5.49K -> 8.2K -> 12.4K (was 10.3K -> 19.3K). Unit price (x2.5 per unit after ~10) is by design: the army has no cap,
+  the curve slows it; Recruiter nodes lower it.
+- 4 Buy mode is saved in the profile (written at the next save point, e.g. floor start).
