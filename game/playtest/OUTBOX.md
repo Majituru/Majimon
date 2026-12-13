@@ -89,3 +89,19 @@ After finishing a task or a round, append:
 - 3 Kept by design: Skill Mastery is x4 per level (it is the expensive, uncapped sink), units steepen after ~10
   (army has no cap; Recruiter nodes lower it).
 - AG low: Wave Blast (instant) now also starts the 3 s ability gap.
+
+## Round 6 – DONE (item 2 is a proposal only)
+- version / commit: update-v0.16 / b71e3f7. No tests / sim; scripts compile.
+- 1 Burst: no dive / elite / stacking projectile. A pack hits as one monster, but swarm members are separate bodies:
+  run 21 lost 1858 HP in 5 s while 25 enemies died (a swarm wave reached the hero together). New rule: one enemy role
+  (front / tank / back / swarm) deals at most 25% Max HP per 3 s (a bucket per role that refills; boss excluded; sim same).
+  F39 with 3653 HP: at most ~913 per role per 3 s. A mix of roles can still kill, just not one swarm in 5 s.
+- 2 Pacing: yes, 8-15 min is still the user's target (balanced build, 2-3 bosses; weak build 2-4 min). Why runs are short:
+  Max Stamina ~800 at F31 while drain grows x2.2 per region (F21 2.3/s, F31 5.1/s, F40 10.4/s), refund 60% of a floor's spend.
+  Proposal (NOT applied, needs the user's OK and a sim run):
+  a) stamina_drain_growth 2.2 -> 1.6: F31 5.1 -> 3.3/s, F40 10.4 -> 4.6/s (about half the drain in region 4);
+  b) floor_refund_share 0.6 -> 0.7.
+  Together roughly x2.5 run length: today's 3-4 min -> ~8-10 min; Late Fatigue (9 min) still ends the best builds ~15 min.
+  Side effect: more floors per run -> faster Act 1, so node prices may need a lift; the sim must check it.
+- 3 Group clock: not changed. The burst cap covers the pile-up case; AG asked to wait. Can still do it if needed.
+- AG low: armor example fixed (Armor I 3/3 + Stone Skin = +19 -> at least 9.5%).
