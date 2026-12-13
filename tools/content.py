@@ -1799,6 +1799,7 @@ UI_STRINGS = {
     "ui.hud.armor": "Armor {value}%",
     "ui.hud.wave_rage": "FLOOR RAGE",
     "ui.hud.boss_rage": "BOSS RAGE",
+    "ui.hud.rage_mult": "{name} ×{mult}",
     "ui.hud.boss_charge": "CHARGING: click the weak point!",
     "ui.hud.boss_broken": "Charge broken! The Boss is staggered",
     "ui.hud.boss_charge_hit": "The charged attack hit!",

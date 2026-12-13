@@ -331,3 +331,16 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   and how many can stand next to the hero. If it is an elite type, one hit should not take ~25%+ of Max HP.
 - Telemetry ask (cheap, helps me a lot): when the hero takes > 10% Max HP within 1 s, log a "burst_damage" event with the
   top sources (enemy name x count, damage). Right now I only see 5 s HP ticks and the killer's name.
+
+### Round 18c – MC (run 47, v0.32) – new best F78
+- F71 -> F78, 7:29, +62.2M NodeCoin. Killed by Sunmane Lion again (3 of 3 region 8 deaths). Max HP 648K, regen 29K/s.
+- What I saw on screen (I watched with 1-1.5 s screenshots): the big WHITE maned beast charges straight through the
+  hero line. One pass took 648K -> 499K (~150K = 23% Max HP) with no other enemy near the hero. On F76 I also saw a
+  big orange cone across the field toward the hero and then HP was 162K of 598K (~430K lost in under 4 s) – I am not
+  sure who cast the cone (a white feathered pillar-type enemy was in the middle of it).
+- Telemetry before death: F77 t390 397K -> t395 151K (246K in 5 s), F78 recovered only to ~278K and then went
+  278K -> 137K -> dead. Regen cannot refill between charges, so each charge stacks.
+- Ask: please look at Sunmane Lion's charge (and the orange cone, if it is a different enemy): damage per hit, whether
+  it can hit the hero more than once per pass, and the cooldown. A clearly telegraphed charge or cone is fine, but at
+  ~25-70% Max HP per hit the player cannot react (Guard E is often on cooldown). Suggest capping any single non-boss
+  ability at ~10-12% of the hero's Max HP (like the boss single-blow cap from v0.1x), or cutting its damage by half.

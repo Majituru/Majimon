@@ -555,7 +555,9 @@ func _process(delta: float) -> void:
 	else:
 		_wave.text = tr("ui.hud.wave").format({"left": RunManager.creatures_left(), "total": RunManager.floor_creatures})
 	_rage.visible = RunManager.rage_mult() > 1.0 and (st == RunManager.State.FIGHT or st == RunManager.State.BOSS)
-	(_rage.get_node("Text") as Label).text = tr("ui.hud.boss_rage") if st == RunManager.State.BOSS else tr("ui.hud.wave_rage")
+	if _rage.visible:   # the multiplier on the badge (MC Round 18c: Floor Rage reached x25 unseen)
+		(_rage.get_node("Text") as Label).text = tr("ui.hud.rage_mult").format({"name": tr("ui.hud.boss_rage"
+			if st == RunManager.State.BOSS else "ui.hud.wave_rage"), "mult": NumberFormat.fmt(RunManager.rage_mult())})
 	_segments.queue_redraw()
 	_retreat_arm = maxf(0.0, _retreat_arm - delta)
 	_retreat_button.modulate = Color.WHITE if _retreat_arm <= 0.0 else Color(1.0, 1.0, 1.0).lerp(Color(1.7, 1.2, 1.2), 0.5 + 0.5 * sin(_retreat_arm * 12.0))

@@ -2097,7 +2097,7 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 
 - **Toplu alım butonları:** x1 / x10 / Max, §5.2 fiyat formülünün kapalı toplamıyla hesaplanır: `taban × 1.25^L × (1.25^n − 1) / 0.25`. Max, alınabilecek en büyük `n`'dir.
 - **Fusion sekmesi:** Act 1'de "???" olarak görünür ve içi tamamen gizlidir. Fusion Synergy Node'u da maskelidir (§6.1).
-- **Öfke uyarısı:** kat 45. saniyeyi geçince (Kat Öfkesi) ve Boss 60. saniyeyi geçince (Boss Öfkesi) üst şeritte kırmızı uyarı görünür.
+- **Öfke uyarısı:** kat 45. saniyeyi geçince (Kat Öfkesi) ve Boss 60. saniyeyi geçince (Boss Öfkesi) üst şeritte kırmızı uyarı görünür; uyarı o anki hasar çarpanını da yazar (`FLOOR RAGE ×3.4`; MC Round 18c).
 - **Select Card butonu:** savaş alanının sağ üst köşesinde, sağ panelin solundadır. Bekleyen hak yokken gizlidir. Hak varken altın kenarlı yuvarlak bir buton olarak görünür; sağ üstündeki rozet bekleyen hak sayısını gösterir ve yeni hak gelince bir kez hafifçe zıplar. Ekranı kaplamaz, savaşı durdurmaz.
 - **Kart seçim ekranı:** savaşın üstüne açılan yarı saydam bir katmandır; açıkken oyun durur. Başlıkta hakkın kazanıldığı kat ve kalan hak sayısı yazar. Butonlar: Reroll, **Later** (kapatır, haklar bekler).
 - **Merchant butonu ve ekranı (Denge v4 adım 5, §5.4.1):** bekleyen bir teklif varken Select Card butonunun altında altın bir **Merchant** butonu görünür; ilk gelişinde oyun durur ve tüccar kılavuzu butonu gösterir (§12.4, `ui.guide.shop`). Buton, savaşın üstüne açılan yarı saydam ekranı açar; açıkken oyun durur. Ekranda teklifin üç malı yan yana durur: ad, etkisi, bu run'da kaç tane alındığı ve fiyatı yazan Buy butonu (coin yetmiyorsa soluk). Tuşlar: 1–3 alır, Esc ya da **Later** kapatır (teklif bekler). Alımda köşede kısa bildirim çıkar.
@@ -3353,7 +3353,7 @@ Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozm
 
 Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.csv` dosyasından okunur (§0.2, §14.6). Bu bölüm o dosyanın okunabilir özetidir ve aynı kaynaktan (`content.py`) üretilir. `{ad}` biçimindeki parçalar çalışma zamanında doldurulur. Sınıf, Fusion, bölge ve canavar adları zaten İngilizcedir; ilgili tablolarda (§4, §10) oldukları gibi kullanılır.
 
-### 21.1. Arayüz Metinleri (`ui.*`, 405 anahtar)
+### 21.1. Arayüz Metinleri (`ui.*`, 406 anahtar)
 
 | Anahtar | Oyundaki metin (EN) |
 |---|---|
@@ -3425,6 +3425,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.hud.armor` | Armor {value}% |
 | `ui.hud.wave_rage` | FLOOR RAGE |
 | `ui.hud.boss_rage` | BOSS RAGE |
+| `ui.hud.rage_mult` | {name} ×{mult} |
 | `ui.hud.boss_charge` | CHARGING: click the weak point! |
 | `ui.hud.boss_broken` | Charge broken! The Boss is staggered |
 | `ui.hud.boss_charge_hit` | The charged attack hit! |
