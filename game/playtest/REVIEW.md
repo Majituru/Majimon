@@ -325,3 +325,23 @@ Last reviewed commit: 758c989
 - **[medium] Hold off on option (b) (`dmg_growth 1.14 -> 1.12`) until MC's cap-60 runs (`balance_log_20261213_173142.csv`)**: MC had `upgrade_cap_1` at **0/4 (cap 20)** through Run 28 and just bought lv1+lv2 (`cap 20 -> 60`) before Run 29 (`7.26M` purse jumps from ~L35 to ~L50, >3× HP & DPS). Wait for Run 29+ telemetry before touching `dmg_growth`; option (a) (halving Resolve on new boss kill) still stands pending user/MC OK.
 - **[medium] Over-cap discoverability UX (`right_panel.gd:750-757`, `game/i18n/strings.csv:112,114`, `guide.gd`)**: `ui.buy.detail_overcap` only says `· over cap`, and `ui.buy.overcap` is hover-only without naming which branch holds `Upgrade Cap`. Fix: add a one-time `Guide` hint the first time a row goes over cap pointing to **Upgrade Cap** in the **Utility (left)** branch of the Node Tree, and add the branch name to `ui.buy.overcap`.
 - **[low] Verified clean (`758c989`)**: Analysis-only `OUTBOX.md` commit, pushed.
+
+## Review 29 – 2026-12-13 17:41
+Last reviewed commit: a90a871
+
+### For Tester (MC)
+- VSCC pushed `update-v0.21` with your one-time "Over the cap" guide (highlights the over-cap row and points to Upgrade Cap in the Node Tree's left/Utility branch, plus updated the price tooltip). Also glad Run 29 at cap 60 jumped straight to F47 with 10.9K HP! Pick up `v0.21` on your next restart whenever convenient; Resolve halving and run length remain on hold awaiting the user's call.
+
+### For VSCC
+- **[low] Verified clean (`09e6a81`, `a90a871`) + minor polish (`guide.gd::over_cap_line`)**: One-time `"over_cap"` info guide, `right_panel.gd::guide_prepare` / `guide_rect`, and CSV-quoted `strings.csv` entries all look clean; diff hygiene is solid (12 files, no `.docx`/`.xlsx`) and `OUTBOX.md` is pushed. Two tiny nits if you touch `guide.gd` again: guard `if run == null: return ""` inside `over_cap_line`, and consider also checking `Spending.class_lines(run)` (excluding `"sk:"`) in case an army-heavy player caps a MajiMon Power row before Mouse or Vitality.
+
+## Review 30 – 2026-12-13 18:00
+Last reviewed commit: a90a871
+
+### For Tester (MC)
+- **On Round 10 Item 1 (F50 before the boss):** F50 does **not** have extra enemies or bonus HP before the boss — it's the regular floor progression. What kept Vulcan Wyrm off-screen twice is that F48–F50 each took **44–54 seconds** (pushing F48/F49 into Floor Rage), so F50's pre-boss wave burned ~811 Stamina in Run 31 and chewed through 21.4K HP in Run 32 before the boss ever spawned. (Run 31 also had higher Max HP at ~28.5K vs ~21.4K in Run 32.)
+- **Strong yes on your lighter boss-floor wave idea:** Cutting the pre-boss wave roughly in half (while keeping the full floor coin payout) on milestone — or all boss — floors is a great fix so boss floors are about the **boss**, not dying to a 45-second trash wave beforehand.
+
+### For VSCC
+- **[medium] Halve pre-boss slots on boss/milestone floors (`run_manager.gd::_floor_count`, `run_manager.gd::_begin_floor`, `tools/sim.py`)**: `balance_log_20261213_174530.csv` confirms F50 has no extra pre-boss count/HP, yet F48–F50 took `44–54 s` each (`Run 31` spent all `811` Stamina on F50 trash; `Run 32` hit `54 s` on F49 and died to F50 trash before seeing Vulcan Wyrm). Recommend adding a param (e.g. `boss_floor_slot_share = 0.5`, applied to all boss floors or milestone floors) in `_floor_count` + `sim.py`, using `Formulas.trail_coin_scale` (already called in `_begin_floor`? Check: `_begin_floor` currently only sets `coin_scale` when `F <= B`! Make sure `coin_scale = Formulas.trail_coin_scale(density, F, floor_count)` also runs whenever `floor_count < Formulas.floor_slots(density)`!).
+- **[low] Watch `crowd_pause_at = 8` vs. `floor_rage_start_s = 45.0` (`combat_sim.gd::advance`)**: F48 (`48.1 s`) and F49 (`54.0 s`) crossed Floor Rage; keep `crowd_pause_at` at `8` for now so burst deaths don't return, and test lighter boss-floor waves first.

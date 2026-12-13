@@ -805,6 +805,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `chest_bonus()` | def | Savasilan bir katin sandiktan gelen ortalama ek coin payi (sim oyuncusu sim_chest_collect kadarini toplar). |
 | `resolve_after_run(resolve, new_boss, lost)` | def | Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse 0; run yenilgiyle (olum, yorulma) |
 | `trail_count(slots, trail_thin)` | def | Trail Memory ile gecilmis bir katin canavar yuvasi: round_half_up(yuva x (1 - azaltma)), azaltma tavanli. |
+| `boss_floor_count(F, count)` | def | Boss katinda Boss'tan onceki akis (karar 13 Aralik 2026 (11)): yuvalarin boss_floor_stream'i (en az 1); diger katlar ay… |
 | `trail_coin_scale(density, F, count)` | def | Seyreltilmis katta oldurme basina coin carpani: katin toplam coin'i butun yuvalardaki ile ayni kalir. |
 | **§ 2) PROFIL ve RUN DURUMU** | bolum |  |
 | `class Profile` | class |  |
@@ -2219,6 +2220,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `resolve_after_run(resolve: int, new_boss: bool, lost: bool)` | static func | Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it |
 | `top_start_floor(record_boss: int)` | static func | Highest start floor (GDD 2.4): the first floor of the highest region whose boss fell this cycle (Record Boss F100 -> |
 | `trail_count(slots: int, trail_thin: float)` | static func | Enemy slots of a Cruise floor with Trail Memory (round half up, at least 1). |
+| `boss_floor_count(F: int, count: int)` | static func | Slots of a boss floor's stream before the boss: boss_floor_stream of them (at least 1); other floors unchanged (MC Round 10). |
 | `trail_coin_scale(density: int, F: int, count: int)` | static func | Per-kill coin multiplier that keeps a thinned floor's total coin equal to a full floor. |
 | `can_afford(balance: float, price: float)` | static func | Purchase check with a relative epsilon; never compare floats with ==. |
 | `crit_factor(chance: float, cdmg: float)` | static func | Expected crit multiplier: 1 + chance * (crit damage - 1), chance capped. |
@@ -2905,7 +2907,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 266 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 267 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

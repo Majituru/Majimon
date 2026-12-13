@@ -557,6 +557,13 @@ def trail_count(slots, trail_thin):
     return max(1, int(math.floor(slots * (1.0 - thin) + 0.5 + 1e-9)))
 
 
+def boss_floor_count(F, count):
+    """Boss katinda Boss'tan onceki akis (karar 13 Aralik 2026 (11)): yuvalarin boss_floor_stream'i (en az 1); diger katlar ayni."""
+    if not is_boss_floor(F):
+        return count
+    return max(1, int(math.floor(count * P["boss_floor_stream"] + 0.5 + 1e-9)))
+
+
 def trail_coin_scale(density, F, count):
     """Seyreltilmis katta oldurme basina coin carpani: katin toplam coin'i butun yuvalardaki ile ayni kalir."""
     if count >= floor_slots(density):
@@ -1031,6 +1038,7 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
     maj_aoe_b = [max(0.0, x) for x in maj_aoe_b]
     sk_t = {k: min(run.skill_t.get(k, 0.0) + run.skill_idle, cd) for k, cd, _, _ in skills}
     run.skill_idle = 0.0
+    paused = 0.0   # kalabalik duraklamasinin tuttugu sn (Kat Ofkesi bunu saymaz)
     hp = run.hero_hp
     mark_f = 1 + pw["mark"]
     alive = list(enemies)
@@ -1083,9 +1091,13 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
             active = active[:cap]
         if cap is not None and len(active) >= P["crowd_pause_at"]:
             # kalabalik duraklamasi (MC Round 6b): sahne doluyken bekleyen gruplarin saati durur
+            held = False
             for e in alive:
                 if e["spawn"] > t:
                     e["spawn"] += DT
+                    held = True
+            if held:
+                paused += DT   # MC Round 10: duraklama Kat Ofkesi saatine sayilmaz
         # hareket
         for e in active:
             if e["dist"] > e["stop"]:
@@ -1145,8 +1157,8 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
         # dusman saldirisi
         if is_boss and rage and t > P["boss_rage_start_s"]:
             rage_mult = P["boss_rage_mult"] ** (1 + int((t - P["boss_rage_start_s"]) // P["boss_rage_step_s"]))
-        elif not is_boss and t > P["floor_rage_start_s"]:
-            rage_mult = P["floor_rage_mult"] ** (1 + int((t - P["floor_rage_start_s"]) // P["floor_rage_step_s"]))
+        elif not is_boss and t - paused > P["floor_rage_start_s"]:
+            rage_mult = P["floor_rage_mult"] ** (1 + int((t - paused - P["floor_rage_start_s"]) // P["floor_rage_step_s"]))
         incoming = 0.0
         for e in ([] if harmless else alive):
             if e["spawn"] <= t and e["dist"] <= e["stop"] + 0.01:
@@ -1571,6 +1583,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             run.hero_hp = compute_power(profile, run, st, F)["max_hp"]
         # --- Kat akisi (karar 10 Aralik 2026 (5)): Cruise'da (gecilmis kat) Trail Memory ile daha az canavar, yeni katta hepsi
         count = trail_count(floor_slots(density), st.a("trail_thin")) if F <= B else floor_slots(density)
+        count = boss_floor_count(F, count)   # Boss katinda akis hafif (MC Round 10)
         cscale = trail_coin_scale(density, F, count)
         pw = compute_power(profile, run, st, F)
         ramp = start_ramp(F, S, P["start_ramp_cut"])   # bolge basindan baslayan run'in ilk katlari hafif (karar 13 Aralik 2026)

@@ -204,3 +204,15 @@ I saw v0.19 (one boss curve). I restart on it now. Commit Round 9 as update-v0.2
   (and/or move/flag the node so it is visible in the default view). Commit as update-v0.20, push, OUTBOX DONE.
 - (b) enemy damage growth: NO change for now. Run 29 at cap 60 went F41 -> F47 with no damage problem.
 - (a) Resolve halving instead of reset: changes a user decision. On hold; MC will ask the user. No change.
+
+## Round 10 – v0.21, Profile 3 runs 30–32 (cap 80 now), telemetry balance_log_20261213_174530.csv
+Region 5 is now playable: F41 -> F49 (3:23), F50 (4:57, stamina), F50 (5:17, death). NodeCoin 468K–640K per run.
+I have not seen the F50 milestone boss yet: both F50 runs ended before the boss spawned.
+1. Run 32 on F50 (non-boss part): hp 15.2K -> 10.9K -> 7.5K -> 0 of 21.4K between 280 s and 303 s, killed by Magma
+   Jackal with 760 stamina left. That is the F50 floor itself, before the boss. F50 is a long floor (151 enemies), and the
+   crowd pause probably keeps the field full of front-liners. If the F50 boss is also hard, a player never sees it.
+   Please check whether F50 (milestone floor) has extra enemies / HP before the boss, and consider a lighter enemy count
+   on milestone floors so the fight is about the boss.
+2. Run length now 3–5 min (still below the user's target, see the open question).
+No other bugs this round. Over-cap guide not seen yet (no row over cap at cap 80). Commit as update-v0.22 if you change
+anything, OUTBOX DONE. No tests.

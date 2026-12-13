@@ -50,6 +50,8 @@ const STATUS := {
 const WHOLE_LIMIT := 1.0e6
 
 var enemies: Array[Dictionary] = []
+## Seconds the crowd pause has held waiting groups this floor (Floor Rage does not count them, MC Round 10).
+var paused_t := 0.0
 var t := 0.0
 ## Execute threshold of the army (share of max HP); normal enemies below it die (GDD 3.8).
 var execute := 0.0
@@ -84,6 +86,7 @@ var _seq := 0
 ## Removes every enemy and resets the segment clock.
 func clear() -> void:
 	enemies.clear()
+	paused_t = 0.0
 	t = 0.0
 	boss_ai = null
 	cap = 0
@@ -315,9 +318,13 @@ func advance(dt: float) -> void:
 			e["spawn"] = t + dt
 		on = active()
 	if cap > 0 and on.size() >= int(GameData.P["crowd_pause_at"]):
+		var held := false
 		for e in enemies:   # crowd pause (MC Round 6b): the clock of waiting groups stops while the field is full
 			if float(e["spawn"]) > t:
 				e["spawn"] = float(e["spawn"]) + dt
+				held = true
+		if held:
+			paused_t += dt
 	for e in on:
 		if int(e.get("lane", 0)) < 0:
 			_place(e, on)

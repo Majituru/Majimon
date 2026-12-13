@@ -795,9 +795,10 @@ func rage_mult() -> float:
 		return 1.0
 	var pre := "boss" if state == State.BOSS else "floor"
 	var start := float(P[pre + "_rage_start_s"])
-	if state_t <= start:
+	var clock := state_t if state == State.BOSS else state_t - combat.paused_t   # crowd-pause seconds do not count (MC Round 10)
+	if clock <= start:
 		return 1.0
-	return pow(float(P[pre + "_rage_mult"]), 1 + int(floor((state_t - start) / float(P[pre + "_rage_step_s"]))))
+	return pow(float(P[pre + "_rage_mult"]), 1 + int(floor((clock - start) / float(P[pre + "_rage_step_s"]))))
 
 
 ## The floor's typical hit (GDD 3.5): a front-row monster's base damage times the Rebirth enemy multiplier; armor
@@ -1008,8 +1009,8 @@ func creatures_left() -> int:
 func _floor_count(F: int) -> int:
 	var slots := Formulas.floor_slots(int(StatSystem.add("wave_density")))
 	if F <= run.record_boss:
-		return Formulas.trail_count(slots, StatSystem.add("trail_thin"))
-	return slots
+		slots = Formulas.trail_count(slots, StatSystem.add("trail_thin"))
+	return Formulas.boss_floor_count(F, slots)   # a boss floor's stream is lighter (MC Round 10)
 
 
 ## Sets up a new floor and picks its Momentum Climb zone (GDD 2.4).
@@ -1025,13 +1026,12 @@ func _begin_floor() -> void:
 	_stats_dirty = true   # region advantage changes with the floor
 	_refresh_stats()
 	var density := int(StatSystem.add("wave_density"))
-	coin_scale = 1.0
 	overrun = false
 	floor_count = _floor_count(F)
 	floor_creatures = CombatSim.floor_members(F, density, floor_count)
+	coin_scale = Formulas.trail_coin_scale(density, F, floor_count)   # a thinned floor (Trail Memory, boss floor) pays in full
 	if F <= B:
 		zone = Zone.CRUISE
-		coin_scale = Formulas.trail_coin_scale(density, F, floor_count)
 	else:
 		zone = Zone.NEW_GROUND
 	if _try_overrun():

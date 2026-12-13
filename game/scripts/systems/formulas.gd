@@ -502,6 +502,13 @@ static func trail_count(slots: int, trail_thin: float) -> int:
 	return maxi(1, int(floor(slots * (1.0 - thin) + 0.5 + 1e-9)))
 
 
+## Slots of a boss floor's stream before the boss: boss_floor_stream of them (at least 1); other floors unchanged (MC Round 10).
+static func boss_floor_count(F: int, count: int) -> int:
+	if not is_boss_floor(F):
+		return count
+	return maxi(1, int(floor(count * float(_p()["boss_floor_stream"]) + 0.5 + 1e-9)))
+
+
 ## Per-kill coin multiplier that keeps a thinned floor's total coin equal to a full floor.
 static func trail_coin_scale(density: int, F: int, count: int) -> float:
 	if count >= floor_slots(density):

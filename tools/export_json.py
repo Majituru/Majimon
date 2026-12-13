@@ -367,6 +367,8 @@ for B in [0, 9, 10, 11, 19, 20, 30, 50, 100, 110, 200, 340, 990]:
 for slots in [20, 30, 70]:
     for thin in [0.0, 0.06, 0.12, 0.18, 0.24, 0.30, 0.36]:
         tv("trail_count", [slots, thin], S.trail_count(slots, thin))
+    for F in (9, 10, 50, 100):
+        tv("boss_floor_count", [F, slots], S.boss_floor_count(F, slots))
 for dens in range(0, 6):
     for F in [1, 4, 12, 999]:
         for cnt in [1, 5, 13, 14, 17, 20, 30]:
