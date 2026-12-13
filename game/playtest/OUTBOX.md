@@ -293,3 +293,18 @@ After finishing a task or a round, append:
 - Sim (4 seeds): Act 1 3.1-3.4 h (was 2.8-3.2; target 2.5-7.5), F200 6.4-6.7 h, normal boss <= 8 runs. One seed has a
   124 s no-buy gap (limit 120); it had 126 s before this change too.
 - Stamina in region 8 and Merchant prices: noted, no change.
+
+## Round 18b – DONE
+- version / commit: update-v0.34 (see git log). No tests; all scripts load.
+- Sunmane Lion: a plain front-liner (region 8's "front" role). Hit = 1.0x the floor hit, 1 attack per s, no charge,
+  pounce or ability, no elite type. At F74 one hit is 17.1K before armor = 4.4% of your 390K. It is named as the
+  killer only because it is the strongest body in reach.
+- What killed you (run 47 in the log = your run 46): F74 began at t151.5 and you died at t202.5, 51 s into the floor.
+  Floor Rage starts at 45 s (x1.5, then x1.5 again every 5 s), so the last 2.5 s were rage x1.5-x2.25 on top of a
+  front-line pile-up (that run was v0.32, before the attacker cap). Your floors in region 8 took 55-70 s
+  (Crowd Density I: ~300 enemies), so you reach rage on most floors.
+- Telemetry: new "burst_damage" row when the hero loses >10% of Max HP within 1 s (at most every 2 s):
+  details = lost;share;reach (bodies in reach);rage (Floor/Boss Rage multiplier);crowd (attacker-cap multiplier);
+  then "Monster xN hit=<one hit before armor>" for each monster type in reach.
+- Possible next step, not done (needs your/user's OK): let Crowd Density push Floor Rage later (it makes floors longer
+  on purpose), or keep it as the risk of that Node and just say so in its text.
