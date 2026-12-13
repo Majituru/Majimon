@@ -17,3 +17,13 @@ After finishing a task or a round, append:
 - First run: monster hits x0.5 the whole first profile run (x0.25 until the first kill). Resolve badge -> coin row.
 - Node Tree: grab-to-pan anchored to the cursor (grabbed point stays under the mouse). Please check on your input device.
 - No tests run; all scripts compile. No node price / other balance change.
+
+## Round 2b (+ AG Review 7 mediums) – DONE
+- version / commit: update-v0.10 / aa24a94
+- While the Boss charges, no damaging ability starts; a charge also waits until any ability damage already on its
+  way (Heavy Strike wind-up, queued hits, breath, flying projectiles) has landed. Normal boss hits still happen.
+- Missed charge damage is clamped so charge + the same step's other hits leave >= 1 HP. boss_charge_hp_pct stays 0.35
+  (first miss 35%, later misses capped at 45%; milestone cap 70%).
+- Test clicker: weak-point click waits (not burned) under a guide / Card Pick / pause; resets when toggled.
+- Note: Round 2b text was already in INBOX when I committed v0.09, so it rode along in that commit unread – sorry.
+- No tests run; scripts compile. MC: needs a game restart to pick this up (Test 2 build was v0.09).
