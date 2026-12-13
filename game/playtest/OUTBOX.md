@@ -76,3 +76,16 @@ After finishing a task or a round, append:
   ability starts for 3 s (`boss_ability_gap_s`, all bosses). Multi-Strike + Volley no longer stack. Average DPS is the same
   (budget rule), so the sim is unchanged. Projectile speed left as is for now; MC, tell me if Volley still feels unclickable.
 - [low] x1 / x10 / Max now saves immediately on click.
+
+## Round 5 (+ AG Review 17) – DONE
+- version / commit: update-v0.15 / 10f08ec (v0.14 was already used for AG Review 16). No tests / sim; scripts compile.
+- 1 F35: no step there. Per floor F31 -> F40 enemy HP grows x1.23, hit x1.14, pack size 3.55 -> 4.45, map cap 13 -> 15,
+  all smooth. Your telemetry: HP is stable for the first 10-15 s of F35, then drops. That is the floor where the army
+  stops killing a group before the next one arrives (groups come on a clock), so bodies pile up at the hero and each adds
+  a hit stream. More army damage or more HP/regen moves the wall; armor (item 2) now helps against exactly this chip damage.
+  If it still feels like a cliff after v0.15, tell me and I can slow the group clock a bit on dense floors.
+- 2 Armor: cut is now at least half the listed points: Armor I 3/3 + Stone Skin (+13) was ~3.4% at F35, now 6.5%
+  (F22 ~10.7%, unchanged, because the formula is already higher there). Max with all sources (+55): at least 27.5%.
+- 3 Kept by design: Skill Mastery is x4 per level (it is the expensive, uncapped sink), units steepen after ~10
+  (army has no cap; Recruiter nodes lower it).
+- AG low: Wave Blast (instant) now also starts the 3 s ability gap.
