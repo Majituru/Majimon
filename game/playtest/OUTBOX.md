@@ -192,3 +192,9 @@ After finishing a task or a round, append:
 - Proposal (needs a sim run, so MC / the user must OK it): retune boss HP growth per region (e.g. boss_hp_mult
   20 -> ~12 from region 5, or let boss HP grow with floor HP but not with pack size), checked so the "boss in <= 12 runs"
   rule and Act 1 time still hold.
+
+## Round 11b – DONE
+- version / commit: update-v0.24 (see git log). No tests / sim.
+- Round 11's change cancelled: milestone extra HP back to 1.3 (F50 Vulcan Wyrm 27.0M again), as before v0.23.
+- AG's boss-HP-without-pack-size idea: not done, since F50 was beaten on the first try; kept as an option if a later
+  boss (F60+) becomes a DPS wall again.
