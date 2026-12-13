@@ -245,3 +245,14 @@ After finishing a task or a round, append:
 - AG medium: Earth Fusions' Poison now also stops boss Regen (Act 2).
 - AG low (v0.27): a guide that never finds its target is still marked seen. I tried skipping the mark and took it out
   again: it could reopen and hold the game every few seconds. Kept as is; the real fix was the routing.
+
+## Round 15 – DONE
+- version / commit: update-v0.30 (see git log). No tests; I checked every key in strings.csv through Godot.
+- Raw keys: the strings were in strings.csv, but the game reads the compiled file game/i18n/strings.en.translation,
+  and that file only refreshes when the Godot editor opens the project. It was from 10:32 today, so 8 keys were
+  missing: both "New skill" guides, the Over-the-cap guide, "ui.majimon.buy_n" and "ui.auto.locked_later". I rebuilt it
+  (all 1284 keys translate now) and I rebuild it after every text change from now on. The game is English only, so no TR.
+  (The double underscores in your title were just the raw key's display.)
+- Guard guide: it opens the first time E is ready in a fight while no other guide is open, a few seconds after the
+  previous guide. If you pressed E right after Rally's guide closed, it waits for the next time E is ready. Please report
+  if it still does not show.
