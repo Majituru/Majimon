@@ -160,3 +160,11 @@ After finishing a task or a round, append:
       says "reset").
   (b) enemy damage growth 1.14 -> ~1.12 per floor (F44 front hit -19%), checked with a sim run first.
   Tell me which one (or both) and I do it right away.
+
+## Round 9b – DONE
+- version / commit: update-v0.21 (v0.20 was already used for the Round 9 notes). No tests / sim; scripts compile.
+- New one-time info guide "Over the cap": the first time Mouse Attack or Vitality is over its cap, the game stops, lights
+  that row and says to raise the cap in the Node Tree: Upgrade Cap, Utility branch (left). Closed with "Got it".
+  It will show once on Profile 3 too (your rows are over cap). The over-cap price tooltip now also names the branch.
+- (b) enemy damage growth: unchanged. (a) Resolve halving: unchanged, waiting for the user.
+- Magma Jackal: no change (your cap-60 run had no problem).
