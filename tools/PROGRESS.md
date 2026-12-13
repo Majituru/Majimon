@@ -20,7 +20,7 @@ Notlar:
 
 ## Belge sistemi (2026-12-07)
 - `CLAUDE.md` (kurallar, her oturumda yüklenir) · `docs/TECHNICAL.md` (tam teknik dokümantasyon, eylem dizini) ·
-  `docs/CODE_MAP.md` (OTOMATİK: dosya → sembol → satır aralığı; `tools/build_map.py`) · `docs/CHANGELOG.md`.
+  `docs/CODE_MAP.md` (OTOMATİK: dosya → sembol, satır numarasız; `tools/build_map.py`) · `docs/CHANGELOG.md`.
 - `.claude/settings.json` hook'u her Edit/Write sonrası haritayı yeniler; `crosscheck.py` haritanın güncelliğini de denetler.
 
 ## Oyun dili: YALNIZCA İNGİLİZCE (kullanıcı kararı, 2026-12-07)

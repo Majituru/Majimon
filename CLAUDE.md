@@ -9,7 +9,7 @@ Kullanıcı Türkçe konuşur; yanıtlar ve belgeler Türkçedir. **Oyunun kendi
 
 ## GDD özeti (oyun kuralları buradan izlenir)
 
-Sayı yazılmaz; değer `params.json` anahtarıyla (`P.x`) ya da veri dosyasıyla anılır. Ayrıntı için GDD §X'e bak, satır aralığı `docs/CODE_MAP.md` §5'te. Özet ile GDD çelişirse GDD geçerlidir ve özet düzeltilir.
+Sayı yazılmaz; değer `params.json` anahtarıyla (`P.x`) ya da veri dosyasıyla anılır. Ayrıntı için GDD §X'e bak (`grep -n "^## X\."` ile bul; başlık listesi `docs/CODE_MAP.md` §5'te). Özet ile GDD çelişirse GDD geçerlidir ve özet düzeltilir.
 
 **Kimlik (§1).** 2D pixel top-down elemental-fusion roguelite incremental. Steam/PC, offline kazanç yok, refleks/dodge yok (savaş DPS check), sahnede her sınıftan (ve her Fusion'dan) tek sprite (güç xN sayaç ve ★ ile gösterilir). Sütunlar: hemen her run sonunda ≥1 Node, kısa run'lar (ilk run ~20 sn), oyun başı zorlar ve build ödüllendirir, sürtünmesiz otomasyon ama oyuncu hep oynar (otomatik alım açılınca en ucuzdan, sınırsız; yetenekler, Boss'un yüklü saldırısı, sandıklar ve tüccar elle), Act 1'de Rebirth/Fusion spoiler'ı yok.
 
@@ -48,23 +48,23 @@ Sayı yazılmaz; değer `params.json` anahtarıyla (`P.x`) ya da veri dosyasıyl
 
 | Belge | Görev |
 |---|---|
-| `docs/CODE_MAP.md` | **OTOMATİK.** Dosya → sembol → satır aralığı; eylem dizini; GDD bölüm satırları. Elle düzenlenmez. |
-| `docs/TECHNICAL.md` | Tam teknik dokümantasyon: mimari, hat, sözleşmeler, kurallar, §7 eylem dizini (elle) |
-| `docs/CHANGELOG.md` | Değişiklik günlüğü, en yeni üstte (elle) |
+| `docs/CODE_MAP.md` | **OTOMATİK.** Dosya → sembol; eylem dizini; belge başlıkları. **Satır numarası yok**; yalnızca dosya / sembol eklenince, adı değişince ya da silinince değişir. Elle düzenlenmez. |
+| `docs/TECHNICAL.md` | Kısa teknik belge: mimari, hat, sözleşmeler, kurallar, §7 eylem dizini (elle). Uzun ayrıntılar `docs/archive/TECHNICAL_details.md`'de (aynı bölüm numaraları). |
+| `docs/CHANGELOG.md` | Sürüm başına bir girdi (en çok 5 satır), son 5 sürüm, en yeni üstte (elle); eskiler `docs/archive/CHANGELOG_old.md` |
 | `GDD & Balance/Majimon_GDD_v2.0.md` | Tasarım. Kaynağı `tools/gdd_src/*.md`; GDD dosyası üretilir. |
 
 ## Bir şey yapmadan ÖNCE
 
-1. `grep -n "<anahtar>" docs/CODE_MAP.md` ile sembolün dosyasını ve satır aralığını bul. Yalnızca o aralığı oku (`Read` offset/limit).
+1. `grep -n "<anahtar>" docs/CODE_MAP.md` ile sembolün dosyasını bul, sonra dosyada `grep -n` ile yerini bul ve yalnızca o bölümü oku (`Read` offset/limit).
 2. İş türüne göre `docs/TECHNICAL.md` §7'deki eylem dizinine ve ilgili bölüme bak.
-3. GDD'den yalnızca gereken bölümü oku; satır aralığı CODE_MAP §5'tedir.
+3. GDD'den yalnızca gereken bölümü oku (`grep -n "^## "` ile bul).
 4. `content.py`, `sim.py`, GDD md ve `build_excel.py` büyük dosyalardır; **baştan sona okunmaz.**
 
 ## Bir şey yaptıktan SONRA
 
 1. CODE_MAP'i hook yeniden üretir (`.claude/settings.json`). Hook hata bildirirse (kırık referans, ayrıştırma hatası) hemen düzelt. Elle üretmek için: `python3 tools/build_map.py`.
 2. Mimari, veri şekli, akış, kural ya da dosya görevi değiştiyse `docs/TECHNICAL.md` ilgili bölümünü güncelle. Yeni ya da yeniden adlandırılan sembolün §7 referansını ekle veya düzelt.
-3. `docs/CHANGELOG.md` en üstüne bir girdi ekle: tarih, ne değişti, neden, hangi dosyalar.
+3. `docs/CHANGELOG.md`'de sürümün girdisini en üste yaz (en çok 5 satır: ne, neden, doğrulama); 5 sürümü aşan en eski girdiyi `docs/archive/CHANGELOG_old.md`'ye taşı.
 4. `content.py`, `sim.py` ya da `gdd_src` değiştiyse üretim hattını çalıştır (TECHNICAL §2.2). `python tools/crosscheck.py` tüm kontrollerden geçmeli.
 5. Yeni kullanıcı kararı GDD §18'e (`tools/gdd_src/18_kararlar.md`) yazılır.
 
@@ -111,6 +111,15 @@ Godot testleri (eklentisiz; tüm formül vektörleri + NumberFormat; çıkış k
 - **Pacing kabulü (`content.TARGETS`, GDD §16.2):** ilk run ~20 sn; ilk Boss 12–35 dk; run'ların hemen hepsinde ≥ 1 Node; Rekor Boss'a yeniden tırmanış medyanı ≤ 5 dk; Act 1 2.5–7.5 sa, F200 3.5–16 sa, Endless 1.5–14 sa (sim saati; **kullanıcı kararı 10 Aralık 2026: oyun şimdilik kısa kalır**, Denge v4'ün indirilmiş alt sınırları geçerli); **run içinde alımsız süre ≤ `idle_seconds_max` (2 dk), en uzun run ≤ `run_minutes_max` (15 dk; Act 2'de `run_minutes_max_act2`, 15 dk; karar 12 Aralık 2026 (5))**. "Normal Boss ≤ 3 run" ölçütü yok (kullanıcı: run sayısı şimdilik böyle kalsın). Denge değişince `playtest.py` de çalıştırılır.
 - **Görseller:** konsept PNG'ler oyuna doğrudan girmez; `game/art/` ÜRETİLİR (`tools/art_import.py`), elle düzenlenmez. PixelLab anahtarı depoya yazılmaz. **9 Aralık 2026 (5):** dış çizgi düzeltmesi her karakter görseline uygulanır; yeni karakter referans değiştirilmeden, v3 + 8 yön + low top-down ile üretilir; PixelLab'in görsel araçları (reduce_colors, image_to_pixelart vb.) kullanılmaz, görsel işlemleri yerelde yapılır; hiçbir karakter sorulmadan silinmez. Yeni kullanıcı kararları (9 Aralık 2026): PixelLab ile üretim, üretim sırası, tek yön ve animasyonsuz, "Detaylı" sprite, üç katmanlı harita, yazısız kart, PixelLab kütüphanesi, bakış yönü; **9 Aralık 2026 (4):** Act 2'de kat sınırı yok, biriken Rebirth hakları, F999 finali kalır; **9 Aralık 2026 (3):** ana karakter animasyonları (yalnızca bakış yönü), run bitişinde kısa es + yazı + bitişe özel animasyon, Revive esi; **9 Aralık 2026 (2):** Mouse önce tek hedef sonra alan, ana karakterden kavisli büyü, geç vuruşsuz tıklama, Sürü ayrı noktalardan, uzaklaşan kamera, Node'da çift tıklama, oyuna özel imleç (GDD §18.1).
 - **Godot:** `Formulas` ve `NumberFormat` statik `class_name`'dir, autoload değildir. Dosya adları `snake_case.gd`. Her üst seviye tanımın üstünde `##` İngilizce tek satır özet bulunur (CODE_MAP bunu okur). Ayrıntılar TECHNICAL §4 ve §8'de.
+
+## Düzenleme kuralları
+
+- Hedefli değiştirme: yalnızca değişen satır(lar) düzenlenir (`Edit`); dosyanın hepsi gerçekten değişmiyorsa dosya baştan yazılmaz.
+- Önce `grep -n` ile bölümü bul, yalnızca o aralığı oku; tek satır için büyük dosya baştan okunmaz.
+- Belgelerde satır numarası yazılmaz; kod `dosya::fonksiyon` ile anılır (`build_map.py` doğrular).
+- Üretilmiş dosyalar git'e girmez (`godot_data/`, `game/tests/test_vectors.json`, `tools/sim_results.json`, `tools/gdd_blocks.json`; `.gitignore`); yalnızca gerekince yeniden üretilir.
+- Belgeler her değişiklikte yeniden üretilmez: tam hat yalnızca `content.py` / `sim.py` / `gdd_src` değişince çalışır; kod düzenlemesinde CODE_MAP yalnızca sembol değiştiyse değişir.
+- Hedef: tipik bir küçük değişiklik yalnızca ilgili 1–5 dosyaya + CHANGELOG'daki sürüm girdisine dokunur.
 
 ## Git
 

@@ -5,8 +5,10 @@ build_map.py — Proje haritasi ureticisi: docs/CODE_MAP.md (yalnizca Python sta
 
 Ne yapar
 - tools/ (Python, JS) ve game/ (Godot: .gd, .tscn) dosyalarindaki bolum, fonksiyon, sinif, sabit, sinyal...
-  icin "dosya -> sembol -> satir araligi" tablosu cikarir. Aciklama = docstring / '##' yorumunun ilk satiri.
-- Belgelerin (GDD v2 md, docs/TECHNICAL.md, CLAUDE.md) baslik -> satir araligi haritasini cikarir.
+  icin "dosya -> sembol" tablosu cikarir. Aciklama = docstring / '##' yorumunun ilk satiri.
+- Belgelerin (GDD v2 md, docs/TECHNICAL.md, CLAUDE.md) baslik listesini cikarir.
+- SATIR NUMARASI YAZMAZ (karar 13 Aralik 2026, update-v0.06.1): harita yalnizca dosya / sembol / baslik
+  eklenince, adi degisince ya da silinince degisir; tek satirlik duzenleme haritayi degistirmez.
 - docs/TECHNICAL.md icindeki `dosya::sembol` referanslarini cozer ve "Eylem dizini"ni uretir.
   Cozulemeyen referans = belge eskimis demektir -> hata.
 
@@ -356,8 +358,10 @@ def render():
     w("# Majimon — Kod ve Belge Haritası")
     w("")
     w("> **OTOMATİK ÜRETİLİR — elle düzenleme.** Üretici: `python3 tools/build_map.py` (Claude Code hook'u her "
-      "Edit/Write sonrası otomatik çalıştırır). Satır aralıkları dosyaların şu anki hâlidir.")
-    w("> Bir sembolü okumak için yalnızca o aralığı oku: `Read(dosya, offset=başlangıç, limit=son-başlangıç+1)`.")
+      "Edit/Write sonrası otomatik çalıştırır). **Satır numarası yazılmaz**: harita yalnızca dosya / sembol eklenince, "
+      "adı değişince ya da silinince değişir.")
+    w("> Bir sembolü okumak için önce yerini bul: `grep -n \"func ad\\|def ad\" dosya`, sonra yalnızca o bölümü oku "
+      "(`Read(dosya, offset, limit)`).")
     w("> Arama: bu dosyada `grep` ile ad/açıklama ara (ör. `grep -n \"Node fiyat\" docs/CODE_MAP.md`).")
     w("")
     w("İçindekiler: 1. Eylem dizini · 2. Dosyalar · 3. tools/ sembolleri · 4. game/ (Godot) · 5. Belge bölümleri · 6. godot_data")
@@ -366,12 +370,11 @@ def render():
     w("## 1. Eylem dizini (docs/TECHNICAL.md §7'den çözülür)")
     w("")
     if refs:
-        w("| Eylem | Kod → satır aralığı |")
+        w("| Eylem | Kod |")
         w("|---|---|")
         groups = []
         for label, path, sym, rng in refs:
-            where = "%d–%d" % rng if rng else "✘ KIRIK"
-            item = "`%s::%s` %s" % (path, sym, where)
+            item = "`%s::%s`%s" % (path, sym, "" if rng else " ✘ KIRIK")
             if groups and groups[-1][0] == label:
                 groups[-1][1].append(item)
             else:
@@ -384,16 +387,16 @@ def render():
     # 2) Dosyalar
     w("## 2. Dosyalar")
     w("")
-    w("| Dosya | Satır | Görev |")
-    w("|---|---|---|")
+    w("| Dosya | Görev |")
+    w("|---|---|")
     for f in files + game:
-        w("| `%s` | %d | %s |" % (f["path"], f["lines"], cell(f["role"])))
+        w("| `%s` | %s |" % (f["path"], cell(f["role"])))
     w("")
     # 3) tools sembolleri
     w("## 3. tools/ sembolleri")
     w("")
     for f in files:
-        w("### %s (%d satır)" % (f["path"], f["lines"]))
+        w("### %s" % f["path"])
         w("")
         if f["role"]:
             w("_%s_" % cell(f["role"]))
@@ -402,11 +405,11 @@ def render():
             w("_sembol yok_")
             w("")
             continue
-        w("| Satır | Sembol | Tür | Açıklama |")
-        w("|---|---|---|---|")
+        w("| Sembol | Tür | Açıklama |")
+        w("|---|---|---|")
         for s, e, name, kind, doc in f["rows"]:
             nm = "**%s**" % cell(name) if kind == "bolum" else "`%s`" % cell(name)
-            w("| %d–%d | %s | %s | %s |" % (s, e, nm, kind, cell(doc)))
+            w("| %s | %s | %s |" % (nm, kind, cell(doc)))
         w("")
     # 4) game
     w("## 4. game/ (Godot projesi)")
@@ -416,16 +419,16 @@ def render():
           "sabitleri ve `.tscn` sahneleri burada otomatik listelenir. Açıklama = fonksiyonun üstündeki `##` yorumu._")
         w("")
     for f in game:
-        w("### %s (%d satır)" % (f["path"], f["lines"]))
+        w("### %s" % f["path"])
         w("")
         if f["role"]:
             w("_%s_" % cell(f["role"]))
             w("")
         if f["rows"]:
-            w("| Satır | Sembol | Tür | Açıklama |")
-            w("|---|---|---|---|")
+            w("| Sembol | Tür | Açıklama |")
+            w("|---|---|---|")
             for s, e, name, kind, doc in f["rows"]:
-                w("| %d–%d | `%s` | %s | %s |" % (s, e, cell(name), kind, cell(doc)))
+                w("| `%s` | %s | %s |" % (cell(name), kind, cell(doc)))
             w("")
     # 5) belgeler
     w("## 5. Belge bölümleri")
@@ -437,31 +440,29 @@ def render():
             w("")
             continue
         n, heads = md_headings(p, levels)
-        w("### %s (%d satır)" % (path, n))
+        w("### %s" % path)
         w("")
-        w("| Satır | Başlık |")
-        w("|---|---|")
         top = min(levels)
         for s, lv, title, e in heads:
-            w("| %d–%d | %s%s |" % (s, e, "↳ " if lv > top else "", cell(title)))
+            w("%s- %s" % ("  " if lv > top else "", cell(title)))
         w("")
     src_dir = os.path.join(HERE, "gdd_src")
     if os.path.isdir(src_dir):
         w("### tools/gdd_src (GDD v2 kaynakları → bölüm)")
         w("")
-        w("| Kaynak | Satır | İlk başlık |")
-        w("|---|---|---|")
+        w("| Kaynak | İlk başlık |")
+        w("|---|---|")
         for nm in sorted(os.listdir(src_dir)):
             if nm.endswith(".md"):
                 txt = read(os.path.join(src_dir, nm)).splitlines()
                 h = next((ln.lstrip("#").strip() for ln in txt if ln.startswith("#")), "")
-                w("| `tools/gdd_src/%s` | %d | %s |" % (nm, len(txt), cell(h)))
+                w("| `tools/gdd_src/%s` | %s |" % (nm, cell(h)))
         w("")
     # 6) data
     w("## 6. godot_data (üretilir: `tools/export_json.py`)")
     w("")
-    w("| Dosya | Bayt | Yapı |")
-    w("|---|---|---|")
+    w("| Dosya | Yapı |")
+    w("|---|---|")
     if os.path.isdir(DATA):
         for dp, dn, fn in os.walk(DATA):
             dn.sort()
@@ -480,12 +481,12 @@ def render():
                         shape = "GEÇERSİZ JSON"
                         ERRORS.append("%s: gecersiz JSON" % rel(p))
                 elif nm.endswith(".csv"):
-                    shape = "CSV, %d satır (başlık dahil)" % len(read(p).splitlines())
+                    shape = "CSV (`keys,en`)"
                 elif nm.endswith(".md"):
                     shape = "açıklama"
                 else:
                     continue
-                w("| `%s` | %d | %s |" % (rel(p), os.path.getsize(p), cell(shape)))
+                w("| `%s` | %s |" % (rel(p), cell(shape)))
     w("")
     return "\n".join(L) + "\n"
 
