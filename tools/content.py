@@ -320,6 +320,8 @@ PARAMS = {
     "boss_hit_cap_pct": 0.45,           # karar 13 Aralik 2026 (5): Boss'un tek darbesi (kesilmeyen yuklu saldiri ya da tek yetenek
                                         #   vurusu, ornegin Heavy Strike) en cok Max HP'nin bu payi; kesilmeyen yuklu saldiri tek
                                         #   basina oldurmez (en az 1 can birakir). Yalnizca Godot (sim'in beklenen hasari bunun altinda)
+    "boss_ability_gap_s": 3.0,         # AG Review 15/16 (13 Aralik 2026 (7)): bir hasar yetenegi bitip hasari indikten sonra bu kadar
+                                       #   sn baska hasar yetenegi baslamaz (Multi-Strike + Volley ust uste binmez; ortalama DPS ayni)
     "boss_hit_cap_milestone_pct": 0.7,  # ayni tavan Milestone Boss'larinda (F50 / F100 / F150 / F200 ...)
     "boss_stagger_s": 4.0,
     "boss_stagger_bonus": 0.5,

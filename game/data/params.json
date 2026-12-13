@@ -204,6 +204,7 @@
  "boss_charge_hp_pct": 0.35,
  "boss_charge_growth": 1.5,
  "boss_hit_cap_pct": 0.45,
+ "boss_ability_gap_s": 3.0,
  "boss_hit_cap_milestone_pct": 0.7,
  "boss_stagger_s": 4.0,
  "boss_stagger_bonus": 0.5,

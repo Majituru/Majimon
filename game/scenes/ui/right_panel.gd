@@ -346,7 +346,9 @@ func _build_modes() -> Control:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 16)
-		b.pressed.connect(func() -> void: Profile.buy_mode = MODES[i])
+		b.pressed.connect(func() -> void:
+			Profile.buy_mode = MODES[i]
+			SaveManager.request_save())
 		h.add_child(b)
 		_mode_buttons.append(b)
 	return pc

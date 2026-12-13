@@ -19,6 +19,8 @@ var phase2 := false
 var stance_left := 0.0
 ## True while the Boss charges its attack (RunManager sets it): no damaging ability starts then (MC Round 2b, 13 Dec 2026).
 var hold := false
+## Seconds before another damaging ability may start once the last one has fully landed (AG Review 16, 13 Dec 2026).
+var gap_left := 0.0
 ## Pending hits in normal-damage multiples: {"t": delay, "mult": m, "id": ability}.
 var queue: Array[Dictionary] = []
 ## Heavy Strike wind-up: seconds left (<= 0: none) and its length (for the warning ring).
@@ -73,6 +75,7 @@ func tick(dt: float, cs: CombatSim) -> Dictionary:
 	stance_left = maxf(0.0, stance_left - dt)
 	_play(dt, out)
 	_move_projectiles(dt, out)
+	gap_left = float(GameData.P["boss_ability_gap_s"]) if pending() else maxf(0.0, gap_left - dt)
 	var stunned := float(boss["stun_t"]) > 0.0
 	for id: String in kit:
 		var cd := float(ab(id)["cd"])
@@ -81,7 +84,7 @@ func tick(dt: float, cs: CombatSim) -> Dictionary:
 		timers[id] = float(timers[id]) + (0.0 if stunned else dt)
 		if float(timers[id]) < cd * cd_mult:
 			continue
-		if _damaging(id) and (busy() or hold or not bool(boss["engaged"]) or stunned):
+		if _damaging(id) and (busy() or hold or gap_left > 0.0 or not bool(boss["engaged"]) or stunned):
 			timers[id] = cd * cd_mult   # ready, waits for its moment
 			continue
 		timers[id] = 0.0
