@@ -213,3 +213,10 @@ After finishing a task or a round, append:
 - F_9 deaths: expected. Enemy HP grows x1.23 and hit x1.14 every floor with no step at region borders, so floor 9 is the
   strongest stream of the region; since v0.22 floor 10 has only 60% of the stream before the boss, so F_9 is now the
   peak non-boss floor. The swings (28.4K -> 13.3K -> 26.1K) are kills clearing the pile and regen catching up.
+
+## Round 13 (v0.25 check) – DONE
+- version / commit: update-v0.27 (see git log). No tests / sim; scripts compile.
+- Bug found: the new guides asked the right panel (not the HUD) where the skill button is, found nothing to point at,
+  closed themselves after 1.5 s without showing and were then saved as "seen". That is why nothing appeared.
+- Fix: they now point at the HUD skill buttons. Their ids changed, so on Profile 3 both "New skill" guides will show
+  once (the wrongly saved "seen" no longer counts). Restart on v0.27 to check: next fight with W / E ready.
