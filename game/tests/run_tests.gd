@@ -352,6 +352,8 @@ func _run_playtest_ui() -> void:
 	add_child(sm)
 	_check(_label_with(sm, "You can afford 1 new Node.") != null and _label_with(sm, "You can afford 1 new Nodes.") == null,
 		"ui: the Summary says \"1 new Node\" in the singular")
+	_check(sm.find_children("*", "Button", true, false).size() >= 2,
+		"ui: the Summary is built to the end (Upgrade and Revive buttons; MC Round 30 soft-lock)")
 	sm.queue_free()
 	Profile.nodecoin = 1.0e9
 	Profile.nodes = {"awakening": 1}   # Root's children open: several Nodes can be bought

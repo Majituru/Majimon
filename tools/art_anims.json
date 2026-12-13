@@ -55,6 +55,7 @@
    "Skill": "special attack: it spins around quickly with its wings spread while a whirlwind of white air swirls around its body, then it returns to hovering"
   },
   "light": {
+    "scrub_evo_attack": [2, 6],
    "body": "biped",
    "base": "a cream and gold fawn creature with golden antlers and a small sun star above its head, standing upright",
    "evo": "a radiant white and gold stag spirit with tall golden antlers and a sun crown, standing upright",
@@ -62,6 +63,7 @@
    "Skill": "special attack: it raises both arms and its head to the sky, its antlers blaze and a pillar of golden light shines down over it, then it returns to its ready stance"
   },
   "void": {
+    "scrub_evo_skill": [2, 5],
    "body": "float",
    "base": "a dark purple floating void creature with one big eye, a starry cloak body and trailing tentacles",
    "evo": "a large dark purple floating void creature with one big eye, crystal horns and long tentacles",

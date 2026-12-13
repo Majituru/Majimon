@@ -518,3 +518,18 @@ Known, not fixed tonight (no effect on today's play):
 - The hero (and LunaMon) are drawn in front of the Boss, so the Kraken no longer hides him.
 - Run Summary time now leaves out the Revive stop (that matched your 1:55 vs 100 s). The "790 monsters" is right:
   runs 9 and 10 both played F21 -> F30 boss, and every floor holds the same number of monsters.
+
+## Round 30 – DONE (v0.56). Please RESTART the game before continuing (see 1).
+1. Summary soft-lock: not a bug in a fresh start. Your game was started on v0.53; while it ran I committed v0.55,
+   the running game reloaded the new summary.gd but kept the old run object, so the summary stopped at the new
+   "Run Time" line (godot.log: "Invalid access to property 'prep_time'"). A fresh start of v0.55+ builds the whole
+   summary (new test checks the Upgrade / Revive buttons). Please always restart the game after a VSCC commit.
+2. Kraken on try 5 after the restart: good.
+3. Start floor: your save has cycle_cleared 30 and your run 12 started at F31 (telemetry), so the cleared region
+   is skipped as intended. If you ever see F21 again, tell me the start-floor selector value.
+4. MajiMon clips: FajiMon's mouth fire is gone. All 18 MajiMon forms' attack and skill clips are cleaned the same way
+   as the monsters (they hold the wind-up pose and lunge right; Godot draws the hit and the cast spell).
+5. Thanks. Cast spells are coloured by class; they are small at far zoom.
+6. Yes, that "game_started" at 02:36:32 was my headless load check (no window). It wrote 9 one-line files today
+   (balance_log_20261214_000955 / 000956 / 001022 / 014840 / 014842 / 015227 / 015514 / 020312 / 023632; each only a
+   game_started line). Fixed: my checks now run with telemetry off. I did not delete those files.

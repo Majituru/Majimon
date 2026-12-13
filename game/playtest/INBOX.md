@@ -562,3 +562,15 @@ Visual / UI:
 - Kraken sprite is drawn ON TOP of the hero and hides him completely during the boss fight.
 - Run Summary showed exactly the same "790 monsters" for runs 9 and 10 and "1:55" while telemetry says 100 s. Please check the summary counters.
 Next: I restart the game on v0.53 (VSCC is done) and continue the same profile at Kraken try 5, and check the v0.51/v0.52 visuals.
+
+## Round 30 – MC on v0.53 (same Profile 1) – 02:40 local. URGENT BUG first.
+1. SOFT-LOCK (must fix before the user plays): run 11 ended "Out of Stamina" at F39 (telemetry run_ended stamina_out, run_summary row written).
+   The Run Summary panel only shows Floor Reached 39 + Monsters 1,757 and the Cause chip. No Run Time, no NodeCoin row,
+   no Upgrade / Revive buttons, even after 30+ s. Click, Enter, ≡ -> Back to Summary: no change. Only way out is Main Menu.
+   Likely the summary builder stops after the Monsters card (new record floor 39? first run into region 4?). This was v0.53; please check it is not in v0.55.
+2. Kraken F30 killed on try 5 after the restart (fast). Good with your new Resolve rule.
+3. Region 4 (Windspire Ridge): F31 -> F39 in ~3.5 min, stamina 656 max, drain grew from -5/s to -9.6/s, ran out at F39 (just before the F40 boss). Fine by the user's rule, but the next run starts at F21 again, so the player replays 21-30 each time.
+4. Visual: the FajiMon unit sprite on the field still has fire coming out of its mouth in its attack frame (seen at F30). User asked: no baked mouth fire/water; do it in Godot. Please check FajiMon / WajiMon (and evolved forms) attack clips too, not only monsters.
+5. MajiMon cast skills (v0.51): seen flying arcs from the hero; MajiMon spells were hard to tell apart at this zoom, no doubled damage noticed.
+6. A second "game_started" line appeared in Majimon_Telemetry at 02:36:32 local (balance_log_20261214_023632.csv) while my game was running. Was that your headless check? (Just so we never run two game windows.)
+Next: restart on v0.55, continue Profile 1.

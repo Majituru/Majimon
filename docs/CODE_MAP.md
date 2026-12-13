@@ -324,8 +324,8 @@ _Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> gam
 | `unit_anims(keys)` | def | Majimon, LunaMon ve canavar Character karelerini oyun sayfalarina cevirir (hak harcamaz): |
 | `needs_scrub(key, clip)` | def | art_anims.json'da "Attack Clean" / "Skill Clean" tarifi olan canavarin saldiri / yetenek klibinde gomulu efekt |
 | `_q(c)` | def | Renk kovasi (kanal basina 32'lik adim): scrub_effects'in "duran pozda bu renk var mi" sorusu icin. |
-| `scrub_span(key, clip)` | def | art_anims.json "scrub_<klip>": [ilk, son] ham kare: efekti govdenin kendi renginde olan (scrub_effects'in |
-| `scrub_effects(frames, span)` | def | Saldiri / yetenek klibindeki gomulu efekti yerelde temizler (MC Round 27; PixelLab'in yeniden urettigi klipler de |
+| `scrub_span(key, clip)` | def | art_anims.json "scrub_<klip>" (canavar) / classes.<sinif> "scrub_<base\|evo>_<klip>" (Majimon): [ilk, son] ham |
+| `scrub_effects(frames, span, facing)` | def | Saldiri / yetenek klibindeki gomulu efekti yerelde temizler (MC Round 27; PixelLab'in yeniden urettigi klipler de |
 | `walk_reverse(key)` | def | art_anims.json "walk_reverse": PixelLab'in geri geri yurur cizdigi canavar; yurume kareleri ters sirayla girer. |
 | `death_start(key, count)` | def | Olum klibinin oyuna giren ilk karesi. Uretilmis klipte (DEATH_FULL kare) ilk kareler duran poz ve vurus izidir: |
 | `death_trim(keys)` | def | PixelLab'teki olum animasyonlarindan vurus izi tasiyan kareleri atar (karar 9 Aralik 2026: duz olum; uretim hakki |

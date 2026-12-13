@@ -1003,7 +1003,7 @@ def unit_anims(keys=None):
             if len(frames) < 4:
                 continue
             if needs_scrub(k, clip):
-                frames = scrub_effects(frames, scrub_span(k, clip))
+                frames = scrub_effects(frames, scrub_span(k, clip), -1 if k.startswith("enemy_") else 1)
             if any(im.size != (CHAR_CANVAS, CHAR_CANVAS) for im in frames):
                 print("UYARI: beklenmeyen kare boyu", k, clip)
             step = sum(_frame_diff(frames[i], frames[i + 1]) for i in range(len(frames) - 1)) / (len(frames) - 1)
@@ -1029,8 +1029,11 @@ def unit_anims(keys=None):
 
 def needs_scrub(key, clip):
     """art_anims.json'da "Attack Clean" / "Skill Clean" tarifi olan canavarin saldiri / yetenek klibinde gomulu efekt
-    (ates, su, isin, kesik izi) vardir: scrub_effects temizler (MC Round 27)."""
-    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    (ates, su, isin, kesik izi) vardir: scrub_effects temizler (MC Round 27). Majimon formlarinin ve LunaMon'un saldiri /
+    yetenek klipleri hep temizlenir (MC Round 30: FajiMon'un agzindan ates; vurusu ve yetenegi Godot cizer)."""
+    if not key.startswith("enemy_"):
+        return clip in CLEAN_CLIPS
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {})
     return clip in CLEAN_CLIPS and CLEAN_CLIPS[clip] in spec
 
 
@@ -1046,16 +1049,19 @@ def _q(c):
 
 
 def scrub_span(key, clip):
-    """art_anims.json "scrub_<klip>": [ilk, son] ham kare: efekti govdenin kendi renginde olan (scrub_effects'in
-    goremedigi) karelerin elle verilen araligi; yoksa None."""
-    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
-    return spec.get("scrub_" + clip)
+    """art_anims.json "scrub_<klip>" (canavar) / classes.<sinif> "scrub_<base|evo>_<klip>" (Majimon): [ilk, son] ham
+    kare: efekti govdenin kendi renginde olan (scrub_effects'in goremedigi) karelerin elle verilen araligi; yoksa None."""
+    data = json.load(open(ANIM_FILE))
+    if key.startswith("enemy_"):
+        return data["enemies"].get(key[6:], {}).get("scrub_" + clip)
+    form, _, cls = key.partition("_")   # base_void -> classes.void "scrub_base_skill"
+    return data["classes"].get(cls, {}).get("scrub_%s_%s" % (form, clip))
 
 
-def scrub_effects(frames, span=None):
+def scrub_effects(frames, span=None, facing=-1):
     """Saldiri / yetenek klibindeki gomulu efekti yerelde temizler (MC Round 27; PixelLab'in yeniden urettigi klipler de
     efekt cizdi): govdenin ilk ve son karedeki siluetinin disina SCRUB_SHARE'den cok tasan kare efektli sayilir ve
-    yerine ondan onceki son temiz kare gecer, kahramana dogru SCRUB_LUNGE px'e kadar atilarak (yumusak bir hamle;
+    yerine ondan onceki son temiz kare gecer, baktigi yone (facing: canavar -1 sola, ordu +1 saga) SCRUB_LUNGE px'e kadar atilarak (yumusak bir hamle;
     vurusun efektini Godot cizer). Ilk ve son kare (duran poz) degismez."""
     from PIL import ImageChops, ImageFilter
     def mask(im):
@@ -1093,7 +1099,7 @@ def scrub_effects(frames, span=None):
         for t in range(m):
             dx = int(round(SCRUB_LUNGE * math.sin(math.pi * (t + 1) / (m + 1))))
             im = Image.new("RGBA", pose.size, (0, 0, 0, 0))
-            im.paste(pose, (-dx, 0))
+            im.paste(pose, (facing * dx, 0))
             out[i + t] = im
         i = j
     return out
