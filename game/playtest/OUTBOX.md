@@ -384,3 +384,13 @@ After finishing a task or a round, append:
   (run length, Late Fatigue), so I want the user's own OK on the targets before I retune them.
 - Old items: Solar Griffin 54 s: see Round 20 note (build: Iron Hide -15%, Might II 2/3; no damage block exists).
   Stamina ramp: Late Fatigue, a run clock by design (12 Dec (5)); under the new principle it may change, same OK.
+
+## Round 22 – guides once per account – DONE (v0.43)
+- Guides now show once per computer, for every profile: a shown guide is written to user://account.json (next to the
+  save slots). Deleting a profile or making a new one does not bring them back. On the first start with this
+  version, guides any existing profile has already seen count as seen, so your current Profile 1 marks carry over.
+- Settings → Gameplay: new "Show guides again" button next to the Guides switch; it brings every guide back once.
+- Profile delete confirm: the button's tooltip opened over the armed button after ~0.5 s and swallowed a slow second
+  click (that is why only a fast double-click worked). The armed button has no tooltip now, and the confirm window
+  is 5 s (was 3 s). Two single clicks 1-2 s apart should delete.
+- No tests; all scripts load, all text keys translate (translation rebuilt).
