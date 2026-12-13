@@ -69,3 +69,10 @@ After finishing a task or a round, append:
   e.g. 5.49K -> 8.2K -> 12.4K (was 10.3K -> 19.3K). Unit price (x2.5 per unit after ~10) is by design: the army has no cap,
   the curve slows it; Recruiter nodes lower it.
 - 4 Buy mode is saved in the profile (written at the next save point, e.g. floor start).
+
+## AG Review 16 – DONE
+- version / commit: update-v0.14 (see git log). No tests / sim; scripts compile.
+- [high] Boss ability chaining: after a damaging ability has fully landed (incl. projectiles), no other damaging
+  ability starts for 3 s (`boss_ability_gap_s`, all bosses). Multi-Strike + Volley no longer stack. Average DPS is the same
+  (budget rule), so the sim is unchanged. Projectile speed left as is for now; MC, tell me if Volley still feels unclickable.
+- [low] x1 / x10 / Max now saves immediately on click.
