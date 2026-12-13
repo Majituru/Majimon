@@ -31,7 +31,8 @@
   "boss_kit": [
    "heavy_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 2,
@@ -65,7 +66,8 @@
   "boss_kit": [
    "heavy_strike",
    "armor_stance"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 3,
@@ -99,7 +101,8 @@
   "boss_kit": [
    "multi_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 0.7
  },
  {
   "idx": 4,
@@ -133,7 +136,8 @@
   "boss_kit": [
    "heavy_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 5,
@@ -168,7 +172,8 @@
    "breath_cone",
    "projectile_volley",
    "milestone_phase"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 6,
@@ -202,7 +207,8 @@
   "boss_kit": [
    "heavy_strike",
    "regen"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 7,
@@ -236,7 +242,8 @@
   "boss_kit": [
    "heavy_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 8,
@@ -270,7 +277,8 @@
   "boss_kit": [
    "armor_stance",
    "wave_blast"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 9,
@@ -304,7 +312,8 @@
   "boss_kit": [
    "heavy_strike",
    "laser_rain"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 10,
@@ -339,7 +348,8 @@
    "heavy_strike",
    "projectile_volley",
    "milestone_phase"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 11,
@@ -373,7 +383,8 @@
   "boss_kit": [
    "multi_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 12,
@@ -407,7 +418,8 @@
   "boss_kit": [
    "heavy_strike",
    "armor_stance"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 13,
@@ -441,7 +453,8 @@
   "boss_kit": [
    "heavy_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 14,
@@ -475,7 +488,8 @@
   "boss_kit": [
    "multi_strike",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 15,
@@ -510,7 +524,8 @@
    "heavy_strike",
    "laser_rain",
    "milestone_phase"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 16,
@@ -544,7 +559,8 @@
   "boss_kit": [
    "heavy_strike",
    "regen"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 17,
@@ -578,7 +594,8 @@
   "boss_kit": [
    "wave_blast",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 18,
@@ -612,7 +629,8 @@
   "boss_kit": [
    "armor_stance",
    "projectile_volley"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 19,
@@ -646,7 +664,8 @@
   "boss_kit": [
    "heavy_strike",
    "laser_rain"
-  ]
+  ],
+  "boss_dmg": 1.0
  },
  {
   "idx": 20,
@@ -681,6 +700,7 @@
    "summon_adds",
    "projectile_volley",
    "milestone_phase"
-  ]
+  ],
+  "boss_dmg": 1.0
  }
 ]

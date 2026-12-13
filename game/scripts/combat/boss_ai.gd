@@ -117,8 +117,13 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 			warn_left = warn_total
 			warn_mult = float(a["dmg_mult"])
 		"multi_strike", "laser_rain":
+			var lead := float(a.get("warn_s", 0.0))   # Multi-Strike shows the warning ring first (MC Round 4)
+			if lead > 0.0:
+				warn_total = lead
+				warn_left = lead
+				warn_mult = 0.0
 			for i in int(a["hits"]):
-				queue.append({"t": i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
+				queue.append({"t": lead + i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
 		"projectile_volley":
 			volley_mult = float(a["dmg_mult"])
 			for i in int(a["hits"]):
@@ -142,7 +147,7 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 func _play(dt: float, out: Dictionary) -> void:
 	if warn_left > 0.0:
 		warn_left -= dt
-		if warn_left <= 0.0:
+		if warn_left <= 0.0 and warn_mult > 0.0:
 			out["hits"].append(warn_mult)
 	for q in queue:
 		q["t"] = float(q["t"]) - dt

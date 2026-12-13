@@ -196,7 +196,7 @@ dump("enemy_roles.json", {
 
 dump("regions.json", [dict(idx=g["idx"], act=g["act"], name=g["name"], theme=g["theme_en"], element=g["element"],
                            advantage=g["advantage"], monsters=[dict(role=r, name=m) for r, m in g["monsters"]],
-                           boss_kit=g["boss_kit"]) for g in C.REGIONS])
+                           boss_kit=g["boss_kit"], boss_dmg=g.get("boss_dmg", 1.0)) for g in C.REGIONS])
 
 # Oyuncuya gorunen ad/aciklama strings.csv'dedir (boss_ability.<id>.name/.desc); JSON yalnizca sayilari tasir.
 dump("boss_abilities.json", {k: {f: v for f, v in a.items() if f not in ("desc_tr", "name_en", "desc_en")}

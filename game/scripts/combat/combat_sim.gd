@@ -154,7 +154,8 @@ func add_boss(F: int, speed_mult: float, asc: int = 0) -> void:
 	var r: Dictionary = GameData.roles["boss"]
 	var hp := Formulas.boss_hp(F, asc)
 	var e := {
-		"role": "boss", "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(P["boss_dmg_mult"]) * dmg_mult,
+		"role": "boss", "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(P["boss_dmg_mult"]) * dmg_mult
+			* float(GameData.region_for_floor(F).get("boss_dmg", 1.0)),   # region boss damage factor (MC Round 4)
 		"interval": float(r["interval"]), "speed": float(r["speed"]) * speed_mult, "stop": float(r["stop"]),
 		"resist": float(r["resist"]), "coin": 0.0, "ranged": false, "dist": Formulas.map_spawn_distance(F),
 		"y": HERO_POS.y, "lane": 0, "seq": _seq, "spawn": t, "atk": RNG.combat_rng.randf() * float(r["interval"]),

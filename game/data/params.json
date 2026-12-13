@@ -105,7 +105,7 @@
  "mouse_crit_base": 0.05,
  "upgrade_cap_base": 20,
  "upgrade_cap_per_rebirth": 0,
- "upgrade_overcap_growth": 1.5,
+ "upgrade_overcap_growth": 1.2,
  "buy_max_share": 0.5,
  "upgrade_cost_growth": 1.25,
  "upg_dmg_linear": 0.1,

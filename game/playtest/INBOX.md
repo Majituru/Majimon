@@ -102,3 +102,18 @@ push to main, write OUTBOX DONE with old -> new numbers. No tests. MC will retes
   show the splash, and update the text (mouse + which MajiMon). A small base splash before the node is still welcome.
 - Item 7: Upgrade-tab Max is fine as designed (half-purse rule). Only add x1/x10/Max to the MajiMon tab.
 - Item 1: Auto Majimon is a later unlock, so Auto Floor Start must run Auto-distribute first and wait for pending cards.
+
+## Round 4 – v0.12 check (Profile 3 continued, runs 9–11, telemetry balance_log_20261213_160557.csv)
+Verified working: prep + Auto-distribute, MajiMon tab x1/x10/Max, half stamina drain in boss fights (2.35/s vs 4.7/s),
+mouse area circle visible, Auto-Strike aims on its own, Merchant now affordable (F26 wares 3.8K–7K with a 5–15K purse),
+Blast Radius text clear ("Mouse Attack strikes an area instead of one target").
+1. Tidebreaker Kraken (F30) is a big spike. Run 11: entered at 1399/1574 HP and died in 16.7 s
+   (1425 -> 772 -> 529 -> 0, about 650 HP lost in one 5 s window). Run 10 died in 7 s from 234 HP. Profile 2 had the same
+   (1119 HP in 16 s, beaten only on the 3rd try). The F20 boss died in under 20 s with no danger. Please find which Kraken
+   ability makes the 650 HP chunk and soften it (or telegraph it more clearly), so the F30 jump is ~1.5x F20, not ~4x.
+2. Head Start I is still a spike in v0.12: lv3 7.4K -> lv4 180K (x24) -> lv5 4.4M. The x4 rule did not catch it.
+3. Over-cap upgrades double every level (MajiMon Power 5.49K -> 10.3K -> 19.3K), and the 11th/12th MajiMon cost
+   6.25K / 17.1K after 2.47K. By F30 I had 15K MonCoin with nothing worth buying. Is that intended at cap 20? If yes,
+   fine; if not, soften the over-cap curve to about x1.5 per level.
+4. The buy mode (Max) resets to x1 after restarting the game. Keep it in the save.
+Commit as update-v0.13, push, OUTBOX DONE with old -> new numbers. No tests. I keep playing Profile 3 meanwhile.

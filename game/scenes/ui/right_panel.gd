@@ -31,7 +31,6 @@ const EVOLVE_BLUE := Color("#4A6FD8")
 
 var _tab := 0
 var _shown_tab := -1
-static var _mode := 1   # x1 / x10 / Max (-1); static, so the choice stays between runs (MC request 13 Dec 2026)
 var _shown_mode := 0
 var _mode_buttons: Array[Button] = []
 var _tab_nodes: Array[Dictionary] = []   # per tab: {button, icon, label, pip}
@@ -347,7 +346,7 @@ func _build_modes() -> Control:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 16)
-		b.pressed.connect(func() -> void: _mode = MODES[i])
+		b.pressed.connect(func() -> void: Profile.buy_mode = MODES[i])
 		h.add_child(b)
 		_mode_buttons.append(b)
 	return pc
@@ -515,7 +514,7 @@ func _make_card(cid: String) -> Control:
 	var buy := _gold_button(Vector2(0, 40))
 	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.pressed.connect(func() -> void:
-		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_units(RunManager.run, cid, _mode):
+		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_units(RunManager.run, cid, Profile.buy_mode):
 			_flash(pc))
 	btns.add_child(buy)
 	var evo := Button.new()
@@ -569,7 +568,7 @@ func _refresh_card(cid: String) -> void:
 	ps.content_margin_bottom = 10
 	(d["panel"] as PanelContainer).add_theme_stylebox_override("panel", ps)
 	var buy: Button = d["buy"]
-	var batch: Array = [1, 0.0] if run == null else Spending.unit_batch(run, cid, _mode)
+	var batch: Array = [1, 0.0] if run == null else Spending.unit_batch(run, cid, Profile.buy_mode)
 	var cost := float(batch[1])
 	buy.text = tr("ui.majimon.buy").format({"cost": NumberFormat.fmt(cost)}) if int(batch[0]) <= 1 \
 		else tr("ui.majimon.buy_n").format({"count": int(batch[0]), "cost": NumberFormat.fmt(cost)})
@@ -665,8 +664,8 @@ func _buy(line: String) -> void:
 	var run := RunManager.run
 	if run == null or RunManager.state == RunManager.State.END:
 		return
-	if Spending.buy_upgrade(run, line, Spending.amount(run, line, _mode)) \
-			or (_mode < 0 and Spending.buy_upgrade(run, line, 1)):
+	if Spending.buy_upgrade(run, line, Spending.amount(run, line, Profile.buy_mode)) \
+			or (Profile.buy_mode < 0 and Spending.buy_upgrade(run, line, 1)):
 		_flash(_rows[line]["panel"])
 
 
@@ -681,7 +680,7 @@ func _flash(c: Control) -> void:
 func _style_modes() -> void:
 	for j in _mode_buttons.size():   # one bar on the Upgrade tab, one on the MajiMon tab
 		var b := _mode_buttons[j]
-		if MODES[j % MODES.size()] == _mode:
+		if MODES[j % MODES.size()] == Profile.buy_mode:
 			UiTheme.make_gold(b, 11)
 		else:
 			for st: String in ["normal", "hover", "pressed"]:
@@ -703,8 +702,8 @@ func _process(delta: float) -> void:
 	if sig_tab != _shown_tab:
 		_shown_tab = sig_tab
 		_style_tabs()
-	if _mode != _shown_mode:
-		_shown_mode = _mode
+	if Profile.buy_mode != _shown_mode:
+		_shown_mode = Profile.buy_mode
 		_style_modes()
 	if _tab == 0:
 		_sync_upgrade_rows()
@@ -747,9 +746,9 @@ func _refresh_rows() -> void:
 		var cap := Spending.level_cap(run)
 		var over := Spending.over_cap(run, line)
 		(r["detail"] as Label).text = tr("ui.buy.detail_overcap" if over else "ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap and not line.begins_with("sk:") else detail
-		var n := Spending.amount(run, line, _mode)
+		var n := Spending.amount(run, line, Profile.buy_mode)
 		var cost := Spending.price(run, line, n)
-		if _mode < 0 and n > 1 and not Formulas.can_afford(run.moncoin, cost):
+		if Profile.buy_mode < 0 and n > 1 and not Formulas.can_afford(run.moncoin, cost):
 			cost = Spending.price(run, line, 1)   # the button shows what a click buys (see _buy)
 		b.text = NumberFormat.fmt(cost)
 		b.tooltip_text = tr("ui.buy.overcap").format({"cap": cap,

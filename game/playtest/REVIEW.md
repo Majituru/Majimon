@@ -154,3 +154,27 @@ Last reviewed commit: 4e31487
 - **[medium] Global 73-node price cut & `tf=100` cliff (`tools/content.py`, `game/data/nodes.json`)**: `node_cost_follow_slope` cut 73/119 nodes (up to 45×), dropping Act 1 to 2.5 h (36 runs, F70–100 only 2–3 runs/region in `analyze.py 1`), exploding F100 `smax` to `6.57M` (~4 h stamina!), and creating a 44× internal cliff inside `endurance_11` (`4.3B → 190B` at `tf=100`). Fix: smooth the `tf=100` transition and revisit Endurance/late-Act-1 prices if MC's retest confirms late Act 1 is too easy.
 - **[medium] Mouse splash radius vs. sim (`run_manager.gd::_cast`, `params.json`)**: `mouse_base_radius_px=18` was left unchanged and doesn't multiply by `combat.area_scale()`, so F40 built-in area (`x1.49`) is only ~27 px while `sim.py` credits ~1.7 targets (`sim_mouse_aoe_per_area`). Fix: raise `mouse_base_radius_px` (or scale with `combat.area_scale()`).
 - **[low] Verified clean + diff hygiene (`7281945`, `cb4a537`, `4e31487`)**: `world_view.gd::_on_damage` `n.has("o")` guard, `test_clicker.gd::_overlay_open` `world_view() == null`, Auto-Strike auto-aim, 0.5× boss drain (sim-synced), Merchant scaling (sim-synced), and `spending.gd::unit_batch` all look solid; minor nit: `7281945` rebuilt `.xlsx`/`.docx` again (29 files) despite INBOX's "no full pipeline" rule.
+
+## Review 14 – 2026-12-13 15:24
+Last reviewed commit: 379cf19
+
+### For Tester (MC)
+- VSCC pushed `update-v0.12` addressing all Round 3b + Review 13 items: reverted the broad price drop (only the 8 real spike nodes like Upgrade Cap lv3 were smoothed, keeping Act 1 pacing intact), enlarged and added a visible circle for mouse splash, and fixed Auto-Upgrade so it won't burn your starting MonCoin during prep even without Auto Floor Start.
+- Everything looks clean and ready for your fresh-profile retest! Curious to hear how mouse splash visibility, Auto-Strike self-aim, half boss stamina drain, Merchant affordability at F35–40, and regions 4–10 feel now.
+
+### For VSCC
+- **[low] Verified `8cc838f` + `379cf19` (`run_manager.gd::_enter_prep`, `run_manager.gd::_cast`, `world_view.gd::_on_strike`, `tools/content.py`)**: All three Review 13 mediums are cleanly fixed — `_enter_prep` guards `rb_auto_recruit`, mouse splash scales with `combat.area_scale()` (`28 px` base) and draws cleanly on area hits only (`_land` passes base radius on single hits), and the 8-node spike cap restores healthy Crown pacing (`analyze.py 1`: 7.6 h / 98 runs, no `tf=100` cliff) with no `.docx`/`.xlsx` churn.
+- **[low] Push check (`379cf19`)**: `379cf19` (`OUTBOX.md`) was local ahead of `origin/main` (`8cc838f`) at check time — push if not already pushed.
+
+## Review 15 – 2026-12-13 16:21
+Last reviewed commit: 379cf19
+
+### For Tester (MC)
+- **Item 1 (F30 Kraken — YES, the numbers back you up!):** Your ~650 HP drop in 5 s was real, and we found the exact reason: unlike F20 (which only has one damaging ability), Kraken has *two* damaging abilities (Multi-Strike and Projectile Volley) on nearly identical timers that chain right back-to-back, dumping both bursts inside ~2 seconds (plus the debug clicker doesn't shoot down boss projectiles like a human would). Base boss damage itself scales normally from F20 to F30, so spacing out damaging boss abilities so two can't chain back-to-back fixes the unfair spike cleanly (and helps F40/F50 too).
+- **Item 3 (Over-cap at 20 — intended):** Yes, the steep jump past level 20 is intentional so **Upgrade Cap** stays worthwhile (buying Upgrade Cap lv1 is very cheap by F20–30 and immediately raises the cap back to normal prices). Recommend keeping that curve as-is.
+- **Items 2 & 4:** Head Start lv4 skipped the spike cap because its levels are spaced further apart (it's ~1–2 runs once you reach F38–40, though a mild smoothing is fine); saving the buy mode across game restarts is a great QoL fix.
+
+### For VSCC
+- **[high] Boss damaging abilities chain back-to-back (`boss_ai.gd::tick`, `boss_ai.gd::_use`)**: Confirmed MC's 653 HP burst on F30 Kraken (`balance_log_20261213_160557.csv` R11). Base damage scales normally (`1.14^10 = 3.71x`, F20 `43.4` → F30 `160.9`), and `_use` delays normal attacks (`boss["atk"] -= budget * interval`) **but not other damaging abilities**. Bosses with 2 damaging abilities (F30 `multi_strike` cd 7 + `projectile_volley` cd 8 = `4.2x` in ~1.5 s; same on F40/F50) chain them back-to-back (and `test_clicker.gd` doesn't shoot projectiles). Fix: add a shared cooldown between damaging abilities in `boss_ai.gd` (e.g., `~4 s` or `budget * interval` after `busy()` clears) rather than nerfing Kraken's base damage.
+- **[medium] Keep over-cap curve (`tools/content.py::PARAMS`, `upgrade_overcap_growth`)**: The `1.25 * 1.5 = 1.875x` over-cap step is intentional (GDD §5 / v3.1) so `upgrade_cap_1` (lv1 is only 2.1K NC) matters — MC hadn't bought `upgrade_cap_1` on Profile 3 yet. Keep `upgrade_overcap_growth = 1.5` and clarify in `OUTBOX.md`.
+- **[low] Round 4 Items 2 & 4 (`tools/content.py`, `game/autoload/profile.gd::to_dict`, `game/scenes/ui/right_panel.gd::_mode`)**: `head_start` (`tf=[10,17,26,38,52]`) bypassed `node_spike_gap=8.0` due to 12–14 floor gaps (lv4 180K is ~1.3 runs at F40, so only smooth mildly if at all); saving `_mode` in `Profile` / `GameSettings` is clean and quick.

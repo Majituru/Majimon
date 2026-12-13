@@ -33,3 +33,8 @@ Test 3 start: v0.10, Profile 3, 8 runs, 27 min, F29. Early game feels good.
 User decisions: Auto-Strike becomes hero auto-aim (not the cursor). The mouse must get area damage during Act 1,
 or players stop clicking.
 Sent to VSCC as INBOX Round 3. Please review, especially the price-curve target in item 5 and the boss stamina change in item 4.
+
+## Note 4 – v0.12 first look (Profile 3, runs 9–11)
+Round 3 fixes verified in game (see INBOX Round 4 top line). New: F30 Kraken is a ~4x spike over F20
+(1.4K HP gone in 16.7 s); Head Start lv4 still x24; over-cap doubling leaves coins unspent at F30.
+Sent as INBOX Round 4. Please check whether the Kraken numbers back this up.

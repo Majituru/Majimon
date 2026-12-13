@@ -1063,7 +1063,7 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
                 r = ENEMY_ROLES[AB["summon_adds"]["add_role"]]
                 for _ in range(AB["summon_adds"]["adds"]):
                     alive.append(dict(role=AB["summon_adds"]["add_role"], hp=AB["summon_adds"]["add_hp_pct"] * boss["max_hp"],
-                                      dmg=boss["dmg"] / P["boss_dmg_mult"] * r["dmg"], interval=r["interval"],
+                                      dmg=boss["dmg"] / boss.get("bdm", P["boss_dmg_mult"]) * r["dmg"], interval=r["interval"],
                                       speed=r["speed"], stop=r["stop"], resist=r["resist"], coin=0, dist=boss["dist"],
                                       spawn=t, ranged=r["ranged"], add=True))
         active = [e for e in alive if e["spawn"] <= t]
@@ -1440,9 +1440,10 @@ def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
     rm = rebirth_enemy_dmg_mult(profile.rebirths)
     bhp = boss_hp(F)
     rb_ = ENEMY_ROLES["boss"]
-    boss = dict(role="boss", hp=bhp, max_hp=bhp, dmg=dmg_base(F) * P["boss_dmg_mult"] * rm, interval=rb_["interval"],
+    bdm = P["boss_dmg_mult"] * reg_d.get("boss_dmg", 1.0)   # bolgenin Boss hasar carpani (MC Round 4: Kraken x0.7)
+    boss = dict(role="boss", hp=bhp, max_hp=bhp, dmg=dmg_base(F) * bdm * rm, interval=rb_["interval"],
                 speed=rb_["speed"] * espeed, stop=rb_["stop"], resist=rb_["resist"], base_resist=rb_["resist"],
-                coin=0, dist=map_spawn_distance(F), spawn=0.0, ranged=False)
+                coin=0, dist=map_spawn_distance(F), spawn=0.0, ranged=False, bdm=bdm)
     kit = reg_d["boss_kit"]
     # Yenilenme Mark ya da Poison altinda durur: sim'de Mark/Poison surekli kabul edilir (LajiMon / EajiMon sahnede)
     poisoned = run.base["earth"] > 0 or run.evo_stars["earth"] > 0 or any(

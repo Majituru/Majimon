@@ -55,7 +55,7 @@
 | Kural | Değer |
 |---|---|
 | Boss HP | `HP(F) × {{P:boss_hp_mult}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) |
-| Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}`, {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
+| Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}` × bölgenin `boss_dmg` çarpanı (yalnızca Tidebreaker Kraken ×0,7; karar 13 Aralık 2026 (7)), {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
 | Boss Öfkesi | Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` |
 | Kat Öfkesi | Bir katın canavar akışı {{P:floor_rage_start_s}} sn'de temizlenmezse tüm düşman hasarı `x{{P:floor_rage_mult}}^(1 + ⌊(t − {{P:floor_rage_start_s}}) / {{P:floor_rage_step_s}}⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
 | Yetenek hasar bütçesi | Bir Boss yeteneği kullanıldığında Boss, yeteneğin toplam hasar çarpanı kadar normal vuruşu atlar. Örnek: Heavy Strike 2.5x → sonraki normal vuruş 2.5 × aralık sonra gelir. Böylece yetenekler ortalama Boss DPS'ini değiştirmez, yalnızca ritim ve uyarı verir. |

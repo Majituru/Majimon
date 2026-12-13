@@ -152,7 +152,8 @@ PARAMS = {
     # --- Realm Upgrade menusu (MonCoin) ---
     "upgrade_cap_base": 20,            # Upgrade Cap I/II ile 20 -> 100 -> 250; Endless'ta +1/kat esner
     "upgrade_cap_per_rebirth": 0,
-    "upgrade_overcap_growth": 1.5,     # YUMUSAK TAVAN: tavanin ustundeki n. seviye fiyati ayrica x1.5^n (alim hic durmaz, ama pahalanir)
+    "upgrade_overcap_growth": 1.2,     # YUMUSAK TAVAN: tavanin ustundeki n. seviye fiyati ayrica x1.2^n (alim hic durmaz, ama pahalanir);
+                                       #   13 Aralik 2026 (7) MC Round 4: 1.5 -> 1.2 (1.25 x 1.5 = seviye basina x1.9 idi, F30'da 15K harcanamiyordu)
     "buy_max_share": 0.5,              # sag panelin Max alimi tek tiklamada bir satira MonCoin'in en cok bu payini harcar, en az 1 seviye
                                        #   (karar 13 Aralik 2026 (4): "Max must not dump the whole purse into one row")
     "upgrade_cost_growth": 1.25,       # fiyat(L) = taban * 1.25^L  (MonCoin 1.24/kat -> kat basina ~1 seviye)
@@ -1119,6 +1120,8 @@ NODE_LEVEL_TF_FIX = {
     "naji_mastery_2": [42.5, 46, 50, 54],
     # karar 13 Aralik 2026 (6) (MC Round 3): Upgrade Cap I'in 3. seviyesi F40'ta gerekir (Mouse / Vitality / Power tavanda kaliyordu)
     "upgrade_cap_1": [20, 34, 40, 50],
+    # karar 13 Aralik 2026 (7) (MC Round 4): Head Start I 7.4K -> 180K (x24) sicramasi; 4. / 5. seviye ayni cepheye (F34 / F42)
+    "head_start": [10, 17, 26, 34, 42],
 }
 
 
@@ -1457,7 +1460,8 @@ REGIONS = [
          boss_kit=["heavy_strike", "armor_stance"]),
     dict(idx=3, act=1, name="Tidebreak Coast", theme="Water", element="water", advantage="air",
          monsters=[("front", "Reef Ripper"), ("tank", "Coral Hulk"), ("back", "Brine Spitter"), ("swarm", "Skim Fin"), ("boss", "Tidebreaker Kraken")],
-         boss_kit=["multi_strike", "projectile_volley"]),
+         boss_kit=["multi_strike", "projectile_volley"],
+         boss_dmg=0.7),   # karar 13 Aralik 2026 (7) (MC Round 4): F30 Boss vurusu canin ~%10'uydu (F20 / F40 ~%6-7,5), x0.7
     dict(idx=4, act=1, name="Windspire Ridge", theme="Air", element="air", advantage="earth",
          monsters=[("front", "Talon Harpy"), ("tank", "Cumulus Ram"), ("back", "Gale Hawk"), ("swarm", "Zephyr Wisp"), ("boss", "Tempest Roc")],
          boss_kit=["heavy_strike", "projectile_volley"]),
@@ -1514,7 +1518,7 @@ REGIONS = [
 # Boss yetenek sablonlari (Godot: BossAbility kaynaklari). Sayilar boss'un normal vurus hasarina gore.
 BOSS_ABILITIES = {
     "heavy_strike":      dict(cd=6.0, dmg_mult=2.5, warn_s=1.0, desc_tr="Ağır yakın darbe: 1.0 sn uyarı halkası, ardından normal hasarın 2.5 katı."),
-    "multi_strike":      dict(cd=7.0, dmg_mult=0.8, hits=3, gap_s=0.25, desc_tr="Çoklu darbe: 0.25 sn arayla 3 vuruş, her biri normal hasarın 0.8 katı."),
+    "multi_strike":      dict(cd=7.0, dmg_mult=0.8, hits=3, gap_s=0.4, warn_s=0.8, desc_tr="Çoklu darbe: 0.8 sn uyarı halkasından sonra 0.4 sn arayla 3 vuruş, her biri normal hasarın 0.8 katı."),
     "projectile_volley": dict(cd=8.0, dmg_mult=0.6, hits=3, gap_s=0.3, proj_hp_pct=0.005, proj_speed_px=140.0, desc_tr="Mermi salvosu: 3 mermi, her biri normal hasarın 0.6 katı; mermiler Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i)."),
     "armor_stance":      dict(cd=12.0, duration=4.0, resist_add=0.30, desc_tr="Zırh duruşu: 4 sn boyunca direnç +%30 (Armor Shred bunu da kırar)."),
     "regen":             dict(cd=0.0, regen_pct=0.01, desc_tr="Yenilenme: saniyede Max HP'nin %1'i (Mark veya Poison altında durur). Örn. Verdant Stag, Bramble Sovereign."),
@@ -1675,7 +1679,7 @@ for _el, _t in PASSIVE_TEXT_EN.items():
 
 BOSS_ABILITY_EN = {
     "heavy_strike": ("Heavy Strike", "A 1.0 s warning ring, then a melee blow for 2.5x normal damage."),
-    "multi_strike": ("Multi-Strike", "3 hits 0.25 s apart, each for 0.8x normal damage."),
+    "multi_strike": ("Multi-Strike", "After a 0.8 s warning ring, 3 hits 0.4 s apart, each for 0.8x normal damage."),
     "projectile_volley": ("Projectile Volley", "3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."),
     "armor_stance": ("Armor Stance", "+30% resistance for 4 s. Armor Shred breaks it too."),
     "regen": ("Regeneration", "Heals 1% of Max HP per second. Stops while the Boss is Marked or Poisoned."),

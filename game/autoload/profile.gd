@@ -49,6 +49,7 @@ var fusion_favorites: Array[String] = []
 var node_template := 0                # template slot Auto-Node Architect buys at run end
 var backline: Array[String] = []      # classes chosen for Backline Focus (GDD 3.1)
 var focus: Dictionary = {}            # class id -> true (Focus) / false (Spread) for its volley (GDD 4.2)
+var buy_mode := 1                     # right panel x1 / x10 / Max (-1); saved (MC Round 4)
 var hints_seen: Dictionary = {}       # one-time hint id -> true (GDD 12.4)
 var hero_name := ""
 var profile_seed := 0                  # run seeds come from it (GDD 14.3)
@@ -90,6 +91,7 @@ func reset() -> void:
 	node_template = 0
 	backline = []
 	focus = {}
+	buy_mode = 1
 	hints_seen = {}
 	hero_name = ""
 	profile_seed = 0
@@ -160,6 +162,7 @@ func to_dict() -> Dictionary:
 		"cycle_cleared": cycle_cleared, "floor_coin": _floor_coin_json(),
 		"best_floor": best_floor, "start_floor": start_floor, "crown": crown, "prologue_done": prologue_done,
 		"automation": automation.duplicate(true), "backline": backline.duplicate(), "focus": focus.duplicate(),
+		"buy_mode": buy_mode,
 		"hints_seen": hints_seen.duplicate(), "settings": settings.duplicate(true), "stats": st,
 		"achievements": achievements.duplicate(), "evolved_classes": evolved_classes.duplicate(),
 	}
@@ -251,6 +254,7 @@ func from_dict(d: Dictionary) -> void:
 	var fo: Dictionary = d.get("focus", {})
 	for c: String in fo:
 		focus[c] = bool(fo[c])
+	buy_mode = int(d.get("buy_mode", 1))
 	hints_seen = (d.get("hints_seen", {}) as Dictionary).duplicate()
 	var saved_settings: Dictionary = d.get("settings", {})
 	for k: String in saved_settings:
