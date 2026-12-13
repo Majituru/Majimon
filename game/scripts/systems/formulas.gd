@@ -242,15 +242,15 @@ static func region_index(F: int) -> int:
 	return ((F - 1) / per) % count + 1
 
 
-## Boss HP on floor F (milestone bosses get an extra multiplier).
+## Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body, so no horde multiplier (MC Round 14).
 static func boss_hp(F: int, asc: int = 0) -> float:
 	var P := _p()
 	var m: float = float(P["boss_hp_mult"]) * (float(P["milestone_boss_hp_mult"]) if is_milestone_floor(F) else 1.0)
-	return round_stat(hp(F, asc) * m * boss_act2_mult(F) * horde_hp_mult(F))
+	return round_stat(hp(F, asc) * m * boss_act2_mult(F))
 
 
 ## Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses
-## grow with it too. Coins do not change (a pack splits its slot's coin among its members).
+## do not use it (MC Round 14). Coins do not change (a pack splits its slot's coin among its members).
 static func horde_hp_mult(F: int) -> float:
 	return maxf(1.0, horde_members(F) * float(_p()["horde_member_hp"]))
 

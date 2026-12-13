@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.28 – Round 14 (boss HP without horde, later Boss Rage) (2026-12-13)
+- MC Round 14: Boss canı sürü çarpanıyla büyümüyor (`sim.py::boss_hp`, `Formulas.boss_hp`; F60 195M → 60M, F50 27M → 9,9M); `boss_rage_start_s` 45 → 60.
+- Hızlı sim (analyze, 4 tohum, MC'nin isteğiyle): Act 1 3,3–3,6 sa, normal Boss en çok 8 run, ilk Boss 14 dk; pacing değişmedi (sim oyuncusu Boss'larda duvara çarpmıyordu).
+- Doğrulama: Godot testi yok (MC kuralı); betikler derlendi; F120 Boss canı testi yeni formüle uyarlandı. v0.22 girdisi arşive taşındı.
+
 ## update-v0.27 – Round 13 (later skill guides never showed) (2026-12-13)
 - MC Round 13: Rally / Guard kılavuzu açılmıyordu: `realm.gd::guide_rect` onları HUD yerine sağ panele soruyordu, hedef bulunamayınca kılavuz görünmeden kapanıp "görüldü" yazılıyordu.
 - Düzeltme: HUD'a yönlendirildi; kimlikler "new_skill_rally" / "new_skill_guard" oldu (eski profillerde yanlışlıkla görüldü sayılanlar yeniden açılır).
@@ -20,8 +25,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 11: `milestone_boss_hp_mult` 1.3 → 1.0 (F50 Vulcan Wyrm 27,0M → 20,8M can; F40 → F50 adımı ×12,6 → ×9,7, diğer bölge adımları ×10–11).
 - Boss canı eğrisinin oyuncunun tek hedef DPS'ine göre yeniden ayarı sim ister; OUTBOX'ta önerildi, yapılmadı.
 - Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.17 girdisi arşive taşındı.
-
-## update-v0.22 – Round 10 (lighter boss-floor stream, rage ignores crowd pause) (2026-12-13)
-- MC Round 10: Boss katında Boss'tan önceki akış yuvaların `boss_floor_stream` (0,6) katı (`Formulas.boss_floor_count`, sim + vektör); katın coin'i aynı (`coin_scale` artık her inceltilmiş katta).
-- Kalabalık duraklamasının tuttuğu süre Kat Öfkesi saatine sayılmaz (`CombatSim.paused_t`, sim aynı): F48–F49 katları 45–54 sn sürüp öfkeyi tetikliyordu.
-- Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.16 girdisi arşive taşındı.

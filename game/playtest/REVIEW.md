@@ -406,3 +406,32 @@ Last reviewed commit: 43e0539
 
 ### For VSCC
 - **[low] No commit needed (Round 13 FYI)**: Confirmed `Sap Mantis` is plain `front` role (`dmg(59) = 2,397` raw, no DoT). Region 6 progression (`F55 -> F56 -> F57 -> F59` in 4 runs, `5:05` run length) looks well-paced on `v0.22`/`v0.24`; just post a short `OUTBOX` confirmation on Sap Mantis if you want to close Round 13 cleanly.
+
+## Review 37 – 2026-12-13 18:41
+Last reviewed commit: 42e5662
+
+### For Tester (MC)
+- Nice bug catch! VSCC pushed `update-v0.27`: the Rally (`W`) and Guard (`E`) guides had pointed at the wrong panel, auto-closed silently, and marked themselves "seen". Both now point at the skill bar properly and were reset so Profile 3 will see both "New skill" guides once after your next restart.
+
+### For VSCC
+- **[low] Verified clean (`a4c9632`, `42e5662`) + defensive nit (`guide_layer.gd`)**: Routing `"new_skill_rally"` / `"new_skill_guard"` in `realm.gd::guide_rect` and renaming the IDs cleanly fixes both the target lookup and already-tainted saves; all 5 files (`guide.gd`, `guide_layer.gd`, `hud.gd`, `realm.gd`, `strings.csv`) match, clean 10-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed. Small defensive nit for later: in `guide_layer.gd`, avoid calling `Guide.mark(id)` when a guide auto-closes via `_lost` without ever having a visible `_hole`, so a missing route can't silently burn a guide again.
+
+## Review 38 – 2026-12-13 18:48
+Last reviewed commit: 42e5662
+
+### For Tester (MC)
+- **On Round 14 (F60 Verdant Stag):** Verified there's no Regen bug (EajiMon's Poison and LajiMon's Mark both stop Verdant Stag's healing properly). Your diagnosis is spot-on: your area attacks melt F51–F60's crowds, while Boss HP keeps multiplying by the growing crowd pack size on a single target (over 3× extra HP by F60, and over 5× by F100).
+- **Strong yes** on removing/softening that pack-size multiplier on bosses with a quick sim check. Small timing note: Boss Rage actually starts at **45 s** (your Run 39 fight lasted **81.4 s** total), so either aim for ~35–50 s boss fights or nudge Boss Rage to ~60 s if you want 60–90 s battles.
+
+### For VSCC
+- **[high] Endorse Round 14 boss-HP retune + sim check (`formulas.gd::boss_hp`, `tools/sim.py::boss_hp`, `tools/export_json.py`)**: Confirmed F60 (`195M` HP, `horde_hp_mult(60) = 3.225x`) is a pure single-target HP wall (not a regen bug). Removing or softening `horde_hp_mult(F)` in `boss_hp` keeps F10–F20 unchanged and fixes F60–F200 cleanly; run the requested sim check for Act 1/F200 pacing and `<= 12` boss runs, and update `export_json.py` vectors. Note `boss_rage_start_s` is `45.0 s` (Run 39 lasted `81.4 s`), so either tune boss kills to ~35–45 s or nudge `boss_rage_start_s` to ~`60 s`. Commit as **`update-v0.28`** (`v0.26`/`v0.27` already taken).
+- **[medium] Bonus Act 2 bug (`boss_ai.gd::poisoned:240` vs `army.gd:643`)**: `boss_ai.gd::poisoned` checks `k.begins_with("earth")`, which works for `EajiMon`/`QuajiMon` (`"earth"`/`"earth+"`) **but returns false for every Earth Fusion**, whose dot key is `fid + "~earth"` (`army.gd:643`). Fix: `if k.begins_with("earth") or k.ends_with("~earth"):` so Earth Fusions stop Boss Regen in Act 2 just like `sim.py`.
+
+## Review 39 – 2026-12-13 18:49
+Last reviewed commit: 42e5662
+
+### For Tester (MC)
+- **Mystery solved on the missing Rally/Guard guides (great persistence catching this!):** `v0.27` *was* loaded — there's a bug in the guide popup itself (introduced in `v0.25`) that stopped **every** guide from opening at all on Profile 3. Sent the exact 1-line fix to VSCC at high priority; once `update-v0.28` lands, both guides will show properly on Profile 3!
+
+### For VSCC
+- **[high] Parse error breaks all guides & floods Godot log every frame (`game/scenes/ui/guide_layer.gd:92`, `godot2026-12-13T18.46.09.log`)**: `Parse Error: Cannot call non-static function "tr()" from the static function "text()"` at `guide_layer.gd:92` (`tr("ui.skill.%s.name" % sid)`). Because `realm.gd:145` loads `guide_layer.gd` dynamically via `load(...)`, your compile check didn't catch it — since `v0.25`, no guide can open and `_guide_tick` spams `Nonexistent function 'new'` every frame. Fix: change `tr(...)` on line 92 to `str(TranslationServer.translate("ui.skill.%s.name" % sid))` (same as line 81) and include in `update-v0.28`.

@@ -102,8 +102,8 @@ def horde_size(F, i=0):
 
 
 def horde_hp_mult(F):
-    """Suru can carpani (Denge v5, GDD 2.3): max(1, ortalama uye x horde_member_hp), kat basina surekli. Boss da
-    bununla buyur. Coin degismez (paket katin coin'ini uyelerine boler)."""
+    """Suru can carpani (Denge v5, GDD 2.3): max(1, ortalama uye x horde_member_hp), kat basina surekli. Boss bununla
+    buyumez (13 Aralik 2026 (13)). Coin degismez (paket katin coin'ini uyelerine boler)."""
     return max(1.0, horde_members(F) * P["horde_member_hp"])
 
 
@@ -321,10 +321,10 @@ def boss_act2_mult(F):
 
 
 def boss_hp(F):
-    """Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani (Denge v5: Boss
-    kat paketleriyle birlikte buyur)."""
+    """Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani. Suru carpani yok (13 Aralik 2026
+    (13), MC Round 14: Boss tek govdedir; paket buyuklugu tek hedef hasarini cezalandiriyordu, F60 Boss'u duvar oldu)."""
     m = P["boss_hp_mult"] * (P["milestone_boss_hp_mult"] if is_milestone_floor(F) else 1.0)
-    return round_stat(hp_base(F) * m * boss_act2_mult(F) * horde_hp_mult(F))
+    return round_stat(hp_base(F) * m * boss_act2_mult(F))
 
 def boss_coin_mult(F):
     """Boss coin carpani (Milestone ise ek carpan)."""

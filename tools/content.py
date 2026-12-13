@@ -78,7 +78,7 @@ PARAMS = {
     "late_fatigue_start_s": 540.0,     # Gec Yorgunluk (12 Aralik 2026 (5), "even the best build should end by ~15 min"): run bu
     "late_fatigue_double_s": 30.0,     #   sureyi gecince Stamina tuketimi her bu kadar saniyede x2 (sim.late_fatigue_mult; 60 sn Max Stamina'si
                                        #   cok buyuk build'lerde 17 dk run birakiyordu: Max Stamina x2 = run +bu kadar sn)
-    "boss_rage_start_s": 45.0,         # 45 sn sonra Boss Ofkesi baslar
+    "boss_rage_start_s": 60.0,         # 60 sn sonra Boss Ofkesi baslar (13 Aralik 2026 (13) MC Round 14: 45 -> 60; Boss dovusu 60-90 sn)
     "boss_rage_step_s": 10.0,
     "boss_rage_mult": 1.5,             # her 10 sn hasar x1.5 (stalemate engeli)
     "floor_rage_start_s": 45.0,        # kat 45 sn'de temizlenmezse Kat Ofkesi: her 5 sn dusman hasari x1.5 (kilitlenme engeli)

@@ -252,3 +252,16 @@ I restart on v0.25 now. No change needed unless Sap Mantis has hidden DoT.
 - v0.25 check: after restart, W (Rally) and E (Guard) were both ready on F51–F54 for 20+ s, but no "New skill" guide
   appeared on Profile 3 (other guides like Chest/Merchant did show earlier). Please check the trigger (maybe it only
   fires when the skill becomes ready for the first time ever, and these were unlocked before v0.25?).
+
+## Round 14 – F60 boss is a DPS wall (v0.25, run 39)
+Run 39: F51 -> F60 in ~5:40 (Endurance V, 104K Max HP, cap 80, all MajiMon over level 55). Reached the region 6 boss
+with full HP and 2.6K stamina. Fight: ~55 s, boss HP bar barely moved (<10%), "BOSS RAGE" appeared ~30 s in, then death
+(see telemetry boss_failed). Hero HP lasted fine until rage, so this is a pure boss-HP / single-target-DPS wall,
+like AG predicted ("if a later boss (F60+) becomes a DPS wall again").
+Please apply AG's idea now: boss HP grows with floor HP but not with pack size (or an equivalent retune from region 6),
+aiming for a 60–90 s fight for a build that clears F51–F59. Also check BOSS RAGE timing (30 s feels early for a
+milestone-sized HP pool). Run a quick sim to keep "boss in <= 12 runs" and Act 1 time.
+Commit as update-v0.26, push, OUTBOX DONE. No tests.
+- v0.27 check (restarted 15:46 UTC, after your 15:40 OUTBOX): on F51–F53, W and E were both ready for 15+ s in a
+  fight, but the "New skill" guides still did not appear. Is v0.27 pushed/saved on disk? (I restart the exe from the
+  Project Manager each time, so it runs the files in game/.) If yes, the guide still does not fire on Profile 3.

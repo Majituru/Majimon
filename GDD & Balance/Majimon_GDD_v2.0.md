@@ -186,7 +186,7 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 - **Rol kilitleri:** bir rolün açılış katından önce o yuvaya Ön Sıra gelir (§3.2).
 - **Sürü:** "Sürü" yuvası tek düşman değil, 3 kişilik bir gruptur. Üyeler **ayrı noktalardan** gelir (kullanıcı kararı, §18): her biri kendi şeridinde yürür ve aralarında bir gövde boyu mesafe vardır; tek vuruş grubun tamamını düşüremez.
 - **Kat başına düzgün zorluk (kullanıcı kararı 13 Aralık 2026 (4), "Difficulty must grow per floor, not in steps at region borders"):** canavar sayısı, can, hasar ve Stamina tüketimi her katta biraz artar; bölge sınırında basamak yoktur. Ölçü **bölge sayacıdır**: `Formulas.region_pos(F)` = (F − 1 − 4,5) / 10 (F200'ün üstünde bölge 20'nin ortasında kalır). Sayaç bölgenin ortasında tam sayıdır (F5,5 = 0, F15,5 = 1 …), böylece eski bölge basamağının değeri bölgenin ortasına oturur: bölge başı biraz kolay, sonu biraz zordur, bölgenin ortalaması değişmez. Bölgenin görselleri, canavar türleri ve Boss'u bölgeye bağlı kalır. Act 2 basamağı da kat başınadır: `Formulas.act2_steps(F)` = (F − 100) / 10 (F110 = 1, F200 = 10; Boss katlarında eskisiyle aynı). Kullanıcı neden: oyuncu bir bölge sınırında takılıp sonraki bölgeye atlayınca geri düşüyordu ("stuck, jump, drop back").
-- **Sürü paketleri (horde; kullanıcı kararı 10 Aralık 2026 (3), 13 Aralık 2026 (4) ile kat başına):** her yuva tek canavar değil, bir pakettir. Ortalama üye sayısı `Formulas.horde_members(F)` = 1 + 1 × bölge sayacı (en az 1, en çok 20); yuva `i`'nin paket boyu `Formulas.horde_size(F, i)` bunun kesrini yuvalara dağıtır (yuva `i`, ((37 i) mod 100) / 100 kaydırmasıyla yukarı yuvarlanır), böylece katın canavar sayısı her katta biraz artar (bir katta yüzlerce gövde). Paketin canı bir havuzdur: tek canavarın canı × `Formulas.pack_hp_mult(F)` = max(1, ortalama üye × 0.5) × 1.15^Act 2 basamağı. Can azaldıkça üyeler önden başlayarak tek tek düşer ve her biri paketin coin'inden payını öder: **katın toplam coin'i değişmez, yaratık başına coin azalır.** Paket, son üyesi düşene dek tek bir canavar gibi vurur; Boss da sürü çarpanıyla büyür (`Formulas.boss_hp`). Üyeler paketin arkasına sıra sıra dizilir; can çubuğu paket başına birdir, vuruş efekti paket başına en çok bir tanedir.
+- **Sürü paketleri (horde; kullanıcı kararı 10 Aralık 2026 (3), 13 Aralık 2026 (4) ile kat başına):** her yuva tek canavar değil, bir pakettir. Ortalama üye sayısı `Formulas.horde_members(F)` = 1 + 1 × bölge sayacı (en az 1, en çok 20); yuva `i`'nin paket boyu `Formulas.horde_size(F, i)` bunun kesrini yuvalara dağıtır (yuva `i`, ((37 i) mod 100) / 100 kaydırmasıyla yukarı yuvarlanır), böylece katın canavar sayısı her katta biraz artar (bir katta yüzlerce gövde). Paketin canı bir havuzdur: tek canavarın canı × `Formulas.pack_hp_mult(F)` = max(1, ortalama üye × 0.5) × 1.15^Act 2 basamağı. Can azaldıkça üyeler önden başlayarak tek tek düşer ve her biri paketin coin'inden payını öder: **katın toplam coin'i değişmez, yaratık başına coin azalır.** Paket, son üyesi düşene dek tek bir canavar gibi vurur; Boss sürü çarpanıyla büyümez: tek gövdedir (`Formulas.boss_hp`; karar 13 Aralık 2026 (13), önce büyürdü). Üyeler paketin arkasına sıra sıra dizilir; can çubuğu paket başına birdir, vuruş efekti paket başına en çok bir tanedir.
 
 **Harita (kullanıcı kararı 10 Aralık 2026 (5)):** her bölgenin haritası bir büyüklüktür. İlk haritalar küçüktür: canavar yakından gelir. Bölge ilerledikçe harita büyür: canavarlar daha uzaktan, daha kalabalık ve daha güçlü gelir. Canavar her haritayı **aynı sürede** geçer: büyük haritada daha hızlı yürür (karar 10 Aralık 2026 (7)).
 
@@ -420,25 +420,25 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 | F2 | 18.4 | 1.37 | — | 1.24 | 1.47 | 1.49 | Hearthwood Village |
 | F5 | 34.3 | 2.03 | — | 2.36 | 2.42 | 2.51 | Hearthwood Village |
 | F10 | 96.7 | 3.9 | 1.93K | 6.93 | 5.54 | 5.98 | Hearthwood Village |
-| F20 | 766 | 14.5 | 18.8K | 59.6 | 29 | 34.1 | Brambledeep Wilds |
-| F30 | 6.07K | 53.6 | 209K | 512 | 152 | 194 | Tidebreak Coast |
-| F40 | 48.1K | 199 | 2.14M | 4.4K | 795 | 1.1K | Windspire Ridge |
-| F50 | 381K | 737 | 27M | 37.8K | 4.16K | 6.29K | Cinderfall Caldera |
-| F60 | 3.02M | 2.73K | 195M | 325K | 21.8K | 35.8K | Elderbloom Canopy |
-| F70 | 24M | 10.1K | 1.79B | 2.79M | 114K | 204K | Ashen Hollow |
-| F80 | 190M | 37.6K | 16B | 24M | 596K | 1.16M | Sunspire Sanctum |
-| F90 | 1.51B | 139K | 142B | 206M | 3.12M | 6.62M | Nullveil Expanse |
-| F100 | 11.9B | 516K | 1.62T | 1.77B | 16.3M | 37.7M | Shattered Hearthwood |
-| F110 | 94.6B | 1.91M | 13T | 15.2B | 85.5M | 215M | Ironwall Bastion |
-| F120 | 750B | 7.09M | 134T | 131B | 448M | 1.22B | Stonebloom Keep |
-| F150 | 373T | 361M | 187Qa | 83.1T | 64.2B | 226B | Pyreforge Foundry |
-| F190 | 1.47Qi | 68.3B | 1.48Sx | 454Qa | 48.2T | 237T | Riftwatch Outpost |
-| F200 | 11.7Qi | 253B | 18.8Sx | 3.9Qi | 252T | 1.35Qa | Aurelia Capital |
-| F250 | 365Sx | 2.3Qa | 588Sp | 183Sx | 990Qa | 8.09Qi | Cinderfall Caldera |
-| F300 | 11.4Oc | 21Qi | 18.4No | 8.57Oc | 3.89Sx | 48.5Sx | Shattered Hearthwood |
-| F500 | 1.09e46 | 144Dc | 1.76e49 | 4.14e46 | 925Dc | 6.24e37 | Shattered Hearthwood |
-| F750 | 3.27e68 | 8.97e54 | 5.27e71 | 9.39e69 | 8.64e53 | 4.80e56 | Pyreforge Foundry |
-| F999 | 7.97e90 | 4.67e74 | 1.28e94 | 1.72e93 | 6.84e71 | 3.11e75 | Aurelia Capital |
+| F20 | 766 | 14.5 | 15.3K | 59.6 | 29 | 34.1 | Brambledeep Wilds |
+| F30 | 6.07K | 53.6 | 121K | 512 | 152 | 194 | Tidebreak Coast |
+| F40 | 48.1K | 199 | 963K | 4.4K | 795 | 1.1K | Windspire Ridge |
+| F50 | 381K | 737 | 9.92M | 37.8K | 4.16K | 6.29K | Cinderfall Caldera |
+| F60 | 3.02M | 2.73K | 60.5M | 325K | 21.8K | 35.8K | Elderbloom Canopy |
+| F70 | 24M | 10.1K | 479M | 2.79M | 114K | 204K | Ashen Hollow |
+| F80 | 190M | 37.6K | 3.8B | 24M | 596K | 1.16M | Sunspire Sanctum |
+| F90 | 1.51B | 139K | 30.1B | 206M | 3.12M | 6.62M | Nullveil Expanse |
+| F100 | 11.9B | 516K | 310B | 1.77B | 16.3M | 37.7M | Shattered Hearthwood |
+| F110 | 94.6B | 1.91M | 2.27T | 15.2B | 85.5M | 215M | Ironwall Bastion |
+| F120 | 750B | 7.09M | 21.6T | 131B | 448M | 1.22B | Stonebloom Keep |
+| F150 | 373T | 361M | 24.1Qa | 83.1T | 64.2B | 226B | Pyreforge Foundry |
+| F190 | 1.47Qi | 68.3B | 152Qi | 454Qa | 48.2T | 237T | Riftwatch Outpost |
+| F200 | 11.7Qi | 253B | 1.88Sx | 3.9Qi | 252T | 1.35Qa | Aurelia Capital |
+| F250 | 365Sx | 2.3Qa | 58.8Sp | 183Sx | 990Qa | 8.09Qi | Cinderfall Caldera |
+| F300 | 11.4Oc | 21Qi | 1.84No | 8.57Oc | 3.89Sx | 48.5Sx | Shattered Hearthwood |
+| F500 | 1.09e46 | 144Dc | 1.76e48 | 4.14e46 | 925Dc | 6.24e37 | Shattered Hearthwood |
+| F750 | 3.27e68 | 8.97e54 | 5.27e70 | 9.39e69 | 8.64e53 | 4.80e56 | Pyreforge Foundry |
+| F999 | 7.97e90 | 4.67e74 | 1.28e93 | 1.72e93 | 6.84e71 | 3.11e75 | Aurelia Capital |
 
 Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F − 4L` katından okunur.
 
@@ -448,7 +448,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 |---|---|
 | Boss HP | `HP(F) × 20` (Milestone: ek x1.3) |
 | Boss normal vuruşu | `DMG(F) × 2` (karar 13 Aralık 2026 (9): 3 → 2, bölge istisnaları kaldırıldı), 1.5 sn arayla, direnç 0.25, hız 60 px/sn, durma 50 px |
-| Boss Öfkesi | Savaş 45 sn'yi geçerse Boss hasarı `x1.5^(1 + ⌊(t − 45) / 10⌋)` |
+| Boss Öfkesi | Savaş 60 sn'yi geçerse Boss hasarı `x1.5^(1 + ⌊(t − 60) / 10⌋)` |
 | Kat Öfkesi | Bir katın canavar akışı 45 sn'de temizlenmezse (kalabalık duraklamasının tuttuğu süre sayılmaz, karar 13 Aralık 2026 (11)) tüm düşman hasarı `x1.5^(1 + ⌊(t − 45) / 5⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
 | Yetenek hasar bütçesi | Bir Boss yeteneği kullanıldığında Boss, yeteneğin toplam hasar çarpanı kadar normal vuruşu atlar. Örnek: Heavy Strike 2.5x → sonraki normal vuruş 2.5 × aralık sonra gelir. Böylece yetenekler ortalama Boss DPS'ini değiştirmez, yalnızca ritim ve uyarı verir. |
 | Milestone Faz 2 | %50 HP'de saldırı hızı +%25, yetenek bekleme süreleri −%20 (bütçe kuralı yine geçerli) |
@@ -2096,7 +2096,7 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 
 - **Toplu alım butonları:** x1 / x10 / Max, §5.2 fiyat formülünün kapalı toplamıyla hesaplanır: `taban × 1.25^L × (1.25^n − 1) / 0.25`. Max, alınabilecek en büyük `n`'dir.
 - **Fusion sekmesi:** Act 1'de "???" olarak görünür ve içi tamamen gizlidir. Fusion Synergy Node'u da maskelidir (§6.1).
-- **Öfke uyarısı:** kat 45. saniyeyi geçince (Kat Öfkesi) ve Boss 45. saniyeyi geçince (Boss Öfkesi) üst şeritte kırmızı uyarı görünür.
+- **Öfke uyarısı:** kat 45. saniyeyi geçince (Kat Öfkesi) ve Boss 60. saniyeyi geçince (Boss Öfkesi) üst şeritte kırmızı uyarı görünür.
 - **Select Card butonu:** savaş alanının sağ üst köşesinde, sağ panelin solundadır. Bekleyen hak yokken gizlidir. Hak varken altın kenarlı yuvarlak bir buton olarak görünür; sağ üstündeki rozet bekleyen hak sayısını gösterir ve yeni hak gelince bir kez hafifçe zıplar. Ekranı kaplamaz, savaşı durdurmaz.
 - **Kart seçim ekranı:** savaşın üstüne açılan yarı saydam bir katmandır; açıkken oyun durur. Başlıkta hakkın kazanıldığı kat ve kalan hak sayısı yazar. Butonlar: Reroll, **Later** (kapatır, haklar bekler).
 - **Merchant butonu ve ekranı (Denge v4 adım 5, §5.4.1):** bekleyen bir teklif varken Select Card butonunun altında altın bir **Merchant** butonu görünür; ilk gelişinde oyun durur ve tüccar kılavuzu butonu gösterir (§12.4, `ui.guide.shop`). Buton, savaşın üstüne açılan yarı saydam ekranı açar; açıkken oyun durur. Ekranda teklifin üç malı yan yana durur: ad, etkisi, bu run'da kaç tane alındığı ve fiyatı yazan Buy butonu (coin yetmiyorsa soluk). Tuşlar: 1–3 alır, Esc ya da **Later** kapatır (teklif bekler). Alımda köşede kısa bildirim çıkar.
@@ -3173,6 +3173,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Round 9b: Upgrade Cap kılavuzu** (13 Aralık 2026 (10), test oyuncusu MC Round 9b) | Mouse, Vitality ya da MajiMon Power satırı ilk kez tavanı aşınca bir kez bilgi kılavuzu açılır: satırı gösterir ve Node ağacındaki Upgrade Cap'i (Utility dalı, solda) anlatır; satırın fiyat ipucu da dalı söyler. Resolve ve düşman hasarı büyümesi değişmedi (kullanıcıya soruluyor). | MC 28 run boyunca Upgrade Cap I'i görmemiş, bütün satırlar tavanda kalmıştı. |
 | **Round 10: kalabalık duraklaması Kat Öfkesi'ni saymaz** (13 Aralık 2026 (11), test oyuncusu MC Round 10) | Kalabalık duraklamasının bekleyen grupları tuttuğu saniyeler Kat Öfkesi saatinden düşülür (`CombatSim.paused_t`, sim aynı). Boss katlarında Boss'tan önceki akış yuvaların 0.6'i (katın coin'i aynı, Trail Memory gibi; `Formulas.boss_floor_count`). | MC: F49 / F50 katları 45–54 sn sürdü (Kat Öfkesi başladı), run 32 F50'de Boss'tan önce öldü. Duraklama (v0.17) katı uzatıp öfkeyi tetikliyordu. |
 | **Round 12: sonraki yeteneklerin kılavuzu** (13 Aralık 2026 (12), test oyuncusu MC Round 12) | Rally ve Guard ilk kez hazır olunca birer kez bilgi kılavuzu açılır (adı, tuşu, ne yaptığı; düğmeyi gösterir). Resolve sıfırlama / yarılama kararı kullanıcıda; değişmedi. | MC: F50'den sonra açılan üçüncü yeteneğin (E) adı hiçbir yerde görünmedi. |
+| **Round 14: Boss canında sürü çarpanı yok, Boss Öfkesi geç** (13 Aralık 2026 (13), test oyuncusu MC Round 14) | Boss canı = taban can × 20 (Milestone ek ×1.3) × Act 2 çarpanı; sürü çarpanı artık yok (Boss tek gövdedir; F60 195M → 60M, F50 27M → 9,9M). Boss Öfkesi 60. saniyede başlar (önce 45). Hızlı sim (4 tohum): Act 1 3,3–3,6 sa, normal Boss en çok 8 run, pacing değişmedi. | MC: F60 Boss'una 55 sn'de canının %10'u bile vurulamadı, Öfke 45 sn'de geldi. |
 | **Kayıt silme** (12 Aralık 2026) | Kullanıcı: "Oyuna Save silme getirmelisin." Profil seçicide dolu her yuvanın yanında çöp kutusu düğmesi; iki tıklama ister (Retreat gibi); etkin yuva silinince yeni profil olarak başlar. | §14.3 |
 | **Denge günlüğü** (12 Aralık 2026) | Kullanıcı: "Add a test telemetry log to the game. Do NOT change any game logic, balance values, or behavior — logging only." Oturum başına bir CSV (`balance_log_<zaman>.csv`), run başına bir özet (`run_summary_<zaman>.csv`), `user://telemetry/` altında; her yazımda flush; F9 tam yolu gösterir (GDD §14.3, TECHNICAL §4.23). Ek istek: "Also write a mirror copy of every telemetry file … to: ~/Documents/Majimon_Telemetry/": aynı ad, aynı içerik, her yazımda flush; asıl dosyalar yerinde kalır. |
 | **Test tıklayıcısı** (12 Aralık 2026) | Kullanıcı: "Add a TEST-ONLY 'human click simulator' toggled with F10 (off by default). When ON, during a run it automatically left-clicks the monster closest to the hero at a realistic human rate, using the exact same input path as a real mouse click (same damage, same hit detection, no extra bonuses). Click rate selectable with F11: 4 / 6 / 8 clicks per second (default 6) … It must NOT buy nodes, pick cards, press Revive or touch any menu … Do not change any game logic or balance values." Yalnızca debug sürümünde; gerçek saatle tıklar (oyun hızı x2 / x4 elin hızını değiştirmez); oyunun tıklama tavanı beklemesini bekler, böylece her tık oyuna ulaşır. Ek istek (12 Aralık 2026 (2)): "Change the test clicker so it starts at 4 CPS by default (instead of 6). Also add '[' and ']' keys to lower/raise the speed (4 / 6 / 8), because F11 is captured by macOS." | §14 |
@@ -3188,7 +3189,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Floor Skip I/II | Kaldırıldı → Blitz Path I/II | Kat atlamak yerine geçilmiş katlar hızla oynanır (Blitz); coin ve kart akışı kopmaz. |
 | Blitz düşmanları | Hasar vermez; 8 sn koruması; ezici güçte kat anında düşer | Yeni run'da 0 orduyla Blitz ölüm getirmemeli; zayıf orduda Blitz normal dalgalara döner; Endless'ta yüzlerce kat dakikalar içinde geçilir. |
 | Supply Cache, Skip Compensation, Starting Treasury, City Checkpoints | Blitz Path I/II, Trail Memory, Swift Return, Remembered Path | Stipend ve telafi kartı kalkınca aynı ağaç yuvaları Momentum Climb'ı güçlendirir. |
-| Kat ve Boss Öfkesi | Kat 45 sn / ×1.5 her 5 sn (dalga varken: dalga 20 sn); Boss 45 sn / ×1.5 her 10 sn | Kilitlenme (stalemate) olmaz; tank build sonsuz run üretemez. |
+| Kat ve Boss Öfkesi | Kat 45 sn / ×1.5 her 5 sn (dalga varken: dalga 20 sn); Boss 60 sn / ×1.5 her 10 sn | Kilitlenme (stalemate) olmaz; tank build sonsuz run üretemez. |
 | Boss kontrol ve infaz | Stagger (×0.25 süre + 8 sn bağışıklık), infaz bağışıklığı, Max HP % /6 | Kontrol ve infaz build'leri Boss'u önemsizleştirmesin. |
 | Bölge avantajı | +%25, her 5 bölgede +%25; Fusion'a bir kez | Çift elementli Fusion'ın avantajı ikiye katlamaması için. Büyüyen bonus, ileride doğru elementle gelmeyi (build) zorunlu kılar (Denge v3). |
 | Stamina ayrıntıları (Denge v3) | Tüketim F21'den sonra da her bölgede ×2.2 büyür; Blitz ve Boss savaşı Stamina harcamaz; Boss kesimi ve Boss Pass Stamina'yı doldurur; F100'den itibaren kesilen her Region Boss Max Stamina'yı ×1.4 yapar (Rekor Boss basamağı; Rebirth çarpanı yok, Denge v3.1); tüketim azaltma tabanı ×0.4 | Kullanıcının "F10'da neredeyse sınırsız, F11'de yine zor" ritmi her bölgede tekrar etsin: her bölge kendi Endurance Node'unu ister. Boss'ta tüketim olmaması "Boss'la canı sayesinde savaşır" isteğinin karşılığıdır. Blitz'in ücretsiz olması tırmanışı ≤ 5 dk tutar. |
@@ -3729,10 +3730,10 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.guide.charge` | Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard. |
 | `ui.guide.shop.title` | The Merchant is here |
 | `ui.guide.shop` | Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant. |
-| `ui.guide.skill_rally.title` | New skill: Rally |
-| `ui.guide.skill_rally` | {name} is ready ({key}): your Majimon hit harder for a while. Press {key} or click the button; hover it to read the details. |
-| `ui.guide.skill_guard.title` | New skill: Guard |
-| `ui.guide.skill_guard` | {name} is ready ({key}): it heals you and cuts the damage you take for a while, and softens a Boss's charged attack. Press {key} or click the button; hover it for details. |
+| `ui.guide.new_skill_rally.title` | New skill: Rally |
+| `ui.guide.new_skill_rally` | {name} is ready ({key}): your Majimon hit harder for a while. Press {key} or click the button; hover it to read the details. |
+| `ui.guide.new_skill_guard.title` | New skill: Guard |
+| `ui.guide.new_skill_guard` | {name} is ready ({key}): it heals you and cuts the damage you take for a while, and softens a Boss's charged attack. Press {key} or click the button; hover it for details. |
 | `ui.guide.over_cap.title` | Over the cap |
 | `ui.guide.over_cap` | This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives. |
 | `ui.guide.auto_strike.title` | Auto-Strike |
