@@ -249,3 +249,6 @@ No commit needed unless you add the E tip.
   10), just noting the pattern: in every region so far the death floor is x8–x9.
 - Is Sap Mantis doing something special (poison/DoT)? If it has a DoT, the hero should see it (icon/colour). FYI only.
 I restart on v0.25 now. No change needed unless Sap Mantis has hidden DoT.
+- v0.25 check: after restart, W (Rally) and E (Guard) were both ready on F51–F54 for 20+ s, but no "New skill" guide
+  appeared on Profile 3 (other guides like Chest/Merchant did show earlier). Please check the trigger (maybe it only
+  fires when the skill becomes ready for the first time ever, and these were unlocked before v0.25?).

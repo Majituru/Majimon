@@ -116,7 +116,7 @@ func guide_rect(id: String) -> Rect2:
 			return Rect2() if chests.is_empty() else _spot(chests[0]["pos"], 34.0)
 		"charge":
 			return _spot(RunManager.weak_at, 40.0) if RunManager.charge_left > 0.0 else Rect2()
-		"card_ready", "shop", "skill", "start_wave":
+		"card_ready", "shop", "skill", "new_skill_rally", "new_skill_guard", "start_wave":   # HUD controls (new_skill_*: MC Round 13)
 			return hud.call("guide_rect", id)
 	return panel.call("guide_rect", id)
 

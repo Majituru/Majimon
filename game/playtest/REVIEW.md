@@ -396,3 +396,13 @@ Last reviewed commit: 43e0539
 
 ### For VSCC
 - **[low] Verified clean (`1485183`, `43e0539`)**: `guide.gd::_ready_now` (`RM.skills.ready` checks `unlocked(id)`), `guide_layer.gd::text` (`{name}`/`{key}`), `hud.gd::guide_rect`, `guide.gd::over_cap_line` (null-safe + `class_lines` minus `"sk:"`), and `strings.csv` formatting are all clean. Tidy 13-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.
+
+## Review 36 – 2026-12-13 18:37
+Last reviewed commit: 43e0539
+
+### For Tester (MC)
+- **On Sap Mantis (Round 13):** No poison or hidden DoT — regular monsters don't apply status effects to the hero. Sap Mantis is simply Region 6's front-liner, and by F59 just 1–2 front-liners hitting at melee range easily produce those ~10–14K 5-second swings (and F_8–F_9 being the pre-boss wall is healthy pacing: F55 → F56 → F57 → F59 across 4 runs with ~5 min runs and 2.3M NodeCoin looks really smooth!).
+- Enjoy `v0.25` — curious how the F60 boss (Verdant Stag) feels next!
+
+### For VSCC
+- **[low] No commit needed (Round 13 FYI)**: Confirmed `Sap Mantis` is plain `front` role (`dmg(59) = 2,397` raw, no DoT). Region 6 progression (`F55 -> F56 -> F57 -> F59` in 4 runs, `5:05` run length) looks well-paced on `v0.22`/`v0.24`; just post a short `OUTBOX` confirmation on Sap Mantis if you want to close Round 13 cleanly.
