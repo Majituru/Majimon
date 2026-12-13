@@ -116,6 +116,7 @@ Godot testleri (eklentisiz; tüm formül vektörleri + NumberFormat; çıkış k
 
 - Hedefli değiştirme: yalnızca değişen satır(lar) düzenlenir (`Edit`); dosyanın hepsi gerçekten değişmiyorsa dosya baştan yazılmaz.
 - Önce `grep -n` ile bölümü bul, yalnızca o aralığı oku; tek satır için büyük dosya baştan okunmaz.
+- `docs/CODE_MAP.md` ve `docs/TECHNICAL.md` **asla baştan sona okunmaz**; gereken bölüm `grep` / arama ile bulunur.
 - Belgelerde satır numarası yazılmaz; kod `dosya::fonksiyon` ile anılır (`build_map.py` doğrular).
 - Üretilmiş dosyalar git'e girmez (`godot_data/`, `game/tests/test_vectors.json`, `tools/sim_results.json`, `tools/gdd_blocks.json`; `.gitignore`); yalnızca gerekince yeniden üretilir.
 - Belgeler her değişiklikte yeniden üretilmez: tam hat yalnızca `content.py` / `sim.py` / `gdd_src` değişince çalışır; kod düzenlemesinde CODE_MAP yalnızca sembol değiştiyse değişir.

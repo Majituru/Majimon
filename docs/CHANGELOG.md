@@ -2,6 +2,10 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.08 – no full reads of CODE_MAP / TECHNICAL (2026-12-13)
+- CLAUDE.md "Düzenleme kuralları": `docs/CODE_MAP.md` ve `docs/TECHNICAL.md` asla baştan sona okunmaz, bölüm `grep` ile bulunur.
+- v0.04 girdisi buradan çıktı (ayrıntısı `docs/archive/CHANGELOG_old.md` (27)–(30)).
+
 ## update-v0.06.1 – small-diff workflow (2026-12-13)
 - Küçük düzenleme küçük diff versin diye: `CODE_MAP.md`'den satır numaraları kaldırıldı (`build_map.py` yalnızca dosya / sembol / başlık yazar).
 - Üretilmiş dosyalar git'ten çıktı (`.gitignore`): `godot_data/`, `game/tests/test_vectors.json`, `tools/sim_results.json`, `tools/gdd_blocks.json`.
@@ -22,7 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Test tıklayıcısı (F10, `[` / `]`); test raporu düzeltmeleri: arayüz hataları, Stamina + Armor sınırları, yetenek alanları, bölge atlama.
 - Run hedefi 8–15 dk: başlangıç kesesi, kat başına Stamina iadesi; bir run birkaç Boss geçebilir (Boss Streak), Run / Geç Yorgunluk.
 - Bölge 3+ yoğun katlar, Geç Yorgunluk rozeti, Endless eski hızında, alımsız süre ipucu.
-
-## Update v0.04 (2026-12-12)
-- Kayıt silme, kesimsiz NodeCoin yok; denge günlüğü (telemetri) ve Documents kopyası.
-- Basamak kilidi kalktı; Node seviye merdiveni ve 1–5 arası seviye sayısı.
