@@ -1666,8 +1666,9 @@ func _run_hands() -> void:
 	_step_until(func() -> bool:
 		return events.filter(func(e: Array) -> bool: return e[0] == &"hit").size() >= 2 or RM.state != RM.State.BOSS, 60 * 60)
 	hits = events.filter(func(e: Array) -> bool: return e[0] == &"hit")
-	_check(hits.size() >= 2 and absf(float(hits[1][1]) - float(P["boss_charge_hp_pct"]) * float(P["boss_charge_growth"]) * RM.run.max_hp) <= 1.0,
-		"hands: the next charge is boss_charge_growth times stronger")
+	var second := minf(float(P["boss_charge_hp_pct"]) * float(P["boss_charge_growth"]) * RM.run.max_hp, RM.boss_hit_cap())
+	_check(hits.size() >= 2 and absf(float(hits[1][1]) - second) <= 1.0,
+		"hands: the next charge is boss_charge_growth times stronger, up to boss_hit_cap of Max HP")
 	EventBus.boss_charge.disconnect(cb)
 	RM.retreat()
 	# Chests

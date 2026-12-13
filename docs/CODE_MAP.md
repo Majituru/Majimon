@@ -1069,6 +1069,8 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `_physics_process(_delta: float)` | func | Runs combat steps at the fixed rate, speed times per frame. |
 | `start_run(start := 0)` | func | Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the finished regions |
 | `first_kill_soft()` | func | Enemy hit multiplier until the run's first kill (GDD 3.5, decision 12 Dec 2026 (3)): a slow clicker still gets a first NodeCoin. |
+| `first_run_soft()` | func | The profile's very first run is forgiving (decision 13 Dec 2026 (5)): monster hits x first_run_dmg_mult all run long. |
+| `boss_hit_cap()` | func | Most one Boss blow may take (decision 13 Dec 2026 (5)): boss_hit_cap_pct of Max HP, boss_hit_cap_milestone_pct on |
 | `max_start_floor()` | func | Highest floor a run may start on (GDD 2.4, decision 12 Dec 2026 (3): finished regions are not played again): the first |
 | `start_floors()` | func | Floors the Node Tree offers as the start (GDD 2.4): F1 and the first floor of every region up to the first unfinished one. |
 | `_enter_prep(snap: Dictionary = {})` | func | Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Floor |
@@ -1261,7 +1263,8 @@ _extends Node — TEST-ONLY human click simulator (balance testing, debug builds
 | `RATES` | const | Click rates F11 steps through (clicks per second). |
 | `DEFAULT_CPS` | const | Rate when the game starts. |
 | `JITTER` | const | A human's clicks are not evenly spaced: every pause is the mean pause times 1 ± JITTER. |
-| `LABEL_POS` | const | Screen spot of the "TEST CLICKER" label: the right column under the Merchant button (it ends at y 224), clear of every |
+| `LABEL_POS` | const | Screen spot of the "TEST CLICKER" label: bottom middle, just above the Stamina / HP card (y 584) and between the two |
+| `WEAK_DELAY` | const | Seconds the clicker waits after a Boss charge starts before it clicks the weak point (a random pick in this range). |
 | `_ready()` | func | Keys work in pause menus too; the clicker itself waits while the game is paused. |
 | `_input(event: InputEvent)` | func | F10: on / off. [ / ]: slower / faster (macOS takes F11). F11: next click rate. |
 | `_is_key(k: InputEventKey, key: Key, ch: String)` | func | True for the key that types `ch` (a Turkish Mac layout types [ ] with Option + 8 / 9) or the key at its place on a |
@@ -1270,7 +1273,9 @@ _extends Node — TEST-ONLY human click simulator (balance testing, debug builds
 | `step_rate(dir: int)` | func | One rate slower (dir = -1, [) or faster (dir = +1, ]); stops at the slowest and the fastest. |
 | `_set_rate(value: int)` | func | Sets the rate; when it changes while on, the balance log writes test_clicker_on with the new rate. |
 | `_process(delta: float)` | func | Clicks in real time (the player's hand does not follow the x2 / x4 game speed). |
+| `_overlay_open()` | func | True while a guide, the Card Pick screen or a pause is up: the label hides so it covers no popup. |
 | `tick(dt: float)` | func | Advances the clicker by dt real seconds: one left click when its pause is over and a monster is there. It waits out |
+| `_weak_tick(dt: float)` | func | The Boss weak point: a charge that starts gets one click on its weak point after WEAK_DELAY seconds (real time). |
 | `target()` | func | The world point to click: the standing member nearest the hero of the live monster nearest the hero; INF when the |
 | `world_view()` | func | The world view that takes the clicks (null when no Realm is on screen). |
 | `_send(world: Node2D, at: Vector2)` | func | One left click at a world point, pressed and released, given to the world view's input handler in its viewport's |
@@ -1640,7 +1645,7 @@ _extends Control — Realm HUD floating over the field (UI reference): floor and
 | `_build_wave_card()` | func | Floor label (enemies left of the stream), rage badge and progress bar. |
 | `_build_buttons()` | func | Retreat and Pause buttons (top right). |
 | `_on_retreat_pressed()` | func | Retreat ends the run, and its button sits beside Pause: the first click arms it (a notice asks for a second one), |
-| `_build_coins()` | func | MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills. |
+| `_build_coins()` | func | MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills, then the Resolve badge. |
 | `_build_notice()` | func | Toast card for Boss Pass and skipped-floor notices. |
 | `_build_select_card()` | func | Select Card tile with its waiting badge (top right of the field, under the buttons), the Auto-pick notice in the |
 | `_on_card_earned(_pending: int)` | func | A right arrived: the badge bounces once (the first right of the profile is explained by the card guide; GDD 9.1). |
@@ -1745,7 +1750,7 @@ _extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree fro
 | `_buy(id: String)` | func | Buys a level of Node id with its sound (a soft "no" when it cannot be bought); true when bought. |
 | `_first_affordable()` | func | First node the player can buy now (default selection), else the Root. |
 | `_view_input(event: InputEvent)` | func | Zoom with the wheel around the cursor, from the whole tree in view (_zoom_min) up to ZOOM_MAX. |
-| `_input(event: InputEvent)` | func | Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. The step is the event's |
+| `_input(event: InputEvent)` | func | Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. Grab-to-pan (MC request |
 | `_process(_delta: float)` | func | Refreshes the coin pills and pulses the glow of the tiles that can be bought. |
 
 ### game/scenes/ui/pause_menu.gd
@@ -1834,7 +1839,7 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_refresh_mode(b: Button, cid: String, has_volley: bool)` | func | Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden before the first volley. |
 | `_build_auto_strip()` | func | Realm Auto strip: one switch tile per AUTO row at the bottom. |
 | `_draw_switch(c: Control, key: String)` | func | Draws an on/off switch. |
-| `_buy(line: String)` | func | Buys the current mode amount of a line. |
+| `_buy(line: String)` | func | Buys the current mode amount of a line; Max falls back to one level when that one is affordable (MC 13 Dec 2026: |
 | `_flash(c: Control)` | func | Purchase feedback: the row or card just bought from lights up for a moment (only for the player's own clicks). |
 | `_style_modes()` | func | Restyles the x1/x10/Max buttons after a mode change. |
 | `_process(delta: float)` | func | Refreshes tabs, prices, levels, cards and switch states. |
@@ -2890,7 +2895,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 250 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 253 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

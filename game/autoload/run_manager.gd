@@ -128,6 +128,19 @@ func first_kill_soft() -> float:
 	return float(GameData.P["first_kill_dmg_mult"]) if run != null and run.packs_killed == 0 else 1.0
 
 
+## The profile's very first run is forgiving (decision 13 Dec 2026 (5)): monster hits x first_run_dmg_mult all run long.
+func first_run_soft() -> float:
+	return float(GameData.P["first_run_dmg_mult"]) if Profile.runs == 0 else 1.0
+
+
+## Most one Boss blow may take (decision 13 Dec 2026 (5)): boss_hit_cap_pct of Max HP, boss_hit_cap_milestone_pct on
+## milestone floors; a missed charge or a Heavy Strike hurts but is no one-shot.
+func boss_hit_cap() -> float:
+	var P := GameData.P
+	var pct := float(P["boss_hit_cap_milestone_pct"] if Formulas.is_milestone_floor(run.floor_num) else P["boss_hit_cap_pct"])
+	return pct * run.max_hp
+
+
 ## Highest floor a run may start on (GDD 2.4, decision 12 Dec 2026 (3): finished regions are not played again): the first
 ## floor of the region after the highest boss a run of this cycle beat by play (killed or passed; Remembered Path's
 ## bosses do not count). No Node is needed: a Revive starts there by itself; Head Start only brings more MonCoin.
@@ -373,7 +386,7 @@ func combat_step(dt: float) -> void:
 	# 7 deaths and coins
 	_collect_dead()
 	# 8-10 rage, enemy attacks, hero health
-	var incoming := combat.enemy_attacks(dt, rage_mult() * first_kill_soft(), taken_reduction(),
+	var incoming := combat.enemy_attacks(dt, rage_mult() * first_kill_soft() * first_run_soft(), taken_reduction(),
 		StatSystem.mult("ranged_dmg_taken_pct"))
 	incoming += _boss_kit_tick(dt)
 	incoming += _charge_tick(dt)
@@ -396,7 +409,7 @@ func _boss_kit_tick(dt: float) -> float:
 		army.delay_front_skills(float(res["skill_delay"]))
 	var total := 0.0
 	for m: float in res["hits"]:
-		var per := float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult()
+		var per := minf(float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult(), boss_hit_cap())
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
 	return total
 
@@ -825,8 +838,8 @@ func use_skill(id: String) -> bool:
 
 ## Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for
 ## boss_charge_s and shows a weak point. A manual click on it breaks the charge (click). Left alone it deals a share
-## of the hero's Max HP (armor does not help, Guard does) and the next charge is boss_charge_growth times stronger.
-## Returns the damage landing this step.
+## of the hero's Max HP (armor does not help, Guard does) and the next charge is boss_charge_growth times stronger, up to
+## boss_hit_cap; it leaves the hero at least 1 HP. Returns the damage landing this step.
 func _charge_tick(dt: float) -> float:
 	var ai := combat.boss_ai
 	if state != State.BOSS or ai == null:
@@ -850,8 +863,9 @@ func _charge_tick(dt: float) -> float:
 		return 0.0
 	charge_left = 0.0
 	charge_next = state_t + float(P["boss_charge_every_s"])
-	var dmg := CombatSim.whole(float(P["boss_charge_hp_pct"]) * pow(float(P["boss_charge_growth"]), charge_n) * run.max_hp
-		* (1.0 - skills.guard_dr()))
+	var dmg := CombatSim.whole(minf(float(P["boss_charge_hp_pct"]) * pow(float(P["boss_charge_growth"]), charge_n) * run.max_hp,
+		boss_hit_cap()) * (1.0 - skills.guard_dr()))
+	dmg = minf(dmg, maxf(0.0, run.hero_hp - 1.0))   # a missed charge alone never kills (decision 13 Dec 2026 (5))
 	charge_n += 1
 	EventBus.boss_charge.emit(&"hit", weak_at, dmg)
 	return dmg

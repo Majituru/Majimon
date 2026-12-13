@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.09 – boss heavy strike, debug weak point, Max fix, UI (2026-12-13)
+- MC Round 2: Boss'un tek darbesi en çok Max HP'nin %45'i (Milestone %70), kesilmeyen yüklü saldırı tek başına öldürmez (`RunManager.boss_hit_cap`); profilin ilk run'ında canavar vuruşu ×0,5 (`first_run_soft`).
+- Test tıklayıcısı (debug) yüklü saldırıda zayıf noktaya 0,3–0,8 sn sonra tıklar; etiketi alt ortada, popup'larda gizli. Resolve rozeti coin satırında; Node ağacı imlece bağlı tut-sürükle.
+- Max alınabilen 1 seviye varken boş kalmaz; x1 / x10 / Max seçimi run'lar arasında kalır. Node fiyatları ve diğer denge değişmedi.
+- Doğrulama: MC'nin kuralı gereği test / sim çalışmadı; yalnızca betikler derlendi (0 test). v0.05 girdisi arşive taşındı.
+
 ## update-v0.08 – no full reads of CODE_MAP / TECHNICAL (2026-12-13)
 - CLAUDE.md "Düzenleme kuralları": `docs/CODE_MAP.md` ve `docs/TECHNICAL.md` asla baştan sona okunmaz, bölüm `grep` ile bulunur.
 - v0.04 girdisi buradan çıktı (ayrıntısı `docs/archive/CHANGELOG_old.md` (27)–(30)).
@@ -21,8 +27,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Kendini ayarlayan kese (`Profile.floor_coin`, önceki run'ın o katlardaki MonCoin'inin %70'i) + bölge başı rampası; kat iadesi katta harcanan Stamina'nın %60'ı.
 - Revive durağında Auto-distribute; Max bir satıra MonCoin'in en çok yarısını harcar. Node ağacı görünümü, uzun bitiş yazısı, test etiketi düzeltmeleri.
 - Doğrulama: crosscheck 48/48, Godot 3035/0, `playtest.py 4`; 7 ölçütün 4'ü tam geçti, Boss tehdit oranı ~1,2× (hedef 3–4×) açık nokta.
-
-## Update v0.05 – Balance: dense floors, Boss Streak, Late Fatigue HUD (2026-12-12)
-- Test tıklayıcısı (F10, `[` / `]`); test raporu düzeltmeleri: arayüz hataları, Stamina + Armor sınırları, yetenek alanları, bölge atlama.
-- Run hedefi 8–15 dk: başlangıç kesesi, kat başına Stamina iadesi; bir run birkaç Boss geçebilir (Boss Streak), Run / Geç Yorgunluk.
-- Bölge 3+ yoğun katlar, Geç Yorgunluk rozeti, Endless eski hızında, alımsız süre ipucu.

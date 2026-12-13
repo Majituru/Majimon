@@ -54,6 +54,8 @@ static var _kept_zoom := 0.0          # zoom of the last visit (0 = none yet)
 static var _kept_pos := Vector2.ZERO  # pan of the last visit
 var _drag := false
 var _drag_moved := 0.0
+var _grab_at := Vector2.ZERO      # cursor position at the drag's press
+var _grab_world := Vector2.ZERO   # tree position at the drag's press
 var _zoom_min := ZOOM_MIN_CAP       # smallest wheel zoom: the whole tree fits the view
 var _selected := "awakening"
 var _view: Control
@@ -797,21 +799,24 @@ func _view_input(event: InputEvent) -> void:
 			_world.scale = Vector2(_zoom, _zoom)
 
 
-## Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. The step is the event's
-## relative motion (the original drag direction, restored on the designer's request of 13 Dec 2026).
+## Left-drag pans the tree; tracked globally so presses on node tiles still start a pan. Grab-to-pan (MC request
+## 13 Dec 2026, drag still felt inverted): the tree point under the cursor at the press stays under the cursor, so the
+## tree follows the mouse whatever sign an input source gives its relative motion.
 func _input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
 			_drag = VIEW_RECT.has_point(mb.position) and not _confirm.visible
 			_drag_moved = 0.0
+			_grab_at = mb.position
+			_grab_world = _world.position
 		else:
 			_drag = false
 		return
 	var mm := event as InputEventMouseMotion
 	if mm != null and _drag:
-		_world.position += mm.relative
-		_drag_moved += mm.relative.length()
+		_world.position = _grab_world + (mm.position - _grab_at)
+		_drag_moved = maxf(_drag_moved, mm.position.distance_to(_grab_at))
 
 
 ## Refreshes the coin pills and pulses the glow of the tiles that can be bought.

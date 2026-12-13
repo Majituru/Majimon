@@ -135,11 +135,6 @@ func _build_floor_card() -> void:
 	_zone = UiTheme.pill("", UiTheme.BLITZ, 14, true)
 	_zone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_zone)
-	_resolve = UiTheme.pill("", UiTheme.GOLD, 13)
-	_resolve.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_resolve.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Resolve does
-	_resolve.visible = false
-	row.add_child(_resolve)
 
 
 ## Merchant button under Select Card: visible while an offer waits; opens the Merchant layer.
@@ -335,7 +330,7 @@ func _on_retreat_pressed() -> void:
 	_notify(tr("ui.hud.retreat_confirm"), true)
 
 
-## MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills.
+## MonCoin, NodeCoin, MutateCoin and (Act 2) Rebirth Coin pills, then the Resolve badge.
 func _build_coins() -> void:
 	var h := HBoxContainer.new()
 	h.position = Vector2(16, 96)
@@ -366,6 +361,12 @@ func _build_coins() -> void:
 			_mc_pill = pc
 		if spec[0] == "rebirthcoin":
 			_rc_pill = pc
+	# the Resolve badge ends the coin row (in the floor card it was clipped behind the Enemies card; MC 13 Dec 2026)
+	_resolve = UiTheme.pill("", UiTheme.GOLD, 13)
+	_resolve.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_resolve.mouse_filter = Control.MOUSE_FILTER_STOP   # hover shows what Resolve does
+	_resolve.visible = false
+	h.add_child(_resolve)
 
 
 ## Toast card for Boss Pass and skipped-floor notices.

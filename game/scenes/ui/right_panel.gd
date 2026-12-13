@@ -31,7 +31,7 @@ const EVOLVE_BLUE := Color("#4A6FD8")
 
 var _tab := 0
 var _shown_tab := -1
-var _mode := 1
+static var _mode := 1   # x1 / x10 / Max (-1); static, so the choice stays between runs (MC request 13 Dec 2026)
 var _shown_mode := 0
 var _mode_buttons: Array[Button] = []
 var _tab_nodes: Array[Dictionary] = []   # per tab: {button, icon, label, pip}
@@ -653,12 +653,14 @@ func _draw_switch(c: Control, key: String) -> void:
 	c.draw_circle(Vector2(x, c.size.y * 0.5), r, Color.WHITE if on else Color("#A3B0CF"))
 
 
-## Buys the current mode amount of a line.
+## Buys the current mode amount of a line; Max falls back to one level when that one is affordable (MC 13 Dec 2026:
+## Max must never sit idle while a level can be bought).
 func _buy(line: String) -> void:
 	var run := RunManager.run
 	if run == null or RunManager.state == RunManager.State.END:
 		return
-	if Spending.buy_upgrade(run, line, Spending.amount(run, line, _mode)):
+	if Spending.buy_upgrade(run, line, Spending.amount(run, line, _mode)) \
+			or (_mode < 0 and Spending.buy_upgrade(run, line, 1)):
 		_flash(_rows[line]["panel"])
 
 
@@ -741,6 +743,8 @@ func _refresh_rows() -> void:
 		(r["detail"] as Label).text = tr("ui.buy.detail_overcap" if over else "ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap and not line.begins_with("sk:") else detail
 		var n := Spending.amount(run, line, _mode)
 		var cost := Spending.price(run, line, n)
+		if _mode < 0 and n > 1 and not Formulas.can_afford(run.moncoin, cost):
+			cost = Spending.price(run, line, 1)   # the button shows what a click buys (see _buy)
 		b.text = NumberFormat.fmt(cost)
 		b.tooltip_text = tr("ui.buy.overcap").format({"cap": cap,
 			"mult": NumberFormat.fmt(float(GameData.P["upgrade_overcap_growth"]))}) if over else ""

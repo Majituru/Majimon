@@ -1,6 +1,7 @@
 ## TEST-ONLY human click simulator (balance testing, debug builds only; user request 12 Dec 2026): F10 turns it on / off,
 ## [ / ] lower / raise the rate (4 / 6 / 8 clicks a second), F11 steps through them. While on it left-clicks the monster nearest the hero through the world view's own
-## click handler, exactly like a real click; it never touches a menu, a node, a card or Revive, and changes no rule.
+## click handler, exactly like a real click, and the Boss weak point while a charge is up (MC request 13 Dec 2026);
+## it never touches a menu, a node, a card or Revive, and changes no rule.
 extends Node
 
 ## Click rates F11 steps through (clicks per second).
@@ -9,15 +10,18 @@ const RATES: Array[int] = [4, 6, 8]
 const DEFAULT_CPS := 4
 ## A human's clicks are not evenly spaced: every pause is the mean pause times 1 ± JITTER.
 const JITTER := 0.1
-## Screen spot of the "TEST CLICKER" label: the right column under the Merchant button (it ends at y 224), clear of every
-## HUD text and of both hint bubbles (they open at y 512; designer request 13 Dec 2026: it covered the hint bubble).
-const LABEL_POS := Vector2(664, 232)
+## Screen spot of the "TEST CLICKER" label: bottom middle, just above the Stamina / HP card (y 584) and between the two
+## hint bubbles (x 16-356 and 624-884); it also hides while a guide, the Card Pick or a pause is open (MC request 13 Dec 2026).
+const LABEL_POS := Vector2(380, 540)
+## Seconds the clicker waits after a Boss charge starts before it clicks the weak point (a random pick in this range).
+const WEAK_DELAY := Vector2(0.3, 0.8)
 
 var available := true            # debug builds only (release builds ignore F10 / F11)
 var on := false                  # off when the game starts; never saved
 var cps := DEFAULT_CPS           # clicks per second while on
 var clicks := 0                  # clicks sent this session (tests read it)
 var _wait := 0.0                 # seconds until the next click is due (below 0: late, caught up on the next pauses)
+var _weak_wait := -1.0           # seconds until the weak point click of the current charge (-1: none planned, INF: sent)
 var _rng := RandomNumberGenerator.new()   # its own stream: the game's random streams are untouched
 var _layer: CanvasLayer
 var _label: Label
@@ -89,12 +93,20 @@ func _set_rate(value: int) -> void:
 func _process(delta: float) -> void:
 	if on:
 		tick(delta)
+	if _layer != null:
+		_layer.visible = on and not _overlay_open()
+
+
+## True while a guide, the Card Pick screen or a pause is up: the label hides so it covers no popup.
+func _overlay_open() -> bool:
+	return RunManager.guide_open or RunManager.card_open or RunManager.paused or get_tree().paused
 
 
 ## Advances the clicker by dt real seconds: one left click when its pause is over and a monster is there. It waits out
 ## the game's click cap (RunManager.click_cd) so every click it sends reaches the game; a late click is caught up on
 ## the next pauses, so the rate stays the chosen one.
 func tick(dt: float) -> void:
+	_weak_tick(dt)
 	_wait -= dt
 	if _wait > 0.0 or RunManager.click_cd > 1.0e-6:
 		return
@@ -106,6 +118,25 @@ func tick(dt: float) -> void:
 	_send(world, at)
 	clicks += 1
 	_wait = maxf(_wait + (1.0 / float(cps)) * (1.0 + _rng.randf_range(-JITTER, JITTER)), -0.5 / float(cps))
+
+
+## The Boss weak point: a charge that starts gets one click on its weak point after WEAK_DELAY seconds (real time).
+func _weak_tick(dt: float) -> void:
+	if RunManager.charge_left <= 0.0 or RunManager.run == null:
+		_weak_wait = -1.0
+		return
+	if _weak_wait < 0.0:
+		_weak_wait = _rng.randf_range(WEAK_DELAY.x, WEAK_DELAY.y)
+		return
+	if _weak_wait == INF or RunManager.paused or get_tree().paused:
+		return
+	_weak_wait -= dt
+	var world := world_view()
+	if _weak_wait > 0.0 or world == null:
+		return
+	_weak_wait = INF
+	_send(world, RunManager.weak_at)
+	clicks += 1
 
 
 ## The world point to click: the standing member nearest the hero of the live monster nearest the hero; INF when the
@@ -164,4 +195,4 @@ func _show() -> void:
 		_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pc.add_child(_label)
 	_label.text = tr("ui.test_clicker.label").format({"cps": cps})
-	_layer.visible = on
+	_layer.visible = on and not _overlay_open()

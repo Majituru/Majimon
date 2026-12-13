@@ -212,6 +212,9 @@ PARAMS = {
     "floor_refund_decay": 0.0,         # run icinde girilen her yeni bolgede pay bu kadar azalir (karar 12 Aralik 2026 (5); en az 0)
     "first_kill_dmg_mult": 0.5,        # run'in ilk kesimine dek canavarlarin vurusu bu carpanla (rapor onerisi 7: yavas tiklayan
                                        #   yeni oyuncu da ilk NodeCoin'ini alir; karar 12 Aralik 2026 (3))
+    "first_run_dmg_mult": 0.5,         # karar 13 Aralik 2026 (5): profilin ilk run'i boyunca canavar vuruslari ayrica bu carpanla
+                                       #   (ilk run 0 kesimle 11 sn'de olup bir sey kazandirmiyordu); yalnizca Godot (sim'in ilk run'i
+                                       #   Stamina ile biter)
     "shop_first_mult": 0.4,            # run'in ilk tuccari bu carpanla satar (rapor onerisi 6: F5'te 153-192 -> ~60-80 MonCoin)
     "skill_shape_evo_mult": 1.25,      # Evolved / Fusion yetenek alani bu kadar buyuk (SKILL_SHAPES)
     "skill_cone_reach_px": 80.0,       # koni alaninin menzili birincil hedefin bu kadar ardina uzanir
@@ -294,6 +297,10 @@ PARAMS = {
     "boss_charge_s": 4.0,
     "boss_charge_hp_pct": 0.35,
     "boss_charge_growth": 1.5,
+    "boss_hit_cap_pct": 0.45,           # karar 13 Aralik 2026 (5): Boss'un tek darbesi (kesilmeyen yuklu saldiri ya da tek yetenek
+                                        #   vurusu, ornegin Heavy Strike) en cok Max HP'nin bu payi; kesilmeyen yuklu saldiri tek
+                                        #   basina oldurmez (en az 1 can birakir). Yalnizca Godot (sim'in beklenen hasari bunun altinda)
+    "boss_hit_cap_milestone_pct": 0.7,  # ayni tavan Milestone Boss'larinda (F50 / F100 / F150 / F200 ...)
     "boss_stagger_s": 4.0,
     "boss_stagger_bonus": 0.5,
     "boss_weak_radius_px": 30.0,        # zayif noktanin tiklama yaricapi (genis: refleks degil, dikkat ister)

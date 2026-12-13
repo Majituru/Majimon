@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.09 ile taşındı) Update v0.05 – Balance: dense floors, Boss Streak, Late Fatigue HUD (2026-12-12)
+- Test tıklayıcısı (F10, `[` / `]`); test raporu düzeltmeleri: arayüz hataları, Stamina + Armor sınırları, yetenek alanları, bölge atlama.
+- Run hedefi 8–15 dk: başlangıç kesesi, kat başına Stamina iadesi; bir run birkaç Boss geçebilir (Boss Streak), Run / Geç Yorgunluk.
+- Bölge 3+ yoğun katlar, Geç Yorgunluk rozeti, Endless eski hızında, alımsız süre ipucu.
+
+
 ## 2026-12-13 (42) — update-v0.07: Git akışı doğrudan `main` üzerinde
 
 **Ne / neden:** kullanıcı isteği. Artık feature branch açılmıyor. Her biten değişiklik `main`'e "update-vX.YY – <kısa başlık>" mesajıyla commit edilip `git push origin main` yapılıyor. Kural, her oturumda geçerli olsun diye `CLAUDE.md`'ye "Git" başlığıyla yazıldı. Dış oyun testçisinin not dosyaları `game/playtest/INBOX.md` ve `OUTBOX.md` de depoya alındı. **Dosyalar:** `CLAUDE.md`, `docs/CHANGELOG.md`, `game/playtest/`. **Doğrulama:** `build_map.py --check` çalıştırıldı; oyun kodunda ve dengede değişiklik yok.
