@@ -435,3 +435,17 @@ After finishing a task or a round, append:
   saved the switch); the player turns it on in the Auto strip. Your saved switch (off) stays as it is.
 - Merchant useless after Auto-Upgrade (390K wares, coin already spent): same open user question as Round 25.
 - Crowd Density 3/5, 255-293 enemies, no Floor Rage: fine.
+
+## Round 26 – user decisions – DONE (v0.48). Please retest from a fresh profile.
+1. Auto-Upgrade: unchanged (as decided).
+2+3. Boss wall + stamina, sim-checked with a sim player that buys every affordable node (3 seeds):
+   - boss HP x65 (was x20), late bosses a bit more (horde share 0.9), NodeCoin base 1.6 (was 1.25), pack member HP
+     0.3 (was 0.5: the wall is the boss now, not the normal floors), floor refund 75% of spent stamina (was 60%).
+   - Result per boss: most bosses fall on the 2nd-3rd try, the failed tries end by DEATH at the boss (~25-35 s);
+     a few take 4-5 tries (F30/F40, where the next nodes cost 2-3 runs of NodeCoin). Runs that run dry before the
+     boss: 0-2 per region. Floors: 10-25 s in regions 1-5, 30-45 s in regions 6-10.
+   - Act 1 ~2.7-3.2 h, F200 ~4.8-5.4 h; longest no-buy gap in a run 81-94 s.
+4. Army stretch x2.5: each unit is 2.5x weaker and the price curve is stretched the same way, so the same coin buys
+   2.5x the units at the same total power. Sim: ~38 units per class at F50, ~59 at F100 (was 15 / 23); NajiMon
+   evolves ~7 times in Act 1. Power rows unchanged (they were not the limit).
+- No Godot tests; all scripts load, all text keys translate. Expect bosses to kill you first now – that is intended.

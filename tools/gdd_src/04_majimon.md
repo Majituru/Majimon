@@ -94,7 +94,8 @@ Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve beli
 - **Sınıf fiyatı (kullanıcı kararı 10 Aralık 2026 (2), §18):** her sınıfın fiyatı farklıdır. Ödenen fiyat = `UnitCost(k)` × sınıfın **taban çarpanı** × **adım**^k (`Formulas.class_cost_mult`; `classes.json` `price`, `price_step`). Ucuz başlayıp her birimde biraz daha hızlı pahalanan sınıflar da, pahalı başlayıp daha yumuşak artan sınıflar da vardır; Evolve ücreti aynı çarpanı kullanır. NajiMon ölçüdür (çarpan 1, adım 1).
 
 {{T:class_prices}}
-- **Ordu sınırı yoktur** (kullanıcı kararı, §18). Fiyattaki `k²` terimi coin katlanarak büyüse de birim sayısını kendiliğinden x20–x40 aralığında tutar; "ordu dolu" durumu oluşmaz.
+- **Ordu sınırı yoktur** (kullanıcı kararı, §18). Fiyattaki `k²` terimi coin katlanarak büyüse de birim sayısını kendiliğinden sınırlar; "ordu dolu" durumu oluşmaz.
+- **Ordu esnetmesi (kullanıcı kararı 14 Aralık 2026 (1), MC Round 26: "10 units hitting 3 instead of 3 units hitting 10"):** birim `content.ARMY_STRETCH` (2,5) kat zayıf, fiyat eğrisi `k` ekseninde aynı kat esner (taban / 2,5, büyüme ^(1/2,5), ivme ^(1/2,5²), sınıfın `price_step`'i ^(1/2,5)); aynı MonCoin ile 2,5 kat birim, aynı toplam güç. Sim oyuncusunda sınıf başına birim F50'de ~38, F100'de ~59 (önce 15 / 23); NajiMon Act 1'de ~7 kez Evolve olur (Fusion'lar için 30+ NajiMon olağandır).
 - **Güç:** temel formun DPS'i `n × dmg × hız × CM × ORT`. `n` = sahnedeki temel birim sayısıdır (§3.7).
 
 Oyuncu bir temel sınıfı ilk kez satın aldığında Majimon sahneye iner (x1). Aynı sınıftan yeni alımlar yapıldıkça sahneye kopya eklenmez; menüden sahnedeki tek Majimon'un içine element renginde bir enerji küresi uçar. Karakter anlık parlar/zıplar, altındaki sayaç (x2, x3...) artar ve belirli eşiklerde saldırı görseli ile gücü doğrudan büyür (FajiMon örneği — tüm sınıflar kendi efektleriyle aynı eşikleri izler):

@@ -51,7 +51,8 @@ PARAMS = {
     "dmg_growth": 1.14,
     "moncoin_base": 1.0,
     "moncoin_growth": 1.24,
-    "nodecoin_base": 1.25,             # 10 Aralik 2026 (7): 1.0 -> 1.25 (Majimon yetenekleri sim'de patlama; run basina Node ilerlemesi yavaslamisti)
+    "nodecoin_base": 1.6,              # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 1.25 -> 1.6 (Boss'a yenilen run'dan sonra alinacak bir Node olsun; bolge 3'te run basina
+                                       #   ~1 Node seviyesi F30 Boss'unu 5 denemeye uzatiyordu). 10 Aralik 2026 (7): 1.0 -> 1.25 (Majimon yetenekleri sim'de patlama; run basina Node ilerlemesi yavaslamisti)
     "nodecoin_growth": 1.18,
     "nodecoin_growth_overflow": 1.19,  # Rebirth: Node Overflow
     # --- Endless (F201-F999): dusman HP'si ayni egriyle (1.23) devam eder; dusman HASARI da 1.23 ile buyur (ana karakter cani
@@ -67,9 +68,11 @@ PARAMS = {
                                         #   altindaki (veya ustundeki) her Endless Boss kesimi = +1 seviye (run sonunda uygulanir)
 
     # --- Boss ---
-    "boss_hp_mult": 20.0,              # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
+    "boss_hp_mult": 65.0,              # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 20 -> 65 (Boss ilk denemede dusmez: alabildigi her Node'u alan
+                                       #   sim oyuncusu Boss'a 1-2 kez yenilir, 2.-3. denemede keser; sim.py cheapest politikasi)
+                                       # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
-    "boss_horde_share": 0.5,           # Boss cani suru carpaninin bu ussuyle buyur (13 Aralik 2026 (13) MC Round 14/14b: 1 -> 0 -> 0.5;
+    "boss_horde_share": 0.9,           # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 0.5 -> 0.9 (gec bolge Boss'lari da 2-3 deneme ister). Boss cani suru carpaninin bu ussuyle buyur (13 Aralik 2026 (13) MC Round 14/14b: 1 -> 0 -> 0.5;
                                        #   Boss tek govdedir; 0 F60'i kartla cok kolaylastirdi, F60 195M -> 109M)
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan (MC Round 11b: v0.23'un 1.0'i geri alindi)
     "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
@@ -237,7 +240,7 @@ PARAMS = {
                                        #   indirimi tek basina Stamina'yi kurtarmiyordu)
     "run_fatigue": 1.0,                # Run Yorgunlugu: run icinde girilen her yeni bolgede Stamina tuketimi x bu (12 Aralik 2026 (5); (6): 1.5 -> 1.0,
                                        #   uzun katlarda dengeli build 2. bolgede Stamina'siz kaliyordu; sinir azalan iade + Gec Yorgunluk)
-    "floor_refund_share": 0.6,         # karar 13 Aralik 2026: savasilan her kat bitince o katta harcanan Stamina'nin bu payi geri
+    "floor_refund_share": 0.75,        # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 0.6 -> 0.75 (en iyi alinabilir build bolgenin Boss'una Stamina'yla varir). Karar 13 Aralik 2026: savasilan her kat bitince o katta harcanan Stamina'nin bu payi geri
                                        #   gelir (eskiden Max Stamina'nin %25'i: bolge 1 bedavaydi, bolge 3'te iade harcamanin
                                        #   gerisinde kaliyordu); Boss kesimi ve Overrun kati vermez
     "floor_refund_decay": 0.0,         # run icinde girilen her yeni bolgede pay bu kadar azalir (karar 12 Aralik 2026 (5); en az 0)
@@ -414,7 +417,7 @@ PARAMS = {
     "swarm_group_size": 3,
     "horde_per_region": 1,             # Suru (karar 10 Aralik 2026 (3)): her kat yuvasi bir paket; paket boyu bolge basina +1
     "horde_max": 20,                   # paket boyu tavani (F191+ 20 canavar); paketin hasari ve coin'i tek canavarinki kadar
-    "horde_member_hp": 0.5,            # Denge v5: paketin cani = tek canavar x max(1, paket boyu x bu deger) (coin ayni)
+    "horde_member_hp": 0.3,            # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 0.5 -> 0.3 (duvar normal katlar degil Boss olsun; bolge 6-8 katlari 50+ sn idi). Denge v5: paketin cani = tek canavar x max(1, paket boyu x bu deger) (coin ayni)
     "dense_from_region": 3,            # 12 Aralik 2026 (6) "From region 3 on, make floors denser so a fought floor takes ~25-30 s"
                                        #   (F200'e kadar; Endless eski 3 grupta, karar (7)):
     "floor_groups_dense": 8,           #   bu bolgeden itibaren kat bu kadar grupta gelir. Kat suresini grup sayisi x haritayi gecis
@@ -539,8 +542,17 @@ CLASSES = [
 # Dusuk sayili baslangic (kullanici karari 2026-12-08): sinif vurus hasarlari x0.25 olceklenir (NajiMon 2.5, FajiMon 4 ...).
 # Oranlar korunur; vuruslar oyunda agirlikli yuvarlamayla tam sayi gorunur.
 UNIT_DMG_SCALE = 0.25
+# Ordu esnetmesi (kullanici karari 14 Aralik 2026 (1), MC Round 26: "10 units hitting 3 instead of 3 units hitting 10";
+# Fusion icin 30+ NajiMon olagan olmali): birim ARMY_STRETCH kat zayif, fiyat egrisi k ekseninde ARMY_STRETCH kat esner
+# (UnitCost'un tabani / f, buyumesi ^(1/f), ivmesi ^(1/f^2); sinifin price_step'i ^(1/f)). Ayni MonCoin ile f kat birim,
+# ayni toplam guc; sinif basina birim F50'de ~15 -> ~37.
+ARMY_STRETCH = 2.5
+PARAMS["unit_cost_base"] = 20.0 / ARMY_STRETCH
+PARAMS["unit_cost_growth"] = round(1.20 ** (1.0 / ARMY_STRETCH), 6)
+PARAMS["unit_cost_accel"] = round(1.04 ** (1.0 / ARMY_STRETCH ** 2), 6)
 for _c in CLASSES:
-    _c["dmg"] = round(_c["dmg"] * UNIT_DMG_SCALE, 2)
+    _c["dmg"] = round(_c["dmg"] * UNIT_DMG_SCALE / ARMY_STRETCH, 3)
+    _c["price_step"] = round(_c["price_step"] ** (1.0 / ARMY_STRETCH), 6)
 # Yetenek alanlari (GDD 4.1, karar 12 Aralik 2026 (3)): her sinifin yetenegi kendi alanina vurur; birincil hedef hep vurulur,
 # ek hedefler (skill_targets - 1) yalnizca alanin icinden secilir. Alanda yeterli canavar yoksa artan ek hedeflerin
 # gucu birincil hedefe biner: toplam yetenek hasari degismez (sim degismez), alan yalnizca hasarin nereye dustugunu

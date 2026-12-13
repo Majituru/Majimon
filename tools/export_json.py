@@ -507,6 +507,10 @@ COMBAT_SCENARIOS = [
       "cp:life": 201, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
+# Ordu esnetmesi (14 Aralik 2026 (1)): senaryo ordulari ayni guc icin ARMY_STRETCH kat birimle kurulur
+COMBAT_SCENARIOS = [(F, nodes, upg, {c: round(n * C.ARMY_STRETCH) for c, n in base.items()},
+                     {c: (st_, units * C.ARMY_STRETCH) for c, (st_, units) in evo.items()})
+                    for F, nodes, upg, base, evo in COMBAT_SCENARIOS]
 COMBAT = []
 SCEN_FLOORS = 4
 SCEN_RELOAD_S = 2.0   # Godot run_tests.gd SCENARIO_RELOAD_S: her kattan once bos sahnede Majimon yetenek sayaclari dolar

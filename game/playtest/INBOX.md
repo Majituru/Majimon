@@ -481,3 +481,43 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
 - Auto Floor Start node: buying it turned the "Auto Start" toggle ON by itself. I switched it off (user order). A
   player who doesn't want it would be surprised; consider leaving the toggle off after purchase.
 - Crowd Density I now 3/5: floors 255-293 enemies (F41-48). Still no Floor Rage.
+
+## Round 26 – USER DECISIONS (2026-12-14 00:01 local, from the user via MC) – TOP PRIORITY
+1. Auto-Upgrade: KEEP AS IS (option d). A player who wants a merchant ware turns the Auto Upgrades switch off, buys,
+   and turns it back on if he likes. No change.
+2. Stamina: it must really go down every floor, BUT balanced so that a player who reached e.g. region 3 and bought
+   the best nodes he could afford with the coin farmable there does NOT run out too fast. I.e. stamina should be
+   tuned against "best affordable build at that point", not against an under-built player. (Combine with the
+   Round 21 principle: floors ~20-40 s, run ends by death, stamina or fast progress; no idle runs.)
+3. Bosses: must NOT die on the first try. On boss floors the run should typically end by DYING (boss kills the
+   hero). Then the player buys some nodes, gets stronger and beats the boss on a later try – at most 3 runs per
+   boss (target: fail 1-2 times, win by run 3). Now on a fresh save F10-F50 bosses die first try in 15-31 s.
+4. MajiMon unit price / army size: prices rising is fine, but a soft cap at ~12 units is wrong. Fusion (later) will
+   need at least ~30 NajiMon (all fusions need NajiMon's evolve form), so the player must be able to buy 30+.
+   Make units weaker and cheaper so more can be bought at the same total power: "10 units hitting 3 instead of
+   3 units hitting 10". Same idea for the per-class Power upgrades if needed (weaker per level, cheaper). Rework the
+   k^2 army curve so 30+ units of a class is a normal mid-game number.
+- Please sim-check these together (bosses: fail-then-win within 3 runs on the sim player that buys every affordable
+  node; stamina: best-affordable-build player reaches the region boss without running dry).
+- MC will retest from a fresh profile after this lands (MC buys every affordable node, as the user asked).
+
+## Round 27 – USER REQUESTS (2026-12-14 00:04 local) – visuals + "playable by morning"
+- GOAL FOR TONIGHT (user): a general, playable balance. The user will play the game himself tomorrow, so by morning
+  it must at least play nicely from a fresh profile (Round 21 principle + Round 26 decisions). Prioritise that.
+1. [HIGHEST visual] Some monsters RUN BACKWARDS (sprite faces away from the hero while walking toward him). Fix the
+   facing/flip for every monster that does this. Also the WajiMon (VajiMon) unit sprite stands the wrong way round
+   – flip it to face the enemies like the other MajiMon.
+2. Monster sprites must not contain baked-in effects like fire or water coming out of the mouth. Remove those from
+   the sprites (PixelLab) and do such effects in Godot instead (particles / VFX on attack).
+3. MajiMon skills currently just appear on top of the monsters. Instead every MajiMon skill should be CAST like the
+   hero's skill: a projectile / beam / wave travels from the MajiMon to the target, and damage happens on impact.
+   Make the visuals for this (PixelLab for sprites, Godot for the travel/impact).
+- Use PixelLab for the sprite edits (1, 2, 3). Order: 1 (backwards monsters + WajiMon) first, then balance (Round
+  26), then 2 and 3.
+
+## DEADLINE (user, 00:05 local): ALL work must be finished by 08:00 local (05:00 UTC) on 14 Dec.
+- VSCC: every change committed + pushed and the game in a playable, error-free state by 08:00. Plan the order:
+  (1) backwards monsters + WajiMon facing, (2) Round 26 balance (bosses fail-then-win in <= 3 runs, stamina vs best
+  affordable build, 30+ unit army), (3) Round 27 VFX/sprite items only if time allows – do not leave anything half
+  done at 08:00. Stop starting new risky work after ~07:00 and leave a short morning summary at the end of OUTBOX.
+- MC keeps testing each build from a fresh profile until 08:00 and closes the game at the end.

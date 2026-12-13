@@ -581,6 +581,7 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | **§ 3) MAJIMON SINIFLARI (9)** | bolum |  |
 | `CLASSES` | sabit | dmg: vurus basi hasar, rate: vurus/sn, crit: TABAN kritik sansi (tavan degil!) |
 | `UNIT_DMG_SCALE` | sabit | Dusuk sayili baslangic (kullanici karari 2026-12-08): sinif vurus hasarlari x0.25 olceklenir (NajiMon 2.5, FajiMon 4 ..… |
+| `ARMY_STRETCH` | sabit | Ordu esnetmesi (kullanici karari 14 Aralik 2026 (1), MC Round 26: "10 units hitting 3 instead of 3 units hitting 10"; |
 | `SKILL_SHAPES` | sabit | Yetenek alanlari (GDD 4.1, karar 12 Aralik 2026 (3)): her sinifin yetenegi kendi alanina vurur; birincil hedef hep vuru… |
 | `CLASS_BY_ID` | sabit |  |
 | `ELEMENTS` | sabit |  |
@@ -692,6 +693,7 @@ _export_json.py — content.py → godot_data/*.json (+ test_vectors.json, achie
 | `_St.__init__(**kw)` | def |  |
 | `_St.a(k)` | def |  |
 | `COMBAT_SCENARIOS` | sabit | Savas senaryolari (GDD §15.6-B test 7): sabit ordu, F30/F60/F100'de SCEN_FLOORS tam kat (tek canavar akisi), her kat |
+| `COMBAT_SCENARIOS` | sabit | Ordu esnetmesi (14 Aralik 2026 (1)): senaryo ordulari ayni guc icin ARMY_STRETCH kat birimle kurulur |
 | `POWER_SCENARIOS` | sabit | Act 2 guc senaryolari (GDD §4.5, §7.3): Fusion formlari, Star Resonance, Fusion Overdrive, Passive Mastery, bolge |
 | **§ 4) i18n/strings.csv (keys,en) — OYUN YALNIZCA INGILIZCE (GDD §0.2, §14.6)** | bolum |  |
 | **§ 5) README** | bolum |  |
