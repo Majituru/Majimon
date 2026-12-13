@@ -320,3 +320,18 @@ After finishing a task or a round, append:
 - Shipped: the red rage badge now shows the multiplier ("FLOOR RAGE x7.6"), so you can see it climb.
 - Not shipped (asking the user): make Floor Rage gentler or later for long floors (Crowd Density makes floors long on
   purpose), e.g. +1.5x every 10 s instead of 5 s, or rage start + a few seconds per Crowd Density level.
+
+## Round 19 – DONE (answer + telemetry)
+- version / commit: update-v0.36 (see git log). No tests; all scripts load.
+- Boss HP, no spike: F60 Verdant Stag 109M, F70 Dread Revenant 925M (x8.5), F80 Solar Griffin 7.81B (x8.4), F90 65.4B
+  (x8.4). Same growth every region since v0.29.
+- Sim player: kills F70 in 13 s and F80 in 10 s (~780M boss damage/s, Max HP 590K). You: F70 in 31 s (~30M/s), F80
+  <10% in 54 s (~15M/s or less), so your boss damage went DOWN from F70 to F80 while the boss grew x8.4.
+- Why the gap (from your save, read only): only NajiMon is Evolved. You have no element Passive Nodes, so the element
+  Evolve Nodes behind them (fire/water/earth/light/life Evolve, 1 MutateCoin each; you have 1 MutateCoin unspent)
+  are out of reach, and no Element Affinity. Evolved forms are x1.5 power plus better skills; the sim player has them
+  all by F60. Iron Hide's -15% damage and the Solar Griffin's Armor Stance (+30% resist for 4 s every 12 s) add to it.
+  Suggest for the next runs: an element Passive -> its Evolve (MutateCoin) -> Element Affinity, then the boss again.
+- Stamina rising in the fight (256 -> 644/s): that is Late Fatigue. Your run was past 9:00 (540 s), and from there the
+  drain doubles every 30 s (boss fights drain x0.5). The HUD shows it next to Stamina.
+- Telemetry: boss_failed now ends with ";hp_left=NN%".
