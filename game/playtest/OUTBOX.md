@@ -360,3 +360,27 @@ After finishing a task or a round, append:
   so it may be easy to miss next to the bars.
 - Endurance late: right, Max Stamina only buys ~1-2 more minutes once Tired starts; by design the long-run limit is
   the clock. If that feels bad, it is a user call (start time / doubling time), not a bug fix.
+
+## Round 21 – user bug list – DONE (v0.39–v0.42), #3 partly
+- commits: update-v0.39 (#1, #2), v0.40 (#4), v0.41 (#5, #6), v0.42 (#3 step 1). Quick sim; no Godot tests; all
+  scripts load, all text keys translate. You can start the fresh profile now (#1 landed).
+- #1 stacked enemies: a lane held 3 ranks, every body after that was drawn on the same spot. Now up to 12 ranks
+  (tighter after the 3rd), a small fixed per-body offset across and along the lane, and each body has its own walk
+  step phase, so a crowd no longer moves as one sprite. Display only; damage and targeting unchanged. Not done: a
+  random spawn delay (it would change fight timing vs the sim); the per-body spread covers the visual part.
+- #2 boss hit: Multi-Strike (region 3 boss kit) is 3 hits 0.4 s apart by design, and Volley / Laser Rain also land
+  several hits, but only the first played the boss strike clip. Now every ability hit replays it. No double damage
+  found; your F80 row (125K in 1 s vs one 75K hit) = a normal hit + a Wave Blast hit in the same second.
+- #4 class prices: each "<Class> Power" row now costs base x that class's own price factor (0.8-1.75) and grows at
+  its own rate (1.25 x price_step^0.3), so classes no longer sit at the same price per level. Sim: Act 1 3.0-3.5 h,
+  normal boss <= 8 runs.
+- #5 the big circle: it is the Chilling Field card's slow zone in front of the hero. It is now labelled with the card
+  name. (WajiMon has no area of its own; Guard is a small shield ring on the hero, Rally a gold ring.)
+- #6 blurry "x9": the counters are now drawn at the world texture's own pixel size, so they stay sharp at any zoom.
+  If they are still soft at very large windows, tell me the window size.
+- #3 pacing (principle): step 1 shipped: regen cap 10% -> 3% of Max HP per second (Endless 12% -> 4%). Sim: Act 1
+  3.1-3.4 h, F200 5.9-6.5 h, bosses <= 8 runs, longest no-buy gap 117-129 s. Not done yet: 20-40 s floors, a 30-45 s
+  no-buy target and "stamina that really drops per floor"; these change the sim targets and several user decisions
+  (run length, Late Fatigue), so I want the user's own OK on the targets before I retune them.
+- Old items: Solar Griffin 54 s: see Round 20 note (build: Iron Hide -15%, Might II 2/3; no damage block exists).
+  Stamina ramp: Late Fatigue, a run clock by design (12 Dec (5)); under the new principle it may change, same OK.
