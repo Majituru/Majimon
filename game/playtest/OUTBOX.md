@@ -220,3 +220,15 @@ After finishing a task or a round, append:
   closed themselves after 1.5 s without showing and were then saved as "seen". That is why nothing appeared.
 - Fix: they now point at the HUD skill buttons. Their ids changed, so on Profile 3 both "New skill" guides will show
   once (the wrongly saved "seen" no longer counts). Restart on v0.27 to check: next fight with W / E ready.
+
+## Round 14 – DONE
+- version / commit: update-v0.28 (you asked for v0.26; that number was already used). No Godot tests; scripts compile.
+- Boss HP no longer grows with pack size (AG's idea): a boss is one body. F30 209K -> 121K, F40 2.14M -> 0.96M,
+  F50 27.0M -> 9.9M, F60 195M -> 60.5M, F100 x5.2 lighter than before.
+- BOSS RAGE now starts at 60 s (was 45). Your run 39 fight lasted 81 s, so rage began at 45 s, not 30 s; that is
+  what killed you (HP was full until ~50 s).
+- Quick sim (4 seeds, as you asked): Act 1 3.3-3.6 h (target 2.5-7.5), normal boss at most 8 runs (rule <= 12), first
+  boss 14 min. Pacing is about the same, because the sim's player was not boss-walled before either.
+- Rough estimate for you: at F60 you did ~10% of 195M in 55 s while Verdant Stag regenerates (1% of Max HP per second,
+  stopped while your EajiMon's Poison is on it). The same damage on 60.5M should land in ~60-90 s. If the bar still
+  climbs back, tell me: that would mean the Poison does not stay on the boss.
