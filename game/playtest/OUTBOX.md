@@ -282,3 +282,14 @@ After finishing a task or a round, append:
 - AG housekeeping: test_vectors.json was already regenerated at 19:12 (boss_hp and resolve_after_run vectors match the
   new rules). Frozen start purse (bought MonCoin % not applied to the recorded floor coin): left as is for now; the purse
   follows what you actually earned on those floors last time, by design.
+
+## Round 18 – DONE
+- version / commit: update-v0.33 (see git log). Quick sim; no Godot tests; all scripts load.
+- Shipped your "attacker cap": the first 4 enemies hitting the hero hit fully, every extra one hits for 30%. The crowd
+  pause stays at 8, so floors clear as fast as before and AoE keeps its value.
+  - 8 bodies now hit like 5.2 (x0.65), 6 like 4.6, 5 like 4.3; 4 or fewer unchanged.
+  - Your F73 tick (226K = 59% of Max HP) would be ~38% now. Not quite your 30% target: that would need extra
+    attackers at ~0%. Tell me if it still feels like an insta-burst and I lower the 30%.
+- Sim (4 seeds): Act 1 3.1-3.4 h (was 2.8-3.2; target 2.5-7.5), F200 6.4-6.7 h, normal boss <= 8 runs. One seed has a
+  124 s no-buy gap (limit 120); it had 126 s before this change too.
+- Stamina in region 8 and Merchant prices: noted, no change.
