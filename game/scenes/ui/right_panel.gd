@@ -139,7 +139,7 @@ func _select_tab(i: int) -> void:
 ## Opens the tab a guide points into (GDD 12.4).
 func guide_prepare(id: String) -> void:
 	match id:
-		"upgrades":
+		"upgrades", "over_cap":
 			_select_tab(0)
 		"buy_majimon", "evolve":
 			_select_tab(1)
@@ -163,6 +163,10 @@ func guide_rect(id: String) -> Rect2:
 			c = _tab_nodes[2]["button"]
 		"auto_strike":
 			c = _auto["strike"]["button"]
+		"over_cap":
+			var line := Guide.over_cap_line(RunManager.run)
+			if _rows.has(line):
+				c = _rows[line]["panel"]
 	if c == null or not c.is_visible_in_tree():
 		return Rect2()
 	var p := c.get_parent()

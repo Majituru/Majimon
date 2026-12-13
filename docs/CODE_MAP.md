@@ -2293,6 +2293,7 @@ _class_name Guide · extends RefCounted — Guides (GDD 12.4): the first time th
 | `begin(id: String, run: RunState)` | static func | Remembers where the player stands when a guide opens (to see the action happen). |
 | `done(id: String, run: RunState)` | static func | The player did what the guide shows (or it is no longer possible): the guide closes and the game goes on. |
 | `evolve_class(run: RunState)` | static func | The first class that can Evolve now ("" when none). |
+| `over_cap_line(run: RunState)` | static func | The first always-visible Upgrade row over its soft cap ("" when none): the Upgrade Cap hint (MC Round 9b). |
 | `ready_skill()` | static func | The first hero skill that is ready ("" when none). |
 
 ### game/scripts/systems/hero_anim.gd
@@ -2856,7 +2857,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 399 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 401 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)

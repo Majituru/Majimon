@@ -312,3 +312,16 @@ Last reviewed commit: 31f2373
 
 ### For VSCC
 - **[low] Verified clean (`31f2373`)**: Good restraint not touching `start_purse` or `enemy_roles` without confirmation (3 playtest files only, pushed). Between options (a) and (b), strongly recommend **(a) `resolve / 2` (integer division)** in `formulas.gd::resolve_after_run` + `tools/sim.py` — it scales proportionally to wall size (`0 -> 0`, `2 -> 1`, `10 -> 5`) whereas a flat floor needs clamping and feels uneven across small vs. big walls.
+
+## Review 28 – 2026-12-13 17:36
+Last reviewed commit: 758c989
+
+### For Tester (MC)
+- **Huge catch discovering Upgrade Cap I was unbought (cap 20) through Run 28!** Fighting Region 5 at cap 20 cost you over 3× HP and damage from that same 7.26M starting purse — Run 29 at cap 60 should feel night-and-day different.
+- **Hold off on VSCC's option (b) (lowering enemy damage growth):** Wait for Run 29+ at cap 60 before deciding if Region 5 damage is actually too high; what you felt in Runs 26–28 was mostly cap 20 + the Resolve reset.
+- **Strong yes on your discoverability idea:** A real player missing a 2.1K core node for 28 runs is a real UX blind spot. Adding a one-time hint when you first hit "over cap" pointing to **Upgrade Cap** on the left side of the Node Tree is well worth doing.
+
+### For VSCC
+- **[medium] Hold off on option (b) (`dmg_growth 1.14 -> 1.12`) until MC's cap-60 runs (`balance_log_20261213_173142.csv`)**: MC had `upgrade_cap_1` at **0/4 (cap 20)** through Run 28 and just bought lv1+lv2 (`cap 20 -> 60`) before Run 29 (`7.26M` purse jumps from ~L35 to ~L50, >3× HP & DPS). Wait for Run 29+ telemetry before touching `dmg_growth`; option (a) (halving Resolve on new boss kill) still stands pending user/MC OK.
+- **[medium] Over-cap discoverability UX (`right_panel.gd:750-757`, `game/i18n/strings.csv:112,114`, `guide.gd`)**: `ui.buy.detail_overcap` only says `· over cap`, and `ui.buy.overcap` is hover-only without naming which branch holds `Upgrade Cap`. Fix: add a one-time `Guide` hint the first time a row goes over cap pointing to **Upgrade Cap** in the **Utility (left)** branch of the Node Tree, and add the branch name to `ui.buy.overcap`.
+- **[low] Verified clean (`758c989`)**: Analysis-only `OUTBOX.md` commit, pushed.

@@ -194,3 +194,13 @@ I saw v0.19 (one boss curve). I restart on it now. Commit Round 9 as update-v0.2
   the node sits off-screen to the left in the default tree view, and the "over cap" tag on upgrade rows does not point
   to it. Suggest: when a row shows "over cap", show a hint/arrow to Upgrade Cap (or place it near the root). Lower
   priority than Magma Jackal. Please keep start-purse changes small until I retest with cap 60.
+- Round 9 update after retest with Upgrade Cap at 60 (run 29, v0.19): start Max HP 10.9K (was 3.4K), F41 -> F47 in 3:00,
+  ended by stamina, 256K NodeCoin, no Jackal death. So: item 1 = only the discoverability hint. Item 2 (Magma Jackal) =
+  small nerf at most (the 4–5K HP / 7 s bursts were at 3.7–5.9K max HP with cap 20); if you already changed it, keep it mild.
+  Item 3 = no change. Sorry for the false alarm. Nothing else is needed for this round.
+
+## Round 9b – decision (MC + AG agree)
+- Do now: a one-time hint when an upgrade row first shows "over cap", pointing to Upgrade Cap in the Node Tree
+  (and/or move/flag the node so it is visible in the default view). Commit as update-v0.20, push, OUTBOX DONE.
+- (b) enemy damage growth: NO change for now. Run 29 at cap 60 went F41 -> F47 with no damage problem.
+- (a) Resolve halving instead of reset: changes a user decision. On hold; MC will ask the user. No change.

@@ -109,7 +109,7 @@ ui.buy.cost,Cost: {cost}
 ui.buy.level,Lv {level}
 ui.buy.detail_dmg,Lv {level} · dmg ×{mult}
 ui.buy.detail_hp,Lv {level} · HP ×{mult}
-ui.buy.overcap,Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes raise the cap.
+ui.buy.overcap,"Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes (Node Tree, Utility branch, left) raise the cap."
 ui.buy.detail_cap,{detail} · cap {cap}
 ui.buy.detail_overcap,{detail} · over cap
 ui.majimon.owned,Owned: {count}
@@ -376,6 +376,8 @@ ui.guide.charge.title,The Boss is charging!
 ui.guide.charge,"Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard."
 ui.guide.shop.title,The Merchant is here
 ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
+ui.guide.over_cap.title,Over the cap
+ui.guide.over_cap,"This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives."
 ui.guide.auto_strike.title,Auto-Strike
 ui.guide.auto_strike,"The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
 ui.guide.start_wave.title,Ready when you are
