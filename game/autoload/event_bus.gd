@@ -66,6 +66,12 @@ signal chest_opened(pos: Vector2, moncoin: float, nodecoin: float)
 signal floor_overrun(floor_num: int)
 ## A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot.
 signal majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)
+## An enemy's attack landed on the hero (display only, MC Round 27: monster sprites carry no baked-in fire or water;
+## world_view draws the strike in the region's element colour).
+signal enemy_struck(enemy: Dictionary)
+## A Majimon form cast its skill (MC Round 27): the spell flies from the form to `enemy` for `seconds`; the damage and
+## the area flash come when it lands (majimon_attacked / majimon_skill_area).
+signal majimon_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)
 ## A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect).
 signal majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)
 ## A Majimon skill struck its area (GDD 4.1): areas [[shape, size px], ...] (content.SKILL_SHAPES), points = world

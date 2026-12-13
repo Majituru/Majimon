@@ -87,7 +87,7 @@
   "body": "quad",
   "subject": "a small tan and cream fox pup with big ears and a bushy tail, on four legs"
  },
- "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death. Olum duz olumdur (karar 9 Aralik 2026): vurus, kesik ya da carpma efekti cizilmez, nasil oldurulecegi sprite'a bagli degildir. death_from: uretilmis klipte vurus izi tasiyan ilk karelerin sayisi (varsayilan UNIT_DEATH_FROM); death-trim bu kareleri PixelLab'teki klipten de atar. walk_reverse: PixelLab yurume klibini geri geri yurur cizdi (ayaklar ters kayar, MC Round 27); kareler ters sirayla oynar (art_import.unit_anims).",
+ "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death. Olum duz olumdur (karar 9 Aralik 2026): vurus, kesik ya da carpma efekti cizilmez, nasil oldurulecegi sprite'a bagli degildir. death_from: uretilmis klipte vurus izi tasiyan ilk karelerin sayisi (varsayilan UNIT_DEATH_FROM); death-trim bu kareleri PixelLab'teki klipten de atar. walk_reverse: PixelLab yurume klibini geri geri yurur cizdi (ayaklar ters kayar, MC Round 27); kareler ters sirayla oynar (art_import.unit_anims). Attack Clean / Skill Clean: ayni klibin efektsiz hali (Round 27: sprite icinde ates, su, isin, kesik izi olmaz; efekt Godot cizer); varsa oyun bunu kullanir (art_import.unit_anims).",
  "enemy_moves": {
   "quad": {
    "Idle": "idle in place: breathing heavily, the chest rises and falls, the head shifts slightly and the tail sways; all four feet stay planted; it ends in exactly the pose it started in",
@@ -145,7 +145,8 @@
    "body": "quad",
    "subject": "a huge brown wolf-bear beast with pale branching antlers wrapped in thorny green vines, on four legs with big claws",
    "Attack": "attacking: it rears up on its hind legs and slams one huge clawed front paw down in front of it, then returns to its ready stance",
-   "Skill": "special attack: it plants its feet, throws its head back in a roar and shakes its vine-wrapped antlers, a volley of sharp green thorns flies out of the antlers toward the left side of the image, then it returns to its ready stance; nothing flies to the right"
+   "Skill": "special attack: it plants its feet, throws its head back in a roar and shakes its vine-wrapped antlers, a volley of sharp green thorns flies out of the antlers toward the left side of the image, then it returns to its ready stance; nothing flies to the right",
+   "Skill Clean": "special attack: it rears onto its hind legs and roars with its head thrown back, then stamps back down, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "thorn_lasher": {
    "body": "plant",
@@ -163,19 +164,22 @@
    "death_from": 4,
    "body": "plant",
    "subject": "a carnivorous plant creature with a wide open fanged mouth, green purple-spotted skin and clusters of purple spore berries on its back, standing on root feet",
-   "Attack": "attacking: it leans back, its mouth swells and it spits a ball of purple poison spores forward, then returns to its ready stance"
+   "Attack": "attacking: it leans back, its mouth swells and it spits a ball of purple poison spores forward, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: its big mouth opens wide and it lunges forward in a biting snap, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "briar_viper": {
    "body": "crawl",
    "subject": "a thin green snake with rows of thorns along its back, coiled with its head raised",
-   "Attack": "attacking: it coils back, then strikes its head forward in a lightning-fast bite with fangs bared, then returns to its ready stance"
+   "Attack": "attacking: it coils back, then strikes its head forward in a lightning-fast bite with fangs bared, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it coils back, then strikes forward with its open fanged mouth in a quick bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ironbark_colossus": {
    "body": "biped",
    "subject": "a giant golem made of mossy rocks and twisted ancient tree roots, with a wooden bearded face and huge stone fists, standing upright",
    "Attack": "attacking: it raises both huge stone fists over its head and smashes them down on the ground in front of it, dust and small rocks burst up, then returns to its ready stance",
    "Skill": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, its roots tighten and the rock plates glow faintly green while it braces, then it lowers its arms and returns to its ready stance",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Skill Clean": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, then lowers its arms, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "reef_ripper": {
    "body": "bug",
@@ -186,13 +190,15 @@
   "coral_hulk": {
    "body": "biped",
    "subject": "a hulking dark teal sea brute with pink coral growing over its shoulders and head and big fists, standing upright",
-   "Attack": "attacking: it winds one big fist back and throws a heavy punch forward with a splash of water, then returns to its ready stance"
+   "Attack": "attacking: it winds one big fist back and throws a heavy punch forward with a splash of water, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it raises one coral-covered arm and swings it forward in a heavy backhand, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "brine_spitter": {
    "body": "quad",
    "subject": "a blue frog-like amphibian with fin crests and two huge puffed white cheeks, crouching on four legs",
    "Attack": "attacking: its cheeks swell even bigger, then it shoots a thin fast jet of water forward from its mouth and the cheeks deflate, then returns to its ready stance",
-   "Walk": "hopping forward in place: it crouches, makes a short hop and lands, again and again, its big cheeks wobbling"
+   "Walk": "hopping forward in place: it crouches, makes a short hop and lands, again and again, its big cheeks wobbling",
+   "Attack Clean": "attacking with its body only: its cheeks swell even bigger, then it lunges its head forward with its mouth open and the cheeks deflate, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "skim_fin": {
    "body": "float",
@@ -207,7 +213,8 @@
    "Idle": "idle in place: its big head pulses slowly and the tips of its tentacles curl and uncurl; it ends in exactly the pose it started in",
    "Walk": "crawling forward in place on its tentacles: the tentacles reach forward and pull in rolling waves while the big head bobs",
    "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its tentacles go limp and it slumps flat on the ground, then its body breaks apart into small drifting particles that fade away until nothing is left",
-   "Skill": "special attack: it lifts several tentacles up, its crown glows and glowing blue orbs of water form above it and are hurled forward, then returns to its ready stance"
+   "Skill": "special attack: it lifts several tentacles up, its crown glows and glowing blue orbs of water form above it and are hurled forward, then returns to its ready stance",
+   "Skill Clean": "special attack: it raises all its tentacles high, then slams them down forward together, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "talon_harpy": {
    "death_from": 4,
@@ -219,13 +226,15 @@
    "death_from": 4,
    "body": "quad",
    "subject": "a huge ram with big curled horns and a thick fleece of grey storm cloud with small sparks of lightning, on four hooved legs",
-   "Attack": "attacking: it lowers its horned head, charges a short step and butts forward hard with a gust of wind, then returns to its ready stance"
+   "Attack": "attacking: it lowers its horned head, charges a short step and butts forward hard with a gust of wind, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it lowers its curled horns and charges a short step forward in a hard head-butt, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "gale_hawk": {
    "body": "float",
    "subject": "a blue and white hawk in flight with its wings spread wide and teal wind trails on the wing tips",
    "Attack": "attacking: it beats both wings forward in one sharp stroke and throws a curved teal blade of wind forward, then returns to its ready stance",
-   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its wings fold and it drops to the ground, then the whole body breaks apart into small drifting feathers and particles that fade away; the last frames are completely empty, nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its wings fold and it drops to the ground, then the whole body breaks apart into small drifting feathers and particles that fade away; the last frames are completely empty, nothing is left",
+   "Attack Clean": "attacking with its body only: it beats its wings once and dives a short way forward, raking with its talons, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "zephyr_wisp": {
    "death_from": 4,
@@ -233,7 +242,8 @@
    "subject": "a small spinning white and blue whirlwind with two glowing eyes",
    "Attack": "attacking: it spins faster, stretches forward and lashes out with a whip of wind, then shrinks back to its normal spin, then returns to its ready stance",
    "Walk": "spinning forward in place: the funnel of wind whirls round and round quickly and sways from side to side",
-   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its spin slows and the funnel unravels into loose wisps of air that drift apart until nothing is left"
+   "Death": "defeated, a plain death with no hit: nothing strikes it and no slash, weapon, spark or impact effect is drawn; it weakens, its spin slows and the funnel unravels into loose wisps of air that drift apart until nothing is left",
+   "Attack Clean": "attacking with its body only: its spinning body leans forward and spins faster as it rams a short way forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "tempest_roc": {
    "body": "biped",
@@ -241,41 +251,50 @@
    "Attack": "attacking: it sweeps both huge wings forward in one powerful clap that sends out a shockwave of wind and lightning, then returns to its ready stance",
    "Idle": "idle in place: it breathes, its raised wings shift slightly and small sparks of lightning flicker along the feathers; it ends in exactly the pose it started in",
    "Walk": "striding forward in place on its big taloned feet: the feet step one after the other, the raised wings bob with each step",
-   "Skill": "special attack: it keeps its wings raised as they are, throws its head forward and screeches with its beak wide open, sparks crackle along its feathers and three small crackling balls of lightning fly out of its beak one after another toward the left side of the image; every effect has faded away by the end and it is back in its ready stance"
+   "Skill": "special attack: it keeps its wings raised as they are, throws its head forward and screeches with its beak wide open, sparks crackle along its feathers and three small crackling balls of lightning fly out of its beak one after another toward the left side of the image; every effect has faded away by the end and it is back in its ready stance",
+   "Attack Clean": "attacking with its body only: it beats its huge wings once and rakes forward with its talons, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it spreads its huge wings wide and holds them high, then brings them down forward in one strong beat, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "magma_jackal": {
    "body": "quad",
    "subject": "a lean black jackal with cracked rock skin, glowing orange lava cracks and embers dripping from its jaws, on four legs",
-   "Attack": "attacking: it lunges its head forward and snaps its glowing jaws in a fiery bite with a small burst of flame, then returns to its ready stance"
+   "Attack": "attacking: it lunges its head forward and snaps its glowing jaws in a fiery bite with a small burst of flame, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it lunges its head forward and snaps its jaws in a fast bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "basalt_shell": {
    "body": "biped",
    "subject": "a hulking golem of black volcanic rock with glowing orange lava cracks and huge boulder fists, standing upright",
    "Attack": "attacking: it winds one huge rock fist back and throws a heavy punch forward with a spray of lava sparks, then returns to its ready stance",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Attack Clean": "attacking with its body only: it winds one huge rock fist back and throws a heavy punch forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "cinder_salamander": {
    "body": "quad",
    "subject": "a red salamander with flames along its back and a long curled flaming tail, low on four legs",
-   "Attack": "attacking: it rears its head back, then spits a glowing ball of embers forward from its mouth, then returns to its ready stance"
+   "Attack": "attacking: it rears its head back, then spits a glowing ball of embers forward from its mouth, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it rears its head back, then snaps its head forward with its jaws open in a quick bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ember_beetle": {
    "death_from": 4,
    "body": "bug",
    "subject": "a small round beetle with a glowing orange lava shell and dark legs",
    "Attack": "attacking: it hops forward and rams with its glowing shell in a small burst of sparks, then hops back, then returns to its ready stance",
-   "Walk": "hopping forward in place: it crouches and makes quick small hops again and again, its shell glowing"
+   "Walk": "hopping forward in place: it crouches and makes quick small hops again and again, its shell glowing",
+   "Attack Clean": "attacking with its body only: it rears up on its back legs and slams its shell down forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "vulcan_wyrm": {
    "body": "quad",
    "subject": "a giant wingless lava dragon with red scales, dark horns, glowing lava cracks and a flaming tail tip, on four clawed legs",
    "Attack": "attacking: it rears its head back, then thrusts it forward with jaws wide open and breathes a short cone of fire, then returns to its ready stance",
-   "Skill": "special attack: it raises its head and its flaming tail to the sky and roars, burning embers shoot up from its tail and rain down in front of it, then returns to its ready stance"
+   "Skill": "special attack: it raises its head and its flaming tail to the sky and roars, burning embers shoot up from its tail and rain down in front of it, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it rears its head back, then snaps its head forward in a heavy bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it rears its head high, then lunges its head forward with its jaws wide open, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "sap_mantis": {
    "body": "bug",
    "subject": "a giant emerald green praying mantis with leaf-shaped wings and two sharp scythe arms, on thin legs",
-   "Attack": "attacking: it raises both scythe arms and slashes them forward one after the other in a quick double cut, then folds them back, then returns to its ready stance"
+   "Attack": "attacking: it raises both scythe arms and slashes them forward one after the other in a quick double cut, then folds them back, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it raises both scythe arms and slashes them down forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "heartwood_bull": {
    "body": "quad",
@@ -286,7 +305,8 @@
    "body": "float",
    "subject": "a giant fluffy cream moth with dark pink wings patterned with glowing flowers, hovering",
    "Attack": "attacking: it flutters its wings hard and fires a beam of glowing golden pollen forward from its body, then returns to its ready stance",
-   "Walk": "fluttering forward in place: its big wings beat slowly and softly and its fluffy body bobs up and down"
+   "Walk": "fluttering forward in place: its big wings beat slowly and softly and its fluffy body bobs up and down",
+   "Attack Clean": "attacking with its body only: it flutters forward and strikes with the edge of its wings, then flutters back, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "canopy_hopper": {
    "body": "bug",
@@ -299,27 +319,32 @@
    "subject": "an ancient forest stag made of bark and green leaves with huge branch antlers covered in pink blossoms, on four slender legs",
    "Attack": "attacking: it lowers its head, steps forward and sweeps its huge blossoming antlers upward in a heavy strike, petals scatter, then returns to its ready stance",
    "Skill": "healing bloom: it raises its head, its antlers glow green, the blossoms open and soft green light and petals swirl around its body, then it returns to its ready stance",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Attack Clean": "attacking with its body only: it lowers its branch antlers and thrusts them forward in a goring charge, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it rears up on its hind legs, then stamps its front hooves down hard, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "marrow_ripper": {
    "body": "biped",
    "subject": "a hunched pale grave ghoul with bony ribs and very long bone claws, crouching on two legs with its claws near the ground",
    "Attack": "attacking: it raises one long clawed arm and swings it down forward in a heavy raking slash, then returns to its ready stance",
    "Walk": "loping forward in place in a hunched crouch: its legs shuffle and its long clawed arms swing low",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Attack Clean": "attacking with its body only: it slashes forward with one long bony claw, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ossuary_hulk": {
    "body": "biped",
    "subject": "a hulking dark golem covered in plates of broken white bone armour, with big fists, standing upright",
    "Attack": "attacking: it lifts one huge bone-plated fist and hammers it down forward, then returns to its ready stance",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Attack Clean": "attacking with its body only: it swings one massive bone fist forward in a heavy punch, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "wail_specter": {
    "body": "float",
    "subject": "a floating purple ghost with a screaming hollow face, clawed hands and a wispy tail of mist",
    "Attack": "attacking: it throws its head back in a scream, then hurls a glowing purple soul orb forward from its hands, then returns to its ready stance",
    "Walk": "drifting forward in place: its misty body ripples and sways and its wispy tail trails and waves",
-   "Death": "defeated: it wails, its misty body thins and tears apart into wisps of purple smoke that drift upward until nothing is left"
+   "Death": "defeated: it wails, its misty body thins and tears apart into wisps of purple smoke that drift upward until nothing is left",
+   "Attack Clean": "attacking with its body only: it lunges forward and swipes with one ghostly clawed hand, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "dusk_bat": {
    "death_from": 4,
@@ -334,12 +359,15 @@
    "Idle": "hovering in place: its robes and purple flames flicker and ripple and it bobs slowly; it ends in exactly the pose it started in",
    "Walk": "gliding forward in place: its robes and purple flames stream behind it as it floats",
    "Death": "defeated: it recoils, its purple flames gutter out, its robes collapse inward and it dissolves into wisps of purple smoke that drift upward until nothing is left",
-   "Skill": "special attack: it thrusts both clawed hands out toward the left side of the image, its purple flames flare and several glowing purple soul bolts shoot out of its hands one after another, flying to the left, then it returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image."
+   "Skill": "special attack: it thrusts both clawed hands out toward the left side of the image, its purple flames flare and several glowing purple soul bolts shoot out of its hands one after another, flying to the left, then it returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
+   "Attack Clean": "attacking with its body only: it sweeps both clawed hands forward in a raking strike, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it thrusts both clawed hands out forward with its body leaning forward, then pulls back, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "sunmane_lion": {
    "body": "quad",
    "subject": "a white marble-skinned lion with a big golden mane and a golden tail tuft, on four legs",
-   "Attack": "attacking: it rears up slightly and swipes forward with one glowing golden paw, then returns to its ready stance"
+   "Attack": "attacking: it rears up slightly and swipes forward with one glowing golden paw, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it rears up and swipes forward with one big front paw, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "alabaster_rhino": {
    "body": "quad",
@@ -350,30 +378,36 @@
    "death_from": 4,
    "body": "float",
    "subject": "a white and gold owl with crystal feathers in pale rainbow colours and its wings spread wide, hovering",
-   "Attack": "attacking: its eyes glow bright and it fires a thin piercing beam of golden light forward, then returns to its ready stance"
+   "Attack": "attacking: its eyes glow bright and it fires a thin piercing beam of golden light forward, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it spreads its wings wide, then lunges forward and rakes with its talons, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "halo_firefly": {
    "body": "float",
    "subject": "a small golden firefly with clear wings and a bright glowing yellow tail",
    "Attack": "attacking: it darts forward and jabs with its glowing tail in a small flash of light, then darts back, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
-   "Walk": "buzzing forward in place: its wings blur with fast beats, its glowing tail pulses and its body bobs"
+   "Walk": "buzzing forward in place: its wings blur with fast beats, its glowing tail pulses and its body bobs",
+   "Attack Clean": "attacking with its body only: it darts forward and jabs with its tail, then darts back, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "solar_griffin": {
    "body": "quad",
    "subject": "a giant griffin with a white eagle head, a golden sun halo, golden wings and a white lion body with gold markings, standing on four legs",
    "Attack": "attacking: it rears up and slashes forward with its two front talons one after the other, then returns to its ready stance",
-   "Skill": "light wave: it spreads its golden wings wide, its halo blazes and a wide crescent wave of golden light sweeps forward from its wings, then it folds them back to its ready stance"
+   "Skill": "light wave: it spreads its golden wings wide, its halo blazes and a wide crescent wave of golden light sweeps forward from its wings, then it folds them back to its ready stance",
+   "Attack Clean": "attacking with its body only: it rears up and rakes forward with its front talons, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it rears up and spreads its wings wide, then sweeps both wings forward in a powerful beat, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "rift_panther": {
    "death_from": 4,
    "body": "quad",
    "subject": "a sleek black-purple panther with tiny stars in its fur and a long curled tail, crouching low on four legs",
-   "Attack": "attacking: it pounces a short step forward and slashes with one front paw, leaving a streak of purple shadow, then returns to its ready stance"
+   "Attack": "attacking: it pounces a short step forward and slashes with one front paw, leaving a streak of purple shadow, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it crouches, then pounces a short way forward and swipes with one paw, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "nebula_crab": {
    "body": "bug",
    "subject": "a huge crab with a shell of jagged purple crystals with glowing cracks, two heavy claws and thick legs",
-   "Attack": "attacking: it raises one heavy crystal claw glowing with purple energy and smashes it down forward, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image."
+   "Attack": "attacking: it raises one heavy crystal claw glowing with purple energy and smashes it down forward, then returns to its ready stance. It keeps facing the left side of the image the whole time and never turns around; the attack travels toward the left side of the image.",
+   "Attack Clean": "attacking with its body only: it raises one heavy crystal claw and smashes it down forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "star_beholder": {
    "body": "float",
@@ -381,7 +415,8 @@
    "Attack": "attacking: its big central eye glows bright, then three thin straight purple laser beams shoot out of the eye horizontally to the left edge of the image, then the glow fades and it returns to its ready pose; nothing is drawn on the right side of the orb",
    "Walk": "floating forward in place: the orb bobs slowly, its eyes blink and the crystal shards circle around it",
    "Death": "defeated: its eyes close, cracks spread across the orb and it shatters into shards and sparks that fade until nothing is left",
-   "walk_reverse": true
+   "walk_reverse": true,
+   "Attack Clean": "attacking with its body only: it pulses, leans forward and rams a short way forward, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "void_leech": {
    "body": "crawl",
@@ -396,7 +431,9 @@
    "Idle": "hovering in place: its long starry body undulates slowly and its fins ripple; it ends in exactly the pose it started in",
    "Walk": "swimming forward through the air in place: its long starry body undulates in slow waves and its fins ripple",
    "Death": "defeated: it recoils, the stars in its body go dark, it sinks to the ground and breaks apart into dark shards and sparks that fade until nothing is left",
-   "Skill": "laser rain: it rears its head up, the glowing lines on its body blaze and many thin purple laser beams fire forward from its body, then it returns to its ready stance"
+   "Skill": "laser rain: it rears its head up, the glowing lines on its body blaze and many thin purple laser beams fire forward from its body, then it returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it coils back, then whips its long serpent body and tail forward in a fast lunge, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it coils its whole serpent body tightly, then uncoils and lashes forward with its head and tail, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "blight_ravager": {
    "body": "quad",
@@ -412,18 +449,22 @@
   "hex_crow": {
    "body": "float",
    "subject": "a giant raven with black feathers edged in dark magenta flames and red eyes, its wings spread, in flight",
-   "Attack": "attacking: it beats its wings forward and flings several small bolts of black and magenta fire forward one after another, then returns to its ready stance"
+   "Attack": "attacking: it beats its wings forward and flings several small bolts of black and magenta fire forward one after another, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it flaps its wings once and pecks forward hard with its beak, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "cinder_wolf": {
    "body": "quad",
    "subject": "a mutated dark grey wolf with a mane and tail of magenta-red flames, on four legs",
-   "Attack": "attacking: it lunges its head forward and snaps its jaws in a fast bite with a flash of magenta flame, then returns to its ready stance"
+   "Attack": "attacking: it lunges its head forward and snaps its jaws in a fast bite with a flash of magenta flame, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it crouches, then lunges forward and snaps its jaws in a fast bite, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "ruinbringer_beast": {
    "body": "quad",
    "subject": "a giant horned beast with a dark stone-like hide, glowing crimson cracks and a mane of black and crimson flames, on four clawed legs",
    "Attack": "attacking: it rears up on its hind legs and smashes both clawed front paws down in front of it, cracks of crimson fire burst from the ground, then returns to its ready stance",
-   "Skill": "special attack: it throws its head back and roars, its flame mane flares and a wide fan of black and crimson fireballs shoots forward, then returns to its ready stance"
+   "Skill": "special attack: it throws its head back and roars, its flame mane flares and a wide fan of black and crimson fireballs shoots forward, then returns to its ready stance",
+   "Attack Clean": "attacking with its body only: it rears up and slams both front claws down on the ground in front of it, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around.",
+   "Skill Clean": "special attack: it rears up high on its hind legs, then slams both front claws down hard on the ground in front of it, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   }
  }
 }

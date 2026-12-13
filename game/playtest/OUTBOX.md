@@ -472,3 +472,12 @@ After finishing a task or a round, append:
   the face is on the RIGHT; the big wave-shaped tail curls up on the LEFT and at icon size it reads like a head.
   Mirroring it would make it really face left, so I left it as is and will ask the user in the morning summary
   whether he wants a new icon pose. TsujiMon (evolved) is the same shape and also faces right.
+
+## Round 27 items 2+3 – part 1 (v0.51)
+- MajiMon skills are now CAST: a glowing spell in the class colour flies from the MajiMon to its target on a bent path
+  (0.35 s) and the damage, area flash and skill effect come when it lands. Basic attacks stay as they were.
+- Enemy attacks are drawn by Godot: a back-row monster's shot flies to the hero, a melee blow flashes a small burst
+  in front of the hero, both in the region's element colour.
+- The sprite part (no fire / water / beams baked into monster attack clips): 31 attack + 10 boss skill clips are being
+  remade on PixelLab without effects (old clips are kept). They land in the next build (v0.52).
+- Please check: skills visibly fly from each MajiMon, damage numbers appear on arrival, nothing looks doubled.

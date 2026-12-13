@@ -95,7 +95,9 @@ Efektler PixelLab'in VFX aracıyla kurulur ve hesaptaki **My effects** listesine
 
 - **Görünür ordu (karar 9 Aralık 2026):** oyuncunun sahip olduğu **her sınıf sahnede görünür**. Bir sınıf tek gövdedir: Evolved formu varsa o çizilir, temel birimleri aynı etikette sayılır (`★5 · x3`); Evolved yoksa temel form ve `xN` görünür. Her Fusion ayrı bir gövdedir. Böylece 9 sınıf ve Fusion'lar {{P:visible_army_max}} yuvaya sığar; daha fazlası olursa en zayıf gövdenin yerini daha güçlü gelen alır, kalanlar "+N" rozetinde toplanır. Hasar hesabı bütün formları kapsar.
 - **Sabit yer:** bir gövde sahneye geldiği yuvada kalır; yeni bir sınıf ya da form gelince kimse yer değiştirmez (yuvalar geliş sırasıyla, ana karaktere en yakın sütundan dolar). Boşalan yuva sıradaki yeni gelene verilir.
-- **Işın / mermi yok (karar 9 Aralık 2026):** Majimon'lardan hedefe uçan ışın çizilmez. Saldırıyı Majimon'un saldırı klibi ve canavarın üstündeki vuruş efekti gösterir.
+- **Temel saldırıda ışın / mermi yok (karar 9 Aralık 2026):** Majimon'ların temel saldırısında hedefe uçan ışın çizilmez; saldırıyı Majimon'un saldırı klibi ve canavarın üstündeki vuruş efekti gösterir.
+- **Yetenek büyü gibi atılır (14 Aralık 2026 (2), kullanıcı isteği, MC Round 27):** Majimon yeteneğini kahramanın büyüsü gibi atar: sınıf renginde parlayan bir büyü kavisli yoldan {{P:skill_cast_s}} sn'de hedefe uçar, hasar, alan ve skill efekti büyü varınca gelir (`Army.casting`, `world_view.gd::_draw_casts`; sim yeteneği anında sayar).
+- **Canavar sprite'ında gömülü efekt yok (14 Aralık 2026 (2), kullanıcı isteği):** saldırı / yetenek klibinde ateş, su, ışın, kesik izi çizilmez (`art_anims.json` Attack Clean / Skill Clean); canavarın vuruşunu Godot çizer: Arka Sıra'nın atışı kahramana uçan kısa bir ok, yakın dövüşçünün darbesi kahramanın önünde küçük bir patlama, ikisi de bölgenin element renginde (`EventBus.enemy_struck`, `world_view.gd::_draw_strikes`).
 
 ### 13.3. Ses Tasarımı ve Müzik (kullanıcı isteği 10 Aralık 2026 (3))
 

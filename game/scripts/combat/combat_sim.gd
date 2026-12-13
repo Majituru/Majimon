@@ -626,6 +626,7 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		e["atk"] = float(e["atk"]) - float(e["interval"])
 		e["struck"] = true   # display: the follow-through of its attack clip may play
+		EventBus.enemy_struck.emit(e)
 		var per := float(e["dmg"]) * (1.0 - dr) * rage * crowd   # a pack strikes as one monster until its last member falls
 		if bool(e["ranged"]):
 			per *= ranged_mult

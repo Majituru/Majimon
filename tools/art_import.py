@@ -773,6 +773,9 @@ def char_plan():
     return plan
 
 
+CLEAN_CLIPS = {"attack": "Attack Clean", "skill": "Skill Clean"}   # efektsiz yeniden uretim (MC Round 27); varsa oyun bunu kullanir
+
+
 def enemy_plan(spec=None):
     """Canlandirilacak dusmanlar (CHAR_ENEMY_ACTS): "enemy_<kimlik>" -> char_plan ile ayni bicim + facing, folder.
     Normal dusman Walk, Attack, Death; Region Boss Idle, Walk, Attack, Skill, Death. Sola bakarlar."""
@@ -788,7 +791,8 @@ def enemy_plan(spec=None):
             plan["enemy_" + slug(m["name"])] = {
                 "name": "A%d R%02d - %s" % (r["act"], r["idx"], m["name"]), "sprite": "enemy/%s.png" % slug(m["name"]),
                 "subject": s["subject"], "body": s["body"], "role": m["role"], "region": r["idx"],
-                "anims": {c: s.get(c, moves.get(c)) for c in clips},
+                "anims": dict({c: s.get(c, moves.get(c)) for c in clips},
+                              **{c: s[c] for c in CLEAN_CLIPS.values() if c in s}),
                 "facing": CHAR_ENEMY_FACING, "folder": "3_act1_monsters" if r["act"] == 1 else "6_act2_monsters"}
     return plan
 
@@ -989,7 +993,14 @@ def unit_anims(keys=None):
         out_dir = os.path.join(ART, os.path.dirname(sprite), "anim")
         os.makedirs(out_dir, exist_ok=True)
         base = os.path.splitext(os.path.basename(sprite))[0]
-        for clip in sorted(os.listdir(src)):
+        clips = sorted(os.listdir(src))
+        for clip in clips:
+            out_clip = clip
+            if slug(CLEAN_CLIPS.get(clip, "-")) in clips:
+                continue   # the clean remake of this clip (no baked-in effect, MC Round 27) replaces it
+            for game_clip, clean in CLEAN_CLIPS.items():
+                if clip == slug(clean):
+                    out_clip = game_clip
             frames = [Image.open(f).convert("RGBA") for f in sorted(glob.glob(os.path.join(src, clip, "*.png")))]
             if len(frames) < 4:
                 continue
@@ -1011,7 +1022,7 @@ def unit_anims(keys=None):
             sheet_im = Image.new("RGBA", (CHAR_CANVAS * len(use), CHAR_CANVAS), (0, 0, 0, 0))
             for i, im in enumerate(use):   # klip secimi ham karelerle yapilir, dis cizgi duzeltmesi sayfaya girerken
                 sheet_im.paste(outlined(k, im), (i * CHAR_CANVAS, 0))
-            sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, clip)))
+            sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, out_clip)))
             n += 1
     print("birim animasyon sayfalari:", n)
 

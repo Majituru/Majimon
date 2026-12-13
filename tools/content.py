@@ -161,6 +161,8 @@ PARAMS = {
     "mouse_area_max": 1.5,             # yerlesik alan en cok +%150 (yaricap x2.5; ~F91'de dolar)
     "mouse_base_radius_px": 28,        # alan vurusunun taban yaricapi (x harita olcegi CombatSim.area_scale); mouse_area_pct yokken vurus
                                        #   TEK hedeflidir; 13 Aralik 2026 (6) MC Round 3b: 18 -> 28 (alan gorunmuyordu)
+    "skill_cast_s": 0.35,              # 14 Aralik 2026 (2), MC Round 27: Majimon yetenegi Majimon'dan hedefe ucar, hasar varinca islenir
+                                       #   (Godot; sim yetenegi aninda sayar, gecikme kat suresinde ihmal edilir)
     "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
     "mouse_crit_base": 0.05,
 

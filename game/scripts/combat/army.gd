@@ -10,6 +10,8 @@ var execute := 0.0
 var fx := {}
 ## Majimon skills cast this run (Cataclysmic Convergence counts them).
 var skills_cast := 0
+## Skills in flight (MC Round 27): {"key": form key, "left": seconds}; each resolves when its spell lands.
+var casting: Array[Dictionary] = []
 
 
 ## Rebuilds the shooters for floor F, keeping attack and skill timers of forms that stay.
@@ -255,6 +257,7 @@ func tick(dt: float, cs: CombatSim, hero_max_hp: float) -> float:
 	var act := cs.active()
 	if act.is_empty():
 		carry = 0.0
+		casting.clear()   # spells in flight when the floor empties fizzle
 		for f in forms:
 			f["atk_t"] = minf(float(f["atk_t"]) + dt, 1.0 / float(f["rate"]))
 			f["skill_t"] = minf(float(f["skill_t"]) + dt, float(f["skill_cd"]))
@@ -292,11 +295,51 @@ func tick(dt: float, cs: CombatSim, hero_max_hp: float) -> float:
 			if pool.is_empty():
 				continue
 			f["skill_t"] = 0.0
-			var base := _attack(f, pool, cs, true)
-			_skill_cards(f, pool, cs, base)
-			if f["cid"] == "life":
-				heal += hero_max_hp * float(GameData.P["verdant_skill_heal" if f["evo"] else "life_skill_heal"])
+			var cast_s := float(GameData.P["skill_cast_s"])
+			if cast_s > 0.0:
+				casting.append({"key": f["key"], "left": cast_s})
+				EventBus.majimon_skill_cast.emit(str(f["cid"]), bool(f["evo"]), pool[0], cast_s)
+			else:
+				heal += _resolve_skill(f, pool, cs, hero_max_hp)
+	return heal + _land_skills(dt, cs, act, front, focus, hero_max_hp)
+
+
+## Skill spells fly for skill_cast_s (MC Round 27); the ones that arrive resolve on the enemies alive now (same pool
+## rule as a fresh attack). A form that left the field meanwhile loses its spell. Returns the hero heal of Life skills.
+func _land_skills(dt: float, cs: CombatSim, act: Array[Dictionary], front: Array[Dictionary],
+		focus: Array[Dictionary], hero_max_hp: float) -> float:
+	if casting.is_empty():
+		return 0.0
+	var heal := 0.0
+	var flying: Array[Dictionary] = []
+	for c in casting:
+		c["left"] = float(c["left"]) - dt
+		if float(c["left"]) > 0.0:
+			flying.append(c)
+			continue
+		var f := {}
+		for g in forms:
+			if g["key"] == c["key"]:
+				f = g
+				break
+		if f.is_empty():
+			continue
+		var pool := _alive(focus if bool(f["backline"]) else front)
+		if pool.is_empty():
+			pool = _alive(act)
+		if not pool.is_empty():
+			heal += _resolve_skill(f, pool, cs, hero_max_hp)
+	casting = flying
 	return heal
+
+
+## One skill strikes (its area, skill cards, Life heal); returns the hero heal.
+func _resolve_skill(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, hero_max_hp: float) -> float:
+	var base := _attack(f, pool, cs, true)
+	_skill_cards(f, pool, cs, base)
+	if f["cid"] == "life":
+		return hero_max_hp * float(GameData.P["verdant_skill_heal" if f["evo"] else "life_skill_heal"])
+	return 0.0
 
 
 ## Skill Echo (chance to recast at skill_echo_power) and Cataclysmic Convergence (every N-th skill: screen-wide nova).

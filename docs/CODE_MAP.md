@@ -48,6 +48,7 @@
 | Node karosu durumları (alınabilir / coin yetmiyor / fullenmiş / kilitli / seçili) | `game/scenes/ui/node_tree_screen.gd::look` · `game/scenes/ui/node_tree_screen.gd::_refresh` · `game/scenes/ui/node_tree_screen.gd::_make_tile` · `game/scenes/ui/node_tree_screen.gd::_draw_level_bar` · `game/scenes/ui/node_tree_screen.gd::_legend` · `game/scenes/ui/node_tree_screen.gd::_build_links_layer` · `game/scenes/ui/node_tree_screen.gd::_draw_links` · `game/scenes/ui/node_tree_screen.gd::_whole_tree_zoom` |
 | Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` · `game/scripts/systems/atmosphere.gd::tick` · `game/scripts/systems/atmosphere.gd::draw` · `game/scripts/systems/visuals.gd::draw_shadow` · `game/scenes/realm/world_view.gd::_draw_shadows` · `tools/art_import.py::fx` |
 | Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` · `game/scripts/systems/unit_anim.gd::tick` · `game/scripts/systems/unit_anim.gd::play` · `game/scripts/systems/unit_anim.gd::enemy_pose` · `game/scripts/systems/visuals.gd::unit_sheet` · `game/scripts/systems/visuals.gd::draw_unit` · `game/scripts/systems/visuals.gd::drop_unit_sheets` · `game/scenes/realm/world_view.gd::_tick_units` · `game/scenes/realm/world_view.gd::_on_enemy_fell` · `game/scenes/realm/world_view.gd::_on_shot` |
+| Majimon yeteneğinin uçuşu ve canavar vuruş efekti (MC Round 27) | `game/scripts/combat/army.gd::_land_skills` · `game/scripts/combat/army.gd::_resolve_skill` · `game/scenes/realm/world_view.gd::_on_skill_cast` · `game/scenes/realm/world_view.gd::_draw_casts` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_strikes` · `tools/art_import.py::walk_reverse` |
 | Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` · `game/scripts/systems/hero_anim.gd::end_clip` · `game/scripts/systems/visuals.gd::draw_hero` · `game/scripts/systems/visuals.gd::hero_frame` · `game/scenes/realm/world_view.gd::pace_target` · `game/scenes/realm/world_view.gd::_on_hero_hp` · `tools/art_import.py::hero_anims` |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` · `game/scenes/ui/run_end_banner.gd::_draw` · `game/scenes/ui/run_end_banner.gd::skip` · `game/scenes/realm/realm.gd::show_run_end` · `game/scenes/main.gd::_on_run_ended` · `game/scenes/main.gd::_after_run_end` |
 | Revive esi | `tools/content.py::PARAMS` · `game/autoload/run_manager.gd::begin_intro` · `game/scenes/main.gd::revive` |
@@ -967,6 +968,8 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `chest_opened(pos: Vector2, moncoin: float, nodecoin: float)` | signal | A chest was opened by a click: the coins it paid. |
 | `floor_overrun(floor_num: int)` | signal | The army overruns this floor: it falls at once (no Stamina cost, no transition). |
 | `majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)` | signal | A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot. |
+| `enemy_struck(enemy: Dictionary)` | signal | An enemy's attack landed on the hero (display only, MC Round 27: monster sprites carry no baked-in fire or water; |
+| `majimon_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | signal | A Majimon form cast its skill (MC Round 27): the spell flies from the form to `enemy` for `seconds`; the damage and |
 | `majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)` | signal | A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect). |
 | `majimon_skill_area(cid: String, evolved: bool, areas: Array, points: Array[Vector2])` | signal | A Majimon skill struck its area (GDD 4.1): areas [[shape, size px], ...] (content.SKILL_SHAPES), points = world |
 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
@@ -1387,6 +1390,10 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `SPELL_BEND` | const | Mouse spell look: sideways bend of its path as a share of the distance (random side, random amount), tail length |
 | `SPELL_TAIL` | const |  |
 | `SPELL_HEAD` | const |  |
+| `CAST_MAX` | const | Most Majimon skill spells drawn in flight at once. |
+| `STRIKE_MAX` | const | Most enemy strikes drawn at once; a back-row shot's flight and a melee burst's life in seconds. |
+| `STRIKE_BOLT_S` | const |  |
+| `STRIKE_BURST_S` | const |  |
 | `SPARK_LIFE` | const | Impact spark lifetime in seconds. |
 | `CORPSE_MAX` | const | Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first). |
 | `FX_MAX` | const | Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's |
@@ -1438,6 +1445,10 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_draw_ground(col: Color)` | func | Checkered placeholder ground tinted by the region element (UI reference look), scrolling while walking. |
 | `_on_damage(pos: Vector2, amount: float, crit: bool)` | func | Adds a floating damage number. |
 | `_on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts: int)` | func | A Majimon form attacked one target: its body plays the attack or skill clip (a class shows one body for its base |
+| `_on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | func | A Majimon form cast its skill (MC Round 27): its body plays the skill clip and a spell in the class colour flies |
+| `_on_enemy_struck(enemy: Dictionary)` | func | An enemy's attack landed (MC Round 27): a back-row monster's shot flies to the hero, a melee blow flashes a small |
+| `_draw_strikes()` | func | Draws the enemy strikes: shots as a short glowing dart with a tail, blows as a star burst that fades out. |
+| `_draw_casts()` | func | Majimon skill spells in flight: a glowing orb in the class colour with a fading trail on a bent path. |
 | `_on_skill_area(cid: String, _evolved: bool, areas: Array, points: Array[Vector2])` | func | A Majimon skill struck its area (GDD 4.1): the area flashes on the ground for skill_area_flash_s in the class colour. |
 | `_draw_skill_areas()` | func | Draws the skill areas (GDD 4.1): cone from the hero, lane wave, fissure across the lanes, circles and the hero ring |
 | `_on_hit_fx(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)` | func | A Majimon attack struck an enemy (GDD 13.1). A basic attack plays its element's hit effect on the monster, and the |
@@ -1968,6 +1979,8 @@ _class_name Army · extends RefCounted — Majimon army in combat: one shooter p
 | `form_dps(f: Dictionary)` | static func | Expected damage per second of a form against one target (crit averaged; used for DoT and the sim mirror). |
 | `expected(run: RunState, F: int, vs_boss: bool, force_auto := false)` | static func | Mirror of sim.compute_power (test 7 checks it to 1e-9; Blitz Overrun sums its DPS). force_auto: Auto-Strike assumed. |
 | `tick(dt: float, cs: CombatSim, hero_max_hp: float)` | func | Advances attack and skill timers and resolves hits; returns the hero heal from Life skills this tick. |
+| `_land_skills` | func | Skill spells fly for skill_cast_s (MC Round 27); the ones that arrive resolve on the enemies alive now (same pool |
+| `_resolve_skill(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, hero_max_hp: float)` | func | One skill strikes (its area, skill cards, Life heal); returns the hero heal. |
 | `_skill_cards(f: Dictionary, pool: Array[Dictionary], cs: CombatSim, base: float)` | func | Skill Echo (chance to recast at skill_echo_power) and Cataclysmic Convergence (every N-th skill: screen-wide nova). |
 | `delay_front_skills(seconds: float)` | func | Wave Blast: the front formation column (first FRONT_SLOTS forms) waits longer for its skills (GDD 3.4). |
 | `FRONT_SLOTS` | const | Forms in the front formation column (world_view draws three per column). |
@@ -2933,7 +2946,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 272 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 273 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

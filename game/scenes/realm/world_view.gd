@@ -41,6 +41,12 @@ const HERO_HAND := Vector2(17, -6)
 const SPELL_BEND := Vector2(0.14, 0.42)
 const SPELL_TAIL := 0.45
 const SPELL_HEAD := 3.2
+## Most Majimon skill spells drawn in flight at once.
+const CAST_MAX := 40
+## Most enemy strikes drawn at once; a back-row shot's flight and a melee burst's life in seconds.
+const STRIKE_MAX := 30
+const STRIKE_BOLT_S := 0.18
+const STRIKE_BURST_S := 0.22
 ## Impact spark lifetime in seconds.
 const SPARK_LIFE := 0.22
 ## Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first).
@@ -76,6 +82,8 @@ const CHEST_OPEN_S := 1.5
 const CHEST_COINS := 14
 var _army: Array[Dictionary] = []   # army on the field, one entry per class or Fusion: {id, cid, evo, fusion, base, stars, dps, slot}
 var _slots: Dictionary = {}         # entry id -> formation slot, kept while the entry stays on the field
+var _strikes: Array[Dictionary] = []   # enemy attacks (MC Round 27): {kind "bolt" | "burst", from, to, p, t, life, c}
+var _casts: Array[Dictionary] = []   # Majimon skill spells in flight (MC Round 27): {from, at, e, left, total, c, bend, big}
 var _sparks: Array[Dictionary] = []   # Mouse spell impacts: {p, t, a (start angle)}
 var _zoom := 1.0        # camera zoom: 1 = normal view, smaller = pulled back
 var _font: Font = UiTheme.font("title")
@@ -122,6 +130,8 @@ func _ready() -> void:
 	EventBus.majimon_attacked.connect(_on_shot)
 	EventBus.majimon_hit.connect(_on_hit_fx)
 	EventBus.majimon_skill_area.connect(_on_skill_area)
+	EventBus.majimon_skill_cast.connect(_on_skill_cast)
+	EventBus.enemy_struck.connect(_on_enemy_struck)
 	EventBus.projectile_destroyed.connect(func(p: Vector2) -> void: _on_strike(p, BossAI.PROJECTILE_RADIUS * 2.0))
 	EventBus.card_effect.connect(_on_card_effect)
 	EventBus.hero_skill_used.connect(_on_hero_skill)
@@ -416,6 +426,8 @@ func _draw() -> void:
 		draw_string(_font, CombatSim.HERO_POS + Vector2(cr * 0.35, -cr * 0.92), tr("card.chilling_field.name"),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(Visuals.CHILL_COLOR, 0.75))
 	_draw_spells()
+	_draw_casts()
+	_draw_strikes()
 	for rg in _rings:
 		var k := float(rg["t"]) / RING_LIFE
 		draw_arc(rg["p"], float(rg["r"]) * (0.6 + 0.4 * k), 0.0, TAU, 24, Color(rg.get("c", Visuals.STRIKE_COLOR), 1.0 - k), 2.0)
@@ -903,14 +915,99 @@ func _on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts:
 	for a in _army:
 		if a["id"] == cid and not bool(a["fusion"]):
 			var ua: UnitAnim = _units.get(Visuals.form_id(cid, bool(a["evo"])))
-			if ua != null:
-				ua.play("skill" if skill else "attack")
+			if ua != null and not skill:   # a skill's clip plays when its spell leaves (_on_skill_cast)
+				ua.play("attack")
 			break
 	var first := cid.get_slice("+", 0)   # a Fusion uses its first element's colour
 	if skill and Visuals.fx_spec(Visuals.fx_key(first, true)).is_empty():
 		if _rings.size() > 40:
 			_rings.pop_front()
 		_rings.append({"p": target, "r": 24.0, "t": 0.0, "c": Visuals.class_color(first)})
+
+
+## A Majimon form cast its skill (MC Round 27): its body plays the skill clip and a spell in the class colour flies
+## from it to the target (bending like the hero's spell); the damage lands with it.
+func _on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float) -> void:
+	var from := CombatSim.HERO_POS
+	for a in _army:
+		if a["id"] == cid:
+			if int(a["slot"]) >= 0:
+				from = _slot_pos(int(a["slot"]))
+			if not bool(a["fusion"]):
+				var ua: UnitAnim = _units.get(Visuals.form_id(cid, bool(a["evo"])))
+				if ua != null:
+					ua.play("skill")
+			break
+	if _casts.size() >= CAST_MAX:
+		_casts.pop_front()
+	_casts.append({"from": from + Vector2(10, -10), "at": CombatSim.pos_of(enemy), "e": enemy, "left": seconds,
+		"total": seconds, "c": Visuals.class_color(cid.get_slice("+", 0)), "big": evolved or cid.contains("+"),
+		"bend": (1.0 if randf() < 0.5 else -1.0) * randf_range(SPELL_BEND.x, SPELL_BEND.y)})
+
+
+## An enemy's attack landed (MC Round 27): a back-row monster's shot flies to the hero, a melee blow flashes a small
+## burst in front of the hero; both in the region's element colour (the sprites carry no baked-in effect).
+func _on_enemy_struck(enemy: Dictionary) -> void:
+	if GameSettings.vfx_level() == 0 or RunManager.run == null:
+		return
+	if _strikes.size() >= STRIKE_MAX:
+		_strikes.pop_front()
+	var reg: Dictionary = GameData.regions[Formulas.region_index(RunManager.run.floor_num) - 1]
+	var col := Visuals.element_color(str(reg["element"]))
+	var chest := CombatSim.HERO_POS + HERO_SPRITE_OFFSET
+	if bool(enemy["ranged"]):
+		_strikes.append({"kind": "bolt", "from": CombatSim.pos_of(enemy) + Vector2(-8, -6), "to": chest, "t": 0.0,
+			"life": STRIKE_BOLT_S, "c": col})
+	else:
+		var p := chest + Vector2(14.0, randf_range(-10.0, 6.0))
+		_strikes.append({"kind": "burst", "p": p, "a": randf() * TAU, "t": 0.0, "life": STRIKE_BURST_S, "c": col})
+
+
+## Draws the enemy strikes: shots as a short glowing dart with a tail, blows as a star burst that fades out.
+func _draw_strikes() -> void:
+	for s in _strikes:
+		var k := float(s["t"]) / float(s["life"])
+		var col: Color = s["c"]
+		if str(s["kind"]) == "bolt":
+			var a: Vector2 = s["from"]
+			var b: Vector2 = s["to"]
+			var head := a.lerp(b, k)
+			var tail := a.lerp(b, maxf(0.0, k - 0.25))
+			draw_line(tail, head, Color(col, 0.55), 3.0)
+			draw_circle(head, 3.2, Color(col.lightened(0.25), 0.9))
+			draw_circle(head, 1.6, col.lightened(0.75))
+		else:
+			var p: Vector2 = s["p"]
+			draw_circle(p, 3.0 + 6.0 * k, Color(col.lightened(0.4), 0.55 * (1.0 - k)))
+			for i in 5:
+				var dir := Vector2.from_angle(float(s["a"]) + i * TAU / 5.0)
+				draw_line(p + dir * (3.0 + 8.0 * k), p + dir * (6.0 + 12.0 * k), Color(col, 1.0 - k), 1.6)
+
+
+## Majimon skill spells in flight: a glowing orb in the class colour with a fading trail on a bent path.
+func _draw_casts() -> void:
+	var trail := GameSettings.vfx_level() > 0
+	for c in _casts:
+		var a: Vector2 = c["from"]
+		var to: Vector2 = c["at"]
+		var mid := a.lerp(to, 0.5) + (to - a).orthogonal() * float(c["bend"])
+		var c1 := a.lerp(mid, 2.0 / 3.0)
+		var c2 := to.lerp(mid, 2.0 / 3.0)
+		var k := clampf(1.0 - float(c["left"]) / float(c["total"]), 0.0, 1.0)
+		var head := a.bezier_interpolate(c1, c2, to, k)
+		var col: Color = c["c"]
+		var r := SPELL_HEAD * (1.5 if bool(c["big"]) else 1.15)
+		if trail:
+			var k0 := maxf(0.0, k - SPELL_TAIL)
+			var prev := a.bezier_interpolate(c1, c2, to, k0)
+			for i in range(1, 9):
+				var f := float(i) / 8.0
+				var q := a.bezier_interpolate(c1, c2, to, lerpf(k0, k, f))
+				draw_line(prev, q, Color(col, 0.08 + 0.7 * f), (0.6 + 2.2 * f) * r)
+				prev = q
+			draw_circle(head, r * 2.6, Color(col, 0.25))
+		draw_circle(head, r * 1.6, Color(col.lightened(0.2), 0.85))
+		draw_circle(head, r * 0.8, col.lightened(0.7))
 
 
 ## A Majimon skill struck its area (GDD 4.1): the area flashes on the ground for skill_area_flash_s in the class colour.
@@ -1006,6 +1103,15 @@ func _fx_busy(key: String, enemy: Dictionary, area: bool) -> bool:
 ## Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives and
 ## holds its place for FX_REST more seconds (nothing is drawn then).
 func _tick_fx(step: float) -> void:
+	for c in _casts:
+		var ce: Dictionary = c["e"]
+		if not ce.is_empty() and float(ce["hp"]) > 0.0:
+			c["at"] = CombatSim.pos_of(ce)
+		c["left"] = float(c["left"]) - step
+	_casts = _casts.filter(func(c: Dictionary) -> bool: return float(c["left"]) > 0.0)
+	for s in _strikes:
+		s["t"] = float(s["t"]) + step
+	_strikes = _strikes.filter(func(s: Dictionary) -> bool: return float(s["t"]) < float(s["life"]))
 	for fx in _fx:
 		fx["t"] = float(fx["t"]) + step
 		var e: Dictionary = fx["e"]

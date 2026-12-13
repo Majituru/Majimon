@@ -107,6 +107,7 @@
  "mouse_area_from_pos": 1.0,
  "mouse_area_max": 1.5,
  "mouse_base_radius_px": 28,
+ "skill_cast_s": 0.35,
  "mouse_bolt_s": 0.12,
  "mouse_crit_base": 0.05,
  "upgrade_cap_base": 20,

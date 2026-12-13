@@ -133,22 +133,24 @@ func _run_anims() -> void:
 	_check(p0[0] == "walk" and p1[0] == "walk" and p1[1] != p0[1] and p2[1] == p0[1],
 		"anims: a walking monster steps with the distance walked (one stride = one cycle)")
 	e["dist"] = e["stop"]
-	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: a monster in reach that has not engaged holds its standing pose")
+	var nw := Visuals.unit_frames("enemy", wolf, "walk")
+	var stand := ["walk", int(CombatSim.jitter(int(e.get("seq", 0)), 3) * nw) % nw]   # each body its own standing frame (v0.39)
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == stand, "anims: a monster in reach that has not engaged holds its standing pose")
 	e["engaged"] = true
 	e["atk"] = float(e["interval"]) * 0.5
-	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: between attacks it holds its standing pose")
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == stand, "anims: between attacks it holds its standing pose")
 	var na := Visuals.unit_frames("enemy", wolf, "attack")
 	e["atk"] = float(e["interval"]) - 0.001
 	var hit: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
 	_check(hit[0] == "attack" and absi(int(hit[1]) - int(UnitAnim.HIT_AT * na)) <= 1, "anims: the hit lands in the middle of the attack clip")
 	e["atk"] = 0.02
-	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: no follow-through before its first hit")
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == stand, "anims: no follow-through before its first hit")
 	e["struck"] = true
 	var after: Array = UnitAnim.enemy_pose(e, wolf, 0.0)
 	_check(after[0] == "attack" and int(after[1]) >= int(hit[1]), "anims: the clip follows through after the hit")
 	e["harmless"] = true
 	e["atk"] = float(e["interval"]) - 0.001
-	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == ["walk", 0], "anims: a harmless Blitz monster does not attack")
+	_check(UnitAnim.enemy_pose(e, wolf, 0.0) == stand, "anims: a harmless Blitz monster does not attack")
 	var swarm: Dictionary = GameData.roles["swarm"]
 	var fast := {"role": "swarm", "dist": float(swarm["stop"]), "stop": float(swarm["stop"]), "engaged": true, "harmless": false,
 		"boss": false, "interval": 0.2, "atk": 0.1, "struck": true}
@@ -990,6 +992,7 @@ func _run_stamina() -> void:
 	RM.dev_bonus = {"hero_hp_add": 1000.0}
 	RM.force_auto_strike = false
 	RM.start_run()
+	RM.leave_prep()   # a start purse holds the run at the Revive stop, where Stamina does not drain
 	RM.run.stamina = 0.5
 	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 5)
 	_check(RM.run.death_reason == &"exhausted" and RM.run.hero_hp > 0.0, "stamina: 0 Stamina ends the run as exhausted")
@@ -2347,7 +2350,7 @@ func _run_depth() -> void:
 	run.floor_num = 15
 	RM._merchant_visit()
 	_check(is_equal_approx(float(run.shop.get("unit", 0.0)), Formulas.moncoin(15) * Formulas.floor_coin_units(0, 15)
-		* StatSystem.mult("moncoin_pct")), "depth: the next Merchant of the run sells at full price")
+		* StatSystem.mult("moncoin_pct") * Formulas.shop_price_scale(15)), "depth: the next Merchant of the run sells at full price")
 	run.shop = {}
 	run.floor_num = 5
 	RM._refresh_stats()
@@ -2937,6 +2940,8 @@ func _run_mouse() -> void:
 	var kept := ff.enemies.all(func(e: Dictionary) -> bool: return absf(float(e["spawn"]) - float(before[int(e["seq"])]) - shift) < 0.0001)
 	_check(not ff.active().is_empty() and ff.t < 1.0 and shift < -5.0 and kept,
 		"stream: an empty field brings the next group at once and keeps its spacing")
+	var pause_at: Variant = GameData.P["crowd_pause_at"]
+	GameData.P["crowd_pause_at"] = 100000   # map capacity on its own (the crowd pause, 13 Dec 2026 (8), holds groups earlier)
 	var full := CombatSim.new()
 	full.add_floor(50, 0, 1.0, false)
 	for i in int((_last_spawn(full) + 1.0) / RunManager.DT):   # every group of the floor is due (region 3+ floors come in more groups)
@@ -2980,6 +2985,7 @@ func _run_mouse() -> void:
 	_check(true_stops, "lanes: a rank further back is display only (every body stops at its role distance, as in the sim)")
 	_check(crowd.map_lanes() == 2 * CombatSim.LANE_MAX_SIDE + 1 and queued,
 		"lanes: a large map uses every lane and queues behind the full ones (%d on field)" % crowd.active().size())
+	GameData.P["crowd_pause_at"] = pause_at
 	var WV: Script = load("res://scenes/realm/world_view.gd")
 	_check(is_equal_approx(float(WV.call("zoom_for", 0.0)), 1.0) and is_equal_approx(float(WV.call("zoom_for", float(CombatSim.LANE_BASE_SIDE))), 1.0)
 		and float(WV.call("zoom_for", float(CombatSim.LANE_MAX_SIDE))) < 0.75, "camera: normal zoom up to the base lanes, pulled back for a crowd")
