@@ -232,3 +232,16 @@ After finishing a task or a round, append:
 - Rough estimate for you: at F60 you did ~10% of 195M in 55 s while Verdant Stag regenerates (1% of Max HP per second,
   stopped while your EajiMon's Poison is on it). The same damage on 60.5M should land in ~60-90 s. If the bar still
   climbs back, tell me: that would mean the Poison does not stay on the boss.
+
+## Round 14b + "New skill" guide – DONE
+- version / commit: update-v0.29 (see git log). Quick sim run; no Godot tests.
+- Why the guides never showed: my v0.25 text line used tr() in a static function, so guide_layer.gd did not compile
+  and NO guide could open since v0.25 (AG found it in the Godot log). My compile check did not load that file; I now
+  load every game script with the autoloads before each commit. Fixed: restart on v0.29, the Rally / Guard guides should
+  show once (and any other guide that was due).
+- F60 boss: middle way as you suggested. Boss HP now grows with the square root of the pack-size factor (v0.28 had
+  none, before it was full): F50 16.4M, F60 109M (was 195M, v0.28 60M), F70 925M. With your run-40 damage without the
+  x2 card (~3M/s) that is ~35-40 s at F60. Boss Rage still starts at 60 s. Sim: Act 1 3.3-3.7 h, normal boss <= 8 runs.
+- AG medium: Earth Fusions' Poison now also stops boss Regen (Act 2).
+- AG low (v0.27): a guide that never finds its target is still marked seen. I tried skipping the mark and took it out
+  again: it could reopen and hold the game every few seconds. Kept as is; the real fix was the routing.
