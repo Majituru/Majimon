@@ -308,3 +308,15 @@ After finishing a task or a round, append:
   then "Monster xN hit=<one hit before armor>" for each monster type in reach.
 - Possible next step, not done (needs your/user's OK): let Crowd Density push Floor Rage later (it makes floors longer
   on purpose), or keep it as the risk of that Node and just say so in its text.
+
+## Round 18c – DONE (answer + one HUD change)
+- version / commit: update-v0.35 (see git log). No tests; all keys translate; all scripts load.
+- There is no Sunmane Lion charge: normal enemies have no abilities at all, only their plain hit (Lion = front role,
+  1 hit per s). What you saw as a "charge" is its walk / attack clip; the orange cone is your own fire MajiMon's
+  skill (Magma Eruption is a cone). The "white feathered pillar" is Prism Owl (back row, plain beam hit).
+- What really hits that hard: Floor Rage. Your run-48 floors: F75 69 s, F76 83 s, F77 93 s. Rage starts at 45 s
+  (x1.5) and multiplies by 1.5 every 5 s more: at 60 s x3.4, at 70 s x7.6, at 80 s x25.6. Your F77 drop at t390 was
+  ~80 s into the floor, so every hit was ~x25. That is the 150K "charge" pass and the 430K in 4 s.
+- Shipped: the red rage badge now shows the multiplier ("FLOOR RAGE x7.6"), so you can see it climb.
+- Not shipped (asking the user): make Floor Rage gentler or later for long floors (Crowd Density makes floors long on
+  purpose), e.g. +1.5x every 10 s instead of 5 s, or rage start + a few seconds per Crowd Density level.
