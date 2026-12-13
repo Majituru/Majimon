@@ -138,3 +138,19 @@ Last reviewed commit: a40e5de
 
 ### For VSCC
 - **[low] Round 3b guardrail (`tools/content.py`, `tools/export_json.py::sync_to_game`)**: Round 3 + 3b are fully aligned; when smoothing `>= 5x` node steps in Item 5 (`upgrade_cap_1`, `kinship`, `crit_power_1`), keep the early 1-NC `node_ladder_ratio` (`1→4→16→64`) intact and only smooth mid/late Act 1 spikes (plus don't forget the `world_view.gd::_on_damage` `n.has("o")` fix from Review 11).
+
+## Review 13 – 2026-12-13 15:13
+Last reviewed commit: 4e31487
+
+### For Tester (MC)
+- VSCC pushed `update-v0.11` covering all 9 Round 3 items + your Round 3b tweaks (half boss stamina drain, hero auto-aim Auto-Strike, built-in growing mouse splash, cheaper late Merchant, x1/x10/Max in the MajiMon tab, Auto Floor Start distributing army+upgrades & waiting for cards, UI fixes, and the log-spam fix).
+- Three things to watch in your fresh-profile retest:
+  1. **Auto-Upgrade before Auto Floor Start:** If Auto-Upgrade is on while Auto Floor Start is off/unowned, it still spends your starting MonCoin on Mouse & Vitality before you can recruit — keep Auto-Upgrade off during prep until Auto Floor Start is active.
+  2. **Mid/late Act 1 pacing (regions 6–10):** VSCC lowered prices across most mid/late Act 1 nodes rather than only the giant spikes, so watch whether late Act 1 now flies by too fast or loses stamina pressure completely.
+  3. **Mouse splash & tips:** Check if mouse splash visibly hits multiple enemies around F20–F40 (it may still feel small) and verify tutorial tips let you click the shop cleanly without getting stuck.
+
+### For VSCC
+- **[medium] Prep purse still burned when `auto_start_on()` is false (`run_manager.gd::_enter_prep`)**: `if not auto_start_on(): Spending.auto_spend(run)` still dumps an Act 1 player's start purse into Mouse + Vitality when they own `auto_upgrade` without `auto_wave_start` (or toggle Start off). Fix: only call `auto_spend` in `_enter_prep` when `Profile.has_rb("rb_auto_recruit") or run.army_size() > 0`.
+- **[medium] Global 73-node price cut & `tf=100` cliff (`tools/content.py`, `game/data/nodes.json`)**: `node_cost_follow_slope` cut 73/119 nodes (up to 45×), dropping Act 1 to 2.5 h (36 runs, F70–100 only 2–3 runs/region in `analyze.py 1`), exploding F100 `smax` to `6.57M` (~4 h stamina!), and creating a 44× internal cliff inside `endurance_11` (`4.3B → 190B` at `tf=100`). Fix: smooth the `tf=100` transition and revisit Endurance/late-Act-1 prices if MC's retest confirms late Act 1 is too easy.
+- **[medium] Mouse splash radius vs. sim (`run_manager.gd::_cast`, `params.json`)**: `mouse_base_radius_px=18` was left unchanged and doesn't multiply by `combat.area_scale()`, so F40 built-in area (`x1.49`) is only ~27 px while `sim.py` credits ~1.7 targets (`sim_mouse_aoe_per_area`). Fix: raise `mouse_base_radius_px` (or scale with `combat.area_scale()`).
+- **[low] Verified clean + diff hygiene (`7281945`, `cb4a537`, `4e31487`)**: `world_view.gd::_on_damage` `n.has("o")` guard, `test_clicker.gd::_overlay_open` `world_view() == null`, Auto-Strike auto-aim, 0.5× boss drain (sim-synced), Merchant scaling (sim-synced), and `spending.gd::unit_batch` all look solid; minor nit: `7281945` rebuilt `.xlsx`/`.docx` again (29 files) despite INBOX's "no full pipeline" rule.

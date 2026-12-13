@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.12 – Round 3b (price spikes only, visible mouse splash) (2026-12-13)
+- MC Round 3b + AG Review 13: v0.11'in gelir eğrisi geri alındı; yerine Act 1 duvar bölgesinde (tf 30–100) aynı cephedeki seviye sıçraması en çok ×4 (`node_spike_*`): 8 Node değişti (Upgrade Cap I L3 5,7M → 230K).
+- Mouse alanı görünür: taban yarıçap 18 → 28 px × harita ölçeği, alan vuruşu çemberini çizer; Blast Radius metni yalnızca Mouse'a işlediğini söyler.
+- Revive durağı Auto Majimon yokken otomatik alım yapmaz (Auto-Upgrade keseyi ordudan önce harcıyordu).
+- Doğrulama: test / sim yok (MC kuralı); betikler derlendi. GDD docx / Excel bu turda yeniden üretilmedi. v0.07 girdisi arşive taşındı.
+
 ## update-v0.11 – Round 3 (auto start, auto-strike aim, mouse area, boss stamina, price curve, UI) (2026-12-13)
 - Auto Floor Start durakta Auto-distribute gibi harcar, bekleyen kartta başlamaz; Auto-Strike kendisi nişan alır; Mouse'a bölgeyle büyüyen yerleşik alan (`Formulas.mouse_floor_area`).
 - Region Boss'ta Stamina ×0,5; Node fiyat eğrisi tf 30–100 arasında NodeCoin gelirini izler (73 Node ucuzladı, Act 2 aynı); tüccar geç katlarda ~1 katın geliri (`Formulas.shop_price_scale`).
@@ -23,7 +29,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 ## update-v0.08 – no full reads of CODE_MAP / TECHNICAL (2026-12-13)
 - CLAUDE.md "Düzenleme kuralları": `docs/CODE_MAP.md` ve `docs/TECHNICAL.md` asla baştan sona okunmaz, bölüm `grep` ile bulunur.
 - v0.04 girdisi buradan çıktı (ayrıntısı `docs/archive/CHANGELOG_old.md` (27)–(30)).
-
-## update-v0.07 – Git workflow on main + playtest notes (2026-12-13)
-- Feature branch yok: her biten değişiklik `main`'e "update-vX.YY – <kısa>" olarak commit edilip push edilir (CLAUDE.md "Git").
-- Dış testçinin not dosyaları `game/playtest/INBOX.md`, `OUTBOX.md` depoya alındı.

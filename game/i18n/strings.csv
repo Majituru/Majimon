@@ -545,7 +545,7 @@ node.armor_1.desc,"Hero Armor +5 points per level. Armor cuts every hit; the har
 node.wave_density_1.name,Crowd Density I
 node.wave_density_1.desc,Each floor brings 10 more enemy slots per level; the floor pays that much more MonCoin and NodeCoin.
 node.blast_radius_1.name,Blast Radius I
-node.blast_radius_1.desc,Mouse Attack strikes an area instead of one target. Area +25% per level.
+node.blast_radius_1.desc,"Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +25% per level."
 node.head_start.name,Head Start I
 node.head_start.desc,"Each run starts with 5 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing: this money rebuilds your army. After Revive, build it, then press Start Floor."
 node.auto_upgrade.name,Auto-Upgrade

@@ -604,8 +604,7 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | `NODE_TF` | sabit | Hedef efektif kat (tf): Node'un 1. seviyesinin "tipik oyuncu" tarafindan alinmasi beklenen kat. |
 | `NODE_LEVEL_TF` | sabit | Yeni Node'larin (Denge v4 adim 6) seviye hedef katlari: content_levels.json'da (calibrate.py) kaydi olmayan Node'lar ic… |
 | `NODE_LEVEL_TF_FIX` | sabit | Rapor onerisi 3 (karar 12 Aralik 2026 (3)): 2. kademe duvarlari x10-20 (onceden x100+) — bu Node'larin seviye hedef kat… |
-| `node_cost_log10(tf)` | def | Node fiyat egrisinin log10'u; tf node_cost_follow_from ile node_cost_follow_to arasinda NodeCoin gelirini izler |
-| `_node_cost_log10_old(tf)` | def |  |
+| `node_cost_log10(tf)` | def |  |
 | `node_cost_from_tf(tf)` | def |  |
 | `apply_node_tf()` | def |  |
 | `apply_level_costs()` | def | content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin ham fiyati (her biri AYRI |
@@ -1427,7 +1426,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_fx_busy(key: String, enemy: Dictionary, area: bool)` | func | True when a new effect would only pile up: the monster still carries a hit effect (or rests after one), or the |
 | `_tick_fx(step: float)` | func | Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives and |
 | `_draw_fx()` | func | Draws the hit and skill effects (their own layer: over the bodies, sharp pixels; hits see-through). |
-| `_on_strike(pos: Vector2, radius: float)` | func | A Mouse spell landed: an impact spark at the point (no ring of the strike area: the burst is enough; with effects |
+| `_on_strike(pos: Vector2, radius: float)` | func | A Mouse spell landed: an area strike flashes its circle (MC Round 3b), a single strike shows an impact spark (with |
 | `_on_hero_skill(id: StringName, _seconds: float)` | func | A hero skill was used: Nova sweeps the whole field; Rally and Guard flash a ring on the hero (their auras are drawn |
 | `_on_boss_charge(what: StringName, pos: Vector2, _value: float)` | func | Boss charge events: a gold burst where the charge was broken, a red ring on the hero when it lands. |
 | `_on_chest_dropped(pos: Vector2, _seconds: float)` | func | A chest dropped: its drop-in animation starts now. |
@@ -2905,7 +2904,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 262 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 263 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

@@ -1012,10 +1012,12 @@ func _draw_fx() -> void:
 			1.0 if bool(fx["area"]) else FX_HIT_ALPHA)
 
 
-## A Mouse spell landed: an impact spark at the point (no ring of the strike area: the burst is enough; with effects
-## off a small ring marks the hit instead).
+## A Mouse spell landed: an area strike flashes its circle (MC Round 3b), a single strike shows an impact spark (with
+## effects off a small ring marks the hit instead).
 func _on_strike(pos: Vector2, radius: float) -> void:
-	if GameSettings.vfx_level() <= 0:
+	if radius > float(GameData.P["mouse_base_radius_px"]) + 0.5:   # an area strike shows its circle (MC Round 3b)
+		_rings.append({"p": pos, "r": radius, "t": 0.0, "c": Visuals.SPELL_COLOR.lightened(0.45)})
+	elif GameSettings.vfx_level() <= 0:
 		_rings.append({"p": pos, "r": minf(radius, 10.0), "t": 0.0, "c": Visuals.SPELL_COLOR.lightened(0.45)})
 	if GameSettings.vfx_level() > 0:
 		if _sparks.size() > 24:

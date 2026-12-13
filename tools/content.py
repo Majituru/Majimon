@@ -144,7 +144,8 @@ PARAMS = {
                                        #   bu kadar buyur (Formulas.mouse_floor_area; alan carpanina x(1 + bu) olarak girer)
     "mouse_area_from_pos": 1.0,        # yerlesik alan bolge 2'nin ortasindan (F15-16) baslar
     "mouse_area_max": 1.5,             # yerlesik alan en cok +%150 (yaricap x2.5; ~F91'de dolar)
-    "mouse_base_radius_px": 18,        # alan vurusunun taban yaricapi; mouse_area_pct yokken vurus TEK hedeflidir (imlecin altindaki dusman)
+    "mouse_base_radius_px": 28,        # alan vurusunun taban yaricapi (x harita olcegi CombatSim.area_scale); mouse_area_pct yokken vurus
+                                       #   TEK hedeflidir; 13 Aralik 2026 (6) MC Round 3b: 18 -> 28 (alan gorunmuyordu)
     "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
     "mouse_crit_base": 0.05,
 
@@ -161,11 +162,13 @@ PARAMS = {
     "upg_hp_step": 2.0,
     "upg_passive_linear": 0.10,        # P(L) = taban * (1+0.10L)
     # ---- Denge v4 adim 5: MonCoin'e anlamli harcama (9 Aralik 2026 (7))
-    "node_cost_follow_from": 30.0,     # karar 13 Aralik 2026 (6) (MC Round 3 fiyat duvarlari: F40'ta Upgrade Cap III ~45 run'luk
-                                       #   NodeCoin'di): tf bu katin ustunde Node fiyat egrisi NodeCoin gelirini izler
-    "node_cost_follow_slope": 0.0743,  # log10 / kat: gelirin egimi (nodecoin_growth 1.18 -> bolge basina x5.23 = 0.0718) + az bir
-                                       #   artis (kilit seviye cephede tf 30'da ~1, tf 100'de ~1.5 run'luk NodeCoin)
-    "node_cost_follow_to": 100.0,      # yalnizca Act 1 (tf <= 100); Act 2 / Endless fiyatlari (tf > 100) degismedi
+    "node_spike_max": 4.0,             # karar 13 Aralik 2026 (6) (MC Round 3b: "fix only the giant spikes"): bir Node seviyesi bir
+                                       #   oncekinin en cok bu kati (merdiven orani daha buyukse o); Kinship 57K -> 320K, Crit Power
+                                       #   21K -> 180K, Upgrade Cap 57K -> 5.7M gibi sicramalar kirpilir, egrinin geri kalani ayni
+    "node_spike_from_tf": 30.0,        # tavan yalnizca duvar bolgesinde (seviyenin hedef kati >= bu; erken oyun ayni)
+    "node_spike_to_tf": 100.0,         # ve yalnizca Act 1'de (Act 2 / Endless fiyatlari degismez)
+    "node_spike_gap": 8.0,             # ve yalnizca ayni cephedeki seviyeler arasinda (hedef katlari en cok bu kadar uzak;
+                                       #   uzak katlar arasindaki fark gelirin buyumesidir, sicrama degil)
     "node_cost_stretch": 0.8,          # Node fiyat egrisine tf 10'dan sonra eklenen log10 (tf 100'de bu kadar; sonra ayni egimle surer)
     "chain_above_mult": 2.0,           # CHAIN_ABOVE Node'larinin L1'i = alt basamagin son seviyesi x bu (Endurance III ~8K; 12 Aralik 2026 (4))
     "node_cost_lift": 0.6,             # 12 Aralik 2026 (5): 0.4 -> 1.0 (Boss Streak); (6): 1.0 -> 0.6 (katlar uzadi, Act 1 de uzadi). tf 10-20 arasinda yukselip sonra sabit kalan log10 kaldirma: ilk Node'lar (tf <= 10) ayni kalir
@@ -751,7 +754,7 @@ NODES = [
       "Her katta %d canavar yuvası daha gelir (seviye başına); katın MonCoin ve NodeCoin'i de o oranda artar." % PARAMS["density_slots"],
       "Each floor brings %d more enemy slots per level; the floor pays that much more MonCoin and NodeCoin." % PARAMS["density_slots"]),
     N("blast_radius_1", "utility", 1, 2, 1, "coin_gain_1", 5, 30, R_STD, [("mouse_area_pct", 0.15)], "Blast Radius I",
-      "Mouse Attack tek hedef yerine alana vurur. Alan +%15 (seviye başına).", "Mouse Attack strikes an area instead of one target. Area +15% per level."),
+      "Mouse vuruşun (yalnızca Mouse, Majimon'ların değil) tek hedef yerine bir çemberdeki her düşmana vurur; çember vurduğu yerde parlar. Yarıçap +%15 (seviye başına).", "Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +15% per level."),
     N("head_start", "utility", 1, 3, -1, "armor_1", 5, 1, R_STD, [("head_start", HEAD_START_FLOORS[0])], "Head Start I",
       "Run, başlangıç katının %s katlık MonCoin geliriyle başlar (seviye başına). Revive kendiliğinden son bitirdiğin bölgenin "
       "ilk katından başlar ve atlanan katlar coin vermez: bu para ordunu yeniden kurar. Revive'dan sonra ordunu kurup Start Floor'a basarsın." % fmt_tr(HEAD_START_FLOORS[0]),
@@ -1120,15 +1123,6 @@ NODE_LEVEL_TF_FIX = {
 
 
 def node_cost_log10(tf):
-    """Node fiyat egrisinin log10'u; tf node_cost_follow_from ile node_cost_follow_to arasinda NodeCoin gelirini izler
-    (karar 13 Aralik 2026 (6)), digerleri eski egri."""
-    P = PARAMS
-    if P["node_cost_follow_from"] < tf <= P["node_cost_follow_to"]:
-        return _node_cost_log10_old(P["node_cost_follow_from"]) + P["node_cost_follow_slope"] * (tf - P["node_cost_follow_from"])
-    return _node_cost_log10_old(tf)
-
-
-def _node_cost_log10_old(tf):
     a = PARAMS["node_cost_anchors"]
     if tf <= a[0][0]:
         c = a[0][1]
@@ -1245,10 +1239,15 @@ def apply_ladders():
                 c1 = max(lo + 1, round_price(math.sqrt(lo * hi)))
                 assert lo < c1 < hi, (n["id"], lo, c1, hi)
         g = ladder_ratio(c1)
+        spike = max(g, PARAMS["node_spike_max"])   # karar 13 Aralik 2026 (6): seviye basina en cok bu kat (dev sicramalar kirpilir)
         costs = [c1]
         for k in range(1, n["max_lv"]):
             need = max(round_price(costs[-1] * g), costs[-1] + 1)
-            costs.append(raw[k] if raw[k] >= need else need)
+            c = raw[k] if raw[k] >= need else need
+            t0, t1 = n["level_tf"][k - 1], n["level_tf"][k]
+            if t0 is not None and t1 is not None and PARAMS["node_spike_from_tf"] <= t1 <= PARAMS["node_spike_to_tf"] and t1 - t0 <= PARAMS["node_spike_gap"]:
+                c = min(c, max(need, round_price(costs[-1] * spike)))
+            costs.append(c)
         n["costs"] = costs
         n["cost"] = c1
 
@@ -1574,7 +1573,7 @@ STAT_DEFS = {
     "crit_chance_add":      ("add", 1.0, "Kritik şansı (mutlak, +0.02 = +%2). Sınıfın TABAN şansına eklenir; ortak tavan %100"),
     "crit_damage_add":      ("add", None, "Kritik hasar çarpanına eklenir (taban x1.5)"),
     "skill_haste":          ("add", 0.55, "Skill bekleme süresi azaltma (tavan 0.55; Chrono Overdrive veya Endless'ta 0.65)"),
-    "mouse_area_pct":       ("pct", None, "Mouse Attack yarıçap çarpanı (taban 18 px)"),
+    "mouse_area_pct":       ("pct", None, "Mouse Attack yarıçap çarpanı (taban 28 px × harita ölçeği)"),
     # --- hayatta kalma ---
     "hero_hp_pct":          ("pct", None, "Ana karakter Max HP çarpanı"),
     "hero_hp_add":          ("add", None, "Ana karakter taban Max HP'sine düz eklenir (taban 20; Vitality I)"),

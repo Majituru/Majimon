@@ -176,7 +176,9 @@ func _enter_prep(snap: Dictionary = {}) -> void:
 	floor_creatures = CombatSim.floor_members(run.floor_num, int(StatSystem.add("wave_density")), floor_count)
 	_enter(State.PREP)
 	auto_pick_cards()
-	if not auto_start_on():   # Auto Floor Start spends like Auto-distribute instead (army first; MC Round 3)
+	# Auto Floor Start spends like Auto-distribute instead (army first; MC Round 3). Without Auto Majimon the stop does not
+	# auto-buy at all: Auto-Upgrade alone would pour the start purse into Mouse and Vitality before the army (AG Review 13)
+	if not auto_start_on() and Profile.has_rb("rb_auto_recruit"):
 		Spending.auto_spend(run)
 
 
@@ -509,7 +511,7 @@ func _cast(target: Vector2, manual := false) -> void:
 	if single and not (combat.boss_ai != null and combat.boss_ai.projectile_near(target, base)):
 		aimed = combat.pick(target)
 	bolts.append({
-		"at": target, "e": aimed, "single": single, "radius": base * mouse_area(),
+		"at": target, "e": aimed, "single": single, "radius": base * mouse_area() * combat.area_scale(),
 		"left": float(P["mouse_bolt_s"]), "total": float(P["mouse_bolt_s"]), "manual": manual,
 	})
 	EventBus.mouse_cast.emit(target, manual)
