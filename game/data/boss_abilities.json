@@ -16,6 +16,7 @@
   "dmg_mult": 0.6,
   "hits": 3,
   "gap_s": 0.3,
+  "warn_s": 0.8,
   "proj_hp_pct": 0.005,
   "proj_speed_px": 140.0
  },

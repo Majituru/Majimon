@@ -156,3 +156,11 @@ Commit as update-v0.16, push, OUTBOX DONE. No tests.
 - Item 2 (stamina/pacing): do NOT change yet. MC is asking the user which run length he wants now
   (AG says a later decision accepted ~1–3 min early / ~4–7 min later). Wait for that answer.
 Commit as update-v0.17, push, OUTBOX DONE. No tests.
+
+## Round 7 – F40 boss (v0.15 build, Profile 3 run 23)
+Tempest Roc (F40) has the same problem the Kraken had before v0.13: entered at 2660/4816 HP, then
+2827 -> 1689 -> 937 -> 0 in 15.3 s (Projectile Volley seen). AG already warned that F40/F50 bosses have the same
+back-to-back burst. Please give Tempest Roc (and check the F50 milestone boss) the same treatment as the Kraken:
+damage share in line with F20/F30 (~6–7.5% of Max HP per hit), a warning ring for its big ability, and no
+back-to-back damaging abilities (keep the 3 s gap). Commit as update-v0.18, push, OUTBOX DONE. No tests.
+I restart on v0.17/v0.18 next.

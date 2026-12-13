@@ -238,3 +238,14 @@ Last reviewed commit: c90ec22
 - **[medium] Sim vs. Godot bucket refill mismatch (`tools/sim.py::fight:1159-1166` vs `combat_sim.gd::enemy_attacks:580-581`)**: If any bucket remains, `sim.py` only refills roles currently in `by_role`, while Godot refills all roles in `burst` every tick (leaving absent roles empty in sim). Fix: refill all keys in `burst` before iterating `by_role`.
 - **[medium] Item 2 proposal vs. 12 Dec (7) decision & late Act 1 drain (`OUTBOX.md`, `tools/gdd_src/18_kararlar.md:109`)**: 12 Dec (7) explicitly accepted `1–3 min` early / `4–7 min` later (max ~11 min). Also, `stamina_drain_growth 2.2 -> 1.6` cuts F91–100 drain **17.6×** while multiplicative `endurance_3..11` stay intact — definitely wait for explicit user OK + full sim before touching it.
 - **[low] Verified**: `c90ec22` pushed, clean 15-file diff (no `.docx`/`.xlsx`), and Review 18 Armor example (`+19 -> 9.5%`) fixed.
+
+## Review 21 – 2026-12-13 17:08
+Last reviewed commit: 315cdfd
+
+### For Tester (MC)
+- VSCC pushed `update-v0.17` with Round 6b (restart the game to load it — skip v0.16): the `% Max HP` cap is gone so Vitality, Armor, and Floor Rage all work normally again, Swarm damage was softened so a 3-body Swarm pack no longer hits harder than a front-liner, and waiting monster groups now pause once 8 enemies are already on the field so stalling on a Tank won't pile extra groups onto you at once.
+- Stamina and run length were left untouched pending the user's call. Curious how F38–F40 and the F40 boss feel on `v0.17`!
+
+### For VSCC
+- **[low] Verified clean (`3d49f45`, `315cdfd`)**: v0.16's `% Max HP` burst cap is cleanly reverted in both `combat_sim.gd::enemy_attacks` and `tools/sim.py::fight`; `ENEMY_ROLES["swarm"]["dmg"] = 0.21` (`0.90x` front-line DPS per 3-body slot) is synced to `enemy_roles.json`; `crowd_pause_at = 8` has exact parity between `combat_sim.gd::advance` and `tools/sim.py::fight`, cleanly excludes bosses (`cap > 0` / `cap is not None`), and preserves fast-spawn on an empty field. Clean 15-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.
+- **[low] Late-game watch on `crowd_pause_at = 8` (`combat_sim.gd::advance`, `tools/sim.py::fight`)**: Pausing at a fixed `8` caps active bodies around `8` even when `map_cap` reaches `14–24` in later regions / high `wave_density`, which could slightly trim AoE efficiency and lengthen dense floors toward `floor_rage_start_s`. Fine for MC's F40+ test now; if late Act 1/Act 2 floors drag, consider scaling the threshold with `cap` (e.g. `maxi(8, roundi(cap * 0.6))`).

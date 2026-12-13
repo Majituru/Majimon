@@ -2677,7 +2677,7 @@ func _run_boss() -> void:
 	cs6.boss_ai.kit.clear()
 	cs6.boss_ai.kit.append("projectile_volley")
 	cs6.boss_ai.tick(float(pv["cd"]) + 0.01, cs6)
-	cs6.boss_ai.tick(0.01, cs6)
+	cs6.boss_ai.tick(float(pv.get("warn_s", 0.0)) + 0.01, cs6)   # the first projectile leaves after the warning ring
 	var n0 := cs6.boss_ai.projectiles.size()
 	var p0: Vector2 = cs6.boss_ai.projectiles[0]["pos"] if n0 > 0 else Vector2.ZERO
 	var gone := cs6.boss_ai.mouse_hit(p0, 4.0, float(b6["max_hp"]))

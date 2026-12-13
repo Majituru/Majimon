@@ -1106,7 +1106,7 @@ boss_ability.heavy_strike.desc,"A 1.0 s warning ring, then a melee blow for 2.5x
 boss_ability.multi_strike.name,Multi-Strike
 boss_ability.multi_strike.desc,"After a 0.8 s warning ring, 3 hits 0.4 s apart, each for 0.8x normal damage."
 boss_ability.projectile_volley.name,Projectile Volley
-boss_ability.projectile_volley.desc,"3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."
+boss_ability.projectile_volley.desc,"After a 0.8 s warning ring, 3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."
 boss_ability.armor_stance.name,Armor Stance
 boss_ability.armor_stance.desc,+30% resistance for 4 s. Armor Shred breaks it too.
 boss_ability.regen.name,Regeneration

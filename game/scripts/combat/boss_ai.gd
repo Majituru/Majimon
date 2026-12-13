@@ -130,8 +130,13 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 				queue.append({"t": lead + i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
 		"projectile_volley":
 			volley_mult = float(a["dmg_mult"])
+			var lead := float(a.get("warn_s", 0.0))   # the warning ring first (MC Round 7)
+			if lead > 0.0:
+				warn_total = lead
+				warn_left = lead
+				warn_mult = 0.0
 			for i in int(a["hits"]):
-				volley_spawns.append(i * float(a["gap_s"]))
+				volley_spawns.append(lead + i * float(a["gap_s"]))
 		"breath_cone":
 			breath_left = float(a["duration"])
 			breath_pulse = 0.0

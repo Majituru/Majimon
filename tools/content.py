@@ -1470,10 +1470,12 @@ REGIONS = [
          boss_dmg=0.7),   # karar 13 Aralik 2026 (7) (MC Round 4): F30 Boss vurusu canin ~%10'uydu (F20 / F40 ~%6-7,5), x0.7
     dict(idx=4, act=1, name="Windspire Ridge", theme="Air", element="air", advantage="earth",
          monsters=[("front", "Talon Harpy"), ("tank", "Cumulus Ram"), ("back", "Gale Hawk"), ("swarm", "Zephyr Wisp"), ("boss", "Tempest Roc")],
-         boss_kit=["heavy_strike", "projectile_volley"]),
+         boss_kit=["heavy_strike", "projectile_volley"],
+         boss_dmg=0.6),   # karar 13 Aralik 2026 (9) (MC Round 7): F40 Boss vurusu Max HP'nin ~%12'siydi (F20 / F30 ~%6-7), x0.6
     dict(idx=5, act=1, name="Cinderfall Caldera", theme="Fire", element="fire", advantage="water",
          monsters=[("front", "Magma Jackal"), ("tank", "Basalt Shell"), ("back", "Cinder Salamander"), ("swarm", "Ember Beetle"), ("boss", "Vulcan Wyrm")],
-         boss_kit=["breath_cone", "projectile_volley", "milestone_phase"]),
+         boss_kit=["breath_cone", "projectile_volley", "milestone_phase"],
+         boss_dmg=0.6),   # ayni bolge basi hasar artisi (x3.7 / bolge, can ~x2.5): F50 Milestone da x0.6 (tahmin; MC gorecek)
     dict(idx=6, act=1, name="Elderbloom Canopy", theme="Life", element="life", advantage="death",
          monsters=[("front", "Sap Mantis"), ("tank", "Heartwood Bull"), ("back", "Nectar Moth"), ("swarm", "Canopy Hopper"), ("boss", "Verdant Stag")],
          boss_kit=["heavy_strike", "regen"]),
@@ -1525,7 +1527,7 @@ REGIONS = [
 BOSS_ABILITIES = {
     "heavy_strike":      dict(cd=6.0, dmg_mult=2.5, warn_s=1.0, desc_tr="Ağır yakın darbe: 1.0 sn uyarı halkası, ardından normal hasarın 2.5 katı."),
     "multi_strike":      dict(cd=7.0, dmg_mult=0.8, hits=3, gap_s=0.4, warn_s=0.8, desc_tr="Çoklu darbe: 0.8 sn uyarı halkasından sonra 0.4 sn arayla 3 vuruş, her biri normal hasarın 0.8 katı."),
-    "projectile_volley": dict(cd=8.0, dmg_mult=0.6, hits=3, gap_s=0.3, proj_hp_pct=0.005, proj_speed_px=140.0, desc_tr="Mermi salvosu: 3 mermi, her biri normal hasarın 0.6 katı; mermiler Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i)."),
+    "projectile_volley": dict(cd=8.0, dmg_mult=0.6, hits=3, gap_s=0.3, warn_s=0.8, proj_hp_pct=0.005, proj_speed_px=140.0, desc_tr="Mermi salvosu: 0.8 sn uyarı halkasından sonra 3 mermi, her biri normal hasarın 0.6 katı; mermiler Mouse ile vurulup yok edilebilir (mermi HP = Boss HP'nin %0.5'i)."),
     "armor_stance":      dict(cd=12.0, duration=4.0, resist_add=0.30, desc_tr="Zırh duruşu: 4 sn boyunca direnç +%30 (Armor Shred bunu da kırar)."),
     "regen":             dict(cd=0.0, regen_pct=0.01, desc_tr="Yenilenme: saniyede Max HP'nin %1'i (Mark veya Poison altında durur). Örn. Verdant Stag, Bramble Sovereign."),
     "breath_cone":       dict(cd=9.0, dmg_mult=0.5, duration=2.0, tick_s=0.25, desc_tr="Alev nefesi: 2 sn boyunca saniyede normal hasarın 0.5 katı."),
@@ -1686,7 +1688,7 @@ for _el, _t in PASSIVE_TEXT_EN.items():
 BOSS_ABILITY_EN = {
     "heavy_strike": ("Heavy Strike", "A 1.0 s warning ring, then a melee blow for 2.5x normal damage."),
     "multi_strike": ("Multi-Strike", "After a 0.8 s warning ring, 3 hits 0.4 s apart, each for 0.8x normal damage."),
-    "projectile_volley": ("Projectile Volley", "3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."),
+    "projectile_volley": ("Projectile Volley", "After a 0.8 s warning ring, 3 projectiles, each for 0.6x normal damage. Shoot them down with the Mouse (projectile HP = 0.5% of Boss HP)."),
     "armor_stance": ("Armor Stance", "+30% resistance for 4 s. Armor Shred breaks it too."),
     "regen": ("Regeneration", "Heals 1% of Max HP per second. Stops while the Boss is Marked or Poisoned."),
     "breath_cone": ("Flame Breath", "Deals 0.5x normal damage per second for 2 s."),
