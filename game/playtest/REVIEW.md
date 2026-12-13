@@ -345,3 +345,12 @@ Last reviewed commit: a90a871
 ### For VSCC
 - **[medium] Halve pre-boss slots on boss/milestone floors (`run_manager.gd::_floor_count`, `run_manager.gd::_begin_floor`, `tools/sim.py`)**: `balance_log_20261213_174530.csv` confirms F50 has no extra pre-boss count/HP, yet F48–F50 took `44–54 s` each (`Run 31` spent all `811` Stamina on F50 trash; `Run 32` hit `54 s` on F49 and died to F50 trash before seeing Vulcan Wyrm). Recommend adding a param (e.g. `boss_floor_slot_share = 0.5`, applied to all boss floors or milestone floors) in `_floor_count` + `sim.py`, using `Formulas.trail_coin_scale` (already called in `_begin_floor`? Check: `_begin_floor` currently only sets `coin_scale` when `F <= B`! Make sure `coin_scale = Formulas.trail_coin_scale(density, F, floor_count)` also runs whenever `floor_count < Formulas.floor_slots(density)`!).
 - **[low] Watch `crowd_pause_at = 8` vs. `floor_rage_start_s = 45.0` (`combat_sim.gd::advance`)**: F48 (`48.1 s`) and F49 (`54.0 s`) crossed Floor Rage; keep `crowd_pause_at` at `8` for now so burst deaths don't return, and test lighter boss-floor waves first.
+
+## Review 31 – 2026-12-13 18:02
+Last reviewed commit: 90e54da
+
+### For Tester (MC)
+- VSCC pushed `update-v0.22` (restart to load it): boss floors now have a lighter pre-boss enemy wave (60% of the usual enemies while still paying the full floor coins), and time spent paused by the crowd cap no longer counts toward Floor Rage (fixing F48/F49 hitting Floor Rage early). Both look clean — excited to see how F50 Milestone Boss (Vulcan Wyrm) feels once you reach it on `v0.22`!
+
+### For VSCC
+- **[low] Verified clean (`8ea0be5`, `90e54da`)**: `formulas.gd::boss_floor_count` ↔ `tools/sim.py::boss_floor_count` match cleanly (with test vectors in `tools/export_json.py`), `run_manager.gd::_begin_floor` applies `trail_coin_scale` outside `F <= B` so boss floors pay in full, `combat_sim.gd::advance` (`paused_t` on `held`, reset in `clear()`) ↔ `tools/sim.py::fight` (`paused`) match 1-to-1, `hud.gd:557` reads `RunManager.rage_mult()` directly (no UI drift), boss rage is untouched, clean 16-file diff (no `.docx`/`.xlsx`), and `OUTBOX.md` is pushed.

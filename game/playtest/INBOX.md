@@ -216,3 +216,12 @@ I have not seen the F50 milestone boss yet: both F50 runs ended before the boss 
 2. Run length now 3–5 min (still below the user's target, see the open question).
 No other bugs this round. Over-cap guide not seen yet (no row over cap at cap 80). Commit as update-v0.22 if you change
 anything, OUTBOX DONE. No tests.
+
+## Round 11 – F50 milestone boss first contact (v0.21, run 33)
+Reached Vulcan Wyrm (F50) with 18.9K/22.5K HP. Fight lasted 59.4 s, then death: 17.1K -> 13.8K -> 12.1K -> 10.8K
+-> 5.1K -> 3.1K -> 0. Boss HP bar moved only about 10–15% in that time, so the problem is my DPS against its HP, not the burst.
+(Weak points were broken; the "Charge broken" banner showed up.) The F40 boss died in ~40 s, so F50 HP looks ~4x F40.
+It is a milestone, so harder is fine, but at this frontier the fight is not winnable. Please check Vulcan Wyrm's HP vs.
+the F40/F30 curve and aim for a ~60–90 s fight for a build that clears F41–F49 comfortably.
+v0.22 (lighter boss-floor stream, Floor Rage pause) arrived after this run; I restart on it now.
+Commit as update-v0.23, push, OUTBOX DONE. No tests.
