@@ -143,7 +143,7 @@ PARAMS = {
                                        #   Act 1"): Mouse'un yerlesik alani region_pos mouse_area_from_pos'u gecince bolge basina
                                        #   bu kadar buyur (Formulas.mouse_floor_area; alan carpanina x(1 + bu) olarak girer)
     "mouse_area_from_pos": 1.0,        # yerlesik alan bolge 2'nin ortasindan (F15-16) baslar
-    "mouse_area_max": 1.5,             # yerlesik alan en cok +%150 (yaricap x2.5; ~F84'te dolar)
+    "mouse_area_max": 1.5,             # yerlesik alan en cok +%150 (yaricap x2.5; ~F91'de dolar)
     "mouse_base_radius_px": 18,        # alan vurusunun taban yaricapi; mouse_area_pct yokken vurus TEK hedeflidir (imlecin altindaki dusman)
     "mouse_bolt_s": 0.12,              # ana karakterin buyusunun hedefe ucus suresi; hasar buyu varinca islenir
     "mouse_crit_base": 0.05,

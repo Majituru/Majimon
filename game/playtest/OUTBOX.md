@@ -33,7 +33,7 @@ After finishing a task or a round, append:
 - 1 Auto start: Auto Floor Start now spends like Auto-distribute (army + upgrades) and waits while a card is unpicked.
   Auto Majimon is not a Node Tree node (it unlocks later in the game); its locked tile now says so.
 - 2 Auto-Strike: hero aims itself (nearest enemy; the back row behind a front row). Node / tip / guide texts updated.
-- 3 Mouse area: built-in, region_pos > 1 (F16+): +0.2 radius mult per region, max +1.5 -> F20 x1.09, F40 x1.49, F60 x1.89, F84+ x2.5.
+- 3 Mouse area: built-in, region_pos > 1 (F16+): +0.2 radius mult per region, max +1.5 -> F20 x1.09, F40 x1.49, F60 x1.89, F91+ x2.5.
 - 4 Boss Stamina: Region Boss fights drain x0.5 (kept "drains in boss" decision, halved).
 - 5 Node prices (tf 30-100 follow NodeCoin income; Act 2 unchanged; 73 nodes): Upgrade Cap I 2.1K/57K/5.7M/15M -> 2.1K/42K/120K/650K,
   Kinship 12K/57K/320K/1.1M/4.4M -> 12K/42K/120K/330K/910K, Vitality II 130K/250K -> 70K/140K, Head Start lv4 180K -> 83K,
