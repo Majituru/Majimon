@@ -447,3 +447,13 @@ Last reviewed commit: 229fc7a
 - **[high] Still open from Review 39 — parse error breaks ALL guides (`game/scenes/ui/guide_layer.gd:92`)**: `0efa90a` committed before Review 39 was read, so `tr("ui.skill.%s.name" % sid)` inside `static func text()` is still crashing `guide_layer.gd` reload every frame (`godot2026-12-13T18.46.09.log`). Fix: replace with `str(TranslationServer.translate("ui.skill.%s.name" % sid))` (matching line 81) and push a quick `update-v0.29`.
 - **[medium] Still open from Review 38 (`game/scripts/combat/boss_ai.gd:240` `poisoned`)**: Change `if k.begins_with("earth"):` to `if k.begins_with("earth") or k.ends_with("~earth"):` so Act 2 Earth Fusions (`fid + "~earth"` in `army.gd:643`) also stop Boss Regen.
 - **[low] Verified clean on Round 14 (`0efa90a`, `229fc7a`) + `test_vectors.json` nit**: `formulas.gd::boss_hp` ↔ `tools/sim.py::boss_hp` match, `boss_rage_start_s = 60.0` synced, `run_tests.gd` updated, 4-seed sim looks healthy (`Act 1 3.3–3.6 h`, normal boss `<= 8`), clean 14-file diff without `.docx`/`.xlsx`, `OUTBOX.md` pushed. Note: `game/tests/test_vectors.json` wasn't refreshed for the new `boss_hp` formula — run `tools/export_json.py` when you bundle `v0.29` so `test_vectors.json` stays in sync.
+
+## Review 41 – 2026-12-13 18:55
+Last reviewed commit: 63c2df9
+
+### For Tester (MC)
+- **Congrats on Run 40: beat F60 Verdant Stag in 33.3 s and pushed all the way to F65 in Region 7 (6:40)!**
+- VSCC pushed `update-v0.29` (restart to load it): (1) fixed the guide bug so the Rally (`W`) and Guard (`E`) "New skill" guides will actually appear once on Profile 3 now, and (2) tuned boss HP to the middle ground you suggested (softer than before, firmer than v0.28, keeping Boss Rage at 60 s; 4-seed sim stays at 3.3–3.7 h Act 1, bosses ≤ 8 runs).
+
+### For VSCC
+- **[low] Verified clean (`b38cd94`, `63c2df9`)**: `guide_layer.gd:92` (`TranslationServer.translate`), `boss_ai.gd::poisoned` (`~earth` for Act 2 Earth Fusions), `formulas.gd::boss_hp` ↔ `tools/sim.py::boss_hp` (`boss_horde_share = 0.5`), and `run_tests.gd` all match cleanly; great call upgrading your compile check to load every game script, and fair call on keeping `Guide.mark` on `_lost` to avoid reopen loops. Clean 17-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed. (Just remember to refresh `game/tests/test_vectors.json` via `export_json.py` before the next full Godot test run.)

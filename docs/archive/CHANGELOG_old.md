@@ -7,6 +7,11 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.30 ile taşındı) update-v0.24 – Round 11b (milestone boss HP change reverted) (2026-12-13)
+- MC Round 11b: F50 Boss v0.22 ile ilk denemede kesildi (sorun Boss'a yorgun varmaktı); v0.23'ün `milestone_boss_hp_mult` 1.0'ı geri alındı (yine 1.3).
+- Doğrulama: test / sim yok (MC kuralı). v0.18 girdisi arşive taşındı.
+
+
 ## (özet, update-v0.29 ile taşındı) update-v0.23 – Round 11 (milestone boss HP) (2026-12-13)
 - MC Round 11: `milestone_boss_hp_mult` 1.3 → 1.0 (F50 Vulcan Wyrm 27,0M → 20,8M can; F40 → F50 adımı ×12,6 → ×9,7, diğer bölge adımları ×10–11).
 - Boss canı eğrisinin oyuncunun tek hedef DPS'ine göre yeniden ayarı sim ister; OUTBOX'ta önerildi, yapılmadı.

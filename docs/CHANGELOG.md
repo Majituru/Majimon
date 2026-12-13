@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.30 – Round 15 (stale translation file) (2026-12-13)
+- MC Round 15: Rally kılavuzu ham anahtar gösterdi: derlenmiş `game/i18n/strings.en.translation` 10:32'den beri yenilenmemişti (8 anahtar eksikti: iki yetenek kılavuzu, tavan kılavuzu, `ui.majimon.buy_n`, `ui.auto.locked_later`).
+- `Godot --headless --import` ile yenilendi; CLAUDE.md'ye kural: oyun metni değişince import çalışır.
+- Doğrulama: CSV'deki 1284 anahtarın hepsi çevriliyor (eski dosyada 8 eksik); oyun betikleri yüklendi. v0.24 arşive.
+
 ## update-v0.29 – Round 14b (guide parse error, boss HP between) (2026-12-13)
 - AG Review 39 (yüksek): `guide_layer.gd::text` statik fonksiyonda `tr()` çağırıyordu; betik derlenmiyor, hiçbir kılavuz açılmıyordu → `TranslationServer.translate`.
 - MC Round 14b: Boss canı sürü çarpanının ^`boss_horde_share` (0,5) üssüyle büyür (v0.28'de 0; F60 60M → 109M, F50 16M); kartsız da 2–4 run'da kesilebilmeli.
@@ -22,7 +27,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 12: Rally ve Guard ilk kez hazır olunca birer kez bilgi kılavuzu (`Guide` "new_skill_rally" / "new_skill_guard" (v0.27); adı, tuşu, ne yaptığı, düğmeyi gösterir).
 - AG Review 24: `Guide.over_cap_line` run yokken boş döner ve MajiMon Power satırlarına da bakar.
 - Resolve değişmedi (kullanıcının kararı bekleniyor). Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.19 girdisi arşive taşındı.
-
-## update-v0.24 – Round 11b (milestone boss HP change reverted) (2026-12-13)
-- MC Round 11b: F50 Boss v0.22 ile ilk denemede kesildi (sorun Boss'a yorgun varmaktı); v0.23'ün `milestone_boss_hp_mult` 1.0'ı geri alındı (yine 1.3).
-- Doğrulama: test / sim yok (MC kuralı). v0.18 girdisi arşive taşındı.

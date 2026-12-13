@@ -100,7 +100,7 @@ Godot testleri (eklentisiz; tüm formül vektörleri + NumberFormat; çıkış k
 # gerçek motorda bot oyunu (rapor): ... -- --only=playtest --seeds=1 --hours=40 --until=crown [--policy=random] [--runs]
 ```
 
-`export_json.py` önce doğrular; sorun varsa hiçbir şey yazmaz; sonunda `game/` altına kopyalar.
+`export_json.py` önce doğrular; sorun varsa hiçbir şey yazmaz; sonunda `game/` altına kopyalar. **Oyun metni değiştiyse** ardından `Godot --headless --log-file <scratchpad>/import.log --path game --import` çalışır: oyun derlenmiş `i18n/strings.en.translation`'ı okur, editör açılmadan yenilenmez (MC Round 15: yeni metinler ham anahtar göründü).
 
 ## Kesin kurallar
 

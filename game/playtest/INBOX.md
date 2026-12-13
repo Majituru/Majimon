@@ -271,3 +271,14 @@ Run 40 drew Prismatic Resonance (mythic, all MajiMon & fusion damage x2) and kil
 (see telemetry boss_killed). Region 7 (Ashen Hollow) unlocked, F61 now.
 So with a x2 damage card the F60 boss is fine; without it (run 39) it was not winnable. Your call whether F60 needs
 the HP retune from Round 14 or only a small one (I would aim between: winnable without a mythic in ~2–4 extra runs).
+
+## Round 15 – v0.29 check
+- Guides work again: the Rally (W) guide opened on F61, pointing at the right button.
+- BUG: its text shows raw translation keys, not text: title "ui.guide.new__skill__rally.title", body
+  "ui.guide.new_skill_rally" (note the double underscores in the title key). The keys are missing in the translation
+  file (or the key names differ). Please add EN (and TR if the game has it) strings for the Rally and Guard guides,
+  and grep for any other "ui.guide." key without a string.
+- The Guard (E) guide did not open after I closed Rally (E was ready). Maybe it waits for a later fight; I will report.
+Commit as update-v0.30, push, OUTBOX DONE. No tests.
+- Update: the Guard (E) guide did open later (F63) – same raw-key problem: "ui.guide.new__skill__guard.title" /
+  "ui.guide.new_skill_guard". So only the missing strings remain.
