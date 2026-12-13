@@ -412,6 +412,9 @@ func _draw() -> void:
 		var cr := float(chill["chill_radius"])
 		draw_arc(CombatSim.HERO_POS, cr, -PI * 0.5, PI * 0.5, 32, Color(Visuals.CHILL_COLOR, 0.35), 1.5)
 		draw_circle(CombatSim.HERO_POS, cr, Color(Visuals.CHILL_COLOR, 0.05))
+		# say what the circle is (user bug list #5: "a big circle in front of the hero")
+		draw_string(_font, CombatSim.HERO_POS + Vector2(cr * 0.35, -cr * 0.92), tr("card.chilling_field.name"),
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(Visuals.CHILL_COLOR, 0.75))
 	_draw_spells()
 	for rg in _rings:
 		var k := float(rg["t"]) / RING_LIFE
@@ -788,7 +791,16 @@ func _draw_tag(p: Vector2, tag: String, gold: bool) -> void:
 	var tw := _font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
 	var tp := p + Vector2(-tw * 0.5, 11)
 	draw_style_box(UiTheme.box(Color(0, 0, 0, 0.6), 6), Rect2(tp, Vector2(tw, 14)))
-	draw_string(_font, tp + Vector2(4, 11), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.GOLD if gold else UiTheme.TEXT)
+	_crisp_text(tp + Vector2(4, 11), tag, 11, UiTheme.GOLD if gold else UiTheme.TEXT)
+
+
+## Text drawn at the world texture's own pixel size (user bug list #6): the glyphs are rasterised at size x the
+## camera scale and drawn scaled back, so labels stay sharp at any zoom instead of a small bitmap stretched up.
+func _crisp_text(p: Vector2, text: String, size: int, col: Color) -> void:
+	var k := maxf(1.0, Visuals.RENDER_SCALE * _zoom)
+	draw_set_transform(Visuals.world_origin() + p, 0.0, Vector2.ONE / k)   # draw_set_transform replaces, not stacks
+	draw_string(_font, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(size * k), col)
+	draw_set_transform(Visuals.world_origin())
 
 
 ## Formation slot i: columns from the hero outward, rows centre / up / down.

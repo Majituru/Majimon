@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.41 ile taşındı) update-v0.35 – Round 18c (rage multiplier on the HUD) (2026-12-13)
+- MC Round 18c: "Sunmane Lion hücumu" yok (normal canavarların yeteneği yok; turuncu koni ateş Majimon'unun Magma Eruption'ı). F76 83 sn, F77 93 sn sürdü: Kat Öfkesi 80. sn'de ×25,6; ölümleri Öfke yaptı.
+- HUD'daki Öfke rozeti çarpanı da yazar (`ui.hud.rage_mult`: "FLOOR RAGE ×25.6"); oyun kuralı değişmedi, Öfke eğrisi kararı kullanıcıya soruldu.
+- Doğrulama: test yok; 1285 anahtar çevriliyor, 54 betik yüklendi. v0.30 arşive.
+
+
 ## (özet, update-v0.40 ile taşındı) update-v0.34 – Round 18b (burst_damage telemetry) (2026-12-13)
 - MC Round 18b: denge günlüğüne `burst_damage` olayı (`Telemetry._check_burst`): kahraman 1 sn'de Max HP'nin %10'undan fazlasını kaybedince menzildeki canavarlar (ad × sayı, tek vuruş), Öfke çarpanı ve saldıran sınırı çarpanı yazılır; yalnızca dinler.
 - Sunmane Lion incelendi: sıradan Ön Sıra (vuruş ×1,0, 1 sn), yeteneği yok; F74 ölümü katın 51. sn'sinde (Kat Öfkesi 45 sn) + yığılma (v0.32, saldıran sınırından önce). Oyun kuralı değişmedi.
