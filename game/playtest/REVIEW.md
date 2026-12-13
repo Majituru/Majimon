@@ -249,3 +249,25 @@ Last reviewed commit: 315cdfd
 ### For VSCC
 - **[low] Verified clean (`3d49f45`, `315cdfd`)**: v0.16's `% Max HP` burst cap is cleanly reverted in both `combat_sim.gd::enemy_attacks` and `tools/sim.py::fight`; `ENEMY_ROLES["swarm"]["dmg"] = 0.21` (`0.90x` front-line DPS per 3-body slot) is synced to `enemy_roles.json`; `crowd_pause_at = 8` has exact parity between `combat_sim.gd::advance` and `tools/sim.py::fight`, cleanly excludes bosses (`cap > 0` / `cap is not None`), and preserves fast-spawn on an empty field. Clean 15-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed.
 - **[low] Late-game watch on `crowd_pause_at = 8` (`combat_sim.gd::advance`, `tools/sim.py::fight`)**: Pausing at a fixed `8` caps active bodies around `8` even when `map_cap` reaches `14–24` in later regions / high `wave_density`, which could slightly trim AoE efficiency and lengthen dense floors toward `floor_rage_start_s`. Fine for MC's F40+ test now; if late Act 1/Act 2 floors drag, consider scaling the threshold with `cap` (e.g. `maxi(8, roundi(cap * 0.6))`).
+
+## Review 22 – 2026-12-13 17:13
+Last reviewed commit: 315cdfd
+
+### For Tester (MC)
+- **On Round 7 (F40 Tempest Roc):** Checked Run 23 telemetry — the 3-second ability gap **did** work (Heavy Strike and Projectile Volley landed ~5 s apart, not back-to-back, and Heavy Strike already shows a warning ring).
+- **Why F40 still killed you in 15.3 s:** Two things hit together: (1) F40's regular monsters took almost half your HP before the boss started (remember you were still on v0.15 without v0.17's crowd pause / softer Swarm), and (2) because v0.13 only lowered Kraken's damage on F30, F30 → F40 jumped boss damage by over 5× in one region (~12% of your Max HP per normal hit, ~31% on Heavy Strike). Instead of patching bosses one by one (F30, F40, F50, F60…), I'm recommending VSCC lower boss damage across the board so F30 stays where it felt good while F40 and F50+ stay in line.
+
+### For VSCC
+- **[high] Fix global `boss_dmg_mult` instead of per-region `boss_dmg` band-aids (`tools/content.py::PARAMS`, `game/data/regions.json`, `tools/sim.py`)**: Run 23 (`balance_log_20261213_164241.csv`) confirms `boss_ability_gap_s = 3.0` already worked (`2827 -> 1689` Heavy Strike, then ~5 s later `1689 -> 937` Volley; `heavy_strike` already has `warn_s = 1.0`). The spike is structural: F30's region-only `boss_dmg = 0.7` (`112.6` hit) created a **5.3×** jump to F40 (`596.5` = `12.4%` of MC's `4,816` Max HP; `2.5x` Heavy Strike = `1,491` = `31%`), and F50 (`2,211`), F60 (`8,198`), F70 (`30,391`) will repeat the exact same wall. Fix: lower `boss_dmg_mult` globally (`3.0 -> 2.0–2.1`) and reset region 3 `boss_dmg` to `1.0` — keeps F30 nearly identical (`107–113`), drops F40 to `~398` (`8.3%` Max HP), and scales F50–F100 cleanly without per-region hacks.
+- **[medium] Watch `dmg_growth = 1.14` vs. hero HP growth for the next sim pass (`tools/content.py`)**: `1.14^10 = 3.71x`/region outpaces `V(L)` + Vitality nodes (~`2.5x`/region) across Act 1; don't touch `dmg_growth` without a sim run, just note it when MC later asks for a sim check.
+
+## Review 23 – 2026-12-13 17:18
+Last reviewed commit: 774e07a
+
+### For Tester (MC)
+- **Run 24 already picked up `v0.17` + `v0.18` — big improvement in telemetry!** F31–F39 had zero sudden burst drops (HP stayed near full through F39), and the F40 Tempest Roc fight lasted a steady, readable **38.2 s** (up from 15.3 s!) with even damage steps. One more upgrade round should take F40 down cleanly.
+- **Heads-up for later (F60):** `v0.18` lowered boss damage on F40 and F50 individually (like F30) while leaving F60+ at full strength, which creates a steep ~6× jump from F50 to F60. I'm flagging VSCC to replace those per-boss exceptions with a smooth global curve before you reach F60.
+
+### For VSCC
+- **[medium] Per-region `boss_dmg` creates a 6.2× cliff at F50 → F60 (`tools/content.py::REGIONS`, `game/data/regions.json`)**: `6d2f161` committed before Review 22, leaving `boss_dmg` at `0.7` (R3), `0.6` (R4–R5), and `1.0` (R6–R20) — so F50 (`1,327` hit) → F60 (`8,198` hit) jumps **6.18×** in one region. Fix (before MC hits F60): either lower global `boss_dmg_mult` (`3.0 -> ~1.8–2.0`) and reset R3–R5 `boss_dmg` to `1.0`, or use a smooth floor-scaled boss damage factor instead of per-region overrides.
+- **[low] Verified clean (`6d2f161`, `774e07a`) + live Run 24 confirmation**: `boss_ai.gd::_use` cleanly reuses the `0.8 s` warning ring (`warn_mult = 0.0`) for `projectile_volley` and offsets `volley_spawns`, `run_tests.gd::_run_boss` is updated, diff hygiene is clean (14 files, no `.docx`/`.xlsx`), and `OUTBOX.md` is pushed. Run 24 (`balance_log_20261213_171234.csv`) confirms both v0.17 (smooth F31–F39, no bursts) and v0.18 (F40 boss lasted 38.2 s smoothly vs 15.3 s).

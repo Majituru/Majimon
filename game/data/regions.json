@@ -102,7 +102,7 @@
    "multi_strike",
    "projectile_volley"
   ],
-  "boss_dmg": 0.7
+  "boss_dmg": 1.0
  },
  {
   "idx": 4,
@@ -137,7 +137,7 @@
    "heavy_strike",
    "projectile_volley"
   ],
-  "boss_dmg": 0.6
+  "boss_dmg": 1.0
  },
  {
   "idx": 5,
@@ -173,7 +173,7 @@
    "projectile_volley",
    "milestone_phase"
   ],
-  "boss_dmg": 0.6
+  "boss_dmg": 1.0
  },
  {
   "idx": 6,

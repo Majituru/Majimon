@@ -70,7 +70,9 @@ PARAMS = {
     "boss_hp_mult": 20.0,              # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan
-    "boss_dmg_mult": 3.0,
+    "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
+                                       #   buyur, kahraman cani ~x2.5: F30 / F40 Boss'lari Max HP'nin ~%10-12'sini vuruyordu; bolge bazli
+                                       #   boss_dmg istisnalari kaldirildi, tek duzgun egri)
     "boss_coin_mult": 10.0,            # Boss MonCoin & NodeCoin = 10x normal (Front) dusum
     "milestone_boss_coin_mult": 2.0,   # Milestone boss: ek x2
     "late_fatigue_start_s": 540.0,     # Gec Yorgunluk (12 Aralik 2026 (5), "even the best build should end by ~15 min"): run bu
@@ -1466,16 +1468,13 @@ REGIONS = [
          boss_kit=["heavy_strike", "armor_stance"]),
     dict(idx=3, act=1, name="Tidebreak Coast", theme="Water", element="water", advantage="air",
          monsters=[("front", "Reef Ripper"), ("tank", "Coral Hulk"), ("back", "Brine Spitter"), ("swarm", "Skim Fin"), ("boss", "Tidebreaker Kraken")],
-         boss_kit=["multi_strike", "projectile_volley"],
-         boss_dmg=0.7),   # karar 13 Aralik 2026 (7) (MC Round 4): F30 Boss vurusu canin ~%10'uydu (F20 / F40 ~%6-7,5), x0.7
+         boss_kit=["multi_strike", "projectile_volley"]),
     dict(idx=4, act=1, name="Windspire Ridge", theme="Air", element="air", advantage="earth",
          monsters=[("front", "Talon Harpy"), ("tank", "Cumulus Ram"), ("back", "Gale Hawk"), ("swarm", "Zephyr Wisp"), ("boss", "Tempest Roc")],
-         boss_kit=["heavy_strike", "projectile_volley"],
-         boss_dmg=0.6),   # karar 13 Aralik 2026 (9) (MC Round 7): F40 Boss vurusu Max HP'nin ~%12'siydi (F20 / F30 ~%6-7), x0.6
+         boss_kit=["heavy_strike", "projectile_volley"]),
     dict(idx=5, act=1, name="Cinderfall Caldera", theme="Fire", element="fire", advantage="water",
          monsters=[("front", "Magma Jackal"), ("tank", "Basalt Shell"), ("back", "Cinder Salamander"), ("swarm", "Ember Beetle"), ("boss", "Vulcan Wyrm")],
-         boss_kit=["breath_cone", "projectile_volley", "milestone_phase"],
-         boss_dmg=0.6),   # ayni bolge basi hasar artisi (x3.7 / bolge, can ~x2.5): F50 Milestone da x0.6 (tahmin; MC gorecek)
+         boss_kit=["breath_cone", "projectile_volley", "milestone_phase"]),
     dict(idx=6, act=1, name="Elderbloom Canopy", theme="Life", element="life", advantage="death",
          monsters=[("front", "Sap Mantis"), ("tank", "Heartwood Bull"), ("back", "Nectar Moth"), ("swarm", "Canopy Hopper"), ("boss", "Verdant Stag")],
          boss_kit=["heavy_strike", "regen"]),
