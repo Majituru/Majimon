@@ -1597,7 +1597,9 @@ func _run_resolve() -> void:
 	_step_until(func() -> bool: return Profile.boss_killed_cycle.has(10), 60 * 30)
 	_check(RM.run.new_boss and RM.run.resolve == int(P["resolve_max"]), "resolve: the stacks hold until the run ends")
 	RM._end(&"exhausted")
-	_check(Profile.resolve == 0, "resolve: a new Region Boss clears it")
+	@warning_ignore("integer_division")
+	var half: int = int(P["resolve_max"]) / 2
+	_check(Profile.resolve == half, "resolve: a new Region Boss halves it")
 	Profile.resolve = 5
 	Profile.boss_killed_cycle = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 	Profile.do_rebirth()

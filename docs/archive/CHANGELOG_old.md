@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.31 ile taşındı) update-v0.25 – Round 12 (later skill guides) (2026-12-13)
+- MC Round 12: Rally ve Guard ilk kez hazır olunca birer kez bilgi kılavuzu (`Guide` "new_skill_rally" / "new_skill_guard" (v0.27); adı, tuşu, ne yaptığı, düğmeyi gösterir).
+- AG Review 24: `Guide.over_cap_line` run yokken boş döner ve MajiMon Power satırlarına da bakar.
+- Resolve değişmedi (kullanıcının kararı bekleniyor). Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.19 girdisi arşive taşındı.
+
+
 ## (özet, update-v0.30 ile taşındı) update-v0.24 – Round 11b (milestone boss HP change reverted) (2026-12-13)
 - MC Round 11b: F50 Boss v0.22 ile ilk denemede kesildi (sorun Boss'a yorgun varmaktı); v0.23'ün `milestone_boss_hp_mult` 1.0'ı geri alındı (yine 1.3).
 - Doğrulama: test / sim yok (MC kuralı). v0.18 girdisi arşive taşındı.

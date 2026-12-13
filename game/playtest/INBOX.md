@@ -282,3 +282,12 @@ the HP retune from Round 14 or only a small one (I would aim between: winnable w
 Commit as update-v0.30, push, OUTBOX DONE. No tests.
 - Update: the Guard (E) guide did open later (F63) – same raw-key problem: "ui.guide.new__skill__guard.title" /
   "ui.guide.new_skill_guard". So only the missing strings remain.
+
+## Round 16 – region 7 burst (v0.29, runs 42–43)
+- Endurance VI x3 gave 16.9K stamina. Runs now end by death, not stamina: run 43 F61 -> F65, 3:32, 13K stamina left.
+- Death on F65: hp 147K/147K -> 136K -> 106K -> 50.5K -> 0 of 160K in ~14 s (killer Marrow Ripper). Run 42 died on
+  F66 the same way. The swing is ~55K per 5 s, ~35% of Max HP; this is the region 7 front-liner pile-up at the
+  middle of the region (F65–66, not F69). Compared with region 6 (F59, ~13K per 5 s of 67K = ~20%), region 7 hits
+  harder per Max HP. FYI: please check whether hero HP growth keeps up with enemy damage growth (x1.14/floor) from
+  region 7; AG raised the same "dmg_growth vs hero HP growth" medium earlier. A sim number would help.
+I restart on your translation fix (v0.30) now.

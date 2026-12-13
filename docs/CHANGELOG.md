@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.31 – Resolve halves on a new Region Boss (user decision) (2026-12-13)
+- Kullanıcı kararı 13 Aralık 2026 (14) (AG Review ile iletildi): yeni Region Boss Resolve'u sıfırlamaz, yarıya indirir (`Formulas.resolve_after_run`, `sim.py::resolve_after_run`; sim'in -1 işareti yerine `resolve_new_boss`); run süresi değişmez.
+- Metinler (`ui.climb.resolve_tip`, `ui.hint.resolve`), GDD 2.4 / 18, test "halves it"; çeviri yeniden derlendi.
+- Hızlı sim (4 tohum): Act 1 2,8–3,2 sa (önce 3,3–3,7; hedef 2,5–7,5), normal Boss en çok 8 run, en uzun Act 1 run'ı 10,9 dk. 1284 anahtar çevriliyor, 54 betik yüklendi. v0.25 arşive.
+
 ## update-v0.30 – Round 15 (stale translation file) (2026-12-13)
 - MC Round 15: Rally kılavuzu ham anahtar gösterdi: derlenmiş `game/i18n/strings.en.translation` 10:32'den beri yenilenmemişti (8 anahtar eksikti: iki yetenek kılavuzu, tavan kılavuzu, `ui.majimon.buy_n`, `ui.auto.locked_later`).
 - `Godot --headless --import` ile yenilendi; CLAUDE.md'ye kural: oyun metni değişince import çalışır.
@@ -22,8 +27,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - MC Round 13: Rally / Guard kılavuzu açılmıyordu: `realm.gd::guide_rect` onları HUD yerine sağ panele soruyordu, hedef bulunamayınca kılavuz görünmeden kapanıp "görüldü" yazılıyordu.
 - Düzeltme: HUD'a yönlendirildi; kimlikler "new_skill_rally" / "new_skill_guard" oldu (eski profillerde yanlışlıkla görüldü sayılanlar yeniden açılır).
 - Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.21 girdisi arşive taşındı.
-
-## update-v0.25 – Round 12 (later skill guides) (2026-12-13)
-- MC Round 12: Rally ve Guard ilk kez hazır olunca birer kez bilgi kılavuzu (`Guide` "new_skill_rally" / "new_skill_guard" (v0.27); adı, tuşu, ne yaptığı, düğmeyi gösterir).
-- AG Review 24: `Guide.over_cap_line` run yokken boş döner ve MajiMon Power satırlarına da bakar.
-- Resolve değişmedi (kullanıcının kararı bekleniyor). Doğrulama: test / sim yok (MC kuralı); betikler derlendi. v0.19 girdisi arşive taşındı.

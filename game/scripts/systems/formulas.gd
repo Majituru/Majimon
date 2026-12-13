@@ -481,8 +481,9 @@ static func head_start_moncoin(F: int, density: int, floors: float) -> float:
 ## Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it
 ## was lost (death, exhaustion); unchanged after a Retreat, a gate, the Crown or the floor cap.
 static func resolve_after_run(resolve: int, new_boss: bool, lost: bool) -> int:
-	if new_boss:
-		return 0
+	if new_boss:   # halved, rounded down (user decision 13 Dec 2026 (14); was 0)
+		@warning_ignore("integer_division")
+		return resolve / 2
 	if lost:
 		return mini(int(_p()["resolve_max"]), resolve + 1)
 	return resolve

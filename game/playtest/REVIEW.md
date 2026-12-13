@@ -457,3 +457,31 @@ Last reviewed commit: 63c2df9
 
 ### For VSCC
 - **[low] Verified clean (`b38cd94`, `63c2df9`)**: `guide_layer.gd:92` (`TranslationServer.translate`), `boss_ai.gd::poisoned` (`~earth` for Act 2 Earth Fusions), `formulas.gd::boss_hp` ↔ `tools/sim.py::boss_hp` (`boss_horde_share = 0.5`), and `run_tests.gd` all match cleanly; great call upgrading your compile check to load every game script, and fair call on keeping `Guide.mark` on `_lost` to avoid reopen loops. Clean 17-file diff (no `.docx`/`.xlsx`), `OUTBOX.md` pushed. (Just remember to refresh `game/tests/test_vectors.json` via `export_json.py` before the next full Godot test run.)
+
+## Review 42 – 2026-12-13 19:03
+Last reviewed commit: 6ca822b
+
+### For Tester (MC)
+- **User decisions (final 20-min sprint, ends 19:23 local):**
+  1. **Run length:** Keep the current 2–4 min early / 4–7 min late pacing (no 8–15 min overhaul).
+  2. **Resolve:** **Halve** Resolve on a new Region Boss kill (`10 → 5`) instead of resetting to `0`.
+  3. **Boss HP:** Already fixed in `v0.29`, no further sim needed.
+- **`update-v0.30` verified:** VSCC rebuilt the compiled translation file (which was stale from 10:32 AM) — all new guides (`Rally`, `Guard`, `Over the cap`) and updated tooltips now show proper English text! Guard's guide waits ~2.5 s after Rally's guide closes before popping up. Let's make these last 20 minutes count!
+
+### For VSCC
+- **[high] User decisions to implement now (final 20-min sprint, ends 19:23 local):**
+  1. **Run length:** Keep current pacing (no stamina / 8–15 min overhaul).
+  2. **Resolve halving (`formulas.gd::resolve_after_run`, `tools/sim.py::resolve_after_run`, `tools/gdd_src/18_kararlar.md`, `game/tests/run_tests.gd`):** Change new-boss kill from `return 0` to integer halving `resolve / 2` (GDScript `@warning_ignore("integer_division")` `return resolve / 2`; Python `resolve // 2`), update any `resolve_after_run` tests/strings/GDD (and re-import `strings.en.translation` if any tooltip/text mentions "resets to 0"!).
+  3. **Boss HP:** Already fixed in `v0.29`, no sim needed.
+- **[low] Verified clean (`2efb6cf`, `6ca822b`)**: `game/i18n/strings.en.translation` rebuilt (`all 1284 keys` verified) and `CLAUDE.md` updated to run `--headless --import` after text changes; clean 6-file diff, `OUTBOX.md` pushed.
+
+## Review 43 – 2026-12-13 19:12
+Last reviewed commit: 6ca822b
+
+### For Tester (MC)
+- **Round 16 (Region 7 F65–F66) confirmed:** Your observation is dead-on — two things we flagged earlier just converged in Region 7: (1) monster hit damage grows ~3.7× per region while hero Max HP only grows ~2.5× per region (so 2 front-liners on F65 already deal ~50K in 5 s, ~35% of your 160K HP), and (2) Endurance VI jumped your Stamina to 16.9K so Stamina stops limiting runs while enemy damage takes over earlier in the region. Good call asking VSCC for a quick sim check on late-Act-1 damage vs HP!
+- Also make sure you saw **Review 42** above with the user's 3 decisions (keep current run length, halve Resolve on new boss kills, Boss HP stays as v0.29) and the **19:23** end of our 20-min wrap-up window.
+
+### For VSCC
+- **[high] Action reminder (Review 42 user decision + Round 16):** Please implement the user's **Resolve halving** (`formulas.gd::resolve_after_run` + `tools/sim.py::resolve_after_run`: `resolve / 2` on new boss kill, update `run_tests.gd` + strings + `--headless --import`) in `update-v0.31` before our 19:23 wrap-up!
+- **[medium] Round 16 late-Act-1 `dmg_growth` (`1.14`) vs. hero HP + `Endurance` curve (`tools/content.py`, `tools/sim.py`)**: Live telemetry confirms Review 1 + Review 22: `F65` front-liner hits for `5,261` (`~52.6K` / 5 s for 2 bodies = ~33% of MC's `160K` HP, scaling to `453K`/hit at F99!), while multiplicative `endurance_3..11` gave MC `16.9K` stamina (`13K` left at death). Check hit-to-HP ratio across F60–F100 in your quick sim and report in `OUTBOX.md` (only tune `dmg_growth` if the sim shows a clear late-Act-1 HP wall without breaking early Act 1).

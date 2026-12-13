@@ -542,10 +542,11 @@ RESOLVE_LOST = ("exhausted", "dead", "stall", "boss_dead", "boss_stall")   # yen
 
 
 def resolve_after_run(resolve, new_boss, lost):
-    """Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse 0; run yenilgiyle (olum, yorulma)
-    bittiyse +1 (en cok resolve_max); Retreat, kapi, Crown ve kat siniri degistirmez."""
+    """Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse yariya iner (asagi yuvarlanir;
+    kullanici karari 13 Aralik 2026 (14), once 0); run yenilgiyle (olum, yorulma) bittiyse +1 (en cok resolve_max);
+    Retreat, kapi, Crown ve kat siniri degistirmez."""
     if new_boss:
-        return 0
+        return resolve // 2
     if lost:
         return min(int(P["resolve_max"]), resolve + 1)
     return resolve
@@ -583,6 +584,7 @@ class Profile:
         self.rc_earned = 0
         self.rebirths = 0
         self.resolve = 0             # Resolve yuku: yeni Region Boss kesilmeden biten run sayisi (tavanli)
+        self.resolve_new_boss = False   # bu run'da yeni Region Boss kesildi (run sonunda Resolve yariya iner)
         self.rb = set()            # alinmis rebirth node id'leri
         self.eternal = 0
         self.asc = 0                 # Eternal Ascension seviyesi (Crown sonrasi, Endless Boss kesimleriyle)
@@ -1687,7 +1689,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             # MC: dongudeki ilk kesim
             if F not in profile.boss_killed_cycle:
                 profile.boss_killed_cycle.add(F)
-                profile.resolve = -1     # yeni Region Boss: Resolve sifirlanir (run sonunda 0 olur)
+                profile.resolve_new_boss = True   # yeni Region Boss: Resolve run sonunda yariya iner
                 # yeni Rekor Boss: Max Stamina basamagi artabilir; mevcut Stamina eklenen kadar artar (dolum yok)
                 grow_stamina(st)
                 mcg = boss_mutatecoin(profile)
@@ -1753,7 +1755,8 @@ def finish_run(profile, run, verbose, rebirth=False):
         profile.asc += run.asc_charges
         profile.endless_record = max(profile.endless_record, run.death_floor or 0)
     profile.cycle_best = max(profile.cycle_best, run.death_floor or 0)
-    profile.resolve = resolve_after_run(max(0, profile.resolve), profile.resolve < 0, run.death_reason in RESOLVE_LOST)
+    profile.resolve = resolve_after_run(profile.resolve, profile.resolve_new_boss, run.death_reason in RESOLVE_LOST)
+    profile.resolve_new_boss = False
     profile.runs += 1
     profile.last_reason = run.death_reason
     # Baslangic secimi (sim oyuncusu): baslangic katinda biten run bir bolge asagi indirir; rekorun ustune cikan run

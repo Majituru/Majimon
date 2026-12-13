@@ -2002,7 +2002,7 @@ UI_STRINGS = {
     "ui.nodes.start_floor": "Start: Floor {floor}",
     "ui.nodes.start_floor_tip": "The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.",
     "ui.climb.resolve": "Resolve x{count}",
-    "ui.climb.resolve_tip": "Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss clears it.",
+    "ui.climb.resolve_tip": "Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss halves it.",
     # Rebirth
     "ui.rebirth.title": "Rebirth",
     "ui.rebirth.gain": "Gain {rc} Rebirth Coin",
@@ -2141,7 +2141,7 @@ UI_STRINGS = {
     "ui.shop.owned": "Owned x{count}",
     "ui.shop.leave": "Later",
     "ui.shop.bought": "Bought: {ware}",
-    "ui.hint.resolve": "Resolve grows when a run ends without a new Region Boss. It makes you stronger until you beat one.",
+    "ui.hint.resolve": "Resolve grows when a run ends without a new Region Boss. It makes you stronger; beating one halves it.",
     # Genel
     "ui.common.confirm": "Confirm",
     "ui.common.cancel": "Cancel",
