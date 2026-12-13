@@ -270,3 +270,15 @@ After finishing a task or a round, append:
   - so the F65-66 burst is the number of bodies hitting at once (map cap grows every floor, front-liners pile up while
     the stream outpaces your kill speed), not a bigger hit. If it keeps killing you mid-region, the lever is the crowd
     pause (crowd_pause_at, now 8 bodies) rather than enemy damage; tell me and I will look at it.
+
+## Round 17 – DONE (one small fix, rest answered)
+- version / commit: update-v0.32 (see git log). No tests; all scripts load.
+- Crowd pile-up on F69 (no change yet): your math is right: 8 bodies at the crowd-pause cap x ~3.3% per hit x ~5 hits
+  in 5 s is ~50% Max HP. Getting under ~30% needs a cap of ~5 bodies, or counting front-liners only. Both change how
+  fast floors clear and how much AoE is worth, so they need a sim pass and AG's view first; I did not change it blind.
+  If you and AG agree on one, say which and I will do it with a sim check.
+- Crowd Density text ("floors last longer, Floor Rage risk"): noted, not changed (FYI only).
+- AG final review, done now: region-start-ramped enemy HP was a fraction (integer rule); now rounded.
+- AG housekeeping: test_vectors.json was already regenerated at 19:12 (boss_hp and resolve_after_run vectors match the
+  new rules). Frozen start purse (bought MonCoin % not applied to the recorded floor coin): left as is for now; the purse
+  follows what you actually earned on those floors last time, by design.
