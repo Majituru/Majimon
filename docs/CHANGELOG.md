@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.49 – Round 27 (backwards-walking monsters) (2026-12-14)
+- MC: bazı canavarlar geri geri koşuyordu. Neden: PixelLab 9 canavarın yürüme klibini ters adımla çizmiş (ayaklar yürüyüş yönüne kayıyor; ash_juggernaut, verdant_stag, thorn_lasher, reef_ripper, ossuary_hulk, ironbark_colossus, star_beholder, basalt_shell, marrow_ripper).
+- `art_anims.json` `walk_reverse` + `art_import.walk_reverse`: bu canavarların yürüme kareleri ters sırayla girer (hak harcamaz). Ölçüm: yürüme karelerinde ayak kayması yönü; ordu ve öteki canavarlar doğru yönde.
+- WajiMon: 18 formun hepsi dosyada sağa bakıyor ve sağa yürüyor; yeri MC'ye soruldu.
+
 ## update-v0.48 – Round 26 (boss wall, stamina reach, army stretch) (2026-12-14)
 - Kullanıcı kararları (MC aracılığıyla): Boss ilk denemede düşmez (`boss_hp_mult` 20 → 65, `boss_horde_share` 0,5 → 0,9, `nodecoin_base` 1,25 → 1,6, `horde_member_hp` 0,5 → 0,3: duvar normal katlar değil Boss); en iyi alınabilir build Boss'a varır (`floor_refund_share` 0,6 → 0,75); Auto-Upgrade aynı.
 - Ordu esnetmesi ×2,5 (`content.ARMY_STRETCH`): birim 2,5 kat zayıf, fiyat eğrisi aynı kat esner; sınıf başına F50'de ~38, F100'de ~59 birim (önce 15 / 23). `export_json.COMBAT_SCENARIOS` orduları da ×2,5.
@@ -22,8 +27,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Upgrade Cap I: 2,1K / 57K / 230K / 2,7M → 2,1K / 7,4K / 27K / 110K (`content.NODE_LEVEL_TF_FIX` F20/26/31/37); her şey F21'de tavana takılırken ikinci seviye ×27 idi.
 - Kılavuz açıkken hedefinin sekmesi açık kalır (`right_panel.gd::guide_rect`): sekme tuşu Mouse Attack satırını gizliyordu.
 - Hızlı sim (3 tohum): Act 1 3,0–3,3 sa, F200 5,8–7,3 sa, normal Boss en çok 8 run, alımsız en uzun 115–135 sn. Test yok; betikler yüklendi. v0.39 arşive.
-
-## update-v0.43 – Round 22 (guides once per account, delete confirm) (2026-12-13)
-- Kullanıcı isteği: kılavuzlar bilgisayar başına bir kez (`user://account.json`, `SaveManager.guides_seen` / `mark_guide`; ilk açılışta yuvaların görülen kılavuzları eklenir); Ayarlar'da **Show guides again** (`Guide.reset_seen`).
-- Profil silme: yavaş ikinci tıklamayı ipucu balonu yutuyordu; kurulmuş düğmede balon yok, bekleme 3 → 5 sn (`main_menu.gd::_delete_button`).
-- Doğrulama: test yok; 1288 anahtar çevriliyor, 54 betik yüklendi. v0.37 arşive.

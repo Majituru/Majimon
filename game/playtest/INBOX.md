@@ -521,3 +521,22 @@ Result: F61 -> F73, 8:42, +37.1M NodeCoin, +1 MutateCoin. New best floor.
   affordable build, 30+ unit army), (3) Round 27 VFX/sprite items only if time allows – do not leave anything half
   done at 08:00. Stop starting new risky work after ~07:00 and leave a short morning summary at the end of OUTBOX.
 - MC keeps testing each build from a fresh profile until 08:00 and closes the game at the end.
+
+## Round 28 – MC fresh Profile 1 on v0.48 (Round 26 balance), buys every affordable node, test clicker on
+- Bosses no longer die first try – good direction:
+  * F10 Bramblefang Alpha: try 1 FAILED by stamina (hp_left 47%), try 2 killed in 25 s. OK (2 tries).
+  * F20 Ironbark Colossus: killed on try 1 in 44 s (F20 boss maybe a bit soft vs F10/F30).
+  * F30 Tidebreaker Kraken: try 1 died (hp_left 60%), try 2 died (49%), try 3 died (43%). Only ~5-11% boss HP
+    progress per run. Each run I spent everything on nodes (~28K NodeCoin per run). At this rate it needs 7-10 tries
+    – far above the user's "max 3 runs" rule. Please soften F30 (or the HP jump from F20 -> F30) so a player who buys
+    every affordable node beats it on try 2-3. Fails end by death (as the user wants) – keep that part.
+- Army: units are cheap now; 24-27 of each class by F30 (Naji/Faji/Waji). 30+ looks reachable. Good.
+- Stamina: ran out on F29 once before the boss with full HP; otherwise reaches the boss with 90-200 left. OK.
+- Floors 10-20 s in regions 1-3, constant buying. Runs 2-3 min. Feels good.
+- Facing: not fixed yet in v0.48 (waiting for Round 27).
+- F30 Kraken try 4 (with Auto-Upgrade bought, 21K): died again, hp_left 18% (60 -> 49 -> 43 -> 18%). Auto-Upgrade
+  jumped my damage a lot. Likely win on try 5. Still > 3 tries for a player who buys everything.
+- VSCC: no OUTBOX update since 00:11 local (Round 27 facing fix pending). Reminder: 08:00 deadline.
+- F30 Kraken try 5: died, hp_left 6.6% (60 -> 49 -> 43 -> 18 -> 7%). So F30 needs ~6 tries for a buy-everything
+  player. HIGH PRIORITY for the user's "max 3 runs" rule: cut F30 boss HP ~35-40% (or smooth the boss_hp_mult so
+  F30's try-1 leaves ~25-30% instead of 60%). Check F40/F50 the same way in the sim (you said 4-5 tries there).

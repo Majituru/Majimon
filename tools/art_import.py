@@ -1006,12 +1006,20 @@ def unit_anims(keys=None):
             else:
                 print("UYARI: kapanmayan klip (son kare atildi)", k, clip, round(_frame_diff(frames[0], frames[-1]), 1))
                 use = frames[:-1]
+            if clip == "walk" and walk_reverse(k):
+                use = use[::-1]   # PixelLab drew it walking backwards (feet slide the wrong way, MC Round 27)
             sheet_im = Image.new("RGBA", (CHAR_CANVAS * len(use), CHAR_CANVAS), (0, 0, 0, 0))
             for i, im in enumerate(use):   # klip secimi ham karelerle yapilir, dis cizgi duzeltmesi sayfaya girerken
                 sheet_im.paste(outlined(k, im), (i * CHAR_CANVAS, 0))
             sheet_im.save(os.path.join(out_dir, "%s_%s.png" % (base, clip)))
             n += 1
     print("birim animasyon sayfalari:", n)
+
+
+def walk_reverse(key):
+    """art_anims.json "walk_reverse": PixelLab'in geri geri yurur cizdigi canavar; yurume kareleri ters sirayla girer."""
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    return bool(spec.get("walk_reverse", False))
 
 
 DEATH_FULL = 9   # uretilmis (kirpilmamis) olum klibinin kare sayisi

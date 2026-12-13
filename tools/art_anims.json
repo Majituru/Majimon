@@ -87,7 +87,7 @@
   "body": "quad",
   "subject": "a small tan and cream fox pup with big ears and a bushy tail, on four legs"
  },
- "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death. Olum duz olumdur (karar 9 Aralik 2026): vurus, kesik ya da carpma efekti cizilmez, nasil oldurulecegi sprite'a bagli degildir. death_from: uretilmis klipte vurus izi tasiyan ilk karelerin sayisi (varsayilan UNIT_DEATH_FROM); death-trim bu kareleri PixelLab'teki klipten de atar.",
+ "enemy_note": "Dusman tarifi: enemy_moves govde tipine gore Idle (yalniz Boss) / Walk / Death; enemies kimlige gore subject, body, Attack, Boss icin Skill ve istenirse govde tarifinin yerine gecen Idle / Walk / Death. Normal dusman: Walk, Attack, Death. Boss: Idle, Walk, Attack, Skill, Death. Olum duz olumdur (karar 9 Aralik 2026): vurus, kesik ya da carpma efekti cizilmez, nasil oldurulecegi sprite'a bagli degildir. death_from: uretilmis klipte vurus izi tasiyan ilk karelerin sayisi (varsayilan UNIT_DEATH_FROM); death-trim bu kareleri PixelLab'teki klipten de atar. walk_reverse: PixelLab yurume klibini geri geri yurur cizdi (ayaklar ters kayar, MC Round 27); kareler ters sirayla oynar (art_import.unit_anims).",
  "enemy_moves": {
   "quad": {
    "Idle": "idle in place: breathing heavily, the chest rises and falls, the head shifts slightly and the tail sways; all four feet stay planted; it ends in exactly the pose it started in",
@@ -150,7 +150,8 @@
   "thorn_lasher": {
    "body": "plant",
    "subject": "a bushy plant creature made of thorny green leaves, walking on brown roots, with two long thorny vine whips curling above it",
-   "Attack": "attacking: it draws one long thorny vine back and cracks it forward like a whip, then returns to its ready stance"
+   "Attack": "attacking: it draws one long thorny vine back and cracks it forward like a whip, then returns to its ready stance",
+   "walk_reverse": true
   },
   "granite_tortoise": {
    "body": "quad",
@@ -173,12 +174,14 @@
    "body": "biped",
    "subject": "a giant golem made of mossy rocks and twisted ancient tree roots, with a wooden bearded face and huge stone fists, standing upright",
    "Attack": "attacking: it raises both huge stone fists over its head and smashes them down on the ground in front of it, dust and small rocks burst up, then returns to its ready stance",
-   "Skill": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, its roots tighten and the rock plates glow faintly green while it braces, then it lowers its arms and returns to its ready stance"
+   "Skill": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, its roots tighten and the rock plates glow faintly green while it braces, then it lowers its arms and returns to its ready stance",
+   "walk_reverse": true
   },
   "reef_ripper": {
    "body": "bug",
    "subject": "a turquoise spiky-shelled shore crab with one giant white-toothed claw and thin pointed legs",
-   "Attack": "attacking: it raises its giant claw high and snaps it shut in a hard pinch forward, then returns to its ready stance"
+   "Attack": "attacking: it raises its giant claw high and snaps it shut in a hard pinch forward, then returns to its ready stance",
+   "walk_reverse": true
   },
   "coral_hulk": {
    "body": "biped",
@@ -248,7 +251,8 @@
   "basalt_shell": {
    "body": "biped",
    "subject": "a hulking golem of black volcanic rock with glowing orange lava cracks and huge boulder fists, standing upright",
-   "Attack": "attacking: it winds one huge rock fist back and throws a heavy punch forward with a spray of lava sparks, then returns to its ready stance"
+   "Attack": "attacking: it winds one huge rock fist back and throws a heavy punch forward with a spray of lava sparks, then returns to its ready stance",
+   "walk_reverse": true
   },
   "cinder_salamander": {
    "body": "quad",
@@ -294,18 +298,21 @@
    "body": "quad",
    "subject": "an ancient forest stag made of bark and green leaves with huge branch antlers covered in pink blossoms, on four slender legs",
    "Attack": "attacking: it lowers its head, steps forward and sweeps its huge blossoming antlers upward in a heavy strike, petals scatter, then returns to its ready stance",
-   "Skill": "healing bloom: it raises its head, its antlers glow green, the blossoms open and soft green light and petals swirl around its body, then it returns to its ready stance"
+   "Skill": "healing bloom: it raises its head, its antlers glow green, the blossoms open and soft green light and petals swirl around its body, then it returns to its ready stance",
+   "walk_reverse": true
   },
   "marrow_ripper": {
    "body": "biped",
    "subject": "a hunched pale grave ghoul with bony ribs and very long bone claws, crouching on two legs with its claws near the ground",
    "Attack": "attacking: it raises one long clawed arm and swings it down forward in a heavy raking slash, then returns to its ready stance",
-   "Walk": "loping forward in place in a hunched crouch: its legs shuffle and its long clawed arms swing low"
+   "Walk": "loping forward in place in a hunched crouch: its legs shuffle and its long clawed arms swing low",
+   "walk_reverse": true
   },
   "ossuary_hulk": {
    "body": "biped",
    "subject": "a hulking dark golem covered in plates of broken white bone armour, with big fists, standing upright",
-   "Attack": "attacking: it lifts one huge bone-plated fist and hammers it down forward, then returns to its ready stance"
+   "Attack": "attacking: it lifts one huge bone-plated fist and hammers it down forward, then returns to its ready stance",
+   "walk_reverse": true
   },
   "wail_specter": {
    "body": "float",
@@ -373,7 +380,8 @@
    "subject": "a floating dark purple orb covered in many pink eyes with one giant central eye, surrounded by orbiting crystal shards",
    "Attack": "attacking: its big central eye glows bright, then three thin straight purple laser beams shoot out of the eye horizontally to the left edge of the image, then the glow fades and it returns to its ready pose; nothing is drawn on the right side of the orb",
    "Walk": "floating forward in place: the orb bobs slowly, its eyes blink and the crystal shards circle around it",
-   "Death": "defeated: its eyes close, cracks spread across the orb and it shatters into shards and sparks that fade until nothing is left"
+   "Death": "defeated: its eyes close, cracks spread across the orb and it shatters into shards and sparks that fade until nothing is left",
+   "walk_reverse": true
   },
   "void_leech": {
    "body": "crawl",
@@ -398,7 +406,8 @@
   "ash_juggernaut": {
    "body": "biped",
    "subject": "a giant corrupted forest golem of black stone and dead grey roots with a faint purple glow and huge fists, standing upright",
-   "Attack": "attacking: it raises both huge fists and pounds them down on the ground in front of it, a burst of grey ash flies up, then returns to its ready stance"
+   "Attack": "attacking: it raises both huge fists and pounds them down on the ground in front of it, a burst of grey ash flies up, then returns to its ready stance",
+   "walk_reverse": true
   },
   "hex_crow": {
    "body": "float",

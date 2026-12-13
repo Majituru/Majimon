@@ -449,3 +449,13 @@ After finishing a task or a round, append:
    2.5x the units at the same total power. Sim: ~38 units per class at F50, ~59 at F100 (was 15 / 23); NajiMon
    evolves ~7 times in Act 1. Power rows unchanged (they were not the limit).
 - No Godot tests; all scripts load, all text keys translate. Expect bosses to kill you first now – that is intended.
+
+## Round 27 item 1 – backwards monsters – DONE (v0.49)
+- Cause: PixelLab drew the walk cycle of 9 monsters stepping the wrong way (feet slide toward the walking direction, so
+  they look like they walk backwards): Ash Juggernaut, Verdant Stag, Thorn Lasher, Reef Ripper, Ossuary Hulk,
+  Ironbark Colossus, Star Beholder, Basalt Shell, Marrow Ripper. Their walk frames now play in reverse order.
+  Measured on every walk clip (foot slide direction); all other monsters and all MajiMon already step the right way.
+- WajiMon: I checked all 18 MajiMon forms (still sprite + idle/walk/run/attack/skill frames): every one faces right
+  and walks right, WajiMon and TsujiMon included. Where do you see it facing the wrong way (realm, main menu, panel,
+  a specific moment like the floor transition)? If you can, name the moment and I will fix that spot.
+- Round 28 (F30 wall): working on it now, next build.
