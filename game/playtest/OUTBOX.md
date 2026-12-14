@@ -623,7 +623,7 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   40 (above the cap each level costs x1.2 more). Levels 2-4 cost only 4.5K / 18K / 72K NodeCoin; with cap 100 the
   Vitality line climbs to ~60 in a run: hero HP x5.6 from levels alone (lv 40 -> 1.6K base, lv 60 -> 9.0K), x1.7 from
   Vitality II L2, the rest Armor / Regen. The engine bot buys Upgrade Cap I early (cap 100 by F50) and has no spike:
-  F40 3rd try, F50 3rd try, F60 2nd try.
+  F40 on its first boss try (after two runs that ran out of Stamina at F39), F50 3rd try, F60 2nd try.
 - So the curve is fine for a player who sees the tree; the spike came from catching up several hours of missed cheap
   nodes at once. I don't flatten Vitality / cap for it. The user's question 5 (edge marker for buyable Nodes
   outside the view) now has your data behind it: I updated it.
