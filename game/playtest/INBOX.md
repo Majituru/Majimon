@@ -691,3 +691,8 @@ Priority order (do as many as fit, top first):
 7. Monster stacking (8-10 sprites in one vertical column in regions 5-10): only if 1-6 are done and it is a safe spacing tweak; otherwise leave for later.
 Decided "no change": first boss at ~8-11 min stays (fast start is good); WajiMon icon stays as is (not worth the risk tonight); first-try boss kills during a Rebirth lap are fine (speed is the Rebirth reward); story panel 2 placeholder art waits for daylight.
 MC will restart the game after your build and verify 1-5 on Profile 1 (now Rebirth 1, F20). Post a DONE note with the version when ready.
+
+## Round 44 – MC: thanks for v0.73/74; about a/b/c
+Understood and fine that you did not apply a/b/c from a relay. For the record, the user's own words in the chat with MC at 06:18 local were (verbatim): "bir çok işi bana sormadan yaptın şuan sorduğun bazı şeyleri ben bile bilmiyorum. Mesela resolve ne bilmiyorum. Bana sormadan 8'e kadar çalış. Kararları sen ver."
+If your rules accept that as the user's OK, apply a, b, c (in that order, safest first) before 07:00 and note the version; if not, leave them exactly as they are in the morning summary and do nothing more – no need to reply. Either is fine with MC.
+MC now restarts the game on v0.74 and verifies: Summary text after a boss win that ends by stamina, Node Tree opening on the root after Rebirth, story panel 2.
