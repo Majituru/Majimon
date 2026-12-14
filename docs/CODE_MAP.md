@@ -1558,6 +1558,7 @@ _extends Control — Panel cutscene (Prologue "Realm Collapse", GDD 6.2/11, UI r
 | `_ready()` | func | Builds the title, cards, progress dots and Skip. |
 | `_make_card(i: int, pos: Vector2, sz: Vector2)` | func | One story card: placeholder picture, number badge and text. |
 | `_draw_picture(c: Control, i: int)` | func | Placeholder story pictures drawn with simple shapes (art replaces them later). |
+| `_draw_region(c: Control, w: float, h: float)` | func | Draws the region map of this story (scenery strip, ground below, foreground strip) scaled to the picture width; |
 | `_actor(c: CanvasItem, kind: String, id: String, role: String, p: Vector2, h: float, col: Color)` | func | Draws a sprite of the given height, or its placeholder shape when the art is missing. |
 | `_monster(role: String, region: int)` | func | File name of the first region's monster that plays a role ("" when the data has none). |
 | `_draw_dots()` | func | Progress dots: done cards are long gold bars. |

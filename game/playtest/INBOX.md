@@ -657,3 +657,9 @@ Now in region 10 (Shattered Hearthwood, F91+). Will report F100.
 - F100 Ruinbringer Beast try 1: died after 93 s, hp_left 33.4% (Boss Rage x2.25). Good first try (fail by death).
 - So for the user's "max 3 runs per boss" region 10 is too long a walk to even SEE the boss (7 runs of only normal floors). The F91-F99 normal monsters (packs of ~1,000 per floor, columns of 8-10 sprites stacked on the hero) are the wall, not the boss. Suggest softer region 10 normal floors or smaller packs.
 - Visual, still open: big monster stacks (vertical walls of 8-10 sprites on one spot right in front of the hero) in regions 9-10; F100 boss sprite sits on top of the hero.
+
+## Round 41 – ACT 1 COMPLETE (06:00 local, v0.62)
+- F100 Ruinbringer Beast: try 1 died (33.4%), try 2 died (26.1%), try 3 KILLED. Matches the rule (fail, fail, win).
+- Act 1 complete screen + 2-panel story + Rebirth screen all appeared. Achievement "Hearthwood Saved".
+- Story panel 2 ("Every city of the Realm is under siege...") uses placeholder art: flat coloured rectangles (sky, two beige blocks, grey bar) behind the hero sprite. Panel 1 has real art. Please give panel 2 a proper background.
+- Next: I take the Rebirth (Profile 1 is the test profile), buy the Elemental Fusion root, and test the Fusion tab briefly before wrap-up.

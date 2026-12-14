@@ -97,6 +97,12 @@ func _draw_picture(c: Control, i: int) -> void:
 			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 14.0, h / 3.5), 26.0, Color("#B83350"))
 			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 3.5, h / 3.4), 26.0, Color("#B83350"))
 		1:
+			if _draw_region(c, w, h):   # a region map behind the hero (MC Round 41: the shapes read as placeholder)
+				c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
+				_actor(c, "hero", "hero", "hero", Vector2(w / 6.0, h / 4.6), 40.0, Visuals.HERO_COLOR)
+				if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 6.0 + 20, h / 4.6 + 12), 16.0):
+					Visuals.draw_shape(c, "swarm", Vector2(w / 6.0 + 15, h / 6.0), Visuals.element_color("light"))
+				return
 			c.draw_rect(Rect2(0, 0, w, h * 0.5), Color("#3A5A8A"))
 			c.draw_rect(Rect2(0, h * 0.3, w, h * 0.2), Color("#E0A070"))
 			c.draw_rect(Rect2(0, h * 0.55, w, h * 0.45), Color("#4E9A48"))
@@ -123,6 +129,25 @@ func _draw_picture(c: Control, i: int) -> void:
 			_actor(c, "hero", "hero", "hero", Vector2(w / 11.0, h / 5.8), 40.0, Visuals.HERO_COLOR)
 			if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 11.0 + 20, h / 5.8 + 12), 16.0):
 				Visuals.draw_shape(c, "swarm", Vector2(w / 11.0 + 14, h / 7.5), Visuals.element_color("light"))
+
+
+## Draws the region map of this story (scenery strip, ground below, foreground strip) scaled to the picture width;
+## false when the art is missing. The Act 1 ending shows the ruined last region, the finale an Act 2 one, else region 1.
+func _draw_region(c: Control, w: float, h: float) -> bool:
+	var F := 95 if title_key.begins_with("story.act1_end") else (195 if title_key.begins_with("story.finale") else 5)
+	var top := Visuals.region_layer(F, "top")
+	var ground := Visuals.region_layer(F, "ground")
+	if top == null or ground == null:
+		return false
+	var k := w / top.get_size().x
+	var top_h := top.get_size().y * k
+	c.draw_texture_rect(ground, Rect2(0, top_h * 0.85, w, ground.get_size().y * k), false)
+	c.draw_texture_rect(top, Rect2(0, 0, w, top_h), false)
+	var front := Visuals.region_layer(F, "front")
+	if front != null:
+		var fh := front.get_size().y * k
+		c.draw_texture_rect(front, Rect2(0, h - fh, w, fh), false)
+	return true
 
 
 ## Draws a sprite of the given height, or its placeholder shape when the art is missing.

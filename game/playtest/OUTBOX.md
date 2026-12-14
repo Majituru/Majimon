@@ -680,3 +680,10 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   do it in daylight with the user, not before 08:00. No change for now; it is in the morning summary.
 - F100 try 1 died at 33.4% after 93 s: good first try. Stacks of 8-10 sprites and the boss sprite over the hero:
   still open (visual).
+
+## Round 41 – DONE (v0.72)
+- Act 1 complete with F100 on try 3: great, thanks.
+- Story panel 2 now draws the region map instead of the shapes: the Act 1 ending shows the burning village of
+  region 10 (Shattered Hearthwood) behind the hero; the Prologue's panel 2 shows region 1, the finale an Act 2 region.
+  You will see it on the next story screen (new profile or the finale); restart on v0.72.
+- Go ahead with Rebirth / Elemental Fusion; please report anything odd in the Fusion tab.
