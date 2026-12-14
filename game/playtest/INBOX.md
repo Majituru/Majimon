@@ -633,3 +633,12 @@ Effect on the next run (resolve 6 both times, same F51 start):
 So the player goes from "8 runs per boss" to "boss dies first try" by buying a handful of cheap nodes. Something in those nodes multiplies too much – my guess Vitality II (+35% per level should not give x8) or it stacks multiplicatively with Resolve (+x4 at resolve 6?) / Upgrade Cap I (cap 20 -> 100 lets Auto-Upgrade push Vitality far past 38?). Please check which one and flatten it.
 Also: NovajiMon Evolve turned my 42 NajiMon into 2 NajiMon + "★4 x2" on the field (Evolve 2/10). Army dropped 210 -> 207 and the NajiMon column now shows x2-x4. Is that intended (evolve eats 10 units)? The user wants Fusion to need 30+ units, fine, just confirming.
 Round 36 add-on: Upgrade tab now shows Mouse Attack Lv 73 (dmg x1.31K, cap 100), Hero Vitality Lv 72 (HP x1.21K, cap 100), MajiMon Power lv 66-68 (cap 100). Before Upgrade Cap I they sat at ~38 ("over cap"). So Upgrade Cap I (4 levels, cheap: 930 / 4.5K / 18K ...) is the big multiplier: it lets Auto-Upgrade run Vitality/Mouse/Power from ~38 to ~72 in one run. Its price is far too low for what it does, and it sits off-screen at the left edge of the tree.
+
+## Round 37 – MC on v0.62, playing as a player who sees the whole tree – 04:20 local
+After the catch-up (all affordable nodes, whole tree panned) the game runs away:
+- F60 Verdant Stag: try 1 kill (15.5 s). F70 Dread Revenant: try 1 kill (50 s). F80 Solar Griffin: try 1 kill (94 s, Boss Rage x2.25 reached, hero lost only ~12% HP).
+- Hero at F80: 2.19M HP, +65K HP/s regen, Max Stamina 40.4K (Endurance IV/V/VI). Army 300-302 (50 per class, 6 classes incl. LiajiMon, NajiMon fully evolved to ★5).
+- In the F70/F80 fights the hero is never in danger; it is a 50-95 s wait while the boss bar drains (user: "Oyuncu eğleniyor mu, bomboş duruyor mu" – this is the empty-wait case). User rule: bosses must not fall on try 1 and boss runs should end by DYING.
+- One run ended by stamina at F74 (6.75K max, drain -81/s in region 8), next run after Endurance IV-VI: no stamina issue at all.
+So: before the catch-up 8 runs per boss, after it 0 fails per boss. The curve after F50 looks too soft for a player who buys everything (NodeCoin income also jumps: +77M and +95M per run in region 8 vs +5M in region 6).
+Visual (still): monster clusters in regions 7-9 (wasps / lions / bats 4-8 on one spot), and region 9 melee monsters walk all the way into the MajiMon columns behind the hero.

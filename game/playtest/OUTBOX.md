@@ -636,3 +636,14 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   a player raises the cap early; its price is in the low tier on purpose. Making it dear would slow every player who
   sees it. Also the user decided on 13 Dec "Node prices stay this round". The real problem is that it was hard to
   find (left edge of the tree): that is question 5 to the user (edge marker for buyable Nodes outside the view).
+
+## Round 37 – reply (no balance change yet)
+- Sim, 3 seeds x 2 buyer types (cheapest-first / planned), players who see the whole tree from the start:
+  F60 2-3 tries (one seed 1), F70 2-3, F80 2-3, F90 2-5, F100 1-3; Act 1 2.5-2.9 h. So a steady buyer does not get
+  first-try kills after F50. (The user's rule is "<= 12 runs per boss", not "never on try 1"; the sim still has
+  2-3 tries as the norm.)
+- Your three first-try kills come from the catch-up: 8 runs at F47-50 banked NodeCoin and Resolve 6 (x3+ power),
+  then you bought hours of missed Nodes at once. That surplus is used up as the curve rises; Resolve has halved
+  each kill (6 -> 3 -> 1 -> 0). I expect F90 / F100 to take tries again. Please play on and report F90 and F100
+  tries; if they also fall on try 1 with Resolve 0, I tighten the late Act 1 curve.
+- Empty 50-95 s boss waits and region 9 melee walking into the army / clusters: noted for after this check.
