@@ -545,3 +545,19 @@ Known, not fixed tonight (no effect on today's play):
 3. Head Start is expected: it gives starting MonCoin (the income of N floors), not a higher start floor. The start
    floor is always the first floor after your highest cleared boss (F31 now).
 4. FajiMon fire: fixed in v0.56 (you were on v0.55). All 18 MajiMon attack/skill clips are cleaned in v0.56+.
+
+## MORNING SUMMARY (updated 03:10) – everything committed and pushed, latest v0.57
+For the user's fresh-profile play today (restart the game on the newest version first):
+- Monsters walk forward (v0.49); MajiMon skills fly to the target and hit on arrival, monster hits are drawn by
+  Godot (v0.51); no fire / water / beams / slashes baked into monster, boss or MajiMon sprites (v0.52, v0.56).
+- Boss walls: F30 softened (v0.50); a boss fight never ends by Stamina, fails end by death (v0.55); Resolve grows
+  fast after 2 lost runs (+15%, +15%, then +50% per run) so no boss should need more than ~3-4 tries (v0.55, v0.57).
+- The hero is drawn in front of a Boss; the Run Summary time leaves out the Revive stop (v0.55).
+Questions for the user:
+1. WajiMon's tab icon really faces right, but the wave tail on the left reads like a head. New icon pose?
+2. The first boss now comes at ~6-9 min in the sim (target 12-35 min), because boss fights no longer end by stamina.
+   Keep it, or make the early game slower?
+3. Utility nodes (Crowd Density makes floors longer) make a "buy everything" player weaker at bosses. Keep as a
+   choice, or change those nodes?
+Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
+speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
