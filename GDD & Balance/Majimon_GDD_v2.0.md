@@ -670,6 +670,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 
 - Savaşın 8. saniyesinde, sonra her 14 saniyede bir Boss bir saldırı **yükler**: 4 sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
 - Zayıf nokta hiçbir HUD kartının altına düşmez (alanın kartsız bölgesine çekilir, `world_view.gd::WEAK_SAFE`); yüklü saldırı sırasında üst çubuk Boss'un kalan canını can renginde gösterir; Özet açılınca düğmeler 0.6 sn tıklanmaz (MC Round 34).
+- Boss kesiminden sonra hiç canavar kesilmeden Stamina biterse Özet sebebi "Boss defeated, Stamina spent" yazar (`ui.summary.cause_boss_spent`, `RunState.kills_at_boss_win`); Rebirth'ten sonra Node ağacı yeniden Root'ta açılır (MC Round 42).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap 30 px) saldırı kesilir: Boss 4 sn sersemler (saldırmaz) ve bu sürede +%50 hasar alır.
 - Kesilmezse ana karakter Max HP'sinin %35'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×1.5 güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
 - Hızlı ölen Boss (8 sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
@@ -3365,7 +3366,7 @@ Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozm
 
 Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.csv` dosyasından okunur (§0.2, §14.6). Bu bölüm o dosyanın okunabilir özetidir ve aynı kaynaktan (`content.py`) üretilir. `{ad}` biçimindeki parçalar çalışma zamanında doldurulur. Sınıf, Fusion, bölge ve canavar adları zaten İngilizcedir; ilgili tablolarda (§4, §10) oldukları gibi kullanılır.
 
-### 21.1. Arayüz Metinleri (`ui.*`, 409 anahtar)
+### 21.1. Arayüz Metinleri (`ui.*`, 410 anahtar)
 
 | Anahtar | Oyundaki metin (EN) |
 |---|---|
@@ -3573,6 +3574,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.summary.cause_death` | The Hero fell |
 | `ui.summary.cause_retreat` | Retreated |
 | `ui.summary.cause_exhausted` | Out of Stamina |
+| `ui.summary.cause_boss_spent` | Boss defeated, Stamina spent |
 | `ui.summary.cause_cap` | Last floor reached |
 | `ui.summary.rebirth_rights` | Rebirth rights ready: {count} |
 | `ui.runend.death` | DEFEATED |

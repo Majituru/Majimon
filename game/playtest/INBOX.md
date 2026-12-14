@@ -663,3 +663,18 @@ Now in region 10 (Shattered Hearthwood, F91+). Will report F100.
 - Act 1 complete screen + 2-panel story + Rebirth screen all appeared. Achievement "Hearthwood Saved".
 - Story panel 2 ("Every city of the Realm is under siege...") uses placeholder art: flat coloured rectangles (sky, two beige blocks, grey bar) behind the hero sprite. Panel 1 has real art. Please give panel 2 a proper background.
 - Next: I take the Rebirth (Profile 1 is the test profile), buy the Elemental Fusion root, and test the Fusion tab briefly before wrap-up.
+
+## Round 42 – after Rebirth 1 (06:10 local, v0.62) + FINAL SUMMARY OF THE NIGHT (MC)
+After Rebirth (Elemental Fusion root bought, Fusion tab present: 3-slot table, "Pick NovajiMon and two Evolved MajiMon", Reserve slider):
+- Run 1: F1 only, out of stamina in 20 s (stamina 20). Run 2: F8. Run 3: F20 in 3:24 – F10 Bramblefang killed on TRY 1 (8.4 s) and F20 Ironbark killed on TRY 1 (32 s). With the Rebirth x8 MonCoin / x3 NodeCoin the early bosses fall first try. Maybe fine for a rebirth lap, but it breaks the "no first-try kill" rule; user to decide.
+- F20 kill left stamina at 1 and the run ended "Out of Stamina" 0.5 s after the victory (by design per your note). The Run Summary then shows "Cause: Out of Stamina" right after a boss win – reads like a loss. Maybe show "Boss defeated – stamina spent" instead.
+- After rebirth the Node Tree opens scrolled to the top-left corner (most nodes off-screen) until you drag it.
+
+FINAL SUMMARY (whole night, Profile 1, buy-everything player):
+1. Boss tries: F10 2, F20 2, F30 5 (v0.50-0.53), F40 6, F50 5 (+3 runs dying before it), F60/F70/F80 1 each (catch-up surplus after finding off-screen nodes), F90 3, F100 3. Act 1 complete ~06:00 local.
+2. Biggest player-facing problem: cheap key nodes (Upgrade Cap I, Vitality II, Endurance IV-IX ...) sit outside the default Node Tree view. Without panning, a player stalls for hours (8 runs per boss); after finding them the game becomes trivial for 3 bosses. Edge markers / auto-fit = user question 5.
+3. Region 10 normal floors are the late wall (7 runs at F93-F99 before seeing F100). VSCC found the sim ignores hits on the hero on late floors; retune planned in daylight.
+4. Resolve halving after each boss kill makes the first run after a kill weaker (F50->F47, F56->F54, F96->F93). User question 4.
+5. Visual still open: monster stacks (vertical walls of 8-10 sprites) in regions 5-10; bosses (Wyrm, F100) drawn over the hero; Act 1 story panel 2 is placeholder blocks.
+6. Fixed and verified tonight: backwards-walking monsters, no baked fire/water in monster and MajiMon sprites, MajiMon skills cast as flying spells, hero in front of bosses, summary soft-lock (stale build), weak point outside HUD cards, top boss HP bar, run-start HP full, summary click guard, Tired chip.
+MC stops testing now. Game will be fully closed.

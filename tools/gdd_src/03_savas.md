@@ -185,6 +185,7 @@
 
 - Savaşın {{P:boss_charge_first_s}}. saniyesinde, sonra her {{P:boss_charge_every_s}} saniyede bir Boss bir saldırı **yükler**: {{P:boss_charge_s}} sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
 - Zayıf nokta hiçbir HUD kartının altına düşmez (alanın kartsız bölgesine çekilir, `world_view.gd::WEAK_SAFE`); yüklü saldırı sırasında üst çubuk Boss'un kalan canını can renginde gösterir; Özet açılınca düğmeler {{P:summary_click_guard_s}} sn tıklanmaz (MC Round 34).
+- Boss kesiminden sonra hiç canavar kesilmeden Stamina biterse Özet sebebi "Boss defeated, Stamina spent" yazar (`ui.summary.cause_boss_spent`, `RunState.kills_at_boss_win`); Rebirth'ten sonra Node ağacı yeniden Root'ta açılır (MC Round 42).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap {{P:boss_weak_radius_px}} px) saldırı kesilir: Boss {{P:boss_stagger_s}} sn sersemler (saldırmaz) ve bu sürede +%{{X:stagger_pct}} hasar alır.
 - Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
 - Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.

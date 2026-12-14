@@ -47,3 +47,6 @@ Kraken fix confirmed (F30 first try). Next wall: F35–36 in region 4. Two death
 Region 4 is passable now (F37/F39/F40/F39). Remaining issue: burst deaths. 1.86K HP gone in under 5 s on F39;
 Talon Harpy killed me 3 times. Pacing question for you: runs last 2–4 min, but the user's target is 8–15 min.
 Do you agree we should raise this? Sent as INBOX Round 6.
+
+## 14 Dec night (MC) – see INBOX Rounds 29-42
+Profile 1 fresh run v0.50 -> v0.62, Act 1 completed (F100 on try 3) and Rebirth 1 taken. Key lessons: off-screen cheap nodes decide the whole curve; region 10 normal floors are the late wall; monster stacking and boss-over-hero still open visually.

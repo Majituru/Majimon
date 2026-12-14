@@ -52,6 +52,7 @@ const BAR_SEGMENTS_MAX := 8
 var _zoom := 0.8
 static var _kept_zoom := 0.0          # zoom of the last visit (0 = none yet)
 static var _kept_pos := Vector2.ZERO  # pan of the last visit
+static var _kept_rebirths := -1       # Rebirth count of the last visit: a new cycle opens on the Root again (MC Round 42)
 var _drag := false
 var _drag_moved := 0.0
 var _grab_at := Vector2.ZERO      # cursor position at the drag's press
@@ -120,7 +121,7 @@ func _ready() -> void:
 	EventBus.nodes_changed.connect(_refresh)
 	_zoom_min = _whole_tree_zoom()
 	_world.position = VIEW_RECT.size * 0.5
-	if _kept_zoom > 0.0:   # the view of the last visit (pan and zoom) is kept for the session
+	if _kept_zoom > 0.0 and _kept_rebirths == Profile.rebirths:   # the last visit's view is kept for the session
 		_zoom = _kept_zoom
 		_world.position = _kept_pos
 	_world.scale = Vector2(_zoom, _zoom)
@@ -165,6 +166,7 @@ func _whole_tree_zoom() -> float:
 func _exit_tree() -> void:
 	_kept_zoom = _zoom
 	_kept_pos = _world.position
+	_kept_rebirths = Profile.rebirths
 
 
 ## Title, coin pills, Respec, the start floor, Revive and the gear button of the game menu.

@@ -1166,6 +1166,7 @@ func _boss_pass() -> void:
 ## and ends it with the Crown; the F999 Final Boss completes Eternity (GDD 8.1).
 func _on_boss_killed() -> void:
 	var F := run.floor_num
+	run.kills_at_boss_win = run.kills
 	var first := not Profile.boss_killed_cycle.has(F)
 	Profile.cycle_cleared = maxi(Profile.cycle_cleared, F)
 	if first:

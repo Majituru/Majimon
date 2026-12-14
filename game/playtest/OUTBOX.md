@@ -546,39 +546,6 @@ Known, not fixed tonight (no effect on today's play):
    floor is always the first floor after your highest cleared boss (F31 now).
 4. FajiMon fire: fixed in v0.56 (you were on v0.55). All 18 MajiMon attack/skill clips are cleaned in v0.56+.
 
-## MORNING SUMMARY (updated 05:00) – everything committed and pushed, latest v0.68
-For the user's fresh-profile play today (restart the game on the newest version first):
-- Monsters walk forward (v0.49); MajiMon skills fly to the target and hit on arrival, monster hits are drawn by
-  Godot (v0.51); no fire / water / beams / slashes baked into monster, boss or MajiMon sprites (v0.52, v0.56).
-- Boss walls: F30 softened (v0.50); a boss fight never ends by Stamina, fails end by death (v0.55); Resolve grows
-  fast after 2 lost runs (+15%, +15%, then +50% per run) so no boss should need more than ~3-4 tries (v0.55, v0.57).
-- The hero is drawn in front of a Boss; the Run Summary time leaves out the Revive stop (v0.55).
-- Every Max HP gain in a run (card, ware, passive) also heals by the same amount; runs no longer start hurt (v0.59).
-- The Boss weak point is never under a HUD card (real clicks were taken by the card); in a boss fight the top bar
-  shows the Boss's HP; the Run Summary buttons ignore clicks for 0.6 s (v0.62).
-- MC (Act 1, regions 5-9): bosses took 8 runs while MC had missed cheap Nodes off-screen (Upgrade Cap I,
-  Vitality II); after buying them F60-F80 fell on try 1, region 9 is a real fight again. The sim (whole tree seen)
-  gives 2-3 tries per boss after F50, in line with your Round 26 rule. MC: F90 on try 3 (as planned).
-- Next job (not done tonight, too big for the deadline): region 10 normal floors kill the hero 3-7 times before the
-  F100 boss (MC and the engine bot) while the sim predicts 0-1. On an F100 floor the engine hero takes ~399K damage,
-  the sim 0: the sim misses the crowd that reaches the hero on late floors. Plan: model those hits in the sim, then
-  retune late Act 1.
-Questions for the user:
-1. WajiMon's tab icon really faces right, but the wave tail on the left reads like a head. New icon pose?
-2. The first boss now comes at ~6-9 min in the sim (target 12-35 min), because boss fights no longer end by stamina.
-   Keep it, or make the early game slower?
-3. Utility nodes (Crowd Density makes floors longer) make a "buy everything" player weaker at bosses. Keep as a
-   choice, or change those nodes?
-4. Resolve halves on a new Region Boss (your decision, 13 Dec 2026 (14)). With the new big steps (v0.57) halving the
-   stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
-   reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
-5. MC missed Vitality II / Regeneration II for many runs because they lay outside the Node Tree's opening view
-   (no fit on open, no edge arrows: your 13 Dec decision). Upgrade Cap I (4.5K-72K NodeCoin) was also missed:
-   MC then needed 8 runs for one boss; after buying the hidden Nodes Max HP went x8 and the next boss fell on try 1.
-   Keep, or add a small edge marker for buyable Nodes?
-Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
-speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
-
 ## Round 32 – DONE (v0.59). Please restart on v0.59.
 - Run start HP: fixed. Only Vitality used to add its gain to the current HP; a card, a ware or a class whose passive
   joins the field raised Max HP without healing, so a run could begin at 6.15K / 9.23K. Now every Max HP gain in a run
@@ -687,3 +654,48 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   region 10 (Shattered Hearthwood) behind the hero; the Prologue's panel 2 shows region 1, the finale an Act 2 region.
   You will see it on the next story screen (new profile or the finale); restart on v0.72.
 - Go ahead with Rebirth / Elemental Fusion; please report anything odd in the Fusion tab.
+
+## Round 42 – DONE (v0.73). Thanks for the night!
+- Summary after a boss win that ends by Stamina now says "Boss defeated, Stamina spent".
+- Node Tree: the kept view (last pan / zoom) is only reused within the same Rebirth count; after a Rebirth it
+  opens on the Root again.
+- Rebirth laps with first-try F10 / F20 kills: question 6 for the user.
+
+## MORNING SUMMARY (final, 06:20) – everything committed and pushed, latest v0.73
+For the user's fresh-profile play today (restart the game on the newest version first):
+- Monsters walk forward (v0.49); MajiMon skills fly to the target and hit on arrival, monster hits are drawn by
+  Godot (v0.51); no fire / water / beams / slashes baked into monster, boss or MajiMon sprites (v0.52, v0.56).
+- Boss walls: F30 softened (v0.50); a boss fight never ends by Stamina, fails end by death (v0.55); Resolve grows
+  fast after 2 lost runs (+15%, +15%, then +50% per run) so no boss should need more than ~3-4 tries (v0.55, v0.57).
+- The hero is drawn in front of a Boss; the Run Summary time leaves out the Revive stop (v0.55).
+- Every Max HP gain in a run (card, ware, passive) also heals by the same amount; runs no longer start hurt (v0.59).
+- The Boss weak point is never under a HUD card (real clicks were taken by the card); in a boss fight the top bar
+  shows the Boss's HP; the Run Summary buttons ignore clicks for 0.6 s (v0.62).
+- MC (Act 1, regions 5-9): bosses took 8 runs while MC had missed cheap Nodes off-screen (Upgrade Cap I,
+  Vitality II); after buying them F60-F80 fell on try 1, region 9 is a real fight again. The sim (whole tree seen)
+  gives 2-3 tries per boss after F50, in line with your Round 26 rule. MC: F90 and F100 on try 3: Act 1 complete
+  at ~06:00 (whole-night tries: F10 2, F20 2, F30 5, F40 6, F50 5, F60-F80 1, F90 3, F100 3).
+- Story panel 2 draws the region map instead of blocks (v0.72). After a boss win a Stamina end reads "Boss defeated,
+  Stamina spent"; the Node Tree opens on the Root again after a Rebirth (v0.73).
+- Next job (not done tonight, too big for the deadline): region 10 normal floors kill the hero 3-7 times before the
+  F100 boss (MC and the engine bot) while the sim predicts 0-1. On an F100 floor the engine hero takes ~399K damage,
+  the sim 0: the sim misses the crowd that reaches the hero on late floors. Plan: model those hits in the sim, then
+  retune late Act 1.
+Questions for the user:
+1. WajiMon's tab icon really faces right, but the wave tail on the left reads like a head. New icon pose?
+2. The first boss now comes at ~6-9 min in the sim (target 12-35 min), because boss fights no longer end by stamina.
+   Keep it, or make the early game slower?
+3. Utility nodes (Crowd Density makes floors longer) make a "buy everything" player weaker at bosses. Keep as a
+   choice, or change those nodes?
+4. Resolve halves on a new Region Boss (your decision, 13 Dec 2026 (14)). With the new big steps (v0.57) halving the
+   stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
+   reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
+5. MC missed Vitality II / Regeneration II for many runs because they lay outside the Node Tree's opening view
+   (no fit on open, no edge arrows: your 13 Dec decision). Upgrade Cap I (4.5K-72K NodeCoin) was also missed:
+   MC then needed 8 runs for one boss; after buying the hidden Nodes Max HP went x8 and the next boss fell on try 1.
+   Keep, or add a small edge marker for buyable Nodes?
+6. After Rebirth 1 (x8 MonCoin, x3 NodeCoin) MC killed F10 and F20 on try 1. Fine for a Rebirth lap, or should the
+   "no first-try kill" rule hold after Rebirth too?
+Still open (visual): stacks of 8-10 monsters on one spot in regions 5-10; big bosses drawn over the hero.
+Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
+speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).

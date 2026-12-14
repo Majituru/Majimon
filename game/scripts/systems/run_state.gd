@@ -42,6 +42,8 @@ var bosses_passed := 0
 var blitz_floors := 0              # floors skipped at Revive (finished regions below the start floor, GDD 2.4)
 var overrun_floors := 0            # floors that fell to Overrun
 var resolve := 0                   # Resolve stacks this run started with (GDD 2.4); fixed for the whole run
+var kills_at_boss_win := -1        # kills when the last Region Boss of this run fell (-1: none); the Summary calls a
+                                   # Stamina end right after that win "Boss defeated", not a loss (MC Round 42)
 var new_boss := false              # a Region Boss was killed for the first time this cycle (clears Resolve at the end)
 var cards_unpicked := 0
 var death_reason: StringName = &""
@@ -104,7 +106,7 @@ func present_classes() -> Array[String]:
 
 ## Fields of the floor-start snapshot (GDD 14.3): everything a floor replays from.
 const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "purchased", "evo_stars", "evo_units",
-	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "packs_killed", "nc_earned", "time", "record_boss", "bosses_passed", "blitz_floors",
+	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "packs_killed", "nc_earned", "time", "record_boss", "bosses_passed", "kills_at_boss_win", "blitz_floors",
 	"fusions", "fusion_bank", "asc_charges", "record_at_start", "overrun_floors", "resolve", "wares", "shop"]
 ## Fields saved live (they change mid-floor and must not replay): cards and rights, MutateCoin count.
 const LIVE_KEYS := ["cards", "card_floors", "offer", "rerolls_left", "double_left", "last_card_floor", "mc_earned",

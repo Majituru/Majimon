@@ -33,7 +33,7 @@ func _ready() -> void:
 	if run.death_reason == &"retreat":
 		cause = "ui.summary.cause_retreat"
 	elif run.death_reason == &"exhausted":
-		cause = "ui.summary.cause_exhausted"
+		cause = "ui.summary.cause_boss_spent" if run.kills_at_boss_win == run.kills else "ui.summary.cause_exhausted"
 	elif run.death_reason == &"cap":
 		cause = "ui.summary.cause_cap"
 	var cp := UiTheme.pill(tr("ui.summary.cause").format({"cause": tr(cause)}), Color("#FF8FA0"), 15)

@@ -204,6 +204,7 @@ ui.summary.cause,Cause: {cause}
 ui.summary.cause_death,The Hero fell
 ui.summary.cause_retreat,Retreated
 ui.summary.cause_exhausted,Out of Stamina
+ui.summary.cause_boss_spent,"Boss defeated, Stamina spent"
 ui.summary.cause_cap,Last floor reached
 ui.summary.rebirth_rights,Rebirth rights ready: {count}
 ui.runend.death,DEFEATED
