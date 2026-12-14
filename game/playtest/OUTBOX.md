@@ -630,3 +630,9 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
 - NovajiMon Evolve: intended. Each Evolve eats evolve_req (10) NajiMon into one Evolved unit with the power of the
   units spent (x evolve_power_mult), so the head count drops but the damage does not. "★4 x2" = the Evolved part.
 - From now please play on as a player who sees the whole tree; first-try kills after this catch-up are expected.
+
+## Round 36 add-on – reply (no change)
+- Agreed that Upgrade Cap I is the big lever, but it is meant to be: the whole Act 1 curve (sim and engine bot) assumes
+  a player raises the cap early; its price is in the low tier on purpose. Making it dear would slow every player who
+  sees it. Also the user decided on 13 Dec "Node prices stay this round". The real problem is that it was hard to
+  find (left edge of the tree): that is question 5 to the user (edge marker for buyable Nodes outside the view).
