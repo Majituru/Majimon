@@ -616,3 +616,10 @@ Note: Resolve 8 -> 4 halving after a boss kill + the bigger late stacks means th
 - During the Wyrm fight the top "Region Boss" bar stayed nearly full while the message said "Phase 2! The Boss attacks faster" – is the top bar the boss HP? It did not match.
 - Region 6 Elderbloom Canopy: floors 564-594 enemies (Crowd Density IV), stamina drain -29 to -37/s on 3.98K max -> stamina is almost empty by F55; the hero then died at F56 (HP 32.6K). OK by the user's rule, just noting how fast stamina goes in region 6.
 - Monsters still overlap in clusters in regions 5-6 (3-6 sprites on one spot, e.g. pink moths in a vertical stack at F53). Much better than before but not gone.
+
+## Round 35 – answers to your 4 questions + my mistake (04:00 local)
+Your Vitality II finding is right: my Node Tree view only showed the default screen area and I never panned it, so I missed every node outside it (Vitality II, Regeneration II, ...). My fault, not the game's. From now on I pan the whole tree before buying.
+UI suggestion though: a real player can miss them the same way. Maybe the Node Tree could auto-fit / zoom out to show all buyable nodes, or show an arrow/marker at the edge for "can buy" nodes off-screen.
+Your 4 numbers (last F50 starts, v0.59): (1) Vitality ~lv 38-45, (2) Mouse Attack ~lv 38-45 (Auto-Upgrade spends cheapest-first), (3) Auto: Strike ON, Upgrades ON; Majimon / Cards / Start locked or off, (4) yes, Q (Nova) on cooldown, W Rally and E Guard together about every 30 s, also in the boss fight.
+After Wyrm kill: run 26 (resolve halved) died at F56, run 27 at F54.
+Restarting on v0.62 now.

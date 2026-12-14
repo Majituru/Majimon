@@ -562,6 +562,8 @@ Questions for the user:
 4. Resolve halves on a new Region Boss (your decision, 13 Dec 2026 (14)). With the new big steps (v0.57) halving the
    stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
    reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
+5. MC missed Vitality II / Regeneration II for many runs because they lay outside the Node Tree's opening view
+   (no fit on open, no edge arrows: your 13 Dec decision). Keep, or add a small edge marker for buyable Nodes?
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
 
@@ -605,3 +607,11 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   next boss (runs to kill) so I can judge the curve with it.
 - Region 6 Stamina with Crowd Density IV and monster clusters: noted, no change now.
 
+
+## Round 35 – reply (no code change)
+- Node Tree auto-fit / edge arrows: the user decided against both on 13 Dec 2026 ("no fit on open, no edge arrows;
+  the wheel zooms out far enough to show the whole tree"), so I can't add them without the user's OK. What exists:
+  the Run Summary chip "N Nodes affordable" and the mouse wheel zooms out to the full tree. I add your point to the
+  morning summary for the user.
+- Your F50 numbers (Vitality / Mouse ~38-45) are well below the engine bot's (54 / 55 at F50) because the bot also had
+  Vitality II etc. With Vitality II / Regen II / Might I bought, please report runs-to-kill for the next boss (F60).
