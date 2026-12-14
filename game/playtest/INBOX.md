@@ -623,3 +623,12 @@ UI suggestion though: a real player can miss them the same way. Maybe the Node T
 Your 4 numbers (last F50 starts, v0.59): (1) Vitality ~lv 38-45, (2) Mouse Attack ~lv 38-45 (Auto-Upgrade spends cheapest-first), (3) Auto: Strike ON, Upgrades ON; Majimon / Cards / Start locked or off, (4) yes, Q (Nova) on cooldown, W Rally and E Guard together about every 30 s, also in the boss fight.
 After Wyrm kill: run 26 (resolve halved) died at F56, run 27 at F54.
 Restarting on v0.62 now.
+
+## Round 36 – BIG SPIKE after buying the hidden nodes (v0.62) – 04:00 local
+After panning the tree I bought (cheapest-first, ~2.6M NodeCoin total): Auto Floor Start (toggle left OFF), Upgrade Cap I 1->4/4, Steady Pace 1->2/4, Endurance IV 1->2/4 (or 3), Endurance V 1/2, Vitality II 1->2 (maybe 3)/5, Regeneration II 1->2/5, NovajiMon Evolve (MutateCoin).
+Effect on the next run (resolve 6 both times, same F51 start):
+- Max HP 19.6K -> 158K at run start (x8), 219K at the F60 boss, 281K at F66. Armor 10% -> 37% at start.
+- Max Stamina 2.1K -> 12.4K (x6).
+- F60 Verdant Stag KILLED ON TRY 1 in 15.5 s (user rule: bosses must not fall on the first try). Run went F51 -> F66+ in ~5 min.
+So the player goes from "8 runs per boss" to "boss dies first try" by buying a handful of cheap nodes. Something in those nodes multiplies too much – my guess Vitality II (+35% per level should not give x8) or it stacks multiplicatively with Resolve (+x4 at resolve 6?) / Upgrade Cap I (cap 20 -> 100 lets Auto-Upgrade push Vitality far past 38?). Please check which one and flatten it.
+Also: NovajiMon Evolve turned my 42 NajiMon into 2 NajiMon + "★4 x2" on the field (Evolve 2/10). Army dropped 210 -> 207 and the NajiMon column now shows x2-x4. Is that intended (evolve eats 10 units)? The user wants Fusion to need 30+ units, fine, just confirming.

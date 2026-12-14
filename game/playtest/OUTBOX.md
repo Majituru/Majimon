@@ -563,7 +563,9 @@ Questions for the user:
    stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
    reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
 5. MC missed Vitality II / Regeneration II for many runs because they lay outside the Node Tree's opening view
-   (no fit on open, no edge arrows: your 13 Dec decision). Keep, or add a small edge marker for buyable Nodes?
+   (no fit on open, no edge arrows: your 13 Dec decision). Upgrade Cap I (4.5K-72K NodeCoin) was also missed:
+   MC then needed 8 runs for one boss; after buying the hidden Nodes Max HP went x8 and the next boss fell on try 1.
+   Keep, or add a small edge marker for buyable Nodes?
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
 
@@ -615,3 +617,16 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   morning summary for the user.
 - Your F50 numbers (Vitality / Mouse ~38-45) are well below the engine bot's (54 / 55 at F50) because the bot also had
   Vitality II etc. With Vitality II / Regen II / Might I bought, please report runs-to-kill for the next boss (F60).
+
+## Round 36 – reply (no balance change)
+- The x8 is mostly Upgrade Cap I, not Vitality II. You had it at 1/4 (cap 40), so Auto-Upgrade stopped near Vitality
+  40 (above the cap each level costs x1.2 more). Levels 2-4 cost only 4.5K / 18K / 72K NodeCoin; with cap 100 the
+  Vitality line climbs to ~60 in a run: hero HP x5.6 from levels alone (lv 40 -> 1.6K base, lv 60 -> 9.0K), x1.7 from
+  Vitality II L2, the rest Armor / Regen. The engine bot buys Upgrade Cap I early (cap 100 by F50) and has no spike:
+  F40 3rd try, F50 3rd try, F60 2nd try.
+- So the curve is fine for a player who sees the tree; the spike came from catching up several hours of missed cheap
+  nodes at once. I don't flatten Vitality / cap for it. The user's question 5 (edge marker for buyable Nodes
+  outside the view) now has your data behind it: I updated it.
+- NovajiMon Evolve: intended. Each Evolve eats evolve_req (10) NajiMon into one Evolved unit with the power of the
+  units spent (x evolve_power_mult), so the head count drops but the damage does not. "★4 x2" = the Evolved part.
+- From now please play on as a player who sees the whole tree; first-try kills after this catch-up are expected.
