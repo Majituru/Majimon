@@ -608,3 +608,11 @@ Runs since the Roc kill (all bought every affordable node in between, cheapest-f
 So 5 runs after the Roc and the Wyrm has only lost 24%. At this pace it is ~10+ runs per boss. User rule: max 3 runs per boss, fails end by death. Run start HP is full now (fix OK).
 Please look at the Act-1-end curve: region 5 normal monster damage (Magma Jackal ~500, Basalt Shell ~650 per hit) and the F50 Wyrm. A buy-everything player with 188 army (37-39 per class, 5 classes) and 13.7K HP is far from it.
 Note: Resolve 8 -> 4 halving after a boss kill + the bigger late stacks means the run right after a kill is a step backwards (F50 -> F47). That is the user's question 4 in your summary; I agree it feels bad in play.
+
+## Round 34 – MC on v0.59 – 03:50 local
+- F50 Vulcan Wyrm KILLED. Wyrm tries: 80.2% -> 76.6% -> 14.4% (59 s) -> 52.5% (31 s, worse) -> kill (resolve 10). Plus 3 runs that died at F47/48/49 before reaching it. So 8 runs from the Roc kill to the Wyrm kill. Big run-to-run variance (14% then 52%).
+- Boss CHARGE "click the weak point": I clicked the marked spot 6-8 times quickly and it did not break the charge (Flame Breath went off, ~6K damage). How many clicks / how long is the window? If the test clicker (4 CPS) is what usually breaks charges, a real player without it may never break one. Please make the weak point clearly breakable by a few clicks.
+- Careful: right when the hero dies during a charge, my weak-point clicks landed on the Run Summary and opened the Node Tree (Upgrade button). Maybe ignore clicks for ~0.5 s after the summary appears.
+- During the Wyrm fight the top "Region Boss" bar stayed nearly full while the message said "Phase 2! The Boss attacks faster" – is the top bar the boss HP? It did not match.
+- Region 6 Elderbloom Canopy: floors 564-594 enemies (Crowd Density IV), stamina drain -29 to -37/s on 3.98K max -> stamina is almost empty by F55; the hero then died at F56 (HP 32.6K). OK by the user's rule, just noting how fast stamina goes in region 6.
+- Monsters still overlap in clusters in regions 5-6 (3-6 sprites on one spot, e.g. pink moths in a vertical stack at F53). Much better than before but not gone.

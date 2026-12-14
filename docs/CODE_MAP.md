@@ -1415,6 +1415,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `CHEST_DROP_S` | const |  |
 | `CHEST_OPEN_S` | const |  |
 | `CHEST_COINS` | const |  |
+| `WEAK_SAFE` | const | Screen area of the field clear of the HUD cards (top cards and notices end at y 156, the bottom card starts at 584): |
 | `BG_BASE` | const | Dark base mixed with the region colour for the ground. |
 | `_ready()` | func | Subscribes to combat feedback signals. |
 | `_process(delta: float)` | func | Updates camera, cursor and effects, and redraws every frame. |
@@ -1697,7 +1698,7 @@ _extends Control — Realm HUD floating over the field (UI reference): floor and
 | `_on_auto_strike(on: bool)` | func | The Auto-Strike switch changed (right click, Auto strip): a short notice says which way. |
 | `_ftue(run: RunState, st: int)` | func | FTUE hints that wait for a moment in play (GDD 12.4); each shows once per profile, one at a time. |
 | `_update_zone()` | func | Zone badge: CRUISE / New Ground once a Record Boss exists, OVERRUN on a floor the army melts at once; beside |
-| `_draw_segments()` | func | Floor progress bar: share of the stream already killed (full in the boss fight, empty at the Revive stop). |
+| `_draw_segments()` | func | Floor progress bar: share of the stream already killed (empty at the Revive stop); in the boss fight the Boss's |
 | `_notify(text: String, warn := false)` | func | Shows a short notice toast; warn = boss threat style (red tile, bolt icon). |
 | `_on_boss_passed(f: int)` | func | Boss Pass notice. |
 | `_on_boss_charge(what: StringName, _pos: Vector2, _value: float)` | func | Boss charged attack: a warning while it charges (and the hint the first time), then what became of it. |
@@ -2953,7 +2954,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 275 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 276 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

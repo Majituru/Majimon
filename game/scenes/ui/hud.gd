@@ -730,18 +730,25 @@ func _update_zone() -> void:
 	(_zone.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = col
 
 
-## Floor progress bar: share of the stream already killed (full in the boss fight, empty at the Revive stop).
+## Floor progress bar: share of the stream already killed (empty at the Revive stop); in the boss fight the Boss's
+## HP left, in the HP colour (MC Round 34: a full bar read as the Boss's HP and did not move).
 func _draw_segments() -> void:
 	var run := RunManager.run
 	if run == null:
 		return
 	var total := maxi(1, RunManager.floor_creatures)
-	var done := 1.0 if RunManager.state == RunManager.State.BOSS \
-		else clampf(1.0 - float(RunManager.creatures_left()) / total, 0.0, 1.0)
+	var done := clampf(1.0 - float(RunManager.creatures_left()) / total, 0.0, 1.0)
+	var col := UiTheme.PROGRESS
+	var ai := RunManager.combat.boss_ai if RunManager.combat != null else null
+	if RunManager.state == RunManager.State.BOSS:
+		done = 1.0
+		if ai != null and float(ai.boss.get("max_hp", 0.0)) > 0.0:
+			done = clampf(float(ai.boss["hp"]) / float(ai.boss["max_hp"]), 0.0, 1.0)
+			col = UiTheme.HP
 	var sz := _segments.size
 	_segments.draw_style_box(UiTheme.box(UiTheme.INSET, 4), Rect2(Vector2.ZERO, sz))
 	if done > 0.0:
-		_segments.draw_style_box(UiTheme.box(UiTheme.PROGRESS, 4), Rect2(Vector2.ZERO, Vector2(maxf(8.0, sz.x * done), sz.y)))
+		_segments.draw_style_box(UiTheme.box(col, 4), Rect2(Vector2.ZERO, Vector2(maxf(8.0, sz.x * done), sz.y)))
 
 
 ## Shows a short notice toast; warn = boss threat style (red tile, bolt icon).

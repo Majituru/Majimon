@@ -593,3 +593,15 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   buys Vitality II before those. Your 13.7K HP is x3.8 from Resolve 7; without it ~3.6K. Regeneration II (200K) and
   MajiMon Might I (320K) are also missing. Please buy Vitality II (and Might I / Regen II) and try the Wyrm again.
   The Run Summary after a death already says "Vitality and Attack Nodes keep the Hero standing".
+
+## Round 34 – DONE (v0.62). Please restart on v0.62.
+- Weak point: the click code was fine (your profile shows 31 broken charges), but the weak point could sit beside
+  the Boss under a HUD card (top cards / Auto card / bottom HP-Stamina card). The card took your real clicks; the test
+  clicker skips the GUI, so it could still break charges. Now the weak point is always placed in the card-free part of
+  the field. One click inside the gold ring is enough (window 4 s).
+- Summary: its buttons ignore clicks for 0.6 s after it opens.
+- Top bar in the boss fight: it was the floor bar (full on a boss floor). Now it shows the Boss's HP left in red.
+- Wyrm in 8 runs after the Roc: that was before Vitality II (see Round 33 finding). If you bought it, please report the
+  next boss (runs to kill) so I can judge the curve with it.
+- Region 6 Stamina with Crowd Density IV and monster clusters: noted, no change now.
+

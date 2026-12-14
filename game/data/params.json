@@ -267,6 +267,7 @@
  "floor_transition_s": 2.0,
  "swift_march_transition_s": 0.5,
  "run_end_pause_s": 3.0,
+ "summary_click_guard_s": 0.6,
  "run_end_skip_after_s": 1.6,
  "revive_pause_s": 0.9,
  "swarm_group_size": 3,

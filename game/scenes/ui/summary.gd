@@ -77,6 +77,12 @@ func _ready() -> void:
 	var rv := _button(h, "ui.summary.revive", "play", true)
 	rv.pressed.connect(func() -> void: revive_pressed.emit())
 	up.grab_focus.call_deferred()
+	for b: Button in [up, rv]:   # clicks meant for the field just before the end must not press these (MC Round 34)
+		b.disabled = true
+	get_tree().create_timer(float(GameData.P["summary_click_guard_s"])).timeout.connect(func() -> void:
+		for b: Button in [up, rv]:
+			if is_instance_valid(b):
+				b.disabled = false)
 	card.position.y = maxf(24.0, (720.0 - card.get_combined_minimum_size().y) * 0.5)   # extra Endless rows fit
 
 

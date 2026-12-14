@@ -48,6 +48,7 @@ var charge_next := 0.0               # Boss charged attack: state_t at which the
 var charge_left := 0.0               # > 0: the Boss is charging, seconds left to break it
 var charge_n := 0                    # charges that landed in this fight (each makes the next one stronger)
 var weak_at := Vector2.ZERO          # world point of the weak point while charging
+var weak_bounds := Rect2()           # world rect the weak point must fall in (set by the world view: clear of the HUD)
 var chests: Array[Dictionary] = []   # chests on the field: {pos, left, floor, units}
 var dev_bonus: Dictionary = {}       # tests/developer: extra stat source "dev" {stat: value}
 var card_open := false               # Card Pick screen is open (the game waits)
@@ -881,6 +882,8 @@ func _charge_tick(dt: float, other := 0.0) -> float:
 		charge_left = float(P["boss_charge_s"])
 		var side := -1.0 if RNG.combat_rng.randf() < 0.5 else 1.0
 		weak_at = CombatSim.pos_of(boss) + Vector2(0.45, 0.85 * side) * CombatSim.hit_radius(boss)   # away from the hero
+		if weak_bounds.has_area():   # never under a HUD card, where the GUI would take the click (MC Round 34)
+			weak_at = weak_at.clamp(weak_bounds.position, weak_bounds.end)
 		EventBus.boss_charge.emit(&"start", weak_at, charge_left)
 		return 0.0
 	charge_left -= dt

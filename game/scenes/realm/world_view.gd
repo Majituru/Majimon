@@ -86,6 +86,9 @@ var _strikes: Array[Dictionary] = []   # enemy attacks (MC Round 27): {kind "bol
 var _casts: Array[Dictionary] = []   # Majimon skill spells in flight (MC Round 27): {from, at, e, left, total, c, bend, big}
 var _sparks: Array[Dictionary] = []   # Mouse spell impacts: {p, t, a (start angle)}
 var _zoom := 1.0        # camera zoom: 1 = normal view, smaller = pulled back
+## Screen area of the field clear of the HUD cards (top cards and notices end at y 156, the bottom card starts at 584):
+## the Boss weak point is placed inside it so a click on it never lands on a card.
+const WEAK_SAFE := Rect2(56, 176, 780, 392)
 var _font: Font = UiTheme.font("title")
 var _scroll := 0.0
 var _pace := 0.0        # current walking pace (world px per second)
@@ -157,6 +160,9 @@ func _process(delta: float) -> void:
 		m = RunManager.dev_cursor
 	RunManager.cursor = m
 	RunManager.cursor_inside = view_rect().has_point(m + origin)
+	var vr := view_rect()
+	var k := vr.size.x / Visuals.FIELD_SIZE.x   # view px per screen px
+	RunManager.weak_bounds = Rect2(vr.position + WEAK_SAFE.position * k - origin, WEAK_SAFE.size * k)
 	if not (RunManager.paused or RunManager.card_open):   # a paused game freezes the hero and the ground too
 		var live := RunManager.state != RunManager.State.IDLE and RunManager.state != RunManager.State.END
 		var step := delta * (float(RunManager.speed) if live else 1.0)

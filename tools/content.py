@@ -421,6 +421,7 @@ PARAMS = {
     "swift_march_transition_s": 0.5,   # Swift March Node'u: kat gecisi 2.0 -> 0.5 sn
     "run_end_pause_s": 3.0,            # run bitince (olum, yorulma, Retreat...) Ozet'ten once bitis yazisi + animasyon; en cok bu
                                        #   kadar kalir, sonra kendiliginden kapanir (tasarimci istegi 13 Aralik 2026: 1.8 -> 3.0)
+    "summary_click_guard_s": 0.6,      # Ozet acilinca bu sure dugmeler tiklanmaz (MC Round 34: zayif noktaya tiklamalar Ozet'i atladi)
     "run_end_skip_after_s": 1.6,       # bitis yazisi en az bu kadar gorunur; bu surede tiklama ve tus yok sayilir, sonra tiklama
                                        #   kapatir (tasarimci istegi 13 Aralik 2026: "do not dismiss them instantly"; 0.35 -> 1.6)
     "revive_pause_s": 0.9,             # Revive: ilk kattan once ana karakterin dogus animasyonu (yalniz goruntu)

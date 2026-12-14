@@ -669,6 +669,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 **Boss'un yüklü saldırısı** (her Region Boss; "Boss'lar can yakmalı"):
 
 - Savaşın 8. saniyesinde, sonra her 14 saniyede bir Boss bir saldırı **yükler**: 4 sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
+- Zayıf nokta hiçbir HUD kartının altına düşmez (alanın kartsız bölgesine çekilir, `world_view.gd::WEAK_SAFE`); yüklü saldırı sırasında üst çubuk Boss'un kalan canını can renginde gösterir; Özet açılınca düğmeler 0.6 sn tıklanmaz (MC Round 34).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap 30 px) saldırı kesilir: Boss 4 sn sersemler (saldırmaz) ve bu sürede +%50 hasar alır.
 - Kesilmezse ana karakter Max HP'sinin %35'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×1.5 güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
 - Hızlı ölen Boss (8 sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
