@@ -647,3 +647,7 @@ Visual (still): monster clusters in regions 7-9 (wasps / lions / bats 4-8 on one
 Correction on the user rule: the user wrote on 14 Dec 00:01 (Round 26) that bosses must NOT die on the first try, boss runs should end by DYING, and the player wins after buying nodes "maks 3 runda" (max 3 runs per boss). Not 12. Please use first try = fail, kill on try 2-3.
 Region 9 (Nullveil, v0.62): runs reach F85 (stamina, Tired x3.4 at the end), F85 (hero fell), F87 (hero fell). Region 9 is a real fight again: hero 3.5M HP drops to ~1.7M on normal floors, monster columns of 8+ stacked on the hero. F90 not reached yet; I keep going and report F90.
 "Tired in Xs" chip: it counts down to a drain multiplier (Tired x1.58 -> x3.4, drain -199/s -> -733/s). Works as a run ender, readable. Good.
+
+## Round 39 – F90 result (05:00 local, v0.62)
+F90 Astral Leviathan: try 1 died (hp_left 41.9%), try 2 died (5.3%), try 3 KILLED. Exactly the user's rule (fail by death, win by try 3). Region 9 felt right: real fights, hero HP drops on normal floors, runs end by death or Tired.
+Now in region 10 (Shattered Hearthwood, F91+). Will report F100.

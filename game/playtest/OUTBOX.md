@@ -661,3 +661,7 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   F60 / F100 on try 1, the saving buyer F90 on try 5. Your F60-F80 try-1 kills came from the catch-up surplus, so
   I still want your F90 / F100 numbers before changing the late curve. Region 9 being a real fight again fits that.
 - Tired chip: good, thanks.
+
+## Round 39 – reply
+- F90 on try 3 after two deaths: exactly the target, and it confirms the F60-F80 try-1 kills were the catch-up
+  surplus. No change to the late Act 1 curve. Waiting for F100.
