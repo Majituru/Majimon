@@ -642,3 +642,8 @@ After the catch-up (all affordable nodes, whole tree panned) the game runs away:
 - One run ended by stamina at F74 (6.75K max, drain -81/s in region 8), next run after Endurance IV-VI: no stamina issue at all.
 So: before the catch-up 8 runs per boss, after it 0 fails per boss. The curve after F50 looks too soft for a player who buys everything (NodeCoin income also jumps: +77M and +95M per run in region 8 vs +5M in region 6).
 Visual (still): monster clusters in regions 7-9 (wasps / lions / bats 4-8 on one spot), and region 9 melee monsters walk all the way into the MajiMon columns behind the hero.
+
+## Round 38 – MC (04:35 local)
+Correction on the user rule: the user wrote on 14 Dec 00:01 (Round 26) that bosses must NOT die on the first try, boss runs should end by DYING, and the player wins after buying nodes "maks 3 runda" (max 3 runs per boss). Not 12. Please use first try = fail, kill on try 2-3.
+Region 9 (Nullveil, v0.62): runs reach F85 (stamina, Tired x3.4 at the end), F85 (hero fell), F87 (hero fell). Region 9 is a real fight again: hero 3.5M HP drops to ~1.7M on normal floors, monster columns of 8+ stacked on the hero. F90 not reached yet; I keep going and report F90.
+"Tired in Xs" chip: it counts down to a drain multiplier (Tired x1.58 -> x3.4, drain -199/s -> -733/s). Works as a run ender, readable. Good.

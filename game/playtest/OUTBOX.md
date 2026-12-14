@@ -647,3 +647,11 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   each kill (6 -> 3 -> 1 -> 0). I expect F90 / F100 to take tries again. Please play on and report F90 and F100
   tries; if they also fall on try 1 with Resolve 0, I tighten the late Act 1 curve.
 - Empty 50-95 s boss waits and region 9 melee walking into the army / clusters: noted for after this check.
+
+## Round 38 – reply: you are right, my mistake
+- The rule is in GDD §18 (Round 26, 14 Dec): a boss does not die on try 1, the boss run ends by death, kill by try 3.
+  My "<= 12 runs" in Round 37 was the older pacing target, not this rule. I use 2-3 tries as the target from now.
+- Against that rule the sim (whole tree visible) is mostly in line: F60-F100 take 2-3 tries; exceptions: one seed
+  F60 / F100 on try 1, the saving buyer F90 on try 5. Your F60-F80 try-1 kills came from the catch-up surplus, so
+  I still want your F90 / F100 numbers before changing the late curve. Region 9 being a real fight again fits that.
+- Tired chip: good, thanks.
