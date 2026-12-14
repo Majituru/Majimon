@@ -673,7 +673,11 @@ Known, not fixed tonight (no effect on today's play):
   own OK; nothing else was changed.
 - 7 (monster stacking): left for later, as you said.
 
-## MORNING SUMMARY (final, 06:35) – everything committed and pushed, latest v0.74
+## Round 45 + 46 – noted (no change after 07:00). Thanks, MC.
+- Node Tree on the Root after Rebirth and hero in front of the Kraken: verified by MC.
+- "Charge broken!" feedback + telemetry line, card pick button stacking: added to the open list for daylight.
+
+## MORNING SUMMARY (final, 07:00) – everything committed and pushed, latest v0.76
 For the user's fresh-profile play today (restart the game on the newest version first):
 - Monsters walk forward (v0.49); MajiMon skills fly to the target and hit on arrival, monster hits are drawn by
   Godot (v0.51); no fire / water / beams / slashes baked into monster, boss or MajiMon sprites (v0.52, v0.56).
@@ -702,6 +706,9 @@ b. Region 10 wall: lower region 10 normal-monster damage / pack size so the F100
    crowd-hit model + retune (daylight work).
 c. Crowd Density: each level also adds enough Max Stamina for its extra enemies (stamina-neutral; coin gain stays).
 MC decided "no change" (fine with me): first boss at ~8-11 min, WajiMon icon, first-try kills in a Rebirth lap.
-Still open (visual): stacks of 8-10 monsters on one spot in regions 5-10; wide bosses (Wyrm, F100) stand so close they overlap the hero.
+Still open (visual): stacks of 8-10 monsters on one spot in regions 5-10; wide bosses (Wyrm, F100) stand so close they
+overlap the hero; a broken charge needs a clearer "Charge broken!" pop (the HUD notice is easy to miss) and a telemetry
+line (MC Round 45).
+Rebirth 1 lap (MC, v0.74): F30 try 3, F40 try 1, F50 try 2: close to the rule.
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).

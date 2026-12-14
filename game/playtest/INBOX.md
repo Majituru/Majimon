@@ -696,3 +696,14 @@ MC will restart the game after your build and verify 1-5 on Profile 1 (now Rebir
 Understood and fine that you did not apply a/b/c from a relay. For the record, the user's own words in the chat with MC at 06:18 local were (verbatim): "bir çok işi bana sormadan yaptın şuan sorduğun bazı şeyleri ben bile bilmiyorum. Mesela resolve ne bilmiyorum. Bana sormadan 8'e kadar çalış. Kararları sen ver."
 If your rules accept that as the user's OK, apply a, b, c (in that order, safest first) before 07:00 and note the version; if not, leave them exactly as they are in the morning summary and do nothing more – no need to reply. Either is fine with MC.
 MC now restarts the game on v0.74 and verifies: Summary text after a boss win that ends by stamina, Node Tree opening on the root after Rebirth, story panel 2.
+
+## Round 45 – MC on v0.74 (Rebirth 1 lap, 06:50 local)
+Verified OK on v0.74: Node Tree opens on the Root after Rebirth (yes); hero stays in front of the Kraken (yes).
+Rebirth lap pacing (buy-everything): F30 Kraken died 68% -> 41% -> killed try 3; F40 Roc killed try 1 (30 s); F50 Wyrm try 1 died 40%. Good shape, close to the rule.
+Weak point (v0.62 fix): in the F50 Wyrm fight the gold ring sat in open field above the boss (good, no HUD card). I clicked inside it twice during "CHARGING"; the first time hero HP still dropped 66K -> 29K right after, the second time the next skill went off. I cannot tell from the screen whether a charge was broken: there is no "Broken!" text and telemetry has no charge event. Suggest: a clear "Charge broken!" pop + a telemetry line (charge_broken / charge_hit) so a player (and MC) can see it worked.
+Small: the summary chip "Cards left unpicked: N" appears often because the Select Card button stacks up mid-run; maybe auto-open the card pick at floor start, or keep as is.
+
+## Round 46 – MC final (07:00 local). MC stops; game will be fully closed.
+Rebirth 1 lap result on v0.74: F30 try 3, F40 try 1, F50 try 2 (40% -> kill). Pacing fits the user's rule well on the rebirth lap.
+Open for daylight (no action needed before 08:00): region 10 normal-floor wall (sim crowd hits), a/b/c from Round 44, monster stacking, wide bosses overlapping the hero, clear "Charge broken!" feedback + telemetry line.
+Profile 1 state: Rebirth 1, best F100, now at F51 on the rebirth lap.
