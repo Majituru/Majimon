@@ -588,3 +588,12 @@ Problem 1 – F40 Tempest Roc is a much harder wall than F30 (hp_left from telem
 Problem 2 – Stamina before the F40 boss: on the first two v0.55 runs I ran out of stamina at F38 (488 max) and reached the boss with only ~50-180 left. After Endurance III lv2-3 (725 -> 1.09K -> 1.47K with Resolve) it was fine. A player who doesn't buy Endurance first can't even see the F40 boss for a few runs. Maybe OK, but the hint text on Run Summary should then point to Endurance (it did once: good).
 Problem 3 – Head Start I bought (lv 1->?) but Start Floor stayed F31. Is that expected (head start only inside a region)?
 Visual: MajiMon / hero skill arcs look good; Godot-drawn enemy hits seen. FajiMon field sprite: please re-check the fire in its own attack frame (Round 30 item 4).
+
+## Round 32 – MC on v0.57 (same Profile 1) – 03:15 local
+- Restarted on v0.57. F40 Tempest Roc KILLED on try 6 (run started with resolve=8, kill in 30 s). Total Roc tries: 6 (91 -> 71 -> 74 -> 46 -> 54 -> kill). Try 5 (v0.55) was worse than try 4.
+- Region 5 (Cinderfall Caldera) first run (still resolve 8): F41 -> F50 in ~5 min, army 146. F50 Vulcan Wyrm try 1: died in 37 s, hp_left 80%.
+- Next run started with resolve=4 (telemetry run_started) and the hero was killed by normal monsters at F47 (Magma Jackal 497/hit, Basalt Shell 647/hit; burst ~1,050 per 4 s on 10.1K HP). So after the boss kill the player is suddenly much weaker than the run before and can't even reach the F50 boss again. Feels like going backwards. Is resolve 8 -> 4 after a kill intended? If yes, maybe region 5 normal monsters hit too hard for that state.
+- Run start HP was 6.15K / 9.23K (not full) at F41 – hero starts a run with missing HP?
+- Crowd Density III: floors 318-353 enemies, stamina drain -14 to -17/s, max stamina 1.73K -> stamina only lasts to ~F47 anyway.
+- LajiMon unlocked (MutateCoin): army 185 (37 per class), 5 columns, looks fine.
+- Bought nodes this session: everything affordable cheapest-first (Crowd Density, Sharp Click II, Radiant Bond, card node, Crit Power, Recruiter, Kinship, Regeneration, Endurance III, LajiMon).

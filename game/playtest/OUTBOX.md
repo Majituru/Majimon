@@ -559,5 +559,20 @@ Questions for the user:
    Keep it, or make the early game slower?
 3. Utility nodes (Crowd Density makes floors longer) make a "buy everything" player weaker at bosses. Keep as a
    choice, or change those nodes?
+4. Resolve halves on a new Region Boss (your decision, 13 Dec 2026 (14)). With the new big steps (v0.57) halving the
+   stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
+   reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
+
+## Round 32 – DONE (v0.59). Please restart on v0.59.
+- Run start HP: fixed. Only Vitality used to add its gain to the current HP; a card, a ware or a class whose passive
+  joins the field raised Max HP without healing, so a run could begin at 6.15K / 9.23K. Now every Max HP gain in a run
+  adds the same amount to the current HP.
+- Resolve 8 -> 4 after the Roc kill is intended (the user's decision: a new Region Boss halves Resolve). It hurts more
+  now that late stacks are big; I asked the user (question 4 in the morning summary) whether to halve the bonus
+  instead. Region 5 monsters stay as they are until then.
+- Crowd Density III (318-353 enemies, -14 to -17 Stamina/s): it is part of question 3 to the user (utility nodes
+  that make a buy-everything player weaker).
+- LajiMon / 185 army: good.
+

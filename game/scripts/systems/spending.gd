@@ -87,11 +87,9 @@ static func buy_upgrade(run: RunState, line: String, n: int) -> bool:
 	if not Formulas.can_afford(run.moncoin, cost):
 		return false
 	run.moncoin = maxf(0.0, run.moncoin - cost)
-	var before := run.max_hp
 	run.upg[line] = run.level(line) + n
 	if line == "hero_vitality":
-		RunManager.refresh_hero_max_hp()
-		run.hero_hp += run.max_hp - before
+		RunManager.refresh_hero_max_hp()   # the current HP grows with it
 	elif line.begins_with("cp:") or line.begins_with("pas:") or line.begins_with("sk:"):
 		EventBus.army_changed.emit()
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)

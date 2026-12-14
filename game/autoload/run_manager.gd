@@ -286,9 +286,14 @@ func retreat() -> void:
 		_end(&"retreat")
 
 
-## Recomputes hero max HP after a Vitality change (a whole number, GDD 3.9).
+## Recomputes hero max HP (a whole number, GDD 3.9). When it grows in a run (Vitality, a card, a ware, a class whose
+## passive joins the field) the current HP grows by the same amount, like Stamina (MC Round 32: a run began at 6.15K / 9.23K).
 func refresh_hero_max_hp() -> void:
+	var old := run.max_hp
 	run.max_hp = Formulas.hero_max_hp(StatSystem.add("hero_hp_add"), run.level("hero_vitality"), StatSystem.mult("hero_hp_pct"))
+	if old > 0.0 and run.max_hp > old and run.hero_hp > 0.0 and state != State.IDLE and state != State.END:
+		run.hero_hp = minf(run.max_hp, run.hero_hp + run.max_hp - old)
+		EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
 
 
 ## Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). When it grows in a
