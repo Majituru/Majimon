@@ -368,9 +368,10 @@ PARAMS = {
                                        #   12 Aralik 2026 (3): 0.05 -> 0.07 (bos orduyla girilen yeni bolgede F90 duvari 14 run'du;
                                        #   0.08 ilk Boss'u 12.8 dk'ya cekiyordu)
     "resolve_max": 30,
-    "resolve_late_from": 3,            # 14 Aralik 2026 (3), MC Round 29: F30'un 4. denemesi 3.'den ileri gitmedi; bu kadar yukten
-    "resolve_late_per_stack": 0.30,    #   sonraki her yuk resolve_late_per_stack verir (kullanici kurali: Boss basina en cok 3 run;
-                                       #   3. yenilgiden sonra her deneme belirgin guclenir, ilk 3 deneme ayni kalir)
+    "resolve_late_from": 2,            # 14 Aralik 2026 (3), MC Round 29: F30'un 4. denemesi 3.'den ileri gitmedi; bu kadar yukten
+    "resolve_late_per_stack": 0.50,    #   sonraki her yuk resolve_late_per_stack verir (kullanici kurali: Boss basina en cok 3 run).
+                                       #   MC Round 31: 3 / 0.30 -> 2 / 0.50 (F40 Tempest Roc her Node'u alan oyuncuya 6 deneme suruyordu;
+                                       #   sim'de Act 1 2.51-2.56 sa, Boss denemeleri <= 4)
 
     # --- Bolge element avantaji ---
     #   Avantaj(F) = region_advantage_bonus + region_advantage_step x ((bolge-1) // region_advantage_tier), bolge en fazla 20

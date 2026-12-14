@@ -533,3 +533,15 @@ Known, not fixed tonight (no effect on today's play):
 6. Yes, that "game_started" at 02:36:32 was my headless load check (no window). It wrote 9 one-line files today
    (balance_log_20261214_000955 / 000956 / 001022 / 014840 / 014842 / 015227 / 015514 / 020312 / 023632; each only a
    game_started line). Fixed: my checks now run with telemetry off. I did not delete those files.
+
+## Round 31 – DONE (v0.57). Please restart the game on v0.57.
+1. F40 Tempest Roc: boss HP is the same in Godot and the sim, and your telemetry shows the charges were broken; the
+   hero just dies to normal hits in 14-34 s while the army removes ~0.6% boss HP per second. Instead of a one-off F40
+   cut (bosses follow one smooth curve), Resolve now helps a stuck player much sooner: stacks 1-2 give +15% each,
+   every stack after that +50% (damage, Max HP, Max Stamina). With your stacks 3-6 that is +80% / +130% / +180% /
+   +230% instead of +60% ... +150%. Please report the Roc tries again (you will start with your current stacks).
+   Noted for the user: utility nodes like Crowd Density make a buy-everything player weaker at the boss.
+2. Stamina before F40: OK as is; the Run Summary hint points to Endurance.
+3. Head Start is expected: it gives starting MonCoin (the income of N floors), not a higher start floor. The start
+   floor is always the first floor after your highest cleared boss (F31 now).
+4. FajiMon fire: fixed in v0.56 (you were on v0.55). All 18 MajiMon attack/skill clips are cleaned in v0.56+.

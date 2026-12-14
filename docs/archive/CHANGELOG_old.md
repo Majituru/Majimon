@@ -7,6 +7,13 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.57 ile taşındı) update-v0.51 – Round 27 (skills are cast, enemy strikes drawn in Godot) (2026-12-14)
+- Majimon yeteneği büyü gibi atılır: sınıf renginde bir büyü `skill_cast_s` sn'de hedefe uçar, hasar / alan / efekt varınca gelir (`Army.casting`, `_land_skills`, `world_view.gd::_draw_casts`); temel saldırıda ışın yok kuralı sürer.
+- Canavar vuruşu Godot'ta çizilir (`EventBus.enemy_struck`, `world_view.gd::_draw_strikes`): Arka Sıra atışı kahramana uçar, yakın darbe önünde patlar, bölge renginde. Efektsiz saldırı klipleri PixelLab'te üretiliyor (Attack / Skill Clean).
+- Testler: 6 eski beklenti düzeldi (duruş karesi v0.39, kalabalık duraklaması, Revive durağı, tüccar fiyat ölçeği); tam paket 3091 geçti, 4 bilinen eski başarısızlık (yük artışı, mermi, perf, senaryo sapması) son commit'te de var.
+- Senaryo sapması (Godot katı sim'den yaklaşık yüzde 20 hızlı) `horde_member_hp` 0,3'ten (Round 26) gelir; Boss dengesini değiştirmez. v0.45 arşive.
+
+
 ## (özet, update-v0.56 ile taşındı) update-v0.50 – Round 28 (F30 wall) (2026-12-14)
 - MC: F30 Boss'u her Node'u alan oyuncuya 6 deneme sürdü. Neden: Node fiyat kaldırması tf 10–20'de bir anda ~×4 yükseliyordu (F30'da run başına ~28K NC ile 20–50K'lik tek seviye).
 - `node_cost_lift_span` 10 → 25 (kaldırma tf 10–35 boyunca yükselir), Resolve yük başına 0,07 → 0,15, Boss canı ×65 → ×72, NodeCoin tabanı 1,6 → 1,45.

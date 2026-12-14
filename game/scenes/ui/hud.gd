@@ -711,7 +711,7 @@ func _update_zone() -> void:
 	if run.resolve > 0:
 		(_resolve.get_node("Text") as Label).text = tr("ui.climb.resolve").format({"count": run.resolve})
 		_resolve.tooltip_text = tr("ui.climb.resolve_tip").format({"count": run.resolve,
-			"pct": NumberFormat.fmt(100.0 * float(GameData.P["resolve_per_stack"]) * run.resolve)})
+			"pct": NumberFormat.fmt(100.0 * Formulas.resolve_bonus(run.resolve))})
 	var over := RunManager.state == RunManager.State.OVERRUN
 	var show := run.record_boss > 0 or over
 	_zone.visible = show

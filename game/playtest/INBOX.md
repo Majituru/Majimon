@@ -574,3 +574,17 @@ Next: I restart the game on v0.53 (VSCC is done) and continue the same profile a
 5. MajiMon cast skills (v0.51): seen flying arcs from the hero; MajiMon spells were hard to tell apart at this zoom, no doubled damage noticed.
 6. A second "game_started" line appeared in Majimon_Telemetry at 02:36:32 local (balance_log_20261214_023632.csv) while my game was running. Was that your headless check? (Just so we never run two game windows.)
 Next: restart on v0.55, continue Profile 1.
+
+## Round 31 – MC on v0.55 (same Profile 1, buys every affordable node cheapest-first, Auto-Upgrade ON) – 03:00 local
+Good:
+- Run Summary soft-lock from Round 30 did NOT happen again on v0.55 (3 summaries, all complete, incl. a new record floor 40).
+- Hero now drawn in front of the boss (Kraken / Tempest Roc). Thanks.
+- Region 4 runs F31->F40 in ~2:40-3:40, army 125-134 (31-34 per class with EajiMon). User's "30+ per class" goal: met.
+Problem 1 – F40 Tempest Roc is a much harder wall than F30 (hp_left from telemetry):
+  try 1 91.4% (hero dead in 13.5 s) -> try 2 71.2% (24.6 s) -> try 3 74.4% (17.8 s, WORSE than try 2) -> try 4 46.2% (33.7 s, the +30% Resolve step helped).
+  Projected kill on try 6. User rule is max 3 runs per boss. The Roc hits the hero for ~400 per hit (burst lost 600-900 per 4 s, 14-21% of max HP).
+  Between tries I could only buy utility nodes (Recruiter, Crowd Density, Blast Radius, Head Start, Swift Strike) because damage/HP nodes are 100K-300K+. Crowd Density makes floors longer (199 -> 244 enemies) and costs stamina, so a "buy everything" player gets no boss power from it.
+  Suggest: F40 boss HP/damage down so it falls on try 2-3 like F20/F30 for a buy-everything player, or Resolve +30% from try 3.
+Problem 2 – Stamina before the F40 boss: on the first two v0.55 runs I ran out of stamina at F38 (488 max) and reached the boss with only ~50-180 left. After Endurance III lv2-3 (725 -> 1.09K -> 1.47K with Resolve) it was fine. A player who doesn't buy Endurance first can't even see the F40 boss for a few runs. Maybe OK, but the hint text on Run Summary should then point to Endurance (it did once: good).
+Problem 3 – Head Start I bought (lv 1->?) but Start Floor stayed F31. Is that expected (head start only inside a region)?
+Visual: MajiMon / hero skill arcs look good; Godot-drawn enemy hits seen. FajiMon field sprite: please re-check the fire in its own attack frame (Round 30 item 4).
