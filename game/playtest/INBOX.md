@@ -651,3 +651,9 @@ Region 9 (Nullveil, v0.62): runs reach F85 (stamina, Tired x3.4 at the end), F85
 ## Round 39 – F90 result (05:00 local, v0.62)
 F90 Astral Leviathan: try 1 died (hp_left 41.9%), try 2 died (5.3%), try 3 KILLED. Exactly the user's rule (fail by death, win by try 3). Region 9 felt right: real fights, hero HP drops on normal floors, runs end by death or Tired.
 Now in region 10 (Shattered Hearthwood, F91+). Will report F100.
+
+## Round 40 – F100 (05:45 local, v0.62)
+- Region 10 (Shattered Hearthwood) is a slow plateau before the boss: runs after the F90 kill ended at F96, F93, F94, F97, F98, F99, F99 (hero fell each time; Tired never mattered, stamina 1.5-2.5M), then the 8th run reached F100.
+- F100 Ruinbringer Beast try 1: died after 93 s, hp_left 33.4% (Boss Rage x2.25). Good first try (fail by death).
+- So for the user's "max 3 runs per boss" region 10 is too long a walk to even SEE the boss (7 runs of only normal floors). The F91-F99 normal monsters (packs of ~1,000 per floor, columns of 8-10 sprites stacked on the hero) are the wall, not the boss. Suggest softer region 10 normal floors or smaller packs.
+- Visual, still open: big monster stacks (vertical walls of 8-10 sprites on one spot right in front of the hero) in regions 9-10; F100 boss sprite sits on top of the hero.

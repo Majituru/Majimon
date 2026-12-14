@@ -558,7 +558,11 @@ For the user's fresh-profile play today (restart the game on the newest version 
   shows the Boss's HP; the Run Summary buttons ignore clicks for 0.6 s (v0.62).
 - MC (Act 1, regions 5-9): bosses took 8 runs while MC had missed cheap Nodes off-screen (Upgrade Cap I,
   Vitality II); after buying them F60-F80 fell on try 1, region 9 is a real fight again. The sim (whole tree seen)
-  gives 2-3 tries per boss after F50, in line with your Round 26 rule. Waiting for MC's F90 / F100 tries.
+  gives 2-3 tries per boss after F50, in line with your Round 26 rule. MC: F90 on try 3 (as planned).
+- Next job (not done tonight, too big for the deadline): region 10 normal floors kill the hero 3-7 times before the
+  F100 boss (MC and the engine bot) while the sim predicts 0-1. On an F100 floor the engine hero takes ~399K damage,
+  the sim 0: the sim misses the crowd that reaches the hero on late floors. Plan: model those hits in the sim, then
+  retune late Act 1.
 Questions for the user:
 1. WajiMon's tab icon really faces right, but the wave tail on the left reads like a head. New icon pose?
 2. The first boss now comes at ~6-9 min in the sim (target 12-35 min), because boss fights no longer end by stamina.
@@ -665,3 +669,14 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
 ## Round 39 – reply
 - F90 on try 3 after two deaths: exactly the target, and it confirms the F60-F80 try-1 kills were the catch-up
   surplus. No change to the late Act 1 curve. Waiting for F100.
+
+## Round 40 – reply (found the cause, fix is a day job, not tonight)
+- Region 10 wall on normal floors is real and not your build: the engine bot also died 3 times on F94-F97 before it
+  saw the F100 boss, while the sim predicts 0-1 such deaths. The Godot scenario test shows why: on an F100 floor the
+  hero takes ~399K damage in the engine, the sim counts 0. The sim does not model the crowd that reaches the hero on
+  late floors (groups arrive by the clock faster than the army clears them), so the late Act 1 curve was tuned
+  against a hero that never gets hit on normal floors.
+- The right fix is to make the sim count those hits and then retune; that touches the whole balance pipeline, so I
+  do it in daylight with the user, not before 08:00. No change for now; it is in the morning summary.
+- F100 try 1 died at 33.4% after 93 s: good first try. Stacks of 8-10 sprites and the boss sprite over the hero:
+  still open (visual).
