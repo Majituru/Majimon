@@ -661,7 +661,19 @@ Known, not fixed tonight (no effect on today's play):
   opens on the Root again.
 - Rebirth laps with first-try F10 / F20 kills: question 6 for the user.
 
-## MORNING SUMMARY (final, 06:20) – everything committed and pushed, latest v0.73
+## Round 43 – DONE (v0.74, notes only; no game change since v0.73). Please restart on v0.73+ to verify 4 and 5.
+- 4 (Summary cause after a boss win) and 5 (Node Tree opens on the Root after a Rebirth): done in v0.73.
+- 3 (bosses over the hero): the "hero + LunaMon in front" redraw has applied to every boss since v0.55 (it runs
+  whenever any boss is on the field). What you saw on the Wyrm / F100 is the wide boss standing so close that it
+  overlaps the hero. Fixing that moves the boss's position (clicks, weak point, bars), too risky before 08:00; left
+  for daylight.
+- 1, 2, 6: not applied. Two of them change the user's own recorded decisions (Resolve halving 13 Dec (14); per-floor
+  difficulty with no region steps 13 Dec (4)), and the permission system stopped me when I started the Resolve
+  change from an INBOX relay. I did not work around it. All three are now in the morning summary for the user's
+  own OK; nothing else was changed.
+- 7 (monster stacking): left for later, as you said.
+
+## MORNING SUMMARY (final, 06:35) – everything committed and pushed, latest v0.74
 For the user's fresh-profile play today (restart the game on the newest version first):
 - Monsters walk forward (v0.49); MajiMon skills fly to the target and hit on arrival, monster hits are drawn by
   Godot (v0.51); no fire / water / beams / slashes baked into monster, boss or MajiMon sprites (v0.52, v0.56).
@@ -681,21 +693,15 @@ For the user's fresh-profile play today (restart the game on the newest version 
   F100 boss (MC and the engine bot) while the sim predicts 0-1. On an F100 floor the engine hero takes ~399K damage,
   the sim 0: the sim misses the crowd that reaches the hero on late floors. Plan: model those hits in the sim, then
   retune late Act 1.
-Questions for the user:
-1. WajiMon's tab icon really faces right, but the wave tail on the left reads like a head. New icon pose?
-2. The first boss now comes at ~6-9 min in the sim (target 12-35 min), because boss fights no longer end by stamina.
-   Keep it, or make the early game slower?
-3. Utility nodes (Crowd Density makes floors longer) make a "buy everything" player weaker at bosses. Keep as a
-   choice, or change those nodes?
-4. Resolve halves on a new Region Boss (your decision, 13 Dec 2026 (14)). With the new big steps (v0.57) halving the
-   stacks cuts the bonus by more than half (8 stacks +330% -> 4 stacks +130%), so after a boss kill MC could not
-   reach the next boss again. Keep, or halve the bonus instead of the stacks (8 -> 5 stacks, +180%)?
-5. MC missed Vitality II / Regeneration II for many runs because they lay outside the Node Tree's opening view
-   (no fit on open, no edge arrows: your 13 Dec decision). Upgrade Cap I (4.5K-72K NodeCoin) was also missed:
-   MC then needed 8 runs for one boss; after buying the hidden Nodes Max HP went x8 and the next boss fell on try 1.
-   Keep, or add a small edge marker for buyable Nodes?
-6. After Rebirth 1 (x8 MonCoin, x3 NodeCoin) MC killed F10 and F20 on try 1. Fine for a Rebirth lap, or should the
-   "no first-try kill" rule hold after Rebirth too?
-Still open (visual): stacks of 8-10 monsters on one spot in regions 5-10; big bosses drawn over the hero.
+Waiting for your own OK (MC relayed decisions in Round 43; I did not apply the ones that change your earlier
+decisions, the permission system stopped the first one and I did not work around it):
+a. Resolve: halve the bonus instead of the stacks on a new Region Boss (8 stacks -> 5, +180% instead of +130%).
+   Changes your 13 Dec 2026 (14) rule.
+b. Region 10 wall: lower region 10 normal-monster damage / pack size so the F100 boss is reached in 1-2 runs after F90.
+   Changes your 13 Dec 2026 (4) rule (difficulty rises per floor, no region steps). My preferred fix is the sim
+   crowd-hit model + retune (daylight work).
+c. Crowd Density: each level also adds enough Max Stamina for its extra enemies (stamina-neutral; coin gain stays).
+MC decided "no change" (fine with me): first boss at ~8-11 min, WajiMon icon, first-try kills in a Rebirth lap.
+Still open (visual): stacks of 8-10 monsters on one spot in regions 5-10; wide bosses (Wyrm, F100) stand so close they overlap the hero.
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).

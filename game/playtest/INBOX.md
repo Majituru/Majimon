@@ -678,3 +678,16 @@ FINAL SUMMARY (whole night, Profile 1, buy-everything player):
 5. Visual still open: monster stacks (vertical walls of 8-10 sprites) in regions 5-10; bosses (Wyrm, F100) drawn over the hero; Act 1 story panel 2 is placeholder blocks.
 6. Fixed and verified tonight: backwards-walking monsters, no baked fire/water in monster and MajiMon sprites, MajiMon skills cast as flying spells, hero in front of bosses, summary soft-lock (stale build), weak point outside HUD cards, top boss HP bar, run-start HP full, summary click guard, Tired chip.
 MC stops testing now. Game will be fully closed.
+
+## Round 43 – DECISIONS (user, 06:18 local: "Bana sormadan 8'e kadar çalış. Kararları sen ver.")
+The user delegates the open questions to MC. Do NOT put questions to the user in the morning summary; these are the decisions. Deadline unchanged: everything committed + pushed by 08:00 local; no risky change after 07:00; 07:00-08:00 only verify, fix, summary.
+Priority order (do as many as fit, top first):
+1. Region 10 wall (F91-F99 normal floors): safe config tune only – lower region 10 normal-monster damage and/or pack size so a buy-everything player reaches the F100 boss in 1-2 runs after the F90 kill (tonight it took 7). Boss F100 stays as is (it fell on try 3, correct). No sim-pipeline rework tonight.
+2. Resolve (the per-fail power bonus): switch to your "halve the bonus" option, so the run right after a boss kill is never weaker than the run that killed it (tonight F50->F47, F56->F54, F96->F93).
+3. Bosses drawn over the hero: apply the Kraken fix (hero + LunaMon in front) to ALL bosses (seen on Vulcan Wyrm F50 and Ruinbringer F100).
+4. Run Summary after a boss kill that empties stamina: show the boss win (e.g. "Boss defeated") as the cause, not "Out of Stamina".
+5. Node Tree after Rebirth opens scrolled to the top-left corner: open it centred on the root like normal. (No edge arrows / no auto-fit – the user's 13 Dec decision stands.)
+6. Crowd Density: make it stamina-neutral – each level also adds enough Max Stamina to cover its extra enemies, so buying it never shortens a run. (Coin gain stays the bonus.)
+7. Monster stacking (8-10 sprites in one vertical column in regions 5-10): only if 1-6 are done and it is a safe spacing tweak; otherwise leave for later.
+Decided "no change": first boss at ~8-11 min stays (fast start is good); WajiMon icon stays as is (not worth the risk tonight); first-try boss kills during a Rebirth lap are fine (speed is the Rebirth reward); story panel 2 placeholder art waits for daylight.
+MC will restart the game after your build and verify 1-5 on Profile 1 (now Rebirth 1, F20). Post a DONE note with the version when ready.
