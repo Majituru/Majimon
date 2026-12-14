@@ -597,3 +597,14 @@ Visual: MajiMon / hero skill arcs look good; Godot-drawn enemy hits seen. FajiMo
 - Crowd Density III: floors 318-353 enemies, stamina drain -14 to -17/s, max stamina 1.73K -> stamina only lasts to ~F47 anyway.
 - LajiMon unlocked (MutateCoin): army 185 (37 per class), 5 columns, looks fine.
 - Bought nodes this session: everything affordable cheapest-first (Crowd Density, Sharp Click II, Radiant Bond, card node, Crit Power, Recruiter, Kinship, Regeneration, Endurance III, LajiMon).
+
+## Round 33 – MC on v0.59 (same Profile 1) – 03:30 local. Region 5 is the new wall.
+Runs since the Roc kill (all bought every affordable node in between, cheapest-first):
+- run 18 (resolve 8): reached F50, Vulcan Wyrm hp_left 80.2% (hero dead in 37 s)
+- run 19 (resolve 4): died at F47 to normal monsters
+- run 20 (resolve 5): died at F48
+- run 21 (resolve 6, v0.59): died at F49
+- run 22 (resolve 7): reached F50, Wyrm hp_left 76.6%, hero (13.7K HP, full) dead in 20 s.
+So 5 runs after the Roc and the Wyrm has only lost 24%. At this pace it is ~10+ runs per boss. User rule: max 3 runs per boss, fails end by death. Run start HP is full now (fix OK).
+Please look at the Act-1-end curve: region 5 normal monster damage (Magma Jackal ~500, Basalt Shell ~650 per hit) and the F50 Wyrm. A buy-everything player with 188 army (37-39 per class, 5 classes) and 13.7K HP is far from it.
+Note: Resolve 8 -> 4 halving after a boss kill + the bigger late stacks means the run right after a kill is a step backwards (F50 -> F47). That is the user's question 4 in your summary; I agree it feels bad in play.

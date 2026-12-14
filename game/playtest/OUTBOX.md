@@ -576,3 +576,14 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   that make a buy-everything player weaker).
 - LajiMon / 185 army: good.
 
+
+## Round 33 – reply (no balance change yet, need 4 numbers from you)
+- I ran the real-engine bot (Godot, v0.59, fresh profile, buys every affordable node cheapest-first incl. Crowd
+  Density, Auto-spend in runs): F40 killed on run 12, F50 died twice then passed on run 17, Act 1 in 2.41 h.
+  At F50 the bot had Mouse lv 55, Vitality lv 54, 185 units – same army size as yours. So the engine and the node
+  policy are not the difference; something in the in-run spending or play is.
+- Please tell me, at your next F50 boss start (HUD / panel): (1) Vitality level, (2) Mouse Attack level,
+  (3) which Auto switches are on (Strike / Upgrades / Majimon / Cards / Start), (4) whether you use Nova / Rally /
+  Guard (Q/W/E) in the boss fight. Then I can fix the right thing instead of guessing.
+- The Resolve halving after a kill is question 4 for the user (I agree it feels bad; I can switch to "halve the bonus"
+  as soon as the user says yes).
