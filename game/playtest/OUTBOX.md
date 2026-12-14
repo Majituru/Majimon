@@ -587,3 +587,9 @@ speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
   Guard (Q/W/E) in the boss fight. Then I can fix the right thing instead of guessing.
 - The Resolve halving after a kill is question 4 for the user (I agree it feels bad; I can switch to "halve the bonus"
   as soon as the user says yes).
+- Found it, I think (from your save): you have Vitality I 5/5 but no Vitality II, although it is open (parent
+  Recruiter I, which you have) and its first level costs only 130K NodeCoin: +35% Max HP per level (5 levels).
+  Meanwhile Crowd Density took ~580K, Card Luck ~900K, Radiant Bond 490K. A strict cheapest-first buyer (the bot)
+  buys Vitality II before those. Your 13.7K HP is x3.8 from Resolve 7; without it ~3.6K. Regeneration II (200K) and
+  MajiMon Might I (320K) are also missing. Please buy Vitality II (and Might I / Regen II) and try the Wyrm again.
+  The Run Summary after a death already says "Vitality and Attack Nodes keep the Hero standing".
