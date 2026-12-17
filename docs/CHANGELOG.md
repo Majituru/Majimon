@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.86 – Round 47 D+E+F + Round 49: no stamina refill, Head Start money, hard cap 20 (2026-12-17)
+- D: floor refund gone; a boss step grows Max Stamina only; drain ×~0.3. E: no start purse, start MonCoin only from Head Start I–III (10/25/60 floors). F: hard Lv 20 cap on every row incl. Skill Mastery (`Spending.at_cap`), Upgrade Cap nodes raise it, panel shows "Lv n/cap" + hint.
+- Round 49: Evolve price fixed at the run's start floor; "?" has no tooltip; no xN tag on the field; Focus / Spread from the start; old saves fixed on resume (`RunManager.fix_old_army`).
+- AG R47-1: every boss ability hit flashes on the hero, Breath pose pulses, the boss's normal swing waits during abilities; floor roles come in a random order (same mix). Excel cache: duplicate `t="str"` fixed (file was unreadable).
+- Checks: suite 2966 pass, only the old perf test fails (5.2 ms, machine); crosscheck 48/1 — pacing (first run 62 s, first boss ~9 min, idle) is the next part (rebalance).
+
 ## update-v0.85 – Round 47 A+B: one MajiMon per class, MonCoin Evolve (2026-12-17)
 - **Ne:** birim alımı kalktı: her run açık her sınıftan bir temel MajiMon ile başlar (`RunManager.start_army`); güç Power seviyesinden (`Formulas.class_units`), x1/x10/Max, Owned, ordu sayısı, Auto Majimon ve Auto-distribute yok. Recruiter → Trainer I–III (Power fiyatı), Merge Mastery → Evolve fiyatı −%8, Auto-Recruit → Veteran Squad (Power 3'ten başlar), Platoon / Legion başarımları Power 20 / 100.
 - **Ne:** Evolve: Node alınmadan "?", sonra 10 parçalı MonCoin çubuğu + Evolve / ★N düğmesi (`Formulas.evolve_cost`, `Spending.evolve_price`), ★ aşamaları ×`P.evolve_cost_growth`; 9 yeni **Evolved Start** Node'u (128 Node). Fusion: yıldızı biten parça temel forma döner; Fusion gücü ★ × parçaların Power'ı. Otomatik alım Evolve'u ×`P.evolve_spend_weight` ile tartar (Auto-Evolve gerekir).
@@ -25,8 +31,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - **Düzeltme:** `speed` yalnız `time_scale`'i ayarlıyordu, oyun hızlanmıyordu (run saati gerçek hızda kalıyordu); artık fizik adım sayısı da çarpılır. `_settle`: durdurulan oyunda ekran yanıttaki duruma yetişir (fiyat düğmesi, kılavuz).
 - **Neden:** `act` düğmenin fonksiyonunu çağırır; örtülü / ölü düğmeyi, taşan yazıyı, ham metin anahtarını göremez.
 - **Doğrulama:** pencereli oyunda gerçek tıklamalarla Prolog → run → alım (kılavuz kapanır) → Esc menüsü → Özet → Node ağacında çift tıklama ile Node alımı; ekran görüntüleri alındı; oyun günlüğünde hata yok. Godot test süiti çalıştırılmadı (yalnızca test köprüsü değişti).
-
-## update-v0.81 – Tester MCP server (2026-12-17)
-- Yeni `tools/tester_mcp.py` (yalnızca standart kütüphane) + `.mcp.json`: Claude oyunu `game_launch / stop / observe / advance / hands / act / log` araçlarıyla oynar; sunucu Godot'yu kendisi başlatır, profiller ve günlükler `.tester/` altında (git'e girmez).
-- Köprü: `advance` gerçek süre sınırıyla da döner (`real_limit`, varsayılan 60 sn), araç çağrısı asılı kalmaz.
-- Doğrulama: sunucu stdio'dan bir MCP istemcisi gibi sürüldü (initialize, tools/list, yeni profilde ilk run: alım, hata yanıtları, günlük, kapanış); Godot tam paket 3102 geçti, bilinen 4 başarısızlık. v0.72 arşive.

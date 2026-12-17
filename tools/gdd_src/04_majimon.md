@@ -99,18 +99,18 @@ Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve beli
 Sahnede her sınıftan tek gövde vardır; altındaki **xN sayacı gücü** gösterir (birim eşdeğeri, yuvarlanır) ve eşiklerde saldırı görseli büyür (FajiMon örneği — tüm sınıflar kendi efektleriyle aynı eşikleri izler):
 
 - **x1 FajiMon:** Saldırısı tek parçadır; vuruş efekti canavarın üstünde oynar (temel saldırıda uçan ışın çizilmez, §13.2).
-- **x3 FajiMon:** Saldırı yaylım olur (Focus / Spread anahtarı açılır, §3.1).
+- **x3 FajiMon:** (yaylım ve Focus / Spread anahtarı Round 49'dan beri baştan vardır, §3.1).
 - **x6 FajiMon:** Gövdenin çevresinde element rengiyle hale yanar.
 - Evolve alınabilecek durumdayken (Node alınmış, MonCoin yetiyor) gövdenin etrafında altın halka yanar.
 - Eşikler veridedir: `stack_tier_volley` = {{P:stack_tier_volley}}, `stack_tier_trail` = {{P:stack_tier_trail}} (birim eşdeğeri). Eşikler görseldir; güç birim eşdeğeriyle doğrusal artar, böylece sim ile oyun aynı kalır.
-- **Focus / Spread:** x3 yaylımı başlayınca sınıf kartında bir anahtar belirir. **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
+- **Focus / Spread:** her sınıf kartında baştan bir anahtar vardır (karar 17 Aralık 2026, Round 49). Sahnede temel formun altında sayaç (xN / Lv) yazmaz; yalnızca Evolved ve Fusion ★N gösterir. **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
 - **MajiMon sekmesi** yalnızca sınıf kartlarını gösterir: ad, vuruş türü, Focus / Spread ve Evolve alanı (§4.3).
 
 ### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B)
 
 - **Evolve Node'u alınmadan:** sınıf kartının Evolve alanında yalnızca **"?"** görünür (çubuk, Evolved adı, fiyat yok).
 - **Node alındıktan sonra:** 10 parçalı çubuk (elindeki MonCoin'in Evolve fiyatına oranı) ve **Evolve** düğmesi; MonCoin yetince düğme açılır. Ödenince MajiMon o run boyunca Evolved forma geçer (yeni sprite, ad ve vuruş; temel form sahneden çıkar).
-- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, ★, price, çarpan)` = katın {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı. Sonraki her **★ aşaması** aynı düğmeyle, kendi (daha yüksek) fiyatıyla alınır; Twin Evolution %25 şansla +2 ★ verir.
+- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, ★, price, çarpan)` = run'ın **başlangıç katının** {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı; fiyat run boyu sabittir, 10 parçalı çubuk yalnızca dolar (karar 17 Aralık 2026, Round 49). Evolve Node'u alınmadan kartta yalnızca ipucusuz "?" görünür. Sonraki her **★ aşaması** aynı düğmeyle, kendi (daha yüksek) fiyatıyla alınır; Twin Evolution %25 şansla +2 ★ verir.
 - **Güç:** Evolved DPS = `n × {{P:evolve_power_mult}} × (1 + {{P:evolve_star_bonus}} × (★ − 1)) × dmg × hız × CM × ORT × StarRes` (`Formulas.evolve_star_mult`).
 - **Evolved statlar:** kritik `taban krit + evo_crit_bonus + Σcrit_chance_add`. Hedef, ikincil, dot, skill ve kontrol değerleri Evolved satırından gelir.
 - **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved ★1 başlatır.

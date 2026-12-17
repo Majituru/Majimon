@@ -98,7 +98,7 @@ func clear() -> void:
 
 ## Adds the stream of floor F (GDD 2.3; no waves, crowd groups): slot i spawns at t + Formulas.slot_spawn_s from the
 ## map's spawn distance, speed x Formulas.map_speed_mult. count: Trail Memory's thinned slot count (-1 = every slot).
-## A body takes its lane when it enters the field. Attack timers start at a random phase (combat_rng), so on average
+## Roles come in a random order (the floor's role mix stays). A body takes its lane when it enters the field. Attack timers start at a random phase (combat_rng), so on average
 ## they match sim.py's continuous damage. ramp: Formulas.start_ramp on enemy HP and damage (region-start ramp).
 func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int = 0, count: int = -1,
 		ramp: float = 1.0) -> void:
@@ -110,8 +110,18 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 	var vm := speed_mult * Formulas.map_speed_mult(F)
 	var spacing := Formulas.slot_spacing_s(F, slots)
 	var jit := float(P["spawn_jitter"])
+	# the floor's roles in a random order (AG R47-1: the user asked for every creature to be random): the same
+	# roles as Formulas.slot_role gives (floor HP, coins and the Overrun check stay the same), shuffled with combat_rng
+	var roles: Array[String] = []
 	for i in slots:
-		var role := Formulas.slot_role(i, F)
+		roles.append(Formulas.slot_role(i, F))
+	for i in range(slots - 1, 0, -1):
+		var j := RNG.combat_rng.randi_range(0, i)
+		var tmp := roles[i]
+		roles[i] = roles[j]
+		roles[j] = tmp
+	for i in slots:
+		var role := roles[i]
 		var r: Dictionary = GameData.roles[role]
 		var cnt: int = int(P["swarm_group_size"]) if role == "swarm" else 1
 		var h := Formulas.horde_size(F, i)   # pack size of this slot (grows a little every floor)
@@ -623,8 +633,9 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		var aslow := float(e["atk_slow"]) if float(e["slow_t"]) > 0.0 else 0.0
 		e["atk"] = float(e["atk"]) + dt * (1.0 - aslow)
-		if not in_range:
-			# pushed or pulled away after engaging: the wind-up goes on and the hit lands on return
+		if not in_range or (boss_ai != null and is_same(e, boss_ai.boss) and boss_ai.busy()):
+			# pushed or pulled away after engaging: the wind-up goes on and the hit lands on return; a Boss playing a
+			# damaging ability holds its normal swing until the ability is over (one strike clip = one HP drop, AG R47-1)
 			e["atk"] = minf(float(e["atk"]), float(e["interval"]))
 			continue
 		if float(e["atk"]) < float(e["interval"]):

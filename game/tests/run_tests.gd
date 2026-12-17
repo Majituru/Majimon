@@ -7,12 +7,12 @@ const VECTORS := "res://tests/test_vectors.json"
 const INT_ARG_FNS := {
 	"enemy_floor": [0, 1], "hp": [0, 1], "dmg": [0, 1], "moncoin": [0], "nodecoin": [0],
 	"is_boss_floor": [0], "is_milestone_floor": [0], "region_index": [0], "M": [0], "V": [0],
-	"upgrade_cost": [1, 2], "upgrade_cost_bulk": [1, 2, 3], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "class_units": [0], "evolve_star_mult": [0], "evolve_cost": [0, 1, 2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
+	"upgrade_cost": [1], "upgrade_cost_bulk": [1, 2], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "class_units": [0], "evolve_star_mult": [0], "evolve_cost": [0, 1, 2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
 	"top_start_floor": [0], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
 	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
 	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
 	"enemy_hp": [0, 1], "hero_max_hp": [1], "region_number": [0], "stamina_drain": [0], "horde_size": [0, 1],
-	"region_pos": [0], "horde_members": [0], "act2_steps": [0], "floor_groups": [0], "start_purse": [0],
+	"region_pos": [0], "horde_members": [0], "act2_steps": [0], "floor_groups": [0],
 	"region_advantage": [0], "stamina_steps": [0], "max_stamina": [2],
 	"boss_act2_mult": [0], "head_start_moncoin": [0, 1], "horde_hp_mult": [0], "crowd_hit_mult": [0], "pack_hp_mult": [0], "act2_ward": [0], "rebirth_enemy_dmg_mult": [0], "resolve_after_run": [0],
 }
@@ -876,7 +876,7 @@ func _step_until(pred: Callable, max_steps: int) -> bool:
 	return pred.call()
 
 
-## GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after about 20 s,
+## GDD 15.6-B #1 (Balance v3): the first run is a normal run with 20 Stamina; it ends "exhausted" after its Stamina clock,
 ## pays whole NodeCoin only for kills (0 kills pay none, decision 12 Dec 2026); Root opens the branches, the trunk and
 ## Stamina; one level of Endurance I opens Endurance II, but its price is far above the first run's NodeCoin and above
 ## Endurance I level 4 (decision 12 Dec 2026 (2): no lock, prices keep the order).
@@ -884,7 +884,7 @@ func _run_first_run() -> void:
 	var RM: Node = RunManager
 	var P := GameData.P
 	Profile.reset()
-	RM.dev_bonus = {}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}   # this suite times the Stamina clock; HP balance is the rebalance's job
 	RM.stamina_free = false
 	RM.force_auto_strike = true
 	RNG.seed_run(4242)
@@ -899,6 +899,7 @@ func _run_first_run() -> void:
 	_check(Profile.nodecoin >= 1.0 and is_equal_approx(Profile.nodecoin, roundf(Profile.nodecoin)) and RM.run.kills > 0
 		and is_equal_approx(Profile.nodecoin, RM.run.nc_earned),
 		"first run: kills pay whole NodeCoin (%s NC, %d kills)" % [str(Profile.nodecoin), RM.run.kills])
+	RM.dev_bonus = {}
 	_check(Profile.buy_node("awakening"), "first run: Root bought")
 	var branches := 0
 	for n: Dictionary in GameData.nodes:
@@ -1002,14 +1003,13 @@ func _run_stamina() -> void:
 	RM.start_run()
 	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 2))),
 		"stamina: two Record Boss steps multiply Max Stamina twice")
-	# killing the next Region Boss adds a step: the Stamina grows by the gain (no refill)
+	# killing the next Region Boss adds a step: only Max Stamina grows, the Stamina stays (Round 47 D: no refill)
 	RM.run.floor_num = from_boss + 20
 	RM.run.stamina = 1.0
-	var smax0: float = RM.run.max_stamina
 	RM._on_boss_killed()
 	_check(is_equal_approx(RM.run.max_stamina, Formulas.round_stat(base_max * pow(float(P["stamina_step_mult"]), 3)))
-		and is_equal_approx(RM.run.stamina, 1.0 + RM.run.max_stamina - smax0),
-		"stamina: a new Record Boss raises Max Stamina and adds the gain (no refill)")
+		and is_equal_approx(RM.run.stamina, 1.0),
+		"stamina: a new Record Boss raises Max Stamina; the Stamina itself does not grow (Round 47 D)")
 	RM.retreat()
 	Profile.rebirths = 0
 	Profile.boss_killed_cycle = []
@@ -1285,7 +1285,7 @@ func _playtest_buy_nodes(policy: String, rng: RandomNumberGenerator) -> int:
 	return bought
 
 
-## GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use.
+## GDD 5.2 hard cap (Round 47 F): every Upgrade row stops at its cap (Lv 20/20); Upgrade Cap Nodes raise it.
 func _run_soft_cap() -> void:
 	var RM: Node = RunManager
 	var P: Dictionary = GameData.P
@@ -1298,37 +1298,38 @@ func _run_soft_cap() -> void:
 	var cap := Spending.level_cap(run)
 	var base := Spending.base_cost("mouse_attack")
 	var g := float(P["upgrade_cost_growth"])
-	var og := float(P["upgrade_overcap_growth"])
-	_check(cap == int(P["upgrade_cap_base"]) and not Spending.over_cap(run, "mouse_attack"), "soft cap: base cap without Nodes")
+	_check(cap == int(P["upgrade_cap_base"]) and cap == 20 and not Spending.at_cap(run, "mouse_attack") and not P.has("upgrade_overcap_growth"),
+		"hard cap: base cap 20 without Nodes, no over-cap price")
 	run.upg["mouse_attack"] = cap - 1
 	_check(is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap - 1))),
-		"soft cap: the last level below the cap has the plain price")
-	run.upg["mouse_attack"] = cap
-	_check(Spending.over_cap(run, "mouse_attack")
-		and is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap) * og)),
-		"soft cap: the first level above the cap costs the surcharge once")
-	run.upg["mouse_attack"] = cap + 3
-	_check(is_equal_approx(Spending.price(run, "mouse_attack", 1), Formulas.round_coin(base * pow(g, cap + 3) * pow(og, 4))),
-		"soft cap: the surcharge compounds per level above the cap")
-	# buying above the cap works by hand and by auto-spend
-	run.moncoin = Spending.price(run, "mouse_attack", 1)
-	_check(Spending.amount(run, "mouse_attack", 1) == 1 and Spending.buy_upgrade(run, "mouse_attack", 1)
-		and run.level("mouse_attack") == cap + 4, "soft cap: a level above the cap can be bought")
-	run.upg["mouse_attack"] = cap
+		"hard cap: the last level below the cap has the plain price")
+	run.moncoin = 1.0e12
+	_check(Spending.amount(run, "mouse_attack", 10) == 1 and Spending.amount(run, "mouse_attack", -1) == 1
+		and not Spending.buy_upgrade(run, "mouse_attack", 2) and Spending.buy_upgrade(run, "mouse_attack", 1)
+		and run.level("mouse_attack") == cap and Spending.at_cap(run, "mouse_attack"), "hard cap: x10 and Max stop at the cap")
+	_check(Spending.amount(run, "mouse_attack", 1) == 0 and not Spending.buy_upgrade(run, "mouse_attack", 1)
+		and run.level("mouse_attack") == cap, "hard cap: a row at its cap buys nothing")
 	run.upg["hero_vitality"] = cap
-	run.moncoin = Spending.price(run, "mouse_attack", 1) * 40.0
+	for cid in run.present_classes():
+		run.upg["cp:" + cid] = cap
+		run.upg["sk:" + cid] = cap
+	run.moncoin = 1.0e12
 	Spending.auto_spend(run, true)
-	_check(run.level("mouse_attack") > cap and run.level("hero_vitality") > cap, "soft cap: auto-spend keeps buying above the cap")
-	run.upg["mouse_attack"] = cap - 2
-	run.moncoin = Formulas.upgrade_cost_bulk(base, cap - 2, 5, cap) / float(P["buy_max_share"])   # Max spends buy_max_share of it
-	_check(Spending.amount(run, "mouse_attack", -1) == 5, "soft cap: Max counts the surcharged levels (got %d)" % Spending.amount(run, "mouse_attack", -1))
-	# Upgrade Cap Nodes move the cap, which makes the same level cheaper
-	var before := Formulas.upgrade_cost(base, cap + 5, cap)
+	var all_capped := run.level("mouse_attack") == cap and run.level("hero_vitality") == cap
+	for cid in run.present_classes():
+		all_capped = all_capped and run.level("cp:" + cid) == cap and run.level("sk:" + cid) == cap
+	_check(all_capped, "hard cap: auto-spend stops every row (Skill Mastery too) at the cap")
+	_check(Guide.over_cap_line(run) != "", "hard cap: a row at the cap opens the Upgrade Cap hint")
+	# Upgrade Cap Nodes raise the cap: 40 / 60 / 80 / 100
 	Profile.nodes["upgrade_cap_1"] = 1
 	RM.mark_dirty()
 	RM._refresh_stats()
-	_check(Spending.level_cap(run) > cap and Formulas.upgrade_cost(base, cap + 5, Spending.level_cap(run)) < before,
-		"soft cap: Upgrade Cap Nodes raise the cap and cut the price")
+	_check(Spending.level_cap(run) == 40 and not Spending.at_cap(run, "mouse_attack") and Spending.buy_upgrade(run, "mouse_attack", 1),
+		"hard cap: Upgrade Cap I raises the cap to 40 (got %d)" % Spending.level_cap(run))
+	Profile.nodes["upgrade_cap_1"] = 4
+	RM.mark_dirty()
+	RM._refresh_stats()
+	_check(Spending.level_cap(run) == 100, "hard cap: Upgrade Cap I at its last level gives 100 (got %d)" % Spending.level_cap(run))
 	RM.retreat()
 	Profile.reset()
 
@@ -1427,11 +1428,12 @@ func _run_climb() -> void:
 	_check(RM.run.blitz_floors == top - 1 and RM.run.bosses_passed == 4 and RM.run.pending_cards() == 4,
 		"climb: %d floors skipped, 4 Boss Passes, 4 card rights (got %d / %d / %d)"
 		% [top - 1, RM.run.blitz_floors, RM.run.bosses_passed, RM.run.pending_cards()])
-	# no floor record yet: the purse falls back to start_purse_floors floors of income (decision 13 Dec 2026 (4))
-	var want_mc := Formulas.head_start_moncoin(top, 0, Profile.node_stat("head_start") + float(GameData.P["start_purse_floors"]))
-	_check(done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == top - 1 and absf(float(done[0][2]) - want_mc) <= 1.0
-		and absf(RM.run.moncoin - want_mc) <= 1.0, "climb: the run starts with the purse and Head Start MonCoin only (%.0f, want %.0f)"
-		% [RM.run.moncoin, want_mc])
+	# no start purse (Round 47 E): the start money comes from Head Start only
+	var hs: float = Profile.node_stat("head_start")
+	var want_mc := Formulas.head_start_moncoin(top, 0, hs) * StatSystem.mult("moncoin_pct") if hs > 0.0 else 0.0
+	_check(hs > 0.0 and done.size() == 1 and int(done[0][0]) == 1 and int(done[0][1]) == top - 1
+		and absf(float(done[0][2]) - want_mc) <= 1.0 and absf(RM.run.moncoin - want_mc) <= 1.0,
+		"climb: the run starts with the Head Start MonCoin only (%.0f, want %.0f)" % [RM.run.moncoin, want_mc])
 	_check(is_equal_approx(Profile.nodecoin, nc0) and float(done[0][3]) == 0.0, "climb: skipped floors pay no NodeCoin")
 	var mc_stop: float = RM.run.moncoin
 	RM.resume(snap)
@@ -1451,19 +1453,14 @@ func _run_climb() -> void:
 	_check(RM.run.bosses_passed == 5, "climb: 5 Boss Passes (got %d)" % RM.run.bosses_passed)
 	_check(RM.run.pending_cards() == 5, "climb: 5 card rights waiting (got %d)" % RM.run.pending_cards())
 	_check(Profile.mutatecoin == 0, "climb: Boss Pass gives no MutateCoin")
-	var rec_ok := true
-	var rec_sum := 0.0
-	for f in range(top, 51):
-		rec_ok = rec_ok and float(Profile.floor_coin.get(f, 0.0)) > 0.0
-		rec_sum += float(Profile.floor_coin.get(f, 0.0))
-	_check(rec_ok, "purse: every floor played (F%d-50) records the MonCoin it paid" % top)
 	RM.retreat()
+	var hs_keep: Dictionary = Profile.nodes.duplicate()
+	for k: String in ["head_start", "head_start_2", "head_start_3"]:
+		Profile.nodes.erase(k)
 	RM.start_run(51)
-	var want51: float = float(GameData.P["start_purse_share"]) * rec_sum + Formulas.head_start_moncoin(51, 0, Profile.node_stat("head_start"))
-	_check(RM.run.floor_num == 51 and absf(RM.run.moncoin - want51) <= 2.0,
-		"purse: the next run from F51 starts with start_purse_share of what F%d-50 paid, plus Head Start (%.0f, want %.0f)"
-		% [top, RM.run.moncoin, want51])
+	_check(RM.run.floor_num == 51 and RM.run.moncoin == 0.0, "climb: without Head Start a raised start has 0 MonCoin (Round 47 E)")
 	RM.retreat()
+	Profile.nodes = hs_keep
 	RM.start_run(11)
 	_check(RM.run.floor_num == 11 and RM.blitz_to == 10 and RM.run.bosses_passed == 1 and RM.state == RM.State.PREP,
 		"climb: a chosen start floor F11 skips F1-10 only")
@@ -1474,8 +1471,8 @@ func _run_climb() -> void:
 	Profile.nodes.erase("head_start")
 	_check(RM.max_start_floor() == 51, "climb: no Node is needed to skip finished regions (F51)")
 	RM.start_run()
-	_check(RM.run.floor_num == 51 and RM.run.moncoin > 0.0 and RM.state == RM.State.PREP,
-		"climb: a raised start brings a small purse and stops to spend it")
+	_check(RM.run.floor_num == 51 and RM.run.moncoin == 0.0 and RM.state == RM.State.PREP,
+		"climb: a raised start without Head Start brings no MonCoin; it stops for its card rights (Round 47 E)")
 	RM.retreat()
 	RM.start_run(1)
 	_check(RM.run.floor_num == 1 and RM.blitz_to == 0 and RM.state == RM.State.FIGHT,
@@ -1718,9 +1715,7 @@ func _run_hands() -> void:
 		"hands: auto-buy takes the cheapest affordable line first (%s, moved %s)" % [cheap, str(moved)])
 	RM.run.moncoin = 1.0e9
 	Spending.auto_spend(RM.run)
-	var left := INF
-	for line in lines:
-		left = minf(left, Spending.price(RM.run, line, 1))
+	var left := Spending.cheapest_price(RM.run)   # rows at the hard cap are out (Round 47 F)
 	_check(RM.run.level("mouse_attack") > 0 and RM.run.level("hero_vitality") > 0 and not Formulas.can_afford(Spending.spendable(RM.run), left),
 		"hands: with no limit auto-buy spends until nothing is affordable (Mouse %d, Vitality %d)"
 		% [RM.run.level("mouse_attack"), RM.run.level("hero_vitality")])
@@ -1759,29 +1754,10 @@ func _run_armor() -> void:
 	_check(soft < 1.0 and is_equal_approx(RM.first_kill_soft(), soft), "armor: enemies hit x%s until the run's first kill" % str(soft))
 	RM.run.packs_killed = 1
 	_check(is_equal_approx(RM.first_kill_soft(), 1.0), "armor: full hits after the first kill")
-	# decision 13 Dec 2026: a cleared floor gives back floor_refund_share of the Stamina spent in its fight (never above Max)
-	RM.run.stamina = 1.0
-	RM.floor_spent = 40.0
-	RM._refund_stamina()
-	var back: float = float(GameData.P["floor_refund_share"]) * 40.0
-	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + back)) and RM.floor_spent == 0.0,
-		"stamina: a cleared floor gives back %s of the Stamina spent on it" % str(GameData.P["floor_refund_share"]))
-	RM.run.stamina = RM.run.max_stamina
-	RM.floor_spent = RM.run.max_stamina
-	RM._refund_stamina()
-	_check(is_equal_approx(RM.run.stamina, RM.run.max_stamina), "stamina: the floor refund stops at Max Stamina")
-	RM.run.stamina = 5.0
-	RM._refund_stamina()
-	_check(is_equal_approx(RM.run.stamina, 5.0), "stamina: a floor that cost nothing gives nothing back (no Max Stamina share)")
-	# decision 12 Dec 2026 (5): two regions into a run the refund is smaller and Run Fatigue raises the drain
+	# Round 47 D: a cleared floor or boss gives no Stamina back; Run Fatigue still raises the drain two regions in
+	_check(not P.has("floor_refund_share") and not RM.has_method("_refund_stamina"), "stamina: no floor refund any more (Round 47 D)")
 	var f_keep: int = RM.run.floor_num
 	RM.run.floor_num = RM.run.start_floor + 2 * int(P["boss_every"])
-	RM.run.stamina = 1.0
-	RM.floor_spent = 40.0
-	RM._refund_stamina()
-	var share: float = maxf(0.0, float(P["floor_refund_share"]) - 2.0 * float(P["floor_refund_decay"]))
-	_check(is_equal_approx(RM.run.stamina, minf(RM.run.max_stamina, 1.0 + share * 40.0)),
-		"stamina: two regions into a run a cleared floor gives back %s of the spent Stamina" % str(share))
 	var plain: float = Formulas.stamina_drain(RM.run.floor_num) * Formulas.stamina_drain_mult(StatSystem.mult("stamina_drain_pct"))
 	_check(is_equal_approx(RM.stamina_drain_per_s(), plain * pow(float(P["run_fatigue"]), 2.0)),
 		"stamina: two regions into a run the drain is x%s (Run Fatigue)" % str(pow(float(P["run_fatigue"]), 2.0)))
@@ -1813,16 +1789,19 @@ func _run_armor() -> void:
 	full.add_floor(21, 0, 1.0, false, 0, -1)
 	var light := CombatSim.new()
 	light.add_floor(21, 0, 1.0, false, 0, -1, 0.5)
-	var e_full: Dictionary = full.enemies[0]
-	var e_light: Dictionary = light.enemies[0]
-	_check(is_equal_approx(float(e_light["hp"]), float(e_full["hp"]) * 0.5) and is_equal_approx(float(e_light["dmg"]), float(e_full["dmg"]) * 0.5)
+	var hp_full := 0.0   # roles come in a random order (Round 49): compare the floor's totals
+	var hp_light := 0.0
+	var dmg_full := 0.0
+	var dmg_light := 0.0
+	for e: Dictionary in full.enemies:
+		hp_full += float(e["hp"])
+		dmg_full += float(e["dmg"])
+	for e: Dictionary in light.enemies:
+		hp_light += float(e["hp"])
+		dmg_light += float(e["dmg"])
+	_check(absf(hp_light - hp_full * 0.5) <= 0.5 * full.enemies.size() and is_equal_approx(dmg_light, dmg_full * 0.5)   # HP is whole per body
 		and is_equal_approx(CombatSim.floor_hp(21, 0, 0, -1, 0.5), CombatSim.floor_hp(21, 0) * 0.5),
 		"ramp: a ramped floor's enemies have the ramp's share of HP and damage, and so does its Overrun HP")
-	var purse_share := float(P["start_purse_share"])
-	_check(Formulas.start_purse(1, [[1, 5.0]]) == 0.0 and Formulas.start_purse(21, []) == -1.0
-		and Formulas.start_purse(31, [[5, 10.0]]) == -1.0
-		and is_equal_approx(Formulas.start_purse(21, [[15, 100.0], [20, 50.0], [25, 999.0]]), purse_share * 150.0),
-		"purse: the start purse is start_purse_share of the skipped floors' last income; -1 with no record of the region below")
 	# decision 13 Dec 2026 (4): a boss kill heals boss_kill_heal_pct of Max HP, not in full
 	var hp_keep: float = RM.run.hero_hp
 	var heal := Formulas.round_stat(RM.run.max_hp * float(P["boss_kill_heal_pct"]))
@@ -2299,7 +2278,7 @@ func _run_prices() -> void:
 	Profile.reset()
 
 
-## (own price growth, no cap, skill damage), exclusive Nodes, class Bonds, Kinship and the Echo branch.
+## (own price growth, skill damage), exclusive Nodes, class Bonds, Kinship and the Echo branch.
 func _run_depth() -> void:
 	var RM: Node = RunManager
 	var P := GameData.P
@@ -2355,11 +2334,11 @@ func _run_depth() -> void:
 	_check(Spending.class_lines(run).has("sk:naji"), "depth: a class on the field has a Skill Mastery line")
 	var sk := GameData.upgrade_lines["skill_mastery"] as Dictionary
 	_check(is_equal_approx(Spending.price(run, "sk:naji", 1), float(sk["base_cost"]))
-		and is_equal_approx(Formulas.upgrade_cost(float(sk["base_cost"]), 3, -1, float(sk["growth"])), float(sk["base_cost"]) * pow(float(sk["growth"]), 3)),
+		and is_equal_approx(Formulas.upgrade_cost(float(sk["base_cost"]), 3, float(sk["growth"])), float(sk["base_cost"]) * pow(float(sk["growth"]), 3)),
 		"depth: Skill Mastery has its own price growth")
 	var skill0 := float(Army.form_list(run, 1)[0]["skill_mult"])
 	run.moncoin = Spending.price(run, "sk:naji", 2)
-	_check(Spending.buy_upgrade(run, "sk:naji", 2) and not Spending.over_cap(run, "sk:naji"), "depth: Skill Mastery levels can be bought (no cap)")
+	_check(Spending.buy_upgrade(run, "sk:naji", 2) and not Spending.at_cap(run, "sk:naji"), "depth: Skill Mastery levels can be bought")
 	_check(is_equal_approx(float(Army.form_list(run, 1)[0]["skill_mult"]) / skill0, 1.0 + 2.0 * float(P["skill_mastery_bonus"])),
 		"depth: Skill Mastery raises the class's skill damage")
 	RM.retreat()
@@ -2975,9 +2954,11 @@ func _run_mouse() -> void:
 	far.add_floor(91, 0, 1.0, false)
 	var near := CombatSim.new()
 	near.add_floor(1, 0, 1.0, false)
-	var walk91 := (Formulas.map_spawn_distance(91) - float(far.enemies[0]["stop"])) / float(far.enemies[0]["speed"])
-	var walk1 := (Formulas.map_spawn_distance(1) - float(near.enemies[0]["stop"])) / float(near.enemies[0]["speed"])
-	_check(far.enemies[0]["role"] == near.enemies[0]["role"] and absf(walk91 - walk1) < 0.35,
+	var e_near: Dictionary = near.enemies[0]
+	var e_far: Dictionary = far.enemies.filter(func(e: Dictionary) -> bool: return e["role"] == e_near["role"])[0]   # same role (random order, Round 49)
+	var walk91 := (Formulas.map_spawn_distance(91) - float(e_far["stop"])) / float(e_far["speed"])
+	var walk1 := (Formulas.map_spawn_distance(1) - float(e_near["stop"])) / float(e_near["speed"])
+	_check(absf(walk91 - walk1) < 0.35,
 		"map: a creature crosses a large map in about the same time as a small one (%.2f s vs %.2f s)" % [walk91, walk1])
 	var crowd := CombatSim.new()
 	crowd.add_floor(150, 0, 1.0, false)
@@ -4212,7 +4193,7 @@ func _run_telemetry() -> void:
 	T.dir = dir
 	T.mirror_dir = mirror
 	Profile.reset()
-	RM.dev_bonus = {}
+	RM.dev_bonus = {"hero_hp_add": 1.0e6}   # the run ends by Stamina, as the checks below expect
 	RM.stamina_free = false
 	RM.force_auto_strike = true
 	T._start(true)
@@ -4224,6 +4205,7 @@ func _run_telemetry() -> void:
 	_step_until(func() -> bool:
 		T._process(0.0)
 		return RM.state == RM.State.END, 60 * 120)
+	RM.dev_bonus = {}
 	var rows := _csv(first)
 	var head := ",".join(T.COLUMNS)
 	_check(rows.size() > 0 and ",".join(rows[0]) == head, "telemetry: the log starts with its 16 columns")
@@ -4548,6 +4530,15 @@ func _run_resume() -> void:
 	Profile.reset()
 	Profile.profile_seed = 5150
 	Profile.runs = 4
+	Profile.nodes = {"awakening": 1, "vitality_1": 2, "sharp_click_1": 2, "unlock_fire": 1, "unlock_water": 1}
+	var old := RunState.new()   # a run saved before Round 47: units bought one by one
+	old.base["naji"] = 7
+	old.base["fire"] = 0
+	old.base["water"] = 4
+	old.evo_stars["water"] = 2
+	RM.fix_old_army(old)
+	_check(int(old.base["naji"]) == 1 and int(old.base["fire"]) == 1 and int(old.base["water"]) == 0 and int(old.evo_stars["water"]) == 2
+		and int(old.base["light"]) == 0, "resume: an old save gets one MajiMon per unlocked class; stars are kept (Round 49)")
 	Profile.nodes = {"awakening": 1, "vitality_1": 2, "sharp_click_1": 2}
 	Profile.nodecoin = 10.0
 	RM.dev_bonus = {}

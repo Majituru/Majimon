@@ -764,7 +764,7 @@ func _panel(run: RunState) -> Dictionary:
 	for line: String in _lines(run):
 		var cost := Spending.price(run, line, 1)
 		rows.append({"line": line, "level": run.level(line), "price": cost,
-			"can_buy": Formulas.can_afford(run.moncoin, cost), "over_cap": Spending.over_cap(run, line)})
+			"can_buy": Formulas.can_afford(run.moncoin, cost), "at_cap": Spending.at_cap(run, line)})
 	var units := []
 	for c: Dictionary in GameData.classes:
 		var cid: String = c["id"]

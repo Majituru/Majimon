@@ -7,6 +7,11 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, 0.86 ile taşındı) update-v0.81 – Tester MCP server (2026-12-17)
+- Yeni `tools/tester_mcp.py` (yalnızca standart kütüphane) + `.mcp.json`: Claude oyunu `game_launch / stop / observe / advance / hands / act / log` araçlarıyla oynar; sunucu Godot'yu kendisi başlatır, profiller ve günlükler `.tester/` altında (git'e girmez).
+- Köprü: `advance` gerçek süre sınırıyla da döner (`real_limit`, varsayılan 60 sn), araç çağrısı asılı kalmaz.
+- Doğrulama: sunucu stdio'dan bir MCP istemcisi gibi sürüldü (initialize, tools/list, yeni profilde ilk run: alım, hata yanıtları, günlük, kapanış); Godot tam paket 3102 geçti, bilinen 4 başarısızlık. v0.72 arşive.
+
 ## (özet, update-v0.85 ile taşındı) update-v0.80 – Tester bridge, step 2 (actions + hand model) (2026-12-17)
 - `TestBridge` artık oyuncunun yaptığı her şeyi yapar (`_act`: alım, Evolve, Fusion, kart, tüccar, yetenek, Node, başlangıç katı, Rebirth, Auto anahtarları, kılavuz) ve saat akarken eli oynar (`_hand_tick`: tıklama hızı, ıskalama, zayıf nokta ve sandık tepkisi, yetenekler; her tıklama gerçek tıklamanın yolundan).
 - `observe` sağ paneli ve Node ağacını fiyat + alınabilirlik verisiyle verir; `advance` koşulla da durur (`can_buy`, `hp<x`, `moncoin>=x`). İstek kimliği `req` oldu (`id` eylem parametresiyle çakışıyordu).

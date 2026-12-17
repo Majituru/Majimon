@@ -15,7 +15,7 @@
 
 - **Birincil hedef:** ana karaktere en yakın, sahnede **aktif** (doğmuş) düşmandır.
 - **Ek hedefler:** bir saldırının vurduğu diğer düşmanlar (`targets` > 1), birincil hedefe en yakın düşmanlardır.
-- **Focus / Spread (yaylım, §4.2):** x{{P:stack_tier_volley}}'ten itibaren (ve Evolved formda) bir saldırı {{P:volley_bolts}} parçalı yaylımdır. **Focus**'ta parçaların hepsi birincil hedefe gider. **Spread**'de birincil hasar parçalara eşit bölünür ve parçalar sırayla en yakın düşmanlara dağıtılır. Tek düşman varsa (ör. Boss) bütün yaylım ona gider. Toplam hasar iki modda da aynıdır; kontrol şansı parça başına `cc × pay` olur. Ek hedefler (`targets`) ve skill bölünmez.
+- **Focus / Spread (yaylım, §4.2):** baştan itibaren (karar 17 Aralık 2026, Round 49) her MajiMon'un saldırısı {{P:volley_bolts}} parçalı yaylımdır. **Focus**'ta parçaların hepsi birincil hedefe gider. **Spread**'de birincil hasar parçalara eşit bölünür ve parçalar sırayla en yakın düşmanlara dağıtılır. Tek düşman varsa (ör. Boss) bütün yaylım ona gider. Toplam hasar iki modda da aynıdır; kontrol şansı parça başına `cc × pay` olur. Ek hedefler (`targets`) ve skill bölünmez.
 - **Arka sıra:** Arka Sıra (menzilli) düşmanlara Majimon'lar ancak önlerinde Ön Sıra / Tank / Sürü kalmadığında vurabilir. İstisnalar:
   - Backline Focus ile seçilen sınıflar arka sıraya doğrudan vurabilir.
   - Mouse her yere vurur.
@@ -27,7 +27,7 @@
 
 - `hp` ve `dmg` çarpanları o katın temel eğrisine uygulanır (§3.3). `interval` = iki saldırı arası saniye; `resist` = aldığı hasarı azaltan direnç; `coin` = Ön Sıra'ya göre coin düşümü.
 - **Rol açılış katları** (bu kattan önce o rolün yuvasına Ön Sıra gelir): {{X:role_unlock}}.
-- **Kat deseni** (`WAVE_PATTERN`; yuva i → `WAVE_PATTERN[3i mod 10]`):
+- **Kat deseni** (`WAVE_PATTERN`; yuva i → `WAVE_PATTERN[3i mod 10]`; oyunda kat içindeki sıra rastgele karışır, Round 49):
 
 {{T:wave_pattern}}
 

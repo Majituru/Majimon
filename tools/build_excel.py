@@ -433,7 +433,7 @@ ws.cell(row=r + 2, column=1, value="En yüksek başlangıç katı = kesilmiş en
 # 6) Upgrade
 # ===========================================================================
 ws = sheet("Upgrade", [8, 14, 14, 14, 14, 14, 12, 12, 12, 12])
-title(ws, "Realm Upgrade (MonCoin)", "fiyat(L) = round_coin(taban × p_upgrade_cost_growth^L) (L = mevcut seviye; p_coin_round_below altında tam sayı). Güç: M(L) = (1+0.10L)·2^(L/10). Yumuşak tavan: tavanın üstündeki n. seviyenin fiyatı ayrıca × p_upgrade_overcap_growth^n (alım durmaz, pahalanır).")
+title(ws, "Realm Upgrade (MonCoin)", "fiyat(L) = round_coin(taban × p_upgrade_cost_growth^L) (L = mevcut seviye; p_coin_round_below altında tam sayı). Güç: M(L) = (1+0.10L)·2^(L/10). Sert tavan (Round 47 F): her satır p_upgrade_cap_base + Upgrade Cap Node'larında durur (Lv 20/20); fiyat tavandan etkilenmez.")
 hdr(ws, 4, ["", "Satır (id)", "Ad", "Taban fiyat", "Tür"])
 r = 4
 UPG = {}
@@ -480,7 +480,7 @@ ws.freeze_panes = "A5"
 ws = sheet("Stamina", [10, 14, 16, 16, 18, 12, 20, 22])
 title(ws, "Stamina (run saati)", "Max Stamina = round((p_stamina_base + düz eklemeler) × yüzde çarpanı × p_stamina_step_mult^basamak). Basamak: Rekor Boss F100 ve üstüyse (Rekor Boss − p_stamina_step_from_boss)/10 + 1, en çok p_stamina_step_max (Act 1'de 0). "
       "Tüketim kat başına büyür (karar 13 Aralık 2026 (4)): doğrusal kısım p_stamina_drain_base + p_stamina_drain_per_floor × (F − 1) ile üstel kısım p_stamina_drain_r2 × p_stamina_drain_growth^(bölge sayacı − 1)'in büyüğü; bölge sayacı = (F − 1 − 4,5) / 10 (bölge ortasında tam sayı). "
-      "Tüketim kat savaşında, Boss savaşında ve kat geçişinde işler; Overrun katlarında ve Revive durağında işlemez. Boss kesimi ve Boss Pass Stamina'yı doldurmaz; savaşılan kat o katta harcananın p_floor_refund_share'ini geri verir.")
+      "Tüketim kat savaşında, Boss savaşında ve kat geçişinde işler; Overrun katlarında ve Revive durağında işlemez. Kat kesimi, Boss kesimi ve Boss Pass Stamina'yı doldurmaz (Round 47 D); Boss savaşında Stamina 1'in altına inmez.")
 hdr(ws, 4, ["Bölge", "Katlar", "Tüketim, ilk kat (/sn)", "Tüketim, son kat (/sn)", "Element avantajı, son kat", "Basamak (Rekor Boss)", "Taban Max Stamina", "Node'suz süre, bölge 1 (sn)"])
 
 
@@ -1058,7 +1058,8 @@ def inject_cached_values(path):
     buf = io.BytesIO()
     zout = zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED)
     n_set, n_err = 0, 0
-    cell_re = re.compile(r'<c r="([A-Z]+\d+)"([^>]*)><f>(.*?)</f><v></v></c>')
+    # formul hucre disina tasmaz ([^<]*: XML'de '<' kacisli), var olan t="..." atilir (cift t= Excel'i bozar)
+    cell_re = re.compile(r'<c r="([A-Z]+\d+)"([^>]*)><f>([^<]*)</f><v></v></c>')
     for item in zin.infolist():
         data = zin.read(item.filename)
         m = re.match(r"xl/worksheets/sheet(\d+)\.xml$", item.filename)
@@ -1067,7 +1068,7 @@ def inject_cached_values(path):
 
             def rep(mm):
                 nonlocal n_set, n_err
-                ref, attrs, f = mm.group(1), mm.group(2), mm.group(3)
+                ref, attrs, f = mm.group(1), re.sub(r'\s+t="[^"]*"', "", mm.group(2)), mm.group(3)
                 x = vals.get((title_, ref))
                 if x is None:
                     return mm.group(0)

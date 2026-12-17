@@ -150,6 +150,9 @@ X = {
     "sim_interrupt_pct": pct(P["sim_interrupt"]),
     "sim_chest_pct": pct(P["sim_chest_collect"]),
     "floor_coin_units": num(sim.floor_coin_units(0)),
+    "head_start_1": num(C.HEAD_START_FLOORS[0]),
+    "head_start_2": num(C.HEAD_START_FLOORS[1]),
+    "head_start_3": num(C.HEAD_START_FLOORS[2]),
     "reclimb_min": num(agg["reclimb_min_median"]["mean"]),
     "endless_reclimb": num(END["reclimb_minutes_median"]),
     "role_unlock": ", ".join("%s F%d" % (ROLE_TR[r].split(" (")[0], f) for r, f in

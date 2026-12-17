@@ -487,7 +487,7 @@ func _make_card(cid: String) -> Control:
 	var status := UiTheme.label("", 13, UiTheme.TEXT_DIM, "body_heavy")
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	side.add_child(status)
-	# Focus / Spread switch for the volley (GDD 4.2); shown once the class fires a volley
+	# Focus / Spread switch for the volley (GDD 4.2); every class has it from the start (Round 49)
 	var mode := Button.new()
 	mode.custom_minimum_size = Vector2(78, 24)
 	mode.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -500,8 +500,7 @@ func _make_card(cid: String) -> Control:
 	side.add_child(mode)
 	var unknown := UiTheme.label(tr("ui.majimon.evolve_unknown"), 22, UiTheme.TEXT_DIM, "button")
 	unknown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	unknown.tooltip_text = tr("ui.majimon.evolve_unknown_tip")
-	unknown.mouse_filter = Control.MOUSE_FILTER_STOP
+	unknown.mouse_filter = Control.MOUSE_FILTER_IGNORE   # no hint: the player should not know what is coming (Round 49)
 	v.add_child(unknown)
 	var segs := Control.new()
 	segs.custom_minimum_size = Vector2(0, 8)
@@ -576,13 +575,12 @@ func _refresh_card(cid: String) -> void:
 		evo.add_theme_stylebox_override(st, es)
 	evo.add_theme_color_override("font_color", UiTheme.TEXT)
 	evo.add_theme_color_override("font_disabled_color", UiTheme.TEXT_DIM)
-	var units := 0.0 if run == null else Formulas.class_units(run.level("cp:" + cid))
-	_refresh_mode(d["mode"], cid, units >= float(GameData.P["stack_tier_volley"]) or stars > 0)
+	_refresh_mode(d["mode"], cid, run != null)
 	(d["segs"] as Control).queue_redraw()
 	(d["tile"] as Control).queue_redraw()
 
 
-## Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden before the first volley.
+## Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden only outside a run.
 func _refresh_mode(b: Button, cid: String, has_volley: bool) -> void:
 	b.visible = has_volley
 	if not has_volley:
@@ -721,25 +719,28 @@ func _refresh_rows() -> void:
 				mult = Formulas.passive_mult(lv)
 			"S":
 				mult = Formulas.skill_mastery_mult(lv)
-		var detail := tr(str(r["key"])).format({"level": lv, "mult": NumberFormat.fmt(mult)}) \
-			if lv > 0 else tr("ui.buy.level").format({"level": lv})
 		var b: Button = r["buy"]
 		if run == null:
-			(r["detail"] as Label).text = detail
+			(r["detail"] as Label).text = tr("ui.buy.level").format({"level": lv, "cap": int(GameData.P["upgrade_cap_base"])})
 			b.disabled = true
 			continue
-		# soft cap: the row shows the cap once it is close; above it the detail turns gold and the price tooltip explains
+		# hard cap (Round 47 F): "Lv n/cap"; at the cap the row stops, turns gold and points to the Upgrade Cap Node
 		var cap := Spending.level_cap(run)
-		var over := Spending.over_cap(run, line)
-		(r["detail"] as Label).text = tr("ui.buy.detail_overcap" if over else "ui.buy.detail_cap").format({"detail": detail, "cap": cap}) if lv * 2 >= cap and not line.begins_with("sk:") else detail
+		var full := Spending.at_cap(run, line)
+		var detail := tr(str(r["key"])).format({"level": lv, "cap": cap, "mult": NumberFormat.fmt(mult)}) \
+			if lv > 0 else tr("ui.buy.level").format({"level": lv, "cap": cap})
+		(r["detail"] as Label).text = tr("ui.buy.detail_at_cap").format({"cap": cap}) if full else detail
+		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if full else UiTheme.TEXT_DIM)
+		b.tooltip_text = tr("ui.buy.at_cap").format({"cap": cap}) if full else ""
+		if full:
+			b.text = tr("ui.nodes.max")
+			b.disabled = true
+			continue
 		var n := Spending.amount(run, line, Profile.buy_mode)
 		var cost := Spending.price(run, line, n)
 		if Profile.buy_mode < 0 and n > 1 and not Formulas.can_afford(run.moncoin, cost):
 			cost = Spending.price(run, line, 1)   # the button shows what a click buys (see _buy)
 		b.text = NumberFormat.fmt(cost)
-		b.tooltip_text = tr("ui.buy.overcap").format({"cap": cap,
-			"mult": NumberFormat.fmt(float(GameData.P["upgrade_overcap_growth"]))}) if over else ""
-		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if over else UiTheme.TEXT_DIM)
 		b.disabled = not Formulas.can_afford(run.moncoin, cost) or RunManager.state == RunManager.State.END
 
 

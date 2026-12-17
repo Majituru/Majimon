@@ -191,8 +191,8 @@ func _play(dt: float, out: Dictionary) -> void:
 
 ## Seconds until the next ability strike lands or lets a projectile go (INF: none; 0 while a breath pours out).
 func next_strike() -> float:
-	if breath_left > 0.0:
-		return 0.0
+	if breath_left > 0.0:   # the next breath pulse (the pose pulses with it instead of freezing on the impact frame)
+		return maxf(0.0, float(ab("breath_cone")["tick_s"]) - breath_pulse)
 	var t := INF
 	if warn_left > 0.0 and warn_mult > 0.0:
 		t = warn_left

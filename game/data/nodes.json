@@ -2060,7 +2060,7 @@
   "effects": [
    [
     "head_start",
-    5.0
+    10.0
    ]
   ],
   "unlocks": [],
@@ -2350,7 +2350,7 @@
   "effects": [
    [
     "head_start",
-    10.0
+    25.0
    ]
   ],
   "unlocks": [],
@@ -2704,7 +2704,7 @@
   "effects": [
    [
     "head_start",
-    15.0
+    60.0
    ]
   ],
   "unlocks": [],

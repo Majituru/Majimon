@@ -146,13 +146,6 @@ static func run_region(F: int, S: int) -> int:
 	return maxi(0, (F - 1) / per - (S - 1) / per)
 
 
-## Floor-clear Stamina refund share (GDD 2.6, decision 13 Dec 2026): of the Stamina spent on the fought floor,
-## floor_refund_share comes back, floor_refund_decay less in each new region of the run (never below 0).
-static func floor_refund(F: int, S: int) -> float:
-	var P := _p()
-	return maxf(0.0, float(P["floor_refund_share"]) - float(P["floor_refund_decay"]) * run_region(F, S))
-
-
 ## Region-start ramp (GDD 2.4, decision 13 Dec 2026): a run that starts at a region's first floor above F1 meets lighter
 ## first start_ramp_floors floors, factor 1 - cut x (n - k) / n (k = F - S; 1 afterwards). Enemy HP and damage use
 ## start_ramp_cut, Stamina drain start_ramp_drain_cut.
@@ -163,24 +156,6 @@ static func start_ramp(F: int, S: int, cut: float) -> float:
 	if S <= 1 or (S - 1) % int(P["boss_every"]) != 0 or k < 0 or k >= n:
 		return 1.0
 	return 1.0 - cut * float(n - k) / float(n)
-
-
-## Start purse (GDD 2.4, decision 13 Dec 2026 (4), self-adjusting): a run above F1 starts with start_purse_share of the
-## MonCoin earned the last time on the skipped floors (f < S). `pairs` are [floor, MonCoin] records (Profile.floor_coin);
-## -1 when no floor of the region below S is recorded (the caller falls back to start_purse_floors floors of income); 0 on F1.
-static func start_purse(S: int, pairs: Array) -> float:
-	var P := _p()
-	if S <= 1:
-		return 0.0
-	var below := 0.0
-	var recent := false
-	for pr: Variant in pairs:
-		var f := int((pr as Array)[0])
-		var c := float((pr as Array)[1])
-		if f < S and c > 0.0:
-			below += c
-			recent = recent or f >= S - int(P["boss_every"])
-	return float(P["start_purse_share"]) * below if recent else -1.0
 
 
 ## Run Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): Stamina drain x run_fatigue for each new region of the run.
@@ -316,14 +291,11 @@ static func passive_mult(L: int) -> float:
 	return 1.0 + float(_p()["upg_passive_linear"]) * L
 
 
-## Price of the next Realm Upgrade level (L = current level). The cap is soft: with cap >= 0 every level above it
-## multiplies the price by upgrade_overcap_growth once more (cap < 0 = no cap).
+## Price of the next Realm Upgrade level (L = current level). The cap is hard (Round 47 F): Spending stops a row at it.
 ## growth > 0 is the line's own price growth (Skill Mastery); otherwise upgrade_cost_growth.
-static func upgrade_cost(base_cost: float, L: int, cap: int = -1, growth: float = 0.0) -> float:
-	var P := _p()
-	var over := 0 if cap < 0 else maxi(0, L - cap + 1)
-	var g := growth if growth > 0.0 else float(P["upgrade_cost_growth"])
-	return round_coin(base_cost * pow(g, L) * pow(float(P["upgrade_overcap_growth"]), over))
+static func upgrade_cost(base_cost: float, L: int, growth: float = 0.0) -> float:
+	var g := growth if growth > 0.0 else float(_p()["upgrade_cost_growth"])
+	return round_coin(base_cost * pow(g, L))
 
 
 ## Skill Mastery curve (GDD 5.4.1): a class's skill damage x (1 + skill_mastery_bonus x L).
@@ -354,19 +326,19 @@ static func ware_price(unit: float, price: float, count: int) -> float:
 
 
 ## Price of n consecutive Realm Upgrade levels starting at L (sum of the rounded level prices).
-static func upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1, growth: float = 0.0) -> float:
+static func upgrade_cost_bulk(base_cost: float, L: int, n: int, growth: float = 0.0) -> float:
 	var total := 0.0
 	for i in n:
-		total += upgrade_cost(base_cost, L + i, cap, growth)
+		total += upgrade_cost(base_cost, L + i, growth)
 	return total
 
 
 ## Largest n such that n levels from L are affordable (capped by max_n).
-static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1, growth: float = 0.0) -> int:
+static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, growth: float = 0.0) -> int:
 	var n := 0
 	var total := 0.0
 	while n < max_n:
-		total += upgrade_cost(base_cost, L + n, cap, growth)
+		total += upgrade_cost(base_cost, L + n, growth)
 		if not can_afford(balance, total):
 			break
 		n += 1

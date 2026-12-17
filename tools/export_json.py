@@ -301,9 +301,9 @@ for L in [0, 1, 2, 5, 9, 10, 11, 20, 25, 50, 99, 100, 101, 250, 600]:
     tv("V", [L], S.upg_hp_mult(L))
 for L in [0, 1, 2, 5, 10, 25]:
     tv("skill_mastery_mult", [L], S.skill_mastery_mult(L))
-    tv("upgrade_cost", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, -1, C.UPGRADE_LINES["skill_mastery"]["growth"]],
+    tv("upgrade_cost", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, C.UPGRADE_LINES["skill_mastery"]["growth"]],
        S.upgrade_cost("skill_mastery", L))                                           # kendi fiyat carpani olan satir
-    tv("upgrade_cost_bulk", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, 3, -1, C.UPGRADE_LINES["skill_mastery"]["growth"]],
+    tv("upgrade_cost_bulk", [C.UPGRADE_LINES["skill_mastery"]["base_cost"], L, 3, C.UPGRADE_LINES["skill_mastery"]["growth"]],
        sum(S.upgrade_cost("skill_mastery", L + i) for i in range(3)))
 for F in [1, 4, 5, 6, 10, 15, 20, 95, 100, 105, 195, 205, 995]:
     tv("shop_floor", [F], bool(S.shop_floor(F)))
@@ -314,12 +314,8 @@ for k, u in C.UPGRADE_LINES.items():
         continue
     for L in [0, 1, 10, 37, 100, 250]:
         tv("upgrade_cost", [u["base_cost"], L], S.upgrade_cost(k, L))
-    for L, cap in [(0, 20), (19, 20), (20, 20), (21, 20), (37, 20), (100, 100), (104, 100), (250, 251), (300, 250)]:
-        tv("upgrade_cost", [u["base_cost"], L, cap], S.upgrade_cost(k, L, cap))      # yumusak tavan
     for L, n in [(0, 1), (0, 10), (37, 25), (100, 100)]:
         tv("upgrade_cost_bulk", [u["base_cost"], L, n], sum(S.upgrade_cost(k, L + i) for i in range(n)))
-    for L, n, cap in [(0, 10, 20), (15, 10, 20), (20, 5, 20), (95, 12, 100)]:
-        tv("upgrade_cost_bulk", [u["base_cost"], L, n, cap], sum(S.upgrade_cost(k, L + i, cap) for i in range(n)))
 for L in [0, 1, 2, 5, 10, 19, 20, 40, 100]:
     tv("class_units", [L], S.class_units(L))
 for s_ in [1, 2, 3, 5]:
@@ -406,17 +402,11 @@ for F, d, n in [(1, 0, 1.0), (1, 2, 3.0), (11, 0, 0.5), (51, 1, 5.0), (121, 3, 2
 for rb in [0, 1, 3, 10]:
     tv("rebirth_enemy_dmg_mult", [rb], S.rebirth_enemy_dmg_mult(rb))
 for F, S0 in [(1, 1), (10, 1), (11, 1), (25, 11), (31, 11), (41, 11), (60, 11), (81, 11), (95, 51), (150, 101), (250, 101)]:
-    tv("floor_refund", [F, S0], S.floor_refund(F, S0))
     tv("run_fatigue_mult", [F, S0], S.run_fatigue_mult(F, S0))
-# Bolge basi rampasi ve bolgeye gore baslangic kesesi (karar 13 Aralik 2026)
+# Bolge basi rampasi (karar 13 Aralik 2026)
 for F, S0, cut in [(1, 1, 0.5), (2, 1, 0.5), (11, 11, 0.5), (12, 11, 0.5), (13, 11, 0.5), (14, 11, 0.5), (21, 21, 0.25),
                    (23, 21, 0.25), (10, 11, 0.5), (25, 24, 0.5), (101, 101, 0.5), (191, 191, 0.0), (30, 21, 0.5)]:
     tv("start_ramp", [F, S0, cut], S.start_ramp(F, S0, cut))
-# Kendi kendini ayarlayan kese (karar 13 Aralik 2026 (4)): [kat, MonCoin] ciftleri; kayitsiz bolge -1 (cagiran eski keseye duser)
-_fc = [[f, 10.0 * f + 3.0] for f in range(1, 31)] + [[45, 900.0], [46, 0.0]]
-for S0, pairs in [(1, _fc), (2, _fc), (11, _fc), (21, _fc), (31, _fc), (41, _fc), (47, _fc), (57, _fc), (11, []),
-                  (21, [[3, 5.0], [9, 7.5]]), (21, [[12, 5.0], [20, 7.5], [21, 99.0]]), (11, [[10, 0.0], [5, 4.0]])]:
-    tv("start_purse", [S0, pairs], S.start_purse(S0, pairs))
 for t in [0.0, 120.0, 599.0, 600.0, 630.0, 660.0, 780.0, 900.0]:
     tv("late_fatigue_mult", [t], S.late_fatigue_mult(t))
 # Endless'in Overrun penceresi (karar 12 Aralik 2026 (7))

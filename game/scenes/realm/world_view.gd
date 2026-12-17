@@ -783,8 +783,8 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 		else:
 			Visuals.draw_majimon(self, cid, evo, p)
-		var tag := "★%d" % int(a["stars"]) if evo else "x%d" % n
-		tags.append([p + Vector2(0, half - 9.0), tag, evo])
+		if evo:   # base forms carry no counter (Round 49: no xN or Lv tag on the field)
+			tags.append([p + Vector2(0, half - 9.0), "★%d" % int(a["stars"]), true])
 	for t: Array in tags:
 		_draw_tag(t[0], str(t[1]), bool(t[2]))
 	if _army.size() > shown.size():
@@ -794,7 +794,7 @@ func _draw_army() -> void:
 		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (_army.size() - shown.size()), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
 
 
-## The xN / ★N counter under a form.
+## The ★N counter under an Evolved form or a Fusion.
 func _draw_tag(p: Vector2, tag: String, gold: bool) -> void:
 	var tw := _font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
 	var tp := p + Vector2(-tw * 0.5, 11)

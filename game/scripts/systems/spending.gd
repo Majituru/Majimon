@@ -6,7 +6,8 @@ extends RefCounted
 const ALWAYS_LINES := ["mouse_attack", "hero_vitality"]
 
 
-## Soft cap of every Realm Upgrade line on the run's current floor (Endless stretches it, GDD 8.1); levels above it cost more.
+## Hard cap of every Realm Upgrade line on the run's current floor (Round 47 F; Upgrade Cap Nodes raise it, Endless
+## stretches it, GDD 8.1): a row at its cap buys no more levels.
 static func level_cap(run: RunState) -> int:
 	return Formulas.upgrade_cap(StatSystem.add("upgrade_cap"), Profile.rebirths) + Formulas.endless_cap_bonus(run.floor_num)
 
@@ -27,11 +28,6 @@ static func growth(line: String) -> float:
 	if line.begins_with("cp:"):
 		return Formulas.class_power_growth(float(GameData.class_by_id[line.trim_prefix("cp:")]["price_step"]))
 	return float(line_data(line).get("growth", 0.0))
-
-
-## Soft cap of a line: Skill Mastery has none (its own steep price is its limit).
-static func line_cap(run: RunState, line: String) -> int:
-	return -1 if line.begins_with("sk:") else level_cap(run)
 
 
 ## Base price of an upgrade line; a MajiMon Power row costs base x its class's price x Trainer (user bug list #4).
@@ -58,7 +54,7 @@ static func class_lines(run: RunState) -> Array[String]:
 
 ## Price of buying n levels of a line now (n <= 0 means none affordable).
 static func price(run: RunState, line: String, n: int) -> float:
-	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n, line_cap(run, line), growth(line))
+	return Formulas.upgrade_cost_bulk(base_cost(line), run.level(line), n, growth(line))
 
 
 ## Most levels one Max purchase may buy.
@@ -66,23 +62,24 @@ const MAX_BULK := 500
 
 
 ## How many levels a buy mode gives: 1, 10 or -1 (Max = as many as buy_max_share of the balance allows, at least 1:
-## one click never pours the whole purse into one row; decision 13 Dec 2026 (4)).
+## one click never pours the whole purse into one row; decision 13 Dec 2026 (4)); never past the cap (0 at the cap).
 static func amount(run: RunState, line: String, mode: int) -> int:
+	var room := maxi(0, level_cap(run) - run.level(line))
 	if mode < 0:
 		var budget := run.moncoin * float(GameData.P["buy_max_share"])
-		return maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), budget, MAX_BULK, line_cap(run, line),
-			growth(line)))
-	return mode
+		return mini(room, maxi(1, Formulas.upgrade_max_affordable(base_cost(line), run.level(line), budget,
+			mini(MAX_BULK, maxi(1, room)), growth(line))))
+	return mini(room, mode)
 
 
-## The next level of a line is above the soft cap (it costs upgrade_overcap_growth more per level above).
-static func over_cap(run: RunState, line: String) -> bool:
-	return not line.begins_with("sk:") and run.level(line) >= level_cap(run)
+## The line reached its hard cap: no more levels this run until an Upgrade Cap Node raises it (Round 47 F).
+static func at_cap(run: RunState, line: String) -> bool:
+	return run.level(line) >= level_cap(run)
 
 
 ## Buys n levels of a line if affordable; returns true on success.
 static func buy_upgrade(run: RunState, line: String, n: int) -> bool:
-	if n <= 0:
+	if n <= 0 or run.level(line) + n > level_cap(run):
 		return false
 	var cost := price(run, line, n)
 	if not Formulas.can_afford(run.moncoin, cost):
@@ -121,10 +118,11 @@ static func buy_ware(run: RunState, wid: String) -> bool:
 
 
 ## MonCoin price of the class's next Evolve stage (Round 47 B): the first Evolve, then each later star; Merge Mastery
-## and the Rebirth MonCoin multiplier scale it (sim.spend).
+## and the Rebirth MonCoin multiplier scale it (sim.spend). It is priced at the run's start floor, so it stays the same
+## all run and the Evolve bar only fills (Round 49).
 static func evolve_price(run: RunState, cid: String) -> float:
 	var mult := StatSystem.mult("evolve_cost_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths)
-	return Formulas.evolve_cost(run.floor_num, int(StatSystem.add("wave_density")), int(run.evo_stars[cid]),
+	return Formulas.evolve_cost(maxi(1, run.start_floor), int(StatSystem.add("wave_density")), int(run.evo_stars[cid]),
 		float(GameData.class_by_id[cid]["price"]), mult)
 
 
@@ -166,7 +164,8 @@ static func cheapest_price(run: RunState) -> float:
 	lines.assign(ALWAYS_LINES)
 	lines.append_array(class_lines(run))
 	for line in lines:
-		best = minf(best, price(run, line, 1))
+		if not at_cap(run, line):
+			best = minf(best, price(run, line, 1))
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
 		if can_evolve(run, cid):
@@ -213,6 +212,8 @@ static func _buy_loop(run: RunState, force: bool, upgrades: bool, evolving: bool
 			lines.assign(ALWAYS_LINES)
 			lines.append_array(class_lines(run))
 			for line in lines:
+				if at_cap(run, line):
+					continue
 				var c := price(run, line, 1)
 				if c < best_key:
 					best_key = c

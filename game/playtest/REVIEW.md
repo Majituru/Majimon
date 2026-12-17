@@ -549,3 +549,22 @@ Last reviewed commit: f19c0c2 (update-v0.84 – Round 47 H+G+C)
 - **[medium] Breath freezes boss pose + normal hits overlap ability strikes (`boss_ai.gd::next_strike`, `combat_sim.gd::enemy_attacks`)**: `next_strike()` returns `0.0` throughout `breath_left > 0`, locking `unit_anim.gd::enemy_pose` onto the impact frame for the whole breath (use time-to-next-pulse `step - breath_pulse` instead). Also normal boss swings in `enemy_attacks` still tick during damaging abilities, which can cause two HP drops during one strike clip.
 - **[medium] Spawn order still deterministic (`combat_sim.gd::add_floor`, `formulas.gd::slot_role`)**: Timing jitter, Swarm splitting, and random emptiest-lane selection are good, but `slot_role(i, F)` still follows a fixed cycle; user verbatim `[12:24]` asked *"Yaratıkların tamamı random olarak generate olsun."* Shuffle slot roles per floor via `RNG.combat_rng` (keeping total role counts/floor value identical so sim matches).
 - **[low] Cleanups (`combat_sim.gd:609`, `run_manager.gd:830`, `world_view.gd:510`, `profile.gd`)**: Remove 3 stale Guard/Rally comments; consider pruning obsolete `skill_nova/rally/guard` from loaded `settings["keys"]` so old saves stay tidy.
+
+
+## Review R47-2 – 2026-12-17 13:26
+Last reviewed commit: 5735f5b (update-v0.85 – Round 47 A+B)
+
+### For Tester
+- **A+B is largely clean** (buy buttons, Owned, army counter, Auto-distribute, and Auto Majimon switch are gone; single unit per unlocked class spawns automatically; old profiles keep their unlocked tree branches cleanly).
+- **4 things to verify / flag in your functional check on v0.85:**
+  1. **Evolve bar shrinking between floors:** Watch the 10-segment Evolve bar as you advance from one floor to the next without spending — does the progress bar drop backwards because the Evolve price rises with the current floor?
+  2. **`"?"` mystery tooltip:** Hover the `"?"` under a MajiMon before buying its Evolve node — right now its tooltip explicitly mentions Evolve, which may spoil the surprise the user wanted ("oyuncu ne olacağını bilmesin").
+  3. **Field `"xN"` badges:** Even with 1 MajiMon per class, base units on the battlefield still display `"x8"` / `"x13"` badges underneath them (and Focus/Spread waits until `"x3"`). Check if that reads like a leftover unit count.
+  4. **Old mid-run saves + Round 48 note:** Test resuming an existing mid-run save if any, and note for the upcoming rebalance that the user's fresh run 1 ended in 20 s by stamina and F10 still fell on try 1.
+
+### For VSCC
+- **[high] Evolve price rises with live `run.floor_num` (`spending.gd::evolve_price`, `formulas.gd::evolve_cost`)**: Because `evolve_cost` uses `run.floor_num`, clearing a floor raises the Evolve price every floor so the 10-segment MonCoin bar visibly shrinks backwards, and starting on F1 lets players evolve for pennies. Anchor Evolve price to a fixed per-class curve (or `run.start_floor`, not live `run.floor_num`).
+- **[high] Resuming a pre-v0.85 mid-run save (`run_manager.gd::resume`, `run_state.gd::unpack`)**: Old snapshots can have `base[cid] == 0` for an unlocked class (permanently missing with no buy button!) or both `base[cid] > 0` and `evo_stars[cid] > 0`. Normalize in `resume()`: for every unlocked `cid`, set `base[cid] = 0 if evo_stars[cid] > 0 else 1`.
+- **[medium] `"?"` tooltip breaks verbatim `[12:28]` (`right_panel.gd::_make_card`, `strings.csv::ui.majimon.evolve_unknown_tip`)**: Hovering `"?"` says *"Buy this class's Evolve node..."*, contradicting *"oyuncu ne olacağını bilmesin"*. Remove the tooltip or use a non-spoiler mystery text.
+- **[medium] Battlefield `"xN"` tags (`world_view.gd::_sync_army`, `_draw_army`)**: Drawing `"x8"` / `"x13"` (`class_units`) under a single MajiMon looks like an army-count leftover; show `"Lv N"` (Power level) or omit for base units.
+- **[low] Text leftover (`strings.csv::ui.fusion.exclude_tip`)**: Still reads *"never buys or evolves"* — drop *"buys or"*. Repurposing `recruit_1..3` / `merge_mastery` / `rb_auto_recruit` in place kept tree parent chains & old saves clean — nice!

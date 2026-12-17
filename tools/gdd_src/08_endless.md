@@ -19,7 +19,7 @@
 
 | Tavan | Act 1–2 | Endless (F>200) |
 |---|---|---|
-| Realm Upgrade yumuşak tavanı (§5.2) | 20 / 100 / 250 | + {{P:endless_upgrade_cap_per_floor}} × (F − 200) |
+| Realm Upgrade sert tavanı (§5.2) | 20 / 100 / 250 | + {{P:endless_upgrade_cap_per_floor}} × (F − 200) |
 | Armor (hasar azaltma) | %{{X:armor_cap_pct}} | %{{X:armor_cap_endless_pct}} |
 | Health Regen | Max HP %{{X:regen_cap_pct}}/sn | Max HP %{{X:regen_cap_endless_pct}}/sn |
 | Skill Haste | %55 (Chrono Overdrive ile %65) | %65 |

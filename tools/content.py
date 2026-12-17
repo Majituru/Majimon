@@ -166,10 +166,9 @@ PARAMS = {
     "mouse_crit_base": 0.05,
 
     # --- Realm Upgrade menusu (MonCoin) ---
-    "upgrade_cap_base": 20,            # Upgrade Cap I/II ile 20 -> 100 -> 250; Endless'ta +1/kat esner
+    "upgrade_cap_base": 20,            # SERT TAVAN (Round 47 F, 17 Aralik 2026): Lv 20/20'de satir alinmaz; Upgrade Cap I (+20/sv:
+                                       #   40/60/80/100) ve II (+50/sv: 250) yukseltir; Endless'ta +1/kat esner
     "upgrade_cap_per_rebirth": 0,
-    "upgrade_overcap_growth": 1.2,     # YUMUSAK TAVAN: tavanin ustundeki n. seviye fiyati ayrica x1.2^n (alim hic durmaz, ama pahalanir);
-                                       #   13 Aralik 2026 (7) MC Round 4: 1.5 -> 1.2 (1.25 x 1.5 = seviye basina x1.9 idi, F30'da 15K harcanamiyordu)
     "buy_max_share": 0.5,              # sag panelin Max alimi tek tiklamada bir satira MonCoin'in en cok bu payini harcar, en az 1 seviye
                                        #   (karar 13 Aralik 2026 (4): "Max must not dump the whole purse into one row")
     "class_power_growth_share": 0.3,   # 13 Aralik 2026 (16) kullanici hata listesi #4: MajiMon Power satiri sinifin kendi fiyatiyla:
@@ -232,11 +231,6 @@ PARAMS = {
     "fusion_skill_mult": 1.3,          # Fusion skill carpani = Evolved skill carpanlarinin ortalamasi x1.3
     "fusion_extra_targets": 1,         # Fusion hedefi = buyuk Evolved hedef sayisi + 1
     "fusion_extra_skill_targets": 2,   # Fusion skill hedefi = buyuk Evolved skill hedefi + 2
-    "start_purse_floors": 10.0,         # kat kaydi olmayan baslangicta (eski kayit, test profili) kese = baslangic katinin bu kadar
-                                       #   katlik MonCoin geliri (karar 12 Aralik 2026 (3)); Head Start bunun ustune ekler
-    "start_purse_share": 0.7,          # karar 13 Aralik 2026 (4) ("starting purse = ~70% of the MonCoin the player earned on those
-                                       #   floors in their previous run (self-adjusting)"): kese = atlanan katlarin son oynanisinda
-                                       #   kazanilan MonCoin'in bu payi (Profile.floor_coin; kayit yoksa start_purse_floors kat geliri)
     "start_ramp_floors": 3,            # karar 13 Aralik 2026: bolge basindan baslayan run'in ilk bu kadar kati hafif gelir (rampa;
                                        #   "her run en az 3-5 floor ilerlesin"; Formulas.start_ramp)
     "start_ramp_cut": 0.5,             # rampanin ilk katinda canavar cani ve hasari bu kadar az; sonraki katlarda esit adimla 0'a iner
@@ -244,10 +238,6 @@ PARAMS = {
                                        #   indirimi tek basina Stamina'yi kurtarmiyordu)
     "run_fatigue": 1.0,                # Run Yorgunlugu: run icinde girilen her yeni bolgede Stamina tuketimi x bu (12 Aralik 2026 (5); (6): 1.5 -> 1.0,
                                        #   uzun katlarda dengeli build 2. bolgede Stamina'siz kaliyordu; sinir azalan iade + Gec Yorgunluk)
-    "floor_refund_share": 0.75,        # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 0.6 -> 0.75 (en iyi alinabilir build bolgenin Boss'una Stamina'yla varir). Karar 13 Aralik 2026: savasilan her kat bitince o katta harcanan Stamina'nin bu payi geri
-                                       #   gelir (eskiden Max Stamina'nin %25'i: bolge 1 bedavaydi, bolge 3'te iade harcamanin
-                                       #   gerisinde kaliyordu); Boss kesimi ve Overrun kati vermez
-    "floor_refund_decay": 0.0,         # run icinde girilen her yeni bolgede pay bu kadar azalir (karar 12 Aralik 2026 (5); en az 0)
     "first_kill_dmg_mult": 0.5,        # run'in ilk kesimine dek canavarlarin vurusu bu carpanla (rapor onerisi 7: yavas tiklayan
                                        #   yeni oyuncu da ilk NodeCoin'ini alir; karar 12 Aralik 2026 (3))
     "first_run_dmg_mult": 0.5,         # karar 13 Aralik 2026 (5): profilin ilk run'i boyunca canavar vuruslari ayrica bu carpanla
@@ -266,14 +256,15 @@ PARAMS = {
     #   Tuketim/sn = StaminaDrain(F) x PROD(1+stamina_drain_pct) (carpan en az stamina_drain_min_mult)
     #   StaminaDrain: 1. bolge (F1-10) = stamina_drain_base; r. bolge (r>=2) = round(stamina_drain_r2 x growth^(r-2)); r en fazla 20
     #   Revive duraginda ve Overrun katlarinda tukenmez; Boss savasinda tukenir ve Boss kesimi / Boss Pass doldurmaz
-    #   (karar 12 Aralik 2026 (3)). Max Stamina run icinde buyurse (Trail Ration, kart, basamak) mevcut da o kadar artar.
+    #   (karar 12 Aralik 2026 (3)); kat kesimi de doldurmaz (Round 47 D). Max Stamina run icinde buyurse (Trail Ration, kart) mevcut da o kadar artar.
     #   0 = run biter ("Exhausted").
     "stamina_base": 20.0,
-    "stamina_drain_base": 1.0,
-    "stamina_drain_per_floor": 0.05,   # karar 13 Aralik 2026 (4): tuketim kat basina buyur (dogrusal kisim base + bu x (F-1); ustel
+    "stamina_drain_base": 0.3,         # Round 47 D (17 Aralik 2026): kat iadesi (%75) kalkti; tuketim ~x0.3 (1.0 -> 0.3, per_floor
+                                       #   0.05 -> 0.015, r2 1.5 -> 0.45) ki run uzunlugu ayni kalsin
+    "stamina_drain_per_floor": 0.015,   # karar 13 Aralik 2026 (4): tuketim kat basina buyur (dogrusal kisim base + bu x (F-1); ustel
                                        #   kisim r2 x growth^(bolge sayaci - 1), eski bolge degeri bolge ortasina oturur). Kullanicinin
                                        #   ornegi 0.25 idi; R2 run'lari 1.6 dk kaliyordu (hedef 3-5 dk), 0.05 + r2 1.5 ile 3.0 dk
-    "stamina_drain_r2": 1.5,           # bolge 2'nin ortasindaki tuketim (13 Aralik 2026 (4): 3 -> 1.5, R2 run'lari 3-5 dk; once 12 Aralik 2026 (3))
+    "stamina_drain_r2": 0.45,          # bolge 2'nin ortasindaki tuketim (13 Aralik 2026 (4): 3 -> 1.5, R2 run'lari 3-5 dk; once 12 Aralik 2026 (3))
     "stamina_drain_growth": 2.2,        # bolge basina (13 Aralik 2026 (4): 2 -> 2.2, dusuk R2 tuketimiyle gec bolgelerde olum payi %70'i asmasin)
     "boss_stamina_drain_mult": 0.5,    # karar 13 Aralik 2026 (6) (MC Round 3: F40'ta Boss %50 canda Stamina bitti): Region Boss
                                        #   savasinda Stamina tuketimi bu carpanla (yari hiz; karar 12 Aralik 2026 (3)'teki "Boss'ta
@@ -637,7 +628,8 @@ R_STD, R_ECO = 1.35, 1.50
 
 # Head Start I / II / III (karar 10 Aralik 2026 (4)): seviye basina, run'in baslangic katinin kac katlik MonCoin geliri.
 # Atlanan katlar coin vermez; baslangic parasi yalnizca buradan gelir (sim ile ayarlandi: GDD 2.4).
-HEAD_START_FLOORS = (5.0, 10.0, 15.0)
+HEAD_START_FLOORS = (10.0, 25.0, 60.0)   # Round 47 E (17 Aralik 2026): baslangic kesesi kalkti, parasi Head Start'a tasindi
+                                          #   (eski kese ilk bolgelerde ~3-12, dongu ilerledikce yuzlerce katlik gelirdi; 5/10/15 -> 10/25/60)
 
 
 def fmt_tr(x):
@@ -780,9 +772,9 @@ NODES = [
       "Mouse vuruşun (yalnızca Mouse, Majimon'ların değil) tek hedef yerine bir çemberdeki her düşmana vurur; çember vurduğu yerde parlar. Yarıçap +%15 (seviye başına).", "Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +15% per level."),
     N("head_start", "utility", 1, 3, -1, "armor_1", 5, 1, R_STD, [("head_start", HEAD_START_FLOORS[0])], "Head Start I",
       "Run, başlangıç katının %s katlık MonCoin geliriyle başlar (seviye başına). Revive kendiliğinden son bitirdiğin bölgenin "
-      "ilk katından başlar ve atlanan katlar coin vermez: bu para ordunu yeniden kurar. Revive'dan sonra ordunu kurup Start Floor'a basarsın." % fmt_tr(HEAD_START_FLOORS[0]),
+      "ilk katından başlar ve atlanan katlar coin vermez; bu Node olmadan run 0 MonCoin ile başlar. Revive'dan sonra parayı harcayıp Start Floor'a basarsın." % fmt_tr(HEAD_START_FLOORS[0]),
       "Each run starts with %s floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the "
-      "last region you finished and skipped floors pay nothing: this money rebuilds your army. After Revive, build it, then press Start Floor." % fmt_en(HEAD_START_FLOORS[0]),
+      "last region you finished and skipped floors pay nothing; without this Node a run starts with 0 MonCoin. After Revive, spend it, then press Start Floor." % fmt_en(HEAD_START_FLOORS[0]),
       grid=(-3, -1), sim_w=3),
     N("auto_upgrade", "utility", 1, 3, -2, "head_start", 1, 150, 1.0, [("auto_upgrade", 1)], "Auto-Upgrade",
       "Realm Upgrade menüsünü MonCoin oldukça en ucuzdan başlayarak otomatik alır (Auto şeridinden aç/kapa).",
@@ -796,7 +788,7 @@ NODES = [
     N("unlock_earth", "utility", 1, 3, 1, "blast_radius_1", 1, 1, 1.0, [], "Unlock: EajiMon",
       "EajiMon sınıfını açar.", "Unlocks the EajiMon class.", currency="mc", unlocks=["class:earth"]),
     N("upgrade_cap_1", "utility", 1, 4, -1, "head_start", 5, 300, 8.0, [("upgrade_cap", 16)], "Upgrade Cap I",
-      "Realm Upgrade yumuşak tavanı +16 (seviye başına; 20 → 100). Tavanın üstündeki seviyeler çok daha pahalıdır.", "Realm Upgrade cap +16 per level (20 → 100). Levels above the cap cost far more.", sim_w=3),
+      "Realm Upgrade tavanı +16 (seviye başına; 20 → 40 → 60 → 80 → 100). Tavandaki satır bu Node olmadan yükselmez.", "Realm Upgrade cap +16 per level (20 → 40 → 60 → 80 → 100). A row at its cap goes no higher without it.", sim_w=3),
     N("node_harvester_1", "utility", 2, 4, 0, "coin_gain_2", 5, 2500, R_ECO, [("nodecoin_pct", 0.20)], "Node Harvester I",
       "NodeCoin kazanımı +%20 (seviye başına).", "NodeCoin gain +20% per level.", sim_w=1.2),
     N("earth_passive", "utility", 1, 4, 1, "unlock_earth", 1, 200, 1.0, [], "EajiMon Passive",
@@ -831,7 +823,7 @@ NODES = [
       "Fusion'a aktarılan güç +%5 (seviye başına; %100 → %125). Act 1'de mühürlüdür.",
       "Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.", sealed_until_rebirth=True),
     N("upgrade_cap_2", "utility", 4, 9, -1, "head_start_3", 5, 3000000, 8.0, [("upgrade_cap", 30)], "Upgrade Cap II",
-      "Realm Upgrade yumuşak tavanı +30 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner.", "Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.", sim_w=3),
+      "Realm Upgrade tavanı +30 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner.", "Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.", sim_w=3),
 
     # ---------------- CHANCE (Guney) ----------------
     N("crit_chance_1", "chance", 1, 1, 0, "awakening", 5, 10, R_ECO, [("crit_chance_add", 0.02)], "Crit Chance I",
@@ -1653,7 +1645,7 @@ STAT_DEFS = {
     "crit_coin_bonus":      ("add", None, "Kritik vuruşla öldürülen düşmandan +MonCoin oranı"),
     # --- ordu / menü ---
     "power_cost_pct":       ("pct", None, "MajiMon Power satırlarının fiyat çarpanı (Trainer Node'ları, negatif; Round 47 A'da birim fiyatının yerine)"),
-    "upgrade_cap":          ("count", None, "Realm Upgrade yumuşak tavan eklentisi (taban 20; tavanın üstü pahalıdır)"),
+    "upgrade_cap":          ("count", None, "Realm Upgrade sert tavan eklentisi (taban 20; tavandaki satır alınmaz, Round 47 F)"),
     "evolve_cost_pct":      ("pct", None, "Evolve ve sonraki ★ aşamalarının MonCoin fiyat çarpanı (Merge Mastery, negatif)"),
     "fusion_transfer":      ("add", None, "Fusion güç aktarım oranına eklenir (taban 1.00)"),
     "wave_density":         ("count", None, "Crowd Density: katın ek yuva grubu (seviye başına +density_slots yuva; taban floor_slots)"),
@@ -1873,18 +1865,16 @@ UI_STRINGS = {
     "ui.buy.x10": "x10",
     "ui.buy.max": "Max",
     "ui.buy.cost": "Cost: {cost}",
-    "ui.buy.level": "Lv {level}",
-    "ui.buy.detail_dmg": "Lv {level} · dmg ×{mult}",
-    "ui.buy.detail_hp": "Lv {level} · HP ×{mult}",
-    "ui.buy.overcap": "Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes (Node Tree, Utility branch, left) raise the cap.",
-    "ui.buy.detail_cap": "{detail} · cap {cap}",
-    "ui.buy.detail_overcap": "{detail} · over cap",
+    "ui.buy.level": "Lv {level}/{cap}",
+    "ui.buy.detail_dmg": "Lv {level}/{cap} · dmg ×{mult}",
+    "ui.buy.detail_hp": "Lv {level}/{cap} · HP ×{mult}",
+    "ui.buy.at_cap": "Lv {cap}/{cap}: this row is at its cap. Raise with Upgrade Cap node (Node Tree, Utility branch, left).",
+    "ui.buy.detail_at_cap": "Lv {cap}/{cap} · Raise with Upgrade Cap node",
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.only_unlocked": "Only unlocked classes",
     "ui.majimon.evolve_cost": "Evolve · {cost}",
     "ui.majimon.star_cost": "★{stars} · {cost}",
     "ui.majimon.evolve_unknown": "?",
-    "ui.majimon.evolve_unknown_tip": "Buy this class's Evolve node in the Node Tree to unlock its evolution.",
     "ui.majimon.evolve_tip": "Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price.",
     "ui.majimon.on_field": "{form} ★{stars} on the field",
     "ui.majimon.evolved": "{form} evolved! ★{stars}",
@@ -1893,8 +1883,8 @@ UI_STRINGS = {
     "ui.majimon.target_tip": "Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch.",
     "ui.upgrade.power": "Majimon Power",
     "ui.upgrade.passives": "Passives",
-    "ui.buy.detail_passive": "Lv {level} · power ×{mult}",
-    "ui.buy.detail_skill": "Lv {level} · skill ×{mult}",
+    "ui.buy.detail_passive": "Lv {level}/{cap} · power ×{mult}",
+    "ui.buy.detail_skill": "Lv {level}/{cap} · skill ×{mult}",
     "ui.upgrade.skills": "Skill Mastery",
     "ui.fusion.inventory": "Inventory",
     "ui.fusion.table": "Fusion Table",
@@ -1906,7 +1896,7 @@ UI_STRINGS = {
     "ui.fusion.reserve": "Fusion Reserve",
     "ui.fusion.reserve_tip": "Auto-buy keeps {pct}% of MonCoin for Fusion fees.",
     "ui.fusion.exclude": "Excluded Classes",
-    "ui.fusion.exclude_tip": "Auto-buy never buys or evolves these classes.",
+    "ui.fusion.exclude_tip": "Auto-buy never evolves these classes.",
     "ui.fusion.ready": "Ready",
     "ui.fusion.unknown": "???",
     "ui.fusion.undiscovered": "Undiscovered recipe",
@@ -2032,7 +2022,7 @@ UI_STRINGS = {
     "ui.climb.prep": "Spend your MonCoin, then start the floor.",
     "ui.hud.start_wave": "Start Floor",
     "ui.nodes.start_floor": "Start: Floor {floor}",
-    "ui.nodes.start_floor_tip": "The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.",
+    "ui.nodes.start_floor_tip": "The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); Head Start Nodes give the run its starting MonCoin.",
     "ui.climb.resolve": "Resolve x{count}",
     "ui.climb.resolve_tip": "Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss halves it.",
     # Rebirth
@@ -2122,7 +2112,7 @@ UI_STRINGS = {
     "ui.key.settings": "Menu",
     # FTUE ipuclari
     "ui.hint.click": "Click monsters to attack!",
-    "ui.hint.stamina": "Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.",
+    "ui.hint.stamina": "Stamina drains while you fight and never refills in a run. At 0 the run ends and you keep your NodeCoin.",
     "ui.hint.stamina_region": "A new region drains Stamina faster. Endurance Nodes take you deeper.",
     "ui.hint.no_buy": "Nothing to buy for a while: your build has hit a wall here. Retreat ends the run safely and keeps your NodeCoin. Spend it in the Node Tree, then come back stronger.",
     "ui.hint.late_fatigue": "A long run tires you out: from now on Stamina drains faster and faster. Make these floors count!",
@@ -2143,8 +2133,8 @@ UI_STRINGS = {
     "ui.guide.charge": "Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard.",
     "ui.guide.shop.title": "The Merchant is here",
     "ui.guide.shop": "Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.",
-    "ui.guide.over_cap.title": "Over the cap",
-    "ui.guide.over_cap": "This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives.",
+    "ui.guide.over_cap.title": "At the cap",
+    "ui.guide.over_cap": "This upgrade reached its cap (Lv 20): it can't go higher in this run. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left).",
     "ui.guide.auto_strike.title": "Auto-Strike",
     "ui.guide.auto_strike": "The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off.",
     "ui.guide.start_wave.title": "Ready when you are",

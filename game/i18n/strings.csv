@@ -97,18 +97,16 @@ ui.buy.x1,x1
 ui.buy.x10,x10
 ui.buy.max,Max
 ui.buy.cost,Cost: {cost}
-ui.buy.level,Lv {level}
-ui.buy.detail_dmg,Lv {level} · dmg ×{mult}
-ui.buy.detail_hp,Lv {level} · HP ×{mult}
-ui.buy.overcap,"Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes (Node Tree, Utility branch, left) raise the cap."
-ui.buy.detail_cap,{detail} · cap {cap}
-ui.buy.detail_overcap,{detail} · over cap
+ui.buy.level,Lv {level}/{cap}
+ui.buy.detail_dmg,Lv {level}/{cap} · dmg ×{mult}
+ui.buy.detail_hp,Lv {level}/{cap} · HP ×{mult}
+ui.buy.at_cap,"Lv {cap}/{cap}: this row is at its cap. Raise with Upgrade Cap node (Node Tree, Utility branch, left)."
+ui.buy.detail_at_cap,Lv {cap}/{cap} · Raise with Upgrade Cap node
 ui.majimon.evolve,Evolve
 ui.majimon.only_unlocked,Only unlocked classes
 ui.majimon.evolve_cost,Evolve · {cost}
 ui.majimon.star_cost,★{stars} · {cost}
 ui.majimon.evolve_unknown,?
-ui.majimon.evolve_unknown_tip,Buy this class's Evolve node in the Node Tree to unlock its evolution.
 ui.majimon.evolve_tip,Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price.
 ui.majimon.on_field,{form} ★{stars} on the field
 ui.majimon.evolved,{form} evolved! ★{stars}
@@ -117,8 +115,8 @@ ui.majimon.spread,Spread
 ui.majimon.target_tip,Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch.
 ui.upgrade.power,Majimon Power
 ui.upgrade.passives,Passives
-ui.buy.detail_passive,Lv {level} · power ×{mult}
-ui.buy.detail_skill,Lv {level} · skill ×{mult}
+ui.buy.detail_passive,Lv {level}/{cap} · power ×{mult}
+ui.buy.detail_skill,Lv {level}/{cap} · skill ×{mult}
 ui.upgrade.skills,Skill Mastery
 ui.fusion.inventory,Inventory
 ui.fusion.table,Fusion Table
@@ -130,7 +128,7 @@ ui.fusion.fee,Fee: {cost} MonCoin
 ui.fusion.reserve,Fusion Reserve
 ui.fusion.reserve_tip,Auto-buy keeps {pct}% of MonCoin for Fusion fees.
 ui.fusion.exclude,Excluded Classes
-ui.fusion.exclude_tip,Auto-buy never buys or evolves these classes.
+ui.fusion.exclude_tip,Auto-buy never evolves these classes.
 ui.fusion.ready,Ready
 ui.fusion.unknown,???
 ui.fusion.undiscovered,Undiscovered recipe
@@ -250,7 +248,7 @@ ui.climb.blitz_reward,Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin
 ui.climb.prep,"Spend your MonCoin, then start the floor."
 ui.hud.start_wave,Start Floor
 ui.nodes.start_floor,Start: Floor {floor}
-ui.nodes.start_floor_tip,The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.
+ui.nodes.start_floor_tip,The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); Head Start Nodes give the run its starting MonCoin.
 ui.climb.resolve,Resolve x{count}
 ui.climb.resolve_tip,"Resolve x{count}: +{pct}% damage, Max HP and Max Stamina. Each run that ends without a new Region Boss adds one. A new Region Boss halves it."
 ui.rebirth.title,Rebirth
@@ -334,7 +332,7 @@ ui.key.revive,Revive
 ui.key.select_card,Select Card
 ui.key.settings,Menu
 ui.hint.click,Click monsters to attack!
-ui.hint.stamina,Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.
+ui.hint.stamina,Stamina drains while you fight and never refills in a run. At 0 the run ends and you keep your NodeCoin.
 ui.hint.stamina_region,A new region drains Stamina faster. Endurance Nodes take you deeper.
 ui.hint.no_buy,"Nothing to buy for a while: your build has hit a wall here. Retreat ends the run safely and keeps your NodeCoin. Spend it in the Node Tree, then come back stronger."
 ui.hint.late_fatigue,A long run tires you out: from now on Stamina drains faster and faster. Make these floors count!
@@ -355,8 +353,8 @@ ui.guide.charge.title,The Boss is charging!
 ui.guide.charge,"Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard."
 ui.guide.shop.title,The Merchant is here
 ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
-ui.guide.over_cap.title,Over the cap
-ui.guide.over_cap,"This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives."
+ui.guide.over_cap.title,At the cap
+ui.guide.over_cap,"This upgrade reached its cap (Lv 20): it can't go higher in this run. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left)."
 ui.guide.auto_strike.title,Auto-Strike
 ui.guide.auto_strike,"The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
 ui.guide.start_wave.title,Ready when you are
@@ -531,7 +529,7 @@ node.wave_density_1.desc,"Each floor brings 10 more enemy slots per level; the f
 node.blast_radius_1.name,Blast Radius I
 node.blast_radius_1.desc,"Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +25% per level."
 node.head_start.name,Head Start I
-node.head_start.desc,"Each run starts with 5 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing: this money rebuilds your army. After Revive, build it, then press Start Floor."
+node.head_start.desc,"Each run starts with 10 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing; without this Node a run starts with 0 MonCoin. After Revive, spend it, then press Start Floor."
 node.auto_upgrade.name,Auto-Upgrade
 node.auto_upgrade.desc,Buys Realm Upgrades cheapest-first while MonCoin allows (switch on the Auto strip).
 node.auto_wave_start.name,Auto Floor Start
@@ -541,13 +539,13 @@ node.coin_gain_2.desc,MonCoin gain +35% per level.
 node.unlock_earth.name,Unlock: EajiMon
 node.unlock_earth.desc,Unlocks the EajiMon class.
 node.upgrade_cap_1.name,Upgrade Cap I
-node.upgrade_cap_1.desc,Realm Upgrade cap +20 per level (20 → 100). Levels above the cap cost far more.
+node.upgrade_cap_1.desc,Realm Upgrade cap +20 per level (20 → 40 → 60 → 80 → 100). A row at its cap goes no higher without it.
 node.node_harvester_1.name,Node Harvester I
 node.node_harvester_1.desc,NodeCoin gain +25% per level.
 node.earth_passive.name,EajiMon Passive
 node.earth_passive.desc,Activates the EajiMon Armor passive.
 node.head_start_2.name,Head Start II
-node.head_start_2.desc,Each run starts with 10 more floors' MonCoin income of its start floor per level.
+node.head_start_2.desc,Each run starts with 25 more floors' MonCoin income of its start floor per level.
 node.swift_march.name,Swift March
 node.swift_march.desc,Floor transition 2 s → 0.5 s.
 node.evolve_earth.name,Evolve: QuajiMon
@@ -567,7 +565,7 @@ node.coin_gain_3.desc,MonCoin gain +100% per level.
 node.evolve_void.name,Evolve: SinjiMon
 node.evolve_void.desc,Unlocks VajiMon → SinjiMon evolution.
 node.head_start_3.name,Head Start III
-node.head_start_3.desc,Each run starts with 15 more floors' MonCoin income of its start floor per level.
+node.head_start_3.desc,Each run starts with 60 more floors' MonCoin income of its start floor per level.
 node.fusion_synergy.name,Fusion Synergy
 node.fusion_synergy.desc,Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.
 node.upgrade_cap_2.name,Upgrade Cap II

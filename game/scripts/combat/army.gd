@@ -57,7 +57,7 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 		if int(run.base[cid]) > 0:
 			var base_form := _form(c, false, n * float(c["dmg"]) * cm * common, rate, float(c["crit"]) + crit_add, cdmg,
 				haste, skill_dmg * sk, backline.has(cid))
-			base_form["volley"] = n >= float(P["stack_tier_volley"])
+			base_form["volley"] = true   # every MajiMon fires a volley from the start (Round 49: Focus / Spread from the start)
 			out.append(base_form)
 		var s := int(run.evo_stars[cid])
 		if s > 0:

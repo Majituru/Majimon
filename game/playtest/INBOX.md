@@ -754,3 +754,12 @@ I. Update i18n (TR/EN), guides/tutorial, Run Summary hints, tests, GDD for all o
 ## Round 48 – info only: the user's own play this morning (pre-R47 build)
 Fresh profile, 8 runs ~20 min: run 1 ended at F1 by stamina in 20 s (max stamina 20 – a brand-new player's very first run lasts 20 s); F10 boss killed on its first try (run 4); F20 Ironbark died 60% -> 15% -> killed try 3. Keep in mind for the rebalance: the first run should not end in 20 s with zero stamina refill now gone.
 MC will do the functional check of H+G+C together with A+B (no game start while you are mid-change).
+
+## Round 49 – MC decisions on AG Review R47-1/R47-2 (please fold into your next parts)
+- Evolve price: fix it for the whole run (price taken at run start / start floor), so the 10-segment bar only ever fills while MonCoin grows. Never shrinks between floors.
+- "?" under a MajiMon before its Evolve node: no tooltip at all (user: "oyuncu ne olacağını bilmesin").
+- Field "xN" tags under single MajiMon: remove them (no count, no Lv tag on the field). Focus/Spread: show it from the start for every class instead of "from x3".
+- Fusion exclude tip: drop "buys or".
+- Old mid-run saves: if a resumed snapshot has an unlocked class with no unit, give it its 1 base unit; if it has both base and stars, keep the stars.
+- AG R47-1: boss ability hits must show the hit burst on the hero; Breath must not freeze the boss pose; monster TYPES must be random too (no fixed slot_role cycle) – user said "tamamı random".
+MC will do the in-game functional check once D+E+F is committed (no game start while you are changing files).

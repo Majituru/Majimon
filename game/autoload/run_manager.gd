@@ -54,8 +54,6 @@ var frenzy_t := 0.0                  # Soul Siphon: damage window after an execu
 var overheal := 0.0                  # Circle of Rebirth: overflow heal, fading over overheal_window_s
 var chain_n := 0                     # Chain Strike: Mouse strikes counted
 var heal_acc := 0.0                  # integer rule: fraction of healing waiting to become a whole point
-var floor_spent := 0.0               # Stamina spent in this floor's fight (the floor refund is a share of it)
-var floor_mc := 0.0                  # MonCoin earned on this floor (kills and boss; not chests): Profile.floor_coin at its end
 var intro_left := 0.0               # Revive intro: real seconds the run still waits before its first step (display only)
 var floor_snapshot: Dictionary = {}  # run state at the start of the current floor (save resumes from it; GDD 14.3)
 var _spend_t := 0.0                  # seconds since auto-buy last looked at the shop in a fight
@@ -101,12 +99,8 @@ func start_run(start := 0) -> void:
 	_refresh_stats()
 	var hs := StatSystem.add("head_start") + (float(GameData.P["swift_return_head_start"]) if Profile.has_rb("rb_swift_return")
 		else 0.0)
-	# start purse (decision 13 Dec 2026 (4)): a share of what the skipped floors paid last time; with no record,
-	# start_purse_floors floors of income
-	var purse := Formulas.start_purse(S, Profile.floor_coin_pairs())
-	if purse < 0.0:
-		hs += float(GameData.P["start_purse_floors"])
-	var mc := CombatSim.whole(purse) if purse > 0.0 else 0.0
+	# no start purse (Round 47 E): without Head Start a run starts with 0 MonCoin
+	var mc := 0.0
 	if hs > 0.0:
 		mc += CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
 			* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths))
@@ -248,6 +242,17 @@ func start_army() -> void:
 			run.upg["cp:" + cid] = vet
 
 
+## A run saved before Round 47 (units bought one by one) fits the one-MajiMon rule (Round 49): an unlocked class with
+## no MajiMon gets its base one; a class with both base units and stars keeps only the stars (Evolved).
+static func fix_old_army(r: RunState) -> void:
+	for c: Dictionary in GameData.classes:
+		var cid := str(c["id"])
+		if int(r.evo_stars[cid]) > 0:
+			r.base[cid] = 0
+		elif int(r.base[cid]) > 1 or (int(r.base[cid]) == 0 and Profile.class_unlocked(cid)):
+			r.base[cid] = 1
+
+
 ## Continues a saved run from the start of its floor (GDD 14.3): the floor snapshot, then the live card state and
 ## the floor's NodeCoin already paid (that part is not paid twice).
 func resume(saved: Dictionary) -> void:
@@ -256,6 +261,7 @@ func resume(saved: Dictionary) -> void:
 	run = RunState.new()
 	run.unpack(snap["run"])
 	run.unpack(live)
+	fix_old_army(run)
 	_reset_run_side()
 	var rng: Dictionary = snap["rng"]
 	RNG.set_states({"combat": str(rng["combat"]).to_int(), "card": str(live["card_rng"]).to_int(),
@@ -309,13 +315,13 @@ func refresh_hero_max_hp() -> void:
 
 
 ## Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). When it grows in a
-## run (a Merchant's Trail Ration, a card, a new Stamina step) the current Stamina grows by the same amount, so the
-## gain shows at once.
-func refresh_max_stamina() -> void:
+## run from a stat (a Merchant's Trail Ration, a card) the current Stamina grows by the same amount, so the gain shows at
+## once; a boss kill's Stamina step grows only the maximum (grow_current false: no refill on a clear, Round 47 D).
+func refresh_max_stamina(grow_current: bool = true) -> void:
 	var old := run.max_stamina
 	run.max_stamina = Formulas.max_stamina(StatSystem.add("stamina_add"), StatSystem.mult("stamina_pct"),
 		Formulas.stamina_steps(Profile.record_boss()))
-	if old > 0.0 and run.max_stamina > old and state != State.IDLE and state != State.END:
+	if grow_current and old > 0.0 and run.max_stamina > old and state != State.IDLE and state != State.END:
 		run.stamina = minf(run.max_stamina, run.stamina + run.max_stamina - old)
 		EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 
@@ -355,8 +361,6 @@ func _stamina_tick(dt: float) -> bool:
 	var room := maxf(0.0, run.stamina - 1.0) if state == State.BOSS else run.stamina
 	var spent := minf(room, stamina_drain_per_s() * dt)
 	run.stamina -= spent
-	if state == State.FIGHT:
-		floor_spent += spent
 	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
 	if run.stamina > 0.0:
 		return false
@@ -435,6 +439,9 @@ func _boss_kit_tick(dt: float) -> float:
 	for m: float in res["hits"]:
 		var per := minf(float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult(), boss_hit_cap())
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
+		var blow := ai.boss.duplicate()   # every ability hit flashes a burst on the hero (AG R47-1: one hit = one effect)
+		blow["ranged"] = false
+		EventBus.enemy_struck.emit(blow)
 	return total
 
 
@@ -768,8 +775,6 @@ func _pay(units: float, of_floor := 0, acc: Dictionary = {}, last := true) -> fl
 		mc = pay_mc
 		nc = pay_nc
 	run.moncoin += mc
-	if of_floor <= 0:
-		floor_mc += mc   # the floor's own income (a chest opened later is not counted)
 	EventBus.moncoin_paid.emit(mc)   # balance log only (Telemetry)
 	if FusionTable.unlocked():   # Fusion Reserve: this share of income is kept for Fusion fees (GDD 5.4)
 		run.fusion_bank += mc * float(Profile.automation["fusion_reserve"])
@@ -1011,7 +1016,6 @@ func _begin_floor() -> void:
 	floor_snapshot = {"run": run.pack(RunState.SNAPSHOT_KEYS), "rng": {"combat": str(RNG.combat_rng.state)}}
 	run.nc_floor_paid = 0.0
 	run.nc_floor_seen = 0.0
-	floor_mc = 0.0
 	SaveManager.request_save()
 	_stats_dirty = true   # region advantage changes with the floor
 	_refresh_stats()
@@ -1067,19 +1071,9 @@ func army_dps() -> float:
 	return float(pw["mouse_st"]) + float(pw["maj_st"]) + float(pw["mouse_aoe_sum"]) + float(pw["maj_aoe_sum"])
 
 
-## Floor-clear Stamina refund (GDD 2.6, decision 13 Dec 2026): a fought floor gives back a share of the Stamina spent in
-## its fight (floor_spent; the share shrinks with each new region of the run, Formulas.floor_refund); a boss kill and an
-## Overrun floor give none.
-func _refund_stamina() -> void:
-	run.stamina = minf(run.max_stamina, run.stamina + Formulas.floor_refund(run.floor_num, run.start_floor) * floor_spent)
-	floor_spent = 0.0
-	EventBus.stamina_changed.emit(run.stamina, run.max_stamina)
-
-
 ## Starts the current floor's enemy stream (GDD 2.3).
 func _start_fight() -> void:
 	combat.clear()
-	floor_spent = 0.0
 	combat.add_floor(run.floor_num, int(StatSystem.add("wave_density")), StatSystem.mult("enemy_speed_pct"), false,
 		Profile.asc, floor_count, floor_ramp())
 	_enter(State.FIGHT)
@@ -1089,8 +1083,7 @@ func _start_fight() -> void:
 ## floor, then the boss, a Boss Pass or the next floor.
 func _on_floor_fight_cleared() -> void:
 	EventBus.fight_cleared.emit(run.floor_num)
-	if state == State.FIGHT:
-		_refund_stamina()
+	if state == State.FIGHT:   # no Stamina comes back for a cleared floor (Round 47 D)
 		_drop_chest()
 		_merchant_visit()
 	if Formulas.is_boss_floor(run.floor_num):
@@ -1117,11 +1110,6 @@ func dev_boss(F: int) -> void:
 func _boss_heal() -> void:
 	run.hero_hp = minf(run.max_hp, run.hero_hp + Formulas.round_stat(run.max_hp * float(GameData.P["boss_kill_heal_pct"])))
 	EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
-
-
-## Records the MonCoin this floor paid (Profile.floor_coin, the start purse of later runs; decision 13 Dec 2026 (4)).
-func _record_floor_coin() -> void:
-	Profile.floor_coin[run.floor_num] = floor_mc
 
 
 ## Boss Pass: a boss already killed this cycle steps aside; coins, a heal and the Endless Ascension charge, no
@@ -1167,9 +1155,8 @@ func _on_boss_killed() -> void:
 	if state == State.BOSS and (secs <= 0.0 or state_t < secs):
 		Profile.stats["best_boss_kill_seconds"] = state_t
 	_boss_heal()
-	_record_floor_coin()   # before the run-ending boss floors too
 	SaveManager.request_save()
-	refresh_max_stamina()   # a new Record Boss may add a Max Stamina step: the Stamina grows by it (no refill)
+	refresh_max_stamina(false)   # a new Record Boss may add a Max Stamina step: only the maximum grows (Round 47 D)
 	EventBus.boss_killed.emit(F, first)
 	if F == int(GameData.P["act2_last_floor"]) and not Profile.crown:   # end of Act 2: rights still waiting are applied, no reset
 		Profile.grant_rebirth_steps(Profile.rebirth_rights())
@@ -1191,7 +1178,6 @@ func _on_boss_killed() -> void:
 ## Floor finished: card right every card_every_floors floors, then the floor transition (an Overrun floor has none:
 ## the next floor begins at once).
 func _floor_done() -> void:
-	_record_floor_coin()
 	EventBus.floor_cleared.emit(run.floor_num)
 	_card_right(run.floor_num, true)
 	if run.floor_num >= Formulas.max_floor(Profile.rebirths, Profile.crown):

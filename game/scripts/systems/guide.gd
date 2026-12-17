@@ -120,7 +120,7 @@ static func evolve_class(run: RunState) -> String:
 	return ""
 
 
-## The first always-visible Upgrade row over its soft cap ("" when none): the Upgrade Cap hint (MC Round 9b).
+## The first Upgrade row at its hard cap ("" when none): the Upgrade Cap hint (MC Round 9b; Round 47 F).
 static func over_cap_line(run: RunState) -> String:
 	if run == null:
 		return ""
@@ -128,7 +128,7 @@ static func over_cap_line(run: RunState) -> String:
 	lines.assign(Spending.ALWAYS_LINES)
 	lines.append_array(Spending.class_lines(run))   # MajiMon Power rows too (AG Review 24)
 	for line: String in lines:
-		if not line.begins_with("sk:") and Spending.over_cap(run, line):
+		if Spending.at_cap(run, line):
 			return line
 	return ""
 

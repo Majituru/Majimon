@@ -23,9 +23,9 @@
 - **Hasar etkisi:** `M(L) = (1 + {{P:upg_dmg_linear}} × L) × {{P:upg_dmg_step}}^(L/10)`. Üs süreklidir; Godot'ta `pow(2.0, L / 10.0)`.
 - **Hero Vitality etkisi:** `V(L) = (1 + {{P:upg_hp_linear}} × L) × {{P:upg_hp_step}}^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
 - **Pasif etkisi:** `P(L) = 1 + {{P:upg_passive_linear}} × L` (§4.4).
-- **Yumuşak tavan (Denge v3.1, §18.2):** her satırın tavanı `{{P:upgrade_cap_base}} + Upgrade Cap I/II`'dir; sırasıyla 20 → 100 → 250. Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner. **Tavan alımı durdurmaz, pahalılaştırır:** tavanın üstündeki n. seviyenin fiyatı ayrıca `{{P:upgrade_overcap_growth}}^n` ile çarpılır (`UpgradeCost(satır, L, tavan) = round_coin(taban × {{P:upgrade_cost_growth}}^L × {{P:upgrade_overcap_growth}}^max(0, L − tavan + 1))`).
-  - **Neden:** sert tavanda, Rebirth MonCoin çarpanı yüzünden Act 2'de tüm satırlar ilk 15–30 katta doluyor, oyuncu 5–40 dakika boyunca hiçbir şey satın alamıyordu (oyuncu tipi testi, §16.8). Yumuşak tavanla MonCoin her an bir işe yarar; run içinde en uzun alımsız süre {{X:idle_max_s}} sn'dir (hedef ≤ {{X:idle_target_s}} sn).
-  - Arayüzde satır tavana yaklaşınca "cap N" yazar; tavanın üstünde bu ayrıntı satırı altın olur ve fiyat ipucu ek çarpanı açıklar.
+- **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `{{P:upgrade_cap_base}} + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (40 / 60 / 80 / 100), Upgrade Cap II +50 (250). Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × {{P:upgrade_cost_growth}}^L)`).
+  - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve ve sonraki ★ aşamalarıdır (sınırsız, her biri ×{{P:evolve_cost_growth}}).
+  - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve "Lv 20/20 · Raise with Upgrade Cap node" der, düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
 - **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^{{P:class_power_growth_share}}`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
 
@@ -34,7 +34,7 @@
 ### 5.3. Birim Eşdeğeri, Evolve ve Fusion Fiyatları
 
 - **Birim alımı yoktur (karar 17 Aralık 2026, Round 47 A):** sınıf başına tek MajiMon; gücünün birim eşdeğeri MajiMon Power seviyesinden gelir (§4.2). Trainer I–III Node'ları MajiMon Power satırlarının fiyatını düşürür.
-- **Evolve:** katın {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
+- **Evolve:** run'ın başlangıç katının {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
 - **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
 
 {{T:unit_cost}}
