@@ -14,7 +14,7 @@
 ## 0. Hızlı bakış
 
 **Oyun:** Majimon. 2D pixel-art, top-down, elemental-fusion roguelite incremental. 200 kat hikâye, F201–F999 arası Endless.
-**Motor:** Godot 4.7 ve GDScript (statik tipli). Hedef platform Steam (Windows, Linux, Steam Deck).
+**Motor:** Godot 4.8 ve GDScript (statik tipli). Hedef platform Steam (Windows, Linux, Steam Deck).
 **Dil:** oyuncunun gördüğü her metin **yalnızca İngilizce**dir. Tasarım belgeleri ve bu belge Türkçedir.
 
 | Katman | Durum | Nerede |
@@ -23,7 +23,7 @@
 | Oyun verisi (şema 2.0) | Tamamlandı. 14 JSON, `strings.csv` (840 anahtar), 804 test vektörü | `godot_data/` |
 | Üretim ve denetim araçları | Tamamlandı. `crosscheck.py` tüm kontrollerden geçiyor. | `tools/` |
 | Kod haritası, teknik belge, değişiklik günlüğü | Kuruldu | `docs/`, `CLAUDE.md` |
-| **Godot projesi** | Kuruldu (Godot 4.7). Kodlama sırası §4.9'da. | `game/` |
+| **Godot projesi** | Kuruldu (Godot 4.8; 17 Aralık 2026'da 4.7'den geçildi). Kodlama sırası §4.9'da. | `game/` |
 
 **Nereden başlanır:**
 
@@ -71,7 +71,7 @@ MajiMon-Planing/
 │   ├── art_flip.json, art_opts.json, art_maps.json   Elle: çevrilecek sprite'lar, kesme ve harita ayarları
 │   └── art_raw/               PixelLab'in ham pixel art çıktıları (işlenmeden önce)
 ├── Majimon Character & Maps/  Kullanıcının konsept görselleri (yalnızca girdi; oyuna doğrudan girmez)
-└── game/                      Godot projesi (= res://), Godot 4.7 (§4.1)
+└── game/                      Godot projesi (= res://), Godot 4.8 (§4.1)
     └── art/                   ÜRETİLİR (art_import.py): hero, companion, majimon, fusion, enemy, cards, regions
 ```
 
@@ -174,7 +174,7 @@ GDD'deki `CardOffer.gd` adı = `card_offer.gd` dosyası, içinde `class_name Car
 ```
 game/
 ├── project.godot    main_scene = scenes/main.tscn; autoload sırası §4.2
-├── autoload/        event_bus.gd · game_data.gd · rng.gd · profile.gd · stat_system.gd · save_manager.gd · run_manager.gd · steam_bridge.gd · audio.gd (§4.22) · telemetry.gd (§4.23) · test_clicker.gd (§4.24)
+├── autoload/        event_bus.gd · game_data.gd · rng.gd · profile.gd · stat_system.gd · save_manager.gd · run_manager.gd · steam_bridge.gd · audio.gd (§4.22) · telemetry.gd (§4.23) · test_clicker.gd (§4.24) · test_bridge.gd (§4.26)
 ├── audio/           ← tools/audio_import.py: sfx/*.wav · music/*.mp3 · index.json. ELLE DÜZENLENMEZ.
 ├── data/            ← godot_data/*.json (test_vectors hariç). ELLE DÜZENLENMEZ.
 ├── i18n/            ← godot_data/i18n/strings.csv (+ Godot'un ürettiği strings.en.translation)
@@ -205,6 +205,7 @@ Proje Ayarları → Autoload sırası (yukarıdan aşağı; her biri yalnızca k
 | 9 | `Audio` | `autoload/audio.gd` | Efektler ve müzik (§4.22) | — |
 | 10 | `Telemetry` | `autoload/telemetry.gd` | Denge günlüğü (§4.23): oturum başına bir CSV, run başına bir özet; yalnızca dinler, oyunu değiştirmez | — |
 | 11 | `TestClicker` | `autoload/test_clicker.gd` | YALNIZCA TEST: insan hızında tıklama benzetimi (§4.24), F10, [ / ], F11, yalnızca debug sürümünde; oyun kuralı değiştirmez | — |
+| 12 | `TestBridge` | `autoload/test_bridge.gd` | YALNIZCA TEST: dış tester köprüsü (§4.26); `--test-bridge=<port>` + `--save-dir=` ile açılır, saati tutar, oyunu veri olarak okur; yalnızca debug sürümünde | — |
 
 **Statik sınıflar (autoload DEĞİL):** `Formulas` (`scripts/systems/formulas.gd`) ve `NumberFormat` (`scripts/systems/number_format.gd`).
 Dosyada `class_name` vardır ve yalnızca `static func` bulunur; çağrı `Formulas.hp(F)` biçimindedir.
@@ -369,7 +370,7 @@ Paket `CombatSim.add_floor` (`Formulas.horde_size`), üyeler `CombatSim.alive_me
 
 ### 4.22. Ses ve müzik (`Audio`; GDD §13.3, §18; 10 Aralık 2026 (3))
 
-Tarif `tools/audio.json` + `tools/audio_import.py` → `game/audio/index.json`; çalan `Audio` autoload'u (`game/autoload/audio.gd`). → Ayrıntı: `docs/archive/TECHNICAL_details.md` (aynı başlık).
+Tarif `tools/audio.json` + `tools/audio_import.py` → `game/audio/index.json`; çalan `Audio` autoload'u (`game/autoload/audio.gd`). Müzik döngüsü: çözücünün saati aracınkinden geç olabilir (Godot 4.8 LAME boşluksuz başlığını uygulamaz, 26–45 ms); `audio.gd` döngü başını dosya sonuyla aynı kadar kaydırır, en çok `game/autoload/audio.gd::MP3_SHIFT_MAX`. → Ayrıntı: `docs/archive/TECHNICAL_details.md` (aynı başlık).
 
 ### 4.23. Denge günlüğü (`Telemetry`; test telemetrisi, 12 Aralık 2026)
 
@@ -382,6 +383,10 @@ Tarif `tools/audio.json` + `tools/audio_import.py` → `game/audio/index.json`; 
 ### 4.25. Test raporu kuralları (GDD §2.4, §2.6, §3.5, §4, §5.4.1, §6; karar 12 Aralık 2026 (3))
 
 12 Aralık 2026 (3) test raporu kuralları (Stamina, başlangıç katı, Armor, yetenek alanları, ilk kesim, tüccar, Node fiyatı): kodda nerede oldukları arşivde. → Ayrıntı: `docs/archive/TECHNICAL_details.md` (aynı başlık).
+
+### 4.26. Tester köprüsü (`TestBridge`; YALNIZCA TEST, 17 Aralık 2026)
+
+`game/autoload/test_bridge.gd`, yalnızca debug sürümünde ve `--test-bridge=<port>` + `--save-dir=<klasör>` ile; `127.0.0.1`'de satır başına bir JSON komutu dinler, oyunu tutar (sahne ağacı duraklar) ve yalnızca `advance` ile ilerletir. → Ayrıntı: `docs/archive/TECHNICAL_details.md` (aynı başlık).
 
 ## 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri)
 
@@ -530,6 +535,7 @@ Godot sütunundaki dosyalar **planlanandır**. Dosya yazılınca referans `` `ga
 | Sağ panel (Upgrade satırları, MajiMon sekmesi) | — | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` `game/scenes/ui/right_panel.gd::_make_card` | §12 |
 | Kayıt (atomik yazma, `.bak`, göç, profil yuvaları, kayıt silme) | — | `game/autoload/save_manager.gd::write_slot` `game/autoload/save_manager.gd::delete_slot` `game/scenes/main.gd::_delete_profile` `game/scenes/ui/main_menu.gd::_delete_button` `game/autoload/save_manager.gd::read_slot` `game/autoload/save_manager.gd::migrate` `game/autoload/save_manager.gd::load_slot` `game/autoload/save_manager.gd::request_save` `game/autoload/profile.gd::to_dict` `game/autoload/profile.gd::from_dict` | §14.3 |
 | Test tıklayıcısı (F10, [ / ], F11, insan hızında tıklama, yalnızca debug) | — | `game/autoload/test_clicker.gd::tick` `game/autoload/test_clicker.gd::target` `game/autoload/test_clicker.gd::_send` `game/autoload/test_clicker.gd::set_on` `game/autoload/test_clicker.gd::step_rate` `game/autoload/test_clicker.gd::next_rate` `game/autoload/telemetry.gd::_on_test_clicker` `game/scenes/realm/world_view.gd::_unhandled_input` | §14 |
+| Tester köprüsü (dış tester: saat tutma, `advance`, `observe`, olaylar; yalnızca debug) | — | `game/autoload/test_bridge.gd::_run` `game/autoload/test_bridge.gd::_start_advance` `game/autoload/test_bridge.gd::_finish_advance` `game/autoload/test_bridge.gd::_blocked` `game/autoload/test_bridge.gd::observe` `game/autoload/test_bridge.gd::_event` `game/autoload/test_bridge.gd::_act` `game/autoload/test_bridge.gd::_hold` | §14 |
 | Denge günlüğü (oturum CSV'si, run özeti, F9 yolu) | — | `game/autoload/telemetry.gd::_start` `game/autoload/telemetry.gd::_log` `game/autoload/telemetry.gd::_write_summary` `game/autoload/telemetry.gd::_killer` `game/autoload/telemetry.gd::_show_path` `game/autoload/run_manager.gd::_pay` `game/autoload/profile.gd::buy_node` | §14 |
 | Kat başından devam, NC koruması, kart hakkı tekrarı | — | `game/autoload/run_manager.gd::resume` `game/autoload/run_manager.gd::save_dict` `game/autoload/run_manager.gd::_begin_floor` `game/autoload/run_manager.gd::_pay` `game/scripts/systems/run_state.gd::pack` `game/scripts/systems/run_state.gd::unpack` | §14.3 |
 | Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | — | `game/autoload/profile.gd::save_template` `game/autoload/profile.gd::apply_template` `game/scenes/ui/node_tree_screen.gd::_build_templates` | §6.1 |

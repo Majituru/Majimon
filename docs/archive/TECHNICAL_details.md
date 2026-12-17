@@ -447,6 +447,20 @@ Godot sürümleri stat toplamını (`StatSystem.add(...)`) argüman olarak alır
 - **Node fiyatları:** 2. kademe duvarlarının seviye hedef katları `NODE_LEVEL_TF_FIX` ile `content_levels.json`'ın önüne geçer (`tools/content.py::apply_level_costs`); basamak kuralı son seviyeyi bir merdiven adımından az aşan üst basamağı da araya çeker (`tools/content.py::apply_ladders`).
 - **Senaryo testi 7:** F100 senaryosunun hasar toleransı 1.00'dır (yetenek alanları kalabalık akışta ~%10–15 daha fazla canavarın kahramana ulaşmasına yol açtı), F100 ordusunun Vitality'si 161, sınıf gücü 201, Mouse 174; F60 ordusunun sınıf gücü 99, Mouse 90 (`tools/export_json.py`; 13 Aralık 2026 (4): kat başına sürü ve kapasite F60 katını Kat Öfkesi'ne sokuyor, F100'de Godot hasarını sim'in +%119'una çıkarıyordu).
 
+
+### 4.26. Tester köprüsü (`TestBridge`; YALNIZCA TEST, 17 Aralık 2026)
+
+Amaç: dış bir tester (MCP üzerinden Claude) oyunu ekran görüntüsüyle değil veriyle, kendi hızında oynar. Oyun kuralı değiştirmez; oyunun kendi fonksiyonlarını çağırır.
+
+- **Açılış:** `Godot --headless --fixed-fps 60 --path game -- --test-bridge=<port> --save-dir=<klasör>`. Debug sürümü, port ve `--save-dir` üçü de gerekir (oyuncunun kendi kaydı asla oynanmaz); biri eksikse köprü kapalı kalır. `--fixed-fps 60` ile oyun saati gerçek zamana bağlı değildir, makinenin hızında akar. Açılış bu makinede ~20–25 sn sürer; istemci bağlanana dek yeniden dener.
+- **Saat:** köprü oyunu tutar (`_hold`: `get_tree().paused`); savaş, sayaçlar ve ekranlar durur. Köprünün kendisi `PROCESS_MODE_ALWAYS`'tir. Oyun zamanı yalnızca `advance` sırasında geçer (`game_t`).
+- **Protokol:** satır başına bir JSON nesnesi, yanıt da tek satır (`id` geri döner). Komutlar (`_run`): `hello`, `observe`, `advance {seconds, until: [olay…], speed}`, `act {what}`, `quit`.
+- **`advance` ne zaman durur** (`stopped_by`): süre doldu (`time`), beklenen olay geldi (olay adı ya da `state:<AD>`), ya da oyun oyuncuyu bekliyor (`_blocked`: `guide_open`, `card_open`, `paused`, `prep`). Yanıt geçen oyun süresini (`elapsed`), gerçek süreyi (`real_s`), olayları ve yeni durumu taşır.
+- **Olaylar:** `EVENTS` tablosundaki `EventBus` sinyalleri oyun zamanıyla kaydedilir (`_event`), bir sonraki yanıtla gider; en çok `EVENT_LIMIT` olay tutulur.
+- **Durum** (`observe`): ekran adı (ekran betiğinin dosya adı), oyunu neyin beklettiği, run (durum, kat, can, Stamina, MonCoin, canavarlar rol başına, Boss canı, sandıklar, bekleyen kart, tüccar, ordu, Upgrade seviyeleri) ve profil (coin'ler, Node'lar, Rekor Boss).
+- **Eylemler** (`_act`; adım 1'de yalnızca run'lar arası): `revive` (`main.gd::revive`), `start_floor` (`RunManager.leave_prep`), `next` (ara sahne paneli / run bitiş yazısı), `continue` (ekranın `finished` sinyali).
+- **Sırada:** alım, kart, tüccar, yetenek, Node eylemleri ve el modeli (`TestClicker` üstüne); MCP sunucusu `tools/tester_mcp/`.
+
 ## 11. Açık işler
 
 | Konu | Not |

@@ -2,6 +2,16 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.77 – Godot 4.8 (2026-12-17)
+- Proje Godot 4.8'e geçti (`project.godot` features 4.8; CLAUDE.md / TECHNICAL sürüm satırları); `--import` dosya değiştirmedi, 56 betik hatasız yüklendi.
+- 4.8 MP3'ün LAME boşluksuz başlığını (başlangıç gecikmesi + son dolgu) uygulamıyor: parça 26–45 ms uzun ölçülür; `audio.gd` döngü kaydırmasının tavanı 20 ms → `MP3_SHIFT_MAX` (50 ms, iki kare), ses testi kaydırmayı başa ve sona birlikte uygular.
+- Godot tam paket 4.8'de: senaryo sayıları 4.7 ile birebir; savaş adımı 5,7 → 5,0 ms. v0.59 arşive.
+
+## update-v0.77 – Tester bridge, step 1 (clock + observe) (2026-12-17)
+- Yeni `TestBridge` autoload'u (`game/autoload/test_bridge.gd`, yalnızca debug + `--test-bridge=<port>` + `--save-dir=`): dış tester oyunu `127.0.0.1` üzerinden JSON komutlarıyla sürer; oyun durur, yalnızca `advance` ile ilerler, durum veri olarak okunur.
+- Neden: ekran görüntüsüyle test anlık tepki veremiyordu (kullanıcı isteği 17 Aralık 2026); bu, tester MCP'sinin ilk adımı.
+- Doğrulama: başsız oyuna bağlanıldı, ilk run başlatılıp ölüme kadar ilerletildi (10 sn savaş ~1,5 sn'de), `run_ended` olayı ve Özet ekranı okundu. Godot 4.8 ile tam paket: aşağıdaki sonuç. v0.57 arşive.
+
 ## update-v0.73 – Round 42 (Boss win + Stamina cause, tree view after Rebirth) (2026-12-14)
 - Boss kesiminden hemen sonra Stamina biten run'ın Özet sebebi artık "Boss defeated, Stamina spent" (`RunState.kills_at_boss_win`); önce yenilgi gibi "Out of Stamina" yazıyordu.
 - Node ağacının saklanan görünümü yalnızca aynı Rebirth sayısında geri gelir; Rebirth'ten sonra ağaç Root'ta açılır (`node_tree_screen.gd::_kept_rebirths`).
@@ -16,13 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Zayıf nokta artık HUD kartlarının altına düşmüyor (`RunManager.weak_bounds` ← `world_view.gd::WEAK_SAFE`): MC'nin tıklamalarını kart yutuyordu, test tıklayıcısı arayüzü atladığı için kesebiliyordu.
 - Boss savaşında üst çubuk Boss'un kalan canını gösterir (önce hep doluydu); Özet düğmeleri `P.summary_click_guard_s` tıklanmaz.
 - Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık; yükleme 54/0. v0.53 arşive.
-
-## update-v0.59 – Round 32 (current HP grows with Max HP) (2026-12-14)
-- Run içinde Max HP her büyüdüğünde (Vitality, kart, mal, sahneye giren sınıfın pasifi) mevcut can da o kadar artar (`RunManager.refresh_hero_max_hp`; önce yalnızca Vitality); MC'nin run'ı 6.15K / 9.23K canla başlıyordu.
-- Resolve'un yeni Boss'ta yarıya inmesi kullanıcı kararı (13 Aralık 2026 (14)); büyük adımlarla 8 → 4 yükün etkisi yarıdan çok düşüyor, kullanıcıya soruldu.
-- Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık. v0.52 arşive.
-
-## update-v0.57 – Round 31 (Resolve helps a stuck player sooner) (2026-12-14)
-- MC'nin F40 Tempest Roc'u 6 deneme sürüyordu (her Node'u alan oyuncu): Resolve'un büyük adımı 2. yükten, yük başına +%50 (`resolve_late_from` 2, `resolve_late_per_stack` 0.5); HUD Resolve ipucu `Formulas.resolve_bonus`'u gösterir.
-- Boss canı / hasarı değişmedi (Godot ve sim'de aynı formül; Boss hasarını düşürmek ilk Boss'u 6.5 dk'ya çekiyordu).
-- Sim (3 tohum, iki politika): Boss denemeleri ≤ 4, Act 1 2.51–2.56 sa. Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık. v0.51 arşive.

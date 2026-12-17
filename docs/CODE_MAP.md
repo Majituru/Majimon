@@ -107,6 +107,7 @@
 | Sağ panel (Upgrade satırları, MajiMon sekmesi) | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` · `game/scenes/ui/right_panel.gd::_make_card` |
 | Kayıt (atomik yazma, .bak, göç, profil yuvaları, kayıt silme) | `game/autoload/save_manager.gd::write_slot` · `game/autoload/save_manager.gd::delete_slot` · `game/scenes/main.gd::_delete_profile` · `game/scenes/ui/main_menu.gd::_delete_button` · `game/autoload/save_manager.gd::read_slot` · `game/autoload/save_manager.gd::migrate` · `game/autoload/save_manager.gd::load_slot` · `game/autoload/save_manager.gd::request_save` · `game/autoload/profile.gd::to_dict` · `game/autoload/profile.gd::from_dict` |
 | Test tıklayıcısı (F10, [ / ], F11, insan hızında tıklama, yalnızca debug) | `game/autoload/test_clicker.gd::tick` · `game/autoload/test_clicker.gd::target` · `game/autoload/test_clicker.gd::_send` · `game/autoload/test_clicker.gd::set_on` · `game/autoload/test_clicker.gd::step_rate` · `game/autoload/test_clicker.gd::next_rate` · `game/autoload/telemetry.gd::_on_test_clicker` · `game/scenes/realm/world_view.gd::_unhandled_input` |
+| Tester köprüsü (dış tester: saat tutma, advance, observe, olaylar; yalnızca debug) | `game/autoload/test_bridge.gd::_run` · `game/autoload/test_bridge.gd::_start_advance` · `game/autoload/test_bridge.gd::_finish_advance` · `game/autoload/test_bridge.gd::_blocked` · `game/autoload/test_bridge.gd::observe` · `game/autoload/test_bridge.gd::_event` · `game/autoload/test_bridge.gd::_act` · `game/autoload/test_bridge.gd::_hold` |
 | Denge günlüğü (oturum CSV'si, run özeti, F9 yolu) | `game/autoload/telemetry.gd::_start` · `game/autoload/telemetry.gd::_log` · `game/autoload/telemetry.gd::_write_summary` · `game/autoload/telemetry.gd::_killer` · `game/autoload/telemetry.gd::_show_path` · `game/autoload/run_manager.gd::_pay` · `game/autoload/profile.gd::buy_node` |
 | Kat başından devam, NC koruması, kart hakkı tekrarı | `game/autoload/run_manager.gd::resume` · `game/autoload/run_manager.gd::save_dict` · `game/autoload/run_manager.gd::_begin_floor` · `game/autoload/run_manager.gd::_pay` · `game/scripts/systems/run_state.gd::pack` · `game/scripts/systems/run_state.gd::unpack` |
 | Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | `game/autoload/profile.gd::save_template` · `game/autoload/profile.gd::apply_template` · `game/scenes/ui/node_tree_screen.gd::_build_templates` |
@@ -186,6 +187,7 @@
 | `game/autoload/stat_system.gd` | extends Node — Stat aggregation (GDD 3.6 / 15.3): pct stats add within a source and multiply across sources. |
 | `game/autoload/steam_bridge.gd` | extends Node — Steamworks wrapper (GDD 14.6): uses GodotSteam when its "Steam" singleton exists and Steam starts; otherwise it is |
 | `game/autoload/telemetry.gd` | extends Node — Balance log (test telemetry): one CSV per game session and one summary CSV per run under user://telemetry, each with a |
+| `game/autoload/test_bridge.gd` | extends Node — TEST-ONLY bridge for an outside tester (debug builds only; user request 17 Dec 2026): with --test-bridge=<port> and |
 | `game/autoload/test_clicker.gd` | extends Node — TEST-ONLY human click simulator (balance testing, debug builds only; user request 12 Dec 2026): F10 turns it on / off, |
 | `game/scenes/main.gd` | extends Control — Root scene: switches between Main Menu, Realm, Summary, cutscenes, Node Tree and Rebirth. Esc opens the game menu |
 | `game/scenes/main.tscn` | kök: Main (Control) · 1 node · script: res://scenes/main.gd |
@@ -910,6 +912,7 @@ _extends Node — Sound and music (GDD 13.3, TECHNICAL 4.22). Data: res://audio/
 | `DENSITY_DB` | const | Same-sound density: every copy already playing lowers a new one by this much (dB), so a crowd stays one layer. |
 | `AUTO_DB` | const | Auto-Strike's landing is this much softer than a click's (automation stays in the background). |
 | `UI_CLICK_WINDOW` | const | A sound effect started within this many seconds of a UI button press replaces the plain click. |
+| `MP3_SHIFT_MAX` | const | Largest clock shift between the MP3 decoder and tools/audio_import.py (two 1152-sample frames at 48 kHz). |
 | `SCREEN_KEYS` | const | Script file name of a screen -> screen_music key. |
 | `_ready()` | func | Builds the sound pool and the two music players, loads the index and connects the game events. |
 | `_exit_tree()` | func | On quit: stops every player and lets the streams go (nothing plays or stays loaded past the tree). |
@@ -1281,6 +1284,35 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `_stamp()` | func | Local time as YYYYMMDD_HHMMSS. |
 | `_unique(stem: String)` | func | A file name (stem + ".csv", then _2, _3 ...) that exists neither in dir nor in mirror_dir, so no old log or copy is |
 | `_show_path()` | func | Shows the absolute path of the session log for NOTICE_S seconds. |
+
+### game/autoload/test_bridge.gd
+
+_extends Node — TEST-ONLY bridge for an outside tester (debug builds only; user request 17 Dec 2026): with --test-bridge=<port> and_
+
+| Sembol | Tür | Açıklama |
+|---|---|---|
+| `VERSION` | const | Protocol version the tester's side checks on "hello". |
+| `HOLD_SLEEP_MS` | const | Milliseconds the held game sleeps per frame (a fixed-fps game would spin at full CPU while it waits). |
+| `EVENTS` | const | Signals of EventBus the bridge records as events: name -> argument names. |
+| `EVENT_LIMIT` | const | Events kept between two replies at most (the oldest go first; a long advance through hordes stays small). |
+| `_ready()` | func | Starts listening when the game was started for a tester; a release build or a missing flag leaves the bridge off. |
+| `_watch(sig: String, n: int)` | func | Records one EventBus signal as an event (a signal's argument count decides the handler). |
+| `_event(sig: String, args: Array)` | func | Adds an event with the game time it happened at; an event the running advance waits for stops it. |
+| `_hold()` | func | Holds the game: the scene tree is paused, so nothing moves (combat, timers, screens) until the next advance. |
+| `_physics_process(delta: float)` | func | Counts the game time of an advance and ends it: its time is up, a waited event came, or the game waits for the player. |
+| `_blocked()` | func | Why the game cannot go on without the player ("" = it can): a guide, the Card Pick screen, a pause or the Revive stop. |
+| `_finish_advance()` | func | Ends the advance in progress: holds the game and answers with why it stopped, the events and the new state. |
+| `_process(_delta: float)` | func | Takes the tester's connection and commands (one JSON object per line); a held game sleeps a little every frame. |
+| `_read_lines()` | func | Splits the received bytes into lines and runs each complete one. |
+| `_run(msg: Dictionary)` | func | Runs one command. Every command but "advance" answers at once; none of them lets game time pass. |
+| `_start_advance(id: Variant, msg: Dictionary)` | func | Lets the game run for "seconds" of game time (default 1), or until one of the "until" events, or until the game |
+| `_act(what: String)` | func | Does one thing the player can do right now; returns "" or why it cannot be done. (Step 1: the screens between runs.) |
+| `_banner()` | func | The run end banner while it is up (null otherwise). |
+| `_screen_name()` | func | Name of the screen the player is on: the file name of its script ("main_menu", "realm", "node_tree_screen"...). |
+| `_reply(id: Variant, out: Dictionary, with_state: bool)` | func | Answers a command: its own fields, the events since the last answer and (with_state) what the player sees now. |
+| `_send(out: Dictionary)` | func | Sends one JSON line to the tester. |
+| `observe()` | func | What the player sees now, as data: the screen, what holds the game, the run and the profile. |
+| `_plain(v: Variant)` | func | Turns a signal argument into something JSON can carry. |
 
 ### game/autoload/test_clicker.gd
 
@@ -2768,6 +2800,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 4.23. Denge günlüğü (`Telemetry`; test telemetrisi, 12 Aralık 2026)
   - 4.24. Test tıklayıcısı (`TestClicker`; YALNIZCA TEST, 12 Aralık 2026)
   - 4.25. Test raporu kuralları (GDD §2.4, §2.6, §3.5, §4, §5.4.1, §6; karar 12 Aralık 2026 (3))
+  - 4.26. Tester köprüsü (`TestBridge`; YALNIZCA TEST, 17 Aralık 2026)
 - 5. Formül referansı (Godot `Formulas` ↔ simülatör ↔ test vektörleri)
 - 6. Veri sözleşmeleri (`godot_data` → `res://`)
 - 7. Eylem dizini

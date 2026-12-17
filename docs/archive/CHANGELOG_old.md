@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.77 ile taşındı) update-v0.59 – Round 32 (current HP grows with Max HP) (2026-12-14)
+- Run içinde Max HP her büyüdüğünde (Vitality, kart, mal, sahneye giren sınıfın pasifi) mevcut can da o kadar artar (`RunManager.refresh_hero_max_hp`; önce yalnızca Vitality); MC'nin run'ı 6.15K / 9.23K canla başlıyordu.
+- Resolve'un yeni Boss'ta yarıya inmesi kullanıcı kararı (13 Aralık 2026 (14)); büyük adımlarla 8 → 4 yükün etkisi yarıdan çok düşüyor, kullanıcıya soruldu.
+- Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık. v0.52 arşive.
+
+
 ## (özet, update-v0.73 ile taşındı) update-v0.56 – Round 30 (no baked-in effects in MajiMon clips, summary check) (2026-12-14)
 - 18 Majimon formunun saldırı / yetenek klibi de `scrub_effects` ile temizlendi (FajiMon'un ağız ateşi; hamle sağa, `facing`); evo_void yeteneği ve evo_light saldırısı için `art_anims.json` classes `scrub_evo_*` aralığı.
 - Özet kilitlenmesi (MC Round 30): çalışan oyun v0.55'in `summary.gd`'sini eski `RunState` ile yeniden yükledi; yeni açılışta yok. Özet'in sonuna dek kurulduğunu sınayan test eklendi.

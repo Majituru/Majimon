@@ -14,6 +14,8 @@ const DENSITY_DB := 2.5
 const AUTO_DB := -6.0
 ## A sound effect started within this many seconds of a UI button press replaces the plain click.
 const UI_CLICK_WINDOW := 0.05
+## Largest clock shift between the MP3 decoder and tools/audio_import.py (two 1152-sample frames at 48 kHz).
+const MP3_SHIFT_MAX := 0.05
 ## Script file name of a screen -> screen_music key.
 const SCREEN_KEYS := {"main_menu": "menu", "cutscene": "story", "node_tree_screen": "nodes", "summary": "summary",
 	"rebirth_screen": "rebirth", "ascension_screen": "rebirth", "achievements_screen": "achievements", "realm": "realm"}
@@ -114,9 +116,10 @@ func _load_index() -> void:
 		if ResourceLoader.exists(str(e["file"])):
 			var s: AudioStream = load(str(e["file"]))
 			if s is AudioStreamMP3:
-				# the decoder starts up to ~11 ms later than the tool measured; the file ends at loop_end on that
-				# same clock, so the loop start moves by the same shift
-				var shift := clampf(s.get_length() - float(e["loop_end"]), 0.0, 0.02)
+				# the decoder's clock runs later than the tool's: up to ~11 ms in Godot 4.7; Godot 4.8 ignores the LAME
+				# gapless header (encoder delay + end padding), 26-45 ms. The file ends at loop_end on that same clock,
+				# so the loop start moves by the same shift (at most MP3_SHIFT_MAX: two MP3 frames)
+				var shift := clampf(s.get_length() - float(e["loop_end"]), 0.0, MP3_SHIFT_MAX)
 				(s as AudioStreamMP3).loop = true
 				(s as AudioStreamMP3).loop_offset = float(e["loop_start"]) + shift
 			e["stream"] = s

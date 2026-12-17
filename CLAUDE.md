@@ -130,5 +130,5 @@ Godot testleri (eklentisiz; tüm formül vektörleri + NumberFormat; çıkış k
 ## Ortam
 
 - Python araçları: `openpyxl`, `python-docx`, `formulas` (`tools/requirements.txt`). Node: npm `docx`. `build_map.py` yalnızca standart kütüphaneyle çalışır.
-- Godot projesi `game/` (Godot 4.7; CLI `/Applications/Godot.app/Contents/MacOS/Godot`). `export_json.py` `godot_data/` içeriğini oraya kopyalar (TECHNICAL §6).
+- Godot projesi `game/` (Godot 4.8; CLI `/Applications/Godot.app/Contents/MacOS/Godot`). `export_json.py` `godot_data/` içeriğini oraya kopyalar (TECHNICAL §6).
 - Bu makinede `python` yok; komutlar `python3` ile çalıştırılır.

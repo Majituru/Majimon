@@ -14,7 +14,7 @@ config/name="Majimon"
 run/main_scene="res://scenes/main.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Majimon"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -30,6 +30,7 @@ SteamBridge="*res://autoload/steam_bridge.gd"
 Audio="*res://autoload/audio.gd"
 Telemetry="*res://autoload/telemetry.gd"
 TestClicker="*res://autoload/test_clicker.gd"
+TestBridge="*res://autoload/test_bridge.gd"
 
 [debug]
 

@@ -2144,11 +2144,12 @@ func _run_audio() -> void:
 		regions_ok = regions_ok and A.music.has(str(t))
 	_check(regions_ok, "audio: each of the %d regions has a track" % GameData.regions.size())
 	var loops_ok := true
-	for id: String in A.music:
+	for id: String in A.music:   # the decoder's clock may run late (Godot 4.8: up to two frames); start and end move together
 		var s: AudioStream = (A.music[id] as Dictionary)["stream"]
+		var shift := s.get_length() - float(music_ids[id]["loop_end"])
 		loops_ok = loops_ok and s is AudioStreamMP3 and (s as AudioStreamMP3).loop \
-			and absf((s as AudioStreamMP3).loop_offset - float(music_ids[id]["loop_start"])) <= 0.021 \
-			and absf(s.get_length() - float(music_ids[id]["loop_end"])) <= 0.021 \
+			and shift >= -0.001 and shift <= A.MP3_SHIFT_MAX \
+			and absf((s as AudioStreamMP3).loop_offset - float(music_ids[id]["loop_start"]) - shift) <= 0.001 \
 			and s.get_length() > float(music_ids[id]["loop_start"]) + 10.0
 	_check(loops_ok, "audio: every track ends at its loop end and loops from its loop start (at least 10 s of loop)")
 	var used := ["cast", "hit", "crit", "enemy_die", "hero_hurt", "boss_appear", "boss_charge", "boss_stagger", "boss_slam",
