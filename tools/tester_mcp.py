@@ -6,6 +6,7 @@ JSON. Oyunu kendisi baslatir (Godot, --test-bridge + --save-dir); kayitlar depo 
 kendi kaydina dokunulmaz. Kayit: depo kokundeki .mcp.json. Ayrinti: docs/archive/TECHNICAL_details.md 4.26.
 """
 import atexit
+import base64
 import json
 import os
 import shutil
@@ -17,23 +18,24 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, ".tester")
 GODOT = os.environ.get("GODOT", "/Applications/Godot.app/Contents/MacOS/Godot")
-BRIDGE_VERSION = 2
+BRIDGE_VERSION = 3
 PROTOCOL = "2024-11-05"
 EVENT_TAIL = 40          # bir yanitta tek tek gosterilen en cok olay (fazlasi sayilir)
 NOISY = ("run_state_changed", "chest_dropped", "boss_charge", "hero_skill_used")   # cok gelince yalnizca sayilan olaylar
 
-STATE = {"proc": None, "sock": None, "file": None, "req": 0, "port": 0, "profile": "", "log": ""}
+STATE = {"proc": None, "sock": None, "file": None, "req": 0, "port": 0, "profile": "", "log": "", "shots": 0}
 
 TOOLS = [
     {
         "name": "game_launch",
         "description": "Start the game for testing and hold it at its first screen (the game clock only runs during game_advance). "
                        "profile: name of the save folder under .tester/saves (kept between launches). fresh: delete that profile first "
-                       "(a new player: Prologue, 0 Nodes). headless (default true): no window, game time runs as fast as the machine "
-                       "allows; false opens a real window that runs in real time (use game_advance speed). Startup takes ~25 s.",
+                       "(a new player: Prologue, 0 Nodes). headless (default false): false opens the real game window, which the user "
+                       "watches and which runs in real time (game_advance speed makes it faster); true has no window and no "
+                       "screenshots, game time runs as fast as the machine allows (long balance runs). Startup takes ~25 s.",
         "inputSchema": {"type": "object", "properties": {
             "profile": {"type": "string", "default": "default"}, "fresh": {"type": "boolean", "default": False},
-            "headless": {"type": "boolean", "default": True}}},
+            "headless": {"type": "boolean", "default": False}}},
     },
     {
         "name": "game_stop",
@@ -85,6 +87,38 @@ TOOLS = [
             "what": {"type": "string"}, "id": {"type": "string"}, "n": {"type": "integer"}, "line": {"type": "string"},
             "class": {"type": "string"}, "mode": {"type": "integer"}, "floor": {"type": "integer"}, "key": {"type": "string"},
             "on": {"type": "boolean"}, "x": {"type": "number"}, "y": {"type": "number"}}},
+    },
+    {
+        "name": "game_ui",
+        "description": "The buttons and texts on screen now, as the player sees them: kind (button / label), text (a Node tile: its "
+                       "inner labels joined), rect [x, y, w, h] in screen pixels (1280x720) and flags for what is wrong: disabled, "
+                       "cut_off (crosses the screen edge), clipped (text does not fit), raw_key (an untranslated text key). kind: "
+                       "buttons | labels | all. contains: only texts that have it. all=true: also rows outside the screen.",
+        "inputSchema": {"type": "object", "properties": {
+            "kind": {"type": "string", "default": "all"}, "contains": {"type": "string"}, "all": {"type": "boolean"}}},
+    },
+    {
+        "name": "game_click",
+        "description": "A real mouse click through the game's whole input path (unlike game_act, a covered, hidden or dead button "
+                       "does nothing). text: the button with that text (nth picks among several, 0 first), or x, y: a screen point "
+                       "(the battlefield too). button: left | right. double: a double click (buys a Node tile). Returns where it "
+                       "clicked, `under` (what lay under the pointer), `pressed` (the button really fired) and the new state. "
+                       "No game time passes; a ring shows the click in the window.",
+        "inputSchema": {"type": "object", "properties": {
+            "text": {"type": "string"}, "nth": {"type": "integer"}, "x": {"type": "number"}, "y": {"type": "number"},
+            "button": {"type": "string"}, "double": {"type": "boolean"}}},
+    },
+    {
+        "name": "game_key",
+        "description": "A real key press through the game's input path. key: a key name (Escape, Q, W, E, Space, 1...). "
+                       "Returns the new state. No game time passes.",
+        "inputSchema": {"type": "object", "required": ["key"], "properties": {"key": {"type": "string"}}},
+    },
+    {
+        "name": "game_screenshot",
+        "description": "A picture of the game window as it is drawn now (windowed game only), returned as an image and saved "
+                       "under .tester/shots. For what data cannot show: overlapping elements, wrong art, colours, layout.",
+        "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "game_log",
@@ -146,7 +180,7 @@ def free_port():
     return port
 
 
-def launch(profile="default", fresh=False, headless=True):
+def launch(profile="default", fresh=False, headless=False):
     """Oyunu baslatir, kopruye baglanir ve ilk durumu dondurur."""
     if running():
         raise RuntimeError("the game is already running (profile '%s'); game_stop first" % STATE["profile"])
@@ -225,7 +259,7 @@ def game_log(errors_only=True, lines=40):
 def call(name, a):
     """Bir araci calistirir; sonuc JSON'a cevrilecek bir sozluktur."""
     if name == "game_launch":
-        return launch(a.get("profile", "default"), bool(a.get("fresh", False)), bool(a.get("headless", True)))
+        return launch(a.get("profile", "default"), bool(a.get("fresh", False)), bool(a.get("headless", False)))
     if name == "game_stop":
         was = running()
         stop()
@@ -241,6 +275,17 @@ def call(name, a):
         args = {k: a[k] for k in ("seconds", "until", "speed", "real_limit") if a.get(k) is not None}
         args.setdefault("seconds", 10)
         return tidy(send("advance", **args))
+    if name == "game_ui":
+        return send("ui", **a)
+    if name == "game_click":
+        return tidy(send("ui_click", **a))
+    if name == "game_key":
+        return tidy(send("ui_key", **a))
+    if name == "game_screenshot":
+        os.makedirs(os.path.join(WORK, "shots"), exist_ok=True)
+        STATE["shots"] += 1
+        path = os.path.join(WORK, "shots", "%s_%03d.png" % (STATE["profile"], STATE["shots"]))
+        return send("screenshot", path=path)
     if name == "game_hands":
         return send("hands", **a)
     if name == "game_act":
@@ -255,9 +300,10 @@ def handle(msg):
     if method == "initialize":
         want = (msg.get("params") or {}).get("protocolVersion") or PROTOCOL
         result = {"protocolVersion": want, "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "majimon-tester", "version": "0.1.0"},
+                  "serverInfo": {"name": "majimon-tester", "version": "0.2.0"},
                   "instructions": "Plays the Majimon game through its test bridge. game_launch first; game time only passes in "
-                                  "game_advance; decide, act, then advance. The hand (game_hands) does the clicking."}
+                                  "game_advance; decide, act, then advance. The hand (game_hands) does the clicking. game_ui / game_click / "
+                                  "game_key / game_screenshot test the screen itself."}
     elif method == "ping":
         result = {}
     elif method == "tools/list":
@@ -267,7 +313,11 @@ def handle(msg):
         try:
             out = call(p.get("name", ""), p.get("arguments") or {})
             bad = out.get("ok") is False
-            result = {"content": [{"type": "text", "text": json.dumps(out, separators=(",", ":"))}], "isError": bad}
+            content = [{"type": "text", "text": json.dumps(out, separators=(",", ":"))}]
+            if p.get("name") == "game_screenshot" and not bad and os.path.exists(out.get("path", "")):
+                with open(out["path"], "rb") as f:
+                    content.append({"type": "image", "data": base64.b64encode(f.read()).decode(), "mimeType": "image/png"})
+            result = {"content": content, "isError": bad}
         except Exception as e:   # the tool's error goes back as text; the server stays up
             result = {"content": [{"type": "text", "text": "error: %s" % e}], "isError": True}
     elif mid is None:

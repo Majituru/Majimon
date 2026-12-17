@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.82 – Tester UI layer + windowed by default (2026-12-17)
+- **Ne:** köprüye arayüz katmanı: `ui` (ekrandaki düğme / yazı listesi; `disabled`, `cut_off`, `clipped`, `raw_key` işaretleri), `ui_click` / `ui_key` (oyunun girdi yolundan gerçek tıklama ve tuş; `under`, `pressed`), `screenshot`; MCP araçları `game_ui`, `game_click`, `game_key`, `game_screenshot`. `game_launch` artık pencereli açar (kullanıcı testi izler); tıklanan yerde halka çizilir.
+- **Düzeltme:** `speed` yalnız `time_scale`'i ayarlıyordu, oyun hızlanmıyordu (run saati gerçek hızda kalıyordu); artık fizik adım sayısı da çarpılır. `_settle`: durdurulan oyunda ekran yanıttaki duruma yetişir (fiyat düğmesi, kılavuz).
+- **Neden:** `act` düğmenin fonksiyonunu çağırır; örtülü / ölü düğmeyi, taşan yazıyı, ham metin anahtarını göremez.
+- **Doğrulama:** pencereli oyunda gerçek tıklamalarla Prolog → run → alım (kılavuz kapanır) → Esc menüsü → Özet → Node ağacında çift tıklama ile Node alımı; ekran görüntüleri alındı; oyun günlüğünde hata yok. Godot test süiti çalıştırılmadı (yalnızca test köprüsü değişti).
+
 ## update-v0.81 – Tester MCP server (2026-12-17)
 - Yeni `tools/tester_mcp.py` (yalnızca standart kütüphane) + `.mcp.json`: Claude oyunu `game_launch / stop / observe / advance / hands / act / log` araçlarıyla oynar; sunucu Godot'yu kendisi başlatır, profiller ve günlükler `.tester/` altında (git'e girmez).
 - Köprü: `advance` gerçek süre sınırıyla da döner (`real_limit`, varsayılan 60 sn), araç çağrısı asılı kalmaz.
@@ -21,8 +27,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Proje Godot 4.8'e geçti (`project.godot` features 4.8; CLAUDE.md / TECHNICAL sürüm satırları); `--import` dosya değiştirmedi, 56 betik hatasız yüklendi.
 - 4.8 MP3'ün LAME boşluksuz başlığını (başlangıç gecikmesi + son dolgu) uygulamıyor: parça 26–45 ms uzun ölçülür; `audio.gd` döngü kaydırmasının tavanı 20 ms → `MP3_SHIFT_MAX` (50 ms, iki kare), ses testi kaydırmayı başa ve sona birlikte uygular.
 - Godot tam paket 4.8'de: senaryo sayıları 4.7 ile birebir; savaş adımı 5,7 → 5,0 ms. v0.59 arşive.
-
-## update-v0.73 – Round 42 (Boss win + Stamina cause, tree view after Rebirth) (2026-12-14)
-- Boss kesiminden hemen sonra Stamina biten run'ın Özet sebebi artık "Boss defeated, Stamina spent" (`RunState.kills_at_boss_win`); önce yenilgi gibi "Out of Stamina" yazıyordu.
-- Node ağacının saklanan görünümü yalnızca aynı Rebirth sayısında geri gelir; Rebirth'ten sonra ağaç Root'ta açılır (`node_tree_screen.gd::_kept_rebirths`).
-- Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık; yükleme 54/0; metin `--import` ile derlendi. v0.56 arşive.

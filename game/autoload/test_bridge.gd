@@ -1,11 +1,12 @@
 ## TEST-ONLY bridge for an outside tester (debug builds only; user request 17 Dec 2026): with --test-bridge=<port> and
 ## --save-dir=<folder> the game listens on 127.0.0.1 for one JSON line per command and holds its clock (the scene tree is
-## paused) until the tester says "advance"; it reads the game as data, does what the player's buttons do, and plays the
-## hand (clicks, weak point, chests, skills) at a human's pace while the clock runs.
+## paused) until the tester says "advance"; it reads the game as data, does what the player's buttons do, plays the
+## hand (clicks, weak point, chests, skills) at a human's pace while the clock runs, and shows the screen itself: the
+## buttons and texts on it, a real mouse click / key press, a picture.
 extends Node
 
 ## Protocol version the tester's side checks on "hello".
-const VERSION := 2
+const VERSION := 3
 ## Milliseconds the held game sleeps per frame (a fixed-fps game would spin at full CPU while it waits).
 const HOLD_SLEEP_MS := 4
 ## Physics steps an advance always runs before it may stop because the game waits for the player (a guide closes on
@@ -32,6 +33,15 @@ const MISS_PX := Vector2(45.0, 110.0)
 const AUTO_KEYS := {"strike": "auto_strike", "upgrades": "auto_upgrade", "units": "rb_auto_recruit",
 	"cards": "auto_pick_cards", "wave": "auto_wave_start"}
 
+## Physics steps a second of the game at normal speed (project setting; "speed" multiplies it).
+const STEP_HZ := 60
+## Controls one "ui" answer lists at most (the rest are counted).
+const UI_LIMIT := 250
+## Width in pixels a screenshot is scaled down to when the window is wider.
+const SHOT_WIDTH := 1280
+## Real seconds the ring that shows where the tester clicked stays on screen.
+const MARK_S := 0.7
+
 var active := false                 # the bridge is listening (debug build + both command-line flags)
 var game_t := 0.0                   # game seconds that passed while the bridge let the clock run
 var hands: Dictionary = HANDS_OFF.duplicate(true)   # the hand model in use (the "hands" command sets it)
@@ -41,12 +51,16 @@ var _buf := PackedByteArray()
 var _events: Array[Dictionary] = []   # events since the last reply
 var _dropped := 0                   # events dropped since the last reply (EVENT_LIMIT)
 var _adv: Dictionary = {}           # the advance in progress: {id, left, until, t0, real0, steps, real_limit}; empty = the game is held
+var _busy := false                  # an answer is being prepared over a few frames (settle, screenshot): commands wait
 var _stop := ""                     # why the advance in progress must stop ("" = go on)
 var _rng := RandomNumberGenerator.new()   # the hand's own stream: the game's random streams are untouched
 var _click_wait := 0.0              # seconds until the hand's next click is due
 var _weak_wait := -1.0              # seconds until the weak point click of the current charge (-1: none planned, INF: done / missed)
 var _chest_plans: Array[Dictionary] = []   # chests the hand has seen: {pos, wait}
 var _skill_wait: Dictionary = {}    # skill id -> seconds until the hand presses it (planned when it became usable)
+var _mark: Node2D = null            # the ring drawn where the tester's last screen click landed (a watcher sees the click)
+var _mark_at := Vector2.ZERO        # screen point of that click
+var _mark_t0 := -1                  # real time of that click in milliseconds (-1 = no ring)
 var _hand_stats := {"clicks": 0, "misses": 0, "weak_hit": 0, "weak_skipped": 0, "chests": 0, "skills": 0}
 
 
@@ -118,7 +132,7 @@ func _hold() -> void:
 ## Counts the game time of an advance, plays the hand, and ends the advance: its time is up, a waited event came, a
 ## waited condition holds, or the game waits for the player.
 func _physics_process(delta: float) -> void:
-	if _adv.is_empty() or get_tree().paused:
+	if _adv.is_empty() or get_tree().paused or _busy:
 		return
 	game_t += delta
 	_adv["left"] = float(_adv["left"]) - delta
@@ -171,11 +185,26 @@ func _condition(until: Array) -> String:
 func _finish_advance() -> void:
 	_hold()
 	var adv := _adv
-	_adv = {}
 	var real := (Time.get_ticks_usec() - int(adv["real0"])) / 1.0e6
 	var out := {"stopped_by": _stop, "elapsed": snappedf(game_t - float(adv["t0"]), 0.001), "real_s": snappedf(real, 0.001)}
+	await _settle()
+	_adv = {}
 	_stop = ""
 	_reply(adv["id"], out, true)
+
+
+## Lets the screen catch up with the game without letting game time pass: two frames run with the clock at zero (no
+## physics step, timers stand still), so buttons and texts show the state the answer reports; then the game is held again.
+func _settle() -> void:
+	_busy = true
+	var scale := Engine.time_scale
+	Engine.time_scale = 0.0
+	get_tree().paused = false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().paused = true
+	Engine.time_scale = scale
+	_busy = false
 
 
 ## Takes the tester's connection and commands (one JSON object per line); a held game sleeps a little every frame.
@@ -197,6 +226,8 @@ func _process(_delta: float) -> void:
 			if n > 0:
 				_buf.append_array(_peer.get_data(n)[1])
 				_read_lines()
+	if _mark != null and _mark_t0 >= 0:
+		_mark.queue_redraw()
 	if _adv.is_empty():
 		OS.delay_msec(HOLD_SLEEP_MS)
 
@@ -218,11 +249,11 @@ func _read_lines() -> void:
 		_run(msg)
 
 
-## Runs one command. Every command but "advance" answers at once; none of them lets game time pass.
+## Runs one command. Every command but "advance" answers at once or a frame later; none of them lets game time pass.
 func _run(msg: Dictionary) -> void:
 	var id: Variant = msg.get("req")
 	var cmd := str(msg.get("cmd", ""))
-	if not _adv.is_empty():
+	if not _adv.is_empty() or _busy:
 		_send({"req": id, "ok": false, "error": "an advance is running; wait for its answer"})
 		return
 	match cmd:
@@ -243,9 +274,18 @@ func _run(msg: Dictionary) -> void:
 			var out := {}
 			var err := _act(str(msg.get("what", "")), msg, out)
 			if err == "":
+				await _settle()
 				_reply(id, out, true)
 			else:
 				_send({"req": id, "ok": false, "error": err})
+		"ui":
+			_reply(id, _ui(msg), false)
+		"ui_click":
+			_ui_click(id, msg)
+		"ui_key":
+			_ui_key(id, msg)
+		"screenshot":
+			_screenshot(id, msg)
 		"quit":
 			_reply(id, {}, false)
 			_peer.poll()
@@ -261,7 +301,8 @@ func _run(msg: Dictionary) -> void:
 func _start_advance(id: Variant, msg: Dictionary) -> void:
 	var until: Array = msg.get("until", []) if msg.get("until") is Array else []
 	var speed := clampf(float(msg.get("speed", 1.0)), 0.1, 64.0)
-	Engine.time_scale = speed
+	Engine.time_scale = speed   # the game steps a fixed 1/60 s: more steps a second, each still 1/60 s of game time
+	Engine.physics_ticks_per_second = maxi(1, roundi(STEP_HZ * speed))
 	Engine.max_physics_steps_per_frame = maxi(8, ceili(speed * 2.0))
 	_adv = {"id": id, "left": maxf(float(msg.get("seconds", 1.0)), 0.0), "until": until, "t0": game_t,
 		"real0": Time.get_ticks_usec(), "steps": 0, "real_limit": clampf(float(msg.get("real_limit", 60.0)), 1.0, 600.0)}
@@ -798,6 +839,258 @@ func _node_tree() -> Dictionary:
 	can.sort_custom(by_cost)
 	short.sort_custom(by_cost)
 	return {"can_buy": can, "too_expensive": short.slice(0, 12), "start_floors": RunManager.start_floors()}
+
+
+# --- The screen ---------------------------------------------------------------------------------------------------
+
+## The buttons and texts a player sees now: kind, text, rect [x, y, w, h] in screen pixels (1280x720) and what is wrong
+## with it (disabled, cut_off by the screen edge, clipped text, raw_key = a text key shown untranslated). "kind":
+## buttons | labels | all; "contains": only rows whose text has it; "all": also rows that lie outside the screen.
+func _ui(msg: Dictionary) -> Dictionary:
+	var kind := str(msg.get("kind", "all"))
+	var has := str(msg.get("contains", "")).to_lower()
+	var every := bool(msg.get("all", false))
+	var view := get_viewport().get_visible_rect()
+	var rows := []
+	var more := 0
+	for c: Node in get_tree().root.find_children("*", "Control", true, false):
+		var row := _ui_row(c as Control, view, every)
+		if row.is_empty() or (kind == "buttons" and row["kind"] != "button") or (kind == "labels" and row["kind"] != "label"):
+			continue
+		if has != "" and not str(row["text"]).to_lower().contains(has):
+			continue
+		if rows.size() >= UI_LIMIT:
+			more += 1
+		else:
+			rows.append(row)
+	var out := {"screen": _screen_name(), "size": [view.size.x, view.size.y], "ui": rows}
+	if more > 0:
+		out["not_listed"] = more
+	return out
+
+
+## One row of the "ui" list for a control ({} = not listed: hidden, empty, off screen, or a text inside a button).
+func _ui_row(ctl: Control, view: Rect2, every: bool) -> Dictionary:
+	if not ctl.is_visible_in_tree() or ctl.get_viewport() != get_viewport() or ctl.modulate.a <= 0.01:
+		return {}
+	var is_btn := ctl is BaseButton
+	var text := ""
+	if ctl is Button:
+		text = (ctl as Button).text
+	elif ctl is Label:
+		text = (ctl as Label).text
+	elif ctl is RichTextLabel:
+		text = (ctl as RichTextLabel).get_parsed_text()
+	elif not is_btn:
+		return {}
+	if is_btn and text.strip_edges() == "":
+		text = _inner_text(ctl)
+	elif not is_btn and (text.strip_edges() == "" or _button_above(ctl) != null):
+		return {}
+	var r := _screen_rect(ctl)
+	if not view.intersects(r) and not every:
+		return {}
+	var row := {"kind": "button" if is_btn else "label", "text": text,
+		"rect": [roundf(r.position.x), roundf(r.position.y), roundf(r.size.x), roundf(r.size.y)]}
+	if ctl.tooltip_text != "":
+		row["tip"] = ctl.tooltip_text
+	if is_btn and (ctl as BaseButton).disabled:
+		row["disabled"] = true
+	if is_btn and (ctl as BaseButton).toggle_mode:
+		row["on"] = (ctl as BaseButton).button_pressed
+	if not view.intersects(r):
+		row["off_screen"] = true
+	elif not view.grow(1.0).encloses(r):
+		row["cut_off"] = true
+	if text.length() > 3 and not text.contains(" ") and text.contains(".") and text == text.to_lower() and tr(text) != text:
+		row["raw_key"] = true
+	if ctl is Label and _label_clipped(ctl as Label):
+		row["clipped"] = true
+	return row
+
+
+## A label shows less than its text: lines that do not fit its height, or one line wider than the label.
+func _label_clipped(l: Label) -> bool:
+	if l.get_visible_line_count() < l.get_line_count():
+		return true
+	if l.autowrap_mode != TextServer.AUTOWRAP_OFF or not l.clip_text:
+		return false
+	var w := l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, l.get_theme_font_size("font_size")).x
+	return w > l.size.x + 1.0
+
+
+## The texts of the labels inside a button that has no text of its own (a Node tile), joined.
+func _inner_text(ctl: Control) -> String:
+	var parts: PackedStringArray = []
+	for c: Node in ctl.find_children("*", "Label", true, false):
+		var l := c as Label
+		if l.is_visible_in_tree() and l.text.strip_edges() != "":
+			parts.append(l.text.strip_edges())
+	return " | ".join(parts)
+
+
+## The button a control sits inside (null when none).
+func _button_above(ctl: Control) -> BaseButton:
+	var p := ctl.get_parent()
+	while p != null:
+		if p is BaseButton:
+			return p as BaseButton
+		p = p.get_parent()
+	return null
+
+
+## A control's rectangle in screen pixels (its own scale and its canvas layer included).
+func _screen_rect(ctl: Control) -> Rect2:
+	return ctl.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, ctl.size)
+
+
+## Short description of a control for an answer: its text (or its class and name).
+func _describe(ctl: Control) -> String:
+	if ctl == null:
+		return ""
+	var b := ctl as BaseButton if ctl is BaseButton else _button_above(ctl)
+	var of: Control = b if b != null else ctl
+	var text := ""
+	if of is Button and (of as Button).text != "":
+		text = (of as Button).text
+	elif of is BaseButton:
+		text = _inner_text(of)
+	elif of is Label:
+		text = (of as Label).text
+	return "%s '%s'" % ["button" if of is BaseButton else of.get_class(), text if text != "" else str(of.name)]
+
+
+## A real mouse click on the screen, through the game's whole input path (so a covered or dead button does nothing):
+## "text" (a button with that text; "nth" picks among several) or "x", "y" (screen pixels; the field too); "button":
+## left | right; "double": a double click. Answers where it clicked, what lay under the pointer and, for a button,
+## whether it was pressed. The tree is unpaused only while the events are delivered: no game time passes.
+func _ui_click(id: Variant, msg: Dictionary) -> void:
+	var view := get_viewport().get_visible_rect()
+	var target: BaseButton = null
+	var at := Vector2(float(msg.get("x", 0.0)), float(msg.get("y", 0.0)))
+	if msg.has("text"):
+		var want := str(msg["text"]).to_lower()
+		var exact: Array[BaseButton] = []
+		var part: Array[BaseButton] = []
+		for c: Node in get_tree().root.find_children("*", "BaseButton", true, false):
+			var row := _ui_row(c as Control, view, false)
+			if row.is_empty():
+				continue
+			var t := str(row["text"]).to_lower()
+			if t == want or t.split(" | ").has(want):
+				exact.append(c as BaseButton)
+			elif t.contains(want):
+				part.append(c as BaseButton)
+		var found := exact if not exact.is_empty() else part
+		var nth := int(msg.get("nth", 0))
+		if found.is_empty() or nth < 0 or nth >= found.size():
+			_send({"req": id, "ok": false, "error": "no button with that text on screen (%d match)" % found.size()})
+			return
+		target = found[nth]
+		var r := _screen_rect(target).intersection(view)
+		at = r.get_center()
+	elif not (msg.has("x") and msg.has("y")):
+		_send({"req": id, "ok": false, "error": "give text, or x and y"})
+		return
+	var fired := [false]
+	var on_press := func() -> void: fired[0] = true
+	if target != null:
+		target.pressed.connect(on_press)
+	var index := MOUSE_BUTTON_RIGHT if str(msg.get("button", "left")) == "right" else MOUSE_BUTTON_LEFT
+	var was := get_tree().paused
+	get_tree().paused = false
+	var mv := InputEventMouseMotion.new()
+	mv.position = at
+	mv.global_position = at
+	get_viewport().push_input(mv, true)
+	var under := _describe(get_viewport().gui_get_hovered_control())
+	for n in (2 if bool(msg.get("double", false)) else 1):
+		for pressed: bool in [true, false]:
+			var ev := InputEventMouseButton.new()
+			ev.button_index = index
+			ev.pressed = pressed
+			ev.double_click = pressed and n == 1
+			ev.button_mask = (MOUSE_BUTTON_MASK_RIGHT if index == MOUSE_BUTTON_RIGHT else MOUSE_BUTTON_MASK_LEFT) if pressed else 0
+			ev.position = at
+			ev.global_position = at
+			get_viewport().push_input(ev, true)
+	get_tree().paused = was
+	if target != null and is_instance_valid(target) and target.pressed.is_connected(on_press):
+		target.pressed.disconnect(on_press)
+	_show_mark(at)
+	var out := {"at": [roundf(at.x), roundf(at.y)], "under": under}
+	if target != null:
+		out["pressed"] = fired[0]
+	await _settle()   # what the click starts (a screen change, a new price) is on screen before the state is read
+	_reply(id, out, true)
+
+
+## A real key press and release through the game's input path: "key" is a key name ("Escape", "Q", "Space", "1").
+func _ui_key(id: Variant, msg: Dictionary) -> void:
+	var code := OS.find_keycode_from_string(str(msg.get("key", "")))
+	if code == KEY_NONE:
+		_send({"req": id, "ok": false, "error": "unknown key name"})
+		return
+	var was := get_tree().paused
+	get_tree().paused = false
+	for pressed: bool in [true, false]:
+		var ev := InputEventKey.new()
+		ev.keycode = code
+		ev.physical_keycode = code
+		ev.pressed = pressed
+		get_viewport().push_input(ev, true)
+	get_tree().paused = was
+	await _settle()
+	_reply(id, {"key": OS.get_keycode_string(code)}, true)
+
+
+## Saves a picture of the window as it is drawn now to "path" (PNG, at most SHOT_WIDTH wide); a game without a window
+## draws nothing and cannot.
+func _screenshot(id: Variant, msg: Dictionary) -> void:
+	if DisplayServer.get_name() == "headless":
+		_send({"req": id, "ok": false, "error": "a headless game draws nothing; launch with headless=false"})
+		return
+	_busy = true
+	await RenderingServer.frame_post_draw
+	_busy = false
+	var img := get_viewport().get_texture().get_image()
+	if img == null or img.is_empty():
+		_send({"req": id, "ok": false, "error": "no picture"})
+		return
+	if img.get_width() > SHOT_WIDTH:
+		img.resize(SHOT_WIDTH, roundi(img.get_height() * float(SHOT_WIDTH) / img.get_width()), Image.INTERPOLATE_BILINEAR)
+	var path := str(msg.get("path", ""))
+	var err := img.save_png(path)
+	if err != OK:
+		_send({"req": id, "ok": false, "error": "cannot write %s (error %d)" % [path, err]})
+		return
+	_reply(id, {"path": path, "size": [img.get_width(), img.get_height()]}, false)
+
+
+## Draws a ring where the tester clicked, for MARK_S real seconds (someone watching the window sees the click).
+func _show_mark(at: Vector2) -> void:
+	if _mark == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 127
+		add_child(layer)
+		_mark = Node2D.new()
+		layer.add_child(_mark)
+		_mark.draw.connect(_draw_mark)
+	_mark_at = at
+	_mark_t0 = Time.get_ticks_msec()
+	_mark.queue_redraw()
+
+
+## The click ring: it grows and fades over its life.
+func _draw_mark() -> void:
+	if _mark_t0 < 0:
+		return
+	var k := (Time.get_ticks_msec() - _mark_t0) / (MARK_S * 1000.0)
+	if k >= 1.0:
+		_mark_t0 = -1
+		return
+	_mark.draw_arc(_mark_at, 10.0 + 14.0 * k, 0.0, TAU, 32, Color(1.0, 1.0, 1.0, 1.0 - k), 3.0, true)
+	_mark.draw_arc(_mark_at, 7.0 + 14.0 * k, 0.0, TAU, 32, Color(0.0, 0.0, 0.0, 0.6 * (1.0 - k)), 2.0, true)
 
 
 ## Turns a signal argument into something JSON can carry.

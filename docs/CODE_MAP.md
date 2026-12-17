@@ -107,7 +107,7 @@
 | Sağ panel (Upgrade satırları, MajiMon sekmesi) | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` · `game/scenes/ui/right_panel.gd::_make_card` |
 | Kayıt (atomik yazma, .bak, göç, profil yuvaları, kayıt silme) | `game/autoload/save_manager.gd::write_slot` · `game/autoload/save_manager.gd::delete_slot` · `game/scenes/main.gd::_delete_profile` · `game/scenes/ui/main_menu.gd::_delete_button` · `game/autoload/save_manager.gd::read_slot` · `game/autoload/save_manager.gd::migrate` · `game/autoload/save_manager.gd::load_slot` · `game/autoload/save_manager.gd::request_save` · `game/autoload/profile.gd::to_dict` · `game/autoload/profile.gd::from_dict` |
 | Test tıklayıcısı (F10, [ / ], F11, insan hızında tıklama, yalnızca debug) | `game/autoload/test_clicker.gd::tick` · `game/autoload/test_clicker.gd::target` · `game/autoload/test_clicker.gd::_send` · `game/autoload/test_clicker.gd::set_on` · `game/autoload/test_clicker.gd::step_rate` · `game/autoload/test_clicker.gd::next_rate` · `game/autoload/telemetry.gd::_on_test_clicker` · `game/scenes/realm/world_view.gd::_unhandled_input` |
-| Tester köprüsü (dış tester: saat tutma, advance, observe, olaylar, el modeli, eylemler; yalnızca debug) | `game/autoload/test_bridge.gd::_run` · `game/autoload/test_bridge.gd::_start_advance` · `game/autoload/test_bridge.gd::_finish_advance` · `game/autoload/test_bridge.gd::_blocked` · `game/autoload/test_bridge.gd::observe` · `game/autoload/test_bridge.gd::_event` · `game/autoload/test_bridge.gd::_act` · `game/autoload/test_bridge.gd::_hold` · `game/autoload/test_bridge.gd::_hand_tick` · `game/autoload/test_bridge.gd::_set_hands` · `game/autoload/test_bridge.gd::_condition` · `game/autoload/test_bridge.gd::_panel` · `game/autoload/test_bridge.gd::_node_tree` · `game/autoload/test_bridge.gd::_clickable` · `tools/tester_mcp.py::handle` · `tools/tester_mcp.py::call` · `tools/tester_mcp.py::launch` · `tools/tester_mcp.py::send` |
+| Tester köprüsü (dış tester: saat tutma, advance, observe, olaylar, el modeli, eylemler, arayüz katmanı; yalnızca debug) | `game/autoload/test_bridge.gd::_run` · `game/autoload/test_bridge.gd::_start_advance` · `game/autoload/test_bridge.gd::_finish_advance` · `game/autoload/test_bridge.gd::_blocked` · `game/autoload/test_bridge.gd::observe` · `game/autoload/test_bridge.gd::_event` · `game/autoload/test_bridge.gd::_act` · `game/autoload/test_bridge.gd::_hold` · `game/autoload/test_bridge.gd::_hand_tick` · `game/autoload/test_bridge.gd::_set_hands` · `game/autoload/test_bridge.gd::_condition` · `game/autoload/test_bridge.gd::_panel` · `game/autoload/test_bridge.gd::_node_tree` · `game/autoload/test_bridge.gd::_clickable` · `game/autoload/test_bridge.gd::_ui` · `game/autoload/test_bridge.gd::_ui_click` · `game/autoload/test_bridge.gd::_ui_key` · `game/autoload/test_bridge.gd::_screenshot` · `game/autoload/test_bridge.gd::_settle` · `tools/tester_mcp.py::handle` · `tools/tester_mcp.py::call` · `tools/tester_mcp.py::launch` · `tools/tester_mcp.py::send` |
 | Denge günlüğü (oturum CSV'si, run özeti, F9 yolu) | `game/autoload/telemetry.gd::_start` · `game/autoload/telemetry.gd::_log` · `game/autoload/telemetry.gd::_write_summary` · `game/autoload/telemetry.gd::_killer` · `game/autoload/telemetry.gd::_show_path` · `game/autoload/run_manager.gd::_pay` · `game/autoload/profile.gd::buy_node` |
 | Kat başından devam, NC koruması, kart hakkı tekrarı | `game/autoload/run_manager.gd::resume` · `game/autoload/run_manager.gd::save_dict` · `game/autoload/run_manager.gd::_begin_floor` · `game/autoload/run_manager.gd::_pay` · `game/scripts/systems/run_state.gd::pack` · `game/scripts/systems/run_state.gd::unpack` |
 | Node şablonları (5 yuva, respec + en ucuzdan yeniden alım) | `game/autoload/profile.gd::save_template` · `game/autoload/profile.gd::apply_template` · `game/scenes/ui/node_tree_screen.gd::_build_templates` |
@@ -1318,6 +1318,10 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `HANDS_OFF` | const | The hand when the tester has set nothing: it does not click, break charges, open chests or press skills. |
 | `MISS_PX` | const | World pixels a missed click lands away from its target (a random pick in this range, any direction). |
 | `AUTO_KEYS` | const | Auto strip switches: automation key -> the Node (or Rebirth node) that unlocks it (right_panel.gd AUTO). |
+| `STEP_HZ` | const | Physics steps a second of the game at normal speed (project setting; "speed" multiplies it). |
+| `UI_LIMIT` | const | Controls one "ui" answer lists at most (the rest are counted). |
+| `SHOT_WIDTH` | const | Width in pixels a screenshot is scaled down to when the window is wider. |
+| `MARK_S` | const | Real seconds the ring that shows where the tester clicked stays on screen. |
 | `_ready()` | func | Starts listening when the game was started for a tester; a release build or a missing flag leaves the bridge off. |
 | `_watch(sig: String, n: int)` | func | Records one EventBus signal as an event (a signal's argument count decides the handler). |
 | `_event(sig: String, args: Array)` | func | Adds an event with the game time it happened at; an event the running advance waits for stops it. |
@@ -1326,9 +1330,10 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `_blocked()` | func | Why the game cannot go on without the player ("" = it can): a guide, the Card Pick screen, a pause or the Revive stop. |
 | `_condition(until: Array)` | func | The first condition of an advance's "until" list that holds now ("" = none): "can_buy" (the cheapest purchase of |
 | `_finish_advance()` | func | Ends the advance in progress: holds the game and answers with why it stopped, the events and the new state. |
+| `_settle()` | func | Lets the screen catch up with the game without letting game time pass: two frames run with the clock at zero (no |
 | `_process(_delta: float)` | func | Takes the tester's connection and commands (one JSON object per line); a held game sleeps a little every frame. |
 | `_read_lines()` | func | Splits the received bytes into lines and runs each complete one. |
-| `_run(msg: Dictionary)` | func | Runs one command. Every command but "advance" answers at once; none of them lets game time pass. |
+| `_run(msg: Dictionary)` | func | Runs one command. Every command but "advance" answers at once or a frame later; none of them lets game time pass. |
 | `_start_advance(id: Variant, msg: Dictionary)` | func | Lets the game run for "seconds" of game time (default 1), or until one of the "until" events or conditions, or until |
 | `_set_hands(msg: Dictionary)` | func | Sets the hand model (only the given fields change; "off": true resets it): cps (clicks a second on the monster |
 | `_pick(r: Array)` | func | A random pick in a [min, max] range. |
@@ -1351,6 +1356,18 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `observe()` | func | What the player sees now, as data: the screen, what holds the game, the run and the profile. |
 | `_panel(run: RunState)` | func | The right panel, the Merchant, the skill bar and the Auto strip as data: every row with its price and whether the |
 | `_node_tree()` | func | The Node Tree as the player sees it between runs: Nodes that can be bought now, and the next ones the coins do not |
+| `_ui(msg: Dictionary)` | func | The buttons and texts a player sees now: kind, text, rect [x, y, w, h] in screen pixels (1280x720) and what is wrong |
+| `_ui_row(ctl: Control, view: Rect2, every: bool)` | func | One row of the "ui" list for a control ({} = not listed: hidden, empty, off screen, or a text inside a button). |
+| `_label_clipped(l: Label)` | func | A label shows less than its text: lines that do not fit its height, or one line wider than the label. |
+| `_inner_text(ctl: Control)` | func | The texts of the labels inside a button that has no text of its own (a Node tile), joined. |
+| `_button_above(ctl: Control)` | func | The button a control sits inside (null when none). |
+| `_screen_rect(ctl: Control)` | func | A control's rectangle in screen pixels (its own scale and its canvas layer included). |
+| `_describe(ctl: Control)` | func | Short description of a control for an answer: its text (or its class and name). |
+| `_ui_click(id: Variant, msg: Dictionary)` | func | A real mouse click on the screen, through the game's whole input path (so a covered or dead button does nothing): |
+| `_ui_key(id: Variant, msg: Dictionary)` | func | A real key press and release through the game's input path: "key" is a key name ("Escape", "Q", "Space", "1"). |
+| `_screenshot(id: Variant, msg: Dictionary)` | func | Saves a picture of the window as it is drawn now to "path" (PNG, at most SHOT_WIDTH wide); a game without a window |
+| `_show_mark(at: Vector2)` | func | Draws a ring where the tester clicked, for MARK_S real seconds (someone watching the window sees the click). |
+| `_draw_mark()` | func | The click ring: it grows and fades over its life. |
 | `_plain(v: Variant)` | func | Turns a signal argument into something JSON can carry. |
 
 ### game/autoload/test_clicker.gd
