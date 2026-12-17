@@ -2,6 +2,11 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.80 – Tester bridge, step 2 (actions + hand model) (2026-12-17)
+- `TestBridge` artık oyuncunun yaptığı her şeyi yapar (`_act`: alım, Evolve, Fusion, kart, tüccar, yetenek, Node, başlangıç katı, Rebirth, Auto anahtarları, kılavuz) ve saat akarken eli oynar (`_hand_tick`: tıklama hızı, ıskalama, zayıf nokta ve sandık tepkisi, yetenekler; her tıklama gerçek tıklamanın yolundan).
+- `observe` sağ paneli ve Node ağacını fiyat + alınabilirlik verisiyle verir; `advance` koşulla da durur (`can_buy`, `hp<x`, `moncoin>=x`). İstek kimliği `req` oldu (`id` eylem parametresiyle çakışıyordu).
+- Doğrulama: köprüden 12 run oynandı (5 tık/sn, en ucuzu alan basit oyuncu; F47, 33 oyun dk, 593 sn gerçek), oyun günlüğünde hata yok; Godot tam paket 3102 geçti, bilinen 4 başarısızlık. v0.62 arşive.
+
 ## update-v0.78 – Tester bridge, step 1 (clock + observe) (2026-12-17)
 - Yeni `TestBridge` autoload'u (`game/autoload/test_bridge.gd`, yalnızca debug + `--test-bridge=<port>` + `--save-dir=`): dış tester oyunu `127.0.0.1` üzerinden JSON komutlarıyla sürer; oyun durur, yalnızca `advance` ile ilerler, durum veri olarak okunur.
 - Neden: ekran görüntüsüyle test anlık tepki veremiyordu (kullanıcı isteği 17 Aralık 2026); bu, tester MCP'sinin ilk adımı.
@@ -21,8 +26,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Hikâye ekranının 2. paneli düz dikdörtgenler yerine o hikâyenin bölge haritasını çizer (`cutscene.gd::_draw_region`: Act 1 sonu yıkık son bölge, final Act 2, Prolog bölge 1); görsel yoksa eski şekiller.
 - MC Act 1'i bitirdi: F90 ve F100 Boss'ları 3. denemede (kural); 10. bölge normal katları sim'in görmediği kalabalık hasarıyla duvar (OUTBOX, sonraki iş).
 - Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık; yükleme 54/0. v0.55 arşive.
-
-## update-v0.62 – Round 34 (weak point clear of the HUD, Boss HP bar, Summary guard) (2026-12-14)
-- Zayıf nokta artık HUD kartlarının altına düşmüyor (`RunManager.weak_bounds` ← `world_view.gd::WEAK_SAFE`): MC'nin tıklamalarını kart yutuyordu, test tıklayıcısı arayüzü atladığı için kesebiliyordu.
-- Boss savaşında üst çubuk Boss'un kalan canını gösterir (önce hep doluydu); Özet düğmeleri `P.summary_click_guard_s` tıklanmaz.
-- Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık; yükleme 54/0. v0.53 arşive.
