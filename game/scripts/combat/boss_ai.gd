@@ -36,6 +36,11 @@ var projectiles: Array[Dictionary] = []
 ## Spawn delays of projectiles not yet fired (seconds).
 var volley_spawns: Array[float] = []
 var volley_mult := 0.0
+## Seconds since an ability strike last landed or let a projectile go (display: the attack clip's follow-through).
+var since_strike := 99.0
+
+## Wind-up before an ability hit that has no warning ring, so the attack clip reaches its impact frame first (Round 47).
+const STRIKE_LEAD := 0.3
 
 
 ## Sets up the kit of the boss on floor F.
@@ -127,7 +132,7 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 				warn_left = lead
 				warn_mult = 0.0
 			for i in int(a["hits"]):
-				queue.append({"t": lead + i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
+				queue.append({"t": maxf(lead, STRIKE_LEAD) + i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
 		"projectile_volley":
 			volley_mult = float(a["dmg_mult"])
 			var lead := float(a.get("warn_s", 0.0))   # the warning ring first (MC Round 7)
@@ -142,8 +147,7 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 			breath_pulse = 0.0
 			breath_mult = float(a["dmg_mult"]) * float(a["tick_s"])
 		"wave_blast":
-			out["hits"].append(float(a["dmg_mult"]))
-			out["skill_delay"] = float(a["skill_delay_s"])
+			queue.append({"t": STRIKE_LEAD, "mult": float(a["dmg_mult"]), "id": id})
 		"armor_stance":
 			stance_left = float(a["duration"])
 		"summon_adds":
@@ -154,14 +158,20 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 
 ## Advances wind-ups, queued hits, breath pulses and projectile spawns.
 func _play(dt: float, out: Dictionary) -> void:
+	since_strike += dt
 	if warn_left > 0.0:
 		warn_left -= dt
 		if warn_left <= 0.0 and warn_mult > 0.0:
 			out["hits"].append(warn_mult)
+			since_strike = 0.0
 	for q in queue:
 		q["t"] = float(q["t"]) - dt
 	while not queue.is_empty() and float(queue[0]["t"]) <= 0.0:
-		out["hits"].append(float(queue.pop_front()["mult"]))
+		var q: Dictionary = queue.pop_front()
+		out["hits"].append(float(q["mult"]))
+		if str(q["id"]) == "wave_blast":
+			out["skill_delay"] = float(ab("wave_blast")["skill_delay_s"])
+		since_strike = 0.0
 	if breath_left > 0.0:
 		breath_left -= dt
 		breath_pulse += dt
@@ -169,12 +179,28 @@ func _play(dt: float, out: Dictionary) -> void:
 		while breath_pulse >= step:
 			breath_pulse -= step
 			out["hits"].append(breath_mult)
+			since_strike = 0.0
 	for i in volley_spawns.size():
 		volley_spawns[i] -= dt
 	while not volley_spawns.is_empty() and volley_spawns[0] <= 0.0:
 		volley_spawns.pop_front()
+		since_strike = 0.0
 		var hp := float(ab("projectile_volley")["proj_hp_pct"]) * float(boss["max_hp"])
 		projectiles.append({"pos": CombatSim.pos_of(boss), "hp": hp, "max_hp": hp, "mult": volley_mult})
+
+
+## Seconds until the next ability strike lands or lets a projectile go (INF: none; 0 while a breath pours out).
+func next_strike() -> float:
+	if breath_left > 0.0:
+		return 0.0
+	var t := INF
+	if warn_left > 0.0 and warn_mult > 0.0:
+		t = warn_left
+	if not queue.is_empty():
+		t = minf(t, float(queue[0]["t"]))
+	if not volley_spawns.is_empty():
+		t = minf(t, volley_spawns[0])
+	return t
 
 
 ## Projectiles fly to the hero and hit on arrival.

@@ -1000,6 +1000,8 @@ def unit_anims(keys=None):
             if clip in [slug(c) for c in CLEAN_CLIPS.values()]:
                 continue   # PixelLab's "clean" remakes still drew effects (MC Round 27); scrub_effects cleans the original
             frames = [Image.open(f).convert("RGBA") for f in sorted(glob.glob(os.path.join(src, clip, "*.png")))]
+            if anim_mirror(k):
+                frames = [im.transpose(Image.FLIP_LEFT_RIGHT) for im in frames]
             if len(frames) < 4:
                 continue
             if needs_scrub(k, clip):
@@ -1103,6 +1105,12 @@ def scrub_effects(frames, span=None, facing=-1):
             out[i + t] = im
         i = j
     return out
+
+
+def anim_mirror(key):
+    """art_anims.json "mirror": PixelLab drew the monster facing right; every animation frame is mirrored (Round 47)."""
+    spec = json.load(open(ANIM_FILE))["enemies"].get(key[6:], {}) if key.startswith("enemy_") else {}
+    return bool(spec.get("mirror", False))
 
 
 def walk_reverse(key):

@@ -166,20 +166,11 @@
 - **Büyük sayılar:** 10⁶ ve üstündeki vuruşlar yuvarlanmaz; arayüz zaten kısaltılmış gösterir (§14.4).
 - **Rastgelelik:** ağırlıklı yuvarlama `RNG.combat_rng` kullanır (§14).
 
-### 3.10. Oyuncunun Elleri: Yetenekler, Yüklü Saldırı ve Sandık
+### 3.10. Oyuncunun Elleri: Yüklü Saldırı ve Sandık
 
-**Karar (§18, 9 Aralık 2026 (7), Denge v4 adım 3):** oyun kendi kendine oynamaz; savaşın her dakikasında oyuncunun elle yaptığı bir iş vardır. Hiçbiri refleks istemez: pencereler geniştir, doğru anı seçmek yeter. Bu bölümdeki hiçbir şey otomatikleşmez (Auto-Strike zayıf noktayı kesmez, sandığı açmaz, yetenek kullanmaz).
+**Karar (§18, 9 Aralık 2026 (7), Denge v4 adım 3):** oyun kendi kendine oynamaz; savaşın her dakikasında oyuncunun elle yaptığı bir iş vardır. Hiçbiri refleks istemez: pencereler geniştir, doğru anı seçmek yeter. Bu bölümdeki hiçbir şey otomatikleşmez (Auto-Strike zayıf noktayı kesmez, sandığı açmaz).
 
-**Ana karakterin yetenekleri** (HUD'da sağ altta düğmeler; tuşlar Ayarlar'dan değişir, varsayılan Q / W / E):
-
-| Yetenek | Açılış | Bekleme | Etki |
-|---|---|---|---|
-| **Nova** | F10 Boss'u (ilk kesim, kalıcı) | {{P:skill_nova_cd}} sn | Sahnedeki her düşmana, Mouse'un {{P:skill_nova_seconds}} saniyelik hasarı kadar vurur (Boss'a Boss çarpanlarıyla). |
-| **Rally** | F30 Boss'u | {{P:skill_rally_cd}} sn | {{P:skill_rally_s}} sn boyunca Majimon hasarı ×2 (`skill_rally_bonus`). |
-| **Guard** | F50 Boss'u | {{P:skill_guard_cd}} sn | Basıldığı an Max HP'nin %{{X:guard_heal_pct}}'i iyileşir; {{P:skill_guard_s}} sn boyunca alınan hasar −%{{X:guard_dr_pct}} (zırh tavanının üstüne; Boss'un yüklü saldırısını da azaltır). |
-
-- Açılış kalıcıdır (`boss_killed_ever`): Rebirth'te geri gitmez. Yetenekler savaşta ve kat geçişinde kullanılır; Revive durağında kullanılmaz.
-- Nova'nın hasarı DPS metrede ayrı satırdır.
+**Ana karakterin yetenekleri kaldırıldı (karar 17 Aralık 2026, Round 47 C):** Nova, Rally ve Guard (Q / W / E), düğmeleri, tuşları, kılavuzları ve başarımları oyundan çıktı. Ana karakterin elinde Mouse vuruşu ve Auto-Strike kalır; Majimon'ların kendi yetenekleri (§4) aynen sürer.
 
 **Boss'un yüklü saldırısı** (her Region Boss; "Boss'lar can yakmalı"):
 
@@ -187,7 +178,7 @@
 - Zayıf nokta hiçbir HUD kartının altına düşmez (alanın kartsız bölgesine çekilir, `world_view.gd::WEAK_SAFE`); yüklü saldırı sırasında üst çubuk Boss'un kalan canını can renginde gösterir; Özet açılınca düğmeler {{P:summary_click_guard_s}} sn tıklanmaz (MC Round 34).
 - Boss kesiminden sonra hiç canavar kesilmeden Stamina biterse Özet sebebi "Boss defeated, Stamina spent" yazar (`ui.summary.cause_boss_spent`, `RunState.kills_at_boss_win`); Rebirth'ten sonra Node ağacı yeniden Root'ta açılır (MC Round 42).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap {{P:boss_weak_radius_px}} px) saldırı kesilir: Boss {{P:boss_stagger_s}} sn sersemler (saldırmaz) ve bu sürede +%{{X:stagger_pct}} hasar alır.
-- Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez, Guard azaltır) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
+- Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
 - Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
 
 **Sandık:**
@@ -195,4 +186,4 @@
 - Savaşılan (atlanmayan ve Overrun olmayan) her katın son canavarı düşünce %{{X:chest_pct}} olasılıkla sahneye bir sandık düşer ve {{P:chest_life_s}} sn bekler (son 3 saniyede yanıp söner).
 - Elle tıklanınca katın toplam MonCoin + NodeCoin'inin %{{X:chest_share_pct}}'ini verir (`floor_coin_units × chest_floor_share`, düştüğü katın değerleriyle). Tıklanmazsa kaybolur.
 
-**Simülasyon:** sim oyuncusu yetenekleri %{{X:sim_skill_pct}} verimle kullanır, yüklü saldırıların %{{X:sim_interrupt_pct}}'ini keser, sandıkların %{{X:sim_chest_pct}}'ini toplar (`sim.with_hero_skills`, `sim.chest_bonus`; ortalama etki olarak). Elle oynamayan oyuncu bu güçten yoksun kalır: elle oynamak belirgin biçimde kârlıdır.
+**Simülasyon:** sim oyuncusu yüklü saldırıların %{{X:sim_interrupt_pct}}'ini keser, sandıkların %{{X:sim_chest_pct}}'ini toplar (`sim.with_hands`, `sim.chest_bonus`; ortalama etki olarak). Elle oynamayan oyuncu bu güçten yoksun kalır: elle oynamak belirgin biçimde kârlıdır.

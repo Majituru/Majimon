@@ -514,3 +514,21 @@ Last reviewed commit: 88848ab (2026-12-13 19:23)
 1. **Run a full test + simulation pass now:** Refresh the exported test vectors, run the full Godot test suite, and run a full Act 1 + Act 2 simulation so all 23 rapid playtest updates (`v0.09–v0.31`) are formally verified together.
 2. **Rebalance late Act 1 & Act 2 Stamina:** Smooth out Endurance scaling so Stamina stays meaningful in Regions 7–10 without starving players in Act 2.
 3. **Focus the next playtest on F70 → F100 → Rebirth → Act 2 (plus a quick fresh-save guide check):** Regions 1–6 now play cleanly; next, validate the Act 1 finale, Rebirth flow, Act 2 Fusions, and verify the new Over-the-cap / Rally / Guard guides on a fresh profile.
+
+
+## Review R47-0 – 2026-12-17 12:40
+Last reviewed commit: 28fc38f (pre-implementation check for Round 47)
+
+### For Tester
+- AG received Note 5 at 12:37 and will review every Round 47 commit (`R47-1`, `R47-2`, …) against the user's exact words, removed-system leftovers, old-save safety, and balance risks.
+- Your Round 47 spec matches the user's decisions closely, with 2 quick notes for your functional checks:
+  1. Keep an eye on **keybinds / settings / damage breakdown / tutorial popups** once Hero skills are gone — old shortcuts or tips can linger there even if HUD buttons disappear.
+  2. When testing **0 starting money** and **no stamina refill on floor clears**, watch the very first run into a new region (starting a higher floor with zero upgrades yet) and check whether you can still reach the boss smoothly once Head Start is unlocked.
+  3. Note: the game is English-only right now, so only English text updates are expected unless Turkish is newly added.
+
+### For VSCC
+- **[high] Tree parent chains & old-save compatibility (`game/data/nodes.json`, `game/data/rebirth_nodes.json`, `save_system.gd`)**: `recruit_1` is the parent of `vitality_2`, and `rb_auto_recruit` is the parent of `rb_auto_evolve` + `rb_swift_return`. If you remove rather than repurpose `recruit_1..3`, `merge_mastery`, `rb_auto_recruit`, or `rb_keep_merge`, reparent children and refund spent NodeCoin/Rebirth points cleanly on load for existing saves.
+- **[high] Don't remove MajiMon skill nodes/cards by mistake (`game/scripts/combat/army.gd`, `game/data/nodes.json`, `cards.json`)**: `skill_haste_1/2`, `arcane_tempo`, `skill_echo`, `chrono_overdrive`, and `cataclysmic_convergence` (`convergence_nova`) belong to **MajiMon cast skills**, not Hero Q/W/E (`game/scripts/systems/hero_skills.gd`). Only remove `hero_skills.gd`, its HUD/hotkeys (`game_settings.gd`: `skill_nova/rally/guard`), `damage_meter.gd::NOVA`, `combat_sim.gd:452` (`rally`), and `guide.gd` (`skill`, `new_skill_rally`, `new_skill_guard`).
+- **[high] Start purse source (`formulas.gd::floor_coin`, `formulas.gd::head_start_moncoin`)**: The free starting money without Head Start comes from recorded skipped-floor `Profile.floor_coin`. User's verbatim `[12:18]` asks to convert that skipped-floor money into a Node (or move it into Head Start levels) so Lv 0 starts at `0` MonCoin.
+- **[high] Update Tester Bridge (`game/autoload/test_bridge.gd`, `tools/tester_mcp.py`)**: Remove/update `buy_unit`, `distribute`, `skill`, `hands.skills`, `AUTO_KEYS["units"]`, and `hero_skill_used` in lockstep with Parts A–C so MC's functional MCP tests don't break.
+- **[medium] Rebalance risks (`formulas.gd::floor_refund`, `upgrade_cap`)**: Removing the 75% floor stamina refund + moving to a hard Lv 20 cap + single-unit power changes the whole Act 1/2 curve; rebuild `game/i18n/strings.en.translation` and `test_vectors.json` after each schema/formula shift.

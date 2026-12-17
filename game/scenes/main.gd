@@ -178,19 +178,12 @@ func _ready() -> void:
 					Spending.buy_unit(r, c)
 			Spending.evolve(r, "fire")
 		for a: String in args:
-			if a.begins_with("--dev-boss="):   # developer: after t s jump to the boss of floor F with every hero skill unlocked and a chest on the field; optional third number: seconds later every skill is used, e.g. --dev-boss=10:2:9
+			if a.begins_with("--dev-boss="):   # developer: after t s jump to the boss of floor F with a chest on the field, e.g. --dev-boss=10:2
 				var boss_floor := int(a.get_slice("=", 1).get_slice(":", 0))
-				for f: Variant in GameData.P["skill_unlock_boss"]:
-					if not Profile.boss_killed_ever.has(int(f)):
-						Profile.boss_killed_ever.append(int(f))
 				get_tree().create_timer(float(a.get_slice(":", 1))).timeout.connect(func() -> void:
 					if RunManager.run != null and RunManager.state != RunManager.State.END:
 						RunManager.dev_boss(boss_floor)
-						RunManager.chests.append({"pos": CombatSim.HERO_POS + Vector2(170, 48), "left": 60.0, "floor": boss_floor, "units": 1.0})
-						if a.get_slice_count(":") >= 3:
-							get_tree().create_timer(float(a.get_slice(":", 2))).timeout.connect(func() -> void:
-								for id: String in HeroSkills.IDS:
-									RunManager.use_skill(id)))
+						RunManager.chests.append({"pos": CombatSim.HERO_POS + Vector2(170, 48), "left": 60.0, "floor": boss_floor, "units": 1.0}))
 			if a.begins_with("--dev-shop="):   # developer: the Merchant comes after t s; with a second number his screen opens that many seconds later, e.g. --dev-shop=2:1
 				get_tree().create_timer(float(a.get_slice("=", 1).get_slice(":", 0))).timeout.connect(func() -> void:
 					RunManager.dev_shop()

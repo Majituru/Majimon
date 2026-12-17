@@ -21,7 +21,7 @@ GODOT = os.environ.get("GODOT", "/Applications/Godot.app/Contents/MacOS/Godot")
 BRIDGE_VERSION = 3
 PROTOCOL = "2024-11-05"
 EVENT_TAIL = 40          # bir yanitta tek tek gosterilen en cok olay (fazlasi sayilir)
-NOISY = ("run_state_changed", "chest_dropped", "boss_charge", "hero_skill_used")   # cok gelince yalnizca sayilan olaylar
+NOISY = ("run_state_changed", "chest_dropped", "boss_charge")   # cok gelince yalnizca sayilan olaylar
 
 STATE = {"proc": None, "sock": None, "file": None, "req": 0, "port": 0, "profile": "", "log": "", "shots": 0}
 
@@ -45,7 +45,7 @@ TOOLS = [
     {
         "name": "game_observe",
         "description": "What the player sees now, as data: screen, what the game waits for, open guide, profile; in a run: floor, HP, "
-                       "Stamina, MonCoin, enemies, Boss, the right panel rows with prices and can_buy, Merchant wares, skills, Auto "
+                       "Stamina, MonCoin, enemies, Boss, the right panel rows with prices and can_buy, Merchant wares, Auto "
                        "switches; between runs: node_tree (can_buy / too_expensive, start floors). No game time passes.",
         "inputSchema": {"type": "object", "properties": {}},
     },
@@ -66,13 +66,12 @@ TOOLS = [
         "description": "Set the hand that plays while time runs (only given fields change; off=true resets to a hand that does nothing). "
                        "cps: clicks per second on the monster nearest the hero (a person: 3-7). miss: share of clicks that land beside "
                        "the target. weak: [min,max] seconds to click a Boss weak point ([] = never). weak_miss: share of charges not "
-                       "broken. chest: [min,max] seconds to open a chest ([] = never). skills: {nova|rally|guard: ready|boss|hp<0.5|off}. "
-                       "skill_delay: [min,max]. seed: the hand's random seed. Returns the hand and its counters.",
+                       "broken. chest: [min,max] seconds to open a chest ([] = never). "
+                       "seed: the hand's random seed. Returns the hand and its counters.",
         "inputSchema": {"type": "object", "properties": {
             "off": {"type": "boolean"}, "cps": {"type": "number"}, "jitter": {"type": "number"}, "miss": {"type": "number"},
             "weak": {"type": "array", "items": {"type": "number"}}, "weak_miss": {"type": "number"},
-            "chest": {"type": "array", "items": {"type": "number"}}, "skills": {"type": "object"},
-            "skill_delay": {"type": "array", "items": {"type": "number"}}, "seed": {"type": "integer"}}},
+            "chest": {"type": "array", "items": {"type": "number"}}, "seed": {"type": "integer"}}},
     },
     {
         "name": "game_act",
@@ -81,7 +80,7 @@ TOOLS = [
                        "Summary / cutscene / Rebirth screen to the Node Tree), buy_node {id, n}, respec, set_start_floor {floor}, "
                        "rebirth, buy_rb {id}, open_nodes, open_rebirth. In a run: start_floor, distribute (Revive stop), "
                        "buy_upgrade {line, mode}, buy_unit {class, mode}, evolve {class}, fuse {id}, open_cards, pick_card {id}, "
-                       "reroll_cards, buy_ware {id}, skill {id}, click {x, y} (world point), retreat, set_auto {key, on}, "
+                       "reroll_cards, buy_ware {id}, click {x, y} (world point), retreat, set_auto {key, on}, "
                        "set_buy_mode {mode}, close_guide, set_guides {on}. mode: 1, 10 or -1 (Max). No game time passes.",
         "inputSchema": {"type": "object", "required": ["what"], "properties": {
             "what": {"type": "string"}, "id": {"type": "string"}, "n": {"type": "integer"}, "line": {"type": "string"},

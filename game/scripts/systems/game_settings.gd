@@ -4,8 +4,7 @@ class_name GameSettings
 extends RefCounted
 
 ## Rebindable actions, in the order of the Controls column (labels: ui.key.<action>). Esc is fixed (Settings).
-const ACTIONS := ["tab_upgrade", "tab_majimon", "tab_fusion", "pause", "revive", "select_card",
-	"skill_nova", "skill_rally", "skill_guard"]
+const ACTIONS := ["tab_upgrade", "tab_majimon", "tab_fusion", "pause", "revive", "select_card"]
 ## Audio buses and their settings.audio keys.
 const BUSES := [["Master", "master"], ["Music", "music"], ["SFX", "sfx"]]
 ## Keys that cannot be bound alone.

@@ -483,14 +483,12 @@ def floor_groups(F):
 
 
 def slot_spawn_s(i, F, n_slots):
-    """Yuva i'nin kat basindan doğuş zamani (GDD 2.3): grup k = i // grup boyu, k x group_every_s'de gelir; uyeler
-    group_spread_s icine esit aralikla yayilir; Sürü yuvalari grubun en arkasindan (yayilma + swarm_delay_s) gelir."""
+    """Yuva i'nin kat basindan ortalama doğuş zamani (GDD 2.3, Round 47: rastgele dogus, grup yok): grup k = i // grup
+    boyu, k x group_every_s'den baslayan pencereye esit aralikla yayilir (yuva j penceresinin ortasi). Oyun her govdeyi
+    bu ortalamanin cevresinde spawn_jitter payi kadar rastgele kaydirir; Sürü govdeleri de yuvanin araligina yayilir."""
     G = group_size(F, n_slots)
     k, j = divmod(int(i), G)
-    t0 = k * P["group_every_s"]
-    if slot_role(i, F) == "swarm":
-        return t0 + P["group_spread_s"] + P["swarm_delay_s"]
-    return t0 + j * P["group_spread_s"] / G
+    return k * P["group_every_s"] + (j + 0.5) * P["group_every_s"] / G
 
 
 def top_start_floor(record_boss):
@@ -512,38 +510,12 @@ def rebirth_enemy_dmg_mult(rebirths):
     return P["rebirth_enemy_dmg_mult"] ** max(0, rebirths)
 
 
-def hero_skills(profile):
-    """Acik ana karakter yetenekleri (GDD 3.10): [nova, rally, guard]. skill_unlock_boss[i] katinin Boss'u bir kez kesilince
-    kalici acilir; 0 = Root Node'u (MajiMon Awakening) ile."""
-    out = []
-    for need in P["skill_unlock_boss"]:
-        out.append(profile.nodes.get("awakening", 0) > 0 if need == 0 else need in profile.boss_killed_ever)
-    return out
-
-
-def with_hero_skills(pw, profile, boss=False):
-    """Savas gucune oyuncunun ELLE kullandigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_skill_use verim,
-    sim_interrupt kesme orani). compute_power'a dokunmaz: Godot'un Army.expected aynasi yeteneksiz gucu olcer.
-      Nova : her dusmana Mouse DPS x skill_nova_seconds / skill_nova_cd
-      Rally: Majimon hasari x(1 + bonus x sure / bekleme)
-      Guard: alinan hasar x(1 - dr x sure / bekleme), Max HP x heal / bekleme iyilesme
+def with_hands(pw, profile, boss=False):
+    """Savas gucune oyuncunun ELLE yaptigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_interrupt kesme orani).
+    compute_power'a dokunmaz: Godot'un Army.expected aynasi elsiz gucu olcer. Ana karakterin Q/W/E yetenekleri
+    17 Aralik 2026'da kalkti (Round 47).
       Boss : kesilen yuklu saldiri -> sersemleme (hasar bonusu, sure / periyot); kesilmeyen -> Max HP payi hasar"""
     pw = dict(pw)
-    use = P["sim_skill_use"]
-    nova, rally, guard = hero_skills(profile)
-    if nova:
-        extra = pw["mouse_st"] * P["skill_nova_seconds"] / P["skill_nova_cd"] * use
-        aoe = list(pw["mouse_aoe"]) + [0.0] * max(0, int(P["sim_mouse_aoe_max"]) - len(pw["mouse_aoe"]))
-        pw["mouse_aoe"] = [x + extra for x in aoe]
-        pw["mouse_st"] = pw["mouse_st"] + extra
-    if rally:
-        m = 1.0 + P["skill_rally_bonus"] * P["skill_rally_s"] / P["skill_rally_cd"] * use
-        pw["maj_st"] = pw["maj_st"] * m
-        pw["maj_aoe"] = [x * m for x in pw["maj_aoe"]]
-        pw["skills"] = [(k, cd, d * m, n) for k, cd, d, n in pw.get("skills", ())]
-    if guard:
-        pw["dr"] = 1.0 - (1.0 - pw["dr"]) * (1.0 - P["skill_guard_dr"] * P["skill_guard_s"] / P["skill_guard_cd"] * use)
-        pw["regen"] = pw["regen"] + P["skill_guard_heal"] * pw["max_hp"] / P["skill_guard_cd"] * use
     if boss:
         hit = P["sim_interrupt"]
         m = 1.0 + P["boss_stagger_bonus"] * P["boss_stagger_s"] / P["boss_charge_every_s"] * hit
@@ -1487,7 +1459,7 @@ def rebirth_nc_mult(profile):
 def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
     """F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc).
     time_cap: Stamina'nin yettigi sure (karar 12 Aralik 2026 (3): Boss savasinda da Stamina azalir)."""
-    pw = with_hero_skills(compute_power(profile, run, st, F, vs_boss=True), profile, boss=True)
+    pw = with_hands(compute_power(profile, run, st, F, vs_boss=True), profile, boss=True)
     reg_d = REGIONS[region_index(F) - 1]
     rm = rebirth_enemy_dmg_mult(profile.rebirths)
     bhp = boss_hp(F)
@@ -1638,7 +1610,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             spend(profile, run, st, F)
             st = build_stats(profile, run)
         else:
-            pw = with_hero_skills(compute_power(profile, run, st, F), profile)
+            pw = with_hands(compute_power(profile, run, st, F), profile)
             enemies = make_floor(F, density, espeed, pw["execute"], profile.rebirths, count, ramp)
             cap = late_fatigue_seconds(run.time, run.stamina / (stamina_drain(F) * dmult * run_fatigue_mult(F, S)
                                                                 * start_ramp(F, S, P["start_ramp_drain_cut"])))

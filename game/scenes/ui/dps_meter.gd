@@ -75,8 +75,6 @@ static func source_name(src: String) -> String:
 			return TranslationServer.translate("ui.dps.cards")
 		DamageMeter.EXECUTE:
 			return TranslationServer.translate("ui.dps.execute")
-		DamageMeter.NOVA:
-			return TranslationServer.translate("ui.skill.nova.name")
 	if src.ends_with("+"):
 		return TranslationServer.translate("class.%s.evo" % src.trim_suffix("+"))
 	if src.contains("+"):
@@ -86,8 +84,6 @@ static func source_name(src: String) -> String:
 
 ## Colour of a meter source: its (first) element; gold for the Mouse and card effects.
 static func source_color(src: String) -> Color:
-	if src == DamageMeter.NOVA:
-		return HeroSkills.LOOK["nova"][1]
 	if src == DamageMeter.MOUSE:
 		return Visuals.STRIKE_COLOR
 	if src == DamageMeter.CARDS or src == DamageMeter.EXECUTE:

@@ -39,7 +39,7 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 | Parametre | Şimdi | Etki |
 |---|---|---|
 | `floor_groups`, `group_every_s` | {{P:floor_groups}} grup; {{P:group_every_s}} sn | Kalabalık akış (§2.3): katın kaç grupta geldiği ve grupların aralığı. Az grup = büyük grup, canavar daha uzun yaşar ve daha çok ulaşır; kısa aralık zayıf orduda grupları üst üste bindirir (baskı). |
-| `group_spread_s`, `group_first`, `swarm_delay_s` | {{P:group_spread_s}} sn; {{P:group_first}}; {{P:swarm_delay_s}} sn | Grubun giriş yayılması, ilk katlarda grup sınırı (F1'de {{P:group_first}}, kat başına +1; ilk run'ı korur) ve Sürü'nün grubun arkasından gelme gecikmesi. |
+| `spawn_jitter`, `group_first` | {{P:spawn_jitter}}; {{P:group_first}} | Gövdenin doğuş zamanının rastgele kayması (yuva aralığının payı; yalnızca oyun) ve ilk katlarda grup penceresinin sınırı (F1'de {{P:group_first}}, kat başına +1; ilk run'ı korur). |
 | `map_cap_*`, `map_spawn_*` | {{P:map_cap_base}} + {{P:map_cap_step}}/bölge (en çok {{P:map_cap_max}}); {{P:map_spawn_base_px}} + {{P:map_spawn_step_px}} px/bölge (en çok {{P:map_spawn_max_px}}) | Harita kapasitesi ve doğuş mesafesi (§2.3). Kapasite artınca aynı anda saldıran canavar artar (baskı). Hız haritayla büyüdüğü için (`map_speed_mult`) yürüme süresi her haritada aynıdır. |
 | `floor_transition_s` | {{P:floor_transition_s}} sn | Kat geçişi yürüme animasyonu |
 | `upgrade_overcap_growth` | ×{{P:upgrade_overcap_growth}} | Yumuşak tavanın üstündeki her seviyenin ek fiyat çarpanı. Küçültmek run içi alımı sıklaştırır ve Rebirth MonCoin çarpanını güçlendirir. |

@@ -8,9 +8,6 @@ const WINDOW_S := 10
 const MOUSE := "mouse"
 const CARDS := "cards"
 const EXECUTE := "execute"
-## Source id of the hero skill Nova.
-const NOVA := "nova"
-
 var total: Dictionary = {}   # source -> damage dealt this run
 var _ring: Array[Dictionary] = []   # finished seconds, newest last: source -> damage in that second
 var _cur: Dictionary = {}

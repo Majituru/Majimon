@@ -15,9 +15,6 @@ var _floor: Label
 var _zone: PanelContainer
 var _resolve: PanelContainer        # Resolve stacks of this run (hidden at 0; the tooltip explains it)
 var _shop_btn: Button               # Merchant: shown while an offer waits (GDD 5.4.1)
-var _skill_btn: Dictionary = {}     # hero skill id -> Button (GDD 3.10)
-var _skill_shade: Dictionary = {}   # hero skill id -> Panel that covers the button while it cools down
-var _skill_time: Dictionary = {}    # hero skill id -> Label with the seconds left
 var _wave: Label
 var _rage: PanelContainer
 var _segments: Control
@@ -72,7 +69,6 @@ func _ready() -> void:
 	_build_notice()
 	_build_hp_card()
 	_build_select_card()
-	_build_skills()
 	_build_shop_button()
 	_build_start_floor()
 	# hints sit in the empty strip above the bottom card, never over the enemy lane (GDD 12.4)
@@ -204,73 +200,6 @@ func _build_start_floor() -> void:
 	_start_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_start_note.visible = false
 	add_child(_start_note)
-
-
-## Hero skill bar (GDD 3.10): one button per unlocked skill at the right end of the strip above the bottom card;
-## the shade shrinks as the cooldown runs out. Skills are used by hand: a click here or the skill's key.
-func _build_skills() -> void:
-	for i in HeroSkills.IDS.size():
-		var id := HeroSkills.IDS[i]
-		var look: Array = HeroSkills.LOOK[id]
-		var b := Button.new()
-		b.position = Vector2(Visuals.FIELD_SIZE.x - 16 - (HeroSkills.IDS.size() - i) * 60 + 8, 456)
-		b.size = Vector2(52, 52)
-		b.focus_mode = Control.FOCUS_NONE
-		b.clip_contents = true
-		UiTheme.make_icon_button(b, Color("#24335A"), Color(look[1], 0.75))
-		var ic := UiIcon.make(str(look[0]), look[1], 32)
-		ic.texture = Visuals.icon("skill_" + id)
-		ic.position = Vector2(10, 3)
-		b.add_child(ic)
-		var key := UiTheme.label("", 10, UiTheme.TEXT_DIM)
-		key.name = "Key"
-		key.position = Vector2(0, 35)
-		key.size = Vector2(52, 14)
-		key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		key.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(key)
-		var shade := Panel.new()   # rounded like the button, so the cooldown cover keeps its corners
-		shade.add_theme_stylebox_override("panel", UiTheme.box(Color(0.03, 0.05, 0.12, 0.72), 13, Color(0, 0, 0, 0), 0))
-		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(shade)
-		var secs := UiTheme.label("", 17, UiTheme.TEXT, "title")
-		secs.position = Vector2(0, 12)
-		secs.size = Vector2(52, 24)
-		secs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		secs.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(secs)
-		b.pressed.connect(func() -> void: RunManager.use_skill(id))
-		add_child(b)
-		_skill_btn[id] = b
-		_skill_shade[id] = shade
-		_skill_time[id] = secs
-
-
-## Skill buttons: hidden until unlocked; cooldown shade and seconds; a bright border while the timed effect lasts.
-func _update_skills() -> void:
-	var P := GameData.P
-	for id: String in _skill_btn:
-		var b: Button = _skill_btn[id]
-		b.visible = HeroSkills.unlocked(id)
-		if not b.visible:
-			continue
-		var cd := float(RunManager.skills.cd[id])
-		var total := HeroSkills.cooldown(id)
-		var shade: Panel = _skill_shade[id]
-		shade.visible = cd > 0.0
-		shade.position = Vector2(0, 52.0 * (1.0 - cd / total))
-		shade.size = Vector2(52, 52.0 * cd / total)
-		(_skill_time[id] as Label).text = str(ceili(cd)) if cd > 0.0 else ""
-		(b.get_node("Key") as Label).text = GameSettings.key_text("skill_" + id)
-		b.modulate = Color.WHITE if cd <= 0.0 and RunManager.skill_usable(id) else Color(1, 1, 1, 0.62)
-		if float(RunManager.skills.left.get(id, 0.0)) > 0.0:
-			b.modulate = Color(1.25, 1.25, 1.1)
-		var desc := tr("ui.skill.%s.desc" % id).format({
-			"seconds": NumberFormat.fmt(float(P.get("skill_%s_s" % id, P["skill_nova_seconds"]))),
-			"pct": NumberFormat.fmt(100.0 * float(P["skill_rally_bonus" if id == "rally" else "skill_guard_dr"])),
-			"heal": NumberFormat.fmt(100.0 * float(P["skill_guard_heal"]))})
-		b.tooltip_text = tr("ui.skill.tip").format({"name": tr("ui.skill.%s.name" % id), "key": GameSettings.key_text("skill_" + id),
-			"cd": NumberFormat.fmt(total), "desc": desc})
 
 
 ## Floor label (enemies left of the stream), rage badge and progress bar.
@@ -540,7 +469,6 @@ func _process(delta: float) -> void:
 	_region_swatch.add_theme_stylebox_override("panel", UiTheme.box(Visuals.region_color(run.floor_num), 10))
 	_floor.text = tr("ui.hud.floor").format({"floor": run.floor_num})
 	_update_zone()
-	_update_skills()
 	_shop_btn.visible = not run.shop.is_empty() and st != RunManager.State.END
 	var prep := st == RunManager.State.PREP and RunManager.intro_left <= 0.0
 	_start.visible = prep
@@ -661,10 +589,6 @@ func guide_rect(id: String) -> Rect2:
 			c = _select
 		"shop":
 			c = _shop_btn
-		"skill":
-			c = _skill_btn.get(Guide.ready_skill())
-		"new_skill_rally", "new_skill_guard":
-			c = _skill_btn.get(id.trim_prefix("new_skill_"))
 		"start_wave":
 			c = _start
 	return c.get_global_rect() if c != null and c.is_visible_in_tree() else Rect2()

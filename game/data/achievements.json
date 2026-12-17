@@ -350,20 +350,6 @@
   "reveal": ""
  },
  {
-  "id": "spellcaster",
-  "steam_api_name": "",
-  "condition": "skills_used >= 1",
-  "icon": "skill_nova",
-  "reveal": ""
- },
- {
-  "id": "archmage",
-  "steam_api_name": "",
-  "condition": "skills_used >= 500",
-  "icon": "spellblade",
-  "reveal": ""
- },
- {
   "id": "good_customer",
   "steam_api_name": "",
   "condition": "wares_bought >= 1",

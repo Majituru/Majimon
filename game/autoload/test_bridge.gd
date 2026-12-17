@@ -1,7 +1,7 @@
 ## TEST-ONLY bridge for an outside tester (debug builds only; user request 17 Dec 2026): with --test-bridge=<port> and
 ## --save-dir=<folder> the game listens on 127.0.0.1 for one JSON line per command and holds its clock (the scene tree is
 ## paused) until the tester says "advance"; it reads the game as data, does what the player's buttons do, plays the
-## hand (clicks, weak point, chests, skills) at a human's pace while the clock runs, and shows the screen itself: the
+## hand (clicks, weak point, chests) at a human's pace while the clock runs, and shows the screen itself: the
 ## buttons and texts on it, a real mouse click / key press, a picture.
 extends Node
 
@@ -18,15 +18,14 @@ const EVENTS := {
 	"boss_killed": ["floor", "first"], "boss_passed": ["floor"], "run_ended": ["reason", "floor"],
 	"card_earned": ["pending"], "card_picked": ["id", "auto"], "shop_offered": ["wares"], "ware_bought": ["id"],
 	"chest_dropped": ["pos", "seconds"], "chest_opened": ["pos", "moncoin", "nodecoin"], "floor_overrun": ["floor"],
-	"boss_charge": ["what", "pos", "value"], "hero_skill_used": ["id", "seconds"], "class_evolved": ["id", "stars"],
+	"boss_charge": ["what", "pos", "value"], "class_evolved": ["id", "stars"],
 	"fusion_made": ["id", "stars", "discovered"], "node_bought": ["id", "level", "cost"],
 	"rebirth_right_earned": ["rights"], "rebirth_done": ["rebirths"], "achievement_unlocked": ["id"],
 }
 ## Events kept between two replies at most (the oldest go first; a long advance through hordes stays small).
 const EVENT_LIMIT := 400
-## The hand when the tester has set nothing: it does not click, break charges, open chests or press skills.
-const HANDS_OFF := {"cps": 0.0, "jitter": 0.1, "miss": 0.0, "weak": [], "weak_miss": 0.0, "chest": [], "skills": {},
-	"skill_delay": [0.3, 1.0]}
+## The hand when the tester has set nothing: it does not click, break charges, or open chests.
+const HANDS_OFF := {"cps": 0.0, "jitter": 0.1, "miss": 0.0, "weak": [], "weak_miss": 0.0, "chest": []}
 ## World pixels a missed click lands away from its target (a random pick in this range, any direction).
 const MISS_PX := Vector2(45.0, 110.0)
 ## Auto strip switches: automation key -> the Node (or Rebirth node) that unlocks it (right_panel.gd AUTO).
@@ -58,11 +57,10 @@ var _rng := RandomNumberGenerator.new()   # the hand's own stream: the game's ra
 var _click_wait := 0.0              # seconds until the hand's next click is due
 var _weak_wait := -1.0              # seconds until the weak point click of the current charge (-1: none planned, INF: done / missed)
 var _chest_plans: Array[Dictionary] = []   # chests the hand has seen: {pos, wait}
-var _skill_wait: Dictionary = {}    # skill id -> seconds until the hand presses it (planned when it became usable)
 var _mark: Node2D = null            # the ring drawn where the tester's last screen click landed (a watcher sees the click)
 var _mark_at := Vector2.ZERO        # screen point of that click
 var _mark_t0 := -1                  # real time of that click in milliseconds (-1 = no ring)
-var _hand_stats := {"clicks": 0, "misses": 0, "weak_hit": 0, "weak_skipped": 0, "chests": 0, "skills": 0}
+var _hand_stats := {"clicks": 0, "misses": 0, "weak_hit": 0, "weak_skipped": 0, "chests": 0}
 
 
 ## Starts listening when the game was started for a tester; a release build or a missing flag leaves the bridge off.
@@ -326,26 +324,19 @@ func _start_advance(id: Variant, msg: Dictionary) -> void:
 ## Sets the hand model (only the given fields change; "off": true resets it): cps (clicks a second on the monster
 ## nearest the hero), jitter, miss (share of clicks that land beside the target), weak ([min, max] seconds to click a
 ## Boss weak point; [] = never), weak_miss (share of charges the hand does not break), chest ([min, max] seconds to
-## open a chest; [] = never), skills ({id: "ready" | "boss" | "hp<0.5" | "off"}), skill_delay, seed.
+## open a chest; [] = never), seed. (Hero skills were removed in Round 47.)
 func _set_hands(msg: Dictionary) -> String:
 	if bool(msg.get("off", false)):
 		hands = HANDS_OFF.duplicate(true)
 	for k: String in ["cps", "jitter", "miss", "weak_miss"]:
 		if msg.has(k):
 			hands[k] = maxf(0.0, float(msg[k]))
-	for k: String in ["weak", "chest", "skill_delay"]:
+	for k: String in ["weak", "chest"]:
 		if msg.has(k):
 			var r: Variant = msg[k]
 			if not (r is Array) or ((r as Array).size() != 0 and (r as Array).size() != 2):
 				return "%s must be [] or [min, max] seconds" % k
 			hands[k] = r
-	if msg.has("skills"):
-		if not (msg["skills"] is Dictionary):
-			return "skills must be {id: mode}"
-		for sid: String in msg["skills"]:
-			if not HeroSkills.IDS.has(sid):
-				return "unknown skill: " + sid
-		hands["skills"] = msg["skills"]
 	if msg.has("seed"):
 		_rng.seed = int(msg["seed"])
 	if float(hands["cps"]) > float(GameData.P["mouse_click_cap_cps"]):
@@ -358,7 +349,7 @@ func _pick(r: Array) -> float:
 	return _rng.randf_range(float(r[0]), float(r[1]))
 
 
-## Plays the hand for one step of game time: the weak point, chests, skills, then one click when its pause is over.
+## Plays the hand for one step of game time: the weak point, chests, then one click when its pause is over.
 ## Every click goes through the world view's own click handler, like a real click (TestClicker._send).
 func _hand_tick(dt: float) -> void:
 	var run := RunManager.run
@@ -369,7 +360,6 @@ func _hand_tick(dt: float) -> void:
 		return
 	_hand_weak(dt, world)
 	_hand_chests(dt, world)
-	_hand_skills(dt)
 	var cps := float(hands["cps"])
 	if cps <= 0.0:
 		return
@@ -439,36 +429,6 @@ func _hand_chests(dt: float, world: Node2D) -> void:
 			TestClicker._send(world, plan["pos"])
 			_hand_stats["chests"] += 1
 
-
-## Skills: a skill whose mode holds ("ready": whenever it can be used in a fight, "boss": in a Boss fight,
-## "hp<x": hero HP below that share) is pressed after the hand's reaction time.
-func _hand_skills(dt: float) -> void:
-	var modes: Dictionary = hands["skills"]
-	for sid: String in modes:
-		var mode := str(modes[sid])
-		var st := RunManager.state
-		var fighting := st == RunManager.State.FIGHT or st == RunManager.State.BOSS
-		var want := fighting and RunManager.skill_usable(sid) and not RunManager.combat.active().is_empty()
-		if want and mode == "boss":
-			want = st == RunManager.State.BOSS
-		elif want and mode.begins_with("hp<"):
-			want = RunManager.run.hero_hp / maxf(1.0, RunManager.run.max_hp) < float(mode.trim_prefix("hp<"))
-		elif mode != "ready" and mode != "boss":
-			want = false
-		if not want:
-			_skill_wait.erase(sid)
-			continue
-		if not _skill_wait.has(sid):
-			_skill_wait[sid] = _pick(hands["skill_delay"])
-			continue
-		_skill_wait[sid] = float(_skill_wait[sid]) - dt
-		if float(_skill_wait[sid]) <= 0.0:
-			_skill_wait.erase(sid)
-			if RunManager.use_skill(sid):
-				_hand_stats["skills"] += 1
-
-
-# --- What the player does -----------------------------------------------------------------------------------------
 
 ## Does one thing the player can do right now, through the function its button calls; returns "" or why it cannot be
 ## done. `out` takes what the action shows the player (a card offer).
@@ -599,9 +559,6 @@ func _act(what: String, msg: Dictionary, out: Dictionary) -> String:
 		"buy_ware":
 			if not in_run or not Spending.buy_ware(run, str(msg.get("id", ""))):
 				return "cannot buy that ware"
-		"skill":
-			if not RunManager.use_skill(str(msg.get("id", ""))):
-				return "that skill cannot be used now"
 		"click":   # one left click at a world point (a chosen target: the Back Row, a chest)
 			var world: Node2D = TestClicker.world_view()
 			if world == null or not in_run:
@@ -813,7 +770,7 @@ func _brief_state() -> Dictionary:
 	return d
 
 
-## The right panel, the Merchant, the skill bar and the Auto strip as data: every row with its price and whether the
+## The right panel, the Merchant and the Auto strip as data: every row with its price and whether the
 ## MonCoin is enough.
 func _panel(run: RunState) -> Dictionary:
 	var rows := []
@@ -840,15 +797,11 @@ func _panel(run: RunState) -> Dictionary:
 		var cost := Spending.ware_price(run, wid)
 		shop.append({"id": wid, "name": w["name"], "stats": w["stats"], "price": cost,
 			"can_buy": Formulas.can_afford(run.moncoin, cost)})
-	var skills := {}
-	for sid: String in HeroSkills.IDS:
-		if HeroSkills.unlocked(sid):
-			skills[sid] = {"usable": RunManager.skill_usable(sid), "cooldown_s": snappedf(float(RunManager.skills.cd[sid]), 0.1)}
 	var auto := {}
 	for key: String in AUTO_KEYS:
 		if _auto_unlocked(key):
 			auto[key] = bool(Profile.automation.get(key, false))
-	return {"upgrades": rows, "units": units, "shop": shop, "skills": skills, "auto": auto,
+	return {"upgrades": rows, "units": units, "shop": shop, "auto": auto,
 		"mouse_single_target": RunManager.mouse_single()}
 
 

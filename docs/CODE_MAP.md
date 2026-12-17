@@ -62,8 +62,7 @@
 | Kart mekanikleri (gerçek etki; sim simvalue) | `tools/content.py::CARDS` · `tools/sim.py::build_stats` · `game/scripts/combat/combat_sim.gd::cond_mult` · `game/scripts/combat/combat_sim.gd::spread_burn` · `game/scripts/combat/army.gd::card_fx` · `game/autoload/run_manager.gd::_card_mods` · `game/autoload/run_manager.gd::_chain_strike` · `game/autoload/run_manager.gd::_card_tick` |
 | Region Boss kiti (yetenekler, hasar bütçesi, Phase 2, mermiler) | `tools/content.py::BOSS_ABILITIES` · `tools/sim.py::fight` · `game/scripts/combat/boss_ai.gd::tick` · `game/scripts/combat/boss_ai.gd::_use` · `game/scripts/combat/boss_ai.gd::budget` · `game/scripts/combat/boss_ai.gd::mouse_hit` · `game/autoload/run_manager.gd::_boss_kit_tick` |
 | Momentum Climb (Rekor Boss, başlangıç katı, Cruise, Boss Pass) | `tools/sim.py::Profile.record_boss` · `tools/sim.py::top_start_floor` · `tools/sim.py::overrun` · `tools/sim.py::head_start_moncoin` · `tools/sim.py::resolve_after_run` · `tools/sim.py::army_total_dps` · `tools/sim.py::trail_count` · `tools/sim.py::trail_coin_scale` · `tools/sim.py::do_run` |
-| Ana karakter yetenekleri (Nova, Rally, Guard) | `tools/sim.py::hero_skills` · `tools/sim.py::with_hero_skills` · `game/scripts/systems/hero_skills.gd::unlocked` · `game/autoload/run_manager.gd::use_skill` · `game/autoload/run_manager.gd::skill_usable` · `game/autoload/run_manager.gd::taken_reduction` · `game/scenes/ui/hud.gd::_update_skills` |
-| Boss'un yüklü saldırısı ve zayıf nokta | `tools/sim.py::with_hero_skills` · `game/autoload/run_manager.gd::_charge_tick` · `game/autoload/run_manager.gd::_break_charge` · `game/scenes/realm/world_view.gd::_draw_hands` |
+| Boss'un yüklü saldırısı ve zayıf nokta | `tools/sim.py::with_hands` · `game/autoload/run_manager.gd::_charge_tick` · `game/autoload/run_manager.gd::_break_charge` · `game/scenes/realm/world_view.gd::_draw_hands` |
 | Tüccar (Merchant) ve malları | `tools/content.py::WARES` · `tools/sim.py::shop_floor` · `tools/sim.py::ware_price` · `game/autoload/run_manager.gd::_merchant_visit` · `game/autoload/run_manager.gd::_open_offer` · `game/scripts/systems/spending.gd::buy_ware` · `game/scenes/ui/hud.gd::_build_shop_button` |
 | Skill Mastery satırı | `tools/sim.py::skill_mastery_mult` · `tools/sim.py::upgrade_cost` · `game/scripts/systems/spending.gd::line_cap` · `game/scripts/systems/spending.gd::growth` · `game/scripts/combat/army.gd::form_list` |
 | Node kuralları: dışlama, sınıf bağı, sınıf sayısı, Rebirth mührü | `tools/content.py::N` · `tools/sim.py::node_available` · `tools/sim.py::node_parent_ok` · `tools/sim.py::build_stats` · `game/autoload/profile.gd::node_parent_ok` · `game/scenes/ui/node_tree_screen.gd::_parent_text` · `game/autoload/profile.gd::node_barred_by` · `game/autoload/profile.gd::can_buy_node` · `game/autoload/stat_system.gd::rebuild` · `game/scenes/ui/node_tree_screen.gd::_block_text` |
@@ -82,7 +81,7 @@
 | Birim fiyatı (sınırsız ordu, k² freni, Recruiter indirimi), Evolve şartı | `tools/sim.py::unit_cost` · `tools/sim.py::evolve_req` · `tools/sim.py::spend` · `game/scripts/systems/spending.gd::unit_price` · `game/scripts/systems/spending.gd::can_recruit` |
 | Stat birleştirme ve pasifler | `tools/sim.py::Stats` · `tools/sim.py::is_pct` · `tools/sim.py::build_stats` · `game/autoload/stat_system.gd::rebuild` · `game/autoload/stat_system.gd::_add_passives` |
 | Ordu gücü ve kritik | `tools/sim.py::compute_power` · `tools/sim.py::crit_factor` · `game/scripts/combat/army.gd::form_list` · `game/scripts/combat/army.gd::expected` |
-| Ordu saldırısı, hedefleme, element etkileri, yetenek patlamaları | `tools/sim.py::fight` · `tools/sim.py::compute_power` · `tools/sim.py::with_hero_skills` · `game/scripts/combat/combat_sim.gd::active` · `game/scripts/combat/combat_sim.gd::pos_of` · `game/scripts/combat/army.gd::tick` · `game/scripts/combat/army.gd::_attack` · `game/scripts/combat/army.gd::volley_shares` · `game/scripts/combat/army.gd::_on_hit` · `game/scripts/combat/combat_sim.gd::control` · `game/scripts/combat/combat_sim.gd::status_tick` |
+| Ordu saldırısı, hedefleme, element etkileri, yetenek patlamaları | `tools/sim.py::fight` · `tools/sim.py::compute_power` · `tools/sim.py::with_hands` · `game/scripts/combat/combat_sim.gd::active` · `game/scripts/combat/combat_sim.gd::pos_of` · `game/scripts/combat/army.gd::tick` · `game/scripts/combat/army.gd::_attack` · `game/scripts/combat/army.gd::volley_shares` · `game/scripts/combat/army.gd::_on_hit` · `game/scripts/combat/combat_sim.gd::control` · `game/scripts/combat/combat_sim.gd::status_tick` |
 | Kat akışı (yuvalar, kalabalık gruplar, harita kapasitesi, doğuş mesafesi, harita hızı; dalga yok) | `tools/sim.py::make_floor` · `tools/sim.py::floor_slots` · `tools/sim.py::group_size` · `tools/sim.py::slot_spawn_s` · `tools/sim.py::map_speed_mult` · `tools/sim.py::map_cap` · `tools/sim.py::map_spawn_distance` · `tools/sim.py::fight` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/scripts/combat/combat_sim.gd::advance` · `game/scripts/systems/formulas.gd::group_size` · `game/scripts/systems/formulas.gd::slot_spawn_s` · `game/scripts/systems/formulas.gd::map_speed_mult` · `game/autoload/run_manager.gd::_start_fight` · `game/autoload/run_manager.gd::_on_floor_fight_cleared` · `game/autoload/run_manager.gd::creatures_left` |
 | Haritaya göre sabit kamera | `game/scenes/realm/world_view.gd::map_zoom` · `game/scenes/realm/world_view.gd::lowest_zoom` · `game/scenes/realm/world_view.gd::_update_camera` |
 | Savaş adımı (kat/Boss, öfke, ölüm) | `tools/sim.py::fight` |
@@ -227,7 +226,6 @@
 | `game/scripts/systems/game_settings.gd` | class_name GameSettings · extends RefCounted — Applies Profile.settings (GDD 12.3): window mode, audio buses, rebindable keys (InputMap actions), number format; |
 | `game/scripts/systems/guide.gd` | class_name Guide · extends RefCounted — Guides (GDD 12.4): the first time the player can use a feature the game stops, lights the place up and says how. |
 | `game/scripts/systems/hero_anim.gd` | class_name HeroAnim · extends RefCounted — Picks the hero's animation clip (display only, GDD 13): a looping base clip chosen by the walking pace, short |
-| `game/scripts/systems/hero_skills.gd` | class_name HeroSkills · extends RefCounted — Hero skills of a run (GDD 3.10): Nova, Rally and Guard. The player triggers them by hand; nothing uses them |
 | `game/scripts/systems/number_format.gd` | class_name NumberFormat · extends RefCounted — Player-facing number formatting (GDD 12.3 / 14.4): 999, 1.23K ... 1.00Dc, then 1.25e36. |
 | `game/scripts/systems/pause_menu_text.gd` | class_name PauseMenuText · extends RefCounted — Text of the first row of the game menu and of Back buttons (GDD 12.1): "Back to <screen name>". |
 | `game/scripts/systems/run_state.gd` | class_name RunState · extends RefCounted — State of one run (lost on death except what Profile already holds). |
@@ -329,6 +327,7 @@ _Gorsel hatti: referans gorseller (Majimon Character & Maps/) -> PixelLab -> gam
 | `_q(c)` | def | Renk kovasi (kanal basina 32'lik adim): scrub_effects'in "duran pozda bu renk var mi" sorusu icin. |
 | `scrub_span(key, clip)` | def | art_anims.json "scrub_<klip>" (canavar) / classes.<sinif> "scrub_<base\|evo>_<klip>" (Majimon): [ilk, son] ham |
 | `scrub_effects(frames, span, facing)` | def | Saldiri / yetenek klibindeki gomulu efekti yerelde temizler (MC Round 27; PixelLab'in yeniden urettigi klipler de |
+| `anim_mirror(key)` | def | art_anims.json "mirror": PixelLab drew the monster facing right; every animation frame is mirrored (Round 47). |
 | `walk_reverse(key)` | def | art_anims.json "walk_reverse": PixelLab'in geri geri yurur cizdigi canavar; yurume kareleri ters sirayla girer. |
 | `death_start(key, count)` | def | Olum klibinin oyuna giren ilk karesi. Uretilmis klipte (DEATH_FULL kare) ilk kareler duran poz ve vurus izidir: |
 | `death_trim(keys)` | def | PixelLab'teki olum animasyonlarindan vurus izi tasiyan kareleri atar (karar 9 Aralik 2026: duz olum; uretim hakki |
@@ -810,12 +809,11 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `slot_role(i, F)` | def | Yuva i'nin rolu: WAVE_PATTERN[(3i) mod 10]; rol acilis katindan once Ön Sıra. |
 | `group_size(F, n_slots)` | def | Kalabalik akis (GDD 2.3, karar 10 Aralik 2026 (7)): bir grubun yuva sayisi = ceil(yuva / floor_groups(F)) (grup |
 | `floor_groups(F)` | def | Katin grup sayisi (karar 13 Aralik 2026 (4)): F1'de floor_groups, kat basina esit artarak bolge dense_from_region'in |
-| `slot_spawn_s(i, F, n_slots)` | def | Yuva i'nin kat basindan doğuş zamani (GDD 2.3): grup k = i // grup boyu, k x group_every_s'de gelir; uyeler |
+| `slot_spawn_s(i, F, n_slots)` | def | Yuva i'nin kat basindan ortalama doğuş zamani (GDD 2.3, Round 47: rastgele dogus, grup yok): grup k = i // grup |
 | `top_start_floor(record_boss)` | def | En yuksek baslangic kati (GDD 2.4, karar 12 Aralik 2026 (3): "bitirilen region'lar tekrar oynatilmasin"): |
 | `head_start_moncoin(F, density, floors)` | def | Head Start (GDD 6): run'in baslangic katinin `floors` katlik MonCoin geliri (carpanlardan once). |
 | `rebirth_enemy_dmg_mult(rebirths)` | def | Rebirth basina dusman hasari: x rebirth_enemy_dmg_mult^R (R0'da 1). Rebirth'in MonCoin carpani ana karakterin |
-| `hero_skills(profile)` | def | Acik ana karakter yetenekleri (GDD 3.10): [nova, rally, guard]. skill_unlock_boss[i] katinin Boss'u bir kez kesilince |
-| `with_hero_skills(pw, profile, boss)` | def | Savas gucune oyuncunun ELLE kullandigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_skill_use verim, |
+| `with_hands(pw, profile, boss)` | def | Savas gucune oyuncunun ELLE yaptigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_interrupt kesme orani). |
 | `chest_bonus()` | def | Savasilan bir katin sandiktan gelen ortalama ek coin payi (sim oyuncusu sim_chest_collect kadarini toplar). |
 | `resolve_bonus(stacks)` | def | Resolve yukunun hasar / Max HP / Max Stamina payi (GDD 2.4): ilk resolve_late_from yuk resolve_per_stack, sonraki |
 | `resolve_after_run(resolve, new_boss, lost)` | def | Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse yariya iner (asagi yuvarlanir; |
@@ -986,7 +984,6 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `damage_dealt(pos: Vector2, amount: float, crit: bool)` | signal | Damage was dealt to an enemy (world position) for floating numbers. |
 | `blitz_started(from_floor: int, to_floor: int, seconds: float)` | signal | The Blitz scene started: floors from_floor..to_floor are crossed without a fight in `seconds` (GDD 2.4). |
 | `blitz_finished(from_floor: int, to_floor: int, moncoin: float, nodecoin: float)` | signal | Revive skipped floors from_floor..to_floor (finished regions, GDD 2.4): they pay no coins; moncoin is the Head |
-| `hero_skill_used(id: StringName, seconds: float)` | signal | A hero skill was used (nova / rally / guard); seconds = how long its effect lasts (0 for an instant one). |
 | `boss_charge(what: StringName, pos: Vector2, value: float)` | signal | Boss charged attack (GDD 3.4): what = start (weak point at pos, seconds to break it), broken, hit (damage dealt). |
 | `auto_strike_toggled(on: bool)` | signal | The Merchant arrived with an offer of wares (GDD 5.4.1). |
 | `shop_offered(ware_ids: Array)` | signal |  |
@@ -1002,7 +999,6 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
 | `projectile_destroyed(pos: Vector2)` | signal | A Mouse strike shot down a boss projectile (world position). |
 | `boss_phase()` | signal | A Milestone Boss entered Phase 2 (GDD 3.4). |
-| `boss_blow()` | signal | One blow of a boss ability landed on the hero (Multi-Strike, Volley, Laser Rain …: each hit is shown; user bug list #2). |
 | `card_effect(kind: StringName, pos: Vector2, radius: float)` | signal | A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world |
 | `card_picked(card_id: String, auto: bool)` | signal | A card was added to the run (auto = Auto-Pick). |
 | `army_changed()` | signal | Units were bought or a class evolved; stats and the army rebuild. |
@@ -1155,9 +1151,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `rage_mult()` | func | Floor or boss rage multiplier for the current fight (GDD 3.4). |
 | `floor_hit(F: int)` | static func | The floor's typical hit (GDD 3.5): a front-row monster's base damage times the Rebirth enemy multiplier; armor |
 | `damage_reduction()` | func | Share of every hit armor cuts on this floor (GDD 3.5, decision 12 Dec 2026 (3)): A / (A + armor_k x floor hit / Max HP), |
-| `taken_reduction()` | func | Share of a normal hit the hero does not take: armor and, on top of it, the Guard skill while it is up. |
-| `skill_usable(id: String)` | func | The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its floors (not in the |
-| `use_skill(id: String)` | func | Uses a hero skill by hand (GDD 3.10). Nova hits every enemy on the field for skill_nova_seconds of the expected |
+| `taken_reduction()` | func | Share of a normal hit the hero does not take (armor). |
 | `_charge_tick(dt: float, other := 0.0)` | func | Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for |
 | `_break_charge()` | func | The player clicked the weak point in time: the charge is broken and the Boss is staggered (it does not attack and |
 | `dev_chest(open := false)` | func | Developer: drops a chest now, or opens the first waiting one (screenshots of the chest animations). |
@@ -1315,7 +1309,7 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `BLOCK_GRACE_STEPS` | const | Physics steps an advance always runs before it may stop because the game waits for the player (a guide closes on |
 | `EVENTS` | const | Signals of EventBus the bridge records as events: name -> argument names. |
 | `EVENT_LIMIT` | const | Events kept between two replies at most (the oldest go first; a long advance through hordes stays small). |
-| `HANDS_OFF` | const | The hand when the tester has set nothing: it does not click, break charges, open chests or press skills. |
+| `HANDS_OFF` | const | The hand when the tester has set nothing: it does not click, break charges, or open chests. |
 | `MISS_PX` | const | World pixels a missed click lands away from its target (a random pick in this range, any direction). |
 | `AUTO_KEYS` | const | Auto strip switches: automation key -> the Node (or Rebirth node) that unlocks it (right_panel.gd AUTO). |
 | `STEP_HZ` | const | Physics steps a second of the game at normal speed (project setting; "speed" multiplies it). |
@@ -1337,10 +1331,9 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `_start_advance(id: Variant, msg: Dictionary)` | func | Lets the game run for "seconds" of game time (default 1), or until one of the "until" events or conditions, or until |
 | `_set_hands(msg: Dictionary)` | func | Sets the hand model (only the given fields change; "off": true resets it): cps (clicks a second on the monster |
 | `_pick(r: Array)` | func | A random pick in a [min, max] range. |
-| `_hand_tick(dt: float)` | func | Plays the hand for one step of game time: the weak point, chests, skills, then one click when its pause is over. |
+| `_hand_tick(dt: float)` | func | Plays the hand for one step of game time: the weak point, chests, then one click when its pause is over. |
 | `_hand_weak(dt: float, world: Node2D)` | func | The Boss weak point: a charge that starts gets one click after the hand's reaction time, unless the hand misses it. |
 | `_hand_chests(dt: float, world: Node2D)` | func | Chests: each chest the hand sees gets one click after the hand's reaction time. |
-| `_hand_skills(dt: float)` | func | Skills: a skill whose mode holds ("ready": whenever it can be used in a fight, "boss": in a Boss fight, |
 | `_act(what: String, msg: Dictionary, out: Dictionary)` | func | Does one thing the player can do right now, through the function its button calls; returns "" or why it cannot be |
 | `_screen()` | func | The current screen of the root scene (null before the first one). |
 | `_find(file: String)` | func | The first node under the current screen whose script file is `file` (null when none). |
@@ -1355,7 +1348,7 @@ _extends Node — TEST-ONLY bridge for an outside tester (debug builds only; use
 | `_send(out: Dictionary)` | func | Sends one JSON line to the tester. |
 | `observe()` | func | What the player sees now, as data: the screen, what holds the game, the run and the profile. |
 | `_brief_state()` | func | The short state: what a tester needs between two decisions (the full one comes with "observe"). |
-| `_panel(run: RunState)` | func | The right panel, the Merchant, the skill bar and the Auto strip as data: every row with its price and whether the |
+| `_panel(run: RunState)` | func | The right panel, the Merchant and the Auto strip as data: every row with its price and whether the |
 | `_node_tree()` | func | The Node Tree as the player sees it between runs: Nodes that can be bought now, and the next ones the coins do not |
 | `_ui(msg: Dictionary)` | func | The buttons and texts a player sees now: kind, text, rect [x, y, w, h] in screen pixels (1280x720) and what is wrong |
 | `_ui_row(ctl: Control, view: Rect2, every: bool)` | func | One row of the "ui" list for a control ({} = not listed: hidden, empty, off screen, or a text inside a button). |
@@ -1552,8 +1545,8 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_tick_fx(step: float)` | func | Advances the hit and skill effects in game time; a hit effect stays on its monster while the monster lives and |
 | `_draw_fx()` | func | Draws the hit and skill effects (their own layer: over the bodies, sharp pixels; hits see-through). |
 | `_on_strike(pos: Vector2, radius: float)` | func | A Mouse spell landed: an area strike flashes its circle (MC Round 3b), a single strike shows an impact spark (with |
-| `_on_hero_skill(id: StringName, _seconds: float)` | func | A hero skill was used: Nova sweeps the whole field; Rally and Guard flash a ring on the hero (their auras are drawn |
 | `_on_boss_charge(what: StringName, pos: Vector2, _value: float)` | func | Boss charge events: a gold burst where the charge was broken, a red ring on the hero when it lands. |
+| `_boss_strike()` | func | The boss's next strike and the time since its last one: ability hits (BossAI) and a charge that is about to land. |
 | `_on_chest_dropped(pos: Vector2, _seconds: float)` | func | A chest dropped: its drop-in animation starts now. |
 | `_on_chest_opened(pos: Vector2, moncoin: float, _nodecoin: float)` | func | A chest was opened: the open chest with its burst of coins, gold rings and the MonCoin it paid as a floating number. |
 | `_on_card_effect(kind: StringName, pos: Vector2, radius: float)` | func | A card mechanic fired: a ring in the card's colour (radius 0 = the kind's default size). |
@@ -1734,7 +1727,7 @@ _extends Control — Guide overlay (GDD 12.4): dims the screen except the place 
 | `PAD` | const | Padding of the lit hole around its target and the bubble's width. |
 | `BUBBLE_W` | const |  |
 | `_ready()` | func | Builds the four dim panels around the hole, the pulsing frame and the bubble; holds the game. |
-| `text(guide_id: String)` | static func | The guide's text; the skill guide names the key of the skill that is ready. |
+| `text(guide_id: String)` | static func | The guide's text. |
 | `close()` | func | Marks the guide as seen, lets the game go on and closes. |
 | `_process(delta: float)` | func | Follows the target; closes when the player has done it, or when the target stays out of sight. |
 | `_layout()` | func | Places the dim panels around the hole and the bubble beside it. |
@@ -1769,8 +1762,6 @@ _extends Control — Realm HUD floating over the field (UI reference): floor and
 | `_build_shop_button()` | func | Merchant button under Select Card: visible while an offer waits; opens the Merchant layer. |
 | `_on_distribute()` | func | Auto-distribute: spends the MonCoin cheapest first (Spending.distribute) and sounds the buy. |
 | `_build_start_floor()` | func | Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it |
-| `_build_skills()` | func | Hero skill bar (GDD 3.10): one button per unlocked skill at the right end of the strip above the bottom card; |
-| `_update_skills()` | func | Skill buttons: hidden until unlocked; cooldown shade and seconds; a bright border while the timed effect lasts. |
 | `_build_wave_card()` | func | Floor label (enemies left of the stream), rage badge and progress bar. |
 | `_build_buttons()` | func | Retreat and Pause buttons (top right). |
 | `_on_retreat_pressed()` | func | Retreat ends the run, and its button sits beside Pause: the first click arms it (a notice asks for a second one), |
@@ -2107,6 +2098,7 @@ _class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ab
 
 | Sembol | Tür | Açıklama |
 |---|---|---|
+| `STRIKE_LEAD` | const | Wind-up before an ability hit that has no warning ring, so the attack clip reaches its impact frame first (Round 47). |
 | `_init(e: Dictionary, F: int, ascension: int)` | func | Sets up the kit of the boss on floor F. |
 | `ab(id: String)` | static func | Ability data row. |
 | `busy()` | func | True while a damaging ability is still playing out (no overlap). |
@@ -2116,6 +2108,7 @@ _class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ab
 | `budget(id: String)` | static func | Total damage of an ability in normal-hit multiples (its budget). |
 | `_use(id: String, cs: CombatSim, out: Dictionary)` | func | Starts an ability; damaging ones push the next normal hits back by their budget. |
 | `_play(dt: float, out: Dictionary)` | func | Advances wind-ups, queued hits, breath pulses and projectile spawns. |
+| `next_strike()` | func | Seconds until the next ability strike lands or lets a projectile go (INF: none; 0 while a breath pours out). |
 | `_move_projectiles(dt: float, out: Dictionary)` | func | Projectiles fly to the hero and hit on arrival. |
 | `projectile_near(center: Vector2, radius: float)` | func | True when a projectile is inside a circle (a single-target Mouse strike aims at it instead of the body behind it). |
 | `mouse_hit(center: Vector2, radius: float, dmg: float)` | func | A Mouse strike shoots down projectiles inside its circle (GDD 3.4); returns the positions of those destroyed. |
@@ -2134,8 +2127,7 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | `LANE_SPREAD` | const | Vertical spread of enemy lanes around the hero line (world px). |
 | `LANE_BASE_SIDE` | const | Lanes on each side of the hero line that fit the view without pulling the camera back (GDD 13.1). |
 | `LANE_MAX_SIDE` | const | Most lanes on each side of the hero line; a larger crowd shares lanes. |
-| `SWARM_OFFSET` | const | Swarm members stand this much apart inside their group (world px, display only: their stop distance is the |
-| `SWARM_GAP` | const | Members of one Swarm slot start this far apart along the approach (world px); each also takes its own lane, so |
+| `SWARM_OFFSET` | const | Summoned adds stand this much apart (world px, display only: their stop distance is the role's, as in sim.fight). |
 | `PICK_SLACK` | const | Slack around a body for the single-target Mouse pick, as a share of its hit radius. |
 | `PICK_SIZE_BIAS` | const | Single-target pick: how much a body's size counts against it (share of its hit radius added to the distance). |
 | `AREA_BODY` | const | Share of a body's hit radius that an area strike may reach beyond its own circle. |
@@ -2259,7 +2251,6 @@ _class_name DamageMeter · extends RefCounted — Damage dealt per source in one
 | `MOUSE` | const | Source keys that are not army forms. |
 | `CARDS` | const |  |
 | `EXECUTE` | const |  |
-| `NOVA` | const | Source id of the hero skill Nova. |
 | `add(src: String, d: float)` | func | Credits damage to a source: "mouse", an army form key ("fire", "fire+", "fire+water"), "cards" or "execute". |
 | `tick(dt: float)` | func | Advances the fight clock (call only while enemies are on the field, so breaks do not thin the rate). |
 | `rate(src: String)` | func | Damage per second of a source over the last WINDOW_S seconds of fighting. |
@@ -2350,7 +2341,8 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `map_speed_mult(F: int)` | static func | Speed multiplier of floor F's map (GDD 2.3): creatures cross every map in the same time (spawn distance / base). |
 | `floor_groups(F: int)` | static func | Groups of floor F (decision 13 Dec 2026 (4)): floor_groups on F1, rising evenly to floor_groups_dense on the first floor |
 | `group_size(F: int, n_slots: int)` | static func | Crowd stream (GDD 2.3): slots of one group, ceil(slots / floor_groups(F)), small on the first floors (group_first + F - 1). |
-| `slot_spawn_s(i: int, F: int, n_slots: int)` | static func | Seconds from the floor's start to slot i's spawn (GDD 2.3): group k comes at k * group_every_s, members spread over |
+| `slot_spawn_s(i: int, F: int, n_slots: int)` | static func | Mean seconds from the floor's start to slot i's spawn (GDD 2.3, Round 47: random spawns, no groups): group k's |
+| `slot_spacing_s(F: int, n_slots: int)` | static func | Seconds between two slots' mean spawns on floor F (GDD 2.3): a group window shared by its slots. |
 | `head_start_moncoin(F: int, density: int, floors: float)` | static func | Head Start (GDD 6): base MonCoin a run starts with, `floors` floors' income of its start floor F (before multipliers). |
 | `resolve_bonus(stacks: int)` | static func | Share of damage, Max HP and Max Stamina from Resolve stacks (GDD 2.4): the first resolve_late_from stacks give |
 | `resolve_after_run(resolve: int, new_boss: bool, lost: bool)` | static func | Resolve stacks after a run (GDD 2.4): 0 when the run killed a new Region Boss; +1 (at most resolve_max) when it |
@@ -2433,7 +2425,6 @@ _class_name Guide · extends RefCounted — Guides (GDD 12.4): the first time th
 | `done(id: String, run: RunState)` | static func | The player did what the guide shows (or it is no longer possible): the guide closes and the game goes on. |
 | `evolve_class(run: RunState)` | static func | The first class that can Evolve now ("" when none). |
 | `over_cap_line(run: RunState)` | static func | The first always-visible Upgrade row over its soft cap ("" when none): the Upgrade Cap hint (MC Round 9b). |
-| `ready_skill()` | static func | The first hero skill that is ready ("" when none). |
 
 ### game/scripts/systems/hero_anim.gd
 
@@ -2455,23 +2446,6 @@ _class_name HeroAnim · extends RefCounted — Picks the hero's animation clip (
 | `time()` | func | Seconds into the clip shown right now. |
 | `end_clip(reason: StringName)` | static func | Clip of a run ending: death, exhausted (one knee), retreat (magic exit); cap, gate, crown and f999 are victories. |
 | `_play(name: String, from: int)` | func | Starts a one-shot clip at a frame. |
-
-### game/scripts/systems/hero_skills.gd
-
-_class_name HeroSkills · extends RefCounted — Hero skills of a run (GDD 3.10): Nova, Rally and Guard. The player triggers them by hand; nothing uses them_
-
-| Sembol | Tür | Açıklama |
-|---|---|---|
-| `IDS` | const | Skill ids in bar order (also the order of P.skill_unlock_boss). |
-| `LOOK` | const | Icon glyph (UiIcon) and bar colour of each skill. |
-| `unlocked(id: String)` | static func | A skill is unlocked for good once the boss of its floor fell (0 = with the Root Node). |
-| `unlock_floor(id: String)` | static func | Floor whose boss unlocks the skill (0 = Root Node). |
-| `cooldown(id: String)` | static func | Cooldown length of a skill in seconds. |
-| `ready(id: String)` | func | True when the skill is unlocked and off cooldown. |
-| `start(id: String)` | func | Starts the cooldown (and the timed effect) of a skill that was just used. |
-| `tick(dt: float)` | func | Advances cooldowns and timed effects. |
-| `rally_mult()` | func | Majimon damage multiplier while Rally lasts. |
-| `guard_dr()` | func | Share of incoming damage Guard removes right now (0 when it is not up). |
 
 ### game/scripts/systems/number_format.gd
 
@@ -2565,7 +2539,7 @@ _class_name UnitAnim · extends RefCounted — Animation clips of army forms, Lu
 | `play(clip: String)` | func | Starts a one-shot clip ("attack" or "skill"); returns true when it started. A skill plays out before an attack |
 | `clip()` | func | Clip shown right now. |
 | `frame()` | func | Frame of the clip shown right now. |
-| `enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0, phase := 0.0)` | static func | Pose of a monster from its combat record: [clip, frame], or ["", 0] when it has no sheet (the still sprite is |
+| `enemy_pose` | static func | Pose of a monster from its combat record: [clip, frame], or ["", 0] when it has no sheet (the still sprite is |
 
 ### game/scripts/systems/visuals.gd
 
@@ -2691,7 +2665,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_playtest()` | func | Bot playthrough in the real game loop (developer report, never part of the default run): |
 | `BOT_WARES` | const | Simulator preference order of the Merchant's wares (content.WARES sim_rank). |
 | `_playtest_shop(run: RunState)` | func | The playtest bot at the Merchant (GDD 5.4.1), the simulator's player: while an offer waits it sets sim_shop_save of |
-| `_playtest_hands(rng: RandomNumberGenerator, skill_at: Dictionary)` | func | The playtest bot's hands (GDD 3.10): presses each ready skill after a random wait (about sim_skill_use of the ideal |
+| `_playtest_hands(rng: RandomNumberGenerator)` | func | The playtest bot's hands (GDD 3.10): opens sim_chest_collect of the chests. |
 | `_purchase_count(run: RunState)` | func | Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter). |
 | `_playtest_buy_nodes(policy: String, rng: RandomNumberGenerator)` | func | Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns |
 | `_run_soft_cap()` | func | GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use. |
@@ -2699,7 +2673,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_climb()` | func | GDD 15.6-B #3 (decisions 10 Dec 2026 (4), 12 Dec 2026 (3)): Record Boss F50: a Revive starts on F51, the region after |
 | `_run_overrun()` | func | GDD 2.4 (Overrun): a floor the army melts within overrun_s falls at once: full coins, no Stamina, no transition; |
 | `_run_resolve()` | func | GDD 2.4 (Resolve): a lost run adds a stack (damage, Max HP and Max Stamina for the next run), a Retreat does not, |
-| `_run_hands()` | func | GDD 3.10: hero skills (unlock, effect, cooldown), the Boss's charged attack (break it by a click on the weak point |
+| `_run_hands()` | func | GDD 3.10: the Boss's charged attack (break it by a click on the weak point |
 | `_run_armor()` | func | GDD 3.5 Armor (decision 12 Dec 2026 (3)): it cuts each hit by its size next to Max HP, never more than armor_cap; a |
 | `_run_skill_areas()` | func | GDD 4.1 skill areas (decision 12 Dec 2026 (3)): every class's skill strikes its own area; the main target is always |
 | `_horde_probe()` | func | GDD 5.4.1 / 6.6: Merchant (offer on fought F5 floors, price, one ware per offer, run-long stat), Skill Mastery |
@@ -2849,7 +2823,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 4.15. Majimon, LunaMon ve canavar animasyonları (GDD §13, §18.2)
   - 4.16. Vuruş ve skill efektleri (GDD §13.2, §18)
   - 4.17. DPS metre (GDD §12.2, §18)
-  - 4.18. Oyuncunun elleri: yetenekler, Boss'un yüklü saldırısı, sandık, otomasyon molası (GDD §3.10, §5.4, §18)
+  - 4.18. Oyuncunun elleri: Boss'un yüklü saldırısı, sandık, otomasyon molası (GDD §3.10, §5.4, §18)
   - 4.19. Tüccar, Skill Mastery ve yeni Node kuralları (GDD §5.4.1, §6.6, §18)
   - 4.20. Kılavuzlar, Achievements ekranı, fiyat kuralları (GDD §3.7, §4.2, §6.5, §12, §18; 10 Aralık 2026 (2))
   - 4.21. Sürü paketleri, sayı birleştirme, Element Kalkanı ve Denge v5 (GDD §2.3, §3.1, §6.6, §18; 10 Aralık 2026 (3))
@@ -2903,7 +2877,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 3.7. Hasar Hattı
   - 3.8. Durum Etkileri
   - 3.9. Tam Sayı Kuralı
-  - 3.10. Oyuncunun Elleri: Yetenekler, Yüklü Saldırı ve Sandık
+  - 3.10. Oyuncunun Elleri: Yüklü Saldırı ve Sandık
 - 4. Majimon Sistemi: Sınıflar, Evolve ve Elemental Fusion
   - 4.1. Temel Sınıflar ve Taban Statlar
   - 4.2. Satın Alma ve Öz Birikimi (sınırsız ordu)
@@ -2997,7 +2971,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 410 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 392 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)
@@ -3037,7 +3011,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | Dosya | Yapı |
 |---|---|
 | `godot_data/README.md` | açıklama |
-| `godot_data/achievements.json` | liste, 66 kayıt |
+| `godot_data/achievements.json` | liste, 64 kayıt |
 | `godot_data/boss_abilities.json` | nesne, 10 anahtar: heavy_strike, multi_strike, projectile_volley, armor_stance, regen, breath_cone, … |
 | `godot_data/cards.json` | nesne, 7 anahtar: rarities, rarity_weights, luck1_delta, luck2_delta, mythic_awakening_mult, rarity_colors, … |
 | `godot_data/classes.json` | liste, 9 kayıt |
@@ -3045,7 +3019,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 276 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 264 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

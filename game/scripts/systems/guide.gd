@@ -6,9 +6,9 @@ extends RefCounted
 
 ## Guide ids in the order they are checked.
 const STEPS: Array[String] = ["charge", "chest", "upgrades", "buy_majimon", "evolve", "card_ready", "start_wave", "shop",
-	"skill", "fusion", "auto_strike", "over_cap", "new_skill_rally", "new_skill_guard"]
+	"fusion", "auto_strike", "over_cap"]
 ## Guides that only explain (closed with "Got it"); the others wait for the player's action.
-const INFO: Array[String] = ["new_skill_rally", "new_skill_guard", "fusion", "auto_strike", "over_cap"]
+const INFO: Array[String] = ["fusion", "auto_strike", "over_cap"]
 ## Seconds between two guides, so they never chain without a breath.
 const GAP_S := 2.5
 
@@ -75,8 +75,6 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 			return run.pending_cards() > 0 and not RM.auto_pick_on()
 		"shop":
 			return not run.shop.is_empty()
-		"skill":
-			return fighting and ready_skill() != "" and not RM.combat.active().is_empty()
 		"fusion":
 			return FusionTable.unlocked() and FusionTable.auto_choice(run) != ""
 		"auto_strike":
@@ -85,15 +83,13 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 			return RM.state == RunManager.State.PREP
 		"over_cap":
 			return over_cap_line(run) != ""
-		"new_skill_rally", "new_skill_guard":   # a later skill's first ready moment: its name and key (MC Round 12)
-			return fighting and seen("skill") and RM.skills.ready(id.trim_prefix("new_skill_"))
 	return false
 
 
 ## Remembers where the player stands when a guide opens (to see the action happen).
 static func begin(id: String, run: RunState) -> void:
 	_start = {"mouse": run.level("mouse_attack"), "naji": int(run.purchased["naji"]), "evolves": int(Profile.stats["evolves"]),
-		"skills": int(Profile.stats["skills_used"]), "cards": run.pending_cards(), "class": evolve_class(run), "id": id}
+		"cards": run.pending_cards(), "class": evolve_class(run), "id": id}
 
 
 ## The player did what the guide shows (or it is no longer possible): the guide closes and the game goes on.
@@ -116,8 +112,6 @@ static func done(id: String, run: RunState) -> bool:
 			return RM.card_open or run.pending_cards() < int(_start.get("cards", 1))
 		"shop":
 			return RM.card_open or run.shop.is_empty()
-		"skill":
-			return int(Profile.stats["skills_used"]) > int(_start.get("skills", 0))
 		"start_wave":
 			return RM.state != RunManager.State.PREP
 	return false
@@ -143,10 +137,3 @@ static func over_cap_line(run: RunState) -> String:
 			return line
 	return ""
 
-
-## The first hero skill that is ready ("" when none).
-static func ready_skill() -> String:
-	for id in HeroSkills.IDS:
-		if RunManager.skills.ready(id):
-			return id
-	return ""

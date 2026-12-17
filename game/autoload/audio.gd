@@ -312,7 +312,6 @@ func _connect_events() -> void:
 	EventBus.boss_charge.connect(_on_boss_charge)
 	EventBus.boss_ability.connect(func(_id: String) -> void: _boss_skill.call_deferred())
 	EventBus.boss_killed.connect(func(_f: int, _first: bool) -> void: play(&"boss_die"))
-	EventBus.hero_skill_used.connect(func(id: StringName, _s: float) -> void: play(StringName("skill_" + str(id))))
 	EventBus.chest_dropped.connect(func(_p: Vector2, _s: float) -> void: play(&"chest_drop"))
 	EventBus.chest_opened.connect(func(_p: Vector2, _m: float, _n: float) -> void: play(&"chest_open"))
 	EventBus.floor_cleared.connect(func(_f: int) -> void: play(&"floor_clear"))

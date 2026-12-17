@@ -19,8 +19,6 @@ var combat := CombatSim.new()
 var army := Army.new()
 ## Damage meter of the current run (DPS meter, GDD 12.2): who dealt how much.
 var meter := DamageMeter.new()
-## Hero skills of the current run (cooldowns and timed effects; GDD 3.10).
-var skills := HeroSkills.new()
 var speed := 1                       # x1 / x2 / x4: steps per physics frame
 var floor_count := 0                 # enemy slots of the current floor (Trail Memory thins Cruise floors)
 var floor_creatures := 0             # creatures of the current floor's stream (pack members; HUD progress)
@@ -217,7 +215,6 @@ func _reset_run_side() -> void:
 	army = Army.new()
 	meter = DamageMeter.new()
 	combat.meter = meter
-	skills = HeroSkills.new()
 	chests.clear()
 	charge_left = 0.0
 	combat.dmg_mult = Formulas.rebirth_enemy_dmg_mult(Profile.rebirths)   # enemies hit harder after every Rebirth
@@ -359,8 +356,6 @@ func combat_step(dt: float) -> void:
 	run.time += dt
 	state_t += dt
 	Profile.stats["play_seconds"] = float(Profile.stats["play_seconds"]) + dt
-	skills.tick(dt)
-	combat.mods["rally"] = skills.rally_mult()
 	_chest_tick(dt)
 	if _stamina_tick(dt):
 		return
@@ -426,7 +421,6 @@ func _boss_kit_tick(dt: float) -> float:
 	for m: float in res["hits"]:
 		var per := minf(float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult(), boss_hit_cap())
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
-		EventBus.boss_blow.emit()   # each ability hit plays its own strike (user bug list #2)
 	return total
 
 
@@ -826,39 +820,9 @@ func damage_reduction() -> float:
 		float(GameData.P["armor_cap_endless" if _endless() else "armor_cap"]))
 
 
-## Share of a normal hit the hero does not take: armor and, on top of it, the Guard skill while it is up.
+## Share of a normal hit the hero does not take (armor).
 func taken_reduction() -> float:
-	return 1.0 - (1.0 - damage_reduction()) * (1.0 - skills.guard_dr())
-
-
-## The skill can be used now: unlocked, off cooldown, and the run is in a fight or between its floors (not in the
-## Revive stop, the Revive intro, a pause or the card screen).
-func skill_usable(id: String) -> bool:
-	if run == null or paused or card_open or intro_left > 0.0 or not skills.ready(id):
-		return false
-	return state == State.FIGHT or state == State.BOSS or state == State.FLOOR_TRANSITION or state == State.OVERRUN
-
-
-## Uses a hero skill by hand (GDD 3.10). Nova hits every enemy on the field for skill_nova_seconds of the expected
-## Mouse DPS; Rally raises Majimon damage for a while; Guard heals and cuts incoming damage for a while.
-func use_skill(id: String) -> bool:
-	if not skill_usable(id):
-		return false
-	var P := GameData.P
-	skills.start(id)
-	match id:
-		"nova":
-			var secs := float(P["skill_nova_seconds"])
-			var dps := float(Army.expected(run, run.floor_num, false, true)["mouse_st"])
-			var dps_boss := float(Army.expected(run, run.floor_num, true, true)["mouse_st"])
-			for e in combat.active():
-				combat.hit(e, (dps_boss if bool(e["boss"]) else dps) * secs, true, false, false, "nova")
-		"guard":
-			_heal(float(P["skill_guard_heal"]) * run.max_hp)
-			EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
-	Profile.bump("skills_used")
-	EventBus.hero_skill_used.emit(StringName(id), float(skills.left.get(id, 0.0)))
-	return true
+	return damage_reduction()
 
 
 ## Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for
@@ -892,7 +856,7 @@ func _charge_tick(dt: float, other := 0.0) -> float:
 	charge_left = 0.0
 	charge_next = state_t + float(P["boss_charge_every_s"])
 	var dmg := CombatSim.whole(minf(float(P["boss_charge_hp_pct"]) * pow(float(P["boss_charge_growth"]), charge_n) * run.max_hp,
-		boss_hit_cap()) * (1.0 - skills.guard_dr()))
+		boss_hit_cap()))
 	dmg = minf(dmg, maxf(0.0, run.hero_hp - other - 1.0))   # a missed charge never kills (decision 13 Dec 2026 (5))
 	charge_n += 1
 	EventBus.boss_charge.emit(&"hit", weak_at, dmg)

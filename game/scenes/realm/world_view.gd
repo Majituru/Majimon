@@ -99,6 +99,7 @@ var _corpses: Array[Dictionary] = []   # death clips of fallen monsters: {id, ro
 var _fx: Array[Dictionary] = []        # hit and skill effects: {key, e (enemy followed, or {}), p, t (negative = waits), s}
 var _fx_layer: Node2D   # hit and skill effects: over the bodies, under the foreground strip, sharp pixels
 var _boss_skill := -1.0   # seconds into the boss's skill clip (-1 = not playing)
+var _charge_since := INF  # seconds since a missed charge landed (its attack clip follows through)
 var _unit_clock := 0.0    # game-time clock of the looping monster clips
 var _sheet_region := 0    # region whose monster sheets are kept in memory
 var _atmo := Atmosphere.new()   # region atmosphere particles (far layer in _back, near layer in _front)
@@ -137,7 +138,6 @@ func _ready() -> void:
 	EventBus.enemy_struck.connect(_on_enemy_struck)
 	EventBus.projectile_destroyed.connect(func(p: Vector2) -> void: _on_strike(p, BossAI.PROJECTILE_RADIUS * 2.0))
 	EventBus.card_effect.connect(_on_card_effect)
-	EventBus.hero_skill_used.connect(_on_hero_skill)
 	EventBus.boss_charge.connect(_on_boss_charge)
 	EventBus.chest_opened.connect(_on_chest_opened)
 	EventBus.chest_dropped.connect(_on_chest_dropped)
@@ -146,8 +146,8 @@ func _ready() -> void:
 	EventBus.run_intro.connect(func(kind: StringName, _seconds: float) -> void: _hero.play_intro(kind))
 	EventBus.run_ended.connect(func(reason: StringName, _floor_num: int) -> void: _hero.end(reason))
 	EventBus.enemy_fell.connect(_on_enemy_fell)
-	EventBus.boss_ability.connect(func(_id: String) -> void: _boss_skill = 0.0)
-	EventBus.boss_blow.connect(func() -> void: _boss_skill = 0.0)   # every ability hit replays the strike clip
+	# a damaging ability plays the attack clip timed to its hits (UnitAnim.enemy_pose); the others the skill clip
+	EventBus.boss_ability.connect(func(id: String) -> void: _boss_skill = -1.0 if BossAI._damaging(id) else 0.0)
 
 
 ## Updates camera, cursor and effects, and redraws every frame.
@@ -219,6 +219,7 @@ func _tick_units(step: float) -> void:
 	for key: String in _units.keys():
 		if not on_field.has(key):
 			_units.erase(key)
+	_charge_since += step
 	if _boss_skill >= 0.0:
 		_boss_skill += step
 		if _boss_skill >= float(Visuals.UNIT_CLIP_S["skill"]):
@@ -388,7 +389,9 @@ func _draw() -> void:
 			if float(e["flash"]) > 0.0 and float(b[3]) == 0.0:
 				tint = Color(1.4, 1.25, 1.25, tint.a)
 			var eid := Visuals.enemy_id(run.floor_num, kind)
-			var pose := UnitAnim.enemy_pose(e, eid, _unit_clock, _boss_skill if bool(e["boss"]) else -1.0, float(b[3]))
+			var strike := _boss_strike() if bool(e["boss"]) else [INF, INF]
+			var pose := UnitAnim.enemy_pose(e, eid, _unit_clock, _boss_skill if bool(e["boss"]) else -1.0, float(b[3]),
+				float(strike[0]), float(strike[1]))
 			var sz := Vector2.ZERO
 			if str(pose[0]) != "":
 				sz = Visuals.draw_unit(self, "enemy", eid, str(pose[0]), int(pose[1]), p, float(Visuals.SPRITE_H[kind]), tint)
@@ -511,11 +514,6 @@ func _draw_hands() -> void:
 		return
 	var P := GameData.P
 	var pulse := 0.5 + 0.5 * sin(_clock * 10.0)
-	if float(RM.skills.left["rally"]) > 0.0:
-		draw_arc(CombatSim.HERO_POS, 34.0 + 3.0 * pulse, 0.0, TAU, 40, Color(HeroSkills.LOOK["rally"][1], 0.7), 2.0)
-	if float(RM.skills.left["guard"]) > 0.0:
-		draw_circle(CombatSim.HERO_POS, 24.0, Color(Visuals.SHIELD_COLOR, 0.12))
-		draw_arc(CombatSim.HERO_POS, 24.0, 0.0, TAU, 32, Color(Visuals.SHIELD_COLOR, 0.9), 2.5)
 	var ai := RM.combat.boss_ai
 	if ai != null and float(ai.boss.get("stagger_t", 0.0)) > 0.0 and float(ai.boss["hp"]) > 0.0:
 		var top := CombatSim.pos_of(ai.boss) + Vector2(0, -float(Visuals.SPRITE_H["boss"]) * 0.5 - 6.0)
@@ -1157,18 +1155,6 @@ func _on_strike(pos: Vector2, radius: float) -> void:
 		_sparks.append({"p": pos, "t": 0.0, "a": randf() * TAU})
 
 
-## A hero skill was used: Nova sweeps the whole field; Rally and Guard flash a ring on the hero (their auras are drawn
-## while they last).
-func _on_hero_skill(id: StringName, _seconds: float) -> void:
-	var col: Color = HeroSkills.LOOK[str(id)][1]
-	_hero.cast()
-	if id == &"nova":
-		for r: float in [120.0, 260.0, 420.0]:
-			_rings.append({"p": CombatSim.HERO_POS, "r": r, "t": 0.0, "c": col})
-	else:
-		_rings.append({"p": CombatSim.HERO_POS, "r": 40.0, "t": 0.0, "c": col})
-
-
 ## Boss charge events: a gold burst where the charge was broken, a red ring on the hero when it lands.
 func _on_boss_charge(what: StringName, pos: Vector2, _value: float) -> void:
 	if what == &"broken":
@@ -1177,6 +1163,20 @@ func _on_boss_charge(what: StringName, pos: Vector2, _value: float) -> void:
 	elif what == &"hit":
 		_rings.append({"p": CombatSim.HERO_POS, "r": 46.0, "t": 0.0, "c": UiTheme.HP})
 		_hero_flash = HURT_FLASH
+		_charge_since = 0.0
+
+
+## The boss's next strike and the time since its last one: ability hits (BossAI) and a charge that is about to land.
+func _boss_strike() -> Array:
+	var ai := RunManager.combat.boss_ai
+	var nxt := INF
+	var since := _charge_since
+	if ai != null:
+		nxt = ai.next_strike()
+		since = minf(since, ai.since_strike)
+	if RunManager.charge_left > 0.0:
+		nxt = minf(nxt, RunManager.charge_left)
+	return [nxt, since]
 
 
 ## A chest dropped: its drop-in animation starts now.

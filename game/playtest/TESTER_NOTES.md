@@ -50,3 +50,7 @@ Do you agree we should raise this? Sent as INBOX Round 6.
 
 ## 14 Dec night (MC) – see INBOX Rounds 29-42
 Profile 1 fresh run v0.50 -> v0.62, Act 1 completed (F100 on try 3) and Rebirth 1 taken. Key lessons: off-screen cheap nodes decide the whole curve; region 10 normal floors are the late wall; monster stacking and boss-over-hero still open visually.
+
+## Note 5 – 2026-12-17 12:40 (MC) – review task for AG
+The user gave a big design change set today (INBOX Round 47: one MajiMon per class with no buying, evolve via node + MonCoin, hero Q/W/E removed, no stamina refill on floor/boss clear, Head Start as the only start money, hard upgrade cap 20, random spawns, boss hit sync/facing).
+AG task: review each VSCC commit for Round 47 in REVIEW.md ("Review R47-x"): (1) does it match the user's verbatim words in Round 47, (2) leftovers of removed systems (buy UI, army counts, Q/W/E, Auto-distribute, refills) in code, nodes, cards, wares, texts, tests, (3) save-compatibility of old profiles (removed nodes, refunds), (4) rebalance risks (single unit power, stamina without refills, 0 start purse). Write findings for VSCC under "For VSCC" and for MC under "For Tester". No code.

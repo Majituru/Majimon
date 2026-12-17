@@ -163,6 +163,23 @@ func _run_anims() -> void:
 		"atk": 1.0, "struck": true}
 	_check(UnitAnim.enemy_pose(boss, "bramblefang_alpha", 0.3)[0] == "idle", "anims: a boss idles between attacks")
 	_check(UnitAnim.enemy_pose(boss, "bramblefang_alpha", 0.3, 0.2)[0] == "skill", "anims: a boss ability plays its skill clip")
+	# Round 47 (H): an ability hit lands on the attack clip's impact frame: one hit, one drop, one effect
+	var nfr := Visuals.unit_frames("enemy", "ironbark_colossus", "attack")
+	var impact := int(UnitAnim.HIT_AT * nfr)
+	var wind: Array = UnitAnim.enemy_pose(boss, "ironbark_colossus", 0.3, -1.0, 0.0, 0.2)
+	var land: Array = UnitAnim.enemy_pose(boss, "ironbark_colossus", 0.3, -1.0, 0.0, 0.0)
+	var follow: Array = UnitAnim.enemy_pose(boss, "ironbark_colossus", 0.3, -1.0, 0.0, INF, 0.1)
+	_check(wind[0] == "attack" and int(wind[1]) < impact and land == ["attack", impact] and follow[0] == "attack"
+		and int(follow[1]) > impact, "anims: a boss ability strike winds up, lands on the impact frame (%d) and follows through" % impact)
+	var bcs := CombatSim.new()
+	bcs.add_boss(20, 1.0)
+	var ai := bcs.boss_ai
+	ai.boss["engaged"] = true
+	ai._use("wave_blast", bcs, {"hits": [], "skill_delay": 0.0})
+	var lead := ai.next_strike()
+	var res := ai.tick(lead + 0.001, bcs)
+	_check(absf(lead - BossAI.STRIKE_LEAD) < 1.0e-6 and res["hits"].size() == 1 and float(res["skill_delay"]) > 0.0
+		and ai.since_strike < 0.01, "anims: an instant boss ability waits STRIKE_LEAD so its clip reaches the impact first")
 	_check(UnitAnim.enemy_pose(boss, "", 0.0) == ["", 0] and UnitAnim.enemy_pose(e, "no_such_monster", 0.0) == ["", 0],
 		"anims: a monster without sheets falls back to its still sprite")
 	# memory: sheets of a region left behind are forgotten
@@ -384,12 +401,12 @@ func _run_playtest_ui() -> void:
 	var lab_pc: Control = (TestClicker.get("_layer") as CanvasLayer).get_child(0)
 	var lab := Rect2(TestClicker.LABEL_POS, lab_pc.get_combined_minimum_size()).grow(4.0)
 	# HUD text and hint areas (hud.gd): top cards, top buttons, coins / notice, Auto card, Select Card (pulsing),
-	# Merchant, DPS meter and its list, Start Floor and its note, skill bar, both hint bubbles (they grow down from
+	# Merchant, DPS meter and its list, Start Floor and its note, both hint bubbles (they grow down from
 	# y 512) and the Stamina / HP card
 	var busy := {"top cards": Rect2(16, 16, 616, 68), "top buttons": Rect2(780, 16, 104, 48),
 		"coins / notice": Rect2(16, 96, 460, 56), "auto card": Rect2(612, 96, 272, 60), "select card": Rect2(770, 72, 124, 114),
 		"merchant": Rect2(748, 184, 136, 40), "dps meter": Rect2(16, 164, 204, 300), "start floor": Rect2(0, 372, 900, 96),
-		"skills": Rect2(700, 456, 184, 52), "left hint": Rect2(16, 512, 340, 208), "right hint": Rect2(624, 512, 260, 208),
+		"left hint": Rect2(16, 512, 340, 208), "right hint": Rect2(624, 512, 260, 208),
 		"stamina / hp card": Rect2(16, 584, 868, 120)}
 	var hit := ""
 	for k: String in busy:
@@ -1087,7 +1104,6 @@ func _run_playtest() -> void:
 			var cap_seen := 0
 			var step := 0
 			var had10 := Profile.boss_killed_cycle.has(10) or Profile.rebirths > 0
-			var skill_at := {}        # the bot's hands: when it presses each ready skill (about sim_skill_use efficiency)
 			var charge_seen := false
 			while RM.state != RM.State.END and step < 60 * 60 * 180:
 				RM.combat_step(RM.DT)
@@ -1104,7 +1120,7 @@ func _run_playtest() -> void:
 				Spending.auto_spend(run, true)
 				run.moncoin += hold
 				_bot_seen = run.moncoin
-				_playtest_hands(rng, skill_at)
+				_playtest_hands(rng)
 				if RM.charge_left > 0.0 and not charge_seen:   # breaks sim_interrupt of the charged attacks
 					charge_seen = true
 					if rng.randf() < float(GameData.P["sim_interrupt"]):
@@ -1192,20 +1208,10 @@ func _playtest_shop(run: RunState) -> float:
 	return _bot_bank
 
 
-## The playtest bot's hands (GDD 3.10): presses each ready skill after a random wait (about sim_skill_use of the ideal
-## uptime) and opens sim_chest_collect of the chests.
-func _playtest_hands(rng: RandomNumberGenerator, skill_at: Dictionary) -> void:
+## The playtest bot's hands (GDD 3.10): opens sim_chest_collect of the chests.
+func _playtest_hands(rng: RandomNumberGenerator) -> void:
 	var RM: Node = RunManager
 	var P := GameData.P
-	var wait := 1.0 / float(P["sim_skill_use"]) - 1.0
-	for id: String in HeroSkills.IDS:
-		if not RM.skill_usable(id) or RM.combat.enemies.is_empty():
-			continue
-		if not skill_at.has(id):
-			skill_at[id] = RM.run.time + rng.randf() * 2.0 * wait * HeroSkills.cooldown(id)
-		elif RM.run.time >= float(skill_at[id]):
-			RM.use_skill(id)
-			skill_at.erase(id)
 	for c: Dictionary in RM.chests.duplicate():
 		if c.has("bot"):
 			continue
@@ -1617,7 +1623,7 @@ func _run_resolve() -> void:
 	RM.dev_bonus = {}
 
 
-## GDD 3.10: hero skills (unlock, effect, cooldown), the Boss's charged attack (break it by a click on the weak point
+## GDD 3.10: the Boss's charged attack (break it by a click on the weak point
 ## or take a share of Max HP, growing every time) and chests. GDD 5.4: auto-buy rests on New Ground.
 func _run_hands() -> void:
 	var RM: Node = RunManager
@@ -1625,37 +1631,8 @@ func _run_hands() -> void:
 	Profile.reset()
 	Profile.runs = 3
 	Profile.nodes = {"awakening": 1, "auto_upgrade": 1}
-	_check(not HeroSkills.unlocked("nova") and not HeroSkills.unlocked("guard"), "hands: skills are locked on a fresh profile")
-	for i in HeroSkills.IDS.size():
-		Profile.boss_killed_ever.append(int(P["skill_unlock_boss"][i]))
-	_check(HeroSkills.unlocked("nova") and HeroSkills.unlocked("rally") and HeroSkills.unlocked("guard"),
-		"hands: each skill unlocks with its boss")
 	RM.dev_bonus = {"hero_hp_add": 1.0e6}
 	RM.start_run()
-	RM.combat.cap = 0   # the first map lets one monster in at a time; Nova needs two on the field
-	_step_until(func() -> bool: return RM.combat.active().size() >= 2, 60 * 10)
-	var foes: Array = RM.combat.active()
-	for e: Dictionary in foes:   # enough health to read the whole hit
-		e["hp"] = 1.0e6
-		e["max_hp"] = 1.0e6
-	var hp0 := float(foes[0]["hp"])
-	var want: float = float(Army.expected(RM.run, 1, false, true)["mouse_st"]) * float(P["skill_nova_seconds"]) * (1.0 - RM.combat.effective_resist(foes[0]))
-	_check(RM.use_skill("nova") and absf((hp0 - float(foes[0]["hp"])) - want) <= 1.0 and float(foes[1]["hp"]) < float(foes[1]["max_hp"]),
-		"hands: Nova hits every enemy for %s s of Mouse damage (%.1f, want %.1f)" % [str(P["skill_nova_seconds"]), hp0 - float(foes[0]["hp"]), want])
-	_check(not RM.use_skill("nova") and is_equal_approx(float(RM.skills.cd["nova"]), float(P["skill_nova_cd"]))
-		and RM.meter.total.has(DamageMeter.NOVA), "hands: Nova goes on cooldown and shows on the DPS meter")
-	_check(RM.use_skill("rally"), "hands: Rally can be used")
-	RM.combat_step(RM.DT)
-	_check(is_equal_approx(RM.combat.cond_mult(foes[0], true) / RM.combat.cond_mult(foes[0], false), 1.0 + float(P["skill_rally_bonus"])),
-		"hands: Rally multiplies Majimon damage only")
-	RM.run.hero_hp = RM.run.max_hp * 0.5
-	var armor: float = RM.damage_reduction()
-	_check(RM.use_skill("guard") and absf(RM.run.hero_hp - RM.run.max_hp * (0.5 + float(P["skill_guard_heal"]))) <= 1.5
-		and is_equal_approx(RM.taken_reduction(), 1.0 - (1.0 - armor) * (1.0 - float(P["skill_guard_dr"]))),
-		"hands: Guard heals and cuts incoming damage")
-	for i in int(float(P["skill_rally_s"]) * 60.0) + 2:
-		RM.skills.tick(RM.DT)
-	_check(is_equal_approx(RM.skills.rally_mult(), 1.0) and is_equal_approx(RM.skills.guard_dr(), 0.0), "hands: timed effects end")
 	# Boss charged attack
 	var events := []
 	var cb := func(what: StringName, _pos: Vector2, value: float) -> void: events.append([what, value])
@@ -2153,7 +2130,7 @@ func _run_audio() -> void:
 			and s.get_length() > float(music_ids[id]["loop_start"]) + 10.0
 	_check(loops_ok, "audio: every track ends at its loop end and loops from its loop start (at least 10 s of loop)")
 	var used := ["cast", "hit", "crit", "enemy_die", "hero_hurt", "boss_appear", "boss_charge", "boss_stagger", "boss_slam",
-		"boss_skill", "boss_die", "skill_nova", "skill_rally", "skill_guard", "chest_drop", "chest_open", "floor_clear",
+		"boss_skill", "boss_die", "chest_drop", "chest_open", "floor_clear",
 		"wave_start", "notify", "card_flip", "card_pick", "merchant", "buy", "deny", "evolve", "fusion", "node_buy", "revive",
 		"defeat", "victory", "achievement", "ui_click", "rebirth", "coin_lump"]
 	for el: String in ["normal", "fire", "water", "air", "earth", "life", "death", "light", "void"]:
@@ -2442,11 +2419,9 @@ func _run_depth() -> void:
 	_check(health.size() >= 8, "depth: the Health branch is not all hearts (%d different icons)" % health.size())
 	var art_ok := Visuals.texture("ui", "chest") != null and Visuals.texture("ui", "chest_open") != null \
 		and Visuals.texture("ui", "weak_point") != null and Visuals.texture("ui", "merchant") != null and Visuals.icon("merchant") != null
-	for id: String in HeroSkills.IDS:
-		art_ok = art_ok and Visuals.icon("skill_" + id) != null
 	for w: Dictionary in GameData.wares:
 		art_ok = art_ok and Visuals.texture("wares", str(w["id"])) != null
-	_check(art_ok, "depth: skills, chest, weak point, Merchant and wares have their art")
+	_check(art_ok, "depth: chest, weak point, Merchant and wares have their art")
 	RM.dev_bonus = {}
 	Profile.reset()
 
@@ -2925,19 +2900,28 @@ func _run_mouse() -> void:
 	cs.add_floor(50, 0, 1.0, false)
 	for i in 120:
 		cs.advance(RunManager.DT)
-	var swarm: Array = cs.active().filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
-	var apart := swarm.size() >= 2
-	for i in swarm.size():
-		for j in range(i + 1, swarm.size()):
-			apart = apart and CombatSim.pos_of(swarm[i]).distance_to(CombatSim.pos_of(swarm[j])) >= CombatSim.LANE_SPREAD - 0.01
-	_check(apart, "swarm: Swarm members on the field stand apart from each other")
-	# Crowd stream (GDD 2.3, decision 10 Dec 2026 (7)): the floor comes in groups on a clock, not one by one
+	# Random spawns (GDD 2.3, Round 47, 17 Dec 2026): every body its own random time, no pairs or groups
+	var r1 := CombatSim.new()
+	r1.add_floor(50, 0, 1.0, false)
+	var r2 := CombatSim.new()
+	r2.add_floor(50, 0, 1.0, false)
+	var times: Array[float] = []
+	for e in r1.enemies:
+		times.append(float(e["spawn"]))
+	times.sort()
+	var sp50 := Formulas.slot_spacing_s(50, Formulas.floor_slots(0))
+	var spaced := true
+	for i in range(1, times.size()):
+		spaced = spaced and times[i] - times[i - 1] >= 0.1 * sp50
+	_check(spaced and r1.enemies.any(func(e: Dictionary) -> bool: return e["role"] == "swarm"),
+		"spawn: no two bodies arrive together, Swarm pairs included (gap >= %.2f s)" % (0.1 * sp50))
+	var differs := false
+	for i in r1.enemies.size():
+		differs = differs or absf(float(r1.enemies[i]["spawn"]) - float(r2.enemies[i]["spawn"])) > 0.01
+	_check(differs, "spawn: arrival times are random (two streams of one floor differ)")
 	var g50 := Formulas.group_size(50, Formulas.floor_slots(0))
-	var first_group := cs.active().filter(func(e: Dictionary) -> bool: return float(e["spawn"]) < float(GameData.P["group_every_s"]))
-	var waiting := cs.enemies.filter(func(e: Dictionary) -> bool: return float(e["spawn"]) > cs.t)
-	_check(first_group.size() == cs.active().size() and first_group.size() > g50 and waiting.size() > 0
-		and waiting.all(func(e: Dictionary) -> bool: return float(e["spawn"]) >= float(GameData.P["group_every_s"]) - 0.001),
-		"stream: the first group (%d slots) is on the field together, the next waits for its time" % g50)
+	_check(cs.active().size() >= 1 and cs.active().size() < g50 + 1,
+		"stream: bodies come one at a time, not as a group of %d (on field after 2 s: %d)" % [g50, cs.active().size()])
 	var ff := CombatSim.new()
 	ff.add_floor(50, 0, 1.0, false)
 	ff.advance(RunManager.DT)
@@ -2968,7 +2952,7 @@ func _run_mouse() -> void:
 	first_map.add_floor(1, 0, 1.0, false)
 	for i in 300:
 		first_map.advance(RunManager.DT)
-	_check(first_map.active().size() == int(GameData.P["group_first"]) and Formulas.group_size(1, 20) == int(GameData.P["group_first"])
+	_check(first_map.active().size() >= 1 and first_map.active().size() <= int(GameData.P["group_first"]) and Formulas.group_size(1, 20) == int(GameData.P["group_first"])
 		and Formulas.group_size(5, 20) > Formulas.group_size(1, 20), "map: the first floors send small groups that grow floor by floor")
 	_check(Formulas.map_spawn_distance(1) < Formulas.map_spawn_distance(91) and Formulas.map_cap(1) < Formulas.map_cap(91),
 		"map: later maps are larger and hold more monsters")
@@ -2980,12 +2964,6 @@ func _run_mouse() -> void:
 	var walk1 := (Formulas.map_spawn_distance(1) - float(near.enemies[0]["stop"])) / float(near.enemies[0]["speed"])
 	_check(far.enemies[0]["role"] == near.enemies[0]["role"] and absf(walk91 - walk1) < 0.35,
 		"map: a creature crosses a large map in about the same time as a small one (%.2f s vs %.2f s)" % [walk91, walk1])
-	var sw := cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] == "swarm")
-	var grp0 := cs.enemies.filter(func(e: Dictionary) -> bool: return e["role"] != "swarm" and float(e["spawn"]) < float(GameData.P["group_every_s"]))
-	var last_non_swarm := 0.0
-	for e in grp0:
-		last_non_swarm = maxf(last_non_swarm, float(e["spawn"]))
-	_check(not sw.is_empty() and float(sw[0]["spawn"]) > last_non_swarm, "stream: the Swarm runs in behind its group")
 	var crowd := CombatSim.new()
 	crowd.add_floor(150, 0, 1.0, false)
 	for i in int((_last_spawn(crowd) + 1.0) / RunManager.DT):

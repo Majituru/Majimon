@@ -48,8 +48,6 @@ signal blitz_started(from_floor: int, to_floor: int, seconds: float)
 ## Revive skipped floors from_floor..to_floor (finished regions, GDD 2.4): they pay no coins; moncoin is the Head
 ## Start the run begins with (nodecoin stays 0).
 signal blitz_finished(from_floor: int, to_floor: int, moncoin: float, nodecoin: float)
-## A hero skill was used (nova / rally / guard); seconds = how long its effect lasts (0 for an instant one).
-signal hero_skill_used(id: StringName, seconds: float)
 ## Boss charged attack (GDD 3.4): what = start (weak point at pos, seconds to break it), broken, hit (damage dealt).
 signal boss_charge(what: StringName, pos: Vector2, value: float)
 ## The Merchant arrived with an offer of wares (GDD 5.4.1).
@@ -83,8 +81,6 @@ signal boss_ability(id: String)
 signal projectile_destroyed(pos: Vector2)
 ## A Milestone Boss entered Phase 2 (GDD 3.4).
 signal boss_phase()
-## One blow of a boss ability landed on the hero (Multi-Strike, Volley, Laser Rain …: each hit is shown; user bug list #2).
-signal boss_blow()
 ## A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world
 ## position with an optional radius; the world view draws a ring.
 signal card_effect(kind: StringName, pos: Vector2, radius: float)

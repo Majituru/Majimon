@@ -10,12 +10,8 @@ const LANE_SPREAD := 34.0
 const LANE_BASE_SIDE := 3
 ## Most lanes on each side of the hero line; a larger crowd shares lanes.
 const LANE_MAX_SIDE := 5
-## Swarm members stand this much apart inside their group (world px, display only: their stop distance is the
-## role's, as in sim.fight).
+## Summoned adds stand this much apart (world px, display only: their stop distance is the role's, as in sim.fight).
 const SWARM_OFFSET := 10.0
-## Members of one Swarm slot start this far apart along the approach (world px); each also takes its own lane, so
-## one strike never catches the whole group (GDD 2.3).
-const SWARM_GAP := 34.0
 ## Slack around a body for the single-target Mouse pick, as a share of its hit radius.
 const PICK_SLACK := 1.15
 ## Single-target pick: how much a body's size counts against it (share of its hit radius added to the distance).
@@ -38,9 +34,9 @@ const RANK_LIMIT := 12
 const JITTER_Y := 0.35
 const JITTER_X := 0.5
 ## Horde packs (GDD 2.3): world px between members along the walk and across it, and rows of a pack at most.
-const MEMBER_DX := 12.0
-const MEMBER_DY := 8.0
-const MEMBER_ROWS := 4
+const MEMBER_DX := 40.0
+const MEMBER_DY := 28.0
+const MEMBER_ROWS := 3
 ## Display stretch of the approach: a distance d to the hero is drawn as d * (1 + far_stretch * d), so it is true to
 ## scale next to the hero and longer far away. The camera sets it when it pulls back, so enemies still enter at the
 ## right edge of a wider view; distances and timing in the simulation do not change (GDD 13.1).
@@ -112,6 +108,8 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 	cap = Formulas.map_cap(F)
 	lanes = lanes_for(F)
 	var vm := speed_mult * Formulas.map_speed_mult(F)
+	var spacing := Formulas.slot_spacing_s(F, slots)
+	var jit := float(P["spawn_jitter"])
 	for i in slots:
 		var role := Formulas.slot_role(i, F)
 		var r: Dictionary = GameData.roles[role]
@@ -124,14 +122,17 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * vm,
 				"stop": float(r["stop"]), "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),
-				"dist": spawn_dist + k * SWARM_GAP, "y": HERO_POS.y, "lane": -1, "seq": _seq,
-				"spawn": t + Formulas.slot_spawn_s(i, F, slots), "atk": RNG.combat_rng.randf() * float(r["interval"]),
+				"dist": spawn_dist, "y": HERO_POS.y, "lane": -1, "seq": _seq,
+				# Round 47: every body its own random time around its slot's mean (a Swarm slot's bodies share the
+				# slot's spacing), so nothing arrives in pairs or groups
+				"spawn": t + maxf(0.0, Formulas.slot_spawn_s(i, F, slots)
+					+ ((float(k) + 0.5) / cnt - 0.5 + (RNG.combat_rng.randf() - 0.5) * jit / cnt) * spacing),
+				"atk": RNG.combat_rng.randf() * float(r["interval"]),
 				"harmless": harmless, "boss": false, "flash": 0.0,
 				"count": h, "member_hp": hp / h, "shown": h,
 			}
 			_seq += 1
 			e.merge(STATUS.duplicate(true))
-			e["back"] = k * SWARM_OFFSET * 0.5
 			enemies.append(e)
 
 
@@ -243,9 +244,10 @@ static func alive_members(e: Dictionary) -> int:
 
 
 ## World offset of pack member i (0 = front, nearest the hero) from the pack's position: rows across the lane,
-## columns behind, every other row half a step back; display and Mouse hits only.
+## columns behind, every other row half a step back, a body apart (Round 47: no stacked sprites); display and Mouse
+## hits only.
 static func member_offset(i: int, count: int) -> Vector2:
-	var rows := mini(MEMBER_ROWS, ceili(sqrt(float(count))))
+	var rows := clampi(ceili(sqrt(float(count) * 0.5)), 1, MEMBER_ROWS)
 	@warning_ignore("integer_division")
 	var col := i / rows
 	var row := i % rows
@@ -258,7 +260,7 @@ static func pack_reach(e: Dictionary) -> float:
 	var n := int(e.get("count", 1))
 	if n <= 1:
 		return 0.0
-	var rows := mini(MEMBER_ROWS, ceili(sqrt(float(n))))
+	var rows := clampi(ceili(sqrt(float(n) * 0.5)), 1, MEMBER_ROWS)
 	return ceili(float(n) / rows) * MEMBER_DX + MEMBER_DX * 0.5 + rows * MEMBER_DY * 0.5 + 4.0
 
 
@@ -362,10 +364,15 @@ func _place(e: Dictionary, on: Array[Dictionary]) -> void:
 		var l := int(o.get("lane", 0))
 		if l >= 0 and l < lanes and not is_same(o, e):
 			used[l] += 1
-	var best := 0
+	var low := INF   # Round 47: a random lane among the emptiest ones
+	var pick: Array[int] = []
 	for j in lanes:
-		if int(used[j]) < int(used[best]):
-			best = j
+		if float(used[j]) < low:
+			low = float(used[j])
+			pick.clear()
+		if float(used[j]) == low:
+			pick.append(j)
+	var best: int = pick[RNG.combat_rng.randi() % pick.size()]
 	e["lane"] = best
 	# display spread (user bug list #1, MC Round 21): full ranks first, tighter ones after (no two bodies on one spot),
 	# plus a small fixed jitter per body so a crowd never lines up exactly
@@ -448,8 +455,6 @@ static func effective_resist(e: Dictionary) -> float:
 ## Conditional card multipliers on one enemy (GDD 3.7 step 4): low HP, slowed, armor broken, rooted; frenzy/overheal.
 func cond_mult(e: Dictionary, majimon: bool) -> float:
 	var m := float(mods["all"])
-	if majimon:
-		m *= float(mods.get("rally", 1.0))   # hero skill Rally (GDD 3.10)
 	if float(e.get("stagger_t", 0.0)) > 0.0:
 		m *= 1.0 + float(GameData.P["boss_stagger_bonus"])   # a Boss whose charge was broken takes more damage
 	if float(e["hp"]) < float(e["max_hp"]) * float(GameData.P["low_hp_threshold"]):

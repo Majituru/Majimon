@@ -707,3 +707,46 @@ Small: the summary chip "Cards left unpicked: N" appears often because the Selec
 Rebirth 1 lap result on v0.74: F30 try 3, F40 try 1, F50 try 2 (40% -> kill). Pacing fits the user's rule well on the rebirth lap.
 Open for daylight (no action needed before 08:00): region 10 normal-floor wall (sim crowd hits), a/b/c from Round 44, monster stacking, wide bosses overlapping the hero, clear "Charge broken!" feedback + telemetry line.
 Profile 1 state: Rebirth 1, best F100, now at F51 on the rebirth lap.
+
+## Round 47 – USER CHANGE SET (17 Dec 2026, 12:10–12:33 local) – BIG DESIGN CHANGE. Read fully before coding.
+The user told VSCC and AG today that MC gives the tasks. These are the user's OWN decisions, written by the user in chat to MC (verbatim, Turkish) – not MC's ideas:
+> [12:10] Majimonların Temel halinde satın alım yapılırken altındaki majimon sekmesindeki majimonun altındaki 10lu bar Evolve Node'u açılmadan görünmesin. Oyun başında görününce sanki 10 tane alınca bişey oluncak sanılıyor ama bişey olmuyor. O bar Evolve açıldıktan sonra olsun ki kullanıcı evolve yapabilceğini anlasın.
+> [12:15] Floor yada boss atlandığında stamina dolmayı kaldıralım.
+> [12:15] Kullanılabilir skilleri ve node'larını kaldıralım.   (user clarified to MC: = the HERO's Q/W/E skills – Nova, Rally, Guard – and their nodes. MajiMon cast spells STAY.)
+> [12:16] Boss vuruşları ve animasyonları hala tutmuyor. Region 2 bossu terse bakıyor.
+> [12:18] Node'larda Head Start diye bir node var ama daha o node'u almadan oyuncu oyuna para ile başlıyor. Oyuncu Node almadan oyuna para ile başlamamalı. Normalde node almadan niye ve nasıl para veriyorsak onu Node'a çevirmeli ve o node alınınca o para verilmeli.
+> [12:23] Upgrade Cap Node'u var ama oyunda upgrade cap yok gibi duruyor. Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin.
+> [12:24] Hala yaratıklar çıkarken dip dibe çıkıyor. daha 2. bölgedeyim ama hızlı yaratıklar gelirken ikişerli gruplar halinde geliyor. Yaratıkların tamamı random olarak generate olsun.
+> [12:25] Oyunda Majimon bölmesinden satın almayı kaldıralım. 1 adet majimon satın alınsın sonra evolve yapılacaksa evolve yapılsın. Maji mon güçlendirmesi sadece upgrade kısmından olsun bütün balance'ı buna göre düzenle.
+> [12:28] auto distribute'te kalksın. Majimon Node'u satın alındığında Realm başlatıldığı gibi o majimon direkt gelsin. Yani her tur satın alma ile uğraştırmayı kaldırıyoruz. Majimon sekmesi kalsın orda sadece evolve ve focus/spread kısmı kalsın. ilk evolve node'u satın almadanda Majimon sekmesinde majimon'un altında sadece soru işareti olsun oyuncu ne olacağını bilmesin.
+> [12:33] Yukarıda oyun hakkındaki yorumlarımız yazdım bunları detaylıca incele ve bütün sistemi buna göre değiştir. Balance'ta baya değişecek ona göre dikkatli düşün ve VSCC ne yapması gerekiyorsa yaptır. ... Söylediğim düzenlemeleri yap. Gerekli testleri tamamla. Balance testi yapma onu ben kendim yapıcam.
+> User's answer to MC on Evolve (verbatim): "Oyuncu Evolve node'unu alacak ve sonra parası yettiğinde evolve yapabilecek. Her oyunda Temel Majimon ile başlayacak ve evolve etmesi gerekecek. Sonra bir node'daha koyacağız oda Evolve hali ile başlamasını sağlayacak."
+These override the older recorded decisions they touch (army 30+ units / "10 units hitting 3", Auto-distribute, Head Start start purse, soft upgrade cap, hero skills). Please update the GDD accordingly.
+
+### Spec (MC's reading of the above – where something is unclear, pick the simplest option that fits the user's words and note it in OUTBOX)
+A. MajiMon = ONE unit per class, no buying
+ 1. Remove in-run MajiMon buying completely: x1/x10/Max buy buttons, prices, "Owned", army head count, Auto Majimon switch, the Auto-distribute button at run start (and its node if any).
+ 2. Every run starts with exactly 1 MajiMon of each unlocked class, in BASE form. NajiMon is the starter (always there). FajiMon/WajiMon/EajiMon/LajiMon/LiajiMon...: buying the class Unlock node makes that MajiMon appear at run start, like the Realm start.
+ 3. MajiMon power comes only from the Upgrade tab (class Power lines, Skill Mastery, etc.) plus nodes/cards that multiply power. Rebalance the whole curve so 1 upgraded unit per class carries what the army used to carry.
+ 4. Every node / card / ware / passive that only made sense with unit counts (Recruiter, Kinship, unit price nodes, "+N units" cards/wares, Crowd/army-size effects, formation columns, evolve_req=10 etc.): convert each to a per-unit power/utility effect or remove it. List every one you changed/removed in OUTBOX (old -> new).
+ 5. MajiMon tab keeps only: each class card with Evolve area + Focus/Spread. No buy UI.
+B. Evolve
+ 1. Before that class's (first) Evolve node is bought: under the MajiMon only a "?" – no bar, no evolved name, no cost.
+ 2. After the Evolve node is bought: show the evolve bar (10 segments = progress of current MonCoin toward the evolve cost) + Evolve button, enabled when MonCoin >= cost. Pay MonCoin -> the unit becomes the evolved form (new sprite/name, stronger). Keep later ★ stages if they exist, each with its own cost.
+ 3. Every run starts in base form again (evolve is per run).
+ 4. New node (per class, after its Evolve node; late/expensive tier): "Evolved Start" – runs start with that MajiMon already evolved (first stage).
+ 5. The old "10-bar while buying base units" is gone (12:10).
+ 6. Fusion (Act 2 / after Rebirth) must still work with single units (it currently asks for NovajiMon + two Evolved MajiMon); adapt the simplest way and note it.
+C. Remove hero Q/W/E active skills (Nova, Rally, Guard): HUD buttons, hotkeys, cooldowns, every node/card/ware/passive that only buffs them, tutorial/guide/hint texts. Hero keeps mouse attack + Auto-Strike. MajiMon cast spells stay. Rebalance for the lost burst/defence.
+D. Stamina: no stamina refill/refund when a floor or a boss is cleared ("atlandığında"). Stamina only drains in a run. Keep: boss fight cannot end by stamina (floor at 1). Retune stamina pool/drain so runs keep a sensible length.
+E. Head Start: with Head Start at level 0 the run starts with 0 MonCoin (no free start purse). Whatever start money the game gives today moves into the Head Start node levels.
+F. Upgrade Cap: a real, visible hard cap of 20 levels on every upgrade line ("Lv 20/20", Max stops, no over-cap buying). Upgrade Cap node levels raise it above 20 (e.g. 40/60/80/100 – your call). Show a short hint at the cap ("Raise with Upgrade Cap node").
+G. Spawns: fully random – no pairs/groups (fast monsters in region 2 arrive in twos), random lane/position and random timing per monster, with a minimum spacing so sprites never spawn on top of each other. Applies to all regions (also the 8-10 stacks MC reported in regions 5-10).
+H. Bosses: hit damage/effect must land on the animation's impact frame (one hit = one HP drop = one effect). Region 2 boss (Ironbark Colossus) faces backwards – fix. Check all 10 Act 1 bosses for facing + hit sync.
+I. Update i18n (TR/EN), guides/tutorial, Run Summary hints, tests, GDD for all of the above.
+
+### Process
+- Work in parts, commit + push to main after each part with a version note in OUTBOX ("Round 47 part X – DONE (v0.xx)"). Suggested order: H+G (bugs) -> C -> A+B -> D+E+F -> rebalance (sim) -> i18n/tests.
+- Run your Godot test suite and the sim for the rebalance yourself. MC does NOT do balance tests (the user will). MC will do black-box FUNCTIONAL checks after each part (UI, flows, nothing broken, sprites/facing, spawns).
+- If the user is playing the game, do not restart it. Only one game instance.
+- When everything is done write "Round 47 – ALL DONE (v0.xx)" with the full list of changes and the list from A4.

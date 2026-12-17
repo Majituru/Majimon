@@ -72,16 +72,6 @@ ui.hud.boss_charge,CHARGING: click the weak point!
 ui.hud.boss_broken,Charge broken! The Boss is staggered
 ui.hud.boss_charge_hit,The charged attack hit!
 ui.hud.chest,Chest: +{moncoin} MonCoin · +{nodecoin} NodeCoin
-ui.skill.nova.name,Nova
-ui.skill.nova.desc,Hits every enemy on the field for {seconds} seconds of your Mouse damage.
-ui.skill.rally.name,Rally
-ui.skill.rally.desc,Your Majimon deal +{pct}% damage for {seconds} seconds.
-ui.skill.guard.name,Guard
-ui.skill.guard.desc,Heal {heal}% of Max HP and take {pct}% less damage for {seconds} seconds. Softens a Boss's charged attack.
-ui.skill.tip,"{name} ({key}) · {cd}s cooldown
-{desc}"
-ui.skill.locked,Unlocks when you beat the Floor {floor} Boss
-ui.skill.locked_root,Unlocks with MajiMon Awakening
 ui.hud.boss_phase,Phase 2! The Boss attacks faster.
 ui.hud.retreat,Retreat
 ui.hud.retreat_confirm,Click again to Retreat
@@ -348,9 +338,6 @@ ui.key.tab_fusion,Fusion Tab
 ui.key.pause,Pause
 ui.key.revive,Revive
 ui.key.select_card,Select Card
-ui.key.skill_nova,Skill: Nova
-ui.key.skill_rally,Skill: Rally
-ui.key.skill_guard,Skill: Guard
 ui.key.settings,Menu
 ui.hint.click,Click monsters to attack!
 ui.hint.stamina,Stamina drains while you fight. At 0 the run ends and you keep your NodeCoin.
@@ -366,8 +353,6 @@ ui.guide.buy_majimon.title,Your first Majimon
 ui.guide.buy_majimon,You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.
 ui.guide.card_ready.title,A card is waiting
 ui.guide.card_ready,Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.
-ui.guide.skill.title,Hero skill ready
-ui.guide.skill,"Skills never fire by themselves. Click the button or press {key} when the moment is right, then wait for it to recharge."
 ui.guide.evolve.title,Ready to Evolve
 ui.guide.evolve,You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.
 ui.guide.fusion.title,Fusion is possible
@@ -378,10 +363,6 @@ ui.guide.charge.title,The Boss is charging!
 ui.guide.charge,"Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard."
 ui.guide.shop.title,The Merchant is here
 ui.guide.shop,Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.
-ui.guide.new_skill_rally.title,New skill: Rally
-ui.guide.new_skill_rally,{name} is ready ({key}): your Majimon hit harder for a while. Press {key} or click the button; hover it to read the details.
-ui.guide.new_skill_guard.title,New skill: Guard
-ui.guide.new_skill_guard,"{name} is ready ({key}): it heals you and cuts the damage you take for a while, and softens a Boss's charged attack. Press {key} or click the button; hover it for details."
 ui.guide.over_cap.title,Over the cap
 ui.guide.over_cap,"This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives."
 ui.guide.auto_strike.title,Auto-Strike
@@ -1257,10 +1238,6 @@ ach.breaker.name,Breaker
 ach.breaker.desc,Break a Boss's charged attack.
 ach.unbreakable.name,Unbreakable
 ach.unbreakable.desc,Break 50 charged attacks.
-ach.spellcaster.name,Spellcaster
-ach.spellcaster.desc,Use a hero skill.
-ach.archmage.name,Archmage
-ach.archmage.desc,Use hero skills 500 times.
 ach.good_customer.name,Good Customer
 ach.good_customer.desc,Buy a ware from the Merchant.
 ach.best_customer.name,Best Customer

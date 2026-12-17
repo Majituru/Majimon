@@ -6,7 +6,7 @@ extends RefCounted
 ## Counters a comparison condition may name.
 const COUNTERS := ["evolves", "best_run_blitz_floors", "classes_unlocked", "rebirths", "fusions_made", "classes_evolved",
 	"node_levels", "mythic_cards", "run_class_units", "cards_picked", "boss_kill_seconds", "fusion_collection",
-	"floor_reached", "ascension", "eternal_power", "kills", "runs", "bosses_killed", "play_seconds", "skills_used",
+	"floor_reached", "ascension", "eternal_power", "kills", "runs", "bosses_killed", "play_seconds",
 	"charges_broken", "chests_opened", "wares_bought"]
 ## Flags a "flag:" condition may name.
 const FLAGS := ["prologue_done", "crown", "rb_tree_complete", "node_tree_complete"]

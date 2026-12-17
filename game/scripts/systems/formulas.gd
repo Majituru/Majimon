@@ -475,16 +475,20 @@ static func group_size(F: int, n_slots: int) -> int:
 	return maxi(1, mini(g, int(P["group_first"]) + F - 1))
 
 
-## Seconds from the floor's start to slot i's spawn (GDD 2.3): group k comes at k * group_every_s, members spread over
-## group_spread_s; Swarm slots run in behind the group (spread + swarm_delay_s).
+## Mean seconds from the floor's start to slot i's spawn (GDD 2.3, Round 47: random spawns, no groups): group k's
+## window starts at k * group_every_s and its slots spread evenly over it (slot j in the middle of its share).
+## CombatSim.add_floor moves every body a random spawn_jitter share of that spacing around the mean.
 static func slot_spawn_s(i: int, F: int, n_slots: int) -> float:
 	var P := _p()
 	var g := group_size(F, n_slots)
 	@warning_ignore("integer_division")
 	var t0 := float(i / g) * float(P["group_every_s"])
-	if slot_role(i, F) == "swarm":
-		return t0 + float(P["group_spread_s"]) + float(P["swarm_delay_s"])
-	return t0 + float(i % g) * float(P["group_spread_s"]) / float(g)
+	return t0 + (float(i % g) + 0.5) * float(P["group_every_s"]) / float(g)
+
+
+## Seconds between two slots' mean spawns on floor F (GDD 2.3): a group window shared by its slots.
+static func slot_spacing_s(F: int, n_slots: int) -> float:
+	return float(_p()["group_every_s"]) / float(group_size(F, n_slots))
 
 
 ## Head Start (GDD 6): base MonCoin a run starts with, `floors` floors' income of its start floor F (before multipliers).

@@ -76,21 +76,9 @@ func _ready() -> void:
 	_layout()
 
 
-## The guide's text; the skill guide names the key of the skill that is ready.
+## The guide's text.
 static func text(guide_id: String) -> String:
-	var t := str(TranslationServer.translate("ui.guide." + guide_id))
-	if guide_id == "skill":
-		var sk := Guide.ready_skill()
-		var key := ""
-		for ev in InputMap.action_get_events("skill_" + (sk if sk != "" else "nova")):
-			if ev is InputEventKey:
-				key = OS.get_keycode_string((ev as InputEventKey).physical_keycode if (ev as InputEventKey).keycode == 0 else (ev as InputEventKey).keycode)
-				break
-		t = t.format({"key": key})
-	elif guide_id.begins_with("new_skill_"):   # a later skill: its name and key
-		var sid := guide_id.trim_prefix("new_skill_")
-		t = t.format({"name": str(TranslationServer.translate("ui.skill.%s.name" % sid)), "key": GameSettings.key_text("skill_" + sid)})
-	return t
+	return str(TranslationServer.translate("ui.guide." + guide_id))
 
 
 ## Marks the guide as seen, lets the game go on and closes.

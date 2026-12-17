@@ -25,9 +25,8 @@ PARAMS = {
     # yetisemezse grup kahramanin onunde birikir. Sahne bossa siradaki grup beklemeden gelir (bos ekran olmaz).
     "floor_groups": 3,                # katin yuvalari bu kadar gruba bolunur (grup = ceil(yuva / floor_groups))
     "group_every_s": 7.0,             # grup k, kat basindan k x bu sure sonra gelir (ordunun hizina bakmaz)
-    "group_spread_s": 0.6,            # bir grubun uyeleri bu sure icinde, ayri seritlerden girer
+    "spawn_jitter": 0.6,              # Round 47 (rastgele dogus): yuva araliginin bu payi kadar her govde erken / gec gelir (yalniz oyun; sim ortalamayi kullanir)
     "group_first": 2,                 # ilk katlarda grup kucuk baslar: grup <= group_first + (F - 1)
-    "swarm_delay_s": 0.4,             # Sürü yuvalari grubun en arkasindan (yayilma + bu sure sonra) kosarak gelir
     # Harita (bolge) buyuklugu: ilk haritalar kucuk (canavar yakindan gelir), haritalar buyudukce daha uzaktan daha
     # kalabalik gelir; canavar her haritayi ayni surede gecer (hiz x dogus mesafesi / map_spawn_base_px).
     # Kamera her haritada sabittir (seritlere gore). r = bolge numarasi (1..20, F200 ustu 20).
@@ -311,27 +310,12 @@ PARAMS = {
     "trail_thin_cap": 0.30,             # Trail Memory canavar azaltma tavani (20 yuva -> 14)
     "swift_return_head_start": 10.0,    # RC Swift Return: run baslangic katinin 10 katlik MonCoin geliriyle de baslar
 
-    # --- Ana karakterin yetenekleri (kullanici karari 2026-12-09 (7), Denge v4 adim 3: "oyuncuya el ver") ---
-    #   Uc yetenek, oyuncu ELLE basar (tus ya da HUD dugmesi); otomatik kullanim yoktur. Bekleme sureleri uzun,
-    #   pencereler genistir: refleks istemez, dogru ani secmek yeter. Acilis: skill_unlock_boss[i] katinin Boss'u bir kez
-    #   kesilince kalici acilir (0 = Root Node'u ile).
-    "skill_unlock_boss": [10, 30, 50],  # Nova, Rally, Guard: Boss odulu olarak acilir (ilk Boss -> ilk yetenek)
-    "skill_nova_cd": 18.0,              # Nova: sahnedeki HER dusmana, Mouse'un skill_nova_seconds saniyelik hasari kadar vurur
-    "skill_nova_seconds": 4.0,
-    "skill_rally_cd": 40.0,             # Rally: skill_rally_s boyunca Majimon hasari x(1 + skill_rally_bonus)
-    "skill_rally_s": 8.0,
-    "skill_rally_bonus": 1.0,
-    "skill_guard_cd": 45.0,             # Guard: skill_guard_s boyunca alinan hasar -%75 (Boss'un yuklu saldirisi dahil)
-    "skill_guard_s": 5.0,               #   ve basildigi an Max HP'nin skill_guard_heal kadari iyilesir
-    "skill_guard_dr": 0.75,
-    "skill_guard_heal": 0.15,
-    "sim_skill_use": 0.7,               # sim oyuncusu yetenekleri bekleme surelerinin %70'i verimle kullanir
 
     # --- Boss'un yuklu saldirisi (ayni karar): Boss'lar can yakar, oyuncu keser ---
     #   Her Region Boss savasin boss_charge_first_s saniyesinde, sonra her boss_charge_every_s'de bir saldiri YUKLER
     #   (boss_charge_s surer; ekranda uyari ve Boss'un yaninda parlayan bir "zayif nokta"). Oyuncu zayif noktaya ELLE
     #   tiklarsa saldiri kesilir: Boss boss_stagger_s boyunca sersemler (saldirmaz) ve +boss_stagger_bonus hasar alir.
-    #   Kesilmezse ana karakter Max HP'sinin boss_charge_hp_pct'i kadar hasar alir (zirh islemez, Guard azaltir) ve
+    #   Kesilmezse ana karakter Max HP'sinin boss_charge_hp_pct'i kadar hasar alir (zirh islemez) ve
     #   bir sonraki yuklu saldiri x boss_charge_growth guclenir. Otomatik vurus kesmez.
     "boss_charge_first_s": 8.0,
     "boss_charge_every_s": 14.0,
@@ -1831,15 +1815,6 @@ UI_STRINGS = {
     "ui.hud.boss_broken": "Charge broken! The Boss is staggered",
     "ui.hud.boss_charge_hit": "The charged attack hit!",
     "ui.hud.chest": "Chest: +{moncoin} MonCoin · +{nodecoin} NodeCoin",
-    "ui.skill.nova.name": "Nova",
-    "ui.skill.nova.desc": "Hits every enemy on the field for {seconds} seconds of your Mouse damage.",
-    "ui.skill.rally.name": "Rally",
-    "ui.skill.rally.desc": "Your Majimon deal +{pct}% damage for {seconds} seconds.",
-    "ui.skill.guard.name": "Guard",
-    "ui.skill.guard.desc": "Heal {heal}% of Max HP and take {pct}% less damage for {seconds} seconds. Softens a Boss's charged attack.",
-    "ui.skill.tip": "{name} ({key}) · {cd}s cooldown\n{desc}",
-    "ui.skill.locked": "Unlocks when you beat the Floor {floor} Boss",
-    "ui.skill.locked_root": "Unlocks with MajiMon Awakening",
     "ui.hud.boss_phase": "Phase 2! The Boss attacks faster.",
     "ui.hud.retreat": "Retreat",
     "ui.hud.retreat_confirm": "Click again to Retreat",
@@ -2118,9 +2093,6 @@ UI_STRINGS = {
     "ui.key.pause": "Pause",
     "ui.key.revive": "Revive",
     "ui.key.select_card": "Select Card",
-    "ui.key.skill_nova": "Skill: Nova",
-    "ui.key.skill_rally": "Skill: Rally",
-    "ui.key.skill_guard": "Skill: Guard",
     "ui.key.settings": "Menu",
     # FTUE ipuclari
     "ui.hint.click": "Click monsters to attack!",
@@ -2137,8 +2109,6 @@ UI_STRINGS = {
     "ui.guide.buy_majimon": "You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.",
     "ui.guide.card_ready.title": "A card is waiting",
     "ui.guide.card_ready": "Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.",
-    "ui.guide.skill.title": "Hero skill ready",
-    "ui.guide.skill": "Skills never fire by themselves. Click the button or press {key} when the moment is right, then wait for it to recharge.",
     "ui.guide.evolve.title": "Ready to Evolve",
     "ui.guide.evolve": "You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.",
     "ui.guide.fusion.title": "Fusion is possible",
@@ -2149,10 +2119,6 @@ UI_STRINGS = {
     "ui.guide.charge": "Click the glowing weak point before the ring closes. The attack breaks and the Boss is stunned. If you miss, it hits very hard.",
     "ui.guide.shop.title": "The Merchant is here",
     "ui.guide.shop": "Click Merchant to see three wares and buy one for this run. The offer waits for you until the next Merchant.",
-    "ui.guide.new_skill_rally.title": "New skill: Rally",
-    "ui.guide.new_skill_rally": "{name} is ready ({key}): your Majimon hit harder for a while. Press {key} or click the button; hover it to read the details.",
-    "ui.guide.new_skill_guard.title": "New skill: Guard",
-    "ui.guide.new_skill_guard": "{name} is ready ({key}): it heals you and cuts the damage you take for a while, and softens a Boss's charged attack. Press {key} or click the button; hover it for details.",
     "ui.guide.over_cap.title": "Over the cap",
     "ui.guide.over_cap": "This upgrade is over its cap, so every new level costs much more. Raise the cap in the Node Tree: Upgrade Cap, in the Utility branch (left). It is cheap for what it gives.",
     "ui.guide.auto_strike.title": "Auto-Strike",
@@ -2264,8 +2230,6 @@ GAME_ACHIEVEMENTS = [
     ("hoarder", "Hoarder", "Open 200 chests.", "chests_opened >= 200"),
     ("breaker", "Breaker", "Break a Boss's charged attack.", "charges_broken >= 1"),
     ("unbreakable", "Unbreakable", "Break 50 charged attacks.", "charges_broken >= 50"),
-    ("spellcaster", "Spellcaster", "Use a hero skill.", "skills_used >= 1"),
-    ("archmage", "Archmage", "Use hero skills 500 times.", "skills_used >= 500"),
     ("good_customer", "Good Customer", "Buy a ware from the Merchant.", "wares_bought >= 1"),
     ("best_customer", "Best Customer", "Buy 50 wares from the Merchant.", "wares_bought >= 50"),
     ("small_squad", "Small Squad", "Unlock 3 Majimon classes.", "classes_unlocked >= 3"),
@@ -2296,8 +2260,8 @@ ACH_ICON = {
     "play_1h": "skill_haste_b", "play_10h": "skill_haste", "second_region": "might", "deep_delver": "iron_hide_b",
     "seven_down": "bond_wraith", "act2_veteran": "glass_cannon", "boss_hunter": "beastmaster_b", "fast_hands": "speed_b",
     "first_pick": "card_luck", "card_shark": "card_luck_b", "treasure": "chest", "treasure_hunter": "chest_open",
-    "hoarder": "chest_iron", "breaker": "weak_point", "unbreakable": "weak_point_crack", "spellcaster": "skill_nova",
-    "archmage": "spellblade", "good_customer": "merchant_bag", "best_customer": "merchant_face", "small_squad": "kinship_b",
+    "hoarder": "chest_iron", "breaker": "weak_point", "unbreakable": "weak_point_crack", 
+    "good_customer": "merchant_bag", "best_customer": "merchant_face", "small_squad": "kinship_b",
     "big_family": "recruit_b", "platoon": "wave_density", "evolution_expert": "merge", "sprouting": "regen",
     "great_canopy": "bond_cycle_b", "quick_feet": "second_wind_b", "third_life": "continuous", "fifth_life": "bond_radiant",
     "alchemist": "bond_mire_b", "half_the_table": "bond_radiant_b", "rising": "armor_b",

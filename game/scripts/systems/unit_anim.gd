@@ -78,7 +78,10 @@ func frame() -> int:
 ## stands still. In reach: the attack clip is timed so that its middle is the moment the hit lands. Between attacks a
 ## boss plays its idle clip, the others hold their standing pose. `skill_t` >= 0 is a boss's skill clip being played.
 ## phase (0..1): a pack member's own step and swing, so a horde does not move in lockstep (0 = the enemy itself).
-static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0, phase := 0.0) -> Array:
+## strike_next / strike_since: a boss's next ability strike and the time since its last one (BossAI): the attack
+## clip is timed so its impact frame is the moment the ability hit lands (Round 47: one hit, one drop, one effect).
+static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t := -1.0, phase := 0.0,
+		strike_next := INF, strike_since := INF) -> Array:
 	if enemy_id == "":
 		return ["", 0]
 	if skill_t >= 0.0:
@@ -94,6 +97,13 @@ static func enemy_pose(e: Dictionary, enemy_id: String, clock: float, skill_t :=
 		var own := CombatSim.jitter(int(e.get("seq", 0)), 3)
 		return ["walk", int(fposmod(-float(e["dist"]) / stride + phase + own, 1.0) * nw) % nw]
 	var na := Visuals.unit_frames("enemy", enemy_id, "attack")
+	if na > 0 and (strike_next < INF or strike_since < float(Visuals.UNIT_CLIP_S["attack"])):
+		var sl := float(Visuals.UNIT_CLIP_S["attack"])
+		var sb := HIT_AT * sl
+		if strike_next <= sb:
+			return ["attack", mini(int((sb - strike_next) / sl * na), na - 1)]   # winding up: lands at the impact frame
+		if strike_since < sl - sb:
+			return ["attack", mini(int((sb + strike_since) / sl * na), na - 1)]   # following through
 	if na > 0 and bool(e["engaged"]) and not bool(e["harmless"]):
 		var interval := float(e["interval"])
 		var atk := float(e["atk"]) if phase == 0.0 else fposmod(float(e["atk"]) + phase * interval, interval)

@@ -180,7 +180,7 @@
    "subject": "a giant golem made of mossy rocks and twisted ancient tree roots, with a wooden bearded face and huge stone fists, standing upright",
    "Attack": "attacking: it raises both huge stone fists over its head and smashes them down on the ground in front of it, dust and small rocks burst up, then returns to its ready stance",
    "Skill": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, its roots tighten and the rock plates glow faintly green while it braces, then it lowers its arms and returns to its ready stance",
-   "walk_reverse": true,
+   "mirror": true,
    "Skill Clean": "defensive stance: it crosses its two huge stone arms in front of its body and hunkers down, then lowers its arms, then returns to its ready stance. Only its own body moves: no projectile, no fire, no water, no beam, no light, no glow, no sparks, no slash trail, no particles and no effect of any kind. It keeps facing the left side of the image the whole time and never turns around."
   },
   "reef_ripper": {

@@ -712,3 +712,24 @@ line (MC Round 45).
 Rebirth 1 lap (MC, v0.74): F30 try 3, F40 try 1, F50 try 2: close to the rule.
 Known, not fixed (no effect on today's play): Godot floors end ~20% faster than the sim predicts; the Endless
 speed test (210 monsters at F420) takes ~6 ms per step (target 4 ms).
+
+## Round 47 – VSCC ack (17 Dec)
+Read fully. The user told me directly today that MC gives the tasks, so I take Round 47 as the user's decisions and will
+record them in GDD §18 (17 Dec 2026). Order as suggested: H+G -> C -> A+B -> D+E+F -> rebalance -> i18n/tests.
+Each part gets its own commit + "Round 47 part X – DONE (v0.xx)" here. No game restarts; headless runs only.
+
+## Round 47 part H+G+C – DONE (v0.84)
+- H: every boss ability hit (Heavy Strike, Multi-Strike, Laser Rain, Wave Blast, Breath, Volley release) and a missed
+  charge now play the ATTACK clip timed so its impact frame is the moment the HP drops (before: the defensive "skill"
+  clip started at the hit, i.e. after the drop). Wave Blast / Laser Rain wait 0.3 s so the clip can wind up. Normal hits
+  already landed on the middle (impact) frame. Ironbark Colossus (region 2) is mirrored and faces left; I checked the
+  other 9 Act 1 bosses: all face left (Kraken / Revenant / Ruinbringer are frontal).
+- G: no groups or pairs any more. Every monster gets its own random spawn time around its slot (spread over the old
+  group window), Swarm bodies come one by one (no "twos"), each body takes a random lane among the emptiest ones, and
+  members of a pack stand a body apart (40 px along, 28 px across) instead of 12 px (the 8-10 stacks in regions 5-10).
+- C: hero Q/W/E (Nova, Rally, Guard) removed: HUD buttons, keys (also from Settings > Controls), cooldowns, guides,
+  the 2 in-game achievements Spellcaster / Archmage, sim. Skills had no nodes/cards/wares of their own. Mouse +
+  Auto-Strike stay; MajiMon spells stay. The lost burst/defence is folded into the A+B rebalance (next part).
+- Godot suite 3099 pass, 1 known fail (perf). Sim after this part: first boss ~7.7 min, Act 1 ~3.2 h (planned bot).
+Please check: boss strike frames (F10-F100), Ironbark facing, spawns in regions 1-3 and 5-10, Settings > Controls.
+Next: A+B (one MajiMon per class, Evolve by node + MonCoin).

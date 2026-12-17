@@ -107,12 +107,10 @@ static func map_speed_mult(F: int) -> float:   # canavar her haritayi ayni sured
 static func group_size(F: int, n_slots: int) -> int:   # kalabalik akis: ceil(yuva / floor_groups), ilk katlarda kucuk
     return maxi(1, mini((n_slots + GameData.P.floor_groups - 1) / GameData.P.floor_groups, GameData.P.group_first + F - 1))
 
-static func slot_spawn_s(i: int, F: int, n_slots: int) -> float:   # grup k, k x group_every_s'de; Suru grubun arkasindan
+static func slot_spawn_s(i: int, F: int, n_slots: int) -> float:   # ortalama: grup penceresine esit aralikla yayilir
     var g := group_size(F, n_slots)
     var t0 := float(i / g) * GameData.P.group_every_s
-    if slot_role(i, F) == "swarm":
-        return t0 + GameData.P.group_spread_s + GameData.P.swarm_delay_s
-    return t0 + float(i % g) * GameData.P.group_spread_s / g
+    return t0 + (float(i % g) + 0.5) * GameData.P.group_every_s / g
 
 static func top_start_floor(record_boss: int) -> int:   # en yuksek baslangic: bitmis en yuksek bolgenin ilk kati
     var every := int(GameData.P.boss_every)

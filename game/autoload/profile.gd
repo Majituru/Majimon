@@ -6,7 +6,7 @@ const TEMPLATE_SLOTS := 5
 ## Lifetime counters kept in the save (achievements read them).
 const STAT_KEYS := ["play_seconds", "kills", "evolves", "fusions_made", "cards_picked", "mythic_cards",
 	"best_boss_kill_seconds", "best_run_blitz_floors",
-	"skills_used", "charges_broken", "chests_opened", "wares_bought"]
+	"charges_broken", "chests_opened", "wares_bought"]
 ## Automation choices kept in the profile (GDD 5.4): Realm Auto switches, Auto-Fusion Favorite, Fusion Reserve share,
 ## Excluded Classes. Auto Floor Start ("wave") starts off, the other switches on (MC Round 25).
 const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "strike": true, "wave": false, "fusion": true,
@@ -18,7 +18,7 @@ const DEFAULT_SETTINGS := {
 	"dps_meter": false,
 	"audio": {"master": 0.8, "music": 0.6, "sfx": 0.7},
 	"keys": {"tab_upgrade": "1", "tab_majimon": "2", "tab_fusion": "3", "pause": "Space",
-		"revive": "R", "select_card": "K", "skill_nova": "Q", "skill_rally": "W", "skill_guard": "E"},
+		"revive": "R", "select_card": "K"},
 }
 
 var nodes: Dictionary = {}            # node id -> level
