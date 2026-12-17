@@ -373,11 +373,6 @@ static func upgrade_max_affordable(base_cost: float, L: int, balance: float, max
 	return n
 
 
-## Price multiplier of a class for its k-th unit: its base price x its step per unit already bought (GDD 4.2).
-static func class_cost_mult(price: float, step: float, k: int) -> float:
-	return price * pow(step, k)
-
-
 ## A MajiMon Power row's own price growth (user bug list #4): upgrade_cost_growth x price_step^class_power_growth_share.
 static func class_power_growth(step: float) -> float:
 	return float(_p()["upgrade_cost_growth"]) * pow(step, float(_p()["class_power_growth_share"]))
@@ -397,16 +392,23 @@ static func mouse_rate(level: int, speed_all: float = 1.0) -> float:
 	return maxf(float(GameData.P["mouse_normal_cps"]) * float(GameData.P["manual_click_efficiency"]), auto_strike_rate(level, speed_all))
 
 
-## Paid price of the k-th unit: round_coin(unit_cost(k) x Recruiter multiplier).
-static func unit_price(k: int, cost_mult: float = 1.0) -> float:
-	return round_coin(unit_cost(k) * cost_mult)
-
-
-## Unrounded MonCoin price curve of the k-th unit of a class in this run (the k^2 term is the army's natural brake).
-static func unit_cost(k: int) -> float:
+## Unit equivalent of a class's single MajiMon (Round 47 A): 1 + cp_unit_coef x Power level^cp_unit_exp (1 at level 0).
+static func class_units(L: int) -> float:
 	var P := _p()
-	return float(P["unit_cost_base"]) * pow(float(P["unit_cost_growth"]), k) \
-		* pow(float(P["unit_cost_accel"]), float(k) * float(k))
+	return 1.0 + float(P["cp_unit_coef"]) * pow(float(maxi(0, L)), float(P["cp_unit_exp"]))
+
+
+## Star multiplier of an Evolved form: 1 + evolve_star_bonus x (stars - 1).
+static func evolve_star_mult(stars: int) -> float:
+	return 1.0 + float(_p()["evolve_star_bonus"]) * maxi(0, stars - 1)
+
+
+## MonCoin price of an Evolve or a later star stage (Round 47 B): evolve_cost_floors floors' income of floor F
+## x evolve_cost_growth^stars x the class's price x cost_mult (Rebirth MonCoin multiplier, Merge Mastery).
+static func evolve_cost(F: int, density: int, stars: int, price: float = 1.0, cost_mult: float = 1.0) -> float:
+	var P := _p()
+	return round_coin(head_start_moncoin(F, density, float(P["evolve_cost_floors"])) * pow(float(P["evolve_cost_growth"]), stars)
+		* price * cost_mult)
 
 
 ## Enemy slots of a floor (GDD 2.3: no waves, a floor is one stream): floor_slots + density_slots per Crowd Density level.
@@ -558,12 +560,6 @@ static func crit_factor(chance: float, cdmg: float) -> float:
 static func upgrade_cap(upgrade_cap_add: float, rebirths: int) -> int:
 	var P := _p()
 	return int(float(P["upgrade_cap_base"]) + upgrade_cap_add + int(P["upgrade_cap_per_rebirth"]) * rebirths)
-
-
-## Units needed for an Evolve (evolve_req stat is negative).
-static func evolve_req(evolve_req_add: float) -> int:
-	var P := _p()
-	return maxi(int(P["evolve_req_min"]), int(float(P["evolve_req_base"]) + evolve_req_add))
 
 
 ## Fusion fee (GDD 4.5): fusion_fee_front_drops x the floor's base Front-row MonCoin drop (no Rebirth or Coin Gain).

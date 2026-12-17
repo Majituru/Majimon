@@ -757,7 +757,7 @@
  },
  {
   "id": "recruit_1",
-  "name": "Recruiter I",
+  "name": "Trainer I",
   "branch": "health",
   "tier": 1,
   "d": 2,
@@ -781,7 +781,7 @@
   ],
   "effects": [
    [
-    "unit_cost_pct",
+    "power_cost_pct",
     -0.05
    ]
   ],
@@ -972,7 +972,7 @@
  },
  {
   "id": "recruit_2",
-  "name": "Recruiter II",
+  "name": "Trainer II",
   "branch": "health",
   "tier": 2,
   "d": 4,
@@ -994,7 +994,7 @@
   ],
   "effects": [
    [
-    "unit_cost_pct",
+    "power_cost_pct",
     -0.1
    ]
   ],
@@ -1211,7 +1211,7 @@
  },
  {
   "id": "recruit_3",
-  "name": "Recruiter III",
+  "name": "Trainer III",
   "branch": "health",
   "tier": 4,
   "d": 7,
@@ -1239,7 +1239,7 @@
   ],
   "effects": [
    [
-    "unit_cost_pct",
+    "power_cost_pct",
     -0.05
    ]
   ],
@@ -2598,8 +2598,8 @@
   ],
   "effects": [
    [
-    "evolve_req",
-    -1
+    "evolve_cost_pct",
+    -0.08
    ]
   ],
   "unlocks": [],
@@ -3812,6 +3812,267 @@
   "per_class": false,
   "req_rebirth": 0,
   "icon": "double_card"
+ },
+ {
+  "id": "evo_start_naji",
+  "name": "Evolved Start: NovajiMon",
+  "branch": "naji",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   4,
+   -3
+  ],
+  "parent": "novaji_evolve",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   2700000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:naji"
+ },
+ {
+  "id": "evo_start_water",
+  "name": "Evolved Start: TsujiMon",
+  "branch": "health",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   1,
+   -6
+  ],
+  "parent": "water_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   2100000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:water"
+ },
+ {
+  "id": "evo_start_life",
+  "name": "Evolved Start: VerjiMon",
+  "branch": "health",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   -1,
+   -8
+  ],
+  "parent": "life_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   150000000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:life"
+ },
+ {
+  "id": "evo_start_fire",
+  "name": "Evolved Start: InfajiMon",
+  "branch": "attack",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   6,
+   1
+  ],
+  "parent": "fire_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   210000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:fire"
+ },
+ {
+  "id": "evo_start_air",
+  "name": "Evolved Start: HurjiMon",
+  "branch": "attack",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   8,
+   2
+  ],
+  "parent": "air_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   61000000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:air"
+ },
+ {
+  "id": "evo_start_earth",
+  "name": "Evolved Start: QuajiMon",
+  "branch": "utility",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   -7,
+   1
+  ],
+  "parent": "earth_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   5400000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:earth"
+ },
+ {
+  "id": "evo_start_void",
+  "name": "Evolved Start: SinjiMon",
+  "branch": "utility",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   -9,
+   2
+  ],
+  "parent": "void_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   400000000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:void"
+ },
+ {
+  "id": "evo_start_light",
+  "name": "Evolved Start: RadjiMon",
+  "branch": "chance",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   1,
+   6
+  ],
+  "parent": "light_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   670000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:light"
+ },
+ {
+  "id": "evo_start_death",
+  "name": "Evolved Start: ReajiMon",
+  "branch": "chance",
+  "tier": 4,
+  "d": 0,
+  "l": 0,
+  "grid": [
+   2,
+   8
+  ],
+  "parent": "death_affinity",
+  "max_lv": 1,
+  "currency": "nc",
+  "costs": [
+   1000000000000
+  ],
+  "level_tf": [
+   null
+  ],
+  "effects": [],
+  "unlocks": [],
+  "sealed_until_rebirth": false,
+  "excludes": [],
+  "needs": [],
+  "per_class": false,
+  "req_rebirth": 0,
+  "icon": "majimon_evo:death"
  },
  {
   "id": "kinship",

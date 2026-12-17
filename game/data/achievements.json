@@ -100,7 +100,7 @@
  {
   "id": "legion",
   "steam_api_name": "ACH_LEGION",
-  "condition": "run_class_units >= 100",
+  "condition": "run_class_power >= 100",
   "icon": "wave_density_b",
   "reveal": ""
  },
@@ -380,7 +380,7 @@
  {
   "id": "platoon",
   "steam_api_name": "",
-  "condition": "run_class_units >= 25",
+  "condition": "run_class_power >= 20",
   "icon": "wave_density",
   "reveal": ""
  },

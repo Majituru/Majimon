@@ -69,6 +69,7 @@ def mc_unlocks(prof, n_mc):
 def surplus(prof, T, rebirths=0):
     prof.rebirths = rebirths
     run = sim.RunState(T)
+    sim.start_army(prof, run)
     st = sim.build_stats(prof, run)
     mcm = st.mult("moncoin_pct") * sim.rebirth_mc_mult(prof)
     dens = int(st.a("wave_density"))

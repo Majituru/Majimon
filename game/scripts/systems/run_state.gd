@@ -6,12 +6,10 @@ var start_floor := 1
 var floor_num := 1
 var moncoin := 0.0
 var upg: Dictionary = {}          # upgrade line key -> level ("mouse_attack", "hero_vitality", "cp:<class>", "pas:<class>")
-var base: Dictionary = {}         # class id -> base units on the field
-var purchased: Dictionary = {}    # class id -> units bought this run (Evolve-spent included; unit price counter)
-var evo_stars: Dictionary = {}    # class id -> Evolved stars
-var evo_units: Dictionary = {}    # class id -> units that built those stars (power, GDD 4.3)
+var base: Dictionary = {}         # class id -> 1 while its single MajiMon is on the field in base form (Round 47 A)
+var evo_stars: Dictionary = {}    # class id -> Evolved stars (>0: the MajiMon is in its Evolved form, base is 0)
 var cards: Dictionary = {}        # card id -> stacks (step 5)
-var fusions: Dictionary = {}      # recipe id "a+b" -> {stars, units_naji, units_a, units_b} (GDD 4.5)
+var fusions: Dictionary = {}      # recipe id "a+b" -> {stars} (GDD 4.5)
 var wares: Dictionary = {}        # Merchant wares bought this run: id -> count (GDD 5.4.1)
 var shop: Dictionary = {}         # open Merchant offer {floor, wares: [ids], unit}; empty = none
 var fusion_bank := 0.0            # MonCoin set aside by Fusion Reserve (auto-buy leaves it; fees use it first)
@@ -55,9 +53,7 @@ func _init() -> void:
 	for c: Dictionary in GameData.classes:
 		var id := str(c["id"])
 		base[id] = 0
-		purchased[id] = 0
 		evo_stars[id] = 0
-		evo_units[id] = 0.0
 
 
 ## True when any form of a class is on the field (passives and Power rows need this); a Fusion holds NajiMon and
@@ -105,7 +101,7 @@ func present_classes() -> Array[String]:
 
 
 ## Fields of the floor-start snapshot (GDD 14.3): everything a floor replays from.
-const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "purchased", "evo_stars", "evo_units",
+const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "evo_stars",
 	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "packs_killed", "nc_earned", "time", "record_boss", "bosses_passed", "kills_at_boss_win", "blitz_floors",
 	"fusions", "fusion_bank", "asc_charges", "record_at_start", "overrun_floors", "resolve", "wares", "shop"]
 ## Fields saved live (they change mid-floor and must not replay): cards and rights, MutateCoin count.
@@ -147,8 +143,7 @@ func unpack(d: Dictionary) -> void:
 			fusions = {}
 			for fid: String in (v as Dictionary):
 				var f: Dictionary = v[fid]
-				fusions[fid] = {"stars": int(f["stars"]), "units_naji": float(f["units_naji"]),
-					"units_a": float(f["units_a"]), "units_b": float(f["units_b"])}
+				fusions[fid] = {"stars": int(f["stars"])}
 		elif k == "shop":
 			shop = {}
 			if not (v as Dictionary).is_empty():
@@ -159,24 +154,13 @@ func unpack(d: Dictionary) -> void:
 		elif cur is Dictionary:
 			var m := {}
 			for key: String in (v as Dictionary):
-				m[key] = float(v[key]) if k == "evo_units" else int(v[key])
+				m[key] = int(v[key])
 			set(k, m)
 
 
 ## Card rights waiting for a pick.
 func pending_cards() -> int:
 	return card_floors.size()
-
-
-## Units on the field: base units plus units inside Evolved stars and Fusions.
-func army_size() -> int:
-	var n := 0
-	for id: String in base:
-		n += int(base[id]) + int(evo_units[id])
-	for fid: String in fusions:
-		var f: Dictionary = fusions[fid]
-		n += int(float(f["units_naji"]) + float(f["units_a"]) + float(f["units_b"]))
-	return n
 
 
 ## Level of an upgrade line.

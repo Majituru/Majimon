@@ -1,5 +1,6 @@
 ## Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (Mouse, Vitality, Majimon Power, Passives),
-## the MajiMon tab (units and Evolve), the Fusion tab (Act 2) and the Realm Auto strip.
+## the MajiMon tab (Evolve and Focus / Spread; one MajiMon per class, Round 47), the Fusion tab (Act 2) and the Realm Auto
+## strip.
 extends Panel
 
 ## Buy modes: 1, 10, -1 = Max.
@@ -21,10 +22,11 @@ const PIP_EVERY := 0.25
 const AUTO := [
 	["strike", "ui.auto.auto", "ui.auto.strike", "ui.auto.strike_tip", "auto_strike"],
 	["upgrades", "ui.auto.auto", "ui.auto.upgrades", "ui.auto.upgrades_tip", "auto_upgrade"],
-	["units", "ui.auto.auto", "ui.auto.units", "ui.auto.units_tip", "rb_auto_recruit"],
 	["cards", "ui.auto.auto", "ui.auto.cards", "ui.auto.cards_tip", "auto_pick_cards"],
 	["wave", "ui.auto.auto", "ui.auto.wave", "ui.auto.wave_tip", "auto_wave_start"],
 ]
+## Segments of a class card's Evolve bar (MonCoin progress toward the next Evolve stage).
+const EVOLVE_SEGMENTS := 10
 ## Row background and the blue Evolve button colour.
 const ROW_BG := Color("#22305A")
 const EVOLVE_BLUE := Color("#4A6FD8")
@@ -43,7 +45,6 @@ var _majimon_page: Control
 var _cards_box: VBoxContainer
 var _cards: Dictionary = {}              # class id -> widgets
 var _card_sig := ""
-var _army_label: Label
 var _auto: Dictionary = {}               # key -> {button, knob, lock, small, big}
 var _fusion_page: Control
 
@@ -141,7 +142,7 @@ func guide_prepare(id: String) -> void:
 	match id:
 		"upgrades", "over_cap":
 			_select_tab(0)
-		"buy_majimon", "evolve":
+		"evolve":
 			_select_tab(1)
 
 
@@ -153,9 +154,6 @@ func guide_rect(id: String) -> Rect2:
 		"upgrades":
 			if _rows.has("mouse_attack"):
 				c = _rows["mouse_attack"]["panel"]   # the whole row: what it is and its price button
-		"buy_majimon":
-			if _cards.has("naji"):
-				c = _cards["naji"]["panel"]
 		"evolve":
 			var cid := Guide.evolve_class(RunManager.run)
 			if _cards.has(cid):
@@ -226,8 +224,8 @@ func _style_tabs() -> void:
 	_fusion_page.visible = _tab == 2
 
 
-## True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable unit
-## or a ready Evolve (MajiMon), a Fusion that can be made (Fusion). A tab whose buying is automated shows no pip.
+## True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable Evolve
+## (MajiMon), a Fusion that can be made (Fusion). A tab whose buying is automated shows no pip.
 func tab_waiting(i: int) -> bool:
 	var run := RunManager.run
 	if run == null or i == _tab or not _tab_open(i) or RunManager.state == RunManager.State.END:
@@ -245,14 +243,9 @@ func tab_waiting(i: int) -> bool:
 					return true
 			return false
 		1:
-			var auto := _unlocked("rb_auto_recruit") and bool(Profile.automation["units"])
 			for c: Dictionary in GameData.classes:
 				var cid := str(c["id"])
-				if not Profile.class_unlocked(cid):
-					continue
-				if Spending.evolve_ready(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_fee(run, cid)):
-					return true
-				if not auto and Formulas.can_afford(run.moncoin, Spending.unit_price(run, cid)):
+				if Spending.can_evolve(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_price(run, cid)):
 					return true
 			return false
 	for f: Dictionary in GameData.fusions:
@@ -430,26 +423,19 @@ func _gold_button(min_size: Vector2) -> Button:
 	return b
 
 
-## MajiMon tab: army header and a card per unlocked class.
+## MajiMon tab: a card per unlocked class (no buying: one MajiMon per class, Round 47 A).
 func _build_majimon_page() -> void:
 	_majimon_page = Control.new()
 	_majimon_page.position = Vector2(18, PAGE_TOP)
 	_majimon_page.size = Vector2(size.x - 36, size.y - PAGE_TOP - 84)
 	_majimon_page.visible = false
 	add_child(_majimon_page)
-	_army_label = UiTheme.label("", 16, UiTheme.TEXT, "button")
-	_army_label.position = Vector2(2, 0)
-	_majimon_page.add_child(_army_label)
 	var hint := UiTheme.label(tr("ui.majimon.only_unlocked"), 13, UiTheme.TEXT_DIM)
 	hint.position = Vector2(0, 2)
 	hint.size = Vector2(_majimon_page.size.x - 2, 20)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_majimon_page.add_child(hint)
-	var modes := _build_modes()   # the same x1/x10/Max choice as the Upgrade tab (MC Round 3)
-	modes.position = Vector2(0, 28)
-	modes.size = Vector2(_majimon_page.size.x, 44)
-	_majimon_page.add_child(modes)
-	var sc := _scroll(Vector2(0, 80), Vector2(_majimon_page.size.x, _majimon_page.size.y - 80))
+	var sc := _scroll(Vector2(0, 30), Vector2(_majimon_page.size.x, _majimon_page.size.y - 30))
 	_majimon_page.add_child(sc)
 	_cards_box = VBoxContainer.new()
 	_cards_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -474,7 +460,8 @@ func _sync_cards() -> void:
 		_cards_box.add_child(_make_card(cid))
 
 
-## One class card: icon, name, kit line, status, Evolve progress segments, Buy and Evolve buttons.
+## One class card: icon, name, kit line, Focus / Spread, then the Evolve area: a "?" before the class's Evolve node, after
+## it the MonCoin bar (10 segments) and the Evolve button (Round 47 B).
 func _make_card(cid: String) -> Control:
 	var pc := PanelContainer.new()
 	var v := VBoxContainer.new()
@@ -511,6 +498,11 @@ func _make_card(cid: String) -> Control:
 		Profile.toggle_focus(cid)
 		_refresh_card(cid))
 	side.add_child(mode)
+	var unknown := UiTheme.label(tr("ui.majimon.evolve_unknown"), 22, UiTheme.TEXT_DIM, "button")
+	unknown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	unknown.tooltip_text = tr("ui.majimon.evolve_unknown_tip")
+	unknown.mouse_filter = Control.MOUSE_FILTER_STOP
+	v.add_child(unknown)
 	var segs := Control.new()
 	segs.custom_minimum_size = Vector2(0, 8)
 	segs.draw.connect(func() -> void: _draw_segments(segs, cid))
@@ -518,38 +510,35 @@ func _make_card(cid: String) -> Control:
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 8)
 	v.add_child(btns)
-	var buy := _gold_button(Vector2(0, 40))
-	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buy.pressed.connect(func() -> void:
-		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.buy_units(RunManager.run, cid, Profile.buy_mode):
-			_flash(pc))
-	btns.add_child(buy)
 	var evo := Button.new()
 	evo.custom_minimum_size = Vector2(0, 40)
 	evo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	evo.focus_mode = Control.FOCUS_NONE
 	evo.add_theme_font_size_override("font_size", 15)
+	evo.tooltip_text = tr("ui.majimon.evolve_tip")
 	evo.pressed.connect(func() -> void:
 		if RunManager.run != null and RunManager.state != RunManager.State.END and Spending.evolve(RunManager.run, cid):
 			_flash(pc))
 	btns.add_child(evo)
-	_cards[cid] = {"panel": pc, "sub": sub, "status": status, "mode": mode, "segs": segs, "buy": buy, "evo": evo,
+	_cards[cid] = {"panel": pc, "sub": sub, "status": status, "mode": mode, "segs": segs, "evo": evo, "unknown": unknown,
 		"tile": tile}
 	return pc
 
 
-## Evolve progress: one segment per required unit, filled by base units on the field.
+## Evolve bar: EVOLVE_SEGMENTS segments filled by the MonCoin held toward the next Evolve stage's price (gold when
+## affordable).
 func _draw_segments(c: Control, cid: String) -> void:
 	var run := RunManager.run
-	var req := Spending.evolve_req()
-	var have := 0 if run == null else int(run.base[cid])
+	var price := INF if run == null else Spending.evolve_price(run, cid)
+	var share := 0.0 if run == null or price <= 0.0 else clampf(run.moncoin / price, 0.0, 1.0)
+	var filled_n := EVOLVE_SEGMENTS if run != null and Formulas.can_afford(run.moncoin, price) \
+		else mini(EVOLVE_SEGMENTS - 1, int(share * EVOLVE_SEGMENTS))
 	var gap := 3.0
-	var w := (c.size.x - gap * (req - 1)) / req
+	var w := (c.size.x - gap * (EVOLVE_SEGMENTS - 1)) / EVOLVE_SEGMENTS
 	var col := Visuals.element_color(str(GameData.class_by_id[cid]["element"]))
-	var ready := run != null and Spending.evolve_ready(run, cid)
-	for i in req:
-		var filled := i < have
-		var sb := UiTheme.box((UiTheme.GOLD if ready else col) if filled else UiTheme.INSET, 4)
+	var ready := filled_n >= EVOLVE_SEGMENTS
+	for i in EVOLVE_SEGMENTS:
+		var sb := UiTheme.box((UiTheme.GOLD if ready else col) if i < filled_n else UiTheme.INSET, 4)
 		c.draw_style_box(sb, Rect2(Vector2(i * (w + gap), 0), Vector2(w, c.size.y)))
 
 
@@ -563,40 +552,32 @@ func _refresh_card(cid: String) -> void:
 	if stars > 0:
 		sub_text += " · " + tr("ui.majimon.on_field").format({"form": tr("class.%s.evo" % cid), "stars": stars})
 	(d["sub"] as Label).text = sub_text
-	var ready := run != null and Spending.evolve_ready(run, cid)
+	var known := Profile.evolve_unlocked(cid)
+	var price := INF if run == null or not known else Spending.evolve_price(run, cid)
+	var can := known and not ended and Spending.can_evolve(run, cid) and Formulas.can_afford(run.moncoin, price)
 	var status: Label = d["status"]
-	var owned := 0 if run == null else int(run.base[cid])
-	status.text = tr("ui.majimon.evolve_ready") if ready else tr("ui.majimon.owned").format({"count": owned})
-	status.add_theme_color_override("font_color", UiTheme.BUTTON_GOLD if ready else UiTheme.TEXT_DIM)
-	var ps := UiTheme.box(Color("#27366A") if ready else ROW_BG, 18, UiTheme.BUTTON_GOLD if ready else Color(1, 1, 1, 0.08), 3 if ready else 1)
+	status.text = ""
+	var ps := UiTheme.box(Color("#27366A") if can else ROW_BG, 18, UiTheme.BUTTON_GOLD if can else Color(1, 1, 1, 0.08), 3 if can else 1)
 	ps.content_margin_left = 12
 	ps.content_margin_right = 12
 	ps.content_margin_top = 10
 	ps.content_margin_bottom = 10
 	(d["panel"] as PanelContainer).add_theme_stylebox_override("panel", ps)
-	var buy: Button = d["buy"]
-	var batch: Array = [1, 0.0] if run == null else Spending.unit_batch(run, cid, Profile.buy_mode)
-	var cost := float(batch[1])
-	buy.text = tr("ui.majimon.buy").format({"cost": NumberFormat.fmt(cost)}) if int(batch[0]) <= 1 \
-		else tr("ui.majimon.buy_n").format({"count": int(batch[0]), "cost": NumberFormat.fmt(cost)})
-	buy.disabled = ended or int(batch[0]) <= 0
+	(d["unknown"] as Control).visible = not known
+	(d["segs"] as Control).visible = known
 	var evo: Button = d["evo"]
-	var can := false
-	if not Profile.evolve_unlocked(cid):
-		evo.text = tr("node.%s.name" % ("novaji_evolve" if cid == "naji" else "evolve_" + cid))
-	elif ready:
-		var fee := Spending.evolve_fee(run, cid)
-		evo.text = tr("ui.majimon.evolve_cost").format({"cost": NumberFormat.fmt(fee)})
-		can = not ended and Formulas.can_afford(run.moncoin, fee)
-	else:
-		evo.text = tr("ui.majimon.evolve_progress").format({"have": owned, "req": Spending.evolve_req()})
+	evo.visible = known
+	if known:
+		evo.text = (tr("ui.majimon.evolve_cost") if stars == 0 else tr("ui.majimon.star_cost")).format(
+			{"cost": NumberFormat.fmt(price), "stars": stars + 1})
 	evo.disabled = not can
 	var es := UiTheme.box(EVOLVE_BLUE if can else Color(UiTheme.INSET, 0.6), 12)
 	for st: String in ["normal", "hover", "pressed", "disabled"]:
 		evo.add_theme_stylebox_override(st, es)
 	evo.add_theme_color_override("font_color", UiTheme.TEXT)
 	evo.add_theme_color_override("font_disabled_color", UiTheme.TEXT_DIM)
-	_refresh_mode(d["mode"], cid, owned >= int(GameData.P["stack_tier_volley"]) or stars > 0)
+	var units := 0.0 if run == null else Formulas.class_units(run.level("cp:" + cid))
+	_refresh_mode(d["mode"], cid, units >= float(GameData.P["stack_tier_volley"]) or stars > 0)
 	(d["segs"] as Control).queue_redraw()
 	(d["tile"] as Control).queue_redraw()
 
@@ -719,8 +700,6 @@ func _process(delta: float) -> void:
 		_fusion_page.call("refresh")
 	else:
 		_sync_cards()
-		var run := RunManager.run
-		_army_label.text = tr("ui.majimon.army").format({"count": 0 if run == null else run.army_size()})
 		for cid: String in _cards:
 			_refresh_card(cid)
 	_refresh_auto()

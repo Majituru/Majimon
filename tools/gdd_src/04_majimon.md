@@ -87,100 +87,95 @@ Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve beli
 - **Skill:** Reaper's Harvest
 - **Skill Özelliği:** Geniş alan infaz + zincirleme ruh patlaması
 
-### 4.2. Satın Alma ve Öz Birikimi (sınırsız ordu)
+### 4.2. Sınıf Başına Tek MajiMon (karar 17 Aralık 2026, Round 47 A)
 
-- **Açılış:** NajiMon Awakening (Root) ile, diğer 8 sınıf **Unlock** Node'larıyla (1 MutateCoin) açılır.
-- **Birim fiyatı:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)`. `k` = bu run'da o sınıftan **satın alınmış** birim sayısıdır (Evolve ile harcananlar dahil). Recruiter I/II/III Node'ları fiyatı (Evolve ücreti dahil) yüzdeyle düşürür.
-- **Sınıf fiyatı (kullanıcı kararı 10 Aralık 2026 (2), §18):** her sınıfın fiyatı farklıdır. Ödenen fiyat = `UnitCost(k)` × sınıfın **taban çarpanı** × **adım**^k (`Formulas.class_cost_mult`; `classes.json` `price`, `price_step`). Ucuz başlayıp her birimde biraz daha hızlı pahalanan sınıflar da, pahalı başlayıp daha yumuşak artan sınıflar da vardır; Evolve ücreti aynı çarpanı kullanır. NajiMon ölçüdür (çarpan 1, adım 1).
+- **Açılış:** NajiMon Awakening (Root) ile, diğer 8 sınıf **Unlock** Node'larıyla (1 MutateCoin) açılır. Açık her sınıf **her run'a tek MajiMon olarak, temel formda** gelir (`RunManager.start_army`, `sim.start_army`); NajiMon başlangıçtan beri oradadır.
+- **Birim alımı yoktur:** x1 / x10 / Max birim düğmeleri, birim fiyatı, "Owned" ve ordu sayısı, Auto Majimon anahtarı ve Revive durağının Auto-distribute düğmesi kalktı.
+- **Güç yalnızca Upgrade sekmesinden** (MajiMon Power, Skill Mastery, Pasif) ve Node / kart / mal çarpanlarından gelir. Eski ordunun birim sayısının yerini **birim eşdeğeri** alır: `n = 1 + {{P:cp_unit_coef}} × L^{{P:cp_unit_exp}}` (`Formulas.class_units`; L = sınıfın MajiMon Power seviyesi). Bu eğri eski sim oyuncusunun sınıf başına birim sayısına (F12 ~14, F50 ~37, F100 ~58) oturtuldu; böylece tek MajiMon eski ordunun yükünü taşır.
+- **Güç:** temel formun DPS'i `n × dmg × hız × CM × ORT` (§3.7). Sınıfın fiyat çarpanı (`classes.json` `price`, `price_step`) artık MajiMon Power satırının fiyatını belirler (Trainer I–III Node'ları bu satırların fiyatını düşürür).
 
 {{T:class_prices}}
-- **Ordu sınırı yoktur** (kullanıcı kararı, §18). Fiyattaki `k²` terimi coin katlanarak büyüse de birim sayısını kendiliğinden sınırlar; "ordu dolu" durumu oluşmaz.
-- **Ordu esnetmesi (kullanıcı kararı 14 Aralık 2026 (1), MC Round 26: "10 units hitting 3 instead of 3 units hitting 10"):** birim `content.ARMY_STRETCH` (2,5) kat zayıf, fiyat eğrisi `k` ekseninde aynı kat esner (taban / 2,5, büyüme ^(1/2,5), ivme ^(1/2,5²), sınıfın `price_step`'i ^(1/2,5)); aynı MonCoin ile 2,5 kat birim, aynı toplam güç. Sim oyuncusunda sınıf başına birim F50'de ~38, F100'de ~59 (önce 15 / 23); NajiMon Act 1'de ~7 kez Evolve olur (Fusion'lar için 30+ NajiMon olağandır).
-- **Güç:** temel formun DPS'i `n × dmg × hız × CM × ORT`. `n` = sahnedeki temel birim sayısıdır (§3.7).
 
-Oyuncu bir temel sınıfı ilk kez satın aldığında Majimon sahneye iner (x1). Aynı sınıftan yeni alımlar yapıldıkça sahneye kopya eklenmez; menüden sahnedeki tek Majimon'un içine element renginde bir enerji küresi uçar. Karakter anlık parlar/zıplar, altındaki sayaç (x2, x3...) artar ve belirli eşiklerde saldırı görseli ile gücü doğrudan büyür (FajiMon örneği — tüm sınıflar kendi efektleriyle aynı eşikleri izler):
+Sahnede her sınıftan tek gövde vardır; altındaki **xN sayacı gücü** gösterir (birim eşdeğeri, yuvarlanır) ve eşiklerde saldırı görseli büyür (FajiMon örneği — tüm sınıflar kendi efektleriyle aynı eşikleri izler):
 
 - **x1 FajiMon:** Saldırısı tek parçadır; vuruş efekti canavarın üstünde oynar (temel saldırıda uçan ışın çizilmez, §13.2).
 - **x3 FajiMon:** Saldırı yaylım olur (Focus / Spread anahtarı açılır, §3.1).
 - **x6 FajiMon:** Gövdenin çevresinde element rengiyle hale yanar.
-- **x10 FajiMon:** Karakterin etrafı altın/alev halkasıyla parlar (**"Evolve Hazır!"** görsel sinyali).
-- **x10+ FajiMon:** Görsel animasyon x10 seviyesinde sabit kalır; ancak hasar ve statlar toplam satın alma adediyle orantılı olarak artmaya devam eder. Sayaç x20, x30 ve ötesine gider.
-- Eşikler veridedir: `stack_tier_volley` = {{P:stack_tier_volley}}, `stack_tier_trail` = {{P:stack_tier_trail}}; halka Evolve hazır olunca (`gerekli` birim) yanar. Eşikler görseldir; güç her birimle doğrusal artar (`n × dmg …`), böylece sim ile oyun aynı kalır.
+- Evolve alınabilecek durumdayken (Node alınmış, MonCoin yetiyor) gövdenin etrafında altın halka yanar.
+- Eşikler veridedir: `stack_tier_volley` = {{P:stack_tier_volley}}, `stack_tier_trail` = {{P:stack_tier_trail}} (birim eşdeğeri). Eşikler görseldir; güç birim eşdeğeriyle doğrusal artar, böylece sim ile oyun aynı kalır.
 - **Focus / Spread:** x3 yaylımı başlayınca sınıf kartında bir anahtar belirir. **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
+- **MajiMon sekmesi** yalnızca sınıf kartlarını gösterir: ad, vuruş türü, Focus / Spread ve Evolve alanı (§4.3).
 
-### 4.3. Evolve (Tier 2)
+### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B)
 
-- **Koşullar:**
-  - O sınıfın Evolve Node'u (1 MC) alınmış olmalı.
-  - Temel stok en az `gerekli = max({{P:evolve_req_min}}, {{P:evolve_req_base}} − Merge Mastery seviyesi)` olmalı.
-  - Evolve ücreti ödenmeli: o sınıfın **sıradaki birim fiyatı** × {{P:evolve_fee_units}}.
-- **Sonuç:** `gerekli` kadar temel birim harcanır ve Evolved forma **+1 ★** eklenir. Twin Evolution ile %25 şansla +2 ★ gelir; ikinci yıldız aynı birim gücünü taşır.
-- **Güç (Merge Mastery kararı: "harcanan birimle orantılı"):**
-  - Evolved DPS = `harcanan_birim × dmg × hız × {{P:evolve_power_mult}} × CM × ORT × StarRes`.
-  - Bir ★ her zaman onu oluşturan birim sayısı kadar güç taşır. 5 birimle yapılan Evolve 7.5, 10 birimle yapılan 15 birim-eşdeğeri güç verir. Otomasyon oyuncunun gücünü gizlice azaltmaz; Merge Mastery'nin kazancı **daha sık Evolve ve daha erken Fusion**dur.
+- **Evolve Node'u alınmadan:** sınıf kartının Evolve alanında yalnızca **"?"** görünür (çubuk, Evolved adı, fiyat yok).
+- **Node alındıktan sonra:** 10 parçalı çubuk (elindeki MonCoin'in Evolve fiyatına oranı) ve **Evolve** düğmesi; MonCoin yetince düğme açılır. Ödenince MajiMon o run boyunca Evolved forma geçer (yeni sprite, ad ve vuruş; temel form sahneden çıkar).
+- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, ★, price, çarpan)` = katın {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı. Sonraki her **★ aşaması** aynı düğmeyle, kendi (daha yüksek) fiyatıyla alınır; Twin Evolution %25 şansla +2 ★ verir.
+- **Güç:** Evolved DPS = `n × {{P:evolve_power_mult}} × (1 + {{P:evolve_star_bonus}} × (★ − 1)) × dmg × hız × CM × ORT × StarRes` (`Formulas.evolve_star_mult`).
 - **Evolved statlar:** kritik `taban krit + evo_crit_bonus + Σcrit_chance_add`. Hedef, ikincil, dot, skill ve kontrol değerleri Evolved satırından gelir.
-- **Kalan kuralı:** 13 FajiMon ile Evolve yapılırsa 10 birim harcanır. Sahnede InfajiMon ★1 ve FajiMon x3 birlikte savaşır.
+- **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved ★1 başlatır.
+- **Harcama algoritmasında** Evolve bir adaydır; fiyatı {{P:evolve_spend_weight}} ile tartılır, en ucuz görünürse ona biriktirilir (§5.4). Otomasyon Evolve'u yalnızca Auto-Evolve (Rebirth) alınmışsa ve Auto-Upgrade açıkken yapar.
 - **Star Resonance** (Rebirth): Evolved form hasarı `x(1 + 0.25 × ★)`.
 
-Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında ve gerekli birleşim adedine (başlangıçta **10**, Merge Mastery ile **5**) ulaşıldığında **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **+%50 DPS sıçraması** sağlanır.
+Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında MonCoin'le **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **+%50 DPS sıçraması** sağlanır.
 
-**0. NajiMon (x10) → NovajiMon (Nova / Saf Güç)**
+**0. NajiMon → NovajiMon (Nova / Saf Güç)**
 
 - **Düz Vuruş:** Hyper Pulse (Çarptığı düşmandan yakındaki bir başka düşmana seken (Ricochet) yüksek hızlı saf enerji atışı.)
 - **Düz Vuruş Özelliği:** Overcrit (Çok yüksek kritik vuruş şansı ve kritik hasar çarpanı; her kritik vuruş düşmanı geri iter ve seken atışlarda kritik şansı korunur.)
 - **Skill:** Astral Shockwave
 - **Skill Özelliği:** Geniş alanda art arda iki büyük şok dalgası yaratır; garantili kritik alan hasarı verir ve düşmanları şiddetle geri savurarak (Heavy Knockback) ana karakterden uzak tutar.
 
-**1. FajiMon (x10) → InfajiMon (Inferno)**
+**1. FajiMon → InfajiMon (Inferno)**
 
 - **Düz Vuruş:** Blaze Orb (Çarptığında küçük bir alana sıçrayan ateş küresi)
 - **Düz Vuruş Özelliği:** Intense Burn (Üst üste birikebilen yanma hasarı; düşman ölürse yanık yakındaki düşmana sıçrar)
 - **Skill:** Supernova
 - **Skill Özelliği:** Geniş alanda art arda iki büyük patlama + alana ağır ve sıçrayan yanma hasarı
 
-**2. WajiMon (x10) → TsujiMon (Tsunami)**
+**2. WajiMon → TsujiMon (Tsunami)**
 
 - **Düz Vuruş:** Hydro Spear (Yüksek basınçlı, çarptığında etrafa su sıçratan mızrak)
 - **Düz Vuruş Özelliği:** Deep Soak (Çok daha güçlü hareket hızı düşürme + düşmanın saldırı hızını da düşürür)
 - **Skill:** Abyssal Tsunami
 - **Skill Özelliği:** Geniş alanı süpüren dev dalga + yüksek alan hasarı + ağır hareket/saldırı hızı düşürme
 
-**3. EajiMon (x10) → QuajiMon (Quake)**
+**3. EajiMon → QuajiMon (Quake)**
 
 - **Düz Vuruş:** Blight Boulder (Çarptığında parçalanıp çevreye diken saçan zehirli kaya)
 - **Düz Vuruş Özelliği:** Corrosive Poison (Çok daha hızlı biriken zehir; belirli yüke ulaşınca düşmanı kısa süreli sersemletir)
 - **Skill:** Cataclysmic Quake
 - **Skill Özelliği:** Artçı sarsıntılı büyük deprem + uzun süreli alan sersemletme (stun) + yoğun çok katmanlı zehir bulutu
 
-**4. AajiMon (x10) → HurjiMon (Hurricane)**
+**4. AajiMon → HurjiMon (Hurricane)**
 
 - **Düz Vuruş:** Cyclone Crescent (Geniş, birden fazla düşmanı delip geçen dev rüzgar hilali)
 - **Düz Vuruş Özelliği:** Multi-Pierce (Yolundaki tüm düşmanları delip geçer ve deldiği her düşman için hasar kaybetmez)
 - **Skill:** Eye of the Hurricane
 - **Skill Özelliği:** Çok daha geniş ve güçlü merkeze çeken dev kasırga (pull) + hortum boyunca etrafa delici rüzgar bıçakları savurur
 
-**5. LajiMon (x10) → RadjiMon (Radiant)**
+**5. LajiMon → RadjiMon (Radiant)**
 
 - **Düz Vuruş:** Solar Lance (Anında hedefe ulaşan parlak ışık mızrağı)
 - **Düz Vuruş Özelliği:** Radiant Mark (Düşmanın aldığı hasarı daha yüksek oranda artırır; işaretli düşman ölürse işareti yakındakine aktarır)
 - **Skill:** Heavenly Convergence
 - **Skill Özelliği:** Alana art arda birden fazla dev ışık sütunu indirir + yüksek alan hasarı + alana güçlü ve uzun süreli Mark
 
-**6. VajiMon (x10) → SinjiMon (Singularity)**
+**6. VajiMon → SinjiMon (Singularity)**
 
 - **Düz Vuruş:** Abyssal Sphere (Geçtiği yoldaki düşmanlara da temas hasarı veren karanlık enerji küresi)
 - **Düz Vuruş Özelliği:** Total Shred (Düşmanın zırh/direncini çok daha hızlı kırar; zırhı sıfırlanan düşman ekstra gerçek hasar alır)
 - **Skill:** Supermassive Collapse
 - **Skill Özelliği:** Devasa kara delik + alandaki tüm zırh/dirençleri parçalama + gecikmeli çok yüksek alan patlaması
 
-**7. LiajiMon (x10) → VerjiMon (Verdant)**
+**7. LiajiMon → VerjiMon (Verdant)**
 
 - **Düz Vuruş:** Briar Volley (Aynı anda birden fazla dikenli sarmaşık oku fırlatır)
 - **Düz Vuruş Özelliği:** Entangle (Daha uzun süreli yere sabitleme + sabitlenen düşman her saniye diken hasarı alır)
 - **Skill:** World Tree's Embrace
 - **Skill Özelliği:** Çok geniş kadim sarmaşık alanı + sürekli yüksek diken hasarı + uzun süreli sabitleme (Root) + ana karaktere yüksek can yenileme
 
-**8. DajiMon (x10) → ReajiMon (Reaper)**
+**8. DajiMon → ReajiMon (Reaper)**
 
 - **Düz Vuruş:** Phantom Cleaver (Gidişte ve dönüşte vurabilen büyük ruh tırpanı)
 - **Düz Vuruş Özelliği:** Grim Execute (Daha yüksek can eşiğindeki düşmanları anında infaz eder)
@@ -205,10 +200,10 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 
 - **Açılış:** 1. Rebirth'te zorunlu ilk RC Node'u Elemental Fusion (Root) alınınca Fusion sekmesi, Birleşim Masası ve Koleksiyon açılır.
 - **Tarif:** NovajiMon ★1 + iki **farklı** elementin Evolved formu (★1 + ★1). 8 elementten 2'li seçim = **28 tarif**, sıra önemsizdir.
-- **Ücret:** `FusionFee(F) = {{P:fusion_fee_front_drops}} × MonCoinBase(F)`. Bu, o katın **çarpansız** taban Ön Sıra düşümüdür; Rebirth (x10^R) ve Coin Gain çarpanları uygulanmaz. Act 2'de ücret küçük bir coin harcamasıdır; Fusion'ın asıl bedeli harcanan yıldızlar ve birimlerdir. Ücret gerçek düşüme bağlanırsa Endless'ta Upgrade'lerle aynı MonCoin'e rakip olur ve simülasyonda F999 süresini 12.75 saatten 40+ saate çıkarır; bu nedenle kullanılmaz (§18).
-- **Harcama:** her malzemeden 1 ★ ve o yıldızın **birim gücü** (o formun birim/yıldız ortalaması) harcanır.
+- **Ücret:** `FusionFee(F) = {{P:fusion_fee_front_drops}} × MonCoinBase(F)`. Bu, o katın **çarpansız** taban Ön Sıra düşümüdür; Rebirth (x10^R) ve Coin Gain çarpanları uygulanmaz. Act 2'de ücret küçük bir coin harcamasıdır; Fusion'ın asıl bedeli harcanan yıldızlardır. Ücret gerçek düşüme bağlanırsa Endless'ta Upgrade'lerle aynı MonCoin'e rakip olur ve simülasyonda F999 süresini 12.75 saatten 40+ saate çıkarır; bu nedenle kullanılmaz (§18).
+- **Harcama (Round 47 A, en basit uyarlama):** her malzemeden 1 ★ harcanır. Yıldızı biten MajiMon run'ın kalanında **temel forma döner** (sınıfın tek MajiMon'u sahneden kalkmaz) ve yeniden Evolve edilebilir.
 - **Fusion gücü (DPS):**
-  - `(u_naji × 10 × 1.2 + u_A × dmg_A × hız_A + u_B × dmg_B × hız_B) × ortalama hız çarpanı × {{P:evolve_power_mult}} × Aktarım × √(CM_A × CM_B) × ORT × StarRes`.
+  - `★ × (n_naji × dmg_naji × hız_naji + n_A × dmg_A × hız_A + n_B × dmg_B × hız_B) × ortalama hız çarpanı × {{P:evolve_power_mult}} × Aktarım × √(CM_A × CM_B) × ORT × StarRes`; `n` = parçanın **o anki** birim eşdeğeri (MajiMon Power seviyesi, §4.2), yani Fusion parçalarının Power satırlarıyla büyümeye devam eder.
   - **Aktarım:** `{{P:fusion_transfer_base}} + Fusion Synergy (5 sv × 0.05) + Fusion Overdrive (0.30)`, en fazla 1.55.
   - **Bölge avantajı:** Fusion'a **bir kez** uygulanır, iki elementi de avantajlı olsa bile.
   - **StarRes:** Star Resonance ile `1 + 0.75 × Fusion ★`. Fusion ★ 3 yıldız sayılır.
@@ -220,26 +215,26 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
   - DoT: toplam.
   - Skill çarpanı: Evolved ortalaması × 1.3; skill hedefi: büyük + 2; bekleme süresi: ortalama.
   - Mark, Shred ve İnfaz: büyük olan.
-- **Yıldız:** aynı tarif tekrarlanınca aynı Fusion türüne +1 ★ ve harcanan birim gücü eklenir.
+- **Yıldız:** aynı tarif tekrarlanınca aynı Fusion türüne +1 ★ eklenir.
 - **Ağırlıklı yıldız:** Evolved ★ = 1, Fusion ★ = 3. Sovereign's Decree (+%35 / ağırlıklı yıldız, toplamsal) ve Star Resonance için bu ağırlık kullanılır. 3 Evolved yıldızı tek Fusion yıldızına çevirmek, kartın verdiği gücü **azaltmaz**.
-- **NovajiMon darboğazı:** sınıf başına 100 satın alma ve 5 birimlik Evolve ile bir run'da en fazla 20 NovajiMon ★ (Twin Evolution hariç), yani en fazla 20 Fusion üretilir. 28 tariflik koleksiyon birden fazla run'a yayılır.
+- **NovajiMon darboğazı:** her Fusion bir NovajiMon ★'ı ister; ★ aşamalarının fiyatı her seferinde ×{{P:evolve_cost_growth}} büyüdüğü için bir run'da yalnızca birkaç Fusion yapılır. 28 tariflik koleksiyon birden fazla run'a yayılır.
 - **Koleksiyon:** keşfedilen tarif kalıcıdır; ölüm ve Rebirth'te silinmez. Favori tarifler Auto-Fusion Favorite ile otomatik üretilir. Keşfedilmemiş tarifler "?" olarak görünür.
 
 - **Üst Alan (Envanter):** Oyuncunun o anki NovajiMon ve Evolved Majimon stokları mevcut yıldız (★) sayılarıyla listelenir.
 - **Alt Alan (3'lü Birleşim Masası / Fusion Table):** Ortada büyük bir **Fusion** butonu, etrafında üçgen dizilimli 3 yuvarlak slot ve her slottan merkeze uzanan 3 enerji yolu yer alır. Slotlardan birinin içinde her zaman silik bir **NovajiMon silueti** görünür; böylece oyuncu o slota NovajiMon yerleştirmesi gerektiğini sezgisel olarak anlar. Diğer 2 slota aynı sınıftan iki Evolved koyulamaz (örn. InfajiMon + InfajiMon engellenir).
-- **Birleşim Animasyonu ve Yıldız Harcaması:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında 3 Evolved birimden 1'er ★ harcanır (★1 → 0 olan sahneden kalkar; ★2 → ★1 olan kalır) ve ortaya çıkan Fusion sahneye büyük **★1** formuyla iner. Aynı kombinasyon tekrar yapıldığında 2. kopya çıkmaz; mevcut Fusion **★2, ★3...** seviyesine yükselir.
+- **Birleşim Animasyonu ve Yıldız Harcaması:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında 3 Evolved birimden 1'er ★ harcanır (★1 → 0 olan temel forma döner; ★2 → ★1 olan Evolved kalır) ve ortaya çıkan Fusion sahneye büyük **★1** formuyla iner. Aynı kombinasyon tekrar yapıldığında 2. kopya çıkmaz; mevcut Fusion **★2, ★3...** seviyesine yükselir.
 - **Template / Collection ve Tek Tık Hızlı Satın Alma:** Keşfedilen her tarif kalıcı olarak **Template / Collection** listesine kaydedilir; ölümde ve Rebirth'te asla silinmez. Keşfedilmemiş tarifler gizlidir. Oyuncu keşfettiği tarifleri favorilere ekleyerek Fusion Table ile uğraşmadan tek tıkla (stok + MonCoin harcayarak) üretebilir; Rebirth'teki Auto-Fusion Favorite ile bu süreç tamamen otomatize edilir.
 
-**Birleşim Katmanları Güç Karşılaştırması (Örnek Taban DPS = 100)**
+**Birleşim Katmanları Güç Karşılaştırması (Örnek: temel MajiMon = 100 DPS, aynı Power seviyesi)**
 
-| Katman / Durum | Gereken Birim | Efektif DPS | Kat | Sinerji & Denge Notu |
-|---|---|---|---|---|
-| 10x Temel Majimon (Evolve Oncesi) | 10 birim | 100 DPS | 1x | Tekil Efekt (Referans taban (100 DPS)) |
-| 1x Evolved (★1) [10 Birimden] | 10 birim | 150 DPS | 1.5x | Gelismis Skill (Evolve yapinca aninda +%50 guc sicramasi) |
-| 3x Ayri Evolved (★1 + ★1 + ★1) | 30 birim | 450 DPS | 4.5x | 3 Ayri Skill (Fusion oncesi 3 ayri Evolved toplami (450 DPS)) |
-| 1x Fusion (★1) — Taban (%100) | 30 birim | 450 DPS | 4.5x | Cift Efekt + Pasif (Kayip yok + cift element sinerjisi) |
-| 1x Fusion (★1) — Node (%125) | 30 birim | 562.5 DPS | 5.625x | Cift Efekt + Pasif (Fusion Synergy (Max Lv5) ile +%25 net artis) |
-| 1x Fusion (★1) — Rebirth (%155) | 30 birim | 697.5 DPS | 6.975x | Cift Efekt + x1.5 Pasif (Fusion Overdrive + Synergy birlesimi) |
+| Katman / Durum | Efektif DPS | Kat | Sinerji & Denge Notu |
+|---|---|---|---|
+| Temel MajiMon (Evolve öncesi) | 100 DPS | 1x | Tekil efekt (referans) |
+| Evolved ★1 | 150 DPS | 1.5x | Gelişmiş skill (Evolve yapınca anında +%50) |
+| 3 ayrı Evolved (★1 + ★1 + ★1) | 450 DPS | 4.5x | Fusion öncesi üç Evolved toplamı |
+| Fusion ★1 — Taban (%100) | 450 DPS | 4.5x | Çift efekt + pasif; parçalar temel forma döner ve yanında savaşmaya devam eder |
+| Fusion ★1 — Node (%125) | 562.5 DPS | 5.625x | Fusion Synergy (Max Lv5) ile +%25 |
+| Fusion ★1 — Rebirth (%155) | 697.5 DPS | 6.975x | Fusion Overdrive + Synergy birleşimi |
 
 ### 4.6. Fusion Kataloğu (28)
 

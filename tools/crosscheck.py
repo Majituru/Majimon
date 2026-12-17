@@ -56,7 +56,7 @@ ok(not bad, "params.json = content.PARAMS (%d anahtar)" % len(C.PARAMS), "farkl�
 nodes = J("nodes.json")
 NJ = {n["id"]: n for n in nodes}
 bad = [n["id"] for n in C.NODES if NJ.get(n["id"], {}).get("costs") != n["costs"]]
-ok(not bad and len(nodes) == len(C.NODES) == 119, "nodes.json fiyatları = content (119 Node)", "farklı: %s" % bad[:5])
+ok(not bad and len(nodes) == len(C.NODES) == 128, "nodes.json fiyatları = content (128 Node)", "farklı: %s" % bad[:5])
 cards = J("cards.json")
 ok(len(cards["cards"]) == 42, "cards.json 42 kart")
 fus = J("fusions.json")
@@ -65,15 +65,15 @@ tv = J("test_vectors.json")["vectors"]
 # test vektörleri simülatörle yeniden hesaplanır
 fns = {"hp": lambda F, a: _asc(a, S.hp_base, F), "dmg": lambda F, a: _asc(a, S.dmg_base, F),
        "enemy_floor": lambda F, a: _asc(a, S.enemy_floor, F), "moncoin": S.moncoin_base,
-       "nodecoin": S.nodecoin_base, "M": S.upg_dmg_mult, "V": S.upg_hp_mult, "unit_cost": S.unit_cost,
-       "class_cost_mult": S.class_cost_mult, "auto_strike_rate": S.auto_strike_rate, "mouse_rate": S.mouse_rate, "horde_size": S.horde_size,
+       "nodecoin": S.nodecoin_base, "M": S.upg_dmg_mult, "V": S.upg_hp_mult, "class_units": S.class_units,
+       "evolve_star_mult": S.evolve_star_mult, "evolve_cost": S.evolve_cost, "auto_strike_rate": S.auto_strike_rate, "mouse_rate": S.mouse_rate, "horde_size": S.horde_size,
        "region_pos": S.region_pos, "horde_members": S.horde_members, "act2_steps": S.act2_steps, "floor_groups": S.floor_groups,
        "start_purse": S.start_purse,
        "floor_coin_units": S.floor_coin_units, "region_index": S.region_index,
        "is_boss_floor": lambda F: bool(S.is_boss_floor(F)), "is_milestone_floor": lambda F: bool(S.is_milestone_floor(F)),
        "round_coin": S.round_coin, "round_stat": S.round_stat, "roll_int": S.roll_int,
        "enemy_hp": lambda F, a, m: _asc(a, lambda f: S.enemy_hp(f, m), F), "hero_max_hp": S.hero_max_hp,
-       "unit_price": S.unit_price, "region_number": S.region_number, "stamina_drain": S.stamina_drain,
+       "region_number": S.region_number, "stamina_drain": S.stamina_drain,
        "region_advantage": S.region_advantage, "stamina_steps": S.stamina_steps,
        "max_stamina": S.max_stamina, "stamina_drain_mult": S.stamina_drain_mult,
        "boss_act2_mult": S.boss_act2_mult, "head_start_moncoin": S.head_start_moncoin,
@@ -217,14 +217,14 @@ for n in nodes:
         want = " / ".join(num(c, 2) for c in n["costs"])
         if want not in line:
             bad.append((n["id"], want))
-ok(not bad, "GDD Node tabloları = nodes.json fiyatları (119)", str(bad[:4]))
+ok(not bad, "GDD Node tabloları = nodes.json fiyatları (128)", str(bad[:4]))
 missing = [c["id"] for c in cards["cards"] if c["name"] not in md]
 missing += [f["name"] for f in fus if f["name"] not in md]
 missing += [g["name"] for g in RG if g["name"] not in md]
 missing += [x for c in J("classes.json") for x in (c["base"], c["evo"]) if x not in md]
 missing += [n["id"] for n in J("rebirth_nodes.json") if n["id"] not in md and n["name"].split(" (")[0] not in md]
 ok(not missing, "GDD: tüm kart, Fusion, bölge, sınıf ve Rebirth adları geçiyor", str(missing[:6]))
-for k in ("hp_growth", "moncoin_growth", "nodecoin_growth", "upgrade_cost_growth", "unit_cost_growth", "node_cost_scale",
+for k in ("hp_growth", "moncoin_growth", "nodecoin_growth", "upgrade_cost_growth", "evolve_cost_growth", "node_cost_scale",
           "overrun_s", "fusion_fee_front_drops", "endless_asc_floors"):
     v = C.PARAMS[k]
     s = ("%g" % v)

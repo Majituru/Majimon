@@ -23,11 +23,11 @@
    - Her run oyuncunun seçtiği başlangıç katından başlar; geçilmiş katlar Momentum Climb ile kısalır: kesilmiş Boss'lar tekrar çıkmaz (Boss Pass), bitirilmiş bölgelerin altındaki katlar oynanmaz (Head Start Node'u bir başlangıç parası verir), ordunun bir anda erittiği katlar anında düşer (Overrun). Oyuncu ordusunu Revive durağında kurar ve Start Floor ile savaşa girer (§2.4).
 2. **Temiz Sahne, Görkemli Etki.** Her Majimon sınıfından (ve her Fusion'dan) sahnede tek büyük sprite bulunur; Evolved formu olan sınıf o formuyla görünür (§13.2). Güç artışı kopya yerine Öz Birikimi (xN), Yıldız (★) ve büyüyen efektlerle gösterilir (§4.2).
 3. **Esnek Build Özgürlüğü.** Act 1'de 10 Boss 10 MutateCoin verir. Oysa tüm sınıflar ve evrimler için 17 MC gerekir. Bu yüzden oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar. Respec run'lar arasında ücretsizdir ve 5 Node Template bulunur.
-4. **Sürtünmesiz Otomasyon, ama oyuncu hep oynar.** Tekrar eden işler, sıkıcılık eşiğinden önce Node ve Rebirth ağaçlarıyla otomatikleşir; otomatik alım açılınca MonCoin yettikçe en ucuzdan alır (sınırsız; karar 10 Aralık 2026 (6)), yetenekler / Boss'un yüklü saldırısı / sandıklar / tüccar hep elle oynanır (§3.10, §5.4, Denge v4):
+4. **Sürtünmesiz Otomasyon, ama oyuncu hep oynar.** Tekrar eden işler, sıkıcılık eşiğinden önce Node ve Rebirth ağaçlarıyla otomatikleşir; otomatik alım açılınca MonCoin yettikçe en ucuzdan alır (sınırsız; karar 10 Aralık 2026 (6)), Evolve (Auto-Evolve'a dek) / Boss'un yüklü saldırısı / sandıklar / tüccar elle oynanır (§3.10, §5.4, Denge v4):
    - **Tıklama:** Auto-Strike, ~F{{X:tf_auto_strike}}.
    - **Upgrade:** Auto-Upgrade, ~F{{X:tf_auto_upgrade}}.
    - **Kart seçimi:** Auto-Pick Cards, ~F{{X:tf_auto_pick}} (en yüksek nadirliği seçer; Realm'de aç/kapa).
-   - **Birim alma:** Auto-Recruit, R1–R2.
+   - **Birim alma yoktur** (sınıf başına tek MajiMon, karar 17 Aralık 2026); Veteran Squad (R1–R2) MajiMon'lara run başında Power seviyesi verir.
    - **Evolve:** Auto-Evolve.
    - **Fusion:** Auto-Fusion.
    - **Node yerleşimi:** Auto-Node.

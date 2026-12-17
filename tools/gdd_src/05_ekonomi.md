@@ -31,45 +31,45 @@
 
 {{T:upgrade_curve}}
 
-### 5.3. Birim, Evolve ve Fusion Fiyatları
+### 5.3. Birim Eşdeğeri, Evolve ve Fusion Fiyatları
 
-- **Birim:** `UnitCost(k) = {{P:unit_cost_base}} × {{P:unit_cost_growth}}^k × {{P:unit_cost_accel}}^(k²)` × Recruiter indirimi; ödenen fiyat `round_coin` ile yuvarlanır (her sınıf kendi `k` sayacını tutar, run başında 0). Ordu sınırı yoktur; `k²` terimi doğal frendir.
-- **Evolve ücreti:** o sınıfın sıradaki birim fiyatı × {{P:evolve_fee_units}} (§4.3).
+- **Birim alımı yoktur (karar 17 Aralık 2026, Round 47 A):** sınıf başına tek MajiMon; gücünün birim eşdeğeri MajiMon Power seviyesinden gelir (§4.2). Trainer I–III Node'ları MajiMon Power satırlarının fiyatını düşürür.
+- **Evolve:** katın {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
 - **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
 
 {{T:unit_cost}}
 
 ### 5.4. Harcama Önceliği ve Otomasyon
 
-Otomatik harcama (Auto-Upgrade, Auto-Recruit, Auto-Evolve, ve Auto-Fusion) **aynı tek algoritmayı** kullanır. Simülasyon da bu algoritmayla oynar:
+Otomatik harcama (Auto-Upgrade, Auto-Evolve ve Auto-Fusion) **aynı tek algoritmayı** kullanır. Simülasyon da bu algoritmayla oynar:
 
-1. **Evolve önce:** Evolve Node'u açık ve stoğu `gerekli` sayıya ulaşmış her sınıf için, ücret karşılanıyorsa Evolve yapılır. Döngü başa döner.
+1. **Evolve öncelikli:** Evolve Node'u açık her sınıfın sıradaki Evolve / ★ aşaması bir adaydır; fiyatı {{P:evolve_spend_weight}} ile tartılarak karşılaştırılır (en ucuz görünürse ona biriktirilir).
 2. **En ucuz aday:** açık adaylar şunlardır:
    - Mouse Attack ve Hero Vitality.
-   - Her açık sınıf için birim (sınırsız).
-   - Sahnedeki her sınıfın Gücü ve aktif Pasifi.
+   - Sahnedeki her sınıfın Gücü, Skill Mastery'si ve aktif Pasifi.
+   - Evolve aşamaları (1. adım).
 
-   En ucuz aday alınır. Yetmiyorsa döngü biter.
+   En ucuz (tartılmış) aday alınır. Yetmiyorsa döngü biter.
 3. **Fusion en son:** Fusion açıksa, NovajiMon ★ ve iki farklı Evolved ★ varken ücret yetiyorsa birleştirilir. Önce koleksiyonda **olmayan** tarif (pasif katlaması için), sonra yıldız başına en güçlü malzeme çifti seçilir. Auto-Fusion Favorite yalnızca favori tarifleri bu sırayla üretir.
 
 **Oyuncu kontrolleri (karar §18):** oyunu etkileyen anahtarlar Ayarlar ekranında değil, oyun sırasında elin altında olsun diye Realm'dedir.
 
 - **Realm Auto şeridi** (sağ panelin altı, her sekmede görünür; §12.2):
   - **Upgrades** (`ui.auto.upgrades`): Auto-Upgrade Node'u. Mouse, Vitality, Güç ve Pasif adaylarını alır.
-  - **Majimon** (`ui.auto.units`): Auto-Recruit Majimon (Rebirth). Birimleri alır; Auto-Evolve alındıysa Evolve de yapar.
+  - Auto Majimon anahtarı yoktur (Round 47 A). Auto-Evolve (Rebirth) alındıysa Upgrades anahtarı açıkken Evolve aşamaları da alınır.
   - **Cards** (`ui.auto.cards`): Auto-Pick Cards Node'u (§9.1).
   - Kilitli anahtar soluk ve kilit simgeli görünür; üstüne gelince onu açan Node'u söyler (`ui.auto.locked`). Bir otomasyon ilk kez alındığında anahtarı açık gelir.
-- **Fusion sekmesinin altı** (Act 2; Act 1'de Fusion sekmesi gizlidir ve Auto-Recruit henüz yoktur):
+- **Fusion sekmesinin altı** (Act 2; Act 1'de Fusion sekmesi gizlidir):
   - **Fusion Reserve** (%0–{{X:fusion_reserve_max_pct}}, `ui.fusion.reserve`): her MonCoin gelirinin bu payı Fusion için ayrılan bir birikime (kumbara) eklenir. Otomatik harcama yalnızca kalan MonCoin'i kullanır. Fusion ücreti önce kumbaradan ödenir. Kumbara MonCoin bakiyesini aşamaz; manuel alımlar kumbarayı yok sayar.
-  - **Excluded Classes** (`ui.fusion.exclude`): otomatik harcama bu sınıfların birimlerini almaz ve onları Evolve etmez. Manuel alım serbesttir.
+  - **Excluded Classes** (`ui.fusion.exclude`): otomatik harcama bu sınıfları Evolve etmez. Manuel alım serbesttir.
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
 
-**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade ve Auto-Recruit açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı / birimi alır (Evolve hazırsa önce o, Fusion en son; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: yetenekler, Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
+**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı alır (Auto-Evolve ile Evolve aşamaları da aday, Fusion en son; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: Evolve (Auto-Evolve'a dek), Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
 
-Manuel alım her zaman mümkündür. Auto-Upgrade ve Auto-Recruit aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, kat sonu) bir kez çalışır.
+Manuel alım her zaman mümkündür. Otomatik alımlar aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, kat sonu) bir kez çalışır.
 
-**Run başı:** run seçilen başlangıç katından 0 MonCoin ile başlar; Head Start'ın başlangıç parası Revive durağında bu algoritmayla (ya da elle) harcanır, sonra ordu kazanılan her MonCoin'le canlı kurulur (§2.4).
+**Run başı:** run seçilen başlangıç katından, açık her sınıfın tek MajiMon'u (temel formda) ve 0 MonCoin ile başlar; Head Start'ın başlangıç parası Revive durağında elle (ya da Auto-Upgrade açıkken bu algoritmayla) harcanır (§2.4).
 
 ### 5.4.1. MonCoin'e Anlamlı Harcama: Tüccar ve Skill Mastery
 

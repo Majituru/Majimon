@@ -53,16 +53,16 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 		if adv == cid:
 			cm *= 1.0 + Formulas.region_advantage(F)
 		var rate := float(c["rate"]) * StatSystem.mult("class_speed_pct:" + cid) * speed_all
-		var n := int(run.base[cid])
-		if n > 0:
+		var n := Formulas.class_units(run.level("cp:" + cid))   # one MajiMon: its unit equivalent (Round 47 A)
+		if int(run.base[cid]) > 0:
 			var base_form := _form(c, false, n * float(c["dmg"]) * cm * common, rate, float(c["crit"]) + crit_add, cdmg,
 				haste, skill_dmg * sk, backline.has(cid))
-			base_form["volley"] = n >= int(P["stack_tier_volley"])
+			base_form["volley"] = n >= float(P["stack_tier_volley"])
 			out.append(base_form)
 		var s := int(run.evo_stars[cid])
 		if s > 0:
 			var sr := 1.0 + float(P["star_resonance_per_star"]) * s if star_res else 1.0
-			var per := float(run.evo_units[cid]) * float(c["dmg"]) * float(P["evolve_power_mult"]) * cm * common * sr
+			var per := n * Formulas.evolve_star_mult(s) * float(c["dmg"]) * float(P["evolve_power_mult"]) * cm * common * sr
 			var evo_form := _form(c, true, per, rate, float(c["crit"]) + float(c["evo_crit_bonus"]) + crit_add,
 				cdmg + float(c["evo_critdmg_bonus"]), haste, skill_dmg * sk, backline.has(cid))
 			evo_form["volley"] = true
@@ -73,7 +73,7 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 	return out
 
 
-## A Fusion shooter (sim.compute_power): power of the spent stars' units x evolve_power_mult x transfer, class
+## A Fusion shooter (sim.compute_power): its stars x the parts' unit equivalents x evolve_power_mult x transfer, class
 ## multipliers as a geometric mean with the region advantage applied once, Element Affinity of both elements in full,
 ## averaged speed, kit from both Evolved forms.
 static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: float, common: float, speed_all: float, crit_add: float,
@@ -90,8 +90,10 @@ static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: flo
 	cm *= elem_mult(ab[0]) * elem_mult(ab[1])   # Element Affinity: a Fusion takes both of its elements in full
 	var sp := (StatSystem.mult("class_speed_pct:" + ab[0]) + StatSystem.mult("class_speed_pct:" + ab[1])) * 0.5 * speed_all
 	var base_rate := (float(ca["rate"]) + float(cb["rate"])) * 0.5
-	var unit_dps := float(f["units_naji"]) * float(cn["dmg"]) * float(cn["rate"]) \
-		+ float(f["units_a"]) * float(ca["dmg"]) * float(ca["rate"]) + float(f["units_b"]) * float(cb["dmg"]) * float(cb["rate"])
+	# Round 47 A: each Fusion star carries the three parts' current unit equivalents (their Power levels)
+	var unit_dps := int(f["stars"]) * (Formulas.class_units(run.level("cp:naji")) * float(cn["dmg"]) * float(cn["rate"])
+		+ Formulas.class_units(run.level("cp:" + ab[0])) * float(ca["dmg"]) * float(ca["rate"])
+		+ Formulas.class_units(run.level("cp:" + ab[1])) * float(cb["dmg"]) * float(cb["rate"]))
 	var transfer := float(P["fusion_transfer_base"]) + StatSystem.raw("fusion_transfer") \
 		+ (float(P["fusion_overdrive_transfer"]) if Profile.has_rb("rb_fusion_overdrive") else 0.0)
 	var sr := 1.0 + float(P["star_resonance_per_star"]) * int(P["fusion_star_weight"]) * int(f["stars"]) if star_res else 1.0

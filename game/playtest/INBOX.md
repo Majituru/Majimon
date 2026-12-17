@@ -750,3 +750,7 @@ I. Update i18n (TR/EN), guides/tutorial, Run Summary hints, tests, GDD for all o
 - Run your Godot test suite and the sim for the rebalance yourself. MC does NOT do balance tests (the user will). MC will do black-box FUNCTIONAL checks after each part (UI, flows, nothing broken, sprites/facing, spawns).
 - If the user is playing the game, do not restart it. Only one game instance.
 - When everything is done write "Round 47 – ALL DONE (v0.xx)" with the full list of changes and the list from A4.
+
+## Round 48 – info only: the user's own play this morning (pre-R47 build)
+Fresh profile, 8 runs ~20 min: run 1 ended at F1 by stamina in 20 s (max stamina 20 – a brand-new player's very first run lasts 20 s); F10 boss killed on its first try (run 4); F20 Ironbark died 60% -> 15% -> killed try 3. Keep in mind for the rebalance: the first run should not end in 20 s with zero stamina refill now gone.
+MC will do the functional check of H+G+C together with A+B (no game start while you are mid-change).

@@ -719,7 +719,7 @@ func _sync_army() -> void:
 			a["evo"] = true
 			a["stars"] = int(run.evo_stars[id])
 		else:
-			a["base"] = int(run.base[id])
+			a["base"] = roundi(Formulas.class_units(run.level("cp:" + id)))   # power counter xN (Round 47 A)
 	for id: String in _slots.keys():
 		if not by_id.has(id):
 			_slots.erase(id)
@@ -749,7 +749,7 @@ func _sync_army() -> void:
 		a["slot"] = int(_slots.get(a["id"], -1))
 
 
-## The body of every army entry in its slot, with its counters (x base units, ★ stars), then the "+N" badge for
+## The body of every army entry in its slot, with its counters (xN power, ★ stars), then the "+N" badge for
 ## entries without a slot (GDD 13.2).
 func _draw_army() -> void:
 	var run := RunManager.run
@@ -774,7 +774,7 @@ func _draw_army() -> void:
 		var n := int(a["base"])
 		if not evo and Visuals.stack_tier(n) >= 2 and GameSettings.vfx_level() >= 2:
 			draw_circle(p, half + 4.0, Color(Visuals.element_color(str(GameData.class_by_id[cid]["element"])).lightened(0.3), 0.35))
-		if Spending.evolve_ready(run, cid):
+		if Spending.can_evolve(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_price(run, cid)):
 			var pulse := 0.6 + 0.4 * sin(_clock * 6.0)
 			draw_arc(p, half + 5.0, 0.0, TAU, 28, Color(UiTheme.GOLD, pulse), 2.0)
 		if tex != null:
@@ -783,9 +783,7 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 		else:
 			Visuals.draw_majimon(self, cid, evo, p)
-		var tag := "x%d" % n
-		if evo:
-			tag = "★%d" % int(a["stars"]) + (" · x%d" % n if n > 0 else "")
+		var tag := "★%d" % int(a["stars"]) if evo else "x%d" % n
 		tags.append([p + Vector2(0, half - 9.0), tag, evo])
 	for t: Array in tags:
 		_draw_tag(t[0], str(t[1]), bool(t[2]))

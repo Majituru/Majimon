@@ -10,7 +10,7 @@ const INT_PARAMS := [
 	"floor_slots", "density_slots", "floor_groups", "floor_groups_dense", "dense_from_region", "start_ramp_floors", "group_first", "map_cap_base", "map_cap_step", "map_cap_max", "map_lanes_min", "boss_every", "milestone_every", "act1_last_floor", "act2_last_floor",
 	"endless_last_floor", "endless_upgrade_cap_per_floor", "endless_asc_floors", "endless_asc_band",
 	"mouse_base_radius_px", "upgrade_cap_base", "upgrade_cap_per_rebirth", "stack_tier_volley", "stack_tier_trail", "volley_bolts", "volley_focus_default",
-	"evolve_req_base", "evolve_req_min", "card_choices_base", "crown_ascension", "region_advantage_tier",
+	"card_choices_base", "crown_ascension", "region_advantage_tier",
 	"stamina_step_from_boss", "stamina_step_max", "endless_enemy_floor_min",
 	"rebirth_rc_per_rebirth", "endless_rc_per_threshold", "swarm_group_size",
 	"poison_max_stacks", "visible_army_max", "fusion_star_weight", "sim_mouse_aoe_max",

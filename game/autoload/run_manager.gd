@@ -75,7 +75,7 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
-## Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the finished regions
+## Starts a new run (Revive, GDD 2.4) with one MajiMon per unlocked class on the chosen start floor (0 = the highest): the finished regions
 ## below it are skipped (no coins; their card rights come), Head Start gives the MonCoin, and with something to spend
 ## the run waits in PREP.
 func start_run(start := 0) -> void:
@@ -84,6 +84,7 @@ func start_run(start := 0) -> void:
 	run.record_at_start = Profile.endless_record
 	run.floor_num = 1
 	run.resolve = Profile.resolve
+	start_army()
 	_reset_run_side()
 	_stats_dirty = true
 	_refresh_stats()
@@ -175,10 +176,7 @@ func _enter_prep(snap: Dictionary = {}) -> void:
 	floor_creatures = CombatSim.floor_members(run.floor_num, int(StatSystem.add("wave_density")), floor_count)
 	_enter(State.PREP)
 	auto_pick_cards()
-	# Auto Floor Start spends like Auto-distribute instead (army first; MC Round 3). Without Auto Majimon the stop does not
-	# auto-buy at all: Auto-Upgrade alone would pour the start purse into Mouse and Vitality before the army (AG Review 13)
-	if not auto_start_on() and Profile.has_rb("rb_auto_recruit"):
-		Spending.auto_spend(run)
+	Spending.auto_spend(run)   # Auto-Upgrade (when on) spends the start purse cheapest first
 
 
 ## Start Floor (HUD button, Auto Floor Start): the Revive stop ends; the hero enters at full health and Stamina
@@ -196,8 +194,8 @@ func leave_prep() -> void:
 	_begin_floor()
 
 
-## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop spends like Auto-distribute and ends by itself;
-## it waits while a card is unpicked (MC Round 3: it started floors with an empty army).
+## Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself (Auto-Upgrade spends first when on);
+## it waits while a card is unpicked (MC Round 3).
 func auto_start_on() -> bool:
 	return force_floor_start or (StatSystem.flag("auto_wave_start") and bool(Profile.automation.get("wave", false)))
 
@@ -232,6 +230,22 @@ func _reset_run_side() -> void:
 	paused = false
 	intro_left = 0.0
 	floor_snapshot = {}
+
+
+## Round 47 A (decision 17 Dec 2026): one MajiMon of every unlocked class in base form; an Evolved Start node starts it
+## Evolved (★1); Veteran Squad (rb_auto_recruit) gives every MajiMon veteran_power_levels Power levels (sim.start_army).
+func start_army() -> void:
+	var vet := int(GameData.P["veteran_power_levels"]) if Profile.has_rb("rb_auto_recruit") else 0
+	for c: Dictionary in GameData.classes:
+		var cid := str(c["id"])
+		if not Profile.class_unlocked(cid):
+			continue
+		if Profile.evolved_start(cid):
+			run.evo_stars[cid] = 1
+		else:
+			run.base[cid] = 1
+		if vet > 0:
+			run.upg["cp:" + cid] = vet
 
 
 ## Continues a saved run from the start of its floor (GDD 14.3): the floor snapshot, then the live card state and
@@ -365,7 +379,7 @@ func combat_step(dt: float) -> void:
 			army.tick(dt, combat, run.max_hp)   # the army stands ready; nothing spawns until Start Floor
 			_mouse_tick(dt, false)
 			if auto_start_on() and run.pending_cards() == 0 and not card_open:
-				Spending.distribute(run)   # army + upgrades cheapest first, like the Auto-distribute button (MC Round 3)
+				Spending.auto_spend(run)
 				leave_prep()
 			return
 		State.FLOOR_TRANSITION:

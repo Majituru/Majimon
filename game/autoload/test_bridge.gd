@@ -29,7 +29,7 @@ const HANDS_OFF := {"cps": 0.0, "jitter": 0.1, "miss": 0.0, "weak": [], "weak_mi
 ## World pixels a missed click lands away from its target (a random pick in this range, any direction).
 const MISS_PX := Vector2(45.0, 110.0)
 ## Auto strip switches: automation key -> the Node (or Rebirth node) that unlocks it (right_panel.gd AUTO).
-const AUTO_KEYS := {"strike": "auto_strike", "upgrades": "auto_upgrade", "units": "rb_auto_recruit",
+const AUTO_KEYS := {"strike": "auto_strike", "upgrades": "auto_upgrade",
 	"cards": "auto_pick_cards", "wave": "auto_wave_start"}
 
 ## Physics steps a second of the game at normal speed (project setting; "speed" multiplies it).
@@ -507,11 +507,6 @@ func _act(what: String, msg: Dictionary, out: Dictionary) -> String:
 			if run == null or RunManager.state != RunManager.State.PREP:
 				return "the run is not at the Revive stop"
 			RunManager.leave_prep()
-		"distribute":   # Auto-distribute button of the Revive stop; in a fight: the same cheapest-first buying by hand
-			if not in_run:
-				return "no run"
-			if not Spending.distribute(run):
-				return "nothing affordable"
 		"set_brief":   # tester's own switch: short state in answers
 			brief = bool(msg.get("on", true))
 		"buy_upgrade":
@@ -524,14 +519,6 @@ func _act(what: String, msg: Dictionary, out: Dictionary) -> String:
 			if not Spending.buy_upgrade(run, line, Spending.amount(run, line, mode)) \
 					and not (mode < 0 and Spending.buy_upgrade(run, line, 1)):
 				return "cannot afford %s" % line
-		"buy_unit":
-			var cid := str(msg.get("class", ""))
-			if not in_run:
-				return "no run"
-			if not GameData.class_by_id.has(cid) or not Profile.class_unlocked(cid):
-				return "that class is not unlocked"
-			if not Spending.buy_units(run, cid, int(msg.get("mode", 1))):
-				return "cannot afford a %s" % cid
 		"evolve":
 			var ecid := str(msg.get("class", ""))
 			if not in_run or not GameData.class_by_id.has(ecid):
@@ -783,13 +770,10 @@ func _panel(run: RunState) -> Dictionary:
 		var cid: String = c["id"]
 		if not Profile.class_unlocked(cid):
 			continue
-		var cost := Spending.unit_price(run, cid)
-		var u := {"class": cid, "units": int(run.base[cid]), "stars": int(run.evo_stars[cid]), "price": cost,
-			"can_buy": Formulas.can_afford(run.moncoin, cost)}
+		var u := {"class": cid, "power": run.level("cp:" + cid), "stars": int(run.evo_stars[cid])}
 		if Profile.evolve_unlocked(cid):
-			u["evolve_need"] = Spending.evolve_req()
-			u["evolve_fee"] = Spending.evolve_fee(run, cid)
-			u["can_evolve"] = Spending.evolve_ready(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_fee(run, cid))
+			u["evolve_price"] = Spending.evolve_price(run, cid)
+			u["can_evolve"] = Spending.can_evolve(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_price(run, cid))
 		units.append(u)
 	var shop := []
 	for wid: String in run.shop.get("wares", []):

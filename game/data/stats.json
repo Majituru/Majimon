@@ -115,7 +115,7 @@
   "kind": "add",
   "cap": null
  },
- "unit_cost_pct": {
+ "power_cost_pct": {
   "kind": "pct",
   "cap": null
  },
@@ -123,8 +123,8 @@
   "kind": "count",
   "cap": null
  },
- "evolve_req": {
-  "kind": "count",
+ "evolve_cost_pct": {
+  "kind": "pct",
   "cap": null
  },
  "fusion_transfer": {

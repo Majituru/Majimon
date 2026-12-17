@@ -5,7 +5,7 @@ class_name Guide
 extends RefCounted
 
 ## Guide ids in the order they are checked.
-const STEPS: Array[String] = ["charge", "chest", "upgrades", "buy_majimon", "evolve", "card_ready", "start_wave", "shop",
+const STEPS: Array[String] = ["charge", "chest", "upgrades", "evolve", "card_ready", "start_wave", "shop",
 	"fusion", "auto_strike", "over_cap"]
 ## Guides that only explain (closed with "Got it"); the others wait for the player's action.
 const INFO: Array[String] = ["fusion", "auto_strike", "over_cap"]
@@ -66,9 +66,6 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 			return not (RM.chests as Array).is_empty()
 		"upgrades":
 			return Formulas.can_afford(run.moncoin, Spending.price(run, "mouse_attack", 1))
-		"buy_majimon":
-			return Profile.class_unlocked("naji") and int(run.purchased["naji"]) == 0 \
-				and Formulas.can_afford(run.moncoin, Spending.unit_price(run, "naji"))
 		"evolve":
 			return evolve_class(run) != ""
 		"card_ready":
@@ -88,7 +85,7 @@ static func _ready_now(id: String, run: RunState, fighting: bool) -> bool:
 
 ## Remembers where the player stands when a guide opens (to see the action happen).
 static func begin(id: String, run: RunState) -> void:
-	_start = {"mouse": run.level("mouse_attack"), "naji": int(run.purchased["naji"]), "evolves": int(Profile.stats["evolves"]),
+	_start = {"mouse": run.level("mouse_attack"), "evolves": int(Profile.stats["evolves"]),
 		"cards": run.pending_cards(), "class": evolve_class(run), "id": id}
 
 
@@ -104,8 +101,6 @@ static func done(id: String, run: RunState) -> bool:
 			return (RM.chests as Array).is_empty()
 		"upgrades":
 			return run.level("mouse_attack") > int(_start.get("mouse", 0))
-		"buy_majimon":
-			return int(run.purchased["naji"]) > int(_start.get("naji", 0))
 		"evolve":
 			return int(Profile.stats["evolves"]) > int(_start.get("evolves", 0)) or evolve_class(run) == ""
 		"card_ready":
@@ -117,10 +112,10 @@ static func done(id: String, run: RunState) -> bool:
 	return false
 
 
-## The first class that can Evolve now ("" when none).
+## The first class whose first Evolve is affordable now ("" when none).
 static func evolve_class(run: RunState) -> String:
 	for c: String in run.base:
-		if Spending.evolve_ready(run, c):
+		if int(run.base[c]) > 0 and Spending.can_evolve(run, c) and Formulas.can_afford(run.moncoin, Spending.evolve_price(run, c)):
 			return c
 	return ""
 

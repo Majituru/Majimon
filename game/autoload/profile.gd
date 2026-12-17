@@ -9,7 +9,7 @@ const STAT_KEYS := ["play_seconds", "kills", "evolves", "fusions_made", "cards_p
 	"charges_broken", "chests_opened", "wares_bought"]
 ## Automation choices kept in the profile (GDD 5.4): Realm Auto switches, Auto-Fusion Favorite, Fusion Reserve share,
 ## Excluded Classes. Auto Floor Start ("wave") starts off, the other switches on (MC Round 25).
-const DEFAULT_AUTOMATION := {"upgrades": true, "units": true, "cards": true, "strike": true, "wave": false, "fusion": true,
+const DEFAULT_AUTOMATION := {"upgrades": true, "cards": true, "strike": true, "wave": false, "fusion": true,
 	"fusion_reserve": 0.0,
 	"exclude": []}
 ## Settings that do not change the game (GDD 12.3); the Settings screen edits them.
@@ -329,6 +329,11 @@ func evolve_unlocked(cid: String) -> bool:
 	return node_level("novaji_evolve" if cid == "naji" else "evolve_" + cid) > 0
 
 
+## The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved (★1).
+func evolved_start(cid: String) -> bool:
+	return evolve_unlocked(cid) and node_level("evo_start_" + cid) > 0
+
+
 ## The element's passive node is owned (NajiMon has none; GDD 4.4).
 func passive_active(cid: String) -> bool:
 	return cid != "naji" and node_level(cid + "_passive") > 0
@@ -577,9 +582,7 @@ func buy_rb(id: String) -> bool:
 		eternal_power += 1
 	else:
 		rb[id] = true
-		if id == "rb_auto_recruit":
-			automation["units"] = true
-		elif id == "rb_auto_fusion":
+		if id == "rb_auto_fusion":
 			automation["fusion"] = true
 	EventBus.rb_bought.emit(id)
 	EventBus.nodes_changed.emit()

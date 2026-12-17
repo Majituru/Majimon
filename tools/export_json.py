@@ -57,7 +57,7 @@ def stat_ok(stat):
 
 
 check(C.VERSION == "2.0", "content.VERSION 2.0 degil")
-check(len(C.NODES) == 119, "Node sayisi 119 degil: %d" % len(C.NODES))
+check(len(C.NODES) == 128, "Node sayisi 128 degil: %d" % len(C.NODES))
 for _n in C.NODES:
     _ic = C.node_icon(_n)   # simge: PixelLab simgesi (ham dosya var olmali) ya da bir formun sprite'i
     check(os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art_raw", "icons", _ic + ".png")) if ":" not in _ic
@@ -320,11 +320,13 @@ for k, u in C.UPGRADE_LINES.items():
         tv("upgrade_cost_bulk", [u["base_cost"], L, n], sum(S.upgrade_cost(k, L + i) for i in range(n)))
     for L, n, cap in [(0, 10, 20), (15, 10, 20), (20, 5, 20), (95, 12, 100)]:
         tv("upgrade_cost_bulk", [u["base_cost"], L, n, cap], sum(S.upgrade_cost(k, L + i, cap) for i in range(n)))
-for k in [0, 1, 2, 9, 10, 19, 30, 60]:
-    tv("unit_cost", [k], S.unit_cost(k))
-for c in C.CLASSES:
-    for k in [0, 1, 9, 30]:
-        tv("class_cost_mult", [c["price"], c["price_step"], k], S.class_cost_mult(c["price"], c["price_step"], k))
+for L in [0, 1, 2, 5, 10, 19, 20, 40, 100]:
+    tv("class_units", [L], S.class_units(L))
+for s_ in [1, 2, 3, 5]:
+    tv("evolve_star_mult", [s_], S.evolve_star_mult(s_))
+for F, d, s_, pr_, m in [(5, 0, 0, 1.0, 1.0), (12, 1, 0, 1.5, 0.8), (30, 0, 1, 0.8, 1.0), (75, 2, 2, 1.75, 0.6),
+                         (150, 0, 3, 1.1, 3.5)]:
+    tv("evolve_cost", [F, d, s_, pr_, m], S.evolve_cost(F, d, s_, pr_, m))
 for lv in range(0, 6):
     for sp in [1.0, 1.5, 2.4, 4.0]:
         tv("auto_strike_rate", [lv, sp], S.auto_strike_rate(lv, sp))
@@ -431,8 +433,6 @@ for ch, cd in [(0.0, 1.5), (0.05, 1.5), (0.3, 2.0), (0.95, 3.1), (1.4, 2.5), (-0
     tv("crit_factor", [ch, cd], S.crit_factor(ch, cd))
 for add, rb in [(0.0, 0), (80.0, 0), (230.0, 3), (0.0, 10)]:
     tv("upgrade_cap", [add, rb], S.upgrade_cap(_St(upgrade_cap=add), type("Pr", (), {"rebirths": rb})()))
-for add in [0.0, -2.0, -5.0, -9.0]:
-    tv("evolve_req", [add], S.evolve_req(None, _St(evolve_req=add)))
 for rb in [0, 1, 5, 9, 10]:
     for crown in (False, True):
         pr = type("Pr", (), {"rebirths": rb, "crown": crown})()
@@ -468,9 +468,6 @@ for F in [1, 2, 5, 10, 11, 30, 100, 186, 190, 200, 201, 250, 999]:
             tv("enemy_hp", [F, asc, rm], with_asc(asc, S.enemy_hp, F, rm))
 for add, L, m in [(0.0, 0, 1.0), (5.0, 0, 1.0), (25.0, 3, 1.0), (25.0, 12, 1.35), (0.0, 100, 2.5), (25.0, 250, 7.77)]:
     tv("hero_max_hp", [add, L, m], S.hero_max_hp(add, L, m))
-for k in [0, 1, 2, 9, 10, 19, 30, 60]:
-    for cm in [1.0, 0.8, 0.5]:
-        tv("unit_price", [k, cm], S.unit_price(k, cm))
 for F in [1, 2, 5, 6, 10, 11, 15, 16, 20, 21, 31, 50, 91, 100, 101, 150, 191, 195, 196, 200, 201, 500, 999]:
     tv("region_number", [F], S.region_number(F))
     tv("stamina_drain", [F], S.stamina_drain(F))
@@ -509,9 +506,10 @@ COMBAT_SCENARIOS = [
       "cp:life": 201, "pas:life": 10, "pas:death": 10},
      {"naji": 8, "fire": 9, "void": 15, "death": 7, "life": 12}, {"naji": (3, 30.0), "fire": (2, 20.0), "death": (2, 20.0)}),
 ]
-# Ordu esnetmesi (14 Aralik 2026 (1)): senaryo ordulari ayni guc icin ARMY_STRETCH kat birimle kurulur
-COMBAT_SCENARIOS = [(F, nodes, upg, {c: round(n * C.ARMY_STRETCH) for c, n in base.items()},
-                     {c: (st_, units * C.ARMY_STRETCH) for c, (st_, units) in evo.items()})
+# Round 47 A (17 Aralik 2026): sinif basina tek MajiMon. Senaryonun eski birim sayilari yalnizca hangi sinifin temel
+# formda sahnede oldugunu, Evolved kayitlari yalnizca yildizi verir (gucu MajiMon Power seviyesi tasir); Evolved sinifin
+# temel formu sahnede olmaz.
+COMBAT_SCENARIOS = [(F, nodes, upg, {c: 1 for c in base if c not in evo}, {c: st_ for c, (st_, _u) in evo.items()})
                     for F, nodes, upg, base, evo in COMBAT_SCENARIOS]
 COMBAT = []
 SCEN_FLOORS = 4
@@ -532,10 +530,8 @@ for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     run.upg = dict(upg)
     for c, n in base.items():
         run.base[c] = n
-        run.purchased[c] = n
-    for c, (stars, units) in evo.items():
+    for c, stars in evo.items():
         run.evo_stars[c] = stars
-        run.evo_units[c] = units
     st = S.build_stats(pr, run)
     pw = S.compute_power(pr, run, st, F)
     pwb = S.compute_power(pr, run, st, F, vs_boss=True)
@@ -553,7 +549,7 @@ for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     power["maj_aoe_sum"] = sum(pw["maj_aoe"])
     power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
     power["maj_st_boss"] = pwb["maj_st"]
-    COMBAT.append(dict(floor=F, nodes=nodes, upg=upg, base=base, evo={c: [s_, u] for c, (s_, u) in evo.items()},
+    COMBAT.append(dict(floor=F, nodes=nodes, upg=upg, base=base, evo=evo,
                        power=power, floors=SCEN_FLOORS, avg_time=sum(times) / SCEN_FLOORS, avg_dmg=sum(dmgs) / SCEN_FLOORS,
                        tolerance=0.15, dmg_tolerance=SCEN_DMG_TOL[F]))
 # Act 2 guc senaryolari (GDD §4.5, §7.3): Fusion formlari, Star Resonance, Fusion Overdrive, Passive Mastery, bolge
@@ -583,15 +579,14 @@ for F, nodes, rbs, eternal, upg, base, evo, fus in POWER_SCENARIOS:
     pr.eternal = eternal
     run = S.RunState(F)
     run.upg = dict(upg)
-    for c, n in base.items():
-        run.base[c] = n
-        run.purchased[c] = n
-    for c, (stars, units) in evo.items():
+    for c in base:
+        if c not in evo:
+            run.base[c] = 1      # Round 47 A: tek MajiMon (eski birim sayisi yalnizca sahnede oldugunu soyler)
+    for c, (stars, _units) in evo.items():
         run.evo_stars[c] = stars
-        run.evo_units[c] = units
-    for fid, (stars, un, ua, ub) in fus.items():
+    for fid, (stars, _un, _ua, _ub) in fus.items():
         a, b = fid.split("+")
-        run.fusions[(a, b)] = dict(stars=stars, units_naji=un, units_e1=ua, units_e2=ub)
+        run.fusions[(a, b)] = dict(stars=stars)
     st = S.build_stats(pr, run)
     pw = S.compute_power(pr, run, st, F)
     pwb = S.compute_power(pr, run, st, F, vs_boss=True)
@@ -599,9 +594,9 @@ for F, nodes, rbs, eternal, upg, base, evo, fus in POWER_SCENARIOS:
     power["maj_aoe_sum"] = sum(pw["maj_aoe"])
     power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
     power["maj_st_boss"] = pwb["maj_st"]
-    POWER.append(dict(floor=F, nodes=nodes, rb=rbs, eternal=eternal, upg=upg, base=base,
-                      evo={c: [s_, u] for c, (s_, u) in evo.items()},
-                      fusions={k: list(v) for k, v in fus.items()}, power=power))
+    POWER.append(dict(floor=F, nodes=nodes, rb=rbs, eternal=eternal, upg=upg, base={c: 1 for c in base if c not in evo},
+                      evo={c: s_ for c, (s_, _u) in evo.items()},
+                      fusions={k: v[0] for k, v in fus.items()}, power=power))
 if ERR:
     for e in ERR:
         print("HATA:", e)

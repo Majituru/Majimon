@@ -53,7 +53,6 @@ var _auto_label: Label
 var _auto_tile: Panel
 var _auto_t := 0.0
 var _start: Button                   # Start Wave: shown during the Revive stop (GDD 2.4)
-var _distribute: Button              # Auto-distribute under Start Floor: spends the purse cheapest first (decision 13 Dec 2026 (4))
 var _start_note: Label
 var _tip: HintBubble                 # field hints: click, boss pass, blitz, MutateCoin (GDD 12.4)
 var _panel_tip: HintBubble           # hints that point at the right panel: buy, upgrades, evolve
@@ -161,14 +160,7 @@ func _build_shop_button() -> void:
 	add_child(_shop_btn)
 
 
-## Auto-distribute: spends the MonCoin cheapest first (Spending.distribute) and sounds the buy.
-func _on_distribute() -> void:
-	if RunManager.run != null and Spending.distribute(RunManager.run):
-		Audio.play(&"buy")
-
-
-## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it
-## and Auto-distribute under it.
+## Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it.
 func _build_start_floor() -> void:
 	_start = Button.new()
 	_start.text = tr("ui.hud.start_wave")
@@ -181,16 +173,6 @@ func _build_start_floor() -> void:
 	_start.pressed.connect(RunManager.leave_prep)
 	_start.visible = false
 	add_child(_start)
-	_distribute = Button.new()
-	_distribute.text = tr("ui.hud.auto_distribute")
-	_distribute.tooltip_text = tr("ui.hud.auto_distribute_tip")
-	_distribute.size = Vector2(200, 36)
-	_distribute.position = Vector2((Visuals.FIELD_SIZE.x - _distribute.size.x) * 0.5, 474)   # under Start, above the hint bubbles
-	_distribute.focus_mode = Control.FOCUS_NONE
-	_distribute.add_theme_font_size_override("font_size", 17)
-	_distribute.pressed.connect(_on_distribute)
-	_distribute.visible = false
-	add_child(_distribute)
 	_start_note = UiTheme.label(tr("ui.climb.prep"), 16, UiTheme.TEXT, "body_heavy")
 	_start_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_start_note.size = Vector2(Visuals.FIELD_SIZE.x, 24)
@@ -473,9 +455,6 @@ func _process(delta: float) -> void:
 	var prep := st == RunManager.State.PREP and RunManager.intro_left <= 0.0
 	_start.visible = prep
 	_start_note.visible = prep
-	_distribute.visible = prep
-	if prep:
-		_distribute.disabled = not Formulas.can_afford(Spending.spendable(run), Spending.cheapest_price(run))
 	if prep:   # a slow breath so the eye finds it
 		_start.scale = Vector2.ONE * (1.0 + 0.03 * sin(Time.get_ticks_msec() / 1000.0 * 4.0))
 	if st == RunManager.State.BOSS:

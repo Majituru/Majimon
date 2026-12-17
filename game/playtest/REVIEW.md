@@ -532,3 +532,20 @@ Last reviewed commit: 28fc38f (pre-implementation check for Round 47)
 - **[high] Start purse source (`formulas.gd::floor_coin`, `formulas.gd::head_start_moncoin`)**: The free starting money without Head Start comes from recorded skipped-floor `Profile.floor_coin`. User's verbatim `[12:18]` asks to convert that skipped-floor money into a Node (or move it into Head Start levels) so Lv 0 starts at `0` MonCoin.
 - **[high] Update Tester Bridge (`game/autoload/test_bridge.gd`, `tools/tester_mcp.py`)**: Remove/update `buy_unit`, `distribute`, `skill`, `hands.skills`, `AUTO_KEYS["units"]`, and `hero_skill_used` in lockstep with Parts A–C so MC's functional MCP tests don't break.
 - **[medium] Rebalance risks (`formulas.gd::floor_refund`, `upgrade_cap`)**: Removing the 75% floor stamina refund + moving to a hard Lv 20 cap + single-unit power changes the whole Act 1/2 curve; rebuild `game/i18n/strings.en.translation` and `test_vectors.json` after each schema/formula shift.
+
+
+## Review R47-1 – 2026-12-17 13:01
+Last reviewed commit: f19c0c2 (update-v0.84 – Round 47 H+G+C)
+
+### For Tester
+- **Hero Q/W/E removal (C) looks very clean:** HUD buttons, hotkeys, Settings > Controls, guides, and the 2 hero-skill achievements are gone; MajiMon cast spells and Mouse/Auto-Strike stayed intact. Old saves should load safely.
+- **What to check closely on v0.84 (H+G):**
+  1. **Boss ability hit effects (H):** Watch when a Boss uses Heavy Strike, Multi-Strike, Wave Blast, Breath, or Volley — check whether a visible hit flash/burst actually shows on the Hero on every HP drop, and whether Breath freezes the Boss pose instead of pulsing. Also watch if a normal boss hit sneaks in on top of a big ability.
+  2. **Ironbark Colossus (F20):** Verify it now faces the Hero cleanly in idle, walk, attack, skill, and death.
+  3. **Random spawns (G):** Check whether fast monsters in Region 2 still feel spaced out, and whether enemy types in Regions 1–3 still appear in a fixed repeating pattern rather than a truly random mix.
+
+### For VSCC
+- **[high] Boss ability hits emit no hit-burst VFX (`run_manager.gd::_boss_kit_tick`, `world_view.gd::_on_enemy_struck`)**: Removing `EventBus.boss_blow.emit()` left ability hits in `_boss_kit_tick` without any `EventBus.enemy_struck.emit(ai.boss)` (or hero hit-burst), so only normal attacks (`combat_sim.gd:634`) trigger the element hit burst on the hero — violating "one hit = one HP drop = one effect". Emit `enemy_struck` (or a boss-hit burst) per landed hit in `_boss_kit_tick`.
+- **[medium] Breath freezes boss pose + normal hits overlap ability strikes (`boss_ai.gd::next_strike`, `combat_sim.gd::enemy_attacks`)**: `next_strike()` returns `0.0` throughout `breath_left > 0`, locking `unit_anim.gd::enemy_pose` onto the impact frame for the whole breath (use time-to-next-pulse `step - breath_pulse` instead). Also normal boss swings in `enemy_attacks` still tick during damaging abilities, which can cause two HP drops during one strike clip.
+- **[medium] Spawn order still deterministic (`combat_sim.gd::add_floor`, `formulas.gd::slot_role`)**: Timing jitter, Swarm splitting, and random emptiest-lane selection are good, but `slot_role(i, F)` still follows a fixed cycle; user verbatim `[12:24]` asked *"Yaratıkların tamamı random olarak generate olsun."* Shuffle slot roles per floor via `RNG.combat_rng` (keeping total role counts/floor value identical so sim matches).
+- **[low] Cleanups (`combat_sim.gd:609`, `run_manager.gd:830`, `world_view.gd:510`, `profile.gd`)**: Remove 3 stale Guard/Rally comments; consider pruning obsolete `skill_nova/rally/guard` from loaded `settings["keys"]` so old saves stay tidy.

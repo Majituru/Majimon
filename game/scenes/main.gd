@@ -173,9 +173,9 @@ func _ready() -> void:
 			var r := RunManager.run
 			r.moncoin = 4000.0
 			for c: String in ["naji", "fire", "water"]:
-				for i in {"naji": 13, "fire": 9, "water": 5}[c]:
-					r.moncoin += Spending.unit_price(r, c)
-					Spending.buy_unit(r, c)
+				r.base[c] = 1
+				r.upg["cp:" + c] = {"naji": 13, "fire": 9, "water": 5}[c]
+			r.moncoin += Spending.evolve_price(r, "fire")
 			Spending.evolve(r, "fire")
 		for a: String in args:
 			if a.begins_with("--dev-boss="):   # developer: after t s jump to the boss of floor F with a chest on the field, e.g. --dev-boss=10:2
@@ -199,13 +199,13 @@ func _ready() -> void:
 			if a.begins_with("--dev-skill="):   # developer: every class skill recharges in that many seconds (effect checks)
 				for c: Dictionary in GameData.classes:
 					c["skill_cd"] = float(a.get_slice("=", 1))
-			if a.begins_with("--dev-forms="):   # developer: units of the listed classes, e.g. --dev-forms=earth:3,air:1 (effect checks)
+			if a.begins_with("--dev-forms="):   # developer: Power levels of the listed classes, e.g. --dev-forms=earth:3,air:1 (effect checks)
 				for part: String in a.get_slice("=", 1).split(","):
 					var cid := part.get_slice(":", 0)
 					if cid != "naji":
 						Profile.nodes["unlock_" + cid] = 1
-					RunManager.run.base[cid] = int(part.get_slice(":", 1))
-					RunManager.run.purchased[cid] = int(part.get_slice(":", 1))
+					RunManager.run.base[cid] = 1
+					RunManager.run.upg["cp:" + cid] = int(part.get_slice(":", 1))
 				StatSystem.rebuild(RunManager.run)
 				EventBus.army_changed.emit()
 		if args.has("--dev-act2"):   # Evolved stars ready for the Fusion Table, one Fusion on the field
@@ -213,10 +213,8 @@ func _ready() -> void:
 			r.moncoin = 1.0e6
 			for c: String in ["naji", "fire", "water", "light"]:
 				r.evo_stars[c] = 2
-				r.evo_units[c] = 20.0
-			r.fusions["fire+light"] = {"stars": 1, "units_naji": 10.0, "units_a": 10.0, "units_b": 10.0}
-			r.base["water"] = 4
-			r.purchased["water"] = 4
+				r.base[c] = 0
+			r.fusions["fire+light"] = {"stars": 1}
 			RunManager.mark_dirty()
 		for a: String in args:
 			if a.begins_with("--boss="):  # developer: straight to the boss of that floor

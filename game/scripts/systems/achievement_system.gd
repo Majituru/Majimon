@@ -5,7 +5,7 @@ extends RefCounted
 
 ## Counters a comparison condition may name.
 const COUNTERS := ["evolves", "best_run_blitz_floors", "classes_unlocked", "rebirths", "fusions_made", "classes_evolved",
-	"node_levels", "mythic_cards", "run_class_units", "cards_picked", "boss_kill_seconds", "fusion_collection",
+	"node_levels", "mythic_cards", "run_class_power", "cards_picked", "boss_kill_seconds", "fusion_collection",
 	"floor_reached", "ascension", "eternal_power", "kills", "runs", "bosses_killed", "play_seconds",
 	"charges_broken", "chests_opened", "wares_bought"]
 ## Flags a "flag:" condition may name.
@@ -55,11 +55,11 @@ static func counter(name: String) -> float:
 			for id: String in Profile.nodes:
 				total += int(Profile.nodes[id])
 			return total
-		"run_class_units":
+		"run_class_power":   # highest MajiMon Power level of the run (Round 47 A: one MajiMon per class)
 			var best := 0
 			if live:
-				for c: String in run.purchased:
-					best = maxi(best, int(run.purchased[c]))
+				for c: Dictionary in GameData.classes:
+					best = maxi(best, run.level("cp:" + str(c["id"])))
 			return best
 		"boss_kill_seconds":   # best kill time; no kill yet counts as never fast enough
 			var s := float(Profile.stats["best_boss_kill_seconds"])

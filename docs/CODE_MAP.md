@@ -69,7 +69,7 @@
 | Node fiyat eğrisini ileri katlarda germek | `tools/content.py::node_cost_log10` |
 | Node simgesi seç / değiştir, yeni simge ekle | `tools/content.py::node_icon` · `tools/art_import.py::icons` · `game/scripts/systems/visuals.gd::icon` · `game/ui/ui_icon.gd::_draw_art` |
 | Sandık animasyonu (düşüş, bekleme, açılış, coin saçılması) | `game/scenes/realm/world_view.gd::_draw_chest` · `game/scenes/realm/world_view.gd::_draw_chest_open` · `game/scenes/realm/world_view.gd::_on_chest_opened` |
-| Sınıfa göre birim fiyatı | `tools/sim.py::class_cost_mult` · `tools/content.py::CLASSES` · `game/scripts/systems/formulas.gd::class_cost_mult` · `game/scripts/systems/spending.gd::class_mult` |
+| Sınıfa göre Power fiyatı (price × pricestep) | `tools/sim.py::class_power_cost` · `tools/content.py::CLASSES` · `game/scripts/systems/spending.gd::base_cost` |
 | Node seviye merdiveni, basamak fiyatı (üst basamak alt basamağın son iki seviyesi arasında), seviye sayısı | `tools/content.py::apply_ladders` · `tools/content.py::ladder_ratio` · `tools/content.py::chain_parent` · `tools/content.py::apply_relevel` |
 | Sandık | `tools/sim.py::chest_bonus` · `game/autoload/run_manager.gd::_drop_chest` · `game/autoload/run_manager.gd::_open_chest` · `game/scenes/realm/world_view.gd::_draw_chest` |
 | Otomatik alım en ucuzdan, sınırsız | `tools/sim.py::spend` · `game/scripts/systems/spending.gd::auto_spend` · `game/scripts/systems/spending.gd::_buy_loop` · `game/scenes/ui/right_panel.gd::_refresh_auto` |
@@ -78,14 +78,14 @@
 | Node fiyat dayanakları ve hedef katlar (kalibrasyon) | `tools/calibrate.py::fit_anchors` · `tools/calibrate.py::run_income` |
 | LunaMon (savaş dışı yoldaş, yer tutucu) | `game/scripts/systems/visuals.gd::draw_lunamon` |
 | Upgrade eğrisi, fiyatı ve tavanı | `tools/sim.py::upg_dmg_mult` · `tools/sim.py::upg_hp_mult` · `tools/sim.py::upg_passive_mult` · `tools/sim.py::upgrade_cost` · `tools/sim.py::upgrade_cap` · `game/scripts/systems/spending.gd::level_cap` · `game/scripts/systems/spending.gd::over_cap` · `game/scripts/systems/spending.gd::amount` |
-| Birim fiyatı (sınırsız ordu, k² freni, Recruiter indirimi), Evolve şartı | `tools/sim.py::unit_cost` · `tools/sim.py::evolve_req` · `tools/sim.py::spend` · `game/scripts/systems/spending.gd::unit_price` · `game/scripts/systems/spending.gd::can_recruit` |
+| Tek MajiMon (birim eşdeğeri), Evolve fiyatı ve ★ aşamaları, Evolved Start | `tools/sim.py::class_units` · `tools/sim.py::evolve_cost` · `tools/sim.py::start_army` · `tools/sim.py::spend` · `game/autoload/run_manager.gd::start_army` · `game/scripts/systems/spending.gd::evolve_price` · `game/scripts/systems/spending.gd::evolve` · `game/scenes/ui/right_panel.gd::_refresh_card` |
 | Stat birleştirme ve pasifler | `tools/sim.py::Stats` · `tools/sim.py::is_pct` · `tools/sim.py::build_stats` · `game/autoload/stat_system.gd::rebuild` · `game/autoload/stat_system.gd::_add_passives` |
 | Ordu gücü ve kritik | `tools/sim.py::compute_power` · `tools/sim.py::crit_factor` · `game/scripts/combat/army.gd::form_list` · `game/scripts/combat/army.gd::expected` |
 | Ordu saldırısı, hedefleme, element etkileri, yetenek patlamaları | `tools/sim.py::fight` · `tools/sim.py::compute_power` · `tools/sim.py::with_hands` · `game/scripts/combat/combat_sim.gd::active` · `game/scripts/combat/combat_sim.gd::pos_of` · `game/scripts/combat/army.gd::tick` · `game/scripts/combat/army.gd::_attack` · `game/scripts/combat/army.gd::volley_shares` · `game/scripts/combat/army.gd::_on_hit` · `game/scripts/combat/combat_sim.gd::control` · `game/scripts/combat/combat_sim.gd::status_tick` |
 | Kat akışı (yuvalar, kalabalık gruplar, harita kapasitesi, doğuş mesafesi, harita hızı; dalga yok) | `tools/sim.py::make_floor` · `tools/sim.py::floor_slots` · `tools/sim.py::group_size` · `tools/sim.py::slot_spawn_s` · `tools/sim.py::map_speed_mult` · `tools/sim.py::map_cap` · `tools/sim.py::map_spawn_distance` · `tools/sim.py::fight` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/scripts/combat/combat_sim.gd::advance` · `game/scripts/systems/formulas.gd::group_size` · `game/scripts/systems/formulas.gd::slot_spawn_s` · `game/scripts/systems/formulas.gd::map_speed_mult` · `game/autoload/run_manager.gd::_start_fight` · `game/autoload/run_manager.gd::_on_floor_fight_cleared` · `game/autoload/run_manager.gd::creatures_left` |
 | Haritaya göre sabit kamera | `game/scenes/realm/world_view.gd::map_zoom` · `game/scenes/realm/world_view.gd::lowest_zoom` · `game/scenes/realm/world_view.gd::_update_camera` |
 | Savaş adımı (kat/Boss, öfke, ölüm) | `tools/sim.py::fight` |
-| Otomatik harcama (Auto-Upgrade) | `tools/sim.py::spend` · `game/scripts/systems/spending.gd::auto_spend` · `game/scripts/systems/spending.gd::buy_unit` · `game/scripts/systems/spending.gd::evolve` |
+| Otomatik harcama (Auto-Upgrade) | `tools/sim.py::spend` · `game/scripts/systems/spending.gd::auto_spend` · `game/scripts/systems/spending.gd::_buy_loop` · `game/scripts/systems/spending.gd::evolve` |
 | Fusion yapma, ücret, otomatik sıra | `tools/sim.py::fuse_all` · `tools/sim.py::fusion_fee` · `game/scripts/systems/fusion_table.gd::fuse` · `game/scripts/systems/fusion_table.gd::auto_choice` · `game/scripts/systems/fusion_table.gd::auto_fuse` · `game/scripts/systems/formulas.gd::fusion_fee` |
 | Fusion gücü ve element vuruşları | `tools/sim.py::compute_power` · `game/scripts/combat/army.gd::_fusion_form` · `game/scripts/combat/army.gd::_element_hit` · `game/scripts/combat/army.gd::_element_skill` |
 | Fusion Reserve kumbarası, Excluded Classes | `game/autoload/run_manager.gd::_pay` · `game/scripts/systems/spending.gd::spendable` · `game/scripts/systems/spending.gd::_buy_loop` · `game/autoload/profile.gd::toggle_exclude` |
@@ -123,7 +123,7 @@
 | İlk kesime dek yumuşak vuruş; run'ın ilk tüccarı | `tools/sim.py::fight` · `tools/sim.py::do_run` · `game/autoload/run_manager.gd::first_kill_soft` · `game/autoload/run_manager.gd::_merchant_visit` |
 | Run Yorgunluğu, azalan kat iadesi (harcanan Stamina'dan), bölge başı rampası, kendini ayarlayan kese, Geç Yorgunluk rozeti, yoğun katlar | `tools/sim.py::run_fatigue_mult` · `tools/sim.py::floor_refund` · `tools/sim.py::group_size` · `tools/sim.py::do_run` · `tools/sim.py::start_ramp` · `tools/sim.py::start_purse` · `game/scripts/systems/formulas.gd::run_fatigue_mult` · `game/scripts/systems/formulas.gd::floor_refund` · `game/scripts/systems/formulas.gd::late_fatigue_mult` · `game/scripts/systems/formulas.gd::group_size` · `game/autoload/run_manager.gd::_on_boss_killed` · `game/autoload/run_manager.gd::stamina_drain_per_s` · `game/autoload/stat_system.gd::rebuild` · `game/scenes/ui/hud.gd::_update_zone` · `game/scenes/ui/hud.gd::_update_fatigue` · `game/scripts/systems/formulas.gd::overrun_window` · `game/scenes/ui/hud.gd::_watch_purchases` · `game/scripts/systems/formulas.gd::start_ramp` · `game/scripts/systems/formulas.gd::start_purse` · `game/autoload/run_manager.gd::floor_ramp` · `game/autoload/run_manager.gd::_refund_stamina` · `game/autoload/run_manager.gd::_record_floor_coin` · `game/autoload/profile.gd::floor_coin_pairs` |
 | Kat başına düzgün zorluk (bölge sayacı, sürü, Act 2 basamağı, grup sayısı, tüketim) | `tools/sim.py::region_pos` · `tools/sim.py::horde_members` · `tools/sim.py::horde_size` · `tools/sim.py::act2_steps` · `tools/sim.py::floor_groups` · `tools/sim.py::stamina_drain` · `game/scripts/systems/formulas.gd::region_pos` · `game/scripts/systems/formulas.gd::horde_members` · `game/scripts/systems/formulas.gd::horde_size` · `game/scripts/systems/formulas.gd::act2_steps` · `game/scripts/systems/formulas.gd::floor_groups` · `game/scripts/systems/formulas.gd::stamina_drain` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/scripts/combat/combat_sim.gd::floor_members` |
-| Boss iyileşmesi (%25), Max payı, Auto-distribute | `tools/sim.py::do_run` · `game/autoload/run_manager.gd::_boss_heal` · `game/scripts/systems/spending.gd::amount` · `game/scripts/systems/spending.gd::distribute` · `game/scenes/ui/hud.gd::_on_distribute` |
+| Boss iyileşmesi (%25), Max payı (Auto-distribute 17 Aralık 2026'da kalktı) | `tools/sim.py::do_run` · `game/autoload/run_manager.gd::_boss_heal` · `game/scripts/systems/spending.gd::amount` |
 | Başlangıç katı (aşılan Boss'un ardındaki bölge, başlangıç kesesi), atlanan katlar, Revive durağı, Start Floor, Head Start I–III, Auto Floor Start | `tools/sim.py::do_run` · `tools/sim.py::head_start_moncoin` · `tools/sim.py::top_start_floor` · `game/autoload/run_manager.gd::start_run` · `game/autoload/run_manager.gd::max_start_floor` · `game/autoload/run_manager.gd::start_floors` · `game/autoload/run_manager.gd::_skip_floor` · `game/scenes/ui/node_tree_screen.gd::_fill_start_pick` · `game/autoload/run_manager.gd::_enter_prep` · `game/autoload/run_manager.gd::leave_prep` · `game/autoload/run_manager.gd::auto_start_on` · `game/scenes/ui/hud.gd::_build_start_floor` · `game/scenes/ui/node_tree_screen.gd::_build_top_bar` |
 | Sürü paketleri (üye canı, üye üye coin, çizim) | `tools/sim.py::horde_size` · `tools/sim.py::horde_hp_mult` · `tools/sim.py::pack_hp_mult` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/scripts/combat/combat_sim.gd::alive_members` · `game/scripts/combat/combat_sim.gd::member_points` · `game/scripts/combat/combat_sim.gd::pack_reach` · `game/autoload/run_manager.gd::_collect_dead` · `game/autoload/run_manager.gd::_pay_members` |
 | Element Affinity, Element Kalkanı (Fusion duvarı) | `tools/sim.py::compute_power` · `tools/sim.py::act2_ward` · `game/scripts/combat/army.gd::elem_mult` · `game/scripts/systems/formulas.gd::act2_ward` |
@@ -229,7 +229,7 @@
 | `game/scripts/systems/number_format.gd` | class_name NumberFormat · extends RefCounted — Player-facing number formatting (GDD 12.3 / 14.4): 999, 1.23K ... 1.00Dc, then 1.25e36. |
 | `game/scripts/systems/pause_menu_text.gd` | class_name PauseMenuText · extends RefCounted — Text of the first row of the game menu and of Back buttons (GDD 12.1): "Back to <screen name>". |
 | `game/scripts/systems/run_state.gd` | class_name RunState · extends RefCounted — State of one run (lost on death except what Profile already holds). |
-| `game/scripts/systems/spending.gd` | class_name Spending · extends RefCounted — Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades, Majimon units and Evolve. |
+| `game/scripts/systems/spending.gd` | class_name Spending · extends RefCounted — Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades and Evolve (one MajiMon per class, Round 47). |
 | `game/scripts/systems/unit_anim.gd` | class_name UnitAnim · extends RefCounted — Animation clips of army forms, LunaMon and monsters (display only, GDD 13.2). An army form keeps a small state: a |
 | `game/scripts/systems/visuals.gd` | class_name Visuals · extends RefCounted — World visuals (GDD 13): the sprite from res://art if the file exists, else a coloured placeholder shape; sizes do not a… |
 | `game/tests/run_tests.gd` | extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop, army and combat scenarios. Exit code 0 = all passed. |
@@ -488,7 +488,7 @@ _GDD v2.0 ureticisi._
 | `T_fusions()` | def | TABLES['fusions'] girdisi |
 | `T_upgrade_lines()` | def | TABLES['upgrade_lines'] girdisi |
 | `T_upgrade_curve()` | def | TABLES['upgrade_curve'] girdisi |
-| `T_unit_cost()` | def | TABLES['unit_cost'] girdisi |
+| `T_unit_cost()` | def | Round 47 A: MajiMon Power seviyesinin birim esdegeri (eski ordunun birim sayisi) ve Evolve fiyati (NajiMon, Wave |
 | `T_wares()` | def | TABLES['wares'] girdisi |
 | `T_node_summary()` | def | TABLES['node_summary'] girdisi |
 | `eff_tr(n)` | def |  |
@@ -701,7 +701,6 @@ _export_json.py — content.py → godot_data/*.json (+ test_vectors.json, achie
 | `_St.__init__(**kw)` | def |  |
 | `_St.a(k)` | def |  |
 | `COMBAT_SCENARIOS` | sabit | Savas senaryolari (GDD §15.6-B test 7): sabit ordu, F30/F60/F100'de SCEN_FLOORS tam kat (tek canavar akisi), her kat |
-| `COMBAT_SCENARIOS` | sabit | Ordu esnetmesi (14 Aralik 2026 (1)): senaryo ordulari ayni guc icin ARMY_STRETCH kat birimle kurulur |
 | `POWER_SCENARIOS` | sabit | Act 2 guc senaryolari (GDD §4.5, §7.3): Fusion formlari, Star Resonance, Fusion Overdrive, Passive Mastery, bolge |
 | **§ 4) i18n/strings.csv (keys,en) — OYUN YALNIZCA INGILIZCE (GDD §0.2, §14.6)** | bolum |  |
 | **§ 5) README** | bolum |  |
@@ -792,14 +791,13 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `shop_floor(F)` | def | Bu katin sonunda Tuccar gelir mi (savasilan katlarda; F5, F15, ...). |
 | `shop_price_scale(F)` | def | Tuccar fiyatinin kat olcegi (karar 13 Aralik 2026 (6)): shop_price_floors kat sayisi bolge sayaci basina |
 | `ware_price(unit, price, count)` | def | Tuccar malinin fiyati: unit = teklifin geldigi katin toplam MonCoin geliri; count = bu run'da ayni maldan alinan. |
-| `unit_cost(k)` | def | Bir sinifin k. biriminin carpansiz MonCoin fiyati (yuvarlanmamis egri). |
-| `class_cost_mult(price, step, k)` | def | Sinifin fiyat carpani: taban carpan x adim^k (ucuz baslayip dik artan / pahali baslayip yumusak artan siniflar). |
-| `class_power_cost(cid, L, cap)` | def | MajiMon Power satiri (cp:<sinif>) fiyati (kullanici hata listesi #4, 13 Aralik 2026 (16)): taban x sinifin price'i, |
+| `class_power_cost(cid, L, cap, mult)` | def | MajiMon Power satiri (cp:<sinif>) fiyati (kullanici hata listesi #4, 13 Aralik 2026 (16)): taban x sinifin price'i, |
 | `class_power_growth(step)` | def | MajiMon Power satirinin kendi fiyat buyumesi: upgrade_cost_growth x price_step^class_power_growth_share. |
-| `class_price_mult(cid, k)` | def |  |
 | `auto_strike_rate(level, speed_all)` | def | Auto-Strike vurus/sn: adim x (1 + seviye) x Attack Speed, tavan normal oyuncu hizinin auto_strike_max_mult kati. |
 | `mouse_rate(level, speed_all)` | def | Beklenen Mouse vurus/sn: oyuncu elle tiklar (normal hiz x isabet); Auto-Strike bunu gecince o sayilir. |
-| `unit_price(k, cost_mult)` | def | Odenen birim fiyati: round_coin(UnitCost(k) x Recruiter carpani). |
+| `class_units(L)` | def | Round 47 A (karar 17 Aralik 2026): sinif basina tek MajiMon, alim yok. Eski ordunun birim sayisinin yerini MajiMon |
+| `evolve_star_mult(stars)` | def | Evolved formun yildiz carpani: 1 + evolve_star_bonus x (yildiz - 1); her sonraki yildiz asamasi guc ekler. |
+| `evolve_cost(F, density, stars, price, cost_mult)` | def | Round 47 B: Evolve (ilk ★ ve sonraki her ★ asamasi) MonCoin fiyati: o katin evolve_cost_floors katlik MonCoin |
 | `node_level_cost(node, L)` | def | L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi). |
 | `floor_slots(density)` | def | Katin canavar yuvasi (karar 10 Aralik 2026 (5): dalga yok, kat tek akistir): floor_slots + density_slots x Crowd Densit… |
 | `floor_coin_units(density, F, count)` | def | Katin ilk `count` yuvasinin (varsayilan hepsi) toplam coin carpani (Front = 1.0). Yuva i'nin rolu |
@@ -852,8 +850,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `fight(enemies, pw, run, profile, st, F, is_boss, rage, boss_regen, time_cap, harmless, kit)` | def | Doner: ('win'\|'dead'\|'stall', sure, oldurulenler listesi). harmless=True: dusmanlar hasar vermez. |
 | **§ 6) RUN-ICI SATIN ALMA POLITIKASI (Auto-Upgrade ile ayni mantik: en ucuz once)** | bolum |  |
 | `upgrade_cap(st, profile)` | def | Upgrade seviye tavani (taban + Node + Rebirth basina). |
-| `evolve_req(profile, st)` | def | Evolve icin gereken birim sayisi (alt sinirli). |
-| `spend(profile, run, st, F)` | def | Otomatik harcama algoritmasi (GDD §5.4): Upgrade, birim, Evolve sirasiyla MonCoin harcar. |
+| `spend(profile, run, st, F)` | def | Otomatik harcama algoritmasi (GDD §5.4): en ucuz aday (Upgrade satirlari, Evolve asamalari), Fusion en son. |
 | `fuse_all(profile, run, F)` | def | Uygun tum Fusion tariflerini ucretiyle yapar (ucret = 20 x MonCoinBase(F)). |
 | **§ 7) KART TEKLIFI (Godot: CardOffer.gd)** | bolum |  |
 | `rarity_weights(profile, st)` | def | Card Luck seviyeleri ve Mythic Awakening ile nadirlik agirliklari. |
@@ -867,6 +864,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `rebirth_mc_mult(profile)` | def |  |
 | `rebirth_nc_mult(profile)` | def |  |
 | `boss_fight(profile, run, st, F, espeed, time_cap)` | def | F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc). |
+| `start_army(profile, run)` | def | Round 47 A (karar 17 Aralik 2026): her run acik her siniftan tek MajiMon ile, temel formda baslar; Evolved Start |
 | `do_run(profile, rng, start_floor, verbose)` | def | Tek bir run'i bastan sona oynatir (Momentum Climb: atlanan katlar / Cruise / yeni katlar, Boss, olum / Stamina |
 | `finish_run(profile, run, verbose, rebirth)` | def | Run sonu: NC/Ascension/rekor guncellemesi ve istatistikler. |
 | **§ 9) NODE / MC / RC SATIN ALMA POLITIKASI** | bolum |  |
@@ -1054,6 +1052,7 @@ _extends Node — Persistent player state (GDD 14.3); the single source of truth
 | `has_rb(id: String)` | func | True when a Rebirth node is owned. |
 | `class_unlocked(cid: String)` | func | Class is unlocked: NajiMon by the Root, the others by their Unlock node (GDD 4.2). |
 | `evolve_unlocked(cid: String)` | func | The class's Evolve node is owned (GDD 4.3). |
+| `evolved_start(cid: String)` | func | The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved (★1). |
 | `passive_active(cid: String)` | func | The element's passive node is owned (NajiMon has none; GDD 4.4). |
 | `focus_on(cid: String)` | func | True when the class's volley hits one enemy (Focus); false when its bolts split across nearby enemies (Spread). |
 | `toggle_focus(cid: String)` | func | Switches a class between Focus and Spread (kept across runs). |
@@ -1103,7 +1102,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `DT` | const | Fixed simulation step (60 Hz physics). |
 | `SPEND_EVERY_S` | const | Auto-buy looks at the shop at most this often in a fight (seconds; a step-by-step check costs too much with hordes). |
 | `_physics_process(_delta: float)` | func | Runs combat steps at the fixed rate, speed times per frame. |
-| `start_run(start := 0)` | func | Starts a new run (Revive, GDD 2.4) with 0 Majimon on the chosen start floor (0 = the highest): the finished regions |
+| `start_run(start := 0)` | func | Starts a new run (Revive, GDD 2.4) with one MajiMon per unlocked class on the chosen start floor (0 = the highest): the finished regions |
 | `first_kill_soft()` | func | Enemy hit multiplier until the run's first kill (GDD 3.5, decision 12 Dec 2026 (3)): a slow clicker still gets a first NodeCoin. |
 | `first_run_soft()` | func | The profile's very first run is forgiving (decision 13 Dec 2026 (5)): monster hits x first_run_dmg_mult all run long. |
 | `boss_hit_cap()` | func | Most one Boss blow may take (decision 13 Dec 2026 (5)): boss_hit_cap_pct of Max HP, boss_hit_cap_milestone_pct on |
@@ -1111,9 +1110,10 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `start_floors()` | func | Floors the Node Tree offers as the start (GDD 2.4): F1 and the first floor of every region up to the first unfinished one. |
 | `_enter_prep(snap: Dictionary = {})` | func | Revive stop (GDD 2.4): the run waits on its start floor, nothing spawns and no Stamina is spent, until Start Floor |
 | `leave_prep()` | func | Start Floor (HUD button, Auto Floor Start): the Revive stop ends; the hero enters at full health and Stamina |
-| `auto_start_on()` | func | Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop spends like Auto-distribute and ends by itself; |
+| `auto_start_on()` | func | Auto Floor Start (Node + Auto strip switch, GDD 6): the Revive stop ends by itself (Auto-Upgrade spends first when on); |
 | `begin_intro(kind: StringName)` | func | Revive: holds the fresh run for revive_pause_s while the hero's intro clip plays (real time, display only; the |
 | `_reset_run_side()` | func | Clears the per-run helpers of RunManager (combat, army, card timers). |
+| `start_army()` | func | Round 47 A (decision 17 Dec 2026): one MajiMon of every unlocked class in base form; an Evolved Start node starts it |
 | `resume(saved: Dictionary)` | func | Continues a saved run from the start of its floor (GDD 14.3): the floor snapshot, then the live card state and |
 | `save_dict()` | func | The run part of the save: floor snapshot plus live card state; null between runs. |
 | `suspend()` | func | Leaves the Realm for the main menu mid-run: the run stops here (the save resumes it from the floor start). |
@@ -1522,7 +1522,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_draw_twinkle(p: Vector2, r: float, col: Color)` | func | A four-point twinkle. |
 | `_draw_boss_kit()` | func | Boss kit effects (GDD 3.4): Heavy Strike warning ring on the hero, Flame Breath cone, projectiles (shootable), |
 | `_sync_army()` | func | Army on the field (GDD 13.2): one entry per class (its Evolved form once it has one, the base units counted under |
-| `_draw_army()` | func | The body of every army entry in its slot, with its counters (x base units, ★ stars), then the "+N" badge for |
+| `_draw_army()` | func | The body of every army entry in its slot, with its counters (xN power, ★ stars), then the "+N" badge for |
 | `_draw_tag(p: Vector2, tag: String, gold: bool)` | func | The xN / ★N counter under a form. |
 | `_crisp_text(p: Vector2, text: String, size: int, col: Color)` | func | Text drawn at the world texture's own pixel size (user bug list #6): the glyphs are rasterised at size x the |
 | `_slot_pos(i: int)` | func | Formation slot i: columns from the hero outward, rows centre / up / down. |
@@ -1760,8 +1760,7 @@ _extends Control — Realm HUD floating over the field (UI reference): floor and
 | `_card(pos: Vector2, sz: Vector2)` | func | A floating card at a rect. |
 | `_build_floor_card()` | func | Region swatch, region name, floor number and zone badge. |
 | `_build_shop_button()` | func | Merchant button under Select Card: visible while an offer waits; opens the Merchant layer. |
-| `_on_distribute()` | func | Auto-distribute: spends the MonCoin cheapest first (Spending.distribute) and sounds the buy. |
-| `_build_start_floor()` | func | Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it |
+| `_build_start_floor()` | func | Start Wave (GDD 2.4): a large gold button in the middle of the field during the Revive stop, with one line above it. |
 | `_build_wave_card()` | func | Floor label (enemies left of the stream), rage badge and progress bar. |
 | `_build_buttons()` | func | Retreat and Pause buttons (top right). |
 | `_on_retreat_pressed()` | func | Retreat ends the run, and its button sits beside Pause: the first click arms it (a notice asks for a second one), |
@@ -1930,6 +1929,7 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `PAGE_TOP` | const |  |
 | `PIP_EVERY` | const | Seconds between two checks of the tab pips. |
 | `AUTO` | const | Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it. |
+| `EVOLVE_SEGMENTS` | const | Segments of a class card's Evolve bar (MonCoin progress toward the next Evolve stage). |
 | `ROW_BG` | const | Row background and the blue Evolve button colour. |
 | `EVOLVE_BLUE` | const |  |
 | `_ready()` | func | Builds the panel. |
@@ -1941,7 +1941,7 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_tab_open(i: int)` | func | A tab can be opened: Upgrade always, MajiMon with the first class, Fusion with Elemental Fusion (Root). |
 | `_majimon_open()` | func | The MajiMon tab opens with the first unlocked class (NajiMon comes with the Root). |
 | `_style_tabs()` | func | Restyles tabs after a switch or an unlock. |
-| `tab_waiting(i: int)` | func | True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable unit |
+| `tab_waiting(i: int)` | func | True when a tab that is not shown has something to buy: an affordable upgrade level (Upgrade), an affordable Evolve |
 | `_build_upgrade_page()` | func | Upgrade tab: x1/x10/Max and a scrolling list of rows. |
 | `_scroll(pos: Vector2, sz: Vector2)` | func | A vertical scroll area without a visible horizontal bar. |
 | `_sync_upgrade_rows()` | func | Rebuilds the Upgrade rows when the set of lines changes (classes join, passives open). |
@@ -1951,10 +1951,10 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_icon_tile_majimon(cid: String, sz := 42.0)` | func | Icon tile with the class's placeholder Majimon (Evolved look once it has stars). |
 | `_make_row(line: String, tile: Control, title: String, detail_key: String, fn: String)` | func | One upgrade row: icon tile, name, level detail and the gold buy button. |
 | `_gold_button(min_size: Vector2)` | func | Gold buy button with a MonCoin icon on its left. |
-| `_build_majimon_page()` | func | MajiMon tab: army header and a card per unlocked class. |
+| `_build_majimon_page()` | func | MajiMon tab: a card per unlocked class (no buying: one MajiMon per class, Round 47 A). |
 | `_sync_cards()` | func | Rebuilds class cards when the unlocked set changes. |
-| `_make_card(cid: String)` | func | One class card: icon, name, kit line, status, Evolve progress segments, Buy and Evolve buttons. |
-| `_draw_segments(c: Control, cid: String)` | func | Evolve progress: one segment per required unit, filled by base units on the field. |
+| `_make_card(cid: String)` | func | One class card: icon, name, kit line, Focus / Spread, then the Evolve area: a "?" before the class's Evolve node, after |
+| `_draw_segments(c: Control, cid: String)` | func | Evolve bar: EVOLVE_SEGMENTS segments filled by the MonCoin held toward the next Evolve stage's price (gold when |
 | `_refresh_card(cid: String)` | func | Refreshes one class card. |
 | `_refresh_mode(b: Button, cid: String, has_volley: bool)` | func | Focus / Spread switch of a class card: Focus gold, Spread in the element colour; hidden before the first volley. |
 | `_build_auto_strip()` | func | Realm Auto strip: one switch tile per AUTO row at the bottom. |
@@ -2055,7 +2055,7 @@ _class_name Army · extends RefCounted — Majimon army in combat: one shooter p
 |---|---|---|
 | `rebuild(run: RunState, F: int)` | func | Rebuilds the shooters for floor F, keeping attack and skill timers of forms that stay. |
 | `form_list(run: RunState, F: int)` | static func | Every form on the field with its per-hit damage (boss bonus excluded), rate, crit and kit values (GDD 3.7); |
-| `_fusion_form` | static func | A Fusion shooter (sim.compute_power): power of the spent stars' units x evolve_power_mult x transfer, class |
+| `_fusion_form` | static func | A Fusion shooter (sim.compute_power): its stars x the parts' unit equivalents x evolve_power_mult x transfer, class |
 | `elem_mult(el: String)` | static func | Element Affinity multiplier of an element (GDD 6, decision 10 Dec 2026 (3)); NajiMon has no element. |
 | `_class_mult_raw(run: RunState, cid: String)` | static func | Class damage multiplier without the region advantage: Node/card class bonus x Majimon Power level. |
 | `has_elem(f: Dictionary, el: String)` | static func | True when a form carries an element (a Fusion carries both of its own). |
@@ -2327,12 +2327,12 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `ware_price(unit: float, price: float, count: int)` | static func | Price of a Merchant ware: unit = the whole MonCoin income of the offer's floor, price = the ware's factor, |
 | `upgrade_cost_bulk(base_cost: float, L: int, n: int, cap: int = -1, growth: float = 0.0)` | static func | Price of n consecutive Realm Upgrade levels starting at L (sum of the rounded level prices). |
 | `upgrade_max_affordable(base_cost: float, L: int, balance: float, max_n: int, cap: int = -1, growth: float = 0.0)` | static func | Largest n such that n levels from L are affordable (capped by max_n). |
-| `class_cost_mult(price: float, step: float, k: int)` | static func | Price multiplier of a class for its k-th unit: its base price x its step per unit already bought (GDD 4.2). |
 | `class_power_growth(step: float)` | static func | A MajiMon Power row's own price growth (user bug list #4): upgrade_cost_growth x price_step^class_power_growth_share. |
 | `auto_strike_rate(level: int, speed_all: float = 1.0)` | static func | Auto-Strike strikes per second (GDD 3.7): step x (1 + Node level) x Attack Speed, capped at auto_strike_max_mult |
 | `mouse_rate(level: int, speed_all: float = 1.0)` | static func | Expected Mouse strikes per second (sim and bot): the player clicks by hand until Auto-Strike is faster. |
-| `unit_price(k: int, cost_mult: float = 1.0)` | static func | Paid price of the k-th unit: round_coin(unit_cost(k) x Recruiter multiplier). |
-| `unit_cost(k: int)` | static func | Unrounded MonCoin price curve of the k-th unit of a class in this run (the k^2 term is the army's natural brake). |
+| `class_units(L: int)` | static func | Unit equivalent of a class's single MajiMon (Round 47 A): 1 + cp_unit_coef x Power level^cp_unit_exp (1 at level 0). |
+| `evolve_star_mult(stars: int)` | static func | Star multiplier of an Evolved form: 1 + evolve_star_bonus x (stars - 1). |
+| `evolve_cost(F: int, density: int, stars: int, price: float = 1.0, cost_mult: float = 1.0)` | static func | MonCoin price of an Evolve or a later star stage (Round 47 B): evolve_cost_floors floors' income of floor F |
 | `floor_slots(density: int)` | static func | Enemy slots of a floor (GDD 2.3: no waves, a floor is one stream): floor_slots + density_slots per Crowd Density level. |
 | `floor_coin_units(density: int, F: int, count: int = -1)` | static func | Front-equivalent coin units of the first `count` slots of floor F (all slots when -1). |
 | `slot_role(i: int, F: int)` | static func | Enemy role of slot i on floor F: WAVE_PATTERN[3i mod 10] (locked roles fall back to front). |
@@ -2353,7 +2353,6 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `can_afford(balance: float, price: float)` | static func | Purchase check with a relative epsilon; never compare floats with ==. |
 | `crit_factor(chance: float, cdmg: float)` | static func | Expected crit multiplier: 1 + chance * (crit damage - 1), chance capped. |
 | `upgrade_cap(upgrade_cap_add: float, rebirths: int)` | static func | Realm Upgrade soft cap (levels above it cost more) from the upgrade_cap stat bonus and rebirth count. |
-| `evolve_req(evolve_req_add: float)` | static func | Units needed for an Evolve (evolve_req stat is negative). |
 | `fusion_fee(F: int)` | static func | Fusion fee (GDD 4.5): fusion_fee_front_drops x the floor's base Front-row MonCoin drop (no Rebirth or Coin Gain). |
 | `remembered_path_floor(rebirths: int)` | static func | Remembered Path (GDD 7.3): highest boss floor counted as killed after Rebirth number `rebirths` |
 | `boss_mutatecoin(tier: int)` | static func | MutateCoin of a Region Boss first kill: tier 0 base, 1 Mutate Abundance I, 2 Mutate Abundance II. |
@@ -2376,7 +2375,7 @@ _class_name FusionTable · extends RefCounted — Elemental Fusion (GDD 4.5, 5.4
 | `fee(run: RunState)` | static func | Fee on the run's current floor (Formulas.fusion_fee). |
 | `missing(run: RunState, fid: String)` | static func | Classes of a recipe that have no Evolved star now (NajiMon first); empty when the stock is ready. |
 | `can_fuse(run: RunState, fid: String)` | static func | A recipe can be fused now: Fusion open, NovajiMon and both Evolved elements have a star, the fee is affordable. |
-| `fuse(run: RunState, fid: String)` | static func | Fuses a recipe (GDD 4.5): one star and its unit power from NovajiMon and both elements, plus the fee; the Fusion |
+| `fuse(run: RunState, fid: String)` | static func | Fuses a recipe (GDD 4.5): one star from NovajiMon and both elements, plus the fee; the Fusion gains a star (its power |
 | `auto_choice(run: RunState, favorites_only := false)` | static func | The recipe the auto order makes next (sim.fuse_all): needs a NovajiMon star and two Evolved elements; recipes not |
 | `_key_greater(a: Array, b: Array)` | static func | Tuple comparison of two auto-order keys (Python's reverse sort in sim.fuse_all). |
 | `auto_fuse(run: RunState, favorites_only := false)` | static func | Fuses in the auto order while the fee lasts (GDD 5.4 step 3: Fusion last); returns the number of fusions. |
@@ -2423,7 +2422,7 @@ _class_name Guide · extends RefCounted — Guides (GDD 12.4): the first time th
 | `_ready_now(id: String, run: RunState, fighting: bool)` | static func | The moment of one guide has come. |
 | `begin(id: String, run: RunState)` | static func | Remembers where the player stands when a guide opens (to see the action happen). |
 | `done(id: String, run: RunState)` | static func | The player did what the guide shows (or it is no longer possible): the guide closes and the game goes on. |
-| `evolve_class(run: RunState)` | static func | The first class that can Evolve now ("" when none). |
+| `evolve_class(run: RunState)` | static func | The first class whose first Evolve is affordable now ("" when none). |
 | `over_cap_line(run: RunState)` | static func | The first always-visible Upgrade row over its soft cap ("" when none): the Upgrade Cap hint (MC Round 9b). |
 
 ### game/scripts/systems/hero_anim.gd
@@ -2485,12 +2484,11 @@ _class_name RunState · extends RefCounted — State of one run (lost on death e
 | `pack(keys: Array)` | func | The listed fields as JSON-ready values. |
 | `unpack(d: Dictionary)` | func | Restores listed fields from JSON (numbers come back as float: int fields and int maps are converted). |
 | `pending_cards()` | func | Card rights waiting for a pick. |
-| `army_size()` | func | Units on the field: base units plus units inside Evolved stars and Fusions. |
 | `level(line: String)` | func | Level of an upgrade line. |
 
 ### game/scripts/systems/spending.gd
 
-_class_name Spending · extends RefCounted — Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades, Majimon units and Evolve._
+_class_name Spending · extends RefCounted — Realm purchases and the single auto-spend algorithm (GDD 5.4): Upgrades and Evolve (one MajiMon per class, Round 47)._
 
 | Sembol | Tür | Açıklama |
 |---|---|---|
@@ -2499,7 +2497,7 @@ _class_name Spending · extends RefCounted — Realm purchases and the single au
 | `line_data(line: String)` | static func | upgrade_lines.json record of a line key ("cp:<class>" -> class_power, "pas:<class>" -> passive). |
 | `growth(line: String)` | static func | Own price growth of a line (0 = the common upgrade_cost_growth); a MajiMon Power row grows by its class's own rate. |
 | `line_cap(run: RunState, line: String)` | static func | Soft cap of a line: Skill Mastery has none (its own steep price is its limit). |
-| `base_cost(line: String)` | static func | Base price of an upgrade line; a MajiMon Power row costs base x its class's price (user bug list #4). |
+| `base_cost(line: String)` | static func | Base price of an upgrade line; a MajiMon Power row costs base x its class's price x Trainer (user bug list #4). |
 | `class_lines(run: RunState)` | static func | Class Power lines of classes on the field, their Skill Mastery lines, then Passive lines of active passives |
 | `price(run: RunState, line: String, n: int)` | static func | Price of buying n levels of a line now (n <= 0 means none affordable). |
 | `MAX_BULK` | const | Most levels one Max purchase may buy. |
@@ -2508,21 +2506,13 @@ _class_name Spending · extends RefCounted — Realm purchases and the single au
 | `buy_upgrade(run: RunState, line: String, n: int)` | static func | Buys n levels of a line if affordable; returns true on success. |
 | `ware_price(run: RunState, wid: String)` | static func | Price of a ware of the open Merchant offer (GDD 5.4.1); INF when it is not on offer. |
 | `buy_ware(run: RunState, wid: String)` | static func | Buys one ware of the open Merchant offer; the offer closes. Returns true on success. |
-| `unit_price(run: RunState, cid: String)` | static func | Price of the next unit of a class (counts units spent on Evolve too; Recruiter discount). |
-| `class_mult(run: RunState, cid: String)` | static func | The class's own price multiplier for its next unit (classes.json price, price_step). |
-| `can_recruit(_run: RunState, cid: String)` | static func | The class is unlocked (the army has no cap; GDD 4.2, 18). |
-| `buy_unit(run: RunState, cid: String)` | static func | Buys one unit of a class if possible; returns true on success. |
-| `unit_batch(run: RunState, cid: String, mode: int)` | static func | Units one MajiMon buy click takes in a buy mode (MC Round 3): x1 = 1, x10 = up to 10, Max = as many as |
-| `buy_units(run: RunState, cid: String, mode: int)` | static func | Buys a MajiMon buy click's units (unit_batch); returns true when at least one was bought. |
-| `evolve_req()` | static func | Base units needed for Evolve. |
-| `evolve_fee(run: RunState, cid: String)` | static func | Evolve fee: the next unit's price x evolve_fee_units (GDD 4.3). |
-| `evolve_ready(run: RunState, cid: String)` | static func | Evolve node owned and enough base units (the fee is checked separately). |
-| `evolve(run: RunState, cid: String)` | static func | Evolves a class: spends evolve_req base units and the fee; Twin Evolution may give 2 stars. Returns success. |
+| `evolve_price(run: RunState, cid: String)` | static func | MonCoin price of the class's next Evolve stage (Round 47 B): the first Evolve, then each later star; Merge Mastery |
+| `can_evolve(run: RunState, cid: String)` | static func | The class's Evolve node is owned and its MajiMon is on the field (base or Evolved; a later star needs the same). |
+| `evolve(run: RunState, cid: String)` | static func | Evolves a class's MajiMon for MonCoin: the base form becomes the Evolved form, or an Evolved one gains a star; Twin |
 | `spendable(run: RunState)` | static func | MonCoin auto-buy may use: the balance minus the Fusion Reserve bank (the bank never exceeds the balance). |
-| `cheapest_price(run: RunState)` | static func | Cheapest next purchase of the run (an upgrade level or a unit; INF when none): the no-purchase hint uses it. |
-| `auto_spend(run: RunState, force := false)` | static func | Auto-spend (GDD 5.4, same order as sim.spend): Evolve first, then the cheapest affordable candidate, Fusion last. It |
-| `distribute(run: RunState)` | static func | Auto-distribute (Revive stop button, decision 13 Dec 2026 (4)): the auto-spend's cheapest-first loop over upgrades, |
-| `_buy_loop(run: RunState, force: bool, upgrades: bool, recruit: bool, evolving: bool)` | static func | Steps 1-2 of the auto-spend: Evolve when ready, else the cheapest open candidate, until nothing is affordable. |
+| `cheapest_price(run: RunState)` | static func | Cheapest next purchase of the run (an upgrade level or an Evolve stage; INF when none): the no-purchase hint uses it. |
+| `auto_spend(run: RunState, force := false)` | static func | Auto-spend (GDD 5.4, same order as sim.spend): the cheapest affordable candidate (Evolve weighed by |
+| `_buy_loop(run: RunState, force: bool, upgrades: bool, evolving: bool)` | static func | Step 2 of the auto-spend: the cheapest open candidate (Evolve weighed by evolve_spend_weight), until the chosen one is |
 
 ### game/scripts/systems/unit_anim.gd
 
@@ -2666,7 +2656,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `BOT_WARES` | const | Simulator preference order of the Merchant's wares (content.WARES sim_rank). |
 | `_playtest_shop(run: RunState)` | func | The playtest bot at the Merchant (GDD 5.4.1), the simulator's player: while an offer waits it sets sim_shop_save of |
 | `_playtest_hands(rng: RandomNumberGenerator)` | func | The playtest bot's hands (GDD 3.10): opens sim_chest_collect of the chests. |
-| `_purchase_count(run: RunState)` | func | Purchases made in a run so far: Upgrade levels plus units bought (the playtest bot's activity counter). |
+| `_purchase_count(run: RunState)` | func | Purchases made in a run so far: Upgrade levels plus Evolve stars (the playtest bot's activity counter). |
 | `_playtest_buy_nodes(policy: String, rng: RandomNumberGenerator)` | func | Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns |
 | `_run_soft_cap()` | func | GDD 5.2 soft cap: Upgrade levels above the cap stay buyable at a surcharge, so MonCoin always has a use. |
 | `_run_integers()` | func | GDD 3.9 integer rule: enemy HP, hero HP, Stamina maximum, hits, coins and prices are whole numbers. |
@@ -2681,9 +2671,9 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_guide()` | func | player does the thing, an info guide with "Got it"; each shows once; the switch in Settings turns them off. |
 | `_run_audio()` | func | Element Affinity (GDD 6): a class takes its element's bonus, a Fusion takes the bonuses of both elements multiplied. |
 | `_run_affinity()` | func |  |
-| `_run_prices()` | func | GDD 4.2, 6.3: every class has its own unit price; a higher tier of a Node chain costs more than the second-to-last |
+| `_run_prices()` | func | GDD 4.2, 6.3: every class has its own Power and Evolve price; a higher tier of a Node chain costs more than the second-to-last |
 | `_run_depth()` | func | (own price growth, no cap, skill damage), exclusive Nodes, class Bonds, Kinship and the Echo branch. |
-| `_run_army()` | func | GDD 4.2-4.4 / 5.4: unit prices and cap, Evolve rules, passives, auto-spend order and automation gating. |
+| `_run_army()` | func | GDD 4.2-4.4 / 5.4: one MajiMon per class, its Power, Evolve by MonCoin, passives, auto-spend and automation gating. |
 | `_run_backline()` | func | GDD 3.1: Majimon skip the back row while a front enemy is up; Backline Focus classes aim at it first. |
 | `_run_volley()` | func | Focus / Spread volley (GDD 4.2): shares always sum to 1; Focus hits one enemy, Spread splits over the nearest, |
 | `_run_boss()` | func | Boss kit (GDD 3.4): the damage budget keeps the average boss DPS, Phase 2, regen, Armor Stance, summons, projectiles. |
@@ -2698,7 +2688,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_card_fx()` | func | Card mechanics (GDD 9.5): conditional damage, Chilling Field, Permafrost, Tremor Echo, Wildfire, Magma Tempest, |
 | `_run_scenarios()` | func | GDD 15.6-B #7: fixed armies at F30/F60/F100 - Army.expected equals sim.compute_power (1e-9); |
 | `_run_power()` | func | Act 2 power vectors (GDD 4.5, 7.3): Fusion forms, Star Resonance, Fusion Overdrive, Passive Mastery, advantage once, |
-| `_run_fusion()` | func | GDD 4.5 / 5.4: Fusion Table (stars, unit power, fee, Collection), weighted stars, auto order, Reserve, Excluded |
+| `_run_fusion()` | func | GDD 4.5 / 5.4: Fusion Table (stars, return to base form, fee, Collection), weighted stars, auto order, Reserve, Excluded |
 | `_run_rebirth()` | func | GDD 7.1-7.4: gate and Rebirth resets, RC tree rules, Remembered Path, Mutate Abundance, Keep Merge, Eternal Power, |
 | `_kill_boss(F: int)` | func | Kills the boss of floor F at once (dev jump, enemies cleared, reward order of a real kill). |
 | `_run_endless()` | func | GDD 8 + test 6 (15.6-B): R10 gate -> F200 -> Crown; Endless RC thresholds paid once; Ascension charges, band and |
@@ -2880,19 +2870,19 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 3.10. Oyuncunun Elleri: Yüklü Saldırı ve Sandık
 - 4. Majimon Sistemi: Sınıflar, Evolve ve Elemental Fusion
   - 4.1. Temel Sınıflar ve Taban Statlar
-  - 4.2. Satın Alma ve Öz Birikimi (sınırsız ordu)
-  - 4.3. Evolve (Tier 2)
+  - 4.2. Sınıf Başına Tek MajiMon (karar 17 Aralık 2026, Round 47 A)
+  - 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B)
   - 4.4. Pasifler
   - 4.5. Elemental Fusion (Tier 3, Act 2)
   - 4.6. Fusion Kataloğu (28)
 - 5. Ekonomi, Para Birimleri ve Sayısal Denge Modeli
   - 5.1. Dört Para Birimi
   - 5.2. Realm Upgrade Menüsü (MonCoin, run içi)
-  - 5.3. Birim, Evolve ve Fusion Fiyatları
+  - 5.3. Birim Eşdeğeri, Evolve ve Fusion Fiyatları
   - 5.4. Harcama Önceliği ve Otomasyon
   - 5.4.1. MonCoin'e Anlamlı Harcama: Tüccar ve Skill Mastery
   - 5.5. Matematiksel Omurga (neden bu sayılar)
-- 6. Normal Node Ağacı (119 Node)
+- 6. Normal Node Ağacı (128 Node)
   - 6.1. Mimari, Satın Alma ve Respec
   - 6.2. Prolog ve Root
   - 6.3. Fiyat Üretimi (tek formül)
@@ -2971,7 +2961,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 392 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 384 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)
@@ -3015,11 +3005,11 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/boss_abilities.json` | nesne, 10 anahtar: heavy_strike, multi_strike, projectile_volley, armor_stance, regen, breath_cone, … |
 | `godot_data/cards.json` | nesne, 7 anahtar: rarities, rarity_weights, luck1_delta, luck2_delta, mythic_awakening_mult, rarity_colors, … |
 | `godot_data/classes.json` | liste, 9 kayıt |
-| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, act2, crown |
+| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, crown, act2 |
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
-| `godot_data/nodes.json` | liste, 119 kayıt |
-| `godot_data/params.json` | nesne, 264 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/nodes.json` | liste, 128 kayıt |
+| `godot_data/params.json` | nesne, 265 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

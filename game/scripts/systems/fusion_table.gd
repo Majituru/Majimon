@@ -42,8 +42,9 @@ static func can_fuse(run: RunState, fid: String) -> bool:
 		and Formulas.can_afford(run.moncoin, fee(run))
 
 
-## Fuses a recipe (GDD 4.5): one star and its unit power from NovajiMon and both elements, plus the fee; the Fusion
-## gains a star and that power. A first fusion of the recipe joins the Collection. Returns success.
+## Fuses a recipe (GDD 4.5): one star from NovajiMon and both elements, plus the fee; the Fusion gains a star (its power
+## follows the parts' Power levels). A part left without stars goes back to its base form (Round 47 A). A first fusion
+## of the recipe joins the Collection. Returns success.
 static func fuse(run: RunState, fid: String) -> bool:
 	if not can_fuse(run, fid):
 		return false
@@ -51,19 +52,14 @@ static func fuse(run: RunState, fid: String) -> bool:
 	run.moncoin = maxf(0.0, run.moncoin - cost)
 	run.fusion_bank = clampf(run.fusion_bank - cost, 0.0, run.moncoin)   # fees use the Fusion Reserve first
 	var ab := elements(fid)
-	var spent := {}
 	for cid: String in ["naji", ab[0], ab[1]]:
-		var u := float(run.evo_units[cid]) / int(run.evo_stars[cid])   # power of one star
 		run.evo_stars[cid] = int(run.evo_stars[cid]) - 1
-		run.evo_units[cid] = float(run.evo_units[cid]) - u
-		spent[cid] = u
+		if int(run.evo_stars[cid]) <= 0:
+			run.base[cid] = 1
 	if not run.fusions.has(fid):
-		run.fusions[fid] = {"stars": 0, "units_naji": 0.0, "units_a": 0.0, "units_b": 0.0}
+		run.fusions[fid] = {"stars": 0}
 	var f: Dictionary = run.fusions[fid]
 	f["stars"] = int(f["stars"]) + 1
-	f["units_naji"] = float(f["units_naji"]) + float(spent["naji"])
-	f["units_a"] = float(f["units_a"]) + float(spent[ab[0]])
-	f["units_b"] = float(f["units_b"]) + float(spent[ab[1]])
 	var discovered := Profile.discover_fusion(fid)
 	Profile.bump("fusions_made")
 	EventBus.fusion_made.emit(fid, int(f["stars"]), discovered)
@@ -73,7 +69,7 @@ static func fuse(run: RunState, fid: String) -> bool:
 
 
 ## The recipe the auto order makes next (sim.fuse_all): needs a NovajiMon star and two Evolved elements; recipes not
-## yet made this run come first (passive stacking), then the pair with the most unit power per star; ties go to the
+## yet made this run come first (passive stacking), then the pair with the highest Power levels; ties go to the
 ## later element names. favorites_only limits it to the profile's favourites. "" when none.
 static func auto_choice(run: RunState, favorites_only := false) -> String:
 	if int(run.evo_stars["naji"]) <= 0:
@@ -91,8 +87,7 @@ static func auto_choice(run: RunState, favorites_only := false) -> String:
 			if fid == "" or (favorites_only and not Profile.fusion_favorites.has(fid)):
 				continue
 			var ab := elements(fid)
-			var power := float(run.evo_units[ab[0]]) / int(run.evo_stars[ab[0]]) \
-				+ float(run.evo_units[ab[1]]) / int(run.evo_stars[ab[1]])
+			var power := run.level("cp:" + ab[0]) + run.level("cp:" + ab[1])
 			var key: Array = [0 if run.fusions.has(fid) else 1, power, ab[0], ab[1]]
 			if best == "" or _key_greater(key, best_key):
 				best = fid

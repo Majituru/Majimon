@@ -167,7 +167,7 @@ SHEETS_DOC = [
     ("Dusmanlar", "Düşman rolleri, kat deseni ve bir kattaki toplam coin birimi (p_floor_coin_units)."),
     ("Kat_Tablosu", "F1–F200 ve Endless örnek katları: düşman HP/hasar, Boss HP, taban ve oyuncu (Rebirth çarpanlı) düşümleri, Stipend, Fusion ücreti."),
     ("Upgrade", "Realm Upgrade satırları, seviye fiyatları ve M(L)/V(L)/P(L) güç eğrileri."),
-    ("Birimler", "Majimon birim fiyatı (sınıf başına k. birim) ve kümülatif maliyet."),
+    ("Birimler", "Round 47: sınıf başına tek MajiMon; MajiMon Power seviyesinin birim eşdeğeri."),
     ("Stamina", "Stamina (run saati): bölgenin ilk ve son katındaki saniyelik tüketim, element avantajı ve Rebirth başına taban Max Stamina."),
     ("Siniflar", "9 sınıfın temel/evolved statları, temel DPS ve 8 pasif."),
     ("Fusion", "28 Fusion tarifi; malzeme Evolved adları formülle bulunur."),
@@ -464,17 +464,14 @@ ws.freeze_panes = ws.cell(row=HR + 1, column=2)
 # ===========================================================================
 # 7) Birimler
 # ===========================================================================
-ws = sheet("Birimler", [10, 16, 18, 16])
-title(ws, "Majimon Birim Fiyatı", "k. birim (0'dan) = round_coin(p_unit_cost_base × p_unit_cost_growth^k × p_unit_cost_accel^(k²)). Evolve ücreti = round_coin(ham fiyat × p_evolve_fee_units).")
-hdr(ws, 4, ["k (sahip olunan)", "Sıradaki birim fiyatı", "Kümülatif (k+1 birim)", "Evolve ücreti (bu noktada)"])
+ws = sheet("Birimler", [10, 18])
+title(ws, "MajiMon birim eşdeğeri (Round 47)", "Sınıf başına tek MajiMon, alım yok. Gücü eski ordunun birim sayısı yerine MajiMon Power seviyesinden gelen birim eşdeğeriyle ölçeklenir: 1 + p_cp_unit_coef × L^p_cp_unit_exp. Evolve fiyatı = katın p_evolve_cost_floors katlık MonCoin geliri × p_evolve_cost_growth^yıldız × sınıfın price'ı.")
+hdr(ws, 4, ["L (Power)", "Birim eşdeğeri"])
 r = 4
-for k in range(0, 61):
+for L in range(0, 101):
     r += 1
-    put(ws, r, 1, k, "in")
-    raw = "p_unit_cost_base*p_unit_cost_growth^A%d*p_unit_cost_accel^(A%d*A%d)" % (r, r, r)
-    put(ws, r, 2, "=" + roundc(raw), "calc", FMT_BIG)
-    put(ws, r, 3, "=B%d" % r if k == 0 else "=C%d+B%d" % (r - 1, r), "calc", FMT_BIG)
-    put(ws, r, 4, "=" + roundc(raw + "*p_evolve_fee_units"), "calc", FMT_BIG)
+    put(ws, r, 1, L, "in")
+    put(ws, r, 2, "=1+p_cp_unit_coef*A%d^p_cp_unit_exp" % r, "calc", FMT_RATIO)
 ws.freeze_panes = "A5"
 
 # ===========================================================================
@@ -634,7 +631,7 @@ for n in C.NODES:
                                  "INDEX(anc_c,MATCH({t},anc_tf,1))+(INDEX(anc_c,MATCH({t},anc_tf,1)+1)-INDEX(anc_c,MATCH({t},anc_tf,1)))"
                                  "*({t}-INDEX(anc_tf,MATCH({t},anc_tf,1)))/(INDEX(anc_tf,MATCH({t},anc_tf,1)+1)-INDEX(anc_tf,MATCH({t},anc_tf,1)))))"
                     .format(t=D), "calc", "0.0000")
-                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale+p_node_cost_stretch*MAX(0,%s-10)/90+p_node_cost_lift*MIN(1,MAX(0,%s-10)/10))"
+                put(wsL, rL, 6, "=10^(%s+p_node_cost_scale+p_node_cost_stretch*MAX(0,%s-10)/90+p_node_cost_lift*MIN(1,MAX(0,%s-10)/p_node_cost_lift_span))"
                     % (E, D, D), "calc", FMT_BIG)
                 put(wsL, rL, 7, "=" + roundp(Fh), "calc", FMT_INT)
             else:
@@ -655,7 +652,12 @@ for n in C.NODES:
             else:   # merdiven: her seviye en az onceki x g (g L1 fiyatindan), en az +1
                 g = "MAX(p_node_ladder_min,p_node_ladder_ratio-p_node_ladder_drop*LOG10($H$%d))" % first_row
                 need = "MAX(%s,H%d+1)" % (roundp("H%d*%s" % (rL - 1, g)), rL - 1)
-                put(wsL, rL, 8, "=IF(G%d>=%s,G%d,%s)" % (rL, need, rL, need), "calc", FMT_INT)
+                c = "IF(G%d>=%s,G%d,%s)" % (rL, need, rL, need)
+                t0, t1 = n["level_tf"][L - 2], n["level_tf"][L - 1]
+                if (t0 is not None and t1 is not None and C.PARAMS["node_spike_from_tf"] <= t1 <= C.PARAMS["node_spike_to_tf"]
+                        and t1 - t0 <= C.PARAMS["node_spike_gap"]):   # sicrama tavani (content.apply_ladders, 13 Aralik 2026 (6))
+                    c = "MIN(%s,MAX(%s,%s))" % (c, need, roundp("H%d*MAX(%s,p_node_spike_max)" % (rL - 1, g)))
+                put(wsL, rL, 8, "=" + c, "calc", FMT_INT)
         put(wsL, rL, 9, n["costs"][L - 1], "note", FMT_INT)
         put(wsL, rL, 10, '=IF(ABS(H%d-I%d)<=1E-9*MAX(1,ABS(I%d)),"✔","✘")' % (rL, rL, rL), "calc")
     last_row = rL

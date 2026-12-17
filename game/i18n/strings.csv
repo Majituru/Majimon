@@ -103,15 +103,13 @@ ui.buy.detail_hp,Lv {level} · HP ×{mult}
 ui.buy.overcap,"Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes (Node Tree, Utility branch, left) raise the cap."
 ui.buy.detail_cap,{detail} · cap {cap}
 ui.buy.detail_overcap,{detail} · over cap
-ui.majimon.owned,Owned: {count}
 ui.majimon.evolve,Evolve
-ui.majimon.evolve_ready,Evolve ready!
-ui.majimon.army,Army {count}
 ui.majimon.only_unlocked,Only unlocked classes
-ui.majimon.buy,Buy · {cost}
-ui.majimon.buy_n,Buy x{count} · {cost}
-ui.majimon.evolve_progress,Evolve {have}/{req}
 ui.majimon.evolve_cost,Evolve · {cost}
+ui.majimon.star_cost,★{stars} · {cost}
+ui.majimon.evolve_unknown,?
+ui.majimon.evolve_unknown_tip,Buy this class's Evolve node in the Node Tree to unlock its evolution.
+ui.majimon.evolve_tip,Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price.
 ui.majimon.on_field,{form} ★{stars} on the field
 ui.majimon.evolved,{form} evolved! ★{stars}
 ui.majimon.focus,Focus
@@ -136,7 +134,7 @@ ui.fusion.exclude_tip,Auto-buy never buys or evolves these classes.
 ui.fusion.ready,Ready
 ui.fusion.unknown,???
 ui.fusion.undiscovered,Undiscovered recipe
-ui.fusion.pick,Pick NovajiMon and two Evolved Majimon.
+ui.fusion.pick,Pick NovajiMon and two Evolved Majimon. Each gives one star; a MajiMon left without stars returns to its base form.
 ui.fusion.discovered,Discovered {count}/{total}
 ui.fusion.favorite_tip,Click a discovered recipe to add it to Favorites.
 ui.fusion.no_favorites,No favourites yet. Add them in the Collection.
@@ -167,13 +165,11 @@ ui.auto.strike_tip,"The hero aims and strikes by itself, {rate} times a second. 
 ui.hud.auto_strike_on,Auto-Strike on
 ui.hud.auto_strike_off,Auto-Strike off
 ui.auto.upgrades,Upgrades
-ui.auto.units,Majimon
 ui.auto.cards,Cards
 ui.auto.upgrades_tip,"Buys Realm Upgrades, cheapest first, while you have MonCoin."
-ui.auto.units_tip,"Buys and evolves Majimon, cheapest first, while you have MonCoin. Skips Excluded Classes."
 ui.auto.cards_tip,Takes the highest-rarity card for you.
 ui.auto.wave,Start
-ui.auto.wave_tip,"After Revive, spends your MonCoin like Auto-distribute (Majimon and upgrades), then starts the floor by itself. Waits while a card is waiting."
+ui.auto.wave_tip,"After Revive, starts the floor by itself (Auto-Upgrade spends your MonCoin first when it is on). Waits while a card is waiting."
 ui.auto.locked,Unlock: {node}
 ui.auto.locked_later,Not in the Node Tree: this switch unlocks later in your journey.
 ui.cutscene.skip,Skip
@@ -253,8 +249,6 @@ ui.climb.overrun,OVERRUN
 ui.climb.blitz_reward,Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin
 ui.climb.prep,"Spend your MonCoin, then start the floor."
 ui.hud.start_wave,Start Floor
-ui.hud.auto_distribute,Auto-distribute
-ui.hud.auto_distribute_tip,"Spend your MonCoin on the cheapest buys first, across every row."
 ui.nodes.start_floor,Start: Floor {floor}
 ui.nodes.start_floor_tip,The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.
 ui.climb.resolve,Resolve x{count}
@@ -349,12 +343,10 @@ ui.guide.ok,Got it
 ui.guide.skip,Skip
 ui.guide.upgrades.title,Spend your MonCoin
 ui.guide.upgrades,You have enough MonCoin for an Upgrade. Click the price button of Mouse Attack: every level makes your strikes hit harder for this run.
-ui.guide.buy_majimon.title,Your first Majimon
-ui.guide.buy_majimon,You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.
 ui.guide.card_ready.title,A card is waiting
 ui.guide.card_ready,Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.
 ui.guide.evolve.title,Ready to Evolve
-ui.guide.evolve,You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.
+ui.guide.evolve,You can afford to Evolve this MajiMon. Click Evolve: it becomes its stronger Evolved form for the rest of this run.
 ui.guide.fusion.title,Fusion is possible
 ui.guide.fusion,NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe.
 ui.guide.chest.title,A chest dropped!
@@ -368,7 +360,7 @@ ui.guide.over_cap,"This upgrade is over its cap, so every new level costs much m
 ui.guide.auto_strike.title,Auto-Strike
 ui.guide.auto_strike,"The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off."
 ui.guide.start_wave.title,Ready when you are
-ui.guide.start_wave,"Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Floor to begin."
+ui.guide.start_wave,"Nothing attacks while you prepare. Spend your MonCoin on Upgrades (and Evolve), then click Start Floor to begin."
 ui.settings.guides,Guides
 ui.settings.guides_tip,"Pause the game and show how a new feature works the first time you can use it. Each guide shows once on this computer, for every profile."
 ui.settings.guides_reset,Show guides again
@@ -376,7 +368,7 @@ ui.settings.guides_reset_tip,"Every guide shows once more, on every profile."
 ui.settings.guides_reset_done,Guides will show again
 ui.hint.mutatecoin,Region Bosses drop MutateCoin. Use it on special Nodes.
 ui.hint.boss_pass,Bosses you have beaten step aside. Their rewards are still yours.
-ui.hint.blitz,"The regions below your start floor are finished: you skip them. Their cards are yours and Head Start gave you MonCoin. Build your army, then press Start Floor."
+ui.hint.blitz,"The regions below your start floor are finished: you skip them. Their cards are yours and Head Start gave you MonCoin. Spend it, then press Start Floor."
 ui.hint.overrun,Overrun! Floors your army melts at once are crossed in a flash.
 ui.shop.button,Merchant
 ui.shop.title,Merchant
@@ -468,8 +460,8 @@ node.vitality_1.name,Vitality I
 node.vitality_1.desc,Hero Max HP +5 per level.
 node.regen_1.name,Regeneration I
 node.regen_1.desc,Regenerate 0.5% Max HP/s per level (cap 3%/s).
-node.recruit_1.name,Recruiter I
-node.recruit_1.desc,Majimon unit price -5% per level.
+node.recruit_1.name,Trainer I
+node.recruit_1.desc,MajiMon Power upgrade price -5% per level.
 node.unlock_water.name,Unlock: WajiMon
 node.unlock_water.desc,Unlocks the WajiMon class.
 node.regen_2.name,Regeneration II
@@ -480,8 +472,8 @@ node.water_passive.name,WajiMon Passive
 node.water_passive.desc,Activates the WajiMon Health Regen passive.
 node.unlock_life.name,Unlock: LiajiMon
 node.unlock_life.desc,Unlocks the LiajiMon class.
-node.recruit_2.name,Recruiter II
-node.recruit_2.desc,Majimon unit price -10% per level.
+node.recruit_2.name,Trainer II
+node.recruit_2.desc,MajiMon Power upgrade price -10% per level.
 node.evolve_water.name,Evolve: TsujiMon
 node.evolve_water.desc,Unlocks WajiMon → TsujiMon evolution.
 node.life_passive.name,LiajiMon Passive
@@ -494,8 +486,8 @@ node.second_wind.name,Second Wind
 node.second_wind.desc,"Once per run, survive lethal damage at 30% HP."
 node.vitality_4.name,Vitality IV
 node.vitality_4.desc,Hero Max HP +100% per level.
-node.recruit_3.name,Recruiter III
-node.recruit_3.desc,Majimon unit price -5% per level.
+node.recruit_3.name,Trainer III
+node.recruit_3.desc,MajiMon Power upgrade price -5% per level.
 node.sharp_click_1.name,Sharp Click I
 node.sharp_click_1.desc,Mouse Attack damage +1 per level.
 node.auto_strike.name,Auto-Strike
@@ -569,7 +561,7 @@ node.node_harvester_2.desc,NodeCoin gain +35% per level.
 node.void_passive.name,VajiMon Passive
 node.void_passive.desc,Activates the VajiMon Mouse Attack Area passive.
 node.merge_mastery.name,Merge Mastery
-node.merge_mastery.desc,Units needed to Evolve -1 per level (10 → 5). Evolved power scales with units spent.
+node.merge_mastery.desc,Evolve and every later ★ stage cost -8% MonCoin per level.
 node.coin_gain_3.name,Coin Gain III
 node.coin_gain_3.desc,MonCoin gain +100% per level.
 node.evolve_void.name,Evolve: SinjiMon
@@ -634,6 +626,24 @@ node.death_affinity.name,Death Affinity
 node.death_affinity.desc,"Death damage +40% per level: DajiMon, its Evolved form and every Fusion with Death. A Fusion multiplies the bonuses of both its elements."
 node.double_card.name,Double Card
 node.double_card.desc,20% chance to pick a 2nd card from the same offer after a boss.
+node.evo_start_naji.name,Evolved Start: NovajiMon
+node.evo_start_naji.desc,Every run starts with NajiMon already evolved into NovajiMon (★1).
+node.evo_start_water.name,Evolved Start: TsujiMon
+node.evo_start_water.desc,Every run starts with WajiMon already evolved into TsujiMon (★1).
+node.evo_start_life.name,Evolved Start: VerjiMon
+node.evo_start_life.desc,Every run starts with LiajiMon already evolved into VerjiMon (★1).
+node.evo_start_fire.name,Evolved Start: InfajiMon
+node.evo_start_fire.desc,Every run starts with FajiMon already evolved into InfajiMon (★1).
+node.evo_start_air.name,Evolved Start: HurjiMon
+node.evo_start_air.desc,Every run starts with AajiMon already evolved into HurjiMon (★1).
+node.evo_start_earth.name,Evolved Start: QuajiMon
+node.evo_start_earth.desc,Every run starts with EajiMon already evolved into QuajiMon (★1).
+node.evo_start_void.name,Evolved Start: SinjiMon
+node.evo_start_void.desc,Every run starts with VajiMon already evolved into SinjiMon (★1).
+node.evo_start_light.name,Evolved Start: RadjiMon
+node.evo_start_light.desc,Every run starts with LajiMon already evolved into RadjiMon (★1).
+node.evo_start_death.name,Evolved Start: ReajiMon
+node.evo_start_death.desc,Every run starts with DajiMon already evolved into ReajiMon (★1).
 node.kinship.name,Kinship
 node.kinship.desc,Majimon damage +2% per level for every different Majimon class on the field.
 node.bond_radiant.name,Radiant Bond
@@ -670,10 +680,10 @@ node.echo_legacy.name,Echo of Legacy
 node.echo_legacy.desc,NodeCoin gain +8% per level. Opens with Rebirth 8.
 rb.rb_elemental_fusion.name,Elemental Fusion (Root)
 rb.rb_elemental_fusion.desc,"Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick."
-rb.rb_auto_recruit.name,Auto-Recruit Majimon
-rb.rb_auto_recruit.desc,Buys unlocked Majimon cheapest-first while MonCoin allows.
+rb.rb_auto_recruit.name,Veteran Squad
+rb.rb_auto_recruit.desc,"Every run, each MajiMon's Power row starts at level 3."
 rb.rb_auto_evolve.name,Auto-Evolve
-rb.rb_auto_evolve.desc,Evolves Majimon that reach the required count.
+rb.rb_auto_evolve.desc,"While Auto-Upgrade is on, Evolve and later ★ stages are bought too, cheapest first."
 rb.rb_swift_return.name,Swift Return
 rb.rb_swift_return.desc,Every run starts with 10 more floors' MonCoin income of its start floor (adds to Head Start).
 rb.rb_auto_fusion.name,Auto-Fusion Favorite
@@ -691,9 +701,9 @@ rb.rb_node_overflow.desc,"NodeCoin floor growth base 1.18 → 1.19 (~x2.3 at F10
 rb.rb_keep_merge.name,Keep Merge Mastery
 rb.rb_keep_merge.desc,Merge Mastery levels are kept through Rebirth.
 rb.rb_star_resonance.name,Star Resonance
-rb.rb_star_resonance.desc,Each Evolved/Fusion unit gains +25% damage per weighted star (a Fusion star counts as 3; additive).
+rb.rb_star_resonance.desc,Each Evolved/Fusion MajiMon gains +25% damage per weighted star (a Fusion star counts as 3; additive).
 rb.rb_twin_evolution.name,Twin Evolution
-rb.rb_twin_evolution.desc,25% chance to gain +2 stars instead of +1 when evolving (bonus star carries the same unit power).
+rb.rb_twin_evolution.desc,25% chance to gain +2 stars instead of +1 when evolving (the bonus star counts as one more ★ stage).
 rb.rb_fusion_overdrive.name,Fusion Overdrive
 rb.rb_fusion_overdrive.desc,Fusion power transfer +30% (up to 155% with Synergy).
 rb.rb_passive_mastery.name,Passive Mastery
@@ -1167,7 +1177,7 @@ ach.deep_roots.desc,Own 100 Node levels.
 ach.mythic_draw.name,Mythic Draw
 ach.mythic_draw.desc,Pick a Mythic card.
 ach.legion.name,Legion
-ach.legion.desc,Own 100 units of a single class in one run.
+ach.legion.desc,Raise one MajiMon Power row to level 100 in one run.
 ach.card_collector.name,Card Collector
 ach.card_collector.desc,Pick 100 cards.
 ach.swift_justice.name,Swift Justice
@@ -1247,7 +1257,7 @@ ach.small_squad.desc,Unlock 3 Majimon classes.
 ach.big_family.name,Big Family
 ach.big_family.desc,Unlock 6 Majimon classes.
 ach.platoon.name,Platoon
-ach.platoon.desc,Own 25 units of a single class in one run.
+ach.platoon.desc,Raise one MajiMon Power row to level 20 in one run.
 ach.evolution_expert.name,Evolution Expert
 ach.evolution_expert.desc,Evolve Majimon 25 times.
 ach.sprouting.name,Sprouting

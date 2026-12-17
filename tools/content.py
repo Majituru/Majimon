@@ -211,18 +211,19 @@ PARAMS = {
     "shop_price_growth": 1.5,          # ayni mal bu run'da her alindiginda fiyati x1.5
     "sim_shop_save": 0.3,              # sim oyuncusu teklif acikken gelirinin %30'unu mal icin biriktirir
 
-    # --- Majimon satin alma ---
-    "unit_cost_base": 20.0,
-    "unit_cost_growth": 1.20,
-    "unit_cost_accel": 1.04,           # UnitCost(k) = taban x 1.20^k x 1.04^(k^2): ordu sinirsiz, egri dogal olarak ~x20-x40'ta durur
-    "stack_tier_volley": 3,            # xN esikleri (GDD 4.2): x3 coklu atis gorseli
-    "stack_tier_trail": 6,             # x6 buyuk atis + iz gorseli; x10 halka = Evolve hazir (evolve_req)
+    # --- MajiMon: sinif basina tek MajiMon, alim yok (Round 47 A, karar 17 Aralik 2026) ---
+    "cp_unit_coef": 2.6,               # birim esdegeri = 1 + 2.6 x (MajiMon Power seviyesi)^0.67: eski ordunun sinif basina
+    "cp_unit_exp": 0.67,               #   birim sayisi (sim: F12 ~14, F50 ~37, F100 ~58) Power seviyesine baglandi
+    "stack_tier_volley": 3,            # birim esdegeri esikleri (GDD 4.2): x3'ten coklu atis gorseli
+    "stack_tier_trail": 6,             # x6'dan buyuk atis + iz gorseli
     "volley_bolts": 3,                 # x3'ten (ve Evolved formda) atis bu kadar parcadir; Spread modunda parcalar farkli dusmanlara gider
     "volley_focus_default": 1,         # 1 = sinif ilk kez acildiginda Focus (tum parcalar tek dusmana), 0 = Spread
-    "evolve_req_base": 10,
-    "evolve_req_min": 5,
-    "evolve_power_mult": 1.5,          # Evolved form = harcanan birim gucu x1.5
-    "evolve_fee_units": 1.0,           # Evolve ucreti = o sinifin siradaki birim fiyati x1
+    "evolve_power_mult": 1.5,          # Evolved form = temel formun gucu x1.5
+    "evolve_star_bonus": 0.5,          # Evolved'in her sonraki yildiz asamasi gucu +%50 artirir
+    "evolve_cost_floors": 2.0,         # Evolve fiyati (Round 47 B) = o katin 2 katlik MonCoin geliri x sinifin price'i
+    "evolve_cost_growth": 4.0,         #   x 4^yildiz (her sonraki yildiz asamasi 4 kat pahali)
+    "evolve_spend_weight": 0.2,        # harcama algoritmasi (sim + otomasyon): Evolve fiyati x0.2 ile tartilir; en ucuz gorunurse ona biriktirilir
+    "veteran_power_levels": 3,         # RC Veteran Squad (eski Auto-Recruit): her MajiMon run'a bu kadar Power seviyesiyle baslar
 
     # --- Fusion ---
     "fusion_transfer_base": 1.00,
@@ -539,12 +540,9 @@ CLASSES = [
 UNIT_DMG_SCALE = 0.25
 # Ordu esnetmesi (kullanici karari 14 Aralik 2026 (1), MC Round 26: "10 units hitting 3 instead of 3 units hitting 10";
 # Fusion icin 30+ NajiMon olagan olmali): birim ARMY_STRETCH kat zayif, fiyat egrisi k ekseninde ARMY_STRETCH kat esner
-# (UnitCost'un tabani / f, buyumesi ^(1/f), ivmesi ^(1/f^2); sinifin price_step'i ^(1/f)). Ayni MonCoin ile f kat birim,
-# ayni toplam guc; sinif basina birim F50'de ~15 -> ~37.
+# (sinifin price_step'i ^(1/f)). Round 47 A (17 Aralik 2026) birim alimini kaldirdi; birim hasari ayni kalir, birim
+# sayisinin yerini MajiMon Power seviyesinden gelen birim esdegeri (sim.class_units) alir.
 ARMY_STRETCH = 2.5
-PARAMS["unit_cost_base"] = 20.0 / ARMY_STRETCH
-PARAMS["unit_cost_growth"] = round(1.20 ** (1.0 / ARMY_STRETCH), 6)
-PARAMS["unit_cost_accel"] = round(1.04 ** (1.0 / ARMY_STRETCH ** 2), 6)
 for _c in CLASSES:
     _c["dmg"] = round(_c["dmg"] * UNIT_DMG_SCALE / ARMY_STRETCH, 3)
     _c["price_step"] = round(_c["price_step"] ** (1.0 / ARMY_STRETCH), 6)
@@ -701,8 +699,8 @@ NODES = [
     N("regen_1", "health", 1, 2, -1, "vitality_1", 5, 15, R_STD, [("regen_pct", 0.004)], "Regeneration I",
       "Saniyede Max HP'nin %%0.4'ü kadar can yenileme (seviye başına; tavan %%%s/sn)." % fmt_tr(100 * PARAMS["regen_cap"]),
       "Regenerate 0.4%% Max HP/s per level (cap %s%%/s)." % fmt_en(100 * PARAMS["regen_cap"])),
-    N("recruit_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("unit_cost_pct", -0.03)], "Recruiter I",
-      "Majimon birim fiyatı -%3 (seviye başına).", "Majimon unit price -3% per level."),
+    N("recruit_1", "health", 1, 2, 0, "vitality_1", 5, 60, R_ECO, [("power_cost_pct", -0.03)], "Trainer I",
+      "MajiMon Power satırlarının fiyatı -%3 (seviye başına).", "MajiMon Power upgrade price -3% per level."),
     N("unlock_water", "health", 1, 2, 1, "vitality_1", 1, 1, 1.0, [], "Unlock: WajiMon",
       "WajiMon sınıfını açar.", "Unlocks the WajiMon class.", currency="mc", unlocks=["class:water"]),
     N("regen_2", "health", 2, 3, -1, "regen_1", 5, 2500, R_STD, [("regen_mult_pct", 0.25)], "Regeneration II",
@@ -714,8 +712,8 @@ NODES = [
       unlocks=["passive:water"]),
     N("unlock_life", "health", 2, 4, -1, "regen_2", 1, 1, 1.0, [], "Unlock: LiajiMon",
       "LiajiMon sınıfını açar.", "Unlocks the LiajiMon class.", currency="mc", unlocks=["class:life"]),
-    N("recruit_2", "health", 2, 4, 0, "vitality_2", 5, 15000, R_ECO, [("unit_cost_pct", -0.04)], "Recruiter II",
-      "Majimon birim fiyatı -%4 (seviye başına).", "Majimon unit price -4% per level."),
+    N("recruit_2", "health", 2, 4, 0, "vitality_2", 5, 15000, R_ECO, [("power_cost_pct", -0.04)], "Trainer II",
+      "MajiMon Power satırlarının fiyatı -%4 (seviye başına).", "MajiMon Power upgrade price -4% per level."),
     N("evolve_water", "health", 2, 4, 1, "water_passive", 1, 1, 1.0, [], "Evolve: TsujiMon",
       "WajiMon → TsujiMon Evolve'unu açar.", "Unlocks WajiMon → TsujiMon evolution.", currency="mc", unlocks=["evolve:water"]),
     N("life_passive", "health", 2, 5, -1, "unlock_life", 1, 9000, 1.0, [], "LiajiMon Passive",
@@ -728,8 +726,8 @@ NODES = [
       "Her run'da 1 kez can 0'a inince %30 HP ile hayatta kalır.", "Once per run, survive lethal damage at 30% HP."),
     N("vitality_4", "health", 4, 7, 0, "second_wind", 5, 20000000, R_STD, [("hero_hp_pct", 0.80)], "Vitality IV",
       "Ana karakter Max HP +%80 (seviye başına).", "Hero Max HP +80% per level."),
-    N("recruit_3", "health", 4, 7, 1, "second_wind", 5, 40000000, R_ECO, [("unit_cost_pct", -0.05)], "Recruiter III",
-      "Majimon birim fiyatı -%5 (seviye başına).", "Majimon unit price -5% per level."),
+    N("recruit_3", "health", 4, 7, 1, "second_wind", 5, 40000000, R_ECO, [("power_cost_pct", -0.05)], "Trainer III",
+      "MajiMon Power satırlarının fiyatı -%5 (seviye başına).", "MajiMon Power upgrade price -5% per level."),
 
     # ---------------- ATTACK (Dogu) ----------------
     N("sharp_click_1", "attack", 1, 1, 0, "awakening", 5, 5, R_STD, [("mouse_dmg_add", 1)], "Sharp Click I",
@@ -819,9 +817,9 @@ NODES = [
       "NodeCoin kazanımı +%35 (seviye başına).", "NodeCoin gain +35% per level.", sim_w=1.2),
     N("void_passive", "utility", 2, 6, 2, "unlock_void", 1, 15000, 1.0, [], "VajiMon Passive",
       "VajiMon Mouse Attack alanı pasifini açar.", "Activates the VajiMon Mouse Attack Area passive.", unlocks=["passive:void"]),
-    N("merge_mastery", "utility", 3, 7, -1, "wave_rush", 5, 250000, R_ECO, [("evolve_req", -1)], "Merge Mastery",
-      "Evolve için gereken birim sayısı -1 (10 → 5). Evolved gücü harcanan birimle orantılıdır.",
-      "Units needed to Evolve -1 per level (10 → 5). Evolved power scales with units spent."),
+    N("merge_mastery", "utility", 3, 7, -1, "wave_rush", 5, 250000, R_ECO, [("evolve_cost_pct", -0.08)], "Merge Mastery",
+      "Evolve ve sonraki her ★ aşamasının MonCoin fiyatı -%8 (seviye başına).",
+      "Evolve and every later ★ stage cost -8% MonCoin per level."),
     N("coin_gain_3", "utility", 4, 7, 0, "node_harvester_2", 5, 15000000, R_ECO, [("moncoin_pct", 0.60)], "Coin Gain III",
       "MonCoin kazanımı +%60 (seviye başına).", "MonCoin gain +60% per level."),
     N("evolve_void", "utility", 3, 7, 2, "void_passive", 1, 1, 1.0, [], "Evolve: SinjiMon",
@@ -911,6 +909,36 @@ NODES = [
       grid=(2, 7)),
     N("double_card", "chance", 4, 7, -1, "card_luck_2", 1, 80000000, 1.0, [("double_card", 1)], "Double Card",
       "Boss kesince %20 şansla aynı tekliften 2. bir kart seçme hakkı.", "20% chance to pick a 2nd card from the same offer after a boss.", sim_w=0.8),
+
+    # Evolved Start (Round 47 B, karar 17 Aralik 2026): sinifin Evolve Node'undan (elementlerde Affinity'den) sonra, gec ve
+    # pahali; her run o sinifin MajiMon'u Evolved ★1 baslar (sim.start_army, Godot RunManager.start_army)
+    N("evo_start_naji", "naji", 4, 0, 0, "novaji_evolve", 1, 1, 1.0, [], "Evolved Start: NovajiMon",
+      "Her run NajiMon, Evolved formu NovajiMon olarak (★1) başlar.",
+      "Every run starts with NajiMon already evolved into NovajiMon (★1).", grid=(4, -3), sim_w=1.5),
+    N("evo_start_water", "health", 4, 0, 0, "water_affinity", 1, 1, 1.0, [], "Evolved Start: TsujiMon",
+      "Her run WajiMon, Evolved formu TsujiMon olarak (★1) başlar.",
+      "Every run starts with WajiMon already evolved into TsujiMon (★1).", grid=(1, -6), sim_w=1.5),
+    N("evo_start_life", "health", 4, 0, 0, "life_affinity", 1, 1, 1.0, [], "Evolved Start: VerjiMon",
+      "Her run LiajiMon, Evolved formu VerjiMon olarak (★1) başlar.",
+      "Every run starts with LiajiMon already evolved into VerjiMon (★1).", grid=(-1, -8), sim_w=1.5),
+    N("evo_start_fire", "attack", 4, 0, 0, "fire_affinity", 1, 1, 1.0, [], "Evolved Start: InfajiMon",
+      "Her run FajiMon, Evolved formu InfajiMon olarak (★1) başlar.",
+      "Every run starts with FajiMon already evolved into InfajiMon (★1).", grid=(6, 1), sim_w=1.5),
+    N("evo_start_air", "attack", 4, 0, 0, "air_affinity", 1, 1, 1.0, [], "Evolved Start: HurjiMon",
+      "Her run AajiMon, Evolved formu HurjiMon olarak (★1) başlar.",
+      "Every run starts with AajiMon already evolved into HurjiMon (★1).", grid=(8, 2), sim_w=1.5),
+    N("evo_start_earth", "utility", 4, 0, 0, "earth_affinity", 1, 1, 1.0, [], "Evolved Start: QuajiMon",
+      "Her run EajiMon, Evolved formu QuajiMon olarak (★1) başlar.",
+      "Every run starts with EajiMon already evolved into QuajiMon (★1).", grid=(-7, 1), sim_w=1.5),
+    N("evo_start_void", "utility", 4, 0, 0, "void_affinity", 1, 1, 1.0, [], "Evolved Start: SinjiMon",
+      "Her run VajiMon, Evolved formu SinjiMon olarak (★1) başlar.",
+      "Every run starts with VajiMon already evolved into SinjiMon (★1).", grid=(-9, 2), sim_w=1.5),
+    N("evo_start_light", "chance", 4, 0, 0, "light_affinity", 1, 1, 1.0, [], "Evolved Start: RadjiMon",
+      "Her run LajiMon, Evolved formu RadjiMon olarak (★1) başlar.",
+      "Every run starts with LajiMon already evolved into RadjiMon (★1).", grid=(1, 6), sim_w=1.5),
+    N("evo_start_death", "chance", 4, 0, 0, "death_affinity", 1, 1, 1.0, [], "Evolved Start: ReajiMon",
+      "Her run DajiMon, Evolved formu ReajiMon olarak (★1) başlar.",
+      "Every run starts with DajiMon already evolved into ReajiMon (★1).", grid=(2, 8), sim_w=1.5),
 
     # ---------------- PACT (Guney-Dogu diyagonali; Denge v4 adim 6): sinif baglari + odunlesimli, birbirini dislayan yollar ----
     N("kinship", "pact", 1, 1, 0, "awakening", 5, 100, R_STD, [("majimon_dmg_pct", 0.02)], "Kinship",
@@ -1037,12 +1065,12 @@ NODE_BY_ID = {n["id"]: n for n in NODES}
 NODE_ICON_BY_STAT = {
     "stamina_add": "stamina", "stamina_pct": "stamina", "stamina_drain_pct": "pace",
     "hero_hp_add": "heart", "hero_hp_pct": "heart_b", "regen_pct": "regen", "regen_mult_pct": "regen_b",
-    "unit_cost_pct": "recruit", "second_wind": "second_wind",
+    "power_cost_pct": "recruit", "second_wind": "second_wind",
     "mouse_dmg_add": "mouse_dmg", "mouse_dmg_pct": "mouse_dmg_b", "auto_strike": "auto_strike", "speed_all_pct": "speed",
     "majimon_dmg_pct": "majimon_dmg", "backline_focus": "backline", "skill_haste": "skill_haste", "dmg_all_pct": "might",
     "moncoin_pct": "coin", "armor_pts": "armor", "wave_density": "wave_density", "mouse_area_pct": "blast_radius",
     "auto_upgrade": "auto_upgrade", "head_start": "ware_coin_purse", "auto_wave_start": "blitz", "upgrade_cap": "upgrade_cap", "nodecoin_pct": "nodecoin",
-    "swift_march": "continuous", "enemy_speed_pct": "wave_rush_b", "evolve_req": "merge_b", "fusion_transfer": "fusion",
+    "swift_march": "continuous", "enemy_speed_pct": "wave_rush_b", "evolve_cost_pct": "merge_b", "fusion_transfer": "fusion",
     "crit_chance_add": "crit_chance", "crit_damage_add": "crit_damage", "card_luck_1": "card_luck", "card_luck_2": "card_luck_b",
     "lucky_drop": "lucky_drop", "card_rerolls": "reroll_b", "auto_pick_cards": "auto_pick", "trail_thin": "trail",
     "card_choices": "card_choice", "double_card": "double_card", "class_dmg_pct:naji": "naji_mastery",
@@ -1071,6 +1099,8 @@ def node_icon(n):
         return "majimon:" + i[7:]
     if i.startswith("evolve_"):
         return "majimon_evo:" + i[7:]
+    if i.startswith("evo_start_"):
+        return "majimon_evo:" + i[10:]
     if i.endswith("_passive"):
         return "elem_" + i[:-8]
     if i.endswith("_affinity"):
@@ -1098,6 +1128,8 @@ NODE_TF = {
     "bond_mire": 74, "marathoner": 80, "plunderer": 80, "bond_cycle": 90,
     "echo_might": 70, "echo_vigor": 80, "echo_fortune": 90, "echo_tempo": 100, "echo_endurance": 115, "echo_legacy": 130,
     "naji_mastery_1": 3, "naji_mastery_2": 60,
+    "evo_start_naji": 50, "evo_start_fire": 70, "evo_start_light": 74, "evo_start_water": 78, "evo_start_earth": 82,
+    "evo_start_air": 95, "evo_start_life": 100, "evo_start_void": 104, "evo_start_death": 108,
     "vitality_1": 2, "regen_1": 8, "recruit_1": 8, "water_passive": 22, "regen_2": 40, "vitality_2": 30,
     "life_passive": 55, "recruit_2": 50, "vitality_3": 75, "second_wind": 92, "vitality_4": 125, "recruit_3": 140,
     "endurance_1": 1, "endurance_2": 3, "endurance_3": 11, "endurance_4": 21, "endurance_5": 31, "endurance_6": 41,
@@ -1318,12 +1350,12 @@ REBIRTH_NODES = [
     dict(id="rb_elemental_fusion", path="root", cost=1, parent=None, name="Elemental Fusion (Root)",
          desc_tr="Fusion menüsünü, 3'lü Birleşim Masası'nı ve Fusion Koleksiyonu'nu açar. 1. Rebirth'te zorunlu ilk adım.",
          desc_en="Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick."),
-    dict(id="rb_auto_recruit", path="automation", cost=1, parent="rb_elemental_fusion", name="Auto-Recruit Majimon",
-         desc_tr="MonCoin oldukça açık Majimon'ları en ucuzdan başlayarak otomatik satın alır.",
-         desc_en="Buys unlocked Majimon cheapest-first while MonCoin allows."),
+    dict(id="rb_auto_recruit", path="automation", cost=1, parent="rb_elemental_fusion", name="Veteran Squad",
+         desc_tr="Her run, her MajiMon'un MajiMon Power satırı %d seviyeyle başlar." % PARAMS["veteran_power_levels"],
+         desc_en="Every run, each MajiMon's Power row starts at level %d." % PARAMS["veteran_power_levels"]),
     dict(id="rb_auto_evolve", path="automation", cost=1, parent="rb_auto_recruit", name="Auto-Evolve",
-         desc_tr="Gerekli sayıya ulaşan Majimon'ları otomatik Evolve eder.",
-         desc_en="Evolves Majimon that reach the required count."),
+         desc_tr="Auto-Upgrade açıkken Evolve ve sonraki ★ aşamaları da en ucuzdan sırayla otomatik alınır.",
+         desc_en="While Auto-Upgrade is on, Evolve and later ★ stages are bought too, cheapest first."),
     dict(id="rb_swift_return", path="automation", cost=1, parent="rb_auto_recruit", name="Swift Return",
          desc_tr="Her run, başlangıç katının %s katlık MonCoin geliriyle daha başlar (Head Start'a eklenir)." % fmt_tr(PARAMS["swift_return_head_start"]),
          desc_en="Every run starts with %s more floors' MonCoin income of its start floor (adds to Head Start)." % fmt_en(PARAMS["swift_return_head_start"])),
@@ -1347,11 +1379,11 @@ REBIRTH_NODES = [
     dict(id="rb_keep_merge", path="economy", cost=2, parent="rb_mutate_abundance_2", name="Keep Merge Mastery",
          desc_tr="Normal ağaçtaki Merge Mastery seviyeleri Rebirth'te sıfırlanmaz.", desc_en="Merge Mastery levels are kept through Rebirth."),
     dict(id="rb_star_resonance", path="power", cost=1, parent="rb_elemental_fusion", name="Star Resonance",
-         desc_tr="Her Evolved/Fusion birimi, ağırlıklı yıldız başına +%25 hasar alır (Fusion ★ = 3 yıldız; toplamsal).",
-         desc_en="Each Evolved/Fusion unit gains +25% damage per weighted star (a Fusion star counts as 3; additive)."),
+         desc_tr="Her Evolved/Fusion MajiMon'u, ağırlıklı yıldız başına +%25 hasar alır (Fusion ★ = 3 yıldız; toplamsal).",
+         desc_en="Each Evolved/Fusion MajiMon gains +25% damage per weighted star (a Fusion star counts as 3; additive)."),
     dict(id="rb_twin_evolution", path="power", cost=2, parent="rb_star_resonance", name="Twin Evolution",
-         desc_tr="Evolve yapıldığında %25 şansla +1 yerine +2 yıldız kazanılır (ikinci yıldız aynı birim gücünü taşır).",
-         desc_en="25% chance to gain +2 stars instead of +1 when evolving (bonus star carries the same unit power)."),
+         desc_tr="Evolve yapıldığında %25 şansla +1 yerine +2 yıldız kazanılır (ikinci yıldız bir ★ aşaması daha sayılır).",
+         desc_en="25% chance to gain +2 stars instead of +1 when evolving (the bonus star counts as one more ★ stage)."),
     dict(id="rb_fusion_overdrive", path="power", cost=2, parent="rb_star_resonance", name="Fusion Overdrive",
          desc_tr="Fusion'lara aktarılan güç +%30 (Synergy ile birlikte en fazla %155).", desc_en="Fusion power transfer +30% (up to 155% with Synergy)."),
     dict(id="rb_passive_mastery", path="power", cost=2, parent="rb_fusion_overdrive", name="Passive Mastery",
@@ -1620,9 +1652,9 @@ STAT_DEFS = {
     "lucky_drop":           ("add", 1.0, "Öldürmede 2x MonCoin+NodeCoin düşme şansı"),
     "crit_coin_bonus":      ("add", None, "Kritik vuruşla öldürülen düşmandan +MonCoin oranı"),
     # --- ordu / menü ---
-    "unit_cost_pct":        ("pct", None, "Majimon birim fiyatı çarpanı (Evolve ücreti dahil; Recruiter Node'ları, negatif)"),
+    "power_cost_pct":       ("pct", None, "MajiMon Power satırlarının fiyat çarpanı (Trainer Node'ları, negatif; Round 47 A'da birim fiyatının yerine)"),
     "upgrade_cap":          ("count", None, "Realm Upgrade yumuşak tavan eklentisi (taban 20; tavanın üstü pahalıdır)"),
-    "evolve_req":           ("count", None, "Evolve için gereken birim eklentisi (negatif; taban 10, en az 5)"),
+    "evolve_cost_pct":      ("pct", None, "Evolve ve sonraki ★ aşamalarının MonCoin fiyat çarpanı (Merge Mastery, negatif)"),
     "fusion_transfer":      ("add", None, "Fusion güç aktarım oranına eklenir (taban 1.00)"),
     "wave_density":         ("count", None, "Crowd Density: katın ek yuva grubu (seviye başına +density_slots yuva; taban floor_slots)"),
     "enemy_speed_pct":      ("pct", None, "Düşman yürüme hızı (Enemy Rush)"),
@@ -1847,15 +1879,13 @@ UI_STRINGS = {
     "ui.buy.overcap": "Above the cap (Lv {cap}): every level costs ×{mult} more. Upgrade Cap Nodes (Node Tree, Utility branch, left) raise the cap.",
     "ui.buy.detail_cap": "{detail} · cap {cap}",
     "ui.buy.detail_overcap": "{detail} · over cap",
-    "ui.majimon.owned": "Owned: {count}",
     "ui.majimon.evolve": "Evolve",
-    "ui.majimon.evolve_ready": "Evolve ready!",
-    "ui.majimon.army": "Army {count}",
     "ui.majimon.only_unlocked": "Only unlocked classes",
-    "ui.majimon.buy": "Buy · {cost}",
-    "ui.majimon.buy_n": "Buy x{count} · {cost}",
-    "ui.majimon.evolve_progress": "Evolve {have}/{req}",
     "ui.majimon.evolve_cost": "Evolve · {cost}",
+    "ui.majimon.star_cost": "★{stars} · {cost}",
+    "ui.majimon.evolve_unknown": "?",
+    "ui.majimon.evolve_unknown_tip": "Buy this class's Evolve node in the Node Tree to unlock its evolution.",
+    "ui.majimon.evolve_tip": "Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price.",
     "ui.majimon.on_field": "{form} ★{stars} on the field",
     "ui.majimon.evolved": "{form} evolved! ★{stars}",
     "ui.majimon.focus": "Focus",
@@ -1880,7 +1910,7 @@ UI_STRINGS = {
     "ui.fusion.ready": "Ready",
     "ui.fusion.unknown": "???",
     "ui.fusion.undiscovered": "Undiscovered recipe",
-    "ui.fusion.pick": "Pick NovajiMon and two Evolved Majimon.",
+    "ui.fusion.pick": "Pick NovajiMon and two Evolved Majimon. Each gives one star; a MajiMon left without stars returns to its base form.",
     "ui.fusion.discovered": "Discovered {count}/{total}",
     "ui.fusion.favorite_tip": "Click a discovered recipe to add it to Favorites.",
     "ui.fusion.no_favorites": "No favourites yet. Add them in the Collection.",
@@ -1913,13 +1943,11 @@ UI_STRINGS = {
     "ui.hud.auto_strike_on": "Auto-Strike on",
     "ui.hud.auto_strike_off": "Auto-Strike off",
     "ui.auto.upgrades": "Upgrades",
-    "ui.auto.units": "Majimon",
     "ui.auto.cards": "Cards",
     "ui.auto.upgrades_tip": "Buys Realm Upgrades, cheapest first, while you have MonCoin.",
-    "ui.auto.units_tip": "Buys and evolves Majimon, cheapest first, while you have MonCoin. Skips Excluded Classes.",
     "ui.auto.cards_tip": "Takes the highest-rarity card for you.",
     "ui.auto.wave": "Start",
-    "ui.auto.wave_tip": "After Revive, spends your MonCoin like Auto-distribute (Majimon and upgrades), then starts the floor by itself. Waits while a card is waiting.",
+    "ui.auto.wave_tip": "After Revive, starts the floor by itself (Auto-Upgrade spends your MonCoin first when it is on). Waits while a card is waiting.",
     "ui.auto.locked": "Unlock: {node}",
     "ui.auto.locked_later": "Not in the Node Tree: this switch unlocks later in your journey.",
     # Ara sahne
@@ -1985,7 +2013,7 @@ UI_STRINGS = {
     "ui.nodes.legend_locked": "Locked",
     "ui.nodes.branch.root": "Root",
     "ui.nodes.branch.naji": "NajiMon trunk",
-    "ui.nodes.branch.health": "Health & Army branch",   # Vitality, Regeneration, Recruiter (Majimon price), Water / Life
+    "ui.nodes.branch.health": "Health & Army branch",   # Vitality, Regeneration, Trainer (MajiMon Power price), Water / Life
     "ui.nodes.branch.attack": "Attack branch",
     "ui.nodes.branch.utility": "Utility branch",
     "ui.nodes.branch.chance": "Chance branch",
@@ -2003,8 +2031,6 @@ UI_STRINGS = {
     "ui.climb.blitz_reward": "Floors 1–{to} skipped · Head Start: +{moncoin} MonCoin",
     "ui.climb.prep": "Spend your MonCoin, then start the floor.",
     "ui.hud.start_wave": "Start Floor",
-    "ui.hud.auto_distribute": "Auto-distribute",
-    "ui.hud.auto_distribute_tip": "Spend your MonCoin on the cheapest buys first, across every row.",
     "ui.nodes.start_floor": "Start: Floor {floor}",
     "ui.nodes.start_floor_tip": "The floor your next run starts on. A Revive starts right after the last boss you beat; pick a lower one to play a finished region again. Skipped floors pay no coins (their cards still come); a raised start brings a small purse and Head Start adds more MonCoin.",
     "ui.climb.resolve": "Resolve x{count}",
@@ -2105,12 +2131,10 @@ UI_STRINGS = {
     "ui.guide.skip": "Skip",
     "ui.guide.upgrades.title": "Spend your MonCoin",
     "ui.guide.upgrades": "You have enough MonCoin for an Upgrade. Click the price button of Mouse Attack: every level makes your strikes hit harder for this run.",
-    "ui.guide.buy_majimon.title": "Your first Majimon",
-    "ui.guide.buy_majimon": "You can afford a NajiMon! Click its price button. Majimon fight at your side and attack by themselves.",
     "ui.guide.card_ready.title": "A card is waiting",
     "ui.guide.card_ready": "Every few floors you earn a card. Click Select Card and pick one: it lasts until the run ends. The game waits while you choose.",
     "ui.guide.evolve.title": "Ready to Evolve",
-    "ui.guide.evolve": "You have enough units of this class. Click Evolve: the units merge into one stronger Evolved Majimon.",
+    "ui.guide.evolve": "You can afford to Evolve this MajiMon. Click Evolve: it becomes its stronger Evolved form for the rest of this run.",
     "ui.guide.fusion.title": "Fusion is possible",
     "ui.guide.fusion": "NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe.",
     "ui.guide.chest.title": "A chest dropped!",
@@ -2124,7 +2148,7 @@ UI_STRINGS = {
     "ui.guide.auto_strike.title": "Auto-Strike",
     "ui.guide.auto_strike": "The hero now aims and strikes by itself: no need to keep the cursor anywhere. It starts slow: your own clicks always add more. Right-click the battlefield, or use this switch, to turn it on or off.",
     "ui.guide.start_wave.title": "Ready when you are",
-    "ui.guide.start_wave": "Nothing attacks while you prepare. Spend your MonCoin on Majimon and Upgrades, then click Start Floor to begin.",
+    "ui.guide.start_wave": "Nothing attacks while you prepare. Spend your MonCoin on Upgrades (and Evolve), then click Start Floor to begin.",
     "ui.settings.guides": "Guides",
     "ui.settings.guides_tip": "Pause the game and show how a new feature works the first time you can use it. Each guide shows once on this computer, for every profile.",
     "ui.settings.guides_reset": "Show guides again",
@@ -2132,7 +2156,7 @@ UI_STRINGS = {
     "ui.settings.guides_reset_done": "Guides will show again",
     "ui.hint.mutatecoin": "Region Bosses drop MutateCoin. Use it on special Nodes.",
     "ui.hint.boss_pass": "Bosses you have beaten step aside. Their rewards are still yours.",
-    "ui.hint.blitz": "The regions below your start floor are finished: you skip them. Their cards are yours and Head Start gave you MonCoin. Build your army, then press Start Floor.",
+    "ui.hint.blitz": "The regions below your start floor are finished: you skip them. Their cards are yours and Head Start gave you MonCoin. Spend it, then press Start Floor.",
     "ui.hint.overrun": "Overrun! Floors your army melts at once are crossed in a flash.",
     "ui.shop.button": "Merchant",
     "ui.shop.title": "Merchant",
@@ -2189,7 +2213,7 @@ ACHIEVEMENTS = [
     ("fully_evolved", "Fully Evolved", "Evolve all 9 classes.", "classes_evolved >= 9"),
     ("deep_roots", "Deep Roots", "Own 100 Node levels.", "node_levels >= 100"),
     ("mythic_draw", "Mythic Draw", "Pick a Mythic card.", "mythic_cards >= 1"),
-    ("legion", "Legion", "Own 100 units of a single class in one run.", "run_class_units >= 100"),
+    ("legion", "Legion", "Raise one MajiMon Power row to level 100 in one run.", "run_class_power >= 100"),
     ("card_collector", "Card Collector", "Pick 100 cards.", "cards_picked >= 100"),
     ("swift_justice", "Swift Justice", "Defeat a Region Boss within 10 seconds.", "boss_kill_seconds <= 10"),
     ("master_of_elements", "Master of Elements", "Discover all 28 Fusions.", "fusion_collection >= 28"),
@@ -2234,7 +2258,7 @@ GAME_ACHIEVEMENTS = [
     ("best_customer", "Best Customer", "Buy 50 wares from the Merchant.", "wares_bought >= 50"),
     ("small_squad", "Small Squad", "Unlock 3 Majimon classes.", "classes_unlocked >= 3"),
     ("big_family", "Big Family", "Unlock 6 Majimon classes.", "classes_unlocked >= 6"),
-    ("platoon", "Platoon", "Own 25 units of a single class in one run.", "run_class_units >= 25"),
+    ("platoon", "Platoon", "Raise one MajiMon Power row to level 20 in one run.", "run_class_power >= 20"),
     ("evolution_expert", "Evolution Expert", "Evolve Majimon 25 times.", "evolves >= 25"),
     ("sprouting", "Sprouting", "Own 25 Node levels.", "node_levels >= 25"),
     ("great_canopy", "Great Canopy", "Own 250 Node levels.", "node_levels >= 250"),

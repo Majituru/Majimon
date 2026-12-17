@@ -733,3 +733,29 @@ Each part gets its own commit + "Round 47 part X – DONE (v0.xx)" here. No game
 - Godot suite 3099 pass, 1 known fail (perf). Sim after this part: first boss ~7.7 min, Act 1 ~3.2 h (planned bot).
 Please check: boss strike frames (F10-F100), Ironbark facing, spawns in regions 1-3 and 5-10, Settings > Controls.
 Next: A+B (one MajiMon per class, Evolve by node + MonCoin).
+
+## Round 47 part A+B – DONE (v0.85)
+- A: no unit buying. x1/x10/Max for units, unit prices, "Owned", the army count, the Auto "Majimon" switch, the
+  Revive-stop Auto-distribute button and the "buy your first NajiMon" guide are gone. Every run starts with ONE base
+  MajiMon of every unlocked class. Power comes from the Upgrade tab ("MajiMon Power" rows, one per class), Nodes and
+  cards; the xN tag on the field now shows that power as a unit equivalent (L0 = x1, L5 ~ x8, L10 ~ x13).
+  The MajiMon tab keeps only Evolve + Focus/Spread (Focus/Spread shows once the class reaches x3).
+- B: before its Evolve node a class shows "?" (tooltip: buy its Evolve node). After the node: a 10-segment bar
+  (MonCoin / price) and an Evolve button; then "★2", "★3"... buttons, each stage x4 the price of the last (price = about
+  2 floors of income at the current floor x class price). Every run starts in base form. New node per class
+  "Evolved Start: <Evolved name>" (9 nodes, next to each Element Affinity / NovajiMon Evolve) starts that class at ★1.
+- Fusion (simplest adaptation): a Fusion still takes 1 ★ from NajiMon + 1 ★ from each Evolved part; a part that drops
+  to 0 ★ goes back to its base form (it stays on the field). Fusion power = its ★ x the parts' current Power.
+- A4 old -> new:
+  - Recruiter I/II/III (unit price -%) -> Trainer I/II/III (MajiMon Power upgrade price -% per level)
+  - Merge Mastery (fewer units to Evolve) -> Evolve and every later ★ stage cost -8% MonCoin per level
+  - Auto-Recruit (RC) -> Veteran Squad: every MajiMon's Power row starts at level 3
+  - Auto-Evolve (RC) -> buys Evolve and later ★ stages while Auto-Upgrade is on (cheapest first, Evolve weighed x0.2)
+  - Twin Evolution / Star Resonance: texts now speak of stages, effect unchanged (Twin = 2 ★ per Evolve)
+  - Achievements Platoon / Legion: 20 / 100 units of one class -> one Power row at level 20 / 100
+  - Kinship, Bonds, per-class nodes: unchanged (they count classes, not units)
+  - No card, ware or passive counted units, so none needed a change.
+- Godot suite 3045 pass, 1 known fail (perf, also fails on v0.84 on this machine). Sim: first boss ~7.8 min (target
+  12-35; was already under before A+B, the D+E+F stamina change + rebalance will move it).
+Please check: MajiMon tab (?, bar, Evolve, ★ stages), run start army, Evolved Start node, Upgrade tab Power rows,
+Fusion with a 1-★ part (returns to base). Next: D+E+F (no stamina refill, Head Start money, hard cap 20).

@@ -422,10 +422,16 @@ def T_upgrade_curve():
 
 
 def T_unit_cost():
+    """Round 47 A: MajiMon Power seviyesinin birim esdegeri (eski ordunun birim sayisi) ve Evolve fiyati (NajiMon, Wave
+    Density 0, Rebirth'siz)."""
     rows = []
-    for k in (0, 1, 5, 9, 10, 15, 20, 25, 30, 40, 50):
-        rows.append([k, num(sim.unit_price(k)), num(sum(sim.unit_price(j) for j in range(k + 1)))])
-    return md_table(["k (alınmış birim)", "Birim fiyatı", "0..k toplamı"], rows)
+    for L in (0, 1, 3, 5, 10, 20, 40, 60, 100):
+        rows.append([L, num(sim.class_units(L))])
+    t1 = md_table(["MajiMon Power seviyesi", "Birim eşdeğeri"], rows)
+    rows = []
+    for F in (5, 12, 25, 50, 75, 100, 150):
+        rows.append([F] + [num(sim.evolve_cost(F, 0, s_)) for s_ in (0, 1, 2)])
+    return t1 + "\n\n" + md_table(["Kat", "Evolve (★1)", "★2 aşaması", "★3 aşaması"], rows)
 
 
 def T_wares():
@@ -654,9 +660,10 @@ def T_achievements():
 def T_class_prices():
     rows = []
     for c in C.CLASSES:
-        pr = [num(sim.unit_price(k, sim.class_price_mult(c["id"], k))) for k in (0, 5, 10, 20)]
-        rows.append([c["base"], "×%.2f" % c["price"], "×%.2f" % c["price_step"]] + pr)
-    return md_table(["Sınıf", "Taban çarpan", "Adım (birim başına)", "1. birim", "6. birim", "11. birim", "21. birim"], rows)
+        pr = [num(sim.class_power_cost(c["id"], L)) for L in (0, 5, 10, 20)] + [num(sim.evolve_cost(25, 0, 0, c["price"]))]
+        rows.append([c["base"], "×%.2f" % c["price"], "×%.4f" % sim.class_power_growth(c["price_step"])] + pr)
+    return md_table(["Sınıf", "Taban çarpan", "Power büyümesi", "Power L1", "Power L6", "Power L11", "Power L21",
+                     "Evolve (F25)"], rows)
 
 
 def T_game_achievements():

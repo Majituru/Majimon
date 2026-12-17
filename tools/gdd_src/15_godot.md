@@ -78,8 +78,8 @@ static func upgrade_cost_bulk(base_cost: float, L: int, n: int) -> float:   # x1
     var g: float = GameData.P.upgrade_cost_growth
     return base_cost * pow(g, L) * (pow(g, n) - 1.0) / (g - 1.0)
 
-static func unit_cost(k: int) -> float:
-    return GameData.P.unit_cost_base * pow(GameData.P.unit_cost_growth, k) * pow(GameData.P.unit_cost_accel, k * k)
+static func class_units(L: int) -> float:   # Round 47 A: tek MajiMon'un birim esdegeri (Power seviyesinden)
+    return 1.0 + GameData.P.cp_unit_coef * pow(float(L), GameData.P.cp_unit_exp)
 
 static func floor_slots(density: int) -> int:   # katin canavar yuvasi (dalga yok: kat tek akistir)
     return int(GameData.P.floor_slots) + int(GameData.P.density_slots) * density

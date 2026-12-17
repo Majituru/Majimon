@@ -78,8 +78,8 @@ TOOLS = [
         "description": "Do one thing the player can do now (the function its button calls; fails with the reason when the button would "
                        "not work). Between runs: revive, next (click through a cutscene panel / the run end banner), continue (leave "
                        "Summary / cutscene / Rebirth screen to the Node Tree), buy_node {id, n}, respec, set_start_floor {floor}, "
-                       "rebirth, buy_rb {id}, open_nodes, open_rebirth. In a run: start_floor, distribute (Revive stop), "
-                       "buy_upgrade {line, mode}, buy_unit {class, mode}, evolve {class}, fuse {id}, open_cards, pick_card {id}, "
+                       "rebirth, buy_rb {id}, open_nodes, open_rebirth. In a run: start_floor, "
+                       "buy_upgrade {line, mode}, evolve {class} (one MajiMon per class: no unit buying), fuse {id}, open_cards, pick_card {id}, "
                        "reroll_cards, buy_ware {id}, click {x, y} (world point), retreat, set_auto {key, on}, "
                        "set_buy_mode {mode}, close_guide, set_guides {on}. mode: 1, 10 or -1 (Max). No game time passes.",
         "inputSchema": {"type": "object", "required": ["what"], "properties": {

@@ -10,7 +10,7 @@
  },
  {
   "id": "rb_auto_recruit",
-  "name": "Auto-Recruit Majimon",
+  "name": "Veteran Squad",
   "path": "automation",
   "cost": 1,
   "parent": "rb_elemental_fusion",
