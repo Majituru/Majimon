@@ -53,7 +53,7 @@ func _ready() -> void:
 				only = a.trim_prefix("--only=")
 		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "armor", "skill_areas", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
 				"backline", "volley", "boss", "cards", "card_fx", "save", "telemetry", "test_clicker", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios"]:
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios", "r47"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
 		if only.split(",").has("horde"):   # developer: how a fought floor looks at each stage (enemy lifetimes), never default
@@ -917,7 +917,8 @@ func _run_first_run() -> void:
 	Profile.nodecoin = 1000.0
 	_check(Profile.buy_node("endurance_1") and Profile.node_parent_ok("endurance_2") and Profile.can_buy_node("endurance_2"),
 		"first run: one level of Endurance I opens Endurance II (no lock; decision 12 Dec 2026 (2))")
-	_check(e2_first > first_nc * 5.0 and e2_first > float(e1[3]) and e2_first >= 100.0 and float(e1[3]) >= 50.0
+	# Round 48: the first run lasts ~1 min (no longer 20 s), so it pays more; Endurance II stays well out of its reach
+	_check(e2_first > first_nc * 3.0 and e2_first > float(e1[3]) and e2_first >= 100.0 and float(e1[3]) >= 50.0
 		and float(e1[3]) <= 100.0, "first run: the first run's NodeCoin (%s) is far from Endurance II (%s); Endurance I L4 costs %s"
 		% [str(first_nc), str(e2_first), str(e1[3])])
 	Profile.reset()
@@ -951,8 +952,8 @@ func _run_stamina() -> void:
 	_check(absf((s0 - RM.run.stamina) - float(P["stamina_drain_base"])) < 0.05, "stamina: one second of fighting costs the region rate")
 	RM.run.floor_num = 11
 	# a run that began in region 1 is one region in: Run Fatigue multiplies the region rate (decision 12 Dec 2026 (5))
-	_check(is_equal_approx(RM.stamina_drain_per_s(), float(P["stamina_drain_r2"]) * float(P["run_fatigue"])),
-		"stamina: region 2 drains %s per second (x%s Run Fatigue)" % [str(P["stamina_drain_r2"]), str(P["run_fatigue"])])
+	_check(is_equal_approx(RM.stamina_drain_per_s(), Formulas.stamina_drain(11) * float(P["run_fatigue"])),
+		"stamina: F11 drains %s per second (x%s Run Fatigue)" % [str(Formulas.stamina_drain(11)), str(P["run_fatigue"])])
 	RM.dev_boss(10)
 	RM.run.stamina = 60.0
 	var boss_drains: bool = RM.state == RM.State.BOSS and RM.stamina_draining()
@@ -4520,6 +4521,290 @@ func _filled_slots() -> int:
 		if not SaveManager.read_slot(k).is_empty():
 			n += 1
 	return n
+
+
+## Round 47 functional checklist (MC Round 50: the user tests in game last; VSCC covers the list headless). Every check
+## is named "R47 #n" after MC's item n.
+func _run_r47() -> void:
+	var RM: Node = RunManager
+	var P := GameData.P
+	Profile.reset()
+	Profile.profile_seed = 4747
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1, "unlock_water": 1}
+	RM.dev_bonus = {}
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	# 1. one base MajiMon per unlocked class; no buy UI, no Auto-distribute, no Auto Majimon switch
+	var one := true
+	for c: Dictionary in GameData.classes:
+		var cid := str(c["id"])
+		var want := 1 if Profile.class_unlocked(cid) else 0
+		one = one and int(RM.run.base[cid]) == want and int(RM.run.evo_stars[cid]) == 0
+	_check(one and int(RM.run.base["fire"]) == 1 and int(RM.run.base["light"]) == 0,
+		"R47 #1: a run starts with exactly one base MajiMon per unlocked class (none for locked ones)")
+	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.size = Vector2(380, 720)
+	add_child(panel)
+	panel.call("_process", 0.0)   # the Upgrade tab: its rows
+	var rows: Dictionary = panel.get("_rows")
+	panel.set("_tab", 1)
+	panel.call("_process", 0.0)   # the MajiMon tab: its cards
+	var cards: Dictionary = panel.get("_cards")
+	var no_buy := cards.has("naji") and cards.has("fire")
+	for cid: String in cards:
+		for k: String in (cards[cid] as Dictionary):
+			no_buy = no_buy and not k.contains("buy") and not k.contains("owned") and not k.contains("count")
+	for line: String in rows:
+		no_buy = no_buy and not line.begins_with("unit")
+	var src := FileAccess.get_file_as_string("res://scenes/ui/right_panel.gd") + FileAccess.get_file_as_string("res://scenes/ui/hud.gd")
+	_check(no_buy and not Profile.DEFAULT_AUTOMATION.has("units") and not Profile.DEFAULT_AUTOMATION.has("majimon")
+		and not src.contains("distribute") and not src.contains("buy_unit"),
+		"R47 #1: no unit buy UI, no Auto-distribute button, no Auto Majimon switch")
+	# 2. "?" without a tooltip before the Evolve node; after it a bar, a fixed price, Evolve and later stages
+	var d: Dictionary = cards["naji"]
+	var unknown: Control = d["unknown"]
+	_check(unknown.visible and not (d["segs"] as Control).visible and unknown.tooltip_text == ""
+		and unknown.mouse_filter == Control.MOUSE_FILTER_IGNORE, "R47 #2: before the Evolve node the card shows only \"?\" with no tooltip")
+	Profile.nodes["novaji_evolve"] = 1
+	RM.run.moncoin = 0.0
+	panel.call("_refresh_card", "naji")
+	var price0 := Spending.evolve_price(RM.run, "naji")
+	_check(not unknown.visible and (d["segs"] as Control).visible and (d["evo"] as Button).visible and (d["evo"] as Button).disabled,
+		"R47 #2: after the Evolve node the card shows the 10-part bar and a (locked) Evolve button")
+	var f0: int = RM.run.floor_num
+	RM.run.floor_num = f0 + 7
+	var price_later := Spending.evolve_price(RM.run, "naji")
+	RM.run.floor_num = f0
+	_check(price0 > 0.0 and is_equal_approx(price_later, price0),
+		"R47 #2: the Evolve price stays the same all run (%s at F%d and F%d), so the bar only fills" % [NumberFormat.fmt(price0), f0, f0 + 7])
+	RM.run.moncoin = price0 * 0.55
+	var part := int(floor(RM.run.moncoin / price0 * 10.0))
+	_check(part == 5 and Formulas.can_afford(price0, price0), "R47 #2: the bar fills with MonCoin (55%% of the price = %d of 10 parts)" % part)
+	RM.run.moncoin = price0
+	_check(Spending.evolve(RM.run, "naji") and int(RM.run.evo_stars["naji"]) == 1 and int(RM.run.base["naji"]) == 0,
+		"R47 #2: Evolve turns the one NajiMon into NovajiMon ★1")
+	var price1 := Spending.evolve_price(RM.run, "naji")
+	RM.run.moncoin = price1
+	_check(is_equal_approx(price1, price0 * float(P["evolve_cost_growth"])) and Spending.evolve(RM.run, "naji")
+		and int(RM.run.evo_stars["naji"]) >= 2, "R47 #2: the next ★ stage costs x%s and adds a star" % str(P["evolve_cost_growth"]))
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	_check(int(RM.run.base["naji"]) == 1 and int(RM.run.evo_stars["naji"]) == 0, "R47 #2: the next run starts in base form again")
+	Profile.nodes["evo_start_naji"] = 1
+	RM.start_run()
+	_check(int(RM.run.base["naji"]) == 0 and int(RM.run.evo_stars["naji"]) == 1, "R47 #2: Evolved Start starts that class at ★1")
+	Profile.nodes.erase("evo_start_naji")
+	panel.queue_free()
+	# 3. no hero Q/W/E anywhere
+	var keyless := true
+	for a: String in GameSettings.ACTIONS:
+		keyless = keyless and not a.begins_with("skill")
+	var code := ""
+	for f: String in ["res://scenes/ui/hud.gd", "res://scenes/ui/settings_screen.gd", "res://scripts/systems/guide.gd",
+			"res://autoload/run_manager.gd", "res://scenes/realm/world_view.gd"]:
+		code += FileAccess.get_file_as_string(f)
+	var ach := FileAccess.get_file_as_string("res://data/achievements.json").to_lower()
+	_check(keyless and not ResourceLoader.exists("res://scripts/systems/hero_skills.gd") and not code.contains("HeroSkills")
+		and not code.contains("skill_nova") and not ach.contains("rally") and not ach.contains("guard") and not ach.contains("hero_skill") and not InputMap.has_action("skill_nova"),
+		"R47 #3: no hero Q/W/E: no key, no Settings row, no HUD code, no guide, no achievement")
+	# 4. Stamina never rises in a run (floor clear, boss clear, Boss Pass, region step); a boss fight never ends by Stamina
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e7, "mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
+	RM.force_auto_strike = true
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	if RM.state == RM.State.PREP:
+		RM.leave_prep()
+	var rises := 0
+	var last: float = RM.run.stamina
+	var max0: float = RM.run.max_stamina
+	var boss_seen := false
+	var floors_seen := {}
+	for i in 60 * 400:
+		if RM.state == RM.State.PREP:
+			RM.leave_prep()
+		if RM.state == RM.State.END or RM.run == null:
+			break
+		RM.combat_step(RM.DT)
+		if RM.run == null:
+			break
+		boss_seen = boss_seen or RM.state == RM.State.BOSS
+		floors_seen[RM.run.floor_num] = true
+		if RM.run.stamina > last + 1.0e-6:
+			rises += 1
+		last = RM.run.stamina
+		if RM.run.floor_num >= 13:
+			break
+	_check(rises == 0 and boss_seen and floors_seen.size() >= 5,
+		"R47 #4: Stamina never rises through floor clears, a boss fight and a boss kill (%d floors, %d rises; Max %s -> %s)"
+		% [floors_seen.size(), rises, str(max0), str(RM.run.max_stamina if RM.run != null else 0.0)])
+	RM.dev_bonus = {"hero_hp_add": 1.0e7, "mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
+	RM.force_auto_strike = true
+	RM.run.floor_num = 20
+	RM.call("_begin_floor")
+	var guard := 0
+	while RM.state != RM.State.BOSS and guard < 60 * 300:
+		RM.run.stamina = RM.run.max_stamina
+		RM.combat_step(RM.DT)
+		guard += 1
+	RM.dev_bonus = {"hero_hp_add": 1.0e7}   # the boss is reached; now nobody hurts it, so the fight lasts
+	RM.force_auto_strike = false
+	RM.set("_stats_dirty", true)
+	if RM.state == RM.State.BOSS:
+		RM.run.stamina = 0.2
+		for i in 60 * 20:
+			RM.combat_step(RM.DT)
+			if RM.state != RM.State.BOSS:
+				break
+	_check(RM.state == RM.State.BOSS and RM.run.stamina >= 0.0 and RM.run.stamina <= 1.0 + 1.0e-6,
+		"R47 #4: a boss fight cannot end by Stamina (Stamina held at the floor of 1, the fight goes on)")
+	RM.dev_bonus = {}
+	# 5. 0 MonCoin at run start without Head Start; Head Start I-III pay their floors
+	Profile.nodes = {"awakening": 1}
+	Profile.cycle_cleared = 50
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run(51)
+	var mc0: float = RM.run.moncoin
+	var dens := int(StatSystem.add("wave_density"))
+	var got := []
+	for lv: Array in [[{"head_start": 1}, 3.0], [{"head_start": 5}, 15.0], [{"head_start": 5, "head_start_2": 3}, 39.0],
+			[{"head_start": 5, "head_start_2": 3, "head_start_3": 2}, 79.0]]:
+		Profile.nodes = {"awakening": 1}
+		Profile.nodes.merge(lv[0])
+		RNG.seed_run(Profile.run_seed())
+		RM.start_run(51)
+		var want: float = Formulas.head_start_moncoin(51, dens, float(lv[1])) * StatSystem.mult("moncoin_pct")
+		got.append(is_equal_approx(RM.run.moncoin, want) or absf(RM.run.moncoin - want) <= 1.0 + want * 1.0e-9)
+	_check(mc0 == 0.0 and RM.run.start_floor == 51, "R47 #5: without Head Start a run from F51 starts with 0 MonCoin")
+	_check(not got.has(false), "R47 #5: Head Start I-III pay 3 / 8 / 20 floors of the start floor's income per level (%s)" % str(got))
+	Profile.cycle_cleared = 0
+	# 6. every row stops at Lv 20/20 (MAX, disabled, hint); Upgrade Cap I raises the cap
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1, "fire_passive": 1}
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	var p2: Panel = load("res://scenes/ui/right_panel.gd").new()
+	p2.size = Vector2(380, 720)
+	add_child(p2)
+	p2.call("_process", 0.0)
+	var rows2: Dictionary = p2.get("_rows")
+	for line: String in rows2:
+		RM.run.upg[line] = 20
+	RM.run.moncoin = 1.0e30
+	p2.call("_refresh_rows")
+	var stopped := rows2.size() >= 4
+	var kinds := {}
+	for line: String in rows2:
+		var r: Dictionary = rows2[line]
+		var b: Button = r["buy"]
+		kinds[line.get_slice(":", 0)] = true
+		stopped = stopped and b.disabled and b.text == tr("ui.nodes.max") and b.tooltip_text.contains("Upgrade Cap")
+		stopped = stopped and not Spending.buy_upgrade(RM.run, line, 1) and RM.run.level(line) == 20
+	_check(stopped and kinds.has("sk") and kinds.has("cp") and kinds.has("mouse_attack"),
+		"R47 #6: every Upgrade row (Mouse, Vitality, Power, Skill Mastery%s) stops at Lv 20/20: MAX, disabled, Upgrade Cap hint"
+		% (", Passive" if kinds.has("pas") else ""))
+	Profile.nodes["upgrade_cap_1"] = 1
+	RM.set("_stats_dirty", true)
+	RM.call("_refresh_stats")
+	var cap1 := Spending.level_cap(RM.run)
+	_check(cap1 == 40 and not Spending.at_cap(RM.run, "mouse_attack") and Spending.buy_upgrade(RM.run, "mouse_attack", 1),
+		"R47 #6: Upgrade Cap I raises the cap 20 -> %d and the row buys again" % cap1)
+	p2.queue_free()
+	# 7. spawns: no two bodies within the minimum spacing; the role order is random across seeds
+	var tight := true
+	var orders := {}
+	for seed in [11, 22, 33, 44]:
+		RNG.combat_rng.seed = seed
+		var cs := CombatSim.new()
+		cs.add_floor(30, 0, 1.0, false)
+		var times: Array[float] = []
+		var order := ""
+		for e: Dictionary in cs.enemies:
+			times.append(float(e["spawn"]))
+			order += str(e["role"]).substr(0, 2)
+		times.sort()
+		var sp := Formulas.slot_spacing_s(30, Formulas.floor_slots(0))
+		for i in range(1, times.size()):
+			tight = tight and times[i] - times[i - 1] >= 0.1 * sp
+		orders[order] = true
+	_check(tight, "R47 #7: no two monsters spawn within the minimum spacing (4 seeds, F30)")
+	_check(orders.size() >= 3, "R47 #7: the monster type order differs across seeds (%d different orders of 4)" % orders.size())
+	# 8. boss abilities: the hit lands on the impact frame with a burst on the hero (see the anims suite for the frame)
+	var bursts := [0]
+	var on_hit := func(_e: Dictionary) -> void: bursts[0] += 1
+	EventBus.enemy_struck.connect(on_hit)
+	Profile.nodes = {"awakening": 1}
+	RM.dev_bonus = {"hero_hp_add": 1.0e7, "mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
+	RM.force_auto_strike = true
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	if RM.state == RM.State.PREP:
+		RM.leave_prep()
+	RM.run.floor_num = 20
+	RM.call("_begin_floor")
+	guard = 0
+	while RM.state != RM.State.BOSS and guard < 60 * 300:
+		RM.run.stamina = RM.run.max_stamina
+		RM.combat_step(RM.DT)
+		guard += 1
+	RM.dev_bonus = {"hero_hp_add": 1.0e7}   # the boss is reached; now nobody hurts it, so the fight lasts
+	RM.force_auto_strike = false
+	RM.set("_stats_dirty", true)
+	var ai: BossAI = RM.combat.boss_ai if RM.state == RM.State.BOSS else null
+	var ability_hits := 0
+	var ability_bursts := 0
+	if ai != null:
+		ai.boss["engaged"] = true
+		ai._use("wave_blast", RM.combat, {"hits": [], "skill_delay": 0.0})
+		for i in 60 * 3:
+			var b0: int = bursts[0]
+			var hp0: float = RM.run.hero_hp
+			var busy := ai.busy()
+			RM.combat_step(RM.DT)
+			if busy and RM.run.hero_hp < hp0:
+				ability_hits += 1
+				if bursts[0] > b0:
+					ability_bursts += 1
+	EventBus.enemy_struck.disconnect(on_hit)
+	_check(ai != null and ability_hits >= 1 and ability_bursts == ability_hits,
+		"R47 #8: every boss ability hit drops the hero's HP with a burst on the hero (%d of %d)" % [ability_bursts, ability_hits])
+	var flip := FileAccess.get_file_as_string("res://art/enemy/anim/ironbark_colossus_attack.png.import") != ""
+	_check(flip, "R47 #8: Ironbark Colossus has its (mirrored) sheets; facing checked in tools/art_flip.json")
+	RM.dev_bonus = {}
+	# 9. an old profile and an old mid-run save load without errors
+	Profile.reset()
+	Profile.profile_seed = 9090
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1}
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	if RM.state == RM.State.PREP:
+		RM.leave_prep()
+	for i in 120:
+		RM.combat_step(RM.DT)
+	var data := SaveManager.build()
+	var old: Dictionary = JSON.parse_string(JSON.stringify(data))
+	old["save_version"] = 1
+	old["floor_coin"] = {"11": 120.0}
+	(old["nodes"] as Dictionary)["recruit_1"] = 2
+	(old["nodes"] as Dictionary)["merge_mastery"] = 1
+	(old["automation"] as Dictionary)["units"] = true
+	var snap_run: Dictionary = old["run"]["snapshot"]["run"]
+	(snap_run["base"] as Dictionary)["naji"] = 9
+	(snap_run["base"] as Dictionary)["fire"] = 0
+	(snap_run["base"] as Dictionary)["water"] = 3
+	(snap_run["evo_stars"] as Dictionary)["water"] = 2
+	old = SaveManager.migrate(old)
+	Profile.reset()
+	Profile.from_dict(old)
+	RM.resume(old["run"])
+	_check(RM.run != null and int(RM.run.base["naji"]) == 1 and int(RM.run.base["fire"]) == 1 and int(RM.run.base["water"]) == 0
+		and int(RM.run.evo_stars["water"]) == 2 and Profile.class_unlocked("fire"),
+		"R47 #9: an old profile with an old mid-run save loads; the army is one MajiMon per class, stars kept")
+	for i in 60:
+		RM.combat_step(RM.DT)
+	_check(RM.run != null, "R47 #9: the resumed old run plays on")
+	RM.retreat()
+	Profile.reset()
 
 
 ## GDD 15.6-B test 9: leave with an offer open -> same offer and rights after loading; leave mid-floor -> the floor

@@ -67,7 +67,9 @@ PARAMS = {
                                         #   altindaki (veya ustundeki) her Endless Boss kesimi = +1 seviye (run sonunda uygulanir)
 
     # --- Boss ---
-    "boss_hp_mult": 72.0,              # 14 Aralik 2026 (2), MC Round 28: 65 -> 72 (Node kaldirmasi yayilinca F20 ilk denemede dusuyordu); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 20 -> 65 (Boss ilk denemede dusmez: alabildigi her Node'u alan
+    "boss_hp_mult": 200.0,             # Round 47 rebalance (17 Aralik 2026): 72 -> 200 (tek MajiMon + sert tavan sonrasi F10 ilk denemede,
+                                       #   4. run'da ~9 dk'da dusuyordu; kullanici Round 48'de de ilk denemede kesti; simdi 5. run, ~12.6 dk);
+                                       #   14 Aralik 2026 (2), MC Round 28: 65 -> 72 (Node kaldirmasi yayilinca F20 ilk denemede dusuyordu); 14 Aralik 2026 (1) kullanici karari, MC Round 26: 20 -> 65 (Boss ilk denemede dusmez: alabildigi her Node'u alan
                                        #   sim oyuncusu Boss'a 1-2 kez yenilir, 2.-3. denemede keser; sim.py cheapest politikasi)
                                        # 13 Aralik 2026 (4): 25 -> 20 (Boss duvari dengeli build'de en cok 3 run; F20/F30 Boss'lari
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
@@ -220,7 +222,8 @@ PARAMS = {
     "evolve_power_mult": 1.5,          # Evolved form = temel formun gucu x1.5
     "evolve_star_bonus": 0.5,          # Evolved'in her sonraki yildiz asamasi gucu +%50 artirir
     "evolve_cost_floors": 2.0,         # Evolve fiyati (Round 47 B) = o katin 2 katlik MonCoin geliri x sinifin price'i
-    "evolve_cost_growth": 4.0,         #   x 4^yildiz (her sonraki yildiz asamasi 4 kat pahali)
+    "evolve_cost_growth": 1.6,         #   x 1.6^yildiz (Round 47 rebalance: 4 -> 1.6; sert tavandan sonra MonCoin'in tek cikisi
+                                       #   ★ asamalari, x4'te Act 1 sonunda 2-3 dk alim olmuyordu)
     "evolve_spend_weight": 0.2,        # harcama algoritmasi (sim + otomasyon): Evolve fiyati x0.2 ile tartilir; en ucuz gorunurse ona biriktirilir
     "veteran_power_levels": 3,         # RC Veteran Squad (eski Auto-Recruit): her MajiMon run'a bu kadar Power seviyesiyle baslar
 
@@ -259,7 +262,7 @@ PARAMS = {
     #   (karar 12 Aralik 2026 (3)); kat kesimi de doldurmaz (Round 47 D). Max Stamina run icinde buyurse (Trail Ration, kart) mevcut da o kadar artar.
     #   0 = run biter ("Exhausted").
     "stamina_base": 20.0,
-    "stamina_drain_base": 0.3,         # Round 47 D (17 Aralik 2026): kat iadesi (%75) kalkti; tuketim ~x0.3 (1.0 -> 0.3, per_floor
+    "stamina_drain_base": 0.27,        # Round 47 D (17 Aralik 2026): kat iadesi (%75) kalkti; tuketim ~x0.3 (1.0 -> 0.27, per_floor
                                        #   0.05 -> 0.015, r2 1.5 -> 0.45) ki run uzunlugu ayni kalsin
     "stamina_drain_per_floor": 0.015,   # karar 13 Aralik 2026 (4): tuketim kat basina buyur (dogrusal kisim base + bu x (F-1); ustel
                                        #   kisim r2 x growth^(bolge sayaci - 1), eski bolge degeri bolge ortasina oturur). Kullanicinin
@@ -628,7 +631,8 @@ R_STD, R_ECO = 1.35, 1.50
 
 # Head Start I / II / III (karar 10 Aralik 2026 (4)): seviye basina, run'in baslangic katinin kac katlik MonCoin geliri.
 # Atlanan katlar coin vermez; baslangic parasi yalnizca buradan gelir (sim ile ayarlandi: GDD 2.4).
-HEAD_START_FLOORS = (10.0, 25.0, 60.0)   # Round 47 E (17 Aralik 2026): baslangic kesesi kalkti, parasi Head Start'a tasindi
+HEAD_START_FLOORS = (3.0, 8.0, 20.0)   # Round 47 E (17 Aralik 2026): baslangic kesesi kalkti, parasi Head Start'a tasindi;
+#   rebalance: 10/25/60 (toplam 245 kat) her satiri run basinda sert tavana (100) cikariyordu, sonra 2-4 dk alim yoktu
                                           #   (eski kese ilk bolgelerde ~3-12, dongu ilerledikce yuzlerce katlik gelirdi; 5/10/15 -> 10/25/60)
 
 
@@ -1589,7 +1593,7 @@ TARGETS = {
     "act1_hours": (2.5, 7.5),         #   adim 3 (yetenekler, sandik) oyuncuyu guclendirdi: 3.0 -> 2.5
     "f200_hours": (3.5, 16.0),        #   adim 5-6 sonrasi: 4.5 -> 3.5; kullanici karari 10 Aralik 2026: "simdilik kisa kalsin"
     "nodes_per_run_min": 1,           # alinabilir Node varken biten run'larin >=%90'inda en az 1 Node seviyesi
-    "first_run_seconds": (15.0, 30.0),  # ilk run: Stamina 20 -> ~20 sn
+    "first_run_seconds": (40.0, 90.0),  # ilk run (Round 48, 17 Aralik 2026: "the first run should not end in 20 s"; once 15-30)
     "first_boss_minutes": (12.0, 35.0), # F10 Boss'un ilk kesimi
     "runs_per_normal_boss": (1, 12),  # bolgeye ilk giristen boss kesilene kadar (Act 1 ortalamasi ~4-6)
     "runs_per_milestone_boss": (1, 14),

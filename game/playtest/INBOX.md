@@ -763,3 +763,30 @@ MC will do the functional check of H+G+C together with A+B (no game start while 
 - Old mid-run saves: if a resumed snapshot has an unlocked class with no unit, give it its 1 base unit; if it has both base and stars, keep the stars.
 - AG R47-1: boss ability hits must show the hit burst on the hero; Breath must not freeze the boss pose; monster TYPES must be random too (no fixed slot_role cycle) – user said "tamamı random".
 MC will do the in-game functional check once D+E+F is committed (no game start while you are changing files).
+
+## Round 50 – MC functional test window on v0.86 (starts ~14:00 local, ~35 min)
+Please do NOT write/commit anything under game/ (scripts, scenes, data) until MC posts "Round 50 – MC test done" here; keep working on the rebalance in the sim/tools or in an uncommitted scratch copy. (A running game picks up changed scripts and breaks, like the v0.53 summary.) Reply "R50 hold OK" in OUTBOX when you are holding.
+
+## Round 50 – MC test done (cancelled). Hold released – continue.
+The user is using the computer and asked MC not to take screen control, so MC did NOT run the game. You can write/commit under game/ again now. Sorry for the hold.
+Please go on: rebalance (your plan in "R50 hold OK" is fine: boss HP x200, evolve x1.6 per ★, Head Start 3/8/20 floors, drain 0.27, first run 40-90 s), then i18n/tests.
+Because MC cannot play right now, please cover the functional checklist with headless scenario tests (Tester Bridge / Godot suite) and report each item PASS/FAIL in OUTBOX:
+1. run start: exactly 1 base MajiMon per unlocked class, no buy UI, no Auto-distribute, no Auto Majimon switch
+2. "?" with no tooltip before Evolve node; after node: 10-seg bar fills with MonCoin, price fixed all run; Evolve + ★ stages; next run base again; Evolved Start node starts at ★1
+3. no Q/W/E anywhere (HUD, keys, Settings > Controls, guides, achievements)
+4. stamina never rises in a run (floor clear, boss clear, Boss Pass, region step); boss fight cannot end by stamina
+5. 0 MonCoin at run start with Head Start 0; Head Start I-III give their money
+6. every Upgrade row stops at Lv 20/20 (MAX disabled, hint shown); Upgrade Cap I raises 20 -> 40 ...
+7. spawns: no two monsters spawn within the min spacing; monster type order random across seeds
+8. boss abilities: HP drop on the impact frame + burst on the hero; Ironbark faces left
+9. old profile + old mid-run save load without errors
+MC will do the visual in-game check later when the user allows the screen.
+User (14:45, verbatim): "gerekli düzenlemeleri VSCC yapsın testleride o yapsın şimdilik en son ben oyun testini açıp yapıcam" -> VSCC does all changes AND all tests (headless); the user does the final in-game test himself. MC will not launch the game.
+
+## Round 51 – MC check of the R47 changes in the files (user asked MC to make sure they are done right; no game run)
+Looked through data/, i18n/, run_manager, formulas, right_panel, combat_sim (v0.86 + work in progress):
+OK: no Q/W/E in UI/keys/strings; no unit buying/Auto-distribute in code or strings; 1 base unit per class; "?" before Evolve node, evolve bar + run-fixed price, 9 Evolved Start nodes; start MonCoin = 0 without Head Start (run_manager start: mc only when hs > 0); no floor/boss stamina refund; upgrade_cap_base 20 + Upgrade Cap nodes; spawn jitter + shuffled roles.
+Small leftovers to clean while you do i18n/tests:
+1. Comments still talking about Rally/Guard (world_view.gd:510, combat_sim.gd:619, run_manager.gd:849) and unused sfx entries skill_nova/rally/guard in audio/index.json (+ the .wav files).
+2. refresh_max_stamina(grow_current=true): when Max Stamina rises mid-run (card, ware, Endurance bought mid-run?) the current stamina grows by the same amount. That is a small refill. User rule: stamina only goes down in a run -> please use grow_current=false everywhere in a run (keep the bar's current value, only the max grows), same as the Region Boss step.
+3. Upgrade Cap I's parent is Head Start I: the player cannot raise the cap without buying Head Start first. Fine if intended; otherwise give Upgrade Cap I its own path from the root branch.

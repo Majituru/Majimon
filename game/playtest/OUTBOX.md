@@ -759,3 +759,32 @@ Next: A+B (one MajiMon per class, Evolve by node + MonCoin).
   12-35; was already under before A+B, the D+E+F stamina change + rebalance will move it).
 Please check: MajiMon tab (?, bar, Evolve, ★ stages), run start army, Evolved Start node, Upgrade tab Power rows,
 Fusion with a 1-★ part (returns to base). Next: D+E+F (no stamina refill, Head Start money, hard cap 20).
+
+## Round 47 part D+E+F – DONE (v0.86) (+ Round 49 items)
+- D: no Stamina refill/refund on floor clear, boss clear or Boss Pass; a new Region Boss step only grows Max Stamina
+  (the bar does not fill). Boss Stamina drain floor stays. Drain cut to about x0.3 to make up for the lost refund.
+- E: no start purse. Head Start level 0 = 0 MonCoin; Head Start I/II/III now give 10 / 25 / 60 floors of the start
+  floor's income (the old purse was worth ~3-12 floors early, much more late in a cycle). Swift Return still adds.
+- F: hard cap 20 on every Upgrade row, Skill Mastery included: "Lv n/20", x1/x10/Max and auto-buy stop at the cap,
+  the button reads MAX (disabled), the row turns gold with "Raise with Upgrade Cap node" (tooltip names the place).
+  Upgrade Cap I raises it 20 -> 40 -> 60 -> 80 -> 100; Upgrade Cap II adds more. The old over-cap price is gone.
+- Round 49: Evolve price is taken at the run's start floor and stays the same all run (the bar only fills);
+  "?" has no tooltip; no xN / Lv tag under base MajiMon on the field (Evolved / Fusion keep ★N); Focus / Spread on
+  every class card from the start; Fusion exclude tip "Auto-buy never evolves these classes."; a resumed run saved
+  before Round 47 gets 1 base MajiMon per unlocked class (classes with stars keep only the stars).
+- AG R47-1: every boss ability hit now flashes a burst on the hero; Breath pulses the pose per tick instead of freezing;
+  the boss's normal swing waits while an ability plays (no double HP drop); monster types on a floor come in a random
+  order (same mix of roles, so floor HP / coins / Overrun are unchanged).
+- Also fixed: the Balance Excel was unreadable (duplicate attribute in the formula cache).
+- Godot suite: all pass except the old perf test (machine). Sim pacing is off (first run ~60 s, first boss ~9 min vs
+  12-35, some 2-4 min no-buy gaps late in Act 1): that is the next part (rebalance), then i18n/tests.
+Please check: Stamina never refills in a run; 0 MonCoin start without Head Start; Head Start I-III money; Lv 20/20
+stop + hint on Power, Mouse, Vitality, Passive and Skill Mastery rows; Upgrade Cap I raising it; Evolve bar staying
+put between floors; boss ability bursts; random monster order.
+
+## R50 hold OK
+Holding: nothing under game/ (scripts, scenes, data, i18n) will be written or committed until "Round 50 – MC test done".
+The rebalance continues in tools/ only (sim runs; no export to game/). Ready in tools, waiting for your window to end:
+Boss HP x72 -> x200 (F10 first kill ~run 5, ~12.6 min sim), Evolve stage price x4 -> x1.6 per ★ (MonCoin sink after
+the hard cap), Head Start per level 10/25/60 -> 3/8/20 floors (the old values capped every row at run start, then 2-3 min
+with nothing to buy), Stamina drain base 0.3 -> 0.27; first-run target 40-90 s (Round 48).

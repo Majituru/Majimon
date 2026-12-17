@@ -2693,6 +2693,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_boss_of(F: int)` | func | Name of the boss of the region of floor F (regions.json). |
 | `_csv(file: String)` | func | Rows of a CSV file written by the balance log (no quoted commas in test data). |
 | `_filled_slots()` | func | Number of profile slots with a save file in the test folder. |
+| `_run_r47()` | func | Round 47 functional checklist (MC Round 50: the user tests in game last; VSCC covers the list headless). Every check |
 | `_run_resume()` | func | GDD 15.6-B test 9: leave with an offer open -> same offer and rights after loading; leave mid-floor -> the floor |
 | `_fight_floors(r: RunState, count: int)` | func | Plays `count` whole floors (one enemy stream each) at full HP with the floor transition reload before each; |
 | `_run_settings()` | func | GDD 12.3 Settings: key rebinding (duplicate key moves, Esc refused, reset), scientific numbers, settings merge, |
@@ -2997,7 +2998,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/boss_abilities.json` | nesne, 10 anahtar: heavy_strike, multi_strike, projectile_volley, armor_stance, regen, breath_cone, … |
 | `godot_data/cards.json` | nesne, 7 anahtar: rarities, rarity_weights, luck1_delta, luck2_delta, mythic_awakening_mult, rarity_colors, … |
 | `godot_data/classes.json` | liste, 9 kayıt |
-| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, act2, crown |
+| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, crown, act2 |
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 128 kayıt |

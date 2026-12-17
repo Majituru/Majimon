@@ -529,7 +529,7 @@ node.wave_density_1.desc,"Each floor brings 10 more enemy slots per level; the f
 node.blast_radius_1.name,Blast Radius I
 node.blast_radius_1.desc,"Your Mouse strike (only the Mouse, not your Majimon) hits every enemy in a circle instead of one target; the circle flashes where it lands. Radius +25% per level."
 node.head_start.name,Head Start I
-node.head_start.desc,"Each run starts with 10 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing; without this Node a run starts with 0 MonCoin. After Revive, spend it, then press Start Floor."
+node.head_start.desc,"Each run starts with 3 floors' MonCoin income of its start floor per level. A Revive starts on the first floor of the last region you finished and skipped floors pay nothing; without this Node a run starts with 0 MonCoin. After Revive, spend it, then press Start Floor."
 node.auto_upgrade.name,Auto-Upgrade
 node.auto_upgrade.desc,Buys Realm Upgrades cheapest-first while MonCoin allows (switch on the Auto strip).
 node.auto_wave_start.name,Auto Floor Start
@@ -545,7 +545,7 @@ node.node_harvester_1.desc,NodeCoin gain +25% per level.
 node.earth_passive.name,EajiMon Passive
 node.earth_passive.desc,Activates the EajiMon Armor passive.
 node.head_start_2.name,Head Start II
-node.head_start_2.desc,Each run starts with 25 more floors' MonCoin income of its start floor per level.
+node.head_start_2.desc,Each run starts with 8 more floors' MonCoin income of its start floor per level.
 node.swift_march.name,Swift March
 node.swift_march.desc,Floor transition 2 s → 0.5 s.
 node.evolve_earth.name,Evolve: QuajiMon
@@ -565,7 +565,7 @@ node.coin_gain_3.desc,MonCoin gain +100% per level.
 node.evolve_void.name,Evolve: SinjiMon
 node.evolve_void.desc,Unlocks VajiMon → SinjiMon evolution.
 node.head_start_3.name,Head Start III
-node.head_start_3.desc,Each run starts with 60 more floors' MonCoin income of its start floor per level.
+node.head_start_3.desc,Each run starts with 20 more floors' MonCoin income of its start floor per level.
 node.fusion_synergy.name,Fusion Synergy
 node.fusion_synergy.desc,Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.
 node.upgrade_cap_2.name,Upgrade Cap II

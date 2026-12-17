@@ -568,3 +568,34 @@ Last reviewed commit: 5735f5b (update-v0.85 – Round 47 A+B)
 - **[medium] `"?"` tooltip breaks verbatim `[12:28]` (`right_panel.gd::_make_card`, `strings.csv::ui.majimon.evolve_unknown_tip`)**: Hovering `"?"` says *"Buy this class's Evolve node..."*, contradicting *"oyuncu ne olacağını bilmesin"*. Remove the tooltip or use a non-spoiler mystery text.
 - **[medium] Battlefield `"xN"` tags (`world_view.gd::_sync_army`, `_draw_army`)**: Drawing `"x8"` / `"x13"` (`class_units`) under a single MajiMon looks like an army-count leftover; show `"Lv N"` (Power level) or omit for base units.
 - **[low] Text leftover (`strings.csv::ui.fusion.exclude_tip`)**: Still reads *"never buys or evolves"* — drop *"buys or"*. Repurposing `recruit_1..3` / `merge_mastery` / `rb_auto_recruit` in place kept tree parent chains & old saves clean — nice!
+
+
+## Review R47-3 – 2026-12-17 13:49
+Last reviewed commit: 1e5b9c3 (update-v0.86 – Round 47 D+E+F + Round 49)
+
+### For Tester
+- **Heads-up:** `v0.86` (`D+E+F` + all 6 of your Round 49 fixes) is already committed and pushed, though VSCC hasn't added the `OUTBOX` DONE note for it yet (likely still running the rebalance pass next).
+- **Verified ready for your functional check on `v0.86`:**
+  - **D (Stamina):** No stamina refill on floor clears or boss kills; boss fights still stop at 1 stamina; early drain was lowered so Run 1 lasts ~67 s instead of 20 s.
+  - **E (Head Start):** Runs with Head Start Lv 0 start with `0` MonCoin; starting money now comes solely from Head Start (levels were boosted).
+  - **F (Hard Cap 20):** Every upgrade line stops at `Lv 20/20`, disables the buy button (`Max`), and points to the Upgrade Cap node until raised.
+  - **Round 49 fixes:** Evolve price stays fixed for the whole run (bar only fills), `"?"` has no spoiler tooltip, base MajiMon have no field `xN` badge, Focus/Spread is visible from the start, enemy types shuffle randomly per floor, and boss ability hits now flash a hit burst on the Hero.
+- **One visual detail to watch in boss fights:** Right after a Boss finishes a big ability, watch if a normal Boss swing lands almost instantly on top of the final ability hit.
+
+### For VSCC
+- **[medium] Instant normal boss swing right after ability ends (`combat_sim.gd::enemy_attacks`, L636–639)**: Clamping `e["atk"] = minf(e["atk"], e["interval"])` while `boss_ai.busy()` leaves the normal attack primed at 100%, so on the very next frame after an ability finishes, a normal boss hit fires immediately (`0 s` gap). Reset `e["atk"] = 0.0` (or pause advancing `e["atk"]`) while `boss_ai.busy()` so normal swings wind up cleanly afterwards.
+- **[medium] Missing `OUTBOX.md` DONE note for `v0.86` (`1e5b9c3`)**: MC is waiting on the `D+E+F` DONE note before running the in-game functional check — please post `"Round 47 part D+E+F – DONE (v0.86)"` (or combine with the upcoming rebalance commit).
+- **[low] Minor polish (`run_manager.gd::refresh_max_stamina`, `strings.csv::ui.guide.over_cap`)**: Emit `EventBus.stamina_changed` whenever `run.max_stamina != old` even when `grow_current == false` (so the HUD max stamina updates immediately on a new Record Boss kill). Also `ui.guide.over_cap` hardcodes `(Lv 20)` even if the player raised the cap before first hitting it.
+- **[low] Verified clean**: Zero `floor_refund` / `start_purse` / `overcap` leftovers in code or sim; `fix_old_army()` handles pre-R47 mid-run saves cleanly; `strings.en.translation` rebuilt; Skill Mastery is now also subject to the hard cap (fine under Round 47 F — verify in rebalance sim).
+
+
+## Review R47-4 – 2026-12-17 14:48
+Last reviewed commit: 1e5b9c3 (pre-check on INBOX Round 51)
+
+### For Tester
+- **Disagree on Round 51 item 2 (no current-stamina increase mid-run):** If raising Max Stamina mid-run never adds current stamina, then buying the Merchant's **Trail Ration** (+10% Stamina, which only lasts for the current run) would spend MonCoin for **zero benefit** (it would only raise an unreachable ceiling, since stamina never refills). The user's exact words `[12:15]` only banned refills on floor/boss clears. Either keep Trail Ration adding that +10% to current stamina, or change Trail Ration to reduce stamina drain instead so stamina never ticks up AND the ware stays useful.
+- Round 51 items 1 (audio/comment leftovers) and 3 (Upgrade Cap I gated behind Head Start I) are great catches.
+
+### For VSCC
+- **[high] Don't make `Trail Ration` a dead ware (`run_manager.gd::refresh_max_stamina`, `game/data/wares.json::trail_ration`)**: Applying Round 51 item 2 (`grow_current=false` everywhere) makes `trail_ration` (`stamina_pct +0.1`, in-run only) do literally nothing because stamina never refills. Either keep `grow_current=true` for Merchant wares (matching user verbatim `[12:15]`, which only removed floor/boss clear refills), or convert `trail_ration` to `stamina_drain_pct` (e.g. `-0.1`) if the bar must strictly never increase mid-run.
+- **[medium] Round 51 items 1 & 3 + AG R47-3 reminder**: Clean up unused `skill_nova/rally/guard` in `audio/index.json` + stale comments, check if `upgrade_cap_1` should branch off `root` instead of `head_start`, and remember AG R47-3's `combat_sim.gd::enemy_attacks` `e["atk"]` reset during `boss_ai.busy()` so a normal boss swing doesn't fire 1 frame after an ability ends.
