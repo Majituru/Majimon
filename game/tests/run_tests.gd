@@ -1023,17 +1023,24 @@ func _run_stamina() -> void:
 	RM.run.stamina = 0.5
 	_step_until(func() -> bool: return RM.state == RM.State.END, 60 * 5)
 	_check(RM.run.death_reason == &"exhausted" and RM.run.hero_hp > 0.0, "stamina: 0 Stamina ends the run as exhausted")
-	# playtest fix (12 Dec 2026): a Merchant's Trail Ration fills the Stamina it adds, so the gain shows at once
+	# Round 52 (17 Dec 2026): Stamina never goes up in a run; a Merchant's Trail Ration lowers the drain instead
 	RM.start_run()
+	if RM.state == RM.State.PREP:
+		RM.leave_prep()
 	RM.run.stamina = 10.0
-	var max0: float = RM.run.max_stamina
+	var drain0: float = RM.stamina_drain_per_s()
 	RM.run.shop = {"floor": 5, "wares": ["trail_ration", "", ""], "unit": 1.0}
 	RM.run.moncoin = 1.0e9
 	var bought := Spending.buy_ware(RM.run, "trail_ration")
 	RM.combat_step(RM.DT)
-	var gain: float = RM.run.max_stamina - max0
-	_check(bought and gain > 0.0 and RM.run.stamina > 10.0 + gain - 0.1,
-		"stamina: Trail Ration raises current Stamina with its maximum (+%s max, now %s)" % [str(gain), str(RM.run.stamina)])
+	_check(bought and is_equal_approx(RM.stamina_drain_per_s(), drain0 * 0.85) and RM.run.stamina <= 10.0,
+		"stamina: Trail Ration cuts the drain by 15%% (%s -> %s per s) and adds no Stamina" % [str(drain0), str(RM.stamina_drain_per_s())])
+	var m0: float = RM.run.max_stamina
+	RM.dev_bonus = {"stamina_add": 50.0}
+	RM.set("_stats_dirty", true)
+	RM.combat_step(RM.DT)
+	_check(RM.run.max_stamina >= m0 + 50.0 - 1.0e-6 and RM.run.stamina <= 10.0,
+		"stamina: a Max Stamina gain in a run raises only the maximum (%s -> %s), the bar stays (%s)" % [str(m0), str(RM.run.max_stamina), str(RM.run.stamina)])
 	RM.retreat()
 	RM.dev_bonus = {}
 	RM.stamina_free = true
@@ -4703,6 +4710,12 @@ func _run_r47() -> void:
 	_check(stopped and kinds.has("sk") and kinds.has("cp") and kinds.has("mouse_attack"),
 		"R47 #6: every Upgrade row (Mouse, Vitality, Power, Skill Mastery%s) stops at Lv 20/20: MAX, disabled, Upgrade Cap hint"
 		% (", Passive" if kinds.has("pas") else ""))
+	Profile.nodes["coin_gain_1"] = 1
+	Profile.nodes["armor_1"] = 1
+	_check(Profile.node_parent_ok("upgrade_cap_1") and not Profile.nodes.has("head_start")
+		and str(GameData.node_by_id["upgrade_cap_1"]["parent"]) == str(GameData.node_by_id["head_start"]["parent"])
+		and str(GameData.node_by_id["head_start_2"]["parent"]) == "head_start",
+		"R47 #6: Upgrade Cap I needs no Head Start (same parent as Head Start I); Head Start II hangs on Head Start I (Round 52)")
 	Profile.nodes["upgrade_cap_1"] = 1
 	RM.set("_stats_dirty", true)
 	RM.call("_refresh_stats")
@@ -4766,6 +4779,19 @@ func _run_r47() -> void:
 				if bursts[0] > b0:
 					ability_bursts += 1
 	EventBus.enemy_struck.disconnect(on_hit)
+	# AG R47-3 (Round 52): the boss's normal swing starts over after an ability, it does not fire on the next frame
+	var after_ok := ai != null
+	if ai != null:
+		RM.run.hero_hp = RM.run.max_hp
+		ai.boss["atk"] = float(ai.boss["interval"]) * 0.99
+		ai._use("wave_blast", RM.combat, {"hits": [], "skill_delay": 0.0})
+		var n := 0
+		while ai.busy() and n < 60 * 10:
+			RM.combat_step(RM.DT)
+			n += 1
+		RM.combat_step(RM.DT)   # the first step after the ability
+		after_ok = not ai.busy() and float(ai.boss["atk"]) <= 2.0 * RM.DT + 1.0e-6
+	_check(after_ok, "R47 #8: after a boss ability the normal swing winds up from zero (no hit right after the ability)")
 	_check(ai != null and ability_hits >= 1 and ability_bursts == ability_hits,
 		"R47 #8: every boss ability hit drops the hero's HP with a burst on the hero (%d of %d)" % [ability_bursts, ability_hits])
 	var flip := FileAccess.get_file_as_string("res://art/enemy/anim/ironbark_colossus_attack.png.import") != ""

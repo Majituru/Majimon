@@ -506,8 +506,8 @@ func _draw_spells() -> void:
 
 
 ## What the player acts on by hand (GDD 3.4, 3.10): the Boss's weak point while it charges (a target mark and
-## a ring that closes in as the time runs out), the stagger mark over a Boss whose charge was broken, chests waiting
-## for a click, and the Rally and Guard auras around the hero.
+## a ring that closes in as the time runs out), the stagger mark over a Boss whose charge was broken and chests waiting
+## for a click.
 func _draw_hands() -> void:
 	var RM := RunManager
 	if RM.run == null or RM.state == RunManager.State.END:

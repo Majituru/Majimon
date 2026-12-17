@@ -38,8 +38,8 @@
   "price": 0.8,
   "stats": [
    [
-    "stamina_pct",
-    0.1
+    "stamina_drain_pct",
+    -0.15
    ]
   ]
  },

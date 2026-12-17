@@ -1483,10 +1483,9 @@ def do_run(profile, rng, start_floor=None, verbose=False):
     run.stamina_max = smax
     overflow = "rb_node_overflow" in profile.rb
 
-    def grow_stamina(st_now, add=True):
-        """Max Stamina run icinde buyurse (Trail Ration, kart) mevcut Stamina da ayni kadar artar (Godot
-        RunManager.refresh_max_stamina; karar 12 Aralik 2026 (3)); Boss kesiminin basamagi yalnizca Max'i buyutur (add=False,
-        Round 47 D: kat ya da Boss kesimi Stamina doldurmaz)."""
+    def grow_stamina(st_now, add=False):
+        """Max Stamina run icinde buyurse (kart, Node, Boss basamagi) yalnizca Max buyur, mevcut Stamina artmaz (Round 52:
+        Stamina run icinde yalnizca azalir; Godot RunManager.refresh_max_stamina). add=True: Revive duragindan cikis."""
         nonlocal smax
         new = max_stamina(st_now.a("stamina_add"), st_now.mult("stamina_pct"), stamina_steps(profile.record_boss()))
         if new > smax:
@@ -1558,6 +1557,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
             # Blitz'ten cikis: ana karakter tam canla savasa girer (toplu alimlar ve kartlar Max HP'yi buyuttu)
             blitz_heal = False
             run.hero_hp = compute_power(profile, run, st, F)["max_hp"]
+            grow_stamina(st)
+            run.stamina = smax   # Revive durağından çıkış: tam Stamina (Godot leave_prep); run içinde yalnızca Max büyür
         # --- Kat akisi (karar 10 Aralik 2026 (5)): Cruise'da (gecilmis kat) Trail Memory ile daha az canavar, yeni katta hepsi
         count = trail_count(floor_slots(density), st.a("trail_thin")) if F <= B else floor_slots(density)
         count = boss_floor_count(F, count)   # Boss katinda akis hafif (MC Round 10)
@@ -1654,7 +1655,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
                 profile.boss_killed_cycle.add(F)
                 profile.resolve_new_boss = True   # yeni Region Boss: Resolve run sonunda yariya iner
                 # yeni Rekor Boss: Max Stamina basamagi artabilir; mevcut Stamina artmaz (Round 47 D: dolum yok)
-                grow_stamina(st, add=False)
+                grow_stamina(st)
                 mcg = boss_mutatecoin(profile)
                 profile.mc += mcg
                 run.mc_earned += mcg

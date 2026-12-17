@@ -314,10 +314,10 @@ func refresh_hero_max_hp() -> void:
 		EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
 
 
-## Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). When it grows in a
-## run from a stat (a Merchant's Trail Ration, a card) the current Stamina grows by the same amount, so the gain shows at
-## once; a boss kill's Stamina step grows only the maximum (grow_current false: no refill on a clear, Round 47 D).
-func refresh_max_stamina(grow_current: bool = true) -> void:
+## Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). In a run only the
+## maximum grows (a card, a Node, a boss kill's step): the current Stamina never goes up (Round 47 D, Round 52); the
+## Revive stop's exit (leave_prep) starts the run full.
+func refresh_max_stamina(grow_current: bool = false) -> void:
 	var old := run.max_stamina
 	run.max_stamina = Formulas.max_stamina(StatSystem.add("stamina_add"), StatSystem.mult("stamina_pct"),
 		Formulas.stamina_steps(Profile.record_boss()))
@@ -846,7 +846,7 @@ func taken_reduction() -> float:
 
 ## Boss charged attack (GDD 3.4): from boss_charge_first_s on, every boss_charge_every_s the Boss charges for
 ## boss_charge_s and shows a weak point. A manual click on it breaks the charge (click). Left alone it deals a share
-## of the hero's Max HP (armor does not help, Guard does) and the next charge is boss_charge_growth times stronger, up to
+## of the hero's Max HP (armor does not help) and the next charge is boss_charge_growth times stronger, up to
 ## boss_hit_cap. A charge starts only when no ability damage is on its way and none starts during it (MC Round 2b);
 ## with the step's other hits (`other`) it leaves the hero at least 1 HP. Returns the damage landing this step.
 func _charge_tick(dt: float, other := 0.0) -> float:

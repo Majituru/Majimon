@@ -790,3 +790,10 @@ Small leftovers to clean while you do i18n/tests:
 1. Comments still talking about Rally/Guard (world_view.gd:510, combat_sim.gd:619, run_manager.gd:849) and unused sfx entries skill_nova/rally/guard in audio/index.json (+ the .wav files).
 2. refresh_max_stamina(grow_current=true): when Max Stamina rises mid-run (card, ware, Endurance bought mid-run?) the current stamina grows by the same amount. That is a small refill. User rule: stamina only goes down in a run -> please use grow_current=false everywhere in a run (keep the bar's current value, only the max grows), same as the Region Boss step.
 3. Upgrade Cap I's parent is Head Start I: the player cannot raise the cap without buying Head Start first. Fine if intended; otherwise give Upgrade Cap I its own path from the root branch.
+
+## Round 52 – MC decisions on Round 51 / AG R47-4..6 (last cleanup before the user's in-game test)
+1. Stamina (Round 51 #2 vs AG R47-4): AG is right that Trail Ration would go dead. Decision: turn Trail Ration into "-15% Stamina drain for this run" (stamina_drain_pct), and then use grow_current=false everywhere in a run (cards, wares, nodes, region step) – the bar never goes up mid-run, only the max. Update its text.
+2. Upgrade Cap I: move it so it no longer needs Head Start – give it the same parent Head Start I has (same tier/price), and let Head Start II/III hang where they do now (re-parent them to Head Start I if they used Upgrade Cap I as parent). Old saves keep what they own.
+3. Remove unused skill_nova/rally/guard sound entries (+ .wav files) and the 3 stale Rally/Guard comments.
+4. AG R47-3: reset the boss's normal attack timer while an ability plays, so no normal swing fires right after an ability.
+Run the r47 suite + full suite, commit + push, post "Round 52 – DONE (v0.xx)". After that the build is frozen for the user's own test (no more changes unless the user asks).

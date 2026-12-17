@@ -829,3 +829,18 @@ Full suite: 2989 pass, 1 known fail (perf timing on this machine). crosscheck 48
   Auto-Recruit -> Veteran Squad (Power rows start at Lv 3); Auto-Evolve buys Evolve/★ while Auto-Upgrade is on;
   Twin Evolution / Star Resonance texts speak of stages; Platoon / Legion achievements -> a Power row at Lv 20 / 100.
 Ready for the user's in-game test.
+
+## Round 52 – DONE (v0.89)
+1. Stamina: in a run only the maximum grows (cards, Nodes, region step); the bar never goes up. The run still starts
+   full when you leave the Revive stop. Trail Ration is now "Stamina drain -15% for this run" (text updated).
+2. Upgrade Cap I hangs on Armor I (same parent and tier/price as Head Start I) – no Head Start needed. Head Start II now
+   hangs on Head Start I. To keep the tree tidy Auto-Upgrade and Auto Floor Start moved one cell left (same parents).
+   Old saves keep what they own.
+3. skill_nova/rally/guard removed from game/audio/index.json and the .wav files; the 3 stale Rally/Guard comments fixed.
+   (The PixelLab raw takes stay in tools/audio_raw; regenerating them costs credits.)
+4. AG R47-3: while a boss plays a damaging ability its normal swing does not wind up (timer held at <= 0); after the
+   ability it starts a full wind-up. Resetting to 0 outright erased the ability's budget push (+15-33% boss DPS), so the
+   push is kept: average boss DPS stays within 5%.
+Tests: r47 suite 25/25 (new: Upgrade Cap I without Head Start; no normal swing right after an ability), full suite
+2992 pass + the known perf timing; crosscheck 48/48; sim unchanged (first boss 12.6 min, Act 1 2.8 h).
+Build frozen for the user's in-game test – no more changes unless the user asks.

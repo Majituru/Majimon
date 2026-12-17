@@ -1141,7 +1141,7 @@ ware.focus_lens.desc,Mouse damage +15% for this run.
 ware.heart_tonic.name,Heart Tonic
 ware.heart_tonic.desc,Max HP +15% for this run.
 ware.trail_ration.name,Trail Ration
-ware.trail_ration.desc,Max Stamina +10% for this run.
+ware.trail_ration.desc,Stamina drain -15% for this run.
 ware.coin_purse.name,Coin Purse
 ware.coin_purse.desc,MonCoin gain +10% for this run.
 ware.node_ledger.name,Node Ledger

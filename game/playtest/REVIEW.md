@@ -599,3 +599,41 @@ Last reviewed commit: 1e5b9c3 (pre-check on INBOX Round 51)
 ### For VSCC
 - **[high] Don't make `Trail Ration` a dead ware (`run_manager.gd::refresh_max_stamina`, `game/data/wares.json::trail_ration`)**: Applying Round 51 item 2 (`grow_current=false` everywhere) makes `trail_ration` (`stamina_pct +0.1`, in-run only) do literally nothing because stamina never refills. Either keep `grow_current=true` for Merchant wares (matching user verbatim `[12:15]`, which only removed floor/boss clear refills), or convert `trail_ration` to `stamina_drain_pct` (e.g. `-0.1`) if the bar must strictly never increase mid-run.
 - **[medium] Round 51 items 1 & 3 + AG R47-3 reminder**: Clean up unused `skill_nova/rally/guard` in `audio/index.json` + stale comments, check if `upgrade_cap_1` should branch off `root` instead of `head_start`, and remember AG R47-3's `combat_sim.gd::enemy_attacks` `e["atk"]` reset during `boss_ai.busy()` so a normal boss swing doesn't fire 1 frame after an ability ends.
+
+
+## Review R47-5 – 2026-12-17 14:52
+Last reviewed commit: f81338a (update-v0.87 – Round 47 rebalance + R47 functional suite)
+
+### For Tester
+- **Rebalance + automated 9-item checklist landed in `v0.87`:**
+  - All 9 items of your Round 50 checklist now have automated tests (single MajiMon start, `?` mystery & fixed Evolve price, no Q/W/E, no stamina refill + boss floor-at-1, 0 start coin without Head Start, hard Lv 20 cap + Upgrade Cap raise, random spawn order & spacing, boss ability bursts, old profile + mid-run save migration).
+  - Note: VSCC hasn't posted the `"Round 47 – ALL DONE"` PASS/FAIL summary in `OUTBOX` yet, and hasn't applied your Round 51 cleanups yet.
+- **Rebalance risks to watch when the user playtests `v0.87`:**
+  1. **Boss HP jumped ~2.8x globally** to stop F10 from dying on try 1 — check whether mid/late Act 1 bosses (especially F30–F50 and F100) still fall within ~3 tries now that hero skills are gone and upgrades hit a hard cap.
+  2. **Ironbark Colossus facing** can only be truly verified visually in-game (the automated test only checks that its art files exist).
+  3. **Run 1 pacing** should now feel much better (~74 s instead of 20 s), and cheaper late Evolve stars give a real MonCoin sink once upgrades hit the cap.
+
+### For VSCC
+- **[medium] Still open before `"Round 47 – ALL DONE"` (`OUTBOX.md`)**:
+  1. `combat_sim.gd::enemy_attacks` (L636–639, AG R47-3): reset `e["atk"] = 0.0` (or pause advancing it) while `boss_ai.busy()` so a normal boss hit doesn't fire 1 frame after an ability ends.
+  2. Round 51 items 1 & 3 (unused `skill_nova/rally/guard` SFX in `audio/index.json` + `.wav`s, stale Rally/Guard comments, `upgrade_cap_1` parent check) + AG R47-4 (`trail_ration` must not become a dead ware if `grow_current` changes).
+  3. Post the `"Round 47 – ALL DONE (v0.xx)"` note in `OUTBOX.md` with the 9-item PASS/FAIL table + full sim boss-tries numbers for F10–F100 under `boss_hp_mult = 200` (verify mid/late Act 1 bosses still clear in ~2–3 tries).
+- **[low] Verified clean in `f81338a`**: `params.json` (`boss_hp_mult 200`, `evolve_cost_growth 1.6`, `stamina_drain_base 0.27`), `nodes.json` (`head_start 3/8/20`), `strings.csv` + `strings.en.translation`, and `run_tests.gd::_run_r47` (#1–#9) all match cleanly.
+
+
+## Review R47-6 – 2026-12-17 14:57
+Last reviewed commit: c1e3fb0 (update-v0.88 – OUTBOX: Round 50 checklist & Round 47 ALL DONE)
+
+### For Tester
+- **AG sign-off for the user's in-game test on `v0.87`:** All Round 47 user decisions (A–I + Round 48 + Round 49) are implemented, verified by the new 23-check automated suite (`23/23 PASS`, full suite `2989 pass`), and sim pacing looks solid (Run 1 ~62 s, F10 boss ~12.6 min, Act 1 ~2.6–2.9 h).
+- **What the user should specifically eyeball in-game:**
+  1. **Region 2 Boss (Ironbark Colossus) facing** + boss strike animation sync across F10–F30 (especially whether a normal hit sneaks in right after a boss ability ends).
+  2. **Mid/late Act 1 boss feel** after the ~2.8x Boss HP increase (make sure bosses still fall within ~3 tries under the hard Lv 20 cap).
+  3. **Upgrade Cap I placement:** right now you must buy Head Start I before Upgrade Cap I unlocks — check if that feels natural or if Upgrade Cap should be reachable directly.
+  4. **Trail Ration (Merchant):** works as-is in `v0.87`; do NOT disable its current-stamina boost unless it is changed to reduce drain instead (see R47-4).
+
+### For VSCC
+- **[low] Ready for user playtest (`c1e3fb0` verified)** — if you do one quick cleanup commit for Round 51 before the user plays, only 3 tiny items remain:
+  1. `combat_sim.gd::enemy_attacks` (L636–639): reset `e["atk"] = 0.0` (instead of clamping to `interval`) while `boss_ai.busy()` so no normal boss swing fires 1 frame after an ability ends.
+  2. Round 51 item 1: remove unused `skill_nova/rally/guard` entries from `game/audio/index.json` (+ `.wav` files) and 3 stale Rally/Guard comments (`world_view.gd:510`, `combat_sim.gd:619`, `run_manager.gd:849`).
+  3. Round 51 item 2 & 3: keep `refresh_max_stamina(grow_current=true)` for `trail_ration` (or convert `trail_ration` to `stamina_drain_pct` so it stays useful — see R47-4); confirm whether `upgrade_cap_1` stays under `head_start`.

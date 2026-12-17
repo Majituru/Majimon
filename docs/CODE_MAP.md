@@ -1116,7 +1116,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `suspend()` | func | Leaves the Realm for the main menu mid-run: the run stops here (the save resumes it from the floor start). |
 | `retreat()` | func | Ends the run safely (Retreat button). |
 | `refresh_hero_max_hp()` | func | Recomputes hero max HP (a whole number, GDD 3.9). When it grows in a run (Vitality, a card, a ware, a class whose |
-| `refresh_max_stamina(grow_current: bool = true)` | func | Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). When it grows in a |
+| `refresh_max_stamina(grow_current: bool = false)` | func | Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). In a run only the |
 | `stamina_draining()` | func | Stamina is draining now: floor fights, Boss fights (decision 12 Dec 2026 (3)) and floor transitions cost Stamina; |
 | `stamina_drain_per_s()` | func | Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue x region-start ramp x |
 | `floor_ramp()` | func | Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026). |

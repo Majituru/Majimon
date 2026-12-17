@@ -616,7 +616,7 @@ func take_dead() -> Array[Dictionary]:
 
 ## Total damage enemies deal to the hero this tick (attack timers fire once per interval; stun stops them).
 ## An enemy starts winding up once it first reaches its stop distance (engaged). dr = share of each hit the hero does not
-## take (RunManager.taken_reduction: armor and Guard).
+## take (RunManager.taken_reduction: armor). A Boss playing a damaging ability does not wind up its normal swing.
 func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> float:
 	var P := GameData.P
 	var total := 0.0
@@ -633,9 +633,14 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		var aslow := float(e["atk_slow"]) if float(e["slow_t"]) > 0.0 else 0.0
 		e["atk"] = float(e["atk"]) + dt * (1.0 - aslow)
-		if not in_range or (boss_ai != null and is_same(e, boss_ai.boss) and boss_ai.busy()):
-			# pushed or pulled away after engaging: the wind-up goes on and the hit lands on return; a Boss playing a
-			# damaging ability holds its normal swing until the ability is over (one strike clip = one HP drop, AG R47-1)
+		if boss_ai != null and is_same(e, boss_ai.boss) and boss_ai.busy():
+			# a Boss playing a damaging ability pays its budget back first (BossAI._use pushed the timer back), but its
+			# normal swing never winds up past the start: it begins a full wind-up when the ability ends, so no normal
+			# hit lands during or right after one (one strike clip = one HP drop; AG R47-1, R47-3)
+			e["atk"] = minf(float(e["atk"]), 0.0)
+			continue
+		if not in_range:
+			# pushed or pulled away after engaging: the wind-up goes on and the hit lands on return
 			e["atk"] = minf(float(e["atk"]), float(e["interval"]))
 			continue
 		if float(e["atk"]) < float(e["interval"]):
