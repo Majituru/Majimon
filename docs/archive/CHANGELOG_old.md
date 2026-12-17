@@ -7,6 +7,11 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.83 ile taşındı) update-v0.77 – Godot 4.8 (2026-12-17)
+- Proje Godot 4.8'e geçti (`project.godot` features 4.8; CLAUDE.md / TECHNICAL sürüm satırları); `--import` dosya değiştirmedi, 56 betik hatasız yüklendi.
+- 4.8 MP3'ün LAME boşluksuz başlığını (başlangıç gecikmesi + son dolgu) uygulamıyor: parça 26–45 ms uzun ölçülür; `audio.gd` döngü kaydırmasının tavanı 20 ms → `MP3_SHIFT_MAX` (50 ms, iki kare), ses testi kaydırmayı başa ve sona birlikte uygular.
+- Godot tam paket 4.8'de: senaryo sayıları 4.7 ile birebir; savaş adımı 5,7 → 5,0 ms. v0.59 arşive.
+
 ## (özet, update-v0.82 ile taşındı) update-v0.73 – Round 42 (Boss win + Stamina cause, tree view after Rebirth) (2026-12-14)
 - Boss kesiminden hemen sonra Stamina biten run'ın Özet sebebi artık "Boss defeated, Stamina spent" (`RunState.kills_at_boss_win`); önce yenilgi gibi "Out of Stamina" yazıyordu.
 - Node ağacının saklanan görünümü yalnızca aynı Rebirth sayısında geri gelir; Rebirth'ten sonra ağaç Root'ta açılır (`node_tree_screen.gd::_kept_rebirths`).

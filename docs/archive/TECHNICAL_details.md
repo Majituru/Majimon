@@ -466,6 +466,7 @@ Amaç: dış bir tester (MCP üzerinden Claude) oyunu ekran görüntüsüyle de�
 - **Oturma (`_settle`):** `advance` bitince ve her eylem / tıklama / tuştan sonra saat sıfırda iki kare çalışır (`Engine.time_scale = 0`: fizik adımı yok, zamanlayıcılar durur), böylece düğmeler ve yazılar yanıttaki duruma yetişir (fiyat düğmesi coin gelince açılır, kılavuz görünür).
 - **Hız:** oyun sabit 1/60 sn adımlar; `speed` hem `Engine.time_scale`'i hem `Engine.physics_ticks_per_second`'ı (60 × hız) ayarlar. Yalnız `time_scale` oyunu hızlandırmaz (update-v0.82'de düzeltildi: köprünün sayacı ilerliyor, run saati gerçek hızda kalıyordu).
 - **MCP araçları (arayüz):** `game_ui`, `game_click`, `game_key`, `game_screenshot` (kareyi görsel olarak döndürür, `.tester/shots/` altına yazar). `game_launch` varsayılanı artık **pencereli**dir (`headless: false`; kullanıcı testi izler, karar 17 Aralık 2026); uzun denge koşuları için `headless: true`.
+- **Kısa durum ve dağıtım (update-v0.83):** `act set_brief {on}` yanıtlardaki durumu kısa özete çevirir (`_brief_state`: ekran, bekleme, coin'ler, run'ın katı / canı / Stamina'sı / ordusu; `observe` her zaman tam durumu verir). `act distribute` artık run'ın her anında çalışır (oyunun en-ucuzdan sırası, `Spending.distribute`). `_settle` sırasında `RunManager` adım atmaz (run saatten bağımsız sabit 1/60 sn adımlar; önce tıklama başına ~0,2 sn oyun süresi sızıyordu).
 - **Sırada:** oyuncu profilleri ve eylem süresi; yeniden oynatma ve rapor.
 
 ## 11. Açık işler

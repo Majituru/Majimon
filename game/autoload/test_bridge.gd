@@ -51,6 +51,7 @@ var _buf := PackedByteArray()
 var _events: Array[Dictionary] = []   # events since the last reply
 var _dropped := 0                   # events dropped since the last reply (EVENT_LIMIT)
 var _adv: Dictionary = {}           # the advance in progress: {id, left, until, t0, real0, steps, real_limit}; empty = the game is held
+var brief := false                  # answers carry the short state (_brief_state) instead of the full one; "observe" is always full
 var _busy := false                  # an answer is being prepared over a few frames (settle, screenshot): commands wait
 var _stop := ""                     # why the advance in progress must stop ("" = go on)
 var _rng := RandomNumberGenerator.new()   # the hand's own stream: the game's random streams are untouched
@@ -193,16 +194,18 @@ func _finish_advance() -> void:
 	_reply(adv["id"], out, true)
 
 
-## Lets the screen catch up with the game without letting game time pass: two frames run with the clock at zero (no
+## Lets the screen catch up with the game without letting game time pass: two frames run with the clock at zero and the run not stepping (no
 ## physics step, timers stand still), so buttons and texts show the state the answer reports; then the game is held again.
 func _settle() -> void:
 	_busy = true
 	var scale := Engine.time_scale
 	Engine.time_scale = 0.0
+	RunManager.set_physics_process(false)   # the run steps a fixed 1/60 s whatever the clock says: it must not step here
 	get_tree().paused = false
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_tree().paused = true
+	RunManager.set_physics_process(true)
 	Engine.time_scale = scale
 	_busy = false
 
@@ -261,7 +264,10 @@ func _run(msg: Dictionary) -> void:
 			_reply(id, {"version": VERSION, "godot": Engine.get_version_info()["string"], "save_dir": SaveManager.dir,
 				"headless": DisplayServer.get_name() == "headless"}, false)
 		"observe":
+			var was_brief := brief
+			brief = false
 			_reply(id, {}, true)
+			brief = was_brief
 		"advance":
 			_start_advance(id, msg)
 		"hands":
@@ -541,11 +547,13 @@ func _act(what: String, msg: Dictionary, out: Dictionary) -> String:
 			if run == null or RunManager.state != RunManager.State.PREP:
 				return "the run is not at the Revive stop"
 			RunManager.leave_prep()
-		"distribute":   # Auto-distribute button of the Revive stop
-			if run == null or RunManager.state != RunManager.State.PREP:
-				return "Auto-distribute is at the Revive stop"
+		"distribute":   # Auto-distribute button of the Revive stop; in a fight: the same cheapest-first buying by hand
+			if not in_run:
+				return "no run"
 			if not Spending.distribute(run):
 				return "nothing affordable"
+		"set_brief":   # tester's own switch: short state in answers
+			brief = bool(msg.get("on", true))
 		"buy_upgrade":
 			var line := str(msg.get("line", ""))
 			if not in_run:
@@ -719,7 +727,7 @@ func _reply(id: Variant, out: Dictionary, with_state: bool) -> void:
 			out["events_dropped"] = _dropped
 		_events.clear()
 		_dropped = 0
-		out["state"] = observe()
+		out["state"] = _brief_state() if brief else observe()
 	_send(out)
 
 
@@ -776,6 +784,32 @@ func observe() -> Dictionary:
 	}
 	if in_run:
 		(d["run"] as Dictionary).merge(_panel(run))
+	return d
+
+
+## The short state: what a tester needs between two decisions (the full one comes with "observe").
+func _brief_state() -> Dictionary:
+	var d := {"screen": _screen_name(), "waits_for": _blocked(), "nodecoin": Profile.nodecoin, "mutatecoin": Profile.mutatecoin,
+		"runs": Profile.runs, "resolve": Profile.resolve,
+		"record_boss": 0 if Profile.boss_killed_cycle.is_empty() else int(Profile.boss_killed_cycle.max())}
+	var g := _guide()
+	if g != null:
+		d["guide"] = str(g.get("id"))
+	var run := RunManager.run
+	if run == null:
+		return d
+	var army := {}
+	for cid: String in run.base:
+		if int(run.base[cid]) > 0 or int(run.evo_stars[cid]) > 0:
+			army[cid] = [int(run.base[cid]), int(run.evo_stars[cid])]
+	var boss: Variant = null
+	for e: Dictionary in RunManager.combat.enemies:
+		if bool(e.get("boss", false)):
+			boss = [e["hp"], e["max_hp"]]
+	d["run"] = {"state": RunManager.State.keys()[RunManager.state], "floor": run.floor_num, "time": snappedf(run.time, 0.1),
+		"hp": [run.hero_hp, run.max_hp], "stamina": [snappedf(run.stamina, 0.1), run.max_stamina], "moncoin": run.moncoin,
+		"kills": run.kills, "nc_earned": run.nc_earned, "left": RunManager.creatures_left(), "boss": boss,
+		"cards_waiting": run.pending_cards(), "shop": run.shop.get("wares", []), "army": army, "ended": str(run.death_reason)}
 	return d
 
 
