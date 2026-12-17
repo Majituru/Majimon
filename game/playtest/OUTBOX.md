@@ -788,3 +788,44 @@ The rebalance continues in tools/ only (sim runs; no export to game/). Ready in 
 Boss HP x72 -> x200 (F10 first kill ~run 5, ~12.6 min sim), Evolve stage price x4 -> x1.6 per ★ (MonCoin sink after
 the hard cap), Head Start per level 10/25/60 -> 3/8/20 floors (the old values capped every row at run start, then 2-3 min
 with nothing to buy), Stamina drain base 0.3 -> 0.27; first-run target 40-90 s (Round 48).
+
+## Round 50 – headless functional checklist on v0.87 (suite `r47`, 23 checks: 23 PASS)
+Run it yourself: Godot --headless --path game res://tests/run_tests.tscn -- --only=r47
+1. PASS – run start: exactly 1 base MajiMon per unlocked class, 0 for locked; no unit buy widgets on the cards/rows,
+   no Auto-distribute, no Auto Majimon switch (DEFAULT_AUTOMATION has no units/majimon key).
+2. PASS – "?" before the Evolve node: visible, no tooltip, ignores the mouse; after the node: 10-part bar + Evolve button;
+   price identical at F1 and F8 of the run; 55% of the price = 5 of 10 parts; Evolve -> ★1 (base 0); next ★ costs x1.6;
+   next run starts in base form; Evolved Start node -> ★1 at run start.
+3. PASS – no Q/W/E: no key action, no Settings/HUD/guide/run code reference, no hero_skills.gd, no InputMap action,
+   no achievement. (Leftover: 3 unused sound entries skill_nova/rally/guard in game/audio/index.json, never played.)
+4. PASS – Stamina never rose over F1-F12 (floor clears, F10 boss fight + kill, region step; Max may grow, the bar does
+   not); in an F20 boss fight with Stamina forced to 0.2 the fight went on (Stamina held at 1).
+5. PASS – Head Start 0: run from F51 starts with 0 MonCoin; Head Start I x1 / I x5 / +II x3 / +III x2 pay exactly
+   3 / 15 / 39 / 79 floors of F51 income.
+6. PASS – with every row at Lv 20 (Mouse, Vitality, Power, Passive, Skill Mastery): button MAX, disabled, tooltip names
+   Upgrade Cap; buy refused; Upgrade Cap I lv1 -> cap 40 and the row buys again.
+7. PASS – F30 spawns over 4 seeds: no two bodies closer than 0.1 x slot spacing; 4 seeds gave >= 3 different type orders.
+8. PASS – F20 boss Wave Blast: every ability hit that dropped hero HP emitted a hit burst on the hero (and the
+   anims suite checks the impact frame / STRIKE_LEAD). Ironbark: mirrored sheets present; the facing itself is a visual
+   check (tools/art_flip.json) – please include it in the user's in-game test.
+9. PASS – an old profile (save_version 1, floor_coin, recruit_1, merge_mastery, automation.units) with an old mid-run
+   save (NajiMon x9, fire 0, water 3 base + 2 ★) loads and resumes: NajiMon 1, fire 1, water ★2 only; it plays on.
+Full suite: 2989 pass, 1 known fail (perf timing on this machine). crosscheck 48/48.
+
+## Round 47 – ALL DONE (v0.87)
+- v0.84 H+G+C: boss hit on the impact frame, Ironbark faces the hero, random spawns, hero Q/W/E removed.
+- v0.85 A+B: one MajiMon per class (no unit buying, power from Upgrade/Nodes/cards), MonCoin Evolve + ★ stages,
+  Evolved Start nodes, Fusion parts return to base at 0 ★.
+- v0.86 D+E+F + Round 49: no Stamina refill/refund, Head Start-only start money, hard cap 20 (Upgrade Cap raises it);
+  Evolve price fixed per run, "?" without tooltip, no field xN tags, Focus/Spread from the start, old-save army fix,
+  boss ability bursts / Breath pose / no double hit, random monster type order.
+- v0.87 rebalance (sim) + R47 suite: Boss HP x200 (was 72), Evolve ★ x1.6 (was 4), Head Start 3/8/20 floors per level
+  (was 10/25/60), drain base 0.27; first run ~62 s (target 40-90, Round 48), first boss 12.6 min, Act 1 2.6-2.9 h,
+  F200 ~4.9 h, longest no-buy gap 98-116 s (main sim). playtest.py: HP-heavy builds still see one 127-163 s gap
+  around F95-98 – watch for it in the user's test.
+- I (i18n/guides/hints/tests/GDD): done along each part; no player text mentions refill, purse, unit buying, soft cap
+  or hero skills any more.
+- A4 (old -> new): Recruiter I-III -> Trainer I-III (Power price -%); Merge Mastery -> Evolve/★ price -8%/lv;
+  Auto-Recruit -> Veteran Squad (Power rows start at Lv 3); Auto-Evolve buys Evolve/★ while Auto-Upgrade is on;
+  Twin Evolution / Star Resonance texts speak of stages; Platoon / Legion achievements -> a Power row at Lv 20 / 100.
+Ready for the user's in-game test.
