@@ -82,6 +82,7 @@ python3 crosscheck.py          # "SONUÇ: N kontrolün hepsi geçti" olmalı
 python3 build_map.py --check  # CODE_MAP güncel mi, TECHNICAL referansları çözülüyor mu
 python3 analyze.py 1           # hızlı pacing kontrolü (Boss başına run)
 python3 playtest.py 4          # oyuncu tipi testi: 10 Node alım alışkanlığı × 4 tohum (tıkanma, alımsız süre)
+# Tester MCP (TECHNICAL §4.26): Claude oyunu `game_*` araçlarıyla oynar (.mcp.json → tools/tester_mcp.py; profiller .tester/ altında)
 # Görsel hattı (TECHNICAL §4.12): upload → unzoom → fetch → process → sheet (yön denetimi) → maps → library
 python3 art_import.py process && python3 art_import.py maps   # ham çıktılardan game/art'ı yeniden üretir (hak harcamaz)
 python3 art_import.py vfx-fetch && python3 art_import.py vfx   # vuruş / skill efektleri: My effects dışa aktarımı -> game/art/vfx

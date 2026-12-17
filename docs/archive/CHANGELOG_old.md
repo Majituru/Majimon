@@ -7,6 +7,11 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, update-v0.81 ile taşındı) update-v0.72 – Round 41 (story panel 2 uses region art) (2026-12-14)
+- Hikâye ekranının 2. paneli düz dikdörtgenler yerine o hikâyenin bölge haritasını çizer (`cutscene.gd::_draw_region`: Act 1 sonu yıkık son bölge, final Act 2, Prolog bölge 1); görsel yoksa eski şekiller.
+- MC Act 1'i bitirdi: F90 ve F100 Boss'ları 3. denemede (kural); 10. bölge normal katları sim'in görmediği kalabalık hasarıyla duvar (OUTBOX, sonraki iş).
+- Godot tam paket 3102 geçti, bilinen 4 eski başarısızlık; yükleme 54/0. v0.55 arşive.
+
 ## (özet, update-v0.80 ile taşındı) update-v0.62 – Round 34 (weak point clear of the HUD, Boss HP bar, Summary guard) (2026-12-14)
 - Zayıf nokta artık HUD kartlarının altına düşmüyor (`RunManager.weak_bounds` ← `world_view.gd::WEAK_SAFE`): MC'nin tıklamalarını kart yutuyordu, test tıklayıcısı arayüzü atladığı için kesebiliyordu.
 - Boss savaşında üst çubuk Boss'un kalan canını gösterir (önce hep doluydu); Özet düğmeleri `P.summary_click_guard_s` tıklanmaz.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "majimon-tester": {
+      "command": "python3",
+      "args": ["tools/tester_mcp.py"]
+    }
+  }
+}

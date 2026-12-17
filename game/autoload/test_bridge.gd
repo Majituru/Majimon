@@ -40,7 +40,7 @@ var _peer: StreamPeerTCP = null
 var _buf := PackedByteArray()
 var _events: Array[Dictionary] = []   # events since the last reply
 var _dropped := 0                   # events dropped since the last reply (EVENT_LIMIT)
-var _adv: Dictionary = {}           # the advance in progress: {id, left, until, t0, real0, steps}; empty = the game is held
+var _adv: Dictionary = {}           # the advance in progress: {id, left, until, t0, real0, steps, real_limit}; empty = the game is held
 var _stop := ""                     # why the advance in progress must stop ("" = go on)
 var _rng := RandomNumberGenerator.new()   # the hand's own stream: the game's random streams are untouched
 var _click_wait := 0.0              # seconds until the hand's next click is due
@@ -130,6 +130,8 @@ func _physics_process(delta: float) -> void:
 		_stop = _condition(_adv["until"])
 	if _stop == "" and float(_adv["left"]) <= 0.0:
 		_stop = "time"
+	if _stop == "" and (Time.get_ticks_usec() - int(_adv["real0"])) / 1.0e6 >= float(_adv["real_limit"]):
+		_stop = "real_limit"   # the tester's own call must not wait too long; it just advances again
 	if _stop != "":
 		_finish_advance()
 
@@ -255,13 +257,14 @@ func _run(msg: Dictionary) -> void:
 
 ## Lets the game run for "seconds" of game time (default 1), or until one of the "until" events or conditions, or until
 ## the game waits for the player; "speed" scales the clock of a game that runs in real time (a fixed-fps game runs flat out).
+## "real_limit" (default 60) ends it after that many real seconds ("real_limit"), so the tester's call never hangs.
 func _start_advance(id: Variant, msg: Dictionary) -> void:
 	var until: Array = msg.get("until", []) if msg.get("until") is Array else []
 	var speed := clampf(float(msg.get("speed", 1.0)), 0.1, 64.0)
 	Engine.time_scale = speed
 	Engine.max_physics_steps_per_frame = maxi(8, ceili(speed * 2.0))
 	_adv = {"id": id, "left": maxf(float(msg.get("seconds", 1.0)), 0.0), "until": until, "t0": game_t,
-		"real0": Time.get_ticks_usec(), "steps": 0}
+		"real0": Time.get_ticks_usec(), "steps": 0, "real_limit": clampf(float(msg.get("real_limit", 60.0)), 1.0, 600.0)}
 	_stop = _condition(until)
 	if _stop != "" or float(_adv["left"]) <= 0.0:
 		if _stop == "":

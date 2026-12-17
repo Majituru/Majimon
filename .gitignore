@@ -8,3 +8,5 @@ godot_data/
 game/tests/test_vectors.json
 tools/sim_results.json
 tools/gdd_blocks.json
+# Tester MCP (tools/tester_mcp.py): test profiles and game logs
+.tester/
