@@ -16,7 +16,7 @@ var _pages: Array[Control] = []
 var _slots: Array[String] = ["", ""]     # elements put on the table (NovajiMon is implied)
 var _inv_grid: GridContainer
 var _inv_sig := ""
-var _inv: Dictionary = {}                # class id -> {tile, badge}
+var _inv: Dictionary = {}                # class id -> {tile}
 var _slot_tiles: Array[Control] = []
 var _result_icon: Control
 var _result_name: Label
@@ -27,7 +27,7 @@ var _fee: Label
 var _status: Label
 var _fuse: Button
 var _coll_head: Label
-var _coll_tiles: Dictionary = {}         # recipe id -> {tile, name, stars}
+var _coll_tiles: Dictionary = {}         # recipe id -> {tile, name, owned}
 var _fav_box: VBoxContainer
 var _fav_sig := ""
 var _fav_rows: Dictionary = {}           # recipe id -> {status, fuse}
@@ -192,7 +192,7 @@ func _slot_tile(k: int) -> Control:
 			_slots[k - 1] = "")
 	t.draw.connect(func() -> void:
 		var cid := "naji" if k == 0 else _slots[k - 1]
-		var filled := cid != "" and RunManager.run != null and int(RunManager.run.evo_stars[cid]) > 0
+		var filled := cid != "" and RunManager.run != null and RunManager.run.is_evolved(cid)
 		t.draw_style_box(UiTheme.box(Color("#121A2E"), 26, UiTheme.GOLD if filled else Color(1, 1, 1, 0.16), 2),
 			Rect2(Vector2.ZERO, t.size))
 		if cid == "":
@@ -233,17 +233,8 @@ func _sync_inventory() -> void:
 		name_l.clip_text = true
 		name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(name_l)
-		var badge := UiTheme.pill("", UiTheme.GOLD, 11)
-		var bs := badge.get_theme_stylebox("panel") as StyleBoxFlat
-		bs.content_margin_left = 6
-		bs.content_margin_right = 6
-		bs.content_margin_top = 1
-		bs.content_margin_bottom = 1
-		bs.bg_color = UiTheme.INSET
-		badge.position = Vector2(38, -9)
-		b.add_child(badge)
 		_inv_grid.add_child(b)
-		_inv[cid] = {"tile": b, "badge": badge}
+		_inv[cid] = {"tile": b}
 	var rows := ceili(ids.size() / float(_inv_grid.columns))
 	_card.position.y = 26.0 + rows * 62.0 + 6.0   # the table sits right under the Inventory
 
@@ -270,15 +261,13 @@ func _table_recipe() -> String:
 	return FusionTable.recipe_id(_slots[0], _slots[1])
 
 
-## Fuses the recipe on the table; an element whose last star went into it leaves its slot.
+## Buys the recipe on the table (once per run; the parts stay Evolved); the table is cleared for the next one.
 func _on_fuse() -> void:
 	var run := RunManager.run
 	var fid := _table_recipe()
 	if run == null or fid == "" or not FusionTable.fuse(run, fid):
 		return
-	for k in 2:
-		if _slots[k] != "" and int(run.evo_stars[_slots[k]]) <= 0:
-			_slots[k] = ""
+	_slots = ["", ""]
 
 
 ## Draws the result: the Fusion form, or a faint "?" body for an undiscovered recipe.
@@ -296,15 +285,14 @@ func _refresh_table(run: RunState) -> void:
 	_sync_inventory()
 	for cid: String in _inv:
 		var d: Dictionary = _inv[cid]
-		var stars := 0 if run == null else int(run.evo_stars[cid])
+		var ready := run != null and run.is_evolved(cid)
 		var b: Button = d["tile"]
 		var sel := cid == "naji" or _slots.has(cid)
-		var bg := UiTheme.box(UiTheme.TILE_ACTIVE if sel and stars > 0 else (UiTheme.TILE_DARK if stars > 0 else Color("#161F36")), 14,
-			UiTheme.GOLD if sel and stars > 0 else Color(1, 1, 1, 0.08), 3 if sel and stars > 0 else 1)
+		var bg := UiTheme.box(UiTheme.TILE_ACTIVE if sel and ready else (UiTheme.TILE_DARK if ready else Color("#161F36")), 14,
+			UiTheme.GOLD if sel and ready else Color(1, 1, 1, 0.08), 3 if sel and ready else 1)
 		for st: String in ["normal", "hover", "pressed", "disabled"]:
 			b.add_theme_stylebox_override(st, bg)
-		b.modulate = Color.WHITE if stars > 0 else Color(1, 1, 1, 0.6)
-		((d["badge"] as PanelContainer).get_child(0) as Label).text = "★%d" % stars
+		b.modulate = Color.WHITE if ready else Color(1, 1, 1, 0.6)
 		b.queue_redraw()
 	for t in _slot_tiles:
 		t.queue_redraw()
@@ -327,6 +315,9 @@ func _refresh_table(run: RunState) -> void:
 		miss = FusionTable.missing(run, fid)
 	if fid == "":
 		_status.text = ""
+	elif run != null and run.has_fusion(fid):   # bought once per run
+		_status.text = tr("ui.fusion.owned")
+		_status.add_theme_color_override("font_color", UiTheme.GOLD)
 	elif not miss.is_empty():
 		var names: Array[String] = []
 		for cid in miss:
@@ -374,10 +365,10 @@ func _build_collection(pg: Control) -> void:
 		st.position = Vector2(26, 22)
 		b.add_child(st)
 		grid.add_child(b)
-		_coll_tiles[fid] = {"tile": b, "name": nm, "stars": st}
+		_coll_tiles[fid] = {"tile": b, "name": nm, "owned": st}
 
 
-## A Collection tile: the Fusion body and its name (discovered), a ★ corner for favourites.
+## A Collection tile: the Fusion body and its name (discovered), a gold corner mark for favourites.
 func _draw_coll_tile(b: Button, fid: String) -> void:
 	if not Profile.fusion_collection.has(fid):
 		return
@@ -397,12 +388,11 @@ func _refresh_collection(run: RunState) -> void:
 	for fid: String in _coll_tiles:
 		var b: Button = _coll_tiles[fid]["tile"]
 		var known := Profile.fusion_collection.has(fid)
-		var stars := 0 if run == null else run.fusion_stars(fid)
 		var nm: Label = _coll_tiles[fid]["name"]
 		nm.text = tr("fusion.%s.name" % fid) if known else tr("ui.fusion.unknown")
 		nm.position.x = 26.0 if known else 8.0
 		nm.add_theme_color_override("font_color", UiTheme.TEXT if known else UiTheme.TEXT_DIM)
-		(_coll_tiles[fid]["stars"] as Label).text = "★%d" % stars if stars > 0 else ""
+		(_coll_tiles[fid]["owned"] as Label).text = tr("ui.fusion.owned") if run != null and run.has_fusion(fid) else ""
 		b.disabled = not known
 		b.tooltip_text = "%s · %s · %s" % [tr("fusion.%s.name" % fid), tr("fusion.%s.theme" % fid),
 			tr("fusion.%s.skill" % fid)] if known else tr("ui.fusion.undiscovered")
@@ -506,7 +496,7 @@ func _sync_favorites() -> void:
 		_fav_rows[fid] = {"status": st, "fuse": b}
 
 
-## Switch state and per-favourite status (stars, Ready / Missing) and Fuse price.
+## Switch state and per-favourite status (On the field / Ready / Missing) and Fuse price.
 func _refresh_favorites(run: RunState) -> void:
 	_sync_favorites()
 	var unlocked := Profile.has_rb("rb_auto_fusion")
@@ -524,19 +514,21 @@ func _refresh_favorites(run: RunState) -> void:
 	_fav_empty.visible = Profile.fusion_favorites.is_empty()
 	for fid: String in _fav_rows:
 		var d: Dictionary = _fav_rows[fid]
-		var stars := 0 if run == null else run.fusion_stars(fid)
 		var miss: Array[String] = []
 		if run != null:
 			miss = FusionTable.missing(run, fid)
 		var st: Label = d["status"]
-		if miss.is_empty():
-			st.text = "★%d · %s" % [stars, tr("ui.fusion.ready")]
+		if run != null and run.has_fusion(fid):
+			st.text = tr("ui.fusion.owned")
+			st.add_theme_color_override("font_color", UiTheme.GOLD)
+		elif miss.is_empty():
+			st.text = tr("ui.fusion.ready")
 			st.add_theme_color_override("font_color", UiTheme.READY)
 		else:
 			var names: Array[String] = []
 			for cid in miss:
 				names.append(tr("class.%s.evo" % cid))
-			st.text = "★%d · %s" % [stars, tr("ui.fusion.missing").format({"items": ", ".join(names)})]
+			st.text = tr("ui.fusion.missing").format({"items": ", ".join(names)})
 			st.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
 		var b: Button = d["fuse"]
 		b.text = NumberFormat.fmt(0.0 if run == null else FusionTable.fee(run))

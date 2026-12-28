@@ -629,7 +629,7 @@
    "max_stack": 1,
    "effects": [
     [
-     "decree_per_star",
+     "decree_per_weight",
      0.35
     ]
    ]

@@ -326,7 +326,7 @@ func _connect_events() -> void:
 	EventBus.shop_offered.connect(func(_w: Array) -> void: play(&"merchant"))
 	EventBus.ware_bought.connect(func(_w: String) -> void: play(&"buy"))
 	EventBus.class_evolved.connect(func(_c: String, _s: int) -> void: play(&"evolve"))
-	EventBus.fusion_made.connect(func(_f: String, _s: int, _d: bool) -> void: play(&"fusion"))
+	EventBus.fusion_made.connect(func(_f: String, _d: bool) -> void: play(&"fusion"))
 	EventBus.achievement_unlocked.connect(func(_id: String) -> void: play(&"achievement"))
 	EventBus.rebirth_right_earned.connect(func(_n: int) -> void: play(&"notify"))
 	EventBus.rebirth_done.connect(func(_n: int) -> void: play(&"rebirth"))

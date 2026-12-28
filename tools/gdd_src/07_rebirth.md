@@ -39,7 +39,7 @@
 ### 7.3. Rebirth Ağacı (16 RC Node + Crown + Eternal Power)
 
 - **Toplam bedel:** 16 RC Node'u = **{{X:rc_tree_cost}} RC**. 10 Rebirth 10 RC verir; kalanı Endless eşiklerinden gelir (F210 … F350 ilk geçişleri).
-- **Zorunlu ilk alım:** 1. Rebirth'te alınabilen tek Node **Elemental Fusion (Root)**dur (1 RC). Fusion masası R1'de açılır; ilk Fusion, oyuncu yeni ordusunu kurup NovajiMon ★ + iki farklı Evolved ★ topladığında üretilir (inceleme s.5).
+- **Zorunlu ilk alım:** 1. Rebirth'te alınabilen tek Node **Elemental Fusion (Root)**dur (1 RC). Fusion masası R1'de açılır; ilk Fusion, oyuncu yeni ordusunu kurup NovajiMon'u ve iki farklı elementi Evolve ettiğinde alınır (inceleme s.5).
 - **Satın alma koşulu:** bir Node için üstü alınmış olmalıdır. RC yalnızca Rebirth ekranında veya Node ekranının Rebirth sekmesinde harcanır.
 - **Remembered Path:** Rebirth sonrası, kesilen en yüksek kapı Boss'unun 50 kat altına kadarki Boss'lar (R1: F50, R5: F90, R10: F140) bu döngüde "kesilmiş" sayılır. Rekor Boss oradan başlar ve Boss Pass hemen çalışır; MutateCoin'leri Rebirth anında verilir. Bu Boss'lar **başlangıç katı açmaz** (§2.4): Node ağacı sıfırlandığı için oyuncu F1'den başlar, ordusunu Overrun ve Boss Pass ile hızla yeniden kurar; bir bölgeyi oynayarak geçince oradan başlayabilir.
 - **Swift Return:** her run, başlangıç katının {{P:swift_return_head_start}} katlık MonCoin geliriyle daha başlar (Head Start'a eklenir, §2.4).

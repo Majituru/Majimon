@@ -24,7 +24,7 @@
 - **Hero Vitality etkisi:** `V(L) = (1 + {{P:upg_hp_linear}} × L) × {{P:upg_hp_step}}^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
 - **Pasif etkisi:** `P(L) = 1 + {{P:upg_passive_linear}} × L` (§4.4).
 - **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `{{P:upgrade_cap_base}} + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (5 seviye: 40 / 60 / 80 / 100 / 120), Upgrade Cap II +30 (5 seviye: 270; üst Node'u Upgrade Cap I; Round 56 D, karar 28 Aralık 2026: F30'dan F100'e hiçbir satır tavanda beklemesin). Endless'ta tavan `+{{P:endless_upgrade_cap_per_floor}} × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × {{P:upgrade_cost_growth}}^L)`).
-  - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve ve sonraki ★ aşamalarıdır (sınırsız, her biri ×{{P:evolve_cost_growth}}).
+  - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve (tek alım; Evolved satırın tavanı +{{P:evolve_cap_bonus}}), Act 2'de Fusion tarifleri ve tavansız Fusion Power satırlarıdır (Round 56 E).
   - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve kısa "Lv 20/20 · At cap" der (uzun "Raise with Upgrade Cap node" ipucu satırın ve düğmenin üstüne gelince çıkar; ayrıntı metni satırı asla genişletmez, fiyat düğmeleri hep ekranda kalır: Round 54), düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
 - **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^{{P:class_power_growth_share}}`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
@@ -34,8 +34,8 @@
 ### 5.3. Birim Eşdeğeri, Evolve ve Fusion Fiyatları
 
 - **Birim alımı yoktur (karar 17 Aralık 2026, Round 47 A):** sınıf başına tek MajiMon; gücünün birim eşdeğeri MajiMon Power seviyesinden gelir (§4.2). Trainer I–III Node'ları MajiMon Power satırlarının fiyatını düşürür.
-- **Evolve:** run'ın başlangıç katının {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
-- **Fusion ücreti:** `{{P:fusion_fee_front_drops}} × MonCoinBase(F)` (§4.5).
+- **Evolve:** run'ın başlangıç katının {{P:evolve_cost_floors}} katlık MonCoin geliri × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
+- **Fusion tarifi:** run'ın başlangıç katının {{P:fusion_cost_floors}} katlık MonCoin geliri × Rebirth MonCoin çarpanı, tarif başına tek alım (§4.5). **Fusion Power** satırı: {{P:fp_cost_floors}} katlık gelir × {{P:fp_cost_growth}}^L, tavansız.
 
 {{T:unit_cost}}
 
@@ -43,14 +43,14 @@
 
 Otomatik harcama (Auto-Upgrade, Auto-Evolve ve Auto-Fusion) **aynı tek algoritmayı** kullanır. Simülasyon da bu algoritmayla oynar:
 
-1. **Evolve öncelikli:** Evolve Node'u açık her sınıfın sıradaki Evolve / ★ aşaması bir adaydır; fiyatı {{P:evolve_spend_weight}} ile tartılarak karşılaştırılır (en ucuz görünürse ona biriktirilir).
+1. **Evolve öncelikli:** Evolve Node'u açık her sınıfın Evolve'u (tek alım) bir adaydır; Fusion açıksa sıradaki **yeni Fusion tarifi** de aynı ağırlıkla bir adaydır (Round 56 E); fiyatı {{P:evolve_spend_weight}} ile tartılarak karşılaştırılır (en ucuz görünürse ona biriktirilir).
 2. **En ucuz aday:** açık adaylar şunlardır:
    - Mouse Attack ve Hero Vitality.
    - Sahnedeki her sınıfın Gücü, Skill Mastery'si ve aktif Pasifi.
    - Evolve aşamaları (1. adım).
 
    En ucuz (tartılmış) aday alınır. Yetmiyorsa döngü biter.
-3. **Fusion en son:** Fusion açıksa, NovajiMon ★ ve iki farklı Evolved ★ varken ücret yetiyorsa birleştirilir. Önce koleksiyonda **olmayan** tarif (pasif katlaması için), sonra yıldız başına en güçlü malzeme çifti seçilir. Auto-Fusion Favorite yalnızca favori tarifleri bu sırayla üretir.
+3. **Fusion (Round 56 E; "Fusion en son" kuralının yerine):** yeni tarif adım 1'deki ağırlıklı adaydır (NovajiMon ve iki farklı element Evolved iken; henüz alınmamış, parçalarının Power seviyesi en yüksek çift önce; `FusionTable.auto_choice`, sim `next_fusion`). Alınmış tariflerin Fusion Power satırları sıradan Upgrade satırlarıdır. Otomasyon yeni tarifi yalnızca Auto-Fusion Favorite açıkken ve favorilerden alır; Fusion Reserve tariflere ayrılır.
 
 **Oyuncu kontrolleri (karar §18):** oyunu etkileyen anahtarlar Ayarlar ekranında değil, oyun sırasında elin altında olsun diye Realm'dedir.
 
@@ -65,7 +65,7 @@ Otomatik harcama (Auto-Upgrade, Auto-Evolve ve Auto-Fusion) **aynı tek algoritm
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
 
-**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı alır (Auto-Evolve ile Evolve aşamaları da aday, Fusion en son; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: Evolve (Auto-Evolve'a dek), Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
+**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı alır (Auto-Evolve ile Evolve de aday; Fusion Power satırları sıradan satır, yeni tarif Auto-Fusion Favorite ile; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: Evolve (Auto-Evolve'a dek), Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
 
 Manuel alım her zaman mümkündür. Otomatik alımlar aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, kat sonu) bir kez çalışır.
 

@@ -119,7 +119,7 @@
 **Majimon (sınıf c, form f)**
 
 - **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + Adv(F) bölge avantajıysa)`. `Adv(F) = {{P:region_advantage_bonus}} + {{P:region_advantage_step}} × clamp((bölge sayacı − ({{P:region_advantage_tier}} − 1) / 2) / {{P:region_advantage_tier}}, 0, 3)` (§10.1; kat başına sürekli, karar 13 Aralık 2026 (4); bölge sayacı §2.3): ilerledikçe doğru elementle gelmek daha çok şey değiştirir.
-- **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + 0.35 × ağırlıklı_yıldız`; yalnızca Sovereign's Decree kartı varken uygulanır.
+- **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + {{P:decree_per_weight}} × form ağırlığı` (Evolved form 1, Fusion {{P:fusion_weight}}; Round 56 E); yalnızca Sovereign's Decree kartı varken uygulanır.
 - **Saldırı hızı:** `rate(c) × Π(1+class_speed_pct:c) × Π(1+speed_all_pct)`
 - **Formun vuruş başı hasarı:** formun gücü (`n` birim × sınıf `dmg`; Evolve ve Fusion için §4) `× CM × ORT`. Bu değer stack'in **tamamını** temsil eder, çünkü sahnede tek sprite vardır.
 - **Hedefler:** bir vuruş `targets` düşmana gider. Birincil hedef tam hasar, diğerleri `sec` oranında hasar alır.

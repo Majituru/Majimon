@@ -12,7 +12,7 @@
 
 `tools/sim_report.py` 6 farklı tohumla (1–6) tam oyunu F200'e kadar oynatır. Ayrıca tohum 1 için Endless'ı F999 Final Boss'una kadar sürdürür. Sonuçlar `tools/sim_results.json` dosyasına yazılır; aşağıdaki tablolar bu dosyadan üretilir.
 
-**Simülasyon oyuncusu** hızlı karar verir ve harcama algoritmasını kusursuz uygular. Gerçek oyuncunun süresi tahminen **×1.3–1.5** olur: menülerde düşünme, ara sahneler, manuel tıklama. Süre hedefleri bu yüzden "simülasyon saati" olarak okunmalıdır.
+**Simülasyon oyuncusu** hızlı karar verir ve harcama algoritmasını kusursuz uygular. Gerçek oyuncunun süresi tahminen **×1.3–1.5** olur: menülerde düşünme, ara sahneler, manuel tıklama. Süre hedefleri bu yüzden "simülasyon saati" olarak okunmalıdır. **Run arası süre (Round 56 E, 28 Aralık 2026):** sim her run'ın sonuna bitiş esi + Özet + Node ağacı için 45 sn + alınan Node seviyesi başına 2 sn ekler (en çok 90 sn; `sim.OVERHEAD_*`). Eski değer 10–40 sn idi; denge günlüğündeki gerçek oyunda (12–17 Aralık 2026, 191 ardışık run çifti) bu ara medyan 91 sn (çeyrekler 71–113) ölçüldü, sim hâlâ yaklaşık yarısını sayar.
 
 ### 16.2. Kabul Ölçütleri
 

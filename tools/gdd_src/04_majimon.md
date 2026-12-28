@@ -103,21 +103,24 @@ Sahnede her sınıftan tek gövde vardır; altındaki **xN sayacı gücü** gös
 - **x6 FajiMon:** Gövdenin çevresinde element rengiyle hale yanar.
 - Evolve alınabilecek durumdayken (Node alınmış, MonCoin yetiyor) gövdenin etrafında altın halka yanar.
 - Eşikler veridedir: `stack_tier_volley` = {{P:stack_tier_volley}}, `stack_tier_trail` = {{P:stack_tier_trail}} (birim eşdeğeri). Eşikler görseldir; güç birim eşdeğeriyle doğrusal artar, böylece sim ile oyun aynı kalır.
-- **Focus / Spread:** her sınıf kartında baştan bir anahtar vardır (karar 17 Aralık 2026, Round 49). Sahnede temel formun altında sayaç (xN / Lv) yazmaz; yalnızca Evolved ve Fusion ★N gösterir. **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
+- **Focus / Spread:** her sınıf kartında baştan bir anahtar vardır (karar 17 Aralık 2026, Round 49). Sahnede temel formun altında sayaç (xN / Lv) yazmaz; Evolved ve Fusion da sayaç taşımaz (Round 56 E: yıldız yok). **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
 - **MajiMon sekmesi** yalnızca sınıf kartlarını gösterir: ad, vuruş türü, Focus / Spread ve Evolve alanı (§4.3).
 
-### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B)
+### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B; tek alım: karar 28 Aralık 2026, Round 56 E)
 
 - **Evolve Node'u alınmadan:** sınıf kartının Evolve alanında yalnızca **"?"** görünür (çubuk, Evolved adı, fiyat yok).
 - **Node alındıktan sonra:** 10 parçalı çubuk (elindeki MonCoin'in Evolve fiyatına oranı) ve **Evolve** düğmesi; MonCoin yetince düğme açılır. Ödenince MajiMon o run boyunca Evolved forma geçer (yeni sprite, ad ve vuruş; temel form sahneden çıkar).
-- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, ★, price, çarpan)` = run'ın **başlangıç katının** {{P:evolve_cost_floors}} katlık MonCoin geliri × {{P:evolve_cost_growth}}^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı; fiyat run boyu sabittir, 10 parçalı çubuk yalnızca dolar (karar 17 Aralık 2026, Round 49). Evolve Node'u alınmadan kartta yalnızca ipucusuz "?" görünür. Sonraki her **★ aşaması** aynı düğmeyle, kendi (daha yüksek) fiyatıyla alınır; Twin Evolution %25 şansla +2 ★ verir.
-- **Güç:** Evolved DPS = `n × {{P:evolve_power_mult}} × (1 + {{P:evolve_star_bonus}} × (★ − 1)) × dmg × hız × CM × ORT × StarRes` (`Formulas.evolve_star_mult`).
+- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, price, çarpan)` = run'ın **başlangıç katının** {{P:evolve_cost_floors}} katlık MonCoin geliri × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı; fiyat run boyu sabittir, 10 parçalı çubuk yalnızca dolar (karar 17 Aralık 2026, Round 49). Evolve Node'u alınmadan kartta yalnızca ipucusuz "?" görünür. **Evolve tek alımdır (karar 28 Aralık 2026, Round 56 E):** ★ aşaması yoktur; alınınca kart "Evolved" yazar, çubuk kalkar.
+- **Tek satır:** sınıfın MajiMon Power satırı Evolve'dan sonra yerinde **"<Evolved ad> Power"** olur; temel seviyeler geçerli kalır ve ayrı satır olarak görünmez. Satır "Lv 0/40 · +30 base" biçiminde yazar (Evolve'dan sonra alınan seviye / kalan tavan · Evolve anındaki temel seviye; `RunState.evo_base`). Evolved satırın tavanı Upgrade Cap + {{P:evolve_cap_bonus}}'dir (`Spending.line_cap`).
+- **Yoldan bağımsız:** güç ve fiyat yalnızca satırın **toplam** seviyesi L'nin fonksiyonudur; Lv 0'da, Lv 50'de ya da tavanda Evolve etmek aynı güce ve aynı toplam maliyete varır (test `R56 E3`).
+- **Güç:** Evolved DPS = `Formulas.evolved_units(L) × dmg × hız × CM × ORT × StarRes`; `evolved_units(L)` = `class_units(L)` × {{P:evolve_power_mult}} × {{P:evolve_row_growth}}^(L / 10) (`Formulas.evolve_row_mult`: Evolved form toplam seviyenin her 10'unda ×{{P:evolve_row_growth}} ek güç alır).
+- **Twin Evolution** (Rebirth): Evolve anında %25 şansla satır +{{P:twin_evolution_levels}} bedava seviye kazanır (tavanı aşabilir).
 - **Evolved statlar:** kritik `taban krit + evo_crit_bonus + Σcrit_chance_add`. Hedef, ikincil, dot, skill ve kontrol değerleri Evolved satırından gelir.
-- **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved ★1 başlatır.
+- **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved başlatır.
 - **Harcama algoritmasında** Evolve bir adaydır; fiyatı {{P:evolve_spend_weight}} ile tartılır, en ucuz görünürse ona biriktirilir (§5.4). Otomasyon Evolve'u yalnızca Auto-Evolve (Rebirth) alınmışsa ve Auto-Upgrade açıkken yapar.
-- **Star Resonance** (Rebirth): Evolved form hasarı `x(1 + 0.25 × ★)`.
+- **Star Resonance** (Rebirth): Evolved form hasarı `x(1 + {{P:resonance_per_weight}})`, Fusion `x(1 + {{P:resonance_per_weight}} × {{P:fusion_weight}})` (yıldız sayılmaz; ad kaldı).
 
-Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında MonCoin'le **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **+%50 DPS sıçraması** sağlanır.
+Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında MonCoin'le **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **×{{P:evolve_power_mult}} DPS sıçraması** sağlanır.
 
 **0. NajiMon → NovajiMon (Nova / Saf Güç)**
 
@@ -188,7 +191,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 
 - **Değer:** `pasif = taban × P(L) × (1.5 Evolved/Fusion formu sahnedeyse) × katlama × Π(1+passive_power_pct)`
   - `P(L) = 1 + {{P:upg_passive_linear}} × L`. L = Realm Upgrade menüsündeki "<Sınıf> Pasifi" satırının seviyesi.
-  - **Katlama:** `max(1, k × o elementi içeren farklı Fusion türü sayısı)`. `k` = 1, Passive Mastery ile 1.5. Aynı Fusion türünün fazladan yıldızı katlamaz.
+  - **Katlama:** `max(1, k × o elementi içeren farklı Fusion türü sayısı)`. `k` = 1, Passive Mastery ile 1.5. Bir tarif run'da bir kez alınır.
 - **Kaynak türü:** her pasif ayrı bir **kaynaktır**; aynı stattaki Node ve kart kaynaklarıyla çarpılır.
 - **Aktiflik:** pasifin Node'u alınmış ve o sınıfın herhangi bir formu sahnede olmalı. NajiMon/NovajiMon'un pasifi yoktur.
 
@@ -199,14 +202,15 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 ### 4.5. Elemental Fusion (Tier 3, Act 2)
 
 - **Açılış:** 1. Rebirth'te zorunlu ilk RC Node'u Elemental Fusion (Root) alınınca Fusion sekmesi, Birleşim Masası ve Koleksiyon açılır.
-- **Tarif:** NovajiMon ★1 + iki **farklı** elementin Evolved formu (★1 + ★1). 8 elementten 2'li seçim = **28 tarif**, sıra önemsizdir.
-- **Ücret:** `FusionFee(F) = {{P:fusion_fee_front_drops}} × MonCoinBase(F)`. Bu, o katın **çarpansız** taban Ön Sıra düşümüdür; Rebirth (x10^R) ve Coin Gain çarpanları uygulanmaz. Act 2'de ücret küçük bir coin harcamasıdır; Fusion'ın asıl bedeli harcanan yıldızlardır. Ücret gerçek düşüme bağlanırsa Endless'ta Upgrade'lerle aynı MonCoin'e rakip olur ve simülasyonda F999 süresini 12.75 saatten 40+ saate çıkarır; bu nedenle kullanılmaz (§18).
-- **Harcama (Round 47 A, en basit uyarlama):** her malzemeden 1 ★ harcanır. Yıldızı biten MajiMon run'ın kalanında **temel forma döner** (sınıfın tek MajiMon'u sahneden kalkmaz) ve yeniden Evolve edilebilir.
+- **Tarif:** NovajiMon + iki **farklı** elementin Evolved formu. 8 elementten 2'li seçim = **28 tarif**, sıra önemsizdir.
+- **Tek alım (karar 28 Aralık 2026, Round 56 E):** bir tarif run'da **bir kez** alınır; fiyatı `Formulas.fusion_cost` = run'ın başlangıç katının {{P:fusion_cost_floors}} katlık MonCoin geliri × Rebirth MonCoin çarpanı (run boyu sabit; üç parçanın Evolve fiyatı kadar). Eski "çarpansız küçük ücret + yıldız harcama" kuralı kalktı.
+- **Parçalar harcanmaz:** NovajiMon ve iki Evolved form Evolved kalır ve Fusion'ın yanında savaşmaya devam eder.
+- **Fusion Power satırı (`fp:<tarif>`):** alınan her tarif Upgrade sekmesinde kendi satırını açar. Tavanı yoktur; fiyatı `Formulas.fusion_power_cost` = başlangıç katının {{P:fp_cost_floors}} katlık geliri × {{P:fp_cost_growth}}^L; çarpanı `Formulas.fusion_units(L)` = 1 + {{P:fp_unit_coef}} × L^{{P:fp_unit_exp}}. Act 2'de MonCoin'in gittiği yer burasıdır (eski sınırsız ★ aşamalarının yerine).
 - **Fusion gücü (DPS):**
-  - `★ × (n_naji × dmg_naji × hız_naji + n_A × dmg_A × hız_A + n_B × dmg_B × hız_B) × ortalama hız çarpanı × {{P:evolve_power_mult}} × Aktarım × √(CM_A × CM_B) × ORT × StarRes`; `n` = parçanın **o anki** birim eşdeğeri (MajiMon Power seviyesi, §4.2), yani Fusion parçalarının Power satırlarıyla büyümeye devam eder.
+  - `fusion_units(Fusion Power) × (u_naji × dmg_naji × hız_naji + u_A × dmg_A × hız_A + u_B × dmg_B × hız_B) × ortalama hız çarpanı × Aktarım × √(CM_A × CM_B) × ORT × StarRes`; `u` = parçanın **o anki** Evolved birim eşdeğeri (`Formulas.evolved_units`, §4.3), yani Fusion parçalarının Power satırlarıyla büyümeye devam eder.
   - **Aktarım:** `{{P:fusion_transfer_base}} + Fusion Synergy (5 sv × 0.05) + Fusion Overdrive (0.30)`, en fazla 1.55.
   - **Bölge avantajı:** Fusion'a **bir kez** uygulanır, iki elementi de avantajlı olsa bile.
-  - **StarRes:** Star Resonance ile `1 + 0.75 × Fusion ★`. Fusion ★ 3 yıldız sayılır.
+  - **StarRes:** Star Resonance ile `1 + {{P:resonance_per_weight}} × {{P:fusion_weight}}`.
 - **Fusion statları:**
   - Hız: iki elementin ortalaması.
   - Kritik: ikisinin büyüğü + 0.05.
@@ -215,26 +219,27 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
   - DoT: toplam.
   - Skill çarpanı: Evolved ortalaması × 1.3; skill hedefi: büyük + 2; bekleme süresi: ortalama.
   - Mark, Shred ve İnfaz: büyük olan.
-- **Yıldız:** aynı tarif tekrarlanınca aynı Fusion türüne +1 ★ eklenir.
-- **Ağırlıklı yıldız:** Evolved ★ = 1, Fusion ★ = 3. Sovereign's Decree (+%35 / ağırlıklı yıldız, toplamsal) ve Star Resonance için bu ağırlık kullanılır. 3 Evolved yıldızı tek Fusion yıldızına çevirmek, kartın verdiği gücü **azaltmaz**.
-- **NovajiMon darboğazı:** her Fusion bir NovajiMon ★'ı ister; ★ aşamalarının fiyatı her seferinde ×{{P:evolve_cost_growth}} büyüdüğü için bir run'da yalnızca birkaç Fusion yapılır. 28 tariflik koleksiyon birden fazla run'a yayılır.
+- **Yıldız yok (Round 56 E):** aynı tarif ikinci kez alınamaz; Fusion'ı güçlendiren şey parçalarının Power satırları ve kendi Fusion Power satırıdır.
+- **Form ağırlığı:** Evolved form = 1, Fusion = {{P:fusion_weight}} (`RunState.form_weight`). Sovereign's Decree (+%35 / ağırlık, toplamsal) bu ağırlığı kullanır.
+- **Koleksiyonun hızı:** bir run'da alınabilen tarif sayısını MonCoin belirler (her tarif {{P:fusion_cost_floors}} katlık gelir); 28 tariflik koleksiyon birkaç run'a yayılır. Sim'de geç Act 2 run'ı 28 tarifin hepsini alır.
 - **Koleksiyon:** keşfedilen tarif kalıcıdır; ölüm ve Rebirth'te silinmez. Favori tarifler Auto-Fusion Favorite ile otomatik üretilir. Keşfedilmemiş tarifler "?" olarak görünür.
 
-- **Üst Alan (Envanter):** Oyuncunun o anki NovajiMon ve Evolved Majimon stokları mevcut yıldız (★) sayılarıyla listelenir.
+- **Üst Alan (Envanter):** Oyuncunun o anki NovajiMon ve Evolved MajiMon'ları listelenir (Evolved olmayan soluk).
 - **Alt Alan (3'lü Birleşim Masası / Fusion Table):** Ortada büyük bir **Fusion** butonu, etrafında üçgen dizilimli 3 yuvarlak slot ve her slottan merkeze uzanan 3 enerji yolu yer alır. Slotlardan birinin içinde her zaman silik bir **NovajiMon silueti** görünür; böylece oyuncu o slota NovajiMon yerleştirmesi gerektiğini sezgisel olarak anlar. Diğer 2 slota aynı sınıftan iki Evolved koyulamaz (örn. InfajiMon + InfajiMon engellenir).
-- **Birleşim Animasyonu ve Yıldız Harcaması:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında 3 Evolved birimden 1'er ★ harcanır (★1 → 0 olan temel forma döner; ★2 → ★1 olan Evolved kalır) ve ortaya çıkan Fusion sahneye büyük **★1** formuyla iner. Aynı kombinasyon tekrar yapıldığında 2. kopya çıkmaz; mevcut Fusion **★2, ★3...** seviyesine yükselir.
-- **Template / Collection ve Tek Tık Hızlı Satın Alma:** Keşfedilen her tarif kalıcı olarak **Template / Collection** listesine kaydedilir; ölümde ve Rebirth'te asla silinmez. Keşfedilmemiş tarifler gizlidir. Oyuncu keşfettiği tarifleri favorilere ekleyerek Fusion Table ile uğraşmadan tek tıkla (stok + MonCoin harcayarak) üretebilir; Rebirth'teki Auto-Fusion Favorite ile bu süreç tamamen otomatize edilir.
+- **Birleşim Animasyonu:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında fiyat ödenir, parçalar yerinde kalır ve Fusion sahneye iner; masa sıradaki tarif için boşalır. Alınmış tarif "On the field" yazar ve yeniden alınamaz.
+- **Template / Collection ve Tek Tık Hızlı Satın Alma:** Keşfedilen her tarif kalıcı olarak **Template / Collection** listesine kaydedilir; ölümde ve Rebirth'te asla silinmez. Keşfedilmemiş tarifler gizlidir. Oyuncu keşfettiği tarifleri favorilere ekleyerek Fusion Table ile uğraşmadan tek tıkla (MonCoin harcayarak) alabilir; Rebirth'teki Auto-Fusion Favorite ile bu süreç tamamen otomatize edilir.
 
 **Birleşim Katmanları Güç Karşılaştırması (Örnek: temel MajiMon = 100 DPS, aynı Power seviyesi)**
 
 | Katman / Durum | Efektif DPS | Kat | Sinerji & Denge Notu |
 |---|---|---|---|
 | Temel MajiMon (Evolve öncesi) | 100 DPS | 1x | Tekil efekt (referans) |
-| Evolved ★1 | 150 DPS | 1.5x | Gelişmiş skill (Evolve yapınca anında +%50) |
-| 3 ayrı Evolved (★1 + ★1 + ★1) | 450 DPS | 4.5x | Fusion öncesi üç Evolved toplamı |
-| Fusion ★1 — Taban (%100) | 450 DPS | 4.5x | Çift efekt + pasif; parçalar temel forma döner ve yanında savaşmaya devam eder |
-| Fusion ★1 — Node (%125) | 562.5 DPS | 5.625x | Fusion Synergy (Max Lv5) ile +%25 |
-| Fusion ★1 — Rebirth (%155) | 697.5 DPS | 6.975x | Fusion Overdrive + Synergy birleşimi |
+| Evolved (aynı seviye, Lv 0) | 200 DPS | 2x | Gelişmiş skill (Evolve yapınca anında ×2; satır büyüdükçe 10 seviyede bir ×1.05 daha) |
+| 3 ayrı Evolved | 600 DPS | 6x | Fusion öncesi üç Evolved toplamı |
+| Fusion — Taban (%100), Fusion Power Lv 0 | 600 DPS | 6x | Çift efekt + pasif; üç parça Evolved kalır ve yanında savaşır (toplam 1200 DPS) |
+| Fusion — Node (%125) | 750 DPS | 7.5x | Fusion Synergy (Max Lv5) ile +%25 |
+| Fusion — Rebirth (%155) | 930 DPS | 9.3x | Fusion Overdrive + Synergy birleşimi |
+| Fusion Power Lv 5 | ×6 | | Fusion Power satırı çarpanı 1 + L |
 
 ### 4.6. Fusion Kataloğu (28)
 

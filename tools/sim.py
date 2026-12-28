@@ -284,10 +284,6 @@ def hero_max_hp(hp_add, vitality_level, hp_mult):
     """Hero Max HP = round((hero_base_hp + duz ek) x V(L) x yuzde carpani)."""
     return round_stat((P["hero_base_hp"] + hp_add) * upg_hp_mult(vitality_level) * hp_mult)
 
-def fusion_fee(F):
-    """Fusion ucreti: o katin carpansiz taban On Sira dusumunun fusion_fee_front_drops kati (Rebirth/Coin Gain yok)."""
-    return round_coin(P["fusion_fee_front_drops"] * moncoin_base(F))
-
 def rebirth_rights(rebirths, record_boss):
     """Biriken Rebirth hakki (GDD 7.1): bu dongude kesilen Rebirth basamagi Boss'lari (F100, F110 ... F190) eksi
     yapilmis Rebirth sayisi. Basamak Boss'u kesilince run durmaz; haklar Rebirth yapilinca hepsi birden kullanilir."""
@@ -426,15 +422,33 @@ def class_units(L):
     Power seviyesinden gelen birim esdegeri alir: 1 + cp_unit_coef x L^cp_unit_exp (L0'da 1)."""
     return 1.0 + P["cp_unit_coef"] * max(0, L) ** P["cp_unit_exp"]
 
-def evolve_star_mult(stars):
-    """Evolved formun yildiz carpani: 1 + evolve_star_bonus x (yildiz - 1); her sonraki yildiz asamasi guc ekler."""
-    return 1.0 + P["evolve_star_bonus"] * max(0, stars - 1)
+def evolve_row_mult(L):
+    """Evolved satirin carpani (Round 56 E): TOPLAM MajiMon Power seviyesinin her 10'unda x evolve_row_growth."""
+    return P["evolve_row_growth"] ** (max(0, L) / 10.0)
 
-def evolve_cost(F, density, stars, price=1.0, cost_mult=1.0):
-    """Round 47 B: Evolve (ilk ★ ve sonraki her ★ asamasi) MonCoin fiyati: o katin evolve_cost_floors katlik MonCoin
-    geliri x evolve_cost_growth^yildiz x sinifin price'i x carpan (Rebirth MonCoin carpani, Merge Mastery)."""
-    return round_coin(head_start_moncoin(F, density, P["evolve_cost_floors"]) * P["evolve_cost_growth"] ** stars * price
-                      * cost_mult)
+def evolved_units(L):
+    """Evolved formun birim esdegeri (Round 56 E, karar 28 Aralik 2026): Evolve tek alimdir, yildiz yok. Guc yalnizca
+    TOPLAM seviyenin fonksiyonudur (ne zaman Evolve edildigine bakmaz): class_units(L) x evolve_power_mult x evolve_row_mult(L)."""
+    return class_units(L) * P["evolve_power_mult"] * evolve_row_mult(L)
+
+def fusion_units(L):
+    """Fusion Power satirinin (fp:<tarif>) carpani (Round 56 E): 1 + fp_unit_coef x L^fp_unit_exp (L0'da 1). Fusion'in gucu =
+    bu carpan x uc parcasinin (NovajiMon + iki Evolved) o anki birim esdegeri; parcalar harcanmaz."""
+    return 1.0 + P["fp_unit_coef"] * max(0, L) ** P["fp_unit_exp"]
+
+def evolve_cost(F, density, price=1.0, cost_mult=1.0):
+    """Evolve'un MonCoin fiyati (Round 56 E: tek alim, yildiz asamasi yok): o katin evolve_cost_floors katlik MonCoin
+    geliri x sinifin price'i x carpan (Rebirth MonCoin carpani, Merge Mastery)."""
+    return round_coin(head_start_moncoin(F, density, P["evolve_cost_floors"]) * price * cost_mult)
+
+def fusion_power_cost(F, density, L, cost_mult=1.0):
+    """Fusion Power satirinin (fp:<tarif>) (L+1). seviyesinin fiyati (Round 56 E): baslangic katinin fp_cost_floors katlik
+    geliri x fp_cost_growth^L x carpan. Tavansizdir: Act 2'de MonCoin'in cikisi (eski ★ asamalarinin yerine)."""
+    return round_coin(head_start_moncoin(F, density, P["fp_cost_floors"]) * P["fp_cost_growth"] ** L * cost_mult)
+
+def fusion_cost(F, density, cost_mult=1.0):
+    """Bir Fusion tarifinin MonCoin fiyati (Round 56 E: tarif basina tek alim): o katin fusion_cost_floors katlik geliri."""
+    return round_coin(head_start_moncoin(F, density, P["fusion_cost_floors"]) * cost_mult)
 
 def class_slot(order, cid):
     """Bir element sinifinin fiyat yuvasi (Round 56 D): kacinci acildigi (0 = ilk); acilmamissa siradaki yuva.
@@ -695,8 +709,9 @@ class RunState:
         self.shop_bank = 0.0         # sim: acik teklif icin biriktirilen MonCoin
         self.wallet_seen = 0.0       # sim: son harcama cagrisinin sonundaki cuzdan (gelir = fark)
         self.base = {c["id"]: 0 for c in CLASSES}       # 1 = sinifin tek MajiMon'u temel formda sahnede (Round 47 A)
-        self.evo_stars = {c["id"]: 0 for c in CLASSES}  # >0 = Evolved formda, yildiz asamasi (temel form 0'a iner)
-        self.fusions = {}            # (e1,e2) -> dict(stars)
+        self.evolved = {c["id"]: 0 for c in CLASSES}    # 1 = Evolved formda (Round 56 E: tek alim, yildiz yok)
+        self.evo_base = {}           # sinif -> Evolve anindaki Power seviyesi (yalnizca satir yazisi icin; guc toplam seviyeden)
+        self.fusions = {}            # (e1,e2) -> 1: alinmis tarif (parcalar harcanmaz); gucu fp:<e1>+<e2> satirindan
         self.cards = {}              # id -> stacks
         self.hero_hp = None
         self.second_wind_used = False
@@ -784,11 +799,10 @@ def present_classes(run):
     s = set()
     for c in CLASSES:
         cid = c["id"]
-        if run.base[cid] > 0 or run.evo_stars[cid] > 0:
+        if run.base[cid] > 0 or run.evolved[cid] > 0:
             s.add(cid)
-    for (e1, e2), f in run.fusions.items():
-        if f["stars"] > 0:
-            s.update(["naji", e1, e2])
+    for (e1, e2) in run.fusions:
+        s.update(["naji", e1, e2])
     return s
 
 
@@ -855,8 +869,8 @@ def build_stats(profile, run):
         if not passive_active(profile, e) or e not in pres:
             continue
         L = run.upg.get("pas:" + e, 0)
-        evo_present = run.evo_stars[e] > 0 or any(f["stars"] > 0 and e in key for key, f in run.fusions.items())
-        n_types = sum(1 for key, f in run.fusions.items() if f["stars"] > 0 and e in key)
+        evo_present = run.evolved[e] > 0 or any(e in key for key in run.fusions)
+        n_types = sum(1 for key in run.fusions if e in key)
         stack = max(1.0, k * n_types)
         val = PASSIVES[e]["base"] * upg_passive_mult(L) * (P["evolved_passive_mult"] if evo_present else 1.0) * stack * pp
         st.put("passive:" + e, PASSIVES[e]["stat"], val)
@@ -890,9 +904,9 @@ def compute_power(profile, run, st, F, vs_boss=False):
     star_res = "rb_star_resonance" in profile.rb
     decree = run.cards.get("sovereigns_decree", 0)
 
-    # --- weighted star count (Sovereign's Decree / Star Resonance)
-    w_stars = sum(run.evo_stars.values()) + P["fusion_star_weight"] * sum(f["stars"] for f in run.fusions.values())
-    decree_mult = 1.0 + P["decree_per_star"] * w_stars if decree else 1.0
+    # --- form agirligi (Sovereign's Decree; Round 56 E): Evolved form 1, Fusion fusion_weight
+    w_forms = form_weight(run)
+    decree_mult = 1.0 + P["decree_per_weight"] * w_forms if decree else 1.0
 
     # --- Mouse
     m_dmg = ((P["mouse_base_damage"] + st.a("mouse_dmg_add")) * upg_dmg_mult(run.upg.get("mouse_attack", 0))
@@ -970,11 +984,10 @@ def compute_power(profile, run, st, F, vs_boss=False):
             if cid == "life":
                 heal_skill += P["life_skill_heal"] / c["skill_cd"]
         # evolved form
-        s = run.evo_stars[cid]
-        if s > 0:
-            u = n * evolve_star_mult(s)
-            sr = (1 + P["star_resonance_per_star"] * s) if star_res else 1.0
-            add_shooter(cid + "+", u * unit_dps * P["evolve_power_mult"] * cm * common * sr, rate,
+        if run.evolved[cid] > 0:
+            u = evolved_units(run.upg.get("cp:" + cid, 0))
+            sr = (1 + P["resonance_per_weight"]) if star_res else 1.0
+            add_shooter(cid + "+", u * unit_dps * cm * common * sr, rate,
                         c["crit"] + c["evo_crit_bonus"] + crit_add, cdmg + c["evo_critdmg_bonus"],
                         c["evo_targets"], c["evo_sec"], c["evo_dot"], c["evo_skill_mult"] * skill_rank(cid), c["evo_skill_targets"],
                         c["skill_cd"])
@@ -983,9 +996,7 @@ def compute_power(profile, run, st, F, vs_boss=False):
                 heal_skill += P["verdant_skill_heal"] / c["skill_cd"]
     # fusions
     transfer = P["fusion_transfer_base"] + st.a("fusion_transfer") + (P["fusion_overdrive_transfer"] if "rb_fusion_overdrive" in profile.rb else 0.0)
-    for (e1, e2), f in run.fusions.items():
-        if f["stars"] <= 0:
-            continue
+    for (e1, e2) in run.fusions:
         c1, c2, cn = CLASS_BY_ID[e1], CLASS_BY_ID[e2], CLASS_BY_ID["naji"]
         m1, m2 = class_mult(e1), class_mult(e2)
         cm = math.sqrt(m1 * m2)
@@ -995,12 +1006,12 @@ def compute_power(profile, run, st, F, vs_boss=False):
         cm *= elem(e1) * elem(e2)
         sp = (class_speed(e1) + class_speed(e2)) / 2
         rate = (c1["rate"] + c2["rate"]) / 2 * sp
-        # Round 47 A: Fusion'un her yildizi uc parcanin o anki birim esdegerini (Power seviyesi) tasir
-        cu = lambda e: class_units(run.upg.get("cp:" + e, 0))
-        power = f["stars"] * (cu("naji") * cn["dmg"] * cn["rate"] + cu(e1) * c1["dmg"] * c1["rate"]
-                              + cu(e2) * c2["dmg"] * c2["rate"]) * sp
-        sr = (1 + P["star_resonance_per_star"] * P["fusion_star_weight"] * f["stars"]) if star_res else 1.0
-        add_shooter(e1 + "~" + e2, power * P["evolve_power_mult"] * transfer * cm * common * sr, rate,
+        # Round 56 E: Fusion uc parcasinin (hepsi Evolved, harcanmaz) o anki birim esdegerini tasir x Fusion Power satiri
+        cu = lambda e: evolved_units(run.upg.get("cp:" + e, 0))
+        power = fusion_units(run.upg.get("fp:%s+%s" % (e1, e2), 0)) * (
+            cu("naji") * cn["dmg"] * cn["rate"] + cu(e1) * c1["dmg"] * c1["rate"] + cu(e2) * c2["dmg"] * c2["rate"]) * sp
+        sr = (1 + P["resonance_per_weight"] * P["fusion_weight"]) if star_res else 1.0
+        add_shooter(e1 + "~" + e2, power * transfer * cm * common * sr, rate,
                     max(c1["crit"], c2["crit"]) + P["fusion_crit_bonus"] + crit_add, cdmg,
                     max(c1["evo_targets"], c2["evo_targets"]) + P["fusion_extra_targets"], max(c1["evo_sec"], c2["evo_sec"]),
                     c1["evo_dot"] + c2["evo_dot"],
@@ -1252,6 +1263,11 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
 # ===========================================================================
 
 
+def form_weight(run):
+    """Sahnedeki formlarin agirligi (Round 56 E; Sovereign's Decree): Evolved form 1, Fusion fusion_weight."""
+    return sum(1 for v in run.evolved.values() if v > 0) + P["fusion_weight"] * len(run.fusions)
+
+
 def upgrade_cap(st, profile=None):
     """Upgrade seviye tavani (taban + Node + Rebirth basina)."""
     rb = profile.rebirths if profile is not None else 0
@@ -1265,6 +1281,7 @@ def spend(profile, run, st, F):
     density = int(st.a("wave_density"))
     twin = "rb_twin_evolution" in profile.rb
     pres = present_classes(run)
+    fuse_ok = "rb_elemental_fusion" in profile.rb
     guard = 0
     n_buy = 0
     # Tuccar birikimi: teklif acikken son harcamadan beri gelen coin'in sim_shop_save payi mal icin ayrilir; diger alimlar
@@ -1295,11 +1312,11 @@ def spend(profile, run, st, F):
             if not class_unlocked(profile, cid):
                 continue
             if cid in pres:
-                if evolve_unlocked(profile, cid):   # Evolve / sonraki yildiz asamasi
+                if evolve_unlocked(profile, cid) and not run.evolved[cid]:   # Evolve: tek alim (Round 56 E)
                     # Round 49: Evolve fiyati run'in baslangic katindan, run boyu sabit
-                    cands.append((evolve_cost(max(1, run.start_floor), density, run.evo_stars[cid], CLASS_BY_ID[cid]["price"], evo_mult), "evo", cid))
-                key = "cp:" + cid
-                if run.upg.get(key, 0) < cap_u:
+                    cands.append((evolve_cost(max(1, run.start_floor), density, CLASS_BY_ID[cid]["price"], evo_mult), "evo", cid))
+                key = "cp:" + cid   # tek satir: Evolved formda tavan evolve_cap_bonus kadar yuksektir
+                if run.upg.get(key, 0) < cap_u + (P["evolve_cap_bonus"] if run.evolved[cid] else 0):
                     cands.append((class_power_cost(cid, run.upg.get(key, 0), st.mult("power_cost_pct")), "upg", key))
                 key = "sk:" + cid        # Skill Mastery: pahali (fiyat x2 / seviye); sert tavan ona da (Round 47 F)
                 if run.upg.get(key, 0) < cap_u:
@@ -1308,10 +1325,17 @@ def spend(profile, run, st, F):
                     key = "pas:" + cid
                     if run.upg.get(key, 0) < cap_u:
                         cands.append((upgrade_cost("passive", run.upg.get(key, 0)), "upg", key))
+        if fuse_ok:                  # yeni Fusion tarifi: tek alim, Evolve gibi oncelikli (en guclu parcalar once)
+            pair = next_fusion(run)
+            if pair:
+                cands.append((fusion_cost(max(1, run.start_floor), density, rebirth_mc_mult(profile)), "fus", pair))
+        for (a, b) in run.fusions:   # Fusion Power: alinmis her tarifin kendi satiri (tavansiz, dik fiyat)
+            key = "fp:%s+%s" % (a, b)
+            cands.append((fusion_power_cost(max(1, run.start_floor), density, run.upg.get(key, 0), rebirth_mc_mult(profile)), "upg", key))
         if not cands:
             break
         # Evolve onceliklidir (GDD 5.4 adim 1): fiyati evolve_spend_weight ile tartilir; en ucuz gorunurse ona biriktirilir
-        cost, kind, key = min(cands, key=lambda x: x[0] * (P["evolve_spend_weight"] if x[1] == "evo" else 1.0))
+        cost, kind, key = min(cands, key=lambda x: x[0] * (P["evolve_spend_weight"] if x[1] in ("evo", "fus") else 1.0))
         if cost > run.moncoin - (run.shop_bank if run.shop else 0.0):
             break
         run.moncoin -= cost
@@ -1323,48 +1347,32 @@ def spend(profile, run, st, F):
             run.upg[key] = run.upg.get(key, 0) + 1
             if key == "hero_vitality" and run.hero_hp is not None:
                 run.hero_hp += hero_max_hp(st.a("hero_hp_add"), run.upg[key], st.mult("hero_hp_pct")) - old_max
+        elif kind == "fus":
+            run.fusions[key] = 1       # parcalar harcanmaz, Evolved kalir
         else:
-            stars = 2 if (twin and random.random() < P["twin_evolution_chance"]) else 1
-            run.base[key] = 0          # tek MajiMon Evolved forma gecer
-            run.evo_stars[key] += stars
-    # Fusion (Act 2)
-    if "rb_elemental_fusion" in profile.rb:
-        n_buy += fuse_all(profile, run, F) or 0
+            run.base[key] = 0          # tek MajiMon Evolved forma gecer (tek alim)
+            run.evolved[key] = 1
+            run.evo_base[key] = run.upg.get("cp:" + key, 0)
+            if twin and random.random() < P["twin_evolution_chance"]:   # Twin Evolution: bedava seviyeler
+                run.upg["cp:" + key] = run.upg.get("cp:" + key, 0) + P["twin_evolution_levels"]
     run.wallet_seen = run.moncoin
     if n_buy:
         run.buys += n_buy
         run.buy_log.append((run.time, F))
 
 
-def fuse_all(profile, run, F):
-    # Fusion ucreti = 20 x o katin CARPANSIZ taban On Sira MonCoin dusumu (MonCoinBase(F)); Rebirth/Coin Gain carpanlari UYGULANMAZ
-    """Uygun tum Fusion tariflerini ucretiyle yapar (ucret = 20 x MonCoinBase(F))."""
-    fee = fusion_fee(F)
-    guard = 0
-    while guard < 50:
-        guard += 1
-        if run.evo_stars["naji"] <= 0:
-            return
-        avail = [e for e in ELEMENTS if run.evo_stars[e] > 0]
-        if len(avail) < 2 or run.moncoin < fee:
-            return
-        # once yeni tur (pasif katlama), sonra en guclu (iki parcanin Power seviyesi)
-        pairs = []
-        for i in range(len(avail)):
-            for j in range(i + 1, len(avail)):
-                a, b = sorted([avail[i], avail[j]], key=lambda e: ELEMENTS.index(e))
-                newk = (a, b) not in run.fusions
-                pairs.append((newk, run.upg.get("cp:" + a, 0) + run.upg.get("cp:" + b, 0), a, b))
-        pairs.sort(reverse=True)
-        _, _, a, b = pairs[0]
-        run.moncoin -= fee
-        # Round 47 A: her parcadan bir yildiz harcanir; yildizi biten sinifin MajiMon'u temel forma doner
-        for e in ("naji", a, b):
-            run.evo_stars[e] -= 1
-            if run.evo_stars[e] <= 0:
-                run.base[e] = 1
-        f = run.fusions.setdefault((a, b), dict(stars=0))
-        f["stars"] += 1
+def next_fusion(run):
+    """Siradaki alinabilir Fusion tarifi (Round 56 E): NovajiMon + iki farkli Evolved element, henuz alinmamis; en guclu
+    parcalar (iki parcanin Power seviyesi) once. Yoksa None. Parcalar harcanmaz ve Evolved kalir."""
+    if run.evolved["naji"] <= 0:
+        return None
+    avail = [e for e in ELEMENTS if run.evolved[e] > 0]
+    pairs = [(run.upg.get("cp:" + a, 0) + run.upg.get("cp:" + b, 0), a, b)
+             for i, a in enumerate(avail) for b in avail[i + 1:] if (a, b) not in run.fusions]
+    if not pairs:
+        return None
+    _, a, b = max(pairs)
+    return (a, b)
 
 
 # ===========================================================================
@@ -1400,7 +1408,7 @@ def card_eligible(card, profile, run):
         return len([e for e in ELEMENTS if e in pres]) >= 3
     if req.startswith("mythic_awakening+fusions>="):
         need = int(req.split(">=")[1])
-        nf = sum(1 for f in run.fusions.values() if f["stars"] > 0)
+        nf = len(run.fusions)
         return "rb_mythic_awakening" in profile.rb and nf >= need
     return False
 
@@ -1474,9 +1482,13 @@ def grant_card_pick(profile, run, st, rng, choose=True, auto=False):
 # ===========================================================================
 # 8) BIR RUN (Godot: RunManager.gd)
 # ===========================================================================
-OVERHEAD_BASE_S = 10.0        # ozet + Node ekranina gecis (hazirlik ekrani yok: Revive dogrudan F1'den baslar)
+# Run arasi sure (bitis esi + Ozet + Node agaci). Round 56 E (28 Aralik 2026): 10 -> 45 sn, tavan 40 -> 90 sn. Olcum: denge
+# gunlugundeki gercek oyun (12-17 Aralik 2026, 191 ardisik run cifti): bir run'in bitisinden sonrakinin baslangicina medyan
+# 91 sn (ceyrekler 71-113). Sim'in saati gercek oyundan hizliydi (MC: "real runs are slower than the sim"); sim olcumun
+# yaklasik yarisini sayar (temkinli). Savaslar, fiyatlar ve run sayilari degismez; yalnizca saat.
+OVERHEAD_BASE_S = 45.0        # bitis esi + ozet + Node ekranina gecis
 OVERHEAD_PER_NODE_S = 2.0     # alinan her Node seviyesi icin dusunme/tiklama suresi
-OVERHEAD_MAX_S = 40.0
+OVERHEAD_MAX_S = 90.0
 CARD_OPEN_S = 1.0             # "Select Card" ile secim ekranini acma/kapama (oyun durur)
 CARD_PICK_S = 3.0             # bekleyen her kart icin secim suresi
 PREP_S = 3.0                  # Revive duragi: oyuncu toplu coin'i harcar ve Start Floor'a basar (Auto Floor Start: 0)
@@ -1511,8 +1523,7 @@ def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
                 coin=0, dist=map_spawn_distance(F), spawn=0.0, ranged=False, bdm=bdm)
     kit = reg_d["boss_kit"]
     # Yenilenme Mark ya da Poison altinda durur: sim'de Mark/Poison surekli kabul edilir (LajiMon / EajiMon sahnede)
-    poisoned = run.base["earth"] > 0 or run.evo_stars["earth"] > 0 or any(
-        f["stars"] > 0 and "earth" in key for key, f in run.fusions.items())
+    poisoned = run.base["earth"] > 0 or run.evolved["earth"] > 0 or any("earth" in key for key in run.fusions)
     regen = BOSS_ABILITIES["regen"]["regen_pct"] * bhp if ("regen" in kit and pw["mark"] <= 0 and not poisoned) else 0.0
     res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen,
                            time_cap=min(240.0, time_cap), kit=kit, hands=hands)
@@ -1529,7 +1540,8 @@ def start_army(profile, run):
         if not class_unlocked(profile, cid):
             continue
         if profile.lv("evo_start_" + cid) > 0 and evolve_unlocked(profile, cid):
-            run.evo_stars[cid] = 1
+            run.evolved[cid] = 1
+            run.evo_base[cid] = vet
         else:
             run.base[cid] = 1
         if vet > 0:
@@ -1831,6 +1843,9 @@ def finish_run(profile, run, verbose, rebirth=False):
                             bosses_killed=len(run.bosses_killed),
                             open_levels=open_levels, buys=run.buys, idle_max=round(idle_max, 1), idle_floor=idle_floor,
                             idle_gaps=[(round(g, 1), f) for g, f in gaps if g >= 90.0], moncoin_left=run.moncoin,
+                            evolved=sum(1 for v in run.evolved.values() if v > 0), fusions=len(run.fusions),
+                            fp_max=max([v for k, v in run.upg.items() if k.startswith("fp:")] or [0]),
+                            cp_max=max([v for k, v in run.upg.items() if k.startswith("cp:")] or [0]),
                             reclimb_s=None if run.reclimb_time is None else round(run.reclimb_time, 1)))
     if verbose:
         print(profile.log[-1])

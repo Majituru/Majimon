@@ -112,7 +112,7 @@ func reset() -> void:
 ## stats.
 func _ready() -> void:
 	reset()
-	EventBus.class_evolved.connect(func(cid: String, _stars: int) -> void:
+	EventBus.class_evolved.connect(func(cid: String, _bonus: int) -> void:
 		bump("evolves")
 		if not evolved_classes.has(cid):
 			evolved_classes.append(cid))

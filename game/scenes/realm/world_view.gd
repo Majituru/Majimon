@@ -15,13 +15,6 @@ const RING_LIFE := 0.18
 ## Army formation slots left of the hero (world px, front column first; GDD 13.2: x 24-150).
 const FORMATION_X := [106.0, 64.0, 22.0]
 const FORMATION_Y := [-48.0, 16.0, -112.0, 80.0]
-## ★ tag of an army body: it sits on the body's own feet (its bottom edge is TAG_DROP + TAG_H - TAG_RISE = 2 px below
-## the sprite), so it never reaches the unit standing one row lower (MC Round 53: it covered FajiMon).
-const TAG_RISE := 23.0
-## Offset from the tag anchor down to the tag box.
-const TAG_DROP := 11.0
-## Height of the tag box.
-const TAG_H := 14.0
 ## The hero sprite stands a little left of the combat point so melee enemies meet it instead of covering it.
 const HERO_SPRITE_OFFSET := Vector2(0, -8)
 ## Width of the hero's ground shadow as a share of the figure height (the animation cell is wider than the figure).
@@ -93,7 +86,7 @@ const CHEST_H := 30.0
 const CHEST_DROP_S := 0.6
 const CHEST_OPEN_S := 1.5
 const CHEST_COINS := 14
-var _army: Array[Dictionary] = []   # army on the field, one entry per class or Fusion: {id, cid, evo, fusion, base, stars, dps, slot}
+var _army: Array[Dictionary] = []   # army on the field, one entry per class or Fusion: {id, cid, evo, fusion, base, dps, slot}
 var _slots: Dictionary = {}         # entry id -> formation slot, kept while the entry stays on the field
 var _strikes: Array[Dictionary] = []   # enemy blows on the hero (MC Round 27): {kind "burst" | "beam", p, a, t, life, c, s, min}
 var _hero_number := {}                 # the hero's newest damage number (hits within HERO_NUMBER_MERGE_S add up in it)
@@ -759,15 +752,14 @@ func _sync_army() -> void:
 		var fusion := bool(f["fusion"])
 		var id := str(f["cid"])
 		if not by_id.has(id):
-			by_id[id] = {"id": id, "cid": id, "evo": false, "fusion": fusion, "base": 0, "stars": 0, "dps": 0.0, "slot": -1}
+			by_id[id] = {"id": id, "cid": id, "evo": false, "fusion": fusion, "base": 0, "dps": 0.0, "slot": -1}
 			_army.append(by_id[id])
 		var a: Dictionary = by_id[id]
 		a["dps"] = float(a["dps"]) + Army.form_dps(f)
 		if fusion:
-			a["stars"] = run.fusion_stars(id)
+			pass
 		elif bool(f["evo"]):
 			a["evo"] = true
-			a["stars"] = int(run.evo_stars[id])
 		else:
 			a["base"] = roundi(Formulas.class_units(run.level("cp:" + id)))   # power counter xN (Round 47 A)
 	for id: String in _slots.keys():
@@ -799,13 +791,12 @@ func _sync_army() -> void:
 		a["slot"] = int(_slots.get(a["id"], -1))
 
 
-## The body of every army entry in its slot, with its counters (xN power, ★ stars), then the "+N" badge for
+## The body of every army entry in its slot (no counters on the field: Round 49, Round 56 E), then the "+N" badge for
 ## entries without a slot (GDD 13.2).
 func _draw_army() -> void:
 	var run := RunManager.run
 	var shown := _army.filter(func(a: Dictionary) -> bool: return int(a["slot"]) >= 0)
 	shown.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _slot_pos(int(a["slot"])).y < _slot_pos(int(b["slot"])).y)   # lower rows in front
-	var tags: Array = []   # [position, text, gold]; drawn after the bodies so a lower row never covers a counter
 	for a: Dictionary in shown:
 		var p := _slot_pos(int(a["slot"]))
 		var cid := str(a["cid"])
@@ -819,7 +810,6 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 			else:
 				Visuals.draw_fusion(self, cid, p)
-			tags.append([p + Vector2(0, half - TAG_RISE), "★%d" % int(a["stars"]), true])
 			continue
 		var n := int(a["base"])
 		if not evo and Visuals.stack_tier(n) >= 2 and GameSettings.vfx_level() >= 2:
@@ -833,23 +823,11 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 		else:
 			Visuals.draw_majimon(self, cid, evo, p)
-		if evo:   # base forms carry no counter (Round 49: no xN or Lv tag on the field)
-			tags.append([p + Vector2(0, half - TAG_RISE), "★%d" % int(a["stars"]), true])
-	for t: Array in tags:
-		_draw_tag(t[0], str(t[1]), bool(t[2]))
 	if _army.size() > shown.size():
 		var bp := Vector2(FORMATION_X[FORMATION_X.size() - 1], CombatSim.HERO_POS.y + FORMATION_Y[FORMATION_Y.size() - 1] + 40.0)
 		var sb := UiTheme.box(Color(0, 0, 0, 0.55), 6)
 		draw_style_box(sb, Rect2(bp - Vector2(13, 7), Vector2(26, 14)))
 		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (_army.size() - shown.size()), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
-
-
-## The ★N counter at the feet of an Evolved form or a Fusion (p = body centre + half height - TAG_RISE).
-func _draw_tag(p: Vector2, tag: String, gold: bool) -> void:
-	var tw := _font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
-	var tp := p + Vector2(-tw * 0.5, TAG_DROP)
-	draw_style_box(UiTheme.box(Color(0, 0, 0, 0.6), 6), Rect2(tp, Vector2(tw, TAG_H)))
-	_crisp_text(tp + Vector2(4, 11), tag, 11, UiTheme.GOLD if gold else UiTheme.TEXT)
 
 
 ## Text drawn at the world texture's own pixel size (user bug list #6): the glyphs are rasterised at size x the

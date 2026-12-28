@@ -92,7 +92,7 @@ PARAMS = {
     #   (Max Stamina bolge basina ~x3.4, tuketim ~x2 buyuyordu: F41'den sonra cubuk bir bolgede %1-9 azaliyordu.)
     "stamina_late_from": 50,
     "stamina_late_growth": 1.5,
-    "stamina_late_fade_floors": 20,
+    "stamina_late_fade_floors": 35,
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan (MC Round 11b: v0.23'un 1.0'i geri alindi)
     "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
                                        #   buyur, kahraman cani ~x2.5: F30 / F40 Boss'lari Max HP'nin ~%10-12'sini vuruyordu; bolge bazli
@@ -132,10 +132,11 @@ PARAMS = {
     "verdant_skill_heal": 0.06,        # VerjiMon skill'i: %6
     "evolved_passive_mult": 1.5,       # pasif, sinifin Evolved/Fusion formu sahnedeyse x1.5 (GDD §4.4)
     "passive_mastery_k": 1.5,          # Rebirth Passive Mastery: farkli Fusion turu basina katlama
-    "star_resonance_per_star": 0.25,   # Rebirth Star Resonance: Evolved hasari x(1 + 0.25 x yildiz)
-    "decree_per_star": 0.35,           # Sovereign's Decree karti: x(1 + 0.35 x agirlikli yildiz)
-    "fusion_star_weight": 3,           # agirlikli yildiz: Fusion yildizi = 3 (kullanici karari)
-    "twin_evolution_chance": 0.25,     # Rebirth Twin Evolution: Evolve'da +2 yildiz sansi
+    "resonance_per_weight": 1.0,       # Rebirth Star Resonance (Round 56 E: yildiz yok): Evolved hasari x(1 + deger), Fusion x(1 + deger x fusion_weight)
+    "decree_per_weight": 0.35,         # Sovereign's Decree karti: x(1 + 0.35 x form agirligi); Evolved form 1, Fusion fusion_weight
+    "fusion_weight": 3,                # form agirligi: Fusion = 3, Evolved = 1 (kullanici karari; Round 56 E: yildiz yerine form sayisi)
+    "twin_evolution_chance": 0.25,     # Rebirth Twin Evolution: Evolve'da bu sansla twin_evolution_levels bedava Power seviyesi
+    "twin_evolution_levels": 5,
     # sim yaklasimi (Godot Army.expected ayni hesabi yapar; Blitz Overrun ve test 7 kullanir)
     "sim_mouse_aoe_per_area": 1.5,     # Mouse alanindaki her +%100 -> 1.5 ek hedef esdegeri
     "sim_mouse_aoe_max": 6,            # en fazla 6 ek hedef
@@ -237,11 +238,12 @@ PARAMS = {
     "stack_tier_trail": 6,             # x6'dan buyuk atis + iz gorseli
     "volley_bolts": 3,                 # x3'ten (ve Evolved formda) atis bu kadar parcadir; Spread modunda parcalar farkli dusmanlara gider
     "volley_focus_default": 1,         # 1 = sinif ilk kez acildiginda Focus (tum parcalar tek dusmana), 0 = Spread
-    "evolve_power_mult": 1.5,          # Evolved form = temel formun gucu x1.5
-    "evolve_star_bonus": 0.5,          # Evolved'in her sonraki yildiz asamasi gucu +%50 artirir
-    "evolve_cost_floors": 2.0,         # Evolve fiyati (Round 47 B) = o katin 2 katlik MonCoin geliri x sinifin price'i
-    "evolve_cost_growth": 1.6,         #   x 1.6^yildiz (Round 47 rebalance: 4 -> 1.6; sert tavandan sonra MonCoin'in tek cikisi
-                                       #   ★ asamalari, x4'te Act 1 sonunda 2-3 dk alim olmuyordu)
+    "evolve_power_mult": 2.0,          # Evolved form = temel formun gucu x2 (Round 56 E, karar 28 Aralik 2026: tek alim, yildiz yok; 1.5 -> 2)
+    "evolve_row_growth": 1.05,         # Evolved satir: TOPLAM Power seviyesinin her 10'unda guc x1.05 (Formulas.evolve_row_mult)
+    "evolve_cap_bonus": 20,            # Evolved formda MajiMon Power satirinin tavani Upgrade Cap + 20
+    "legacy_evolve_power_mult": 1.5,   # eski kayit gecisi (SaveManager._to_v3): yildizli Evolved guc = x1.5 x (1 + 0.5 x (yildiz - 1));
+    "legacy_evolve_star_bonus": 0.5,   #   Evolved satirin seviyesi, yeni guc bundan dusuk olmayacak kadar yukseltilir
+    "evolve_cost_floors": 2.0,         # Evolve fiyati = run'in baslangic katinin 2 katlik MonCoin geliri x sinifin price'i (tek alim, buyume yok)
     "evolve_spend_weight": 0.2,        # harcama algoritmasi (sim + otomasyon): Evolve fiyati x0.2 ile tartilir; en ucuz gorunurse ona biriktirilir
     "veteran_power_levels": 3,         # RC Veteran Squad (eski Auto-Recruit): her MajiMon run'a bu kadar Power seviyesiyle baslar
 
@@ -269,7 +271,14 @@ PARAMS = {
     "skill_cone_reach_px": 80.0,       # koni alaninin menzili birincil hedefin bu kadar ardina uzanir
     "skill_area_flash_s": 0.4,         # yetenek alaninin yerde gorunme suresi (yalnizca goruntu)
     "fusion_reserve_max": 0.50,        # Fusion Reserve kaydiricisi: MonCoin gelirinin en fazla %50'si Fusion ucretine ayrilir
-    "fusion_fee_front_drops": 20.0,    # Fusion ucreti = 20 x MonCoinBase(F) (carpansiz taban On Sira dusumu; Rebirth/Coin Gain UYGULANMAZ -> Act 2/Endless'ta kucuk bir coin cukuru; asil bedel yildizlar)
+    # Round 56 E (karar 28 Aralik 2026): Fusion tarif basina TEK alimdir, parcalari harcamaz. Fiyat run'in baslangic katinin
+    # geliriyle olcenir (Evolve gibi). Gucu parcalarinin toplam seviyesinden gelir; MonCoin'in Act 2'deki cikisi Fusion Power
+    # satiridir (fp:<tarif>): tavansiz, kendi dik fiyat artisiyla (eski ★ asamalarinin yerine).
+    "fusion_cost_floors": 6.0,         # tarifin fiyati = baslangic katinin 6 katlik MonCoin geliri (uc parca x Evolve fiyati)
+    "fp_cost_floors": 3.0,             # Fusion Power 1. seviye = baslangic katinin 3 katlik geliri
+    "fp_cost_growth": 1.6,             #   her seviye x1.6
+    "fp_unit_coef": 1.0,               # Fusion Power carpani = 1 + coef x L^exp (Formulas.fusion_units)
+    "fp_unit_exp": 1.0,
 
     # --- Stamina (run saati; kullanici karari 2026-12-08) ---
     #   Max Stamina = (stamina_base + stamina_add) x PROD(1+stamina_pct) x stamina_step_mult^basamak
@@ -844,8 +853,8 @@ NODES = [
     N("void_passive", "utility", 2, 6, 2, "unlock_void", 1, 15000, 1.0, [], "VajiMon Passive",
       "VajiMon Mouse Attack alanı pasifini açar.", "Activates the VajiMon Mouse Attack Area passive.", unlocks=["passive:void"]),
     N("merge_mastery", "utility", 3, 7, -1, "wave_rush", 5, 250000, R_ECO, [("evolve_cost_pct", -0.08)], "Merge Mastery",
-      "Evolve ve sonraki her ★ aşamasının MonCoin fiyatı -%8 (seviye başına).",
-      "Evolve and every later ★ stage cost -8% MonCoin per level."),
+      "Evolve'un MonCoin fiyatı -%8 (seviye başına).",
+      "Evolve costs -8% MonCoin per level."),
     N("coin_gain_3", "utility", 4, 7, 0, "node_harvester_2", 5, 15000000, R_ECO, [("moncoin_pct", 0.60)], "Coin Gain III",
       "MonCoin kazanımı +%60 (seviye başına).", "MonCoin gain +60% per level."),
     N("evolve_void", "utility", 3, 7, 2, "unlock_void", 1, 1, 1.0, [], "Evolve: SinjiMon",
@@ -937,34 +946,34 @@ NODES = [
       "Boss kesince %20 şansla aynı tekliften 2. bir kart seçme hakkı.", "20% chance to pick a 2nd card from the same offer after a boss.", sim_w=0.8),
 
     # Evolved Start (Round 47 B, karar 17 Aralik 2026): sinifin Evolve Node'undan (elementlerde Affinity'den) sonra, gec ve
-    # pahali; her run o sinifin MajiMon'u Evolved ★1 baslar (sim.start_army, Godot RunManager.start_army)
+    # pahali; her run o sinifin MajiMon'u Evolved baslar (sim.start_army, Godot RunManager.start_army)
     N("evo_start_naji", "naji", 4, 0, 0, "novaji_evolve", 1, 1, 1.0, [], "Evolved Start: NovajiMon",
-      "Her run NajiMon, Evolved formu NovajiMon olarak (★1) başlar.",
-      "Every run starts with NajiMon already evolved into NovajiMon (★1).", grid=(4, -3), sim_w=1.5),
+      "Her run NajiMon, Evolved formu NovajiMon olarak başlar.",
+      "Every run starts with NajiMon already evolved into NovajiMon.", grid=(4, -3), sim_w=1.5),
     N("evo_start_water", "health", 4, 0, 0, "water_affinity", 1, 1, 1.0, [], "Evolved Start: TsujiMon",
-      "Her run WajiMon, Evolved formu TsujiMon olarak (★1) başlar.",
-      "Every run starts with WajiMon already evolved into TsujiMon (★1).", grid=(1, -6), sim_w=1.5),
+      "Her run WajiMon, Evolved formu TsujiMon olarak başlar.",
+      "Every run starts with WajiMon already evolved into TsujiMon.", grid=(1, -6), sim_w=1.5),
     N("evo_start_life", "health", 4, 0, 0, "life_affinity", 1, 1, 1.0, [], "Evolved Start: VerjiMon",
-      "Her run LiajiMon, Evolved formu VerjiMon olarak (★1) başlar.",
-      "Every run starts with LiajiMon already evolved into VerjiMon (★1).", grid=(-1, -8), sim_w=1.5),
+      "Her run LiajiMon, Evolved formu VerjiMon olarak başlar.",
+      "Every run starts with LiajiMon already evolved into VerjiMon.", grid=(-1, -8), sim_w=1.5),
     N("evo_start_fire", "attack", 4, 0, 0, "fire_affinity", 1, 1, 1.0, [], "Evolved Start: InfajiMon",
-      "Her run FajiMon, Evolved formu InfajiMon olarak (★1) başlar.",
-      "Every run starts with FajiMon already evolved into InfajiMon (★1).", grid=(6, 1), sim_w=1.5),
+      "Her run FajiMon, Evolved formu InfajiMon olarak başlar.",
+      "Every run starts with FajiMon already evolved into InfajiMon.", grid=(6, 1), sim_w=1.5),
     N("evo_start_air", "attack", 4, 0, 0, "air_affinity", 1, 1, 1.0, [], "Evolved Start: HurjiMon",
-      "Her run AajiMon, Evolved formu HurjiMon olarak (★1) başlar.",
-      "Every run starts with AajiMon already evolved into HurjiMon (★1).", grid=(8, 2), sim_w=1.5),
+      "Her run AajiMon, Evolved formu HurjiMon olarak başlar.",
+      "Every run starts with AajiMon already evolved into HurjiMon.", grid=(8, 2), sim_w=1.5),
     N("evo_start_earth", "utility", 4, 0, 0, "earth_affinity", 1, 1, 1.0, [], "Evolved Start: QuajiMon",
-      "Her run EajiMon, Evolved formu QuajiMon olarak (★1) başlar.",
-      "Every run starts with EajiMon already evolved into QuajiMon (★1).", grid=(-7, 1), sim_w=1.5),
+      "Her run EajiMon, Evolved formu QuajiMon olarak başlar.",
+      "Every run starts with EajiMon already evolved into QuajiMon.", grid=(-7, 1), sim_w=1.5),
     N("evo_start_void", "utility", 4, 0, 0, "void_affinity", 1, 1, 1.0, [], "Evolved Start: SinjiMon",
-      "Her run VajiMon, Evolved formu SinjiMon olarak (★1) başlar.",
-      "Every run starts with VajiMon already evolved into SinjiMon (★1).", grid=(-9, 2), sim_w=1.5),
+      "Her run VajiMon, Evolved formu SinjiMon olarak başlar.",
+      "Every run starts with VajiMon already evolved into SinjiMon.", grid=(-9, 2), sim_w=1.5),
     N("evo_start_light", "chance", 4, 0, 0, "light_affinity", 1, 1, 1.0, [], "Evolved Start: RadjiMon",
-      "Her run LajiMon, Evolved formu RadjiMon olarak (★1) başlar.",
-      "Every run starts with LajiMon already evolved into RadjiMon (★1).", grid=(1, 6), sim_w=1.5),
+      "Her run LajiMon, Evolved formu RadjiMon olarak başlar.",
+      "Every run starts with LajiMon already evolved into RadjiMon.", grid=(1, 6), sim_w=1.5),
     N("evo_start_death", "chance", 4, 0, 0, "death_affinity", 1, 1, 1.0, [], "Evolved Start: ReajiMon",
-      "Her run DajiMon, Evolved formu ReajiMon olarak (★1) başlar.",
-      "Every run starts with DajiMon already evolved into ReajiMon (★1).", grid=(2, 8), sim_w=1.5),
+      "Her run DajiMon, Evolved formu ReajiMon olarak başlar.",
+      "Every run starts with DajiMon already evolved into ReajiMon.", grid=(2, 8), sim_w=1.5),
 
     # ---------------- PACT (Guney-Dogu diyagonali; Denge v4 adim 6): sinif baglari + odunlesimli, birbirini dislayan yollar ----
     N("kinship", "pact", 1, 1, 0, "awakening", 5, 100, R_STD, [("majimon_dmg_pct", 0.02)], "Kinship",
@@ -1463,14 +1472,14 @@ REBIRTH_NODES = [
          desc_tr="Her run, her MajiMon'un MajiMon Power satırı %d seviyeyle başlar." % PARAMS["veteran_power_levels"],
          desc_en="Every run, each MajiMon's Power row starts at level %d." % PARAMS["veteran_power_levels"]),
     dict(id="rb_auto_evolve", path="automation", cost=1, parent="rb_auto_recruit", name="Auto-Evolve",
-         desc_tr="Auto-Upgrade açıkken Evolve ve sonraki ★ aşamaları da en ucuzdan sırayla otomatik alınır.",
-         desc_en="While Auto-Upgrade is on, Evolve and later ★ stages are bought too, cheapest first."),
+         desc_tr="Auto-Upgrade açıkken Evolve da otomatik alınır (sınıf başına bir kez; fiyatına yaklaşınca ona biriktirir).",
+         desc_en="While Auto-Upgrade is on, Evolve is bought too (once per MajiMon; it saves up when the price is near)."),
     dict(id="rb_swift_return", path="automation", cost=1, parent="rb_auto_recruit", name="Swift Return",
          desc_tr="Her run, başlangıç katının %s katlık MonCoin geliriyle daha başlar (Head Start'a eklenir)." % fmt_tr(PARAMS["swift_return_head_start"]),
          desc_en="Every run starts with %s more floors' MonCoin income of its start floor (adds to Head Start)." % fmt_en(PARAMS["swift_return_head_start"])),
     dict(id="rb_auto_fusion", path="automation", cost=2, parent="rb_auto_evolve", name="Auto-Fusion Favorite",
-         desc_tr="Favori Fusion tarifleri için stok ve MonCoin hazır olunca otomatik birleştirir.",
-         desc_en="Auto-fuses favourite recipes when stars and MonCoin are ready."),
+         desc_tr="Favori Fusion tariflerini, parçaları Evolved olup MonCoin yetince otomatik alır.",
+         desc_en="Buys favourite Fusion recipes on its own once their parts are Evolved and the MonCoin is there."),
     dict(id="rb_auto_node", path="automation", cost=2, parent="rb_swift_return", name="Auto-Node Architect",
          desc_tr="Seçili Node Template'ini run sonunda en ucuzdan başlayarak otomatik satın alır.",
          desc_en="At run end, auto-buys the selected Node Template cheapest-first."),
@@ -1488,11 +1497,11 @@ REBIRTH_NODES = [
     dict(id="rb_keep_merge", path="economy", cost=2, parent="rb_mutate_abundance_2", name="Keep Merge Mastery",
          desc_tr="Normal ağaçtaki Merge Mastery seviyeleri Rebirth'te sıfırlanmaz.", desc_en="Merge Mastery levels are kept through Rebirth."),
     dict(id="rb_star_resonance", path="power", cost=1, parent="rb_elemental_fusion", name="Star Resonance",
-         desc_tr="Her Evolved/Fusion MajiMon'u, ağırlıklı yıldız başına +%25 hasar alır (Fusion ★ = 3 yıldız; toplamsal).",
-         desc_en="Each Evolved/Fusion MajiMon gains +25% damage per weighted star (a Fusion star counts as 3; additive)."),
+         desc_tr="Evolved MajiMon'lar +%%%d, Fusion'lar +%%%d hasar verir." % (round(PARAMS["resonance_per_weight"] * 100), round(PARAMS["resonance_per_weight"] * PARAMS["fusion_weight"] * 100)),
+         desc_en="Evolved MajiMon deal +%d%% damage and Fusions +%d%%." % (round(PARAMS["resonance_per_weight"] * 100), round(PARAMS["resonance_per_weight"] * PARAMS["fusion_weight"] * 100))),
     dict(id="rb_twin_evolution", path="power", cost=2, parent="rb_star_resonance", name="Twin Evolution",
-         desc_tr="Evolve yapıldığında %25 şansla +1 yerine +2 yıldız kazanılır (ikinci yıldız bir ★ aşaması daha sayılır).",
-         desc_en="25% chance to gain +2 stars instead of +1 when evolving (the bonus star counts as one more ★ stage)."),
+         desc_tr="Evolve yapıldığında %%%d şansla o MajiMon'un Power satırı +%d bedava seviye kazanır." % (round(PARAMS["twin_evolution_chance"] * 100), PARAMS["twin_evolution_levels"]),
+         desc_en="%d%% chance that an Evolve also gives that MajiMon's Power row +%d free levels." % (round(PARAMS["twin_evolution_chance"] * 100), PARAMS["twin_evolution_levels"])),
     dict(id="rb_fusion_overdrive", path="power", cost=2, parent="rb_star_resonance", name="Fusion Overdrive",
          desc_tr="Fusion'lara aktarılan güç +%30 (Synergy ile birlikte en fazla %155).", desc_en="Fusion power transfer +30% (up to 155% with Synergy)."),
     dict(id="rb_passive_mastery", path="power", cost=2, parent="rb_fusion_overdrive", name="Passive Mastery",
@@ -1574,7 +1583,7 @@ CARDS = [
     # MYTHIC (4)
     C("prismatic_resonance", "mythic", "Prismatic Resonance", "elements>=3", 1, [("majimon_dmg_pct", 1.00), ("passive_power_pct", 0.50)], "Tüm Majimon ve Fusion hasarı x2.0; aktif pasiflerin tümü +%50 güçlenir", "All Majimon & Fusion damage x2.0; all active passives +50%"),
     C("chrono_overdrive", "mythic", "Chrono Overdrive", None, 1, [("speed_all_pct", 0.50), ("skill_haste_cap_chrono", 1)], "Mouse ve Majimon Attack Speed x1.5; Skill Haste tavanı %55 → %65", "Mouse & Majimon Attack Speed x1.5; Skill Haste cap 55% → 65%"),
-    C("sovereigns_decree", "mythic", "Sovereign's Decree", "mythic_awakening+fusions>=1", 1, [("decree_per_star", 0.35)], "Sahnedeki her ağırlıklı yıldız (Evolved ★ = 1, Fusion ★ = 3) tüm orduya +%35 hasar verir (toplamsal)", "Each weighted star on the field (Evolved ★ = 1, Fusion ★ = 3) gives the army +35% damage (additive)"),
+    C("sovereigns_decree", "mythic", "Sovereign's Decree", "mythic_awakening+fusions>=1", 1, [("decree_per_weight", 0.35)], "Sahnedeki her Evolved form tüm orduya +%35 hasar verir; bir Fusion 3 sayılır (toplamsal)", "Each Evolved form on the field gives the army +35% damage; a Fusion counts as 3 (additive)"),
     C("cataclysmic_convergence", "mythic", "Cataclysmic Convergence", "mythic_awakening+fusions>=2", 1, [("convergence_nova", 10)], "Her 10. Majimon skilli ekran çapında elementel nova patlatarak tüm efektleri uygular (o skillin 5 katı hasar)", "Every 10th Majimon skill triggers a screen-wide elemental nova (5x that skill's damage)", sim_value=("skill_dmg_pct", 1.50)),
 ]
 CARD_BY_ID = {c["id"]: c for c in CARDS}
@@ -1763,7 +1772,7 @@ STAT_DEFS = {
     # --- ordu / menü ---
     "power_cost_pct":       ("pct", None, "MajiMon Power satırlarının fiyat çarpanı (Trainer Node'ları, negatif; Round 47 A'da birim fiyatının yerine)"),
     "upgrade_cap":          ("count", None, "Realm Upgrade sert tavan eklentisi (taban 20; tavandaki satır alınmaz, Round 47 F)"),
-    "evolve_cost_pct":      ("pct", None, "Evolve ve sonraki ★ aşamalarının MonCoin fiyat çarpanı (Merge Mastery, negatif)"),
+    "evolve_cost_pct":      ("pct", None, "Evolve'un MonCoin fiyat çarpanı (Merge Mastery, negatif)"),
     "fusion_transfer":      ("add", None, "Fusion güç aktarım oranına eklenir (taban 1.00)"),
     "wave_density":         ("count", None, "Crowd Density: katın ek yuva grubu (seviye başına +density_slots yuva; taban floor_slots)"),
     "enemy_speed_pct":      ("pct", None, "Düşman yürüme hızı (Enemy Rush)"),
@@ -1814,7 +1823,7 @@ STAT_DEFS = {
     "overheal_to_dmg":      ("add", None, "Taşan iyileşme, 5 sn boyunca en fazla +değer tüm hasara dönüşür"),
     "magma_tempest":        ("add", None, "Burn+Stun altındaki düşman saniyede değer x Max HP hasar alır (Boss'ta %0.5)"),
     "astral_storm":         ("add", None, "Pull hortumu içindeki düşmanlara +değer alan hasarı (buz sarkıtı)"),
-    "decree_per_star":      ("add", None, "Ordu hasarı x (1 + değer x ağırlıklı yıldız); Evolved ★=1, Fusion ★=3"),
+    "decree_per_weight":    ("add", None, "Ordu hasarı x (1 + değer x form ağırlığı); Evolved form = 1, Fusion = 3"),
     "convergence_nova":     ("count", None, "Her N. Majimon skill'i ekran çapı nova (o skill'in 5 katı)"),
 }
 
@@ -1990,11 +1999,12 @@ UI_STRINGS = {
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.only_unlocked": "Only unlocked classes",
     "ui.majimon.evolve_cost": "Evolve · {cost}",
-    "ui.majimon.star_cost": "★{stars} · {cost}",
+    "ui.majimon.evolved_done": "Evolved",
     "ui.majimon.evolve_unknown": "?",
     "ui.majimon.evolve_tip": "Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price.",
-    "ui.majimon.on_field": "{form} ★{stars} on the field",
-    "ui.majimon.evolved": "{form} evolved! ★{stars}",
+    "ui.majimon.on_field": "{form} on the field",
+    "ui.majimon.evolved": "{form} evolved!",
+    "ui.majimon.evolved_twin": "{form} evolved! Twin Evolution: +{levels} Power levels",
     "ui.majimon.focus": "Focus",
     "ui.majimon.spread": "Spread",
     "ui.majimon.target_tip": "Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch.",
@@ -2002,6 +2012,10 @@ UI_STRINGS = {
     "ui.upgrade.passives": "Passives",
     "ui.buy.detail_passive": "Lv {level}/{cap} · power ×{mult}",
     "ui.buy.detail_skill": "Lv {level}/{cap} · skill ×{mult}",
+    "ui.buy.detail_evolved": "Lv {level}/{cap} · +{base} base",
+    "ui.buy.detail_fusion": "Lv {level} · power ×{mult}",
+    "ui.upgrade.fusion": "Fusion Power",
+    "ui.upgrade.fusion_row": "{name} Power",
     "ui.upgrade.skills": "Skill Mastery",
     "ui.fusion.inventory": "Inventory",
     "ui.fusion.table": "Fusion Table",
@@ -2009,22 +2023,23 @@ UI_STRINGS = {
     "ui.fusion.favorites": "Favorites",
     "ui.fusion.fuse": "Fuse",
     "ui.fusion.missing": "Missing: {items}",
-    "ui.fusion.fee": "Fee: {cost} MonCoin",
+    "ui.fusion.fee": "Price: {cost} MonCoin",
+    "ui.fusion.owned": "On the field",
     "ui.fusion.reserve": "Fusion Reserve",
-    "ui.fusion.reserve_tip": "Auto-buy keeps {pct}% of MonCoin for Fusion fees.",
+    "ui.fusion.reserve_tip": "Auto-buy keeps {pct}% of MonCoin for Fusion recipes.",
     "ui.fusion.exclude": "Excluded Classes",
     "ui.fusion.exclude_tip": "Auto-buy never evolves these classes.",
     "ui.fusion.ready": "Ready",
     "ui.fusion.unknown": "???",
     "ui.fusion.undiscovered": "Undiscovered recipe",
-    "ui.fusion.pick": "Pick NovajiMon and two Evolved Majimon. Each gives one star; a MajiMon left without stars returns to its base form.",
+    "ui.fusion.pick": "Pick two Evolved MajiMon; NovajiMon joins them. You buy a recipe once per run and its parts stay on the field.",
     "ui.fusion.discovered": "Discovered {count}/{total}",
     "ui.fusion.favorite_tip": "Click a discovered recipe to add it to Favorites.",
     "ui.fusion.no_favorites": "No favourites yet. Add them in the Collection.",
     "ui.fusion.auto": "Auto-Fusion Favorite",
-    "ui.fusion.auto_tip": "Fuses favourites when stars and MonCoin are ready.",
+    "ui.fusion.auto_tip": "Buys favourites once their parts are Evolved and the MonCoin is there.",
     "ui.fusion.more": "+{count}",
-    "ui.fusion.made": "{name} ★{stars}",
+    "ui.fusion.made": "{name} joined the field",
     # Kart secimi
     "ui.card.title": "Choose a Card",
     "ui.card.reroll": "Reroll ({count})",
@@ -2244,7 +2259,7 @@ UI_STRINGS = {
     "ui.guide.evolve.title": "Ready to Evolve",
     "ui.guide.evolve": "You can afford to Evolve this MajiMon. Click Evolve: it becomes its stronger Evolved form for the rest of this run.",
     "ui.guide.fusion.title": "Fusion is possible",
-    "ui.guide.fusion": "NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe.",
+    "ui.guide.fusion": "NovajiMon and two Evolved MajiMon can make a Fusion. Open the Fusion tab and choose a recipe: you buy it once, its parts stay, and it gets its own Power row.",
     "ui.guide.chest.title": "A chest dropped!",
     "ui.guide.chest": "Click the chest before it fades. It holds extra MonCoin and NodeCoin of this floor. Nothing opens it for you.",
     "ui.guide.charge.title": "The Boss is charging!",
@@ -2416,7 +2431,7 @@ GLOSSARY = [
     ("Yenilenme / Canlanma", "Revive"), ("Geri çekil", "Retreat"), ("Rekor Boss", "Record Boss"), ("Boss geçişi", "Boss Pass"),
     ("Atlanan katlar (bitmiş bölgeler)", "Skipped floors"), ("Seyir bölgesi", "Cruise"), ("Yeni kat (rekor üstü)", "New Ground"), ("Run özeti", "Run Summary"), ("Prolog", "Prologue"),
     ("Node ağacı", "Node Tree"), ("Dal", "Branch"), ("Şablon", "Template"), ("Mühürlü", "Sealed"), ("Ücretsiz sıfırlama", "Respec"),
-    ("Evrim", "Evolve"), ("Birleşim Masası", "Fusion Table"), ("Koleksiyon", "Collection"), ("Yıldız (★)", "Star (★)"),
+    ("Evrim", "Evolve"), ("Birleşim Masası", "Fusion Table"), ("Koleksiyon", "Collection"), ("Fusion Gücü", "Fusion Power"),
     ("Kart teklifi", "Card Offer"), ("Nadirlik", "Rarity"), ("Yenileme hakkı", "Reroll"), ("Yığın", "Stack"),
     ("Yeniden doğuş", "Rebirth"), ("Kapı Boss'u", "Gate Boss"),
     ("Sonsuz mod", "Endless Mode"), ("Sonsuz Yükseliş", "Eternal Ascension"), ("Ebedi Güç", "Eternal Power"),

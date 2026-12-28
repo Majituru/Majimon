@@ -66,7 +66,8 @@ tv = J("test_vectors.json")["vectors"]
 fns = {"hp": lambda F, a: _asc(a, S.hp_base, F), "dmg": lambda F, a: _asc(a, S.dmg_base, F),
        "enemy_floor": lambda F, a: _asc(a, S.enemy_floor, F), "moncoin": S.moncoin_base,
        "nodecoin": S.nodecoin_base, "M": S.upg_dmg_mult, "V": S.upg_hp_mult, "class_units": S.class_units,
-       "evolve_star_mult": S.evolve_star_mult, "evolve_cost": S.evolve_cost, "auto_strike_rate": S.auto_strike_rate, "mouse_rate": S.mouse_rate, "horde_size": S.horde_size,
+       "evolve_row_mult": S.evolve_row_mult, "evolved_units": S.evolved_units, "fusion_units": S.fusion_units,
+       "fusion_cost": S.fusion_cost, "fusion_power_cost": S.fusion_power_cost, "evolve_cost": S.evolve_cost, "auto_strike_rate": S.auto_strike_rate, "mouse_rate": S.mouse_rate, "horde_size": S.horde_size,
        "region_pos": S.region_pos, "horde_members": S.horde_members, "act2_steps": S.act2_steps, "floor_groups": S.floor_groups,
        "floor_coin_units": S.floor_coin_units, "region_index": S.region_index,
        "is_boss_floor": lambda F: bool(S.is_boss_floor(F)), "is_milestone_floor": lambda F: bool(S.is_milestone_floor(F)),
@@ -226,8 +227,8 @@ missing += [g["name"] for g in RG if g["name"] not in md]
 missing += [x for c in J("classes.json") for x in (c["base"], c["evo"]) if x not in md]
 missing += [n["id"] for n in J("rebirth_nodes.json") if n["id"] not in md and n["name"].split(" (")[0] not in md]
 ok(not missing, "GDD: tüm kart, Fusion, bölge, sınıf ve Rebirth adları geçiyor", str(missing[:6]))
-for k in ("hp_growth", "moncoin_growth", "nodecoin_growth", "upgrade_cost_growth", "evolve_cost_growth", "node_cost_scale",
-          "overrun_s", "fusion_fee_front_drops", "endless_asc_floors"):
+for k in ("hp_growth", "moncoin_growth", "nodecoin_growth", "upgrade_cost_growth", "fp_cost_growth", "node_cost_scale",
+          "overrun_s", "fusion_cost_floors", "endless_asc_floors"):
     v = C.PARAMS[k]
     s = ("%g" % v)
     ok(s in md, "GDD: %s = %s geçiyor" % (k, s), "bulunamadı")

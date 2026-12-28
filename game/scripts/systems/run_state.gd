@@ -7,9 +7,10 @@ var floor_num := 1
 var moncoin := 0.0
 var upg: Dictionary = {}          # upgrade line key -> level ("mouse_attack", "hero_vitality", "cp:<class>", "pas:<class>")
 var base: Dictionary = {}         # class id -> 1 while its single MajiMon is on the field in base form (Round 47 A)
-var evo_stars: Dictionary = {}    # class id -> Evolved stars (>0: the MajiMon is in its Evolved form, base is 0)
+var evolved: Dictionary = {}      # class id -> 1 while its MajiMon is in its Evolved form (one purchase, Round 56 E; base is 0 then)
+var evo_base: Dictionary = {}     # class id -> its Power level when it evolved (the row text only; power uses the total level)
 var cards: Dictionary = {}        # card id -> stacks (step 5)
-var fusions: Dictionary = {}      # recipe id "a+b" -> {stars} (GDD 4.5)
+var fusions: Dictionary = {}      # recipe id "a+b" -> 1: bought this run (its parts stay Evolved; power from "fp:<id>", GDD 4.5)
 var wares: Dictionary = {}        # Merchant wares bought this run: id -> count (GDD 5.4.1)
 var shop: Dictionary = {}         # open Merchant offer {floor, wares: [ids], unit}; empty = none
 var fusion_bank := 0.0            # MonCoin set aside by Fusion Reserve (auto-buy leaves it; fees use it first)
@@ -53,42 +54,45 @@ func _init() -> void:
 	for c: Dictionary in GameData.classes:
 		var id := str(c["id"])
 		base[id] = 0
-		evo_stars[id] = 0
+		evolved[id] = 0
 
 
 ## True when any form of a class is on the field (passives and Power rows need this); a Fusion holds NajiMon and
 ## both of its elements (sim.present_classes).
 func present(cid: String) -> bool:
-	if int(base.get(cid, 0)) > 0 or int(evo_stars.get(cid, 0)) > 0:
+	if int(base.get(cid, 0)) > 0 or is_evolved(cid):
 		return true
 	for fid: String in fusions:
-		if int(fusions[fid]["stars"]) > 0 and (cid == "naji" or fid.split("+").has(cid)):
+		if cid == "naji" or fid.split("+").has(cid):
 			return true
 	return false
 
 
-## Stars of a Fusion type (0 if never made this run).
-func fusion_stars(fid: String) -> int:
-	return int((fusions.get(fid, {}) as Dictionary).get("stars", 0))
+## The class's MajiMon is in its Evolved form.
+func is_evolved(cid: String) -> bool:
+	return int(evolved.get(cid, 0)) > 0
 
 
-## Fusion types on the field (stars > 0); with_cid limits them to recipes holding that element.
+## The recipe was bought this run (its Fusion is on the field).
+func has_fusion(fid: String) -> bool:
+	return fusions.has(fid)
+
+
+## Fusion types on the field; with_cid limits them to recipes holding that element.
 func fusion_types(with_cid := "") -> int:
 	var n := 0
 	for fid: String in fusions:
-		if int(fusions[fid]["stars"]) > 0 and (with_cid == "" or fid.split("+").has(with_cid)):
+		if with_cid == "" or fid.split("+").has(with_cid):
 			n += 1
 	return n
 
 
-## Weighted stars (GDD 4.5): every Evolved star counts 1, every Fusion star fusion_star_weight.
-func weighted_stars() -> int:
+## Form weight (GDD 4.5, Round 56 E; Sovereign's Decree): every Evolved form counts 1, every Fusion fusion_weight.
+func form_weight() -> int:
 	var n := 0
-	for cid: String in evo_stars:
-		n += int(evo_stars[cid])
-	for fid: String in fusions:
-		n += int(GameData.P["fusion_star_weight"]) * int(fusions[fid]["stars"])
-	return n
+	for cid: String in evolved:
+		n += 1 if is_evolved(cid) else 0
+	return n + int(GameData.P["fusion_weight"]) * fusions.size()
 
 
 ## Class ids with any form on the field, in data order.
@@ -100,8 +104,52 @@ func present_classes() -> Array[String]:
 	return out
 
 
+## Lifts the packed fields of a run saved with stars (before Round 56 E) to the one-purchase model: a class with stars is
+## Evolved, a Fusion with stars is owned; the Evolved row and the Fusion Power row are raised until the new power is not
+## lower than the old one (old Evolved power = legacy_evolve_power_mult x (1 + legacy_evolve_star_bonus x (stars - 1)),
+## an old Fusion carried its stars x the parts at legacy_evolve_power_mult).
+static func lift_stars(d: Dictionary) -> void:
+	if not d.has("evo_stars"):
+		return
+	var P := GameData.P
+	var old_mult := float(P["legacy_evolve_power_mult"])
+	var upg: Dictionary = d.get("upg", {})
+	var stars: Dictionary = d["evo_stars"]
+	var evo := {}
+	var evo_at := {}
+	for cid: String in stars:
+		var s := int(stars[cid])
+		evo[cid] = 1 if s > 0 else 0
+		if s <= 0:
+			continue
+		var L := int(upg.get("cp:" + cid, 0))
+		evo_at[cid] = L
+		var old := Formulas.class_units(L) * old_mult * (1.0 + float(P["legacy_evolve_star_bonus"]) * (s - 1))
+		while Formulas.evolved_units(L) < old and L < 5000:
+			L += 1
+		if L > 0:
+			upg["cp:" + cid] = L
+	var owned := {}
+	var fus: Dictionary = d.get("fusions", {})
+	for fid: String in fus:
+		var s := int((fus[fid] as Dictionary).get("stars", 0)) if fus[fid] is Dictionary else int(fus[fid])
+		if s <= 0:
+			continue
+		owned[fid] = 1
+		var lv := 0
+		while Formulas.fusion_units(lv) * float(P["evolve_power_mult"]) < s * old_mult and lv < 5000:
+			lv += 1
+		if lv > 0:
+			upg["fp:" + fid] = lv
+	d.erase("evo_stars")
+	d["evolved"] = evo
+	d["evo_base"] = evo_at
+	d["fusions"] = owned
+	d["upg"] = upg
+
+
 ## Fields of the floor-start snapshot (GDD 14.3): everything a floor replays from.
-const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "evo_stars",
+const SNAPSHOT_KEYS := ["start_floor", "floor_num", "moncoin", "upg", "base", "evolved", "evo_base",
 	"hero_hp", "max_hp", "stamina", "max_stamina", "second_wind_used", "kills", "packs_killed", "nc_earned", "time", "record_boss", "bosses_passed", "kills_at_boss_win", "blitz_floors",
 	"fusions", "fusion_bank", "asc_charges", "record_at_start", "overrun_floors", "resolve", "wares", "shop"]
 ## Fields saved live (they change mid-floor and must not replay): cards and rights, MutateCoin count.
@@ -139,11 +187,14 @@ func unpack(d: Dictionary) -> void:
 			offer.clear()
 			for x in v:
 				offer.append(str(x))
+		elif k == "evolved":   # every class keeps its entry, whatever the save holds
+			for cid: String in (v as Dictionary):
+				evolved[cid] = int(v[cid])
 		elif k == "fusions":
 			fusions = {}
 			for fid: String in (v as Dictionary):
-				var f: Dictionary = v[fid]
-				fusions[fid] = {"stars": int(f["stars"])}
+				if GameData.fusion_by_id.has(fid):
+					fusions[fid] = 1
 		elif k == "shop":
 			shop = {}
 			if not (v as Dictionary).is_empty():

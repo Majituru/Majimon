@@ -421,13 +421,13 @@ for F in floors:
     put(ws, r, 15, "=J%d*p_rebirth_moncoin_mult^in_R" % r, "calc", FMT_BIG)
     put(ws, r, 16, "=K%d*p_rebirth_nodecoin_mult^in_R" % r, "calc", FMT_BIG)
     put(ws, r, 17, '=IF(D%d="","",MAX(1,INT(%s/p_boss_every)*p_boss_every+1))' % (r, A), "calc")
-    put(ws, r, 18, "=p_fusion_fee_front_drops*J%d" % r, "calc", FMT_BIG)
+    put(ws, r, 18, "=p_fusion_cost_floors*L%d" % r, "calc", FMT_BIG)
     if F > 200 and F == 201:
         for cc in range(1, 19):
             ws.cell(row=r, column=cc).border = Border(top=Side(style="medium", color="1F4E79"), bottom=THIN, left=THIN, right=THIN)
 ws.freeze_panes = ws.cell(row=HR + 1, column=4)
 ws.cell(row=r + 2, column=1, value="En yüksek başlangıç katı = kesilmiş en yüksek Boss'un ardındaki bölgenin ilk katı (Node gerekmez; atlanan katlar coin vermez; GDD §2.4). "
-        "Fusion ücreti çarpansızdır (Rebirth/Coin Gain uygulanmaz).").font = F_NOTE
+        "Fusion ücreti = tarif başına tek alım: o katın p_fusion_cost_floors katlık geliri (Rebirth çarpanı ayrıca uygulanır).").font = F_NOTE
 
 # ===========================================================================
 # 6) Upgrade
@@ -555,7 +555,7 @@ ws.freeze_panes = "B5"
 # 9) Fusion
 # ===========================================================================
 ws = sheet("Fusion", [5, 10, 10, 15, 13, 22, 16, 16])
-title(ws, "Elemental Fusion Kataloğu (28)", "Her tarif = NovajiMon + iki farklı elementin Evolved formu. Ücret = p_fusion_fee_front_drops × MonCoinBase(F).")
+title(ws, "Elemental Fusion Kataloğu (28)", "Her tarif = NovajiMon + iki farklı elementin Evolved formu. Tarif başına tek alım: p_fusion_cost_floors × run'ın başlangıç katının geliri; parçalar harcanmaz.")
 hdr(ws, 4, ["#", "Element A", "Element B", "Fusion", "Tema", "Fusion skill", "Malzeme A (Evolved)", "Malzeme B (Evolved)"])
 r = 4
 for i, (a, b, nm, th, sk) in enumerate(C.FUSIONS, start=1):

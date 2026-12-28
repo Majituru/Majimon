@@ -13,7 +13,7 @@ const INT_PARAMS := [
 	"card_choices_base", "crown_ascension", "region_advantage_tier",
 	"stamina_step_from_boss", "stamina_step_max", "endless_enemy_floor_min",
 	"rebirth_rc_per_rebirth", "endless_rc_per_threshold", "swarm_group_size",
-	"poison_max_stacks", "visible_army_max", "fusion_star_weight", "sim_mouse_aoe_max",
+	"poison_max_stacks", "visible_army_max", "fusion_weight", "evolve_cap_bonus", "twin_evolution_levels", "sim_mouse_aoe_max",
 	"fusion_extra_targets", "fusion_extra_skill_targets", "mutate_abundance_rebirth_mc", "remembered_path_below_gate",
 ]
 

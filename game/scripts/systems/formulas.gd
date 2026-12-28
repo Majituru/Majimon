@@ -439,17 +439,39 @@ static func class_units(L: int) -> float:
 	return 1.0 + float(P["cp_unit_coef"]) * pow(float(maxi(0, L)), float(P["cp_unit_exp"]))
 
 
-## Star multiplier of an Evolved form: 1 + evolve_star_bonus x (stars - 1).
-static func evolve_star_mult(stars: int) -> float:
-	return 1.0 + float(_p()["evolve_star_bonus"]) * maxi(0, stars - 1)
+## Multiplier of an Evolved row (GDD 4.3, Round 56 E): x evolve_row_growth per 10 levels of the TOTAL Power level.
+static func evolve_row_mult(L: int) -> float:
+	return pow(float(_p()["evolve_row_growth"]), maxi(0, L) / 10.0)
 
 
-## MonCoin price of an Evolve or a later star stage (Round 47 B): evolve_cost_floors floors' income of floor F
-## x evolve_cost_growth^stars x the class's price x cost_mult (Rebirth MonCoin multiplier, Merge Mastery).
-static func evolve_cost(F: int, density: int, stars: int, price: float = 1.0, cost_mult: float = 1.0) -> float:
+## Unit equivalent of an Evolved form (GDD 4.3, Round 56 E): Evolve is one purchase, no stars. A function of the total
+## level alone (it does not matter when the class evolved): class_units(L) x evolve_power_mult x evolve_row_mult(L).
+static func evolved_units(L: int) -> float:
+	return class_units(L) * float(_p()["evolve_power_mult"]) * evolve_row_mult(L)
+
+
+## Multiplier of a Fusion Power row "fp:<recipe>" (GDD 4.5, Round 56 E): 1 + fp_unit_coef x L^fp_unit_exp.
+static func fusion_units(L: int) -> float:
 	var P := _p()
-	return round_coin(head_start_moncoin(F, density, float(P["evolve_cost_floors"])) * pow(float(P["evolve_cost_growth"]), stars)
-		* price * cost_mult)
+	return 1.0 + float(P["fp_unit_coef"]) * pow(float(maxi(0, L)), float(P["fp_unit_exp"]))
+
+
+## MonCoin price of Evolve (GDD 4.3, Round 56 E: one purchase, no later stages): evolve_cost_floors floors' income of
+## floor F x the class's price x cost_mult (Rebirth MonCoin multiplier, Merge Mastery).
+static func evolve_cost(F: int, density: int, price: float = 1.0, cost_mult: float = 1.0) -> float:
+	return round_coin(head_start_moncoin(F, density, float(_p()["evolve_cost_floors"])) * price * cost_mult)
+
+
+## MonCoin price of a Fusion recipe (GDD 4.5, Round 56 E: one purchase per recipe): fusion_cost_floors floors' income.
+static func fusion_cost(F: int, density: int, cost_mult: float = 1.0) -> float:
+	return round_coin(head_start_moncoin(F, density, float(_p()["fusion_cost_floors"])) * cost_mult)
+
+
+## Price of level L + 1 of a Fusion Power row (GDD 4.5, Round 56 E): fp_cost_floors floors' income x fp_cost_growth^L
+## x cost_mult. The row has no cap: it is where MonCoin goes in Act 2.
+static func fusion_power_cost(F: int, density: int, L: int, cost_mult: float = 1.0) -> float:
+	var P := _p()
+	return round_coin(head_start_moncoin(F, density, float(P["fp_cost_floors"])) * pow(float(P["fp_cost_growth"]), L) * cost_mult)
 
 
 ## Enemy slots of a floor (GDD 2.3: no waves, a floor is one stream): floor_slots + density_slots per Crowd Density level.
@@ -601,11 +623,6 @@ static func crit_factor(chance: float, cdmg: float) -> float:
 static func upgrade_cap(upgrade_cap_add: float, rebirths: int) -> int:
 	var P := _p()
 	return int(float(P["upgrade_cap_base"]) + upgrade_cap_add + int(P["upgrade_cap_per_rebirth"]) * rebirths)
-
-
-## Fusion fee (GDD 4.5): fusion_fee_front_drops x the floor's base Front-row MonCoin drop (no Rebirth or Coin Gain).
-static func fusion_fee(F: int) -> float:
-	return round_coin(float(_p()["fusion_fee_front_drops"]) * moncoin(F))
 
 
 ## Remembered Path (GDD 7.3): highest boss floor counted as killed after Rebirth number `rebirths`

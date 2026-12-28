@@ -59,27 +59,25 @@ static func form_list(run: RunState, F: int) -> Array[Dictionary]:
 				haste, skill_dmg * sk, backline.has(cid))
 			base_form["volley"] = true   # every MajiMon fires a volley from the start (Round 49: Focus / Spread from the start)
 			out.append(base_form)
-		var s := int(run.evo_stars[cid])
-		if s > 0:
-			var sr := 1.0 + float(P["star_resonance_per_star"]) * s if star_res else 1.0
-			var per := n * Formulas.evolve_star_mult(s) * float(c["dmg"]) * float(P["evolve_power_mult"]) * cm * common * sr
+		if run.is_evolved(cid):   # Round 56 E: one purchase; power is a function of the row's total level
+			var sr := 1.0 + float(P["resonance_per_weight"]) if star_res else 1.0
+			var per := Formulas.evolved_units(run.level("cp:" + cid)) * float(c["dmg"]) * cm * common * sr
 			var evo_form := _form(c, true, per, rate, float(c["crit"]) + float(c["evo_crit_bonus"]) + crit_add,
 				cdmg + float(c["evo_critdmg_bonus"]), haste, skill_dmg * sk, backline.has(cid))
 			evo_form["volley"] = true
 			out.append(evo_form)
 	for fid: String in run.fusions:
-		if int(run.fusions[fid]["stars"]) > 0:
-			out.append(_fusion_form(run, fid, adv, Formulas.region_advantage(F), common, speed_all, crit_add, cdmg, haste, skill_dmg, star_res, backline))
+		out.append(_fusion_form(run, fid, adv, Formulas.region_advantage(F), common, speed_all, crit_add, cdmg, haste, skill_dmg, star_res, backline))
 	return out
 
 
-## A Fusion shooter (sim.compute_power): its stars x the parts' unit equivalents x evolve_power_mult x transfer, class
+## A Fusion shooter (sim.compute_power, Round 56 E): its Fusion Power row x the three Evolved parts' unit equivalents
+## (the parts are not consumed) x transfer, class
 ## multipliers as a geometric mean with the region advantage applied once, Element Affinity of both elements in full,
 ## averaged speed, kit from both Evolved forms.
 static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: float, common: float, speed_all: float, crit_add: float,
 		cdmg: float, haste: float, skill_dmg: float, star_res: bool, backline: Array[String]) -> Dictionary:
 	var P := GameData.P
-	var f: Dictionary = run.fusions[fid]
 	var ab := FusionTable.elements(fid)
 	var ca: Dictionary = GameData.class_by_id[ab[0]]
 	var cb: Dictionary = GameData.class_by_id[ab[1]]
@@ -90,17 +88,18 @@ static func _fusion_form(run: RunState, fid: String, adv: String, adv_bonus: flo
 	cm *= elem_mult(ab[0]) * elem_mult(ab[1])   # Element Affinity: a Fusion takes both of its elements in full
 	var sp := (StatSystem.mult("class_speed_pct:" + ab[0]) + StatSystem.mult("class_speed_pct:" + ab[1])) * 0.5 * speed_all
 	var base_rate := (float(ca["rate"]) + float(cb["rate"])) * 0.5
-	# Round 47 A: each Fusion star carries the three parts' current unit equivalents (their Power levels)
-	var unit_dps := int(f["stars"]) * (Formulas.class_units(run.level("cp:naji")) * float(cn["dmg"]) * float(cn["rate"])
-		+ Formulas.class_units(run.level("cp:" + ab[0])) * float(ca["dmg"]) * float(ca["rate"])
-		+ Formulas.class_units(run.level("cp:" + ab[1])) * float(cb["dmg"]) * float(cb["rate"]))
+	# Round 56 E: the Fusion carries its three Evolved parts' current unit equivalents x its own Fusion Power row
+	var unit_dps := Formulas.fusion_units(run.level("fp:" + fid)) * (
+		Formulas.evolved_units(run.level("cp:naji")) * float(cn["dmg"]) * float(cn["rate"])
+		+ Formulas.evolved_units(run.level("cp:" + ab[0])) * float(ca["dmg"]) * float(ca["rate"])
+		+ Formulas.evolved_units(run.level("cp:" + ab[1])) * float(cb["dmg"]) * float(cb["rate"]))
 	var transfer := float(P["fusion_transfer_base"]) + StatSystem.raw("fusion_transfer") \
 		+ (float(P["fusion_overdrive_transfer"]) if Profile.has_rb("rb_fusion_overdrive") else 0.0)
-	var sr := 1.0 + float(P["star_resonance_per_star"]) * int(P["fusion_star_weight"]) * int(f["stars"]) if star_res else 1.0
+	var sr := 1.0 + float(P["resonance_per_weight"]) * int(P["fusion_weight"]) if star_res else 1.0
 	var cd := (float(ca["skill_cd"]) + float(cb["skill_cd"])) * 0.5
 	return {
 		"key": fid, "cid": fid, "evo": true, "fusion": true, "elems": [ab[0], ab[1]],
-		"per_hit": unit_dps * float(P["evolve_power_mult"]) * transfer * cm * common * sr / base_rate,
+		"per_hit": unit_dps * transfer * cm * common * sr / base_rate,
 		"rate": base_rate * sp,
 		"crit": maxf(float(ca["crit"]), float(cb["crit"])) + float(P["fusion_crit_bonus"]) + crit_add, "cdmg": cdmg,
 		"targets": maxi(int(ca["evo_targets"]), int(cb["evo_targets"])) + int(P["fusion_extra_targets"]),
@@ -184,11 +183,11 @@ static func haste_cap(run: RunState, F: int) -> float:
 	return float(P["skill_haste_cap"])
 
 
-## Sovereign's Decree card: damage x(1 + decree_per_star x weighted stars; a Fusion star counts fusion_star_weight).
+## Sovereign's Decree card: damage x(1 + decree_per_weight x form weight; an Evolved form counts 1, a Fusion fusion_weight).
 static func decree_mult(run: RunState) -> float:
 	if int(run.cards.get("sovereigns_decree", 0)) <= 0:
 		return 1.0
-	return 1.0 + float(GameData.P["decree_per_star"]) * run.weighted_stars()
+	return 1.0 + float(GameData.P["decree_per_weight"]) * run.form_weight()
 
 
 ## Expected damage per second of a form against one target (crit averaged; used for DoT and the sim mirror).

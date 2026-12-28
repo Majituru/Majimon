@@ -2,6 +2,13 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.97 – Round 56 E: Evolve ve Fusion tek alım, ★ yok (28 Aralık 2026)
+- **Ne:** Evolve bir kez alınır (2 katlık gelir, güç ×2, ★ aşaması yok); sınıfın tek satırı yerinde "<Evolved> Power" olur ("Lv 0/40 · +30 base"), güç yalnızca toplam seviyeye bağlı (`Formulas.evolved_units`: ×1,05 / 10 seviye), tavan Upgrade Cap + 20. Fusion tarif başına tek alım (6 katlık gelir), parçalar harcanmaz; her tarifin tavansız Fusion Power satırı (`fp:<tarif>`).
+- **Bağlı kurallar:** form ağırlığı Evolved 1 / Fusion 3 (Star Resonance ×2 / ×4, Decree +%35 / ağırlık), Twin Evolution +5 bedava seviye, yeni tarif harcama sırasında Evolve gibi tartılır ("Fusion en son" kalktı); ★ metinlerden, sahneden ve arayüzden kalktı; `stamina_late_fade_floors` 20 → 35.
+- **Kayıt sürümü 3:** yıldızlı run kaydı çevrilir (`RunState.lift_stars`): yıldızlı sınıf Evolved, yıldızlı Fusion alınmış; satırlar güç düşmeyecek kadar yükselir.
+- **Sim saati:** run arası süre 10–40 sn → 45–90 sn (gerçek oyunda ölçülen medyan 91 sn'nin yarısı); savaşlar ve fiyatlar aynı.
+- **Doğrulama:** `r56` E 10 kontrol + `fusion` süiti; tam süit 3218 geçti (1 bilinen perf); sim (6 tohum): Act 1 2,62 sa, F200 4,57 sa, ilk Boss 15,0 dk, en uzun alımsız 119 sn; crosscheck 48/48.
+
 ## update-v0.96 – Round 56 D: Node ağacı (28 Aralık 2026)
 - **Ne:** Evolve'un üst Node'u Unlock (Air / Void / Death, Fire / Earth / Light'ın Unlock'una bağlı); Unlock 1 MC + sıraya göre NodeCoin (0 … 120M), NovajiMon Evolve 20K NodeCoin; Passive / Affinity / Evolved Start fiyatı sınıfın açılış sırasına göre (`Formulas.class_slot`, `node_slot_cost`); Upgrade Cap I 5 × +20 (120), II 5 × +30 (270, üst Node'u I).
 - **Profil:** `class_order` + `node_paid`; respec tam ödeneni geri verir ve sırayı siler, şablon sırasını yeniden oynar, Rebirth siler; kayıt sürümü 2 (`SaveManager._to_v2`: eski kayıt ağaç sırası, yeniden ücret yok, eski fiyat iadesi).
@@ -26,9 +33,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Wave Blast rolls from the Boss to the hero (`BossAI.WAVE_S` 0.5 s) and hits on arrival; Laser Rain marks every beam, then strikes; ability hits carry their id (`res["ids"]`).
 - Hero: red "-N" per hit (new `EventBus.hero_hit`, same-moment hits add up), hurt pose also while casting (holds 0.3 s against clicks), plain burst + tint at Minimal VFX, boss bursts x1.5.
 - Checks: new `r56` suite (7 checks; 960 HP-drop steps over 10 sources x 2 VFX levels, 0 without tint + number + effect); full suite 3006 pass, only the known perf timing.
-
-## update-v0.90 – Round 54: the 5 bugs of the Round 53 Act 1 test (2026-12-28)
-- Upgrade rows: the detail label is clipped and never widens a row, so the buy buttons of all rows stay on screen at any cap text; a capped row reads "Lv n/n · At cap" (full Upgrade Cap hint = tooltip of the row and the button); long names ("NajiMon Skill Mastery") shrink to fit with the scrollbar showing (`name_room` / `name_size`).
-- Achievement toast places itself: lowest free spot from the centre outward that covers no button, card or text (clipped rows / tiles ignored); a short card without description where the full one cannot fit (Node Tree top bar). Was top-centre over the Boss HP bar, tree coins and Summary title.
-- ★ tag sits on its own unit's feet (never over the unit one row lower). Cutscene: pictures clipped above the text, card 1 uses region art (Act 1 end: the saved village, then the ruined region). `Telemetry._num`: mantissa/exponent by hand from 1e15 (Godot has no %e).
-- Checks: new `r54` suite (8 checks, real frames; `--show` prints the measured numbers); full suite 3000 pass, only the known perf timing; crosscheck 48/48.

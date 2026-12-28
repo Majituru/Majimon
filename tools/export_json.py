@@ -318,11 +318,16 @@ for k, u in C.UPGRADE_LINES.items():
         tv("upgrade_cost_bulk", [u["base_cost"], L, n], sum(S.upgrade_cost(k, L + i) for i in range(n)))
 for L in [0, 1, 2, 5, 10, 19, 20, 40, 100]:
     tv("class_units", [L], S.class_units(L))
-for s_ in [1, 2, 3, 5]:
-    tv("evolve_star_mult", [s_], S.evolve_star_mult(s_))
-for F, d, s_, pr_, m in [(5, 0, 0, 1.0, 1.0), (12, 1, 0, 1.5, 0.8), (30, 0, 1, 0.8, 1.0), (75, 2, 2, 1.75, 0.6),
-                         (150, 0, 3, 1.1, 3.5)]:
-    tv("evolve_cost", [F, d, s_, pr_, m], S.evolve_cost(F, d, s_, pr_, m))
+# Round 56 E: Evolve tek alim (yildiz yok); Evolved guc toplam seviyenin fonksiyonu; Fusion tek alim + Fusion Power satiri
+for L in [0, 1, 5, 10, 20, 40, 100, 140, 290]:
+    tv("evolve_row_mult", [L], S.evolve_row_mult(L))
+    tv("evolved_units", [L], S.evolved_units(L))
+    tv("fusion_units", [L], S.fusion_units(L))
+for F, d, pr_, m in [(5, 0, 1.0, 1.0), (12, 1, 1.5, 0.8), (30, 0, 0.8, 1.0), (75, 2, 1.75, 0.6), (150, 0, 1.1, 3.5)]:
+    tv("evolve_cost", [F, d, pr_, m], S.evolve_cost(F, d, pr_, m))
+    tv("fusion_cost", [F, d, m], S.fusion_cost(F, d, m))
+    for L in [0, 1, 7, 30]:
+        tv("fusion_power_cost", [F, d, L, m], S.fusion_power_cost(F, d, L, m))
 for lv in range(0, 6):
     for sp in [1.0, 1.5, 2.4, 4.0]:
         tv("auto_strike_rate", [lv, sp], S.auto_strike_rate(lv, sp))
@@ -449,9 +454,7 @@ for rb in [0, 1, 5, 9, 10]:
         pr = type("Pr", (), {"rebirths": rb, "crown": crown})()
         tv("gate_floor", [rb], S.Profile.gate_floor(pr))
         tv("max_floor", [rb, crown], S.Profile.max_floor(pr))
-# Act 2 (GDD §4.5, §7.3): Fusion ucreti ve Remembered Path kati
-for F in [1, 50, 100, 101, 150, 200, 201, 999]:
-    tv("fusion_fee", [F], S.fusion_fee(F))
+# Act 2 (GDD §7.3): Remembered Path kati (Fusion fiyati Round 56 E'de fusion_cost oldu: yukarida)
 for rb in [1, 2, 5, 10]:
     tv("remembered_path_floor", [rb], S.remembered_path_floor(rb))
 # Biriken Rebirth haklari (GDD 7.1): yapilmis Rebirth, bu dongunun Rekor Boss'u
@@ -520,7 +523,7 @@ COMBAT_SCENARIOS = [
 # Round 47 A (17 Aralik 2026): sinif basina tek MajiMon. Senaryonun eski birim sayilari yalnizca hangi sinifin temel
 # formda sahnede oldugunu, Evolved kayitlari yalnizca yildizi verir (gucu MajiMon Power seviyesi tasir); Evolved sinifin
 # temel formu sahnede olmaz.
-COMBAT_SCENARIOS = [(F, nodes, upg, {c: 1 for c in base if c not in evo}, {c: st_ for c, (st_, _u) in evo.items()})
+COMBAT_SCENARIOS = [(F, nodes, upg, {c: 1 for c in base if c not in evo}, {c: 1 for c in evo})
                     for F, nodes, upg, base, evo in COMBAT_SCENARIOS]
 COMBAT = []
 SCEN_FLOORS = 4
@@ -541,8 +544,8 @@ for F, nodes, upg, base, evo in COMBAT_SCENARIOS:
     run.upg = dict(upg)
     for c, n in base.items():
         run.base[c] = n
-    for c, stars in evo.items():
-        run.evo_stars[c] = stars
+    for c in evo:
+        run.evolved[c] = 1
     st = S.build_stats(pr, run)
     pw = S.compute_power(pr, run, st, F)
     pwb = S.compute_power(pr, run, st, F, vs_boss=True)
@@ -572,14 +575,14 @@ POWER_SCENARIOS = [
      ["rb_elemental_fusion", "rb_star_resonance", "rb_fusion_overdrive", "rb_passive_mastery"], 3,
      {"mouse_attack": 160, "hero_vitality": 170, "cp:naji": 150, "cp:fire": 150, "cp:water": 150, "cp:light": 150,
       "pas:fire": 12, "pas:water": 12},
-     {"naji": 4, "fire": 6, "water": 3, "light": 2}, {"naji": (1, 10.0), "fire": (2, 25.0), "light": (1, 10.0)},
+     {"naji": 4, "fire": 6, "water": 3, "light": 2}, {"naji": (1, 10.0), "fire": (2, 25.0), "water": (1, 10.0), "light": (1, 10.0)},
      {"fire+water": (2, 20.0, 22.0, 18.0), "fire+light": (1, 10.0, 12.0, 10.0)}),
     (125, {"awakening": 1, "unlock_fire": 1, "unlock_air": 1, "unlock_earth": 1, "novaji_evolve": 1, "evolve_fire": 1,
            "evolve_air": 1, "earth_passive": 1, "air_passive": 1, "fusion_synergy": 2},
      ["rb_elemental_fusion"], 0,
      {"mouse_attack": 120, "hero_vitality": 130, "cp:naji": 110, "cp:fire": 110, "cp:air": 110, "cp:earth": 110,
       "pas:air": 8, "pas:earth": 4},
-     {"naji": 2, "fire": 1, "air": 0, "earth": 7}, {"fire": (1, 10.0)},
+     {"naji": 2, "fire": 1, "air": 0, "earth": 7}, {"naji": (1, 10.0), "fire": (1, 10.0), "air": (1, 10.0)},
      {"fire+air": (1, 10.0, 10.0, 10.0)}),
 ]
 POWER = []
@@ -593,11 +596,12 @@ for F, nodes, rbs, eternal, upg, base, evo, fus in POWER_SCENARIOS:
     for c in base:
         if c not in evo:
             run.base[c] = 1      # Round 47 A: tek MajiMon (eski birim sayisi yalnizca sahnede oldugunu soyler)
-    for c, (stars, _units) in evo.items():
-        run.evo_stars[c] = stars
-    for fid, (stars, _un, _ua, _ub) in fus.items():
+    for c in evo:
+        run.evolved[c] = 1
+    for fid, (fp_level, _un, _ua, _ub) in fus.items():   # Round 56 E: ilk sayi Fusion Power seviyesi (parcalar Evolved kalir)
         a, b = fid.split("+")
-        run.fusions[(a, b)] = dict(stars=stars)
+        run.fusions[(a, b)] = 1
+        run.upg["fp:" + fid] = fp_level
     st = S.build_stats(pr, run)
     pw = S.compute_power(pr, run, st, F)
     pwb = S.compute_power(pr, run, st, F, vs_boss=True)
@@ -606,7 +610,7 @@ for F, nodes, rbs, eternal, upg, base, evo, fus in POWER_SCENARIOS:
     power["mouse_aoe_sum"] = sum(pw["mouse_aoe"])
     power["maj_st_boss"] = pwb["maj_st"]
     POWER.append(dict(floor=F, nodes=nodes, rb=rbs, eternal=eternal, upg=upg, base={c: 1 for c in base if c not in evo},
-                      evo={c: s_ for c, (s_, _u) in evo.items()},
+                      evo={c: 1 for c in evo},
                       fusions={k: v[0] for k, v in fus.items()}, power=power))
 if ERR:
     for e in ERR:

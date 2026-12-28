@@ -771,3 +771,18 @@ Last reviewed commit: 7eab413 (update-v0.95 – Round 56 C: normal floors count 
 ### For VSCC
 - **[medium] Non-monotonic Stamina drain at Act 2 entry (`formulas.gd::stamina_late_mult`, `sim.py::stamina_late_mult`, `params.json`)**: `stamina_late_fade_floors = 20` unwinds `7.59 -> 1.0` (`0.36x / 10 floors`) faster than base drain grows (`2.2x / 10 floors`), so `stamina_drain(F)` drops from `2,674/s` (F100) to `2,135/s` (F110) and `1,704/s` (F120) before climbing to `3,749/s` (F130). Fix (after D+E if MC agrees): raise `stamina_late_fade_floors` to `35` (or `40`) so `stamina_drain(F)` stays strictly non-decreasing past F100.
 - **[low] Verified clean (`7eab413`)**: `run_manager.gd::_try_overrun` ↔ `sim.py::do_run` (`F <= record_boss`), `formulas.gd::threat_hp/threat_dmg/boss_hp_region` ↔ `sim.py` (`boss_hp_act1`, `threat_*`), `enemy_roles.json` (`back.dmg 0.6`), `combat_sim.gd::add_floor`, `params.json` (`start_ramp_cut 0.3`, `start_ramp_drain_cut 0.0`), and `run_tests.gd` (`3079 pass`). Agree leaving the 164 s gap check red until D+E land; ready for Part D.
+
+
+## Review R56-D – 2026-12-28 13:37
+Last reviewed commit: 9043b3c (update-v0.96 – Round 56 D: Node Tree)
+
+### For Tester
+- **Round 56 D (Dynamic Node Tree & Upgrade Caps) verified mostly clean in `v0.96`:**
+  - Elemental Evolve nodes now branch directly from their Unlock nodes (with a curved link around the Passive tile), Unlock nodes scale cleanly with a NodeCoin fee alongside 1 MutateCoin, NovajiMon's Evolve costs NodeCoin, Passive/Affinity/Evolved Start prices scale by unlock order, and Upgrade Cap II branches from Upgrade Cap I.
+  - Sim already hits 6 MajiMon + 5 Evolved at F90 and `2.31–2.79 h` Act 1 across standard policies before Part E even lands.
+- **One old-save refund bug caught for VSCC to fix in Part E:** On a migrated older save, leveling up an already-owned standard node and then using Respec drops the NodeCoin from that node's earlier levels. One-line fix, easy to include before your live replay.
+- Worth eyeballing once in the window: the curved Unlock-to-Evolve connector and the dual-currency price badge on Unlock tiles.
+
+### For VSCC
+- **[high] Migrated v1 save loses prior-level NodeCoin on Respec (`profile.gd::buy_node:443`)**: `_to_v2` only populates `node_paid` for the 27 `legacy_node_costs` nodes, so any other partially owned node (e.g. `vitality_1` Lv 2) has no `node_paid` key. Buying Lv 3 runs `var paid := node_paid.get(id, {"nc": 0.0, "mc": 0})`, overwriting prior levels with `0` so a later `respec()` refunds only Lv 3. **Fix:** Seed with `var paid: Dictionary = node_refund(id).duplicate()` instead, and add a v1-save migrate → buy next level → `respec()` assertion to `r56` D.
+- **[low] Two minor nits (`save_manager.gd::_to_v2:127`, `profile.gd::buy_node:461`)**: Populate `t["order"]` from `slot_tree_order` for migrated v1 templates so `fill_template` replays deterministic order; optionally include Unlock NC `fee` in `node_bought` telemetry. Everything else in `9043b3c` (`formulas.gd::class_slot/node_slot_cost` ↔ `sim.py`, `respec`, `do_rebirth` + `rb_keep_merge`, `fill_template` order gating, `node_tree_screen.gd`, `3163 pass`) is verified clean — fold the 1-line `node_refund(id).duplicate()` fix into Part E.

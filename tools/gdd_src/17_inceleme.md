@@ -17,7 +17,7 @@
 | 13 | İlk Fusion'ın yolu ve en az 5 MC; masada eksik malzemeler (s.5) | R1'de masa açılır. Masa eksik malzemeleri ayrı gösterir. | §4.5, §12.4 |
 | 14 | DPS örneği gerçek statlara bağlansın (s.5) | Fusion DPS formülü sınıf statları, birim gücü ve aktarımla tanımlandı. | §4.5 |
 | 15 | Merge Mastery kararı (s.5) | Karar: Evolved güç, harcanan birimle orantılıdır. | §4.3 |
-| 16 | Sovereign's Decree çarpımsal patlaması, yıldız harcama paradoksu (s.5) | Toplamsal +%35 / ağırlıklı yıldız; Fusion ★ = 3. | §4.5 |
+| 16 | Sovereign's Decree çarpımsal patlaması, yıldız harcama paradoksu (s.5) | Toplamsal +%35 / form ağırlığı; Fusion = 3 (Round 56 E: yıldız kalktı, parçalar harcanmaz). | §4.5 |
 | 17 | NovajiMon darboğazı (s.5) | Run başına en fazla 20 Fusion; koleksiyon birden fazla run'a yayılır. | §4.5 |
 | 18 | Boss HP'si, oyuncu DPS'i, zırh ve ritim (s.6) | Boss HP/hasar/aralık/direnç, öfke, yetenek bütçesi ve simülasyon. | §3.4, §16 |
 | 19 | Kritik tavanı mı taban mı (s.6) | Sınıf kritiği tabandır; tek ortak tavan %100'dür. | §3.6 |

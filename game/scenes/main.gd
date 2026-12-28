@@ -208,13 +208,13 @@ func _ready() -> void:
 					RunManager.run.upg["cp:" + cid] = int(part.get_slice(":", 1))
 				StatSystem.rebuild(RunManager.run)
 				EventBus.army_changed.emit()
-		if args.has("--dev-act2"):   # Evolved stars ready for the Fusion Table, one Fusion on the field
+		if args.has("--dev-act2"):   # Evolved forms ready for the Fusion Table, one Fusion on the field
 			var r := RunManager.run
 			r.moncoin = 1.0e6
 			for c: String in ["naji", "fire", "water", "light"]:
-				r.evo_stars[c] = 2
+				r.evolved[c] = 1
 				r.base[c] = 0
-			r.fusions["fire+light"] = {"stars": 1}
+			r.fusions["fire+light"] = 1
 			RunManager.mark_dirty()
 		for a: String in args:
 			if a.begins_with("--boss="):  # developer: straight to the boss of that floor

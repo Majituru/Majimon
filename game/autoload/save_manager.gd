@@ -3,7 +3,7 @@
 extends Node
 
 ## Current save format; migrate() lifts older files step by step.
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 ## Profile slots (0..SLOTS-1).
 const SLOTS := 3
 
@@ -96,8 +96,21 @@ func migrate(data: Dictionary) -> Dictionary:
 		v += 1
 		if v == 2:
 			_to_v2(data)
+		elif v == 3:
+			_to_v3(data)
 	data["save_version"] = v
 	return data
+
+
+## Version 3 (Round 56 E, GDD 4.3, 4.5): Evolve and Fusion are one purchase each, no stars. A run saved mid-way keeps
+## its Evolved forms and Fusions, with their rows raised so nothing is weaker than it was (RunState.lift_stars).
+func _to_v3(data: Dictionary) -> void:
+	var saved: Variant = data.get("run")
+	if not (saved is Dictionary) or not ((saved as Dictionary).get("snapshot") is Dictionary):
+		return
+	var r: Variant = ((saved as Dictionary)["snapshot"] as Dictionary).get("run")
+	if r is Dictionary:
+		RunState.lift_stars(r)
 
 
 ## Version 2 (Round 56 D, GDD 6.6): node prices follow the order the classes were unlocked in. An old save gets the

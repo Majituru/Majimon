@@ -93,10 +93,10 @@ signal card_effect(kind: StringName, pos: Vector2, radius: float)
 signal card_picked(card_id: String, auto: bool)
 ## Units were bought or a class evolved; stats and the army rebuild.
 signal army_changed()
-## A class evolved (stars gained this time).
-signal class_evolved(cid: String, stars: int)
-## A Fusion was made (GDD 4.5): recipe id, its stars now, first time in the collection.
-signal fusion_made(fid: String, stars: int, discovered: bool)
+## A class evolved (Round 56 E: one purchase); bonus = free Power levels from Twin Evolution (0 without it).
+signal class_evolved(cid: String, bonus: int)
+## A Fusion recipe was bought (GDD 4.5): recipe id, first time in the collection.
+signal fusion_made(fid: String, discovered: bool)
 ## A Rebirth node was bought (or an Eternal Power level).
 signal rb_bought(id: String)
 ## An achievement was unlocked (GDD 14.6); SteamBridge reports it, the toast shows it.

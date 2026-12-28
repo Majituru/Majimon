@@ -227,27 +227,28 @@ func _reset_run_side() -> void:
 
 
 ## Round 47 A (decision 17 Dec 2026): one MajiMon of every unlocked class in base form; an Evolved Start node starts it
-## Evolved (★1); Veteran Squad (rb_auto_recruit) gives every MajiMon veteran_power_levels Power levels (sim.start_army).
+## Evolved; Veteran Squad (rb_auto_recruit) gives every MajiMon veteran_power_levels Power levels (sim.start_army).
 func start_army() -> void:
 	var vet := int(GameData.P["veteran_power_levels"]) if Profile.has_rb("rb_auto_recruit") else 0
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
 		if not Profile.class_unlocked(cid):
 			continue
-		if Profile.evolved_start(cid):
-			run.evo_stars[cid] = 1
-		else:
-			run.base[cid] = 1
 		if vet > 0:
 			run.upg["cp:" + cid] = vet
+		if Profile.evolved_start(cid):
+			run.evolved[cid] = 1
+			run.evo_base[cid] = vet
+		else:
+			run.base[cid] = 1
 
 
 ## A run saved before Round 47 (units bought one by one) fits the one-MajiMon rule (Round 49): an unlocked class with
-## no MajiMon gets its base one; a class with both base units and stars keeps only the stars (Evolved).
+## no MajiMon gets its base one; an Evolved class keeps only its Evolved form.
 static func fix_old_army(r: RunState) -> void:
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
-		if int(r.evo_stars[cid]) > 0:
+		if r.is_evolved(cid):
 			r.base[cid] = 0
 		elif int(r.base[cid]) > 1 or (int(r.base[cid]) == 0 and Profile.class_unlocked(cid)):
 			r.base[cid] = 1

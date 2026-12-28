@@ -1,4 +1,4 @@
-## Elemental Fusion (GDD 4.5, 5.4): recipes, fee, fusing stars and the auto-fusion order (same as sim.fuse_all).
+## Elemental Fusion (GDD 4.5, 5.4; Round 56 E): recipes, the one-time price and the auto order (same as sim.next_fusion).
 class_name FusionTable
 extends RefCounted
 
@@ -22,96 +22,75 @@ static func unlocked() -> bool:
 	return Profile.has_rb("rb_elemental_fusion")
 
 
-## Fee on the run's current floor (Formulas.fusion_fee).
+## Price of a new recipe (Round 56 E: one purchase per recipe; Formulas.fusion_cost at the run's start floor, so it
+## stays the same all run).
 static func fee(run: RunState) -> float:
-	return Formulas.fusion_fee(run.floor_num)
+	return Formulas.fusion_cost(maxi(1, run.start_floor), int(StatSystem.add("wave_density")), Spending.rebirth_mult())
 
 
-## Classes of a recipe that have no Evolved star now (NajiMon first); empty when the stock is ready.
+## Classes of a recipe that are not Evolved now (NajiMon first); empty when the parts are ready.
 static func missing(run: RunState, fid: String) -> Array[String]:
 	var out: Array[String] = []
 	for cid: String in ["naji"] + Array(elements(fid)):
-		if int(run.evo_stars[cid]) <= 0:
+		if not run.is_evolved(cid):
 			out.append(cid)
 	return out
 
 
-## A recipe can be fused now: Fusion open, NovajiMon and both Evolved elements have a star, the fee is affordable.
+## A recipe can be bought now: Fusion open, not owned yet, NovajiMon and both elements Evolved, the price affordable.
 static func can_fuse(run: RunState, fid: String) -> bool:
-	return unlocked() and GameData.fusion_by_id.has(fid) and missing(run, fid).is_empty() \
+	return unlocked() and GameData.fusion_by_id.has(fid) and not run.has_fusion(fid) and missing(run, fid).is_empty() \
 		and Formulas.can_afford(run.moncoin, fee(run))
 
 
-## Fuses a recipe (GDD 4.5): one star from NovajiMon and both elements, plus the fee; the Fusion gains a star (its power
-## follows the parts' Power levels). A part left without stars goes back to its base form (Round 47 A). A first fusion
-## of the recipe joins the Collection. Returns success.
+## Buys a recipe (GDD 4.5, Round 56 E): the Fusion joins the field for the rest of the run; its parts are NOT consumed
+## and stay Evolved; its strength follows the parts' Power levels and its own Fusion Power row. A first fusion of the
+## recipe joins the Collection. Returns success.
 static func fuse(run: RunState, fid: String) -> bool:
 	if not can_fuse(run, fid):
 		return false
 	var cost := fee(run)
 	run.moncoin = maxf(0.0, run.moncoin - cost)
-	run.fusion_bank = clampf(run.fusion_bank - cost, 0.0, run.moncoin)   # fees use the Fusion Reserve first
-	var ab := elements(fid)
-	for cid: String in ["naji", ab[0], ab[1]]:
-		run.evo_stars[cid] = int(run.evo_stars[cid]) - 1
-		if int(run.evo_stars[cid]) <= 0:
-			run.base[cid] = 1
-	if not run.fusions.has(fid):
-		run.fusions[fid] = {"stars": 0}
-	var f: Dictionary = run.fusions[fid]
-	f["stars"] = int(f["stars"]) + 1
+	run.fusion_bank = clampf(run.fusion_bank - cost, 0.0, run.moncoin)   # recipes use the Fusion Reserve first
+	run.fusions[fid] = 1
 	var discovered := Profile.discover_fusion(fid)
 	Profile.bump("fusions_made")
-	EventBus.fusion_made.emit(fid, int(f["stars"]), discovered)
+	EventBus.fusion_made.emit(fid, discovered)
 	EventBus.army_changed.emit()
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
 	return true
 
 
-## The recipe the auto order makes next (sim.fuse_all): needs a NovajiMon star and two Evolved elements; recipes not
-## yet made this run come first (passive stacking), then the pair with the highest Power levels; ties go to the
-## later element names. favorites_only limits it to the profile's favourites. "" when none.
+## The recipe the auto order buys next (sim.next_fusion): NovajiMon and two Evolved elements, not owned yet; the pair
+## with the highest Power levels first; ties go to the later element names. favorites_only limits it to the profile's
+## favourites. "" when none.
 static func auto_choice(run: RunState, favorites_only := false) -> String:
-	if int(run.evo_stars["naji"]) <= 0:
+	if not unlocked() or not run.is_evolved("naji"):
 		return ""
 	var avail: Array[String] = []
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
-		if cid != "naji" and int(run.evo_stars[cid]) > 0:
+		if cid != "naji" and run.is_evolved(cid):
 			avail.append(cid)
 	var best := ""
 	var best_key: Array = []
 	for i in avail.size():
 		for j in range(i + 1, avail.size()):
 			var fid := recipe_id(avail[i], avail[j])
-			if fid == "" or (favorites_only and not Profile.fusion_favorites.has(fid)):
+			if fid == "" or run.has_fusion(fid) or (favorites_only and not Profile.fusion_favorites.has(fid)):
 				continue
 			var ab := elements(fid)
-			var power := run.level("cp:" + ab[0]) + run.level("cp:" + ab[1])
-			var key: Array = [0 if run.fusions.has(fid) else 1, power, ab[0], ab[1]]
+			var key: Array = [run.level("cp:" + ab[0]) + run.level("cp:" + ab[1]), ab[0], ab[1]]
 			if best == "" or _key_greater(key, best_key):
 				best = fid
 				best_key = key
 	return best
 
 
-## Tuple comparison of two auto-order keys (Python's reverse sort in sim.fuse_all).
+## Tuple comparison of two auto-order keys (Python's max in sim.next_fusion).
 static func _key_greater(a: Array, b: Array) -> bool:
 	for i in a.size():
 		if a[i] == b[i]:
 			continue
 		return a[i] > b[i]
 	return false
-
-
-## Fuses in the auto order while the fee lasts (GDD 5.4 step 3: Fusion last); returns the number of fusions.
-static func auto_fuse(run: RunState, favorites_only := false) -> int:
-	if not unlocked():
-		return 0
-	var made := 0
-	while made < 50:
-		var fid := auto_choice(run, favorites_only)
-		if fid == "" or not fuse(run, fid):
-			break
-		made += 1
-	return made

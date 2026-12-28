@@ -249,8 +249,9 @@ func tab_waiting(i: int) -> bool:
 			for spec: Array in LINES:
 				lines.append(str(spec[0]))
 			lines.append_array(Spending.class_lines(run))
+			lines.append_array(Spending.fusion_lines(run))
 			for line in lines:
-				if Formulas.can_afford(run.moncoin, Spending.price(run, line, 1)):
+				if not Spending.at_cap(run, line) and Formulas.can_afford(run.moncoin, Spending.price(run, line, 1)):
 					return true
 			return false
 		1:
@@ -292,11 +293,17 @@ func _scroll(pos: Vector2, sz: Vector2) -> ScrollContainer:
 	return sc
 
 
-## Rebuilds the Upgrade rows when the set of lines changes (classes join, passives open).
+## Rebuilds the Upgrade rows when the set of lines changes (classes join, passives open, a class evolves: its Power row
+## becomes "<Evolved> Power" in place; a Fusion recipe is bought: its Fusion Power row joins; Round 56 E).
 func _sync_upgrade_rows() -> void:
 	var run := RunManager.run
 	var extra: Array[String] = [] if run == null else Spending.class_lines(run)
+	if run != null:
+		extra.append_array(Spending.fusion_lines(run))
 	var sig := ",".join(extra)
+	if run != null:
+		for cid in run.present_classes():
+			sig += "|" + cid if run.is_evolved(cid) else ""
 	if sig == _row_sig and not _rows.is_empty():
 		return
 	_row_sig = sig
@@ -314,7 +321,15 @@ func _sync_upgrade_rows() -> void:
 		for line: String in power:
 			var cid := line.substr(3)
 			_upgrade_box.add_child(_make_row(line, _icon_tile_majimon(cid),
-				tr("upgrade.class_power.name").format({"class": tr("class.%s.base" % cid)}), "ui.buy.detail_dmg", "M"))
+				tr("upgrade.class_power.name").format({"class": tr("class.%s.%s" % [cid, "evo" if run.is_evolved(cid) else "base"])}),
+				"ui.buy.detail_dmg", "M"))
+	var fus := extra.filter(func(l: String) -> bool: return l.begins_with("fp:"))
+	if not fus.is_empty():   # Fusion Power (GDD 4.5, Round 56 E): one row per recipe bought this run, no cap
+		_upgrade_box.add_child(_section(tr("ui.upgrade.fusion")))
+		for line: String in fus:
+			var fid := line.substr(3)
+			_upgrade_box.add_child(_make_row(line, _icon_tile_fusion(fid),
+				tr("ui.upgrade.fusion_row").format({"name": tr("fusion.%s.name" % fid)}), "ui.buy.detail_fusion", "F"))
 	if not skl.is_empty():   # Skill Mastery (GDD 5.4.1): a costly, class-specific sink
 		_upgrade_box.add_child(_section(tr("ui.upgrade.skills")))
 		for line: String in skl:
@@ -376,7 +391,17 @@ func _icon_tile_shape(icon: String, tile_col: Color, icon_col: Color) -> Control
 	return tile
 
 
-## Icon tile with the class's placeholder Majimon (Evolved look once it has stars).
+## Icon tile with a Fusion's body.
+func _icon_tile_fusion(fid: String, sz := 42.0) -> Control:
+	var tile := Panel.new()
+	tile.custom_minimum_size = Vector2(sz, sz)
+	tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tile.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.TILE_DARK, 12))
+	tile.draw.connect(func() -> void: Visuals.draw_fusion(tile, fid, tile.size * 0.5 + Vector2(0, 2), sz / 44.0))
+	return tile
+
+
+## Icon tile with the class's placeholder Majimon (Evolved look once it evolved).
 func _icon_tile_majimon(cid: String, sz := 42.0) -> Control:
 	var tile := Panel.new()
 	tile.custom_minimum_size = Vector2(sz, sz)
@@ -384,7 +409,7 @@ func _icon_tile_majimon(cid: String, sz := 42.0) -> Control:
 	tile.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.TILE_DARK, 12))
 	tile.draw.connect(func() -> void:
 		var run := RunManager.run
-		var evo := run != null and int(run.evo_stars.get(cid, 0)) > 0
+		var evo := run != null and run.is_evolved(cid)
 		Visuals.draw_majimon(tile, cid, evo, tile.size * 0.5, sz / 32.0))
 	return tile
 
@@ -557,8 +582,7 @@ func _make_card(cid: String) -> Control:
 	return pc
 
 
-## Evolve bar: EVOLVE_SEGMENTS segments filled by the MonCoin held toward the next Evolve stage's price (gold when
-## affordable).
+## Evolve bar: EVOLVE_SEGMENTS segments filled by the MonCoin held toward the Evolve price (gold when affordable).
 func _draw_segments(c: Control, cid: String) -> void:
 	var run := RunManager.run
 	var price := INF if run == null else Spending.evolve_price(run, cid)
@@ -579,10 +603,10 @@ func _refresh_card(cid: String) -> void:
 	var d: Dictionary = _cards[cid]
 	var run := RunManager.run
 	var ended := run == null or RunManager.state == RunManager.State.END
-	var stars := 0 if run == null else int(run.evo_stars[cid])
+	var evolved := run != null and run.is_evolved(cid)   # Round 56 E: Evolve is bought once
 	var sub_text := tr("class.%s.hit_type" % cid)
-	if stars > 0:
-		sub_text += " · " + tr("ui.majimon.on_field").format({"form": tr("class.%s.evo" % cid), "stars": stars})
+	if evolved:
+		sub_text += " · " + tr("ui.majimon.on_field").format({"form": tr("class.%s.evo" % cid)})
 	(d["sub"] as Label).text = sub_text
 	var known := Profile.evolve_unlocked(cid)
 	var price := INF if run == null or not known else Spending.evolve_price(run, cid)
@@ -596,12 +620,11 @@ func _refresh_card(cid: String) -> void:
 	ps.content_margin_bottom = 10
 	(d["panel"] as PanelContainer).add_theme_stylebox_override("panel", ps)
 	(d["unknown"] as Control).visible = not known
-	(d["segs"] as Control).visible = known
+	(d["segs"] as Control).visible = known and not evolved
 	var evo: Button = d["evo"]
 	evo.visible = known
 	if known:
-		evo.text = (tr("ui.majimon.evolve_cost") if stars == 0 else tr("ui.majimon.star_cost")).format(
-			{"cost": NumberFormat.fmt(price), "stars": stars + 1})
+		evo.text = tr("ui.majimon.evolved_done") if evolved else tr("ui.majimon.evolve_cost").format({"cost": NumberFormat.fmt(price)})
 	evo.disabled = not can
 	var es := UiTheme.box(EVOLVE_BLUE if can else Color(UiTheme.INSET, 0.6), 12)
 	for st: String in ["normal", "hover", "pressed", "disabled"]:
@@ -752,16 +775,24 @@ func _refresh_rows() -> void:
 				mult = Formulas.passive_mult(lv)
 			"S":
 				mult = Formulas.skill_mastery_mult(lv)
+			"F":
+				mult = Formulas.fusion_units(lv)
 		var b: Button = r["buy"]
 		if run == null:
 			(r["detail"] as Label).text = tr("ui.buy.level").format({"level": lv, "cap": int(GameData.P["upgrade_cap_base"])})
 			b.disabled = true
 			continue
 		# hard cap (Round 47 F): "Lv n/cap"; at the cap the row stops, turns gold and points to the Upgrade Cap Node
-		var cap := Spending.level_cap(run)
+		var cap := Spending.line_cap(run, line)
 		var full := Spending.at_cap(run, line)
 		var detail := tr(str(r["key"])).format({"level": lv, "cap": cap, "mult": NumberFormat.fmt(mult)}) \
 			if lv > 0 else tr("ui.buy.level").format({"level": lv, "cap": cap})
+		# an Evolved row reads as a fresh row on top of its base levels: "Lv 0/40 · +30 base" (Round 56 E)
+		var base_lv := int(run.evo_base.get(line.trim_prefix("cp:"), 0)) if line.begins_with("cp:") and run.is_evolved(line.trim_prefix("cp:")) else 0
+		if base_lv > 0:
+			lv = maxi(0, lv - base_lv)
+			cap -= base_lv
+			detail = tr("ui.buy.detail_evolved").format({"level": lv, "cap": cap, "base": base_lv})
 		(r["detail"] as Label).text = tr("ui.buy.detail_at_cap").format({"cap": cap}) if full else detail
 		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if full else UiTheme.TEXT_DIM)
 		b.tooltip_text = tr("ui.buy.at_cap").format({"cap": cap}) if full else ""

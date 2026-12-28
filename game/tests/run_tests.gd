@@ -7,9 +7,9 @@ const VECTORS := "res://tests/test_vectors.json"
 const INT_ARG_FNS := {
 	"enemy_floor": [0, 1], "hp": [0, 1], "dmg": [0, 1], "moncoin": [0], "nodecoin": [0],
 	"is_boss_floor": [0], "is_milestone_floor": [0], "region_index": [0], "M": [0], "V": [0],
-	"upgrade_cost": [1], "upgrade_cost_bulk": [1, 2], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "class_units": [0], "evolve_star_mult": [0], "evolve_cost": [0, 1, 2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
+	"upgrade_cost": [1], "upgrade_cost_bulk": [1, 2], "skill_mastery_mult": [0], "shop_floor": [0], "ware_price": [2], "class_units": [0], "evolve_row_mult": [0], "evolved_units": [0], "fusion_units": [0], "evolve_cost": [0, 1], "fusion_cost": [0, 1], "fusion_power_cost": [0, 1, 2], "auto_strike_rate": [0], "mouse_rate": [0], "floor_coin_units": [0, 1],
 	"top_start_floor": [0], "trail_coin_scale": [0, 1, 2], "boss_hp": [0, 1], "boss_coin_mult": [0],
-	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0], "fusion_fee": [0],
+	"passive_mult": [0], "upgrade_cap": [1], "gate_floor": [0], "max_floor": [0],
 	"remembered_path_floor": [0], "rebirth_rights": [0, 1], "endless_rc_gain": [0, 1], "asc_charge": [0, 1], "endless_cap_bonus": [0],
 	"enemy_hp": [0, 1], "hero_max_hp": [1], "region_number": [0], "stamina_drain": [0], "horde_size": [0, 1],
 	"region_pos": [0], "horde_members": [0], "act2_steps": [0], "floor_groups": [0],
@@ -480,7 +480,7 @@ func _run_field() -> void:
 	add_child(wv)
 	for c: String in run.base:   # every unlocked class starts on the field (Round 47 A); clear it for this test
 		run.base[c] = 0
-		run.evo_stars[c] = 0
+		run.evolved[c] = 0
 	run.base["water"] = 1
 	run.upg["cp:water"] = 3
 	RM.army.rebuild(run, 1)
@@ -490,7 +490,7 @@ func _run_field() -> void:
 		and int(army[0]["base"]) == roundi(Formulas.class_units(3)), "field: the first class takes the first slot (xN = power)")
 	run.base["naji"] = 1   # an earlier class joins: the list order changes, the slots do not
 	run.base["water"] = 0
-	run.evo_stars["water"] = 1
+	run.evolved["water"] = 1
 	RM.army.rebuild(run, 1)
 	wv.call("_sync_army")
 	army = wv.get("_army")
@@ -498,10 +498,10 @@ func _run_field() -> void:
 	for a: Dictionary in army:
 		by[str(a["id"])] = a
 	_check(army.size() == 2 and int(by["water"]["slot"]) == 0 and int(by["naji"]["slot"]) == 1, "field: a body keeps its slot when another joins")
-	_check(bool(by["water"]["evo"]) and int(by["water"]["stars"]) == 1,
-		"field: an Evolved MajiMon shows its Evolved body with its stars")
+	_check(bool(by["water"]["evo"]) and not by["water"].has("stars"),
+		"field: an Evolved MajiMon shows its Evolved body (no star counter, Round 56 E)")
 	run.base["water"] = 0
-	run.evo_stars["water"] = 0
+	run.evolved["water"] = 0
 	RM.army.rebuild(run, 1)
 	wv.call("_sync_army")
 	run.base["fire"] = 1
@@ -1189,10 +1189,8 @@ func _run_playtest() -> void:
 			var bought := _playtest_buy_nodes(policy, rng)
 			zero_node += 1 if bought == 0 and reason != &"gate" else 0
 			if per_run:
-				var units := 0
-				for k: String in run.evo_stars:
-					units += int(run.evo_stars[k])
-				print("  run %3d  R%-2d F%-3d %-9s %5.1f min  NC %-8s nodes %3d  buys %5d  idle %3.0f s (F%d)  total %.2f h  | cap %d mouse %d vit %d stars %d coin %s" % [
+				var units := run.form_weight()
+				print("  run %3d  R%-2d F%-3d %-9s %5.1f min  NC %-8s nodes %3d  buys %5d  idle %3.0f s (F%d)  total %.2f h  | cap %d mouse %d vit %d forms %d coin %s" % [
 					Profile.runs, Profile.rebirths, run.floor_num, reason, run.time / 60.0, NumberFormat.fmt(run.nc_earned), bought,
 					buys, idle, idle_floor, total / 3600.0, cap_seen, run.level("mouse_attack"), run.level("hero_vitality"), units,
 					NumberFormat.fmt(run.moncoin)])
@@ -1241,14 +1239,14 @@ func _playtest_hands(rng: RandomNumberGenerator) -> void:
 			RM.click(c["pos"])
 
 
-## Purchases made in a run so far: Upgrade levels plus Evolve stars (the playtest bot's activity counter).
+## Purchases made in a run so far: Upgrade levels plus Evolves and Fusion recipes (the playtest bot's activity counter).
 func _purchase_count(run: RunState) -> int:
 	var n := 0
 	for k: String in run.upg:
 		n += int(run.upg[k])
-	for k: String in run.evo_stars:
-		n += int(run.evo_stars[k])
-	return n
+	for k: String in run.evolved:
+		n += int(run.evolved[k])
+	return n + run.fusions.size()
 
 
 ## Spends Rebirth Coin, MutateCoin and NodeCoin by the bot's policy (cheapest, random, no_stamina, no_build); returns
@@ -2210,7 +2208,7 @@ func _run_affinity() -> void:
 	run.base["fire"] = 1
 	run.base["naji"] = 1
 	run.upg["cp:fire"] = 3
-	run.fusions["fire+water"] = {"stars": 1}
+	run.fusions["fire+water"] = 1
 	StatSystem.rebuild(run)
 	var before := {}
 	for f: Dictionary in Army.form_list(run, 1):
@@ -2248,12 +2246,11 @@ func _run_prices() -> void:
 		"prices: some classes start cheap and climb faster, some start dear and climb slower")
 	run.base["death"] = 1
 	_check(is_equal_approx(Spending.evolve_price(run, "death"), Formulas.evolve_cost(run.floor_num,
-		int(StatSystem.add("wave_density")), 0, float(death["price"]))), "prices: the Evolve price uses the class's own price")
-	run.evo_stars["death"] = 1
+		int(StatSystem.add("wave_density")), float(death["price"]))), "prices: the Evolve price uses the class's own price")
+	run.evolved["death"] = 1
 	run.base["death"] = 0
-	_check(is_equal_approx(Spending.evolve_price(run, "death") / Formulas.evolve_cost(run.floor_num,
-		int(StatSystem.add("wave_density")), 0, float(death["price"])), float(P["evolve_cost_growth"])) or Spending.evolve_price(run, "death") >= 1000.0,
-		"prices: each later star stage costs evolve_cost_growth more")
+	_check(not Spending.can_evolve(run, "death") and Spending.line_cap(run, "cp:death") == Spending.level_cap(run) + int(P["evolve_cap_bonus"]),
+		"prices: Evolve is bought once; the Evolved row's cap is the Upgrade Cap + evolve_cap_bonus (Round 56 E)")
 	var chain_ok := true
 	var chains := 0
 	for n: Dictionary in GameData.nodes:
@@ -2436,7 +2433,7 @@ func _run_army() -> void:
 	RM.start_run()
 	var r: RunState = RM.run
 	_check(int(r.base["naji"]) == 1 and int(r.base["fire"]) == 1 and int(r.base["water"]) == 0
-		and int(r.evo_stars["naji"]) == 0, "army: a run starts with one base MajiMon of every unlocked class (Round 47 A)")
+		and not r.is_evolved("naji"), "army: a run starts with one base MajiMon of every unlocked class (Round 47 A)")
 	RM.retreat()
 	r.moncoin = 1.0e9
 	RM.mark_dirty()
@@ -2464,13 +2461,14 @@ func _run_army() -> void:
 	Profile.nodes["novaji_evolve"] = 1
 	var fee := Spending.evolve_price(r, "naji")
 	var mc := r.moncoin
-	_check(fee > 0.0 and Spending.evolve(r, "naji") and int(r.base["naji"]) == 0 and int(r.evo_stars["naji"]) == 1
-		and is_equal_approx(mc - r.moncoin, fee), "army: Evolve costs its MonCoin price; the base form becomes Evolved ★1")
+	_check(fee > 0.0 and Spending.evolve(r, "naji") and int(r.base["naji"]) == 0 and r.is_evolved("naji")
+		and is_equal_approx(mc - r.moncoin, fee), "army: Evolve costs its MonCoin price; the base form becomes Evolved")
 	var e1: float = naji_hit.call()
-	_check(absf(e1 / h10 - float(P["evolve_power_mult"])) < 1e-9, "army: the Evolved form hits x%s" % str(P["evolve_power_mult"]))
-	var fee2 := Spending.evolve_price(r, "naji")
-	_check(fee2 > fee and Spending.evolve(r, "naji") and int(r.evo_stars["naji"]) == 2
-		and absf(float(naji_hit.call()) / e1 - Formulas.evolve_star_mult(2)) < 1e-9, "army: a later star stage costs more and adds power")
+	_check(absf(e1 / h10 - float(P["evolve_power_mult"]) * Formulas.evolve_row_mult(10)) < 1e-9 and int(r.evo_base["naji"]) == 10,
+		"army: the Evolved form hits x%s x the row bonus of its total level" % str(P["evolve_power_mult"]))
+	mc = r.moncoin
+	_check(not Spending.evolve(r, "naji") and r.moncoin == mc and r.level("cp:naji") == 10,
+		"army: Evolve is one purchase (a second one buys nothing, Round 56 E)")
 	Profile.nodes["evolve_fire"] = 1
 	Spending.evolve(r, "fire")
 	RM._refresh_stats()
@@ -2484,11 +2482,12 @@ func _run_army() -> void:
 	Profile.automation["upgrades"] = true
 	RM.mark_dirty()
 	RM._refresh_stats()
-	var stars_before := int(r.evo_stars["naji"]) + int(r.evo_stars["fire"])
+	r.evolved["fire"] = 0   # back to its base form: auto-spend must not Evolve it on its own in Act 1
+	r.base["fire"] = 1
 	var cp_before := r.level("cp:naji")
 	r.moncoin = 5000.0
 	Spending.auto_spend(r)
-	_check(int(r.evo_stars["naji"]) + int(r.evo_stars["fire"]) == stars_before and r.level("cp:naji") > cp_before,
+	_check(not r.is_evolved("fire") and r.level("cp:naji") > cp_before,
 		"auto: Act 1 auto-spend buys upgrade lines, no Evolve without Auto-Evolve")
 	# forced spend: always the cheapest (weighed) candidate first
 	var r2 := RunState.new()
@@ -2501,8 +2500,8 @@ func _run_army() -> void:
 	Profile.rb["rb_auto_recruit"] = true
 	RM.start_run()
 	r = RM.run
-	_check(int(r.evo_stars["naji"]) == 1 and int(r.base["naji"]) == 0 and int(r.base["fire"]) == 1,
-		"army: Evolved Start starts that MajiMon Evolved (★1)")
+	_check(r.is_evolved("naji") and int(r.base["naji"]) == 0 and int(r.base["fire"]) == 1,
+		"army: Evolved Start starts that MajiMon Evolved")
 	_check(r.level("cp:naji") == int(P["veteran_power_levels"]) and r.level("cp:fire") == int(P["veteran_power_levels"]),
 		"army: Veteran Squad gives every MajiMon its Power levels at the start")
 	RM.retreat()
@@ -3490,7 +3489,7 @@ func _run_scenarios() -> void:
 		for c: String in sc["base"]:
 			r.base[c] = int(sc["base"][c])
 		for c: String in sc["evo"]:
-			r.evo_stars[c] = int(sc["evo"][c])
+			r.evolved[c] = int(sc["evo"][c])
 		RM._reset_run_side()   # same start whatever suite ran before
 		RM.run = r
 		RM.dev_bonus = {}
@@ -3562,9 +3561,10 @@ func _run_power() -> void:
 		for c: String in sc["base"]:
 			r.base[c] = int(sc["base"][c])
 		for c: String in sc["evo"]:
-			r.evo_stars[c] = int(sc["evo"][c])
-		for fid: String in sc["fusions"]:
-			r.fusions[fid] = {"stars": int(sc["fusions"][fid])}
+			r.evolved[c] = int(sc["evo"][c])
+		for fid: String in sc["fusions"]:   # recipe -> its Fusion Power level (Round 56 E)
+			r.fusions[fid] = 1
+			r.upg["fp:" + fid] = int(sc["fusions"][fid])
 		RM._reset_run_side()
 		RM.run = r
 		RM.dev_bonus = {}
@@ -3582,8 +3582,8 @@ func _run_power() -> void:
 	RM.run = null
 
 
-## GDD 4.5 / 5.4: Fusion Table (stars, return to base form, fee, Collection), weighted stars, auto order, Reserve, Excluded
-## Classes, Auto-Fusion Favorite, both element effects on hit.
+## GDD 4.5 / 5.4 (Round 56 E): Fusion Table (one purchase per recipe, parts stay Evolved, price, Collection), Fusion Power
+## row, form weight, auto order, Reserve, Excluded Classes, Auto-Fusion Favorite, both element effects on hit.
 func _run_fusion() -> void:
 	var RM: Node = RunManager
 	var P := GameData.P
@@ -3591,39 +3591,62 @@ func _run_fusion() -> void:
 	Profile.runs = 3
 	Profile.nodes = {"awakening": 1, "unlock_fire": 1, "unlock_water": 1, "unlock_light": 1}
 	var r := RunState.new()
+	r.start_floor = 111
 	r.floor_num = 120
-	r.evo_stars["naji"] = 2
-	r.evo_stars["fire"] = 1
-	r.evo_stars["water"] = 2
-	r.evo_stars["light"] = 1
-	var fee := Formulas.fusion_fee(120)
+	for c: String in ["naji", "fire", "water", "light"]:
+		r.evolved[c] = 1
+	RM._reset_run_side()
+	RM.run = r
+	RM.dev_bonus = {}
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var fee: float = FusionTable.fee(r)
 	r.moncoin = fee * 2.5
 	_check(not FusionTable.can_fuse(r, "fire+water"), "fusion: locked before Elemental Fusion (Root)")
 	Profile.rb["rb_elemental_fusion"] = true
 	_check(FusionTable.recipe_id("water", "fire") == "fire+water" and FusionTable.recipe_id("fire", "fire") == "",
 		"fusion: recipe id in data order; same element is no recipe")
+	_check(is_equal_approx(fee, Formulas.fusion_cost(111, int(StatSystem.add("wave_density")), Spending.rebirth_mult())) and fee > 0.0,
+		"fusion: a recipe costs fusion_cost_floors floors of the run's start floor")
 	_check(FusionTable.fuse(r, "fire+water"), "fusion: NovajiMon + InfajiMon + TsujiMon fuse")
-	var f: Dictionary = r.fusions.get("fire+water", {})
-	_check(int(f.get("stars", 0)) == 1, "fusion: one star taken from each ingredient")
-	_check(int(r.evo_stars["naji"]) == 1 and int(r.evo_stars["water"]) == 1 and int(r.evo_stars["fire"]) == 0
-		and int(r.base["fire"]) == 1 and int(r.base["naji"]) == 0,
-		"fusion: ★2 → ★1 stays Evolved, ★1 → 0 goes back to its base form (Round 47 A)")
-	_check(is_equal_approx(r.moncoin, fee * 1.5), "fusion: fee = fusion_fee_front_drops x MonCoinBase(F)")
+	_check(r.has_fusion("fire+water") and r.is_evolved("naji") and r.is_evolved("fire") and r.is_evolved("water")
+		and int(r.base["fire"]) == 0, "fusion: the parts are not consumed and stay Evolved (Round 56 E)")
+	_check(is_equal_approx(r.moncoin, fee * 1.5), "fusion: the price is paid once")
+	_check(not FusionTable.can_fuse(r, "fire+water") and not FusionTable.fuse(r, "fire+water") and is_equal_approx(r.moncoin, fee * 1.5),
+		"fusion: a recipe is bought once per run")
 	_check(Profile.fusion_collection.has("fire+water") and int(Profile.stats["fusions_made"]) == 1,
 		"fusion: recipe joins the Collection")
-	_check(FusionTable.missing(r, "fire+water") == ["fire"] and not FusionTable.can_fuse(r, "fire+water"),
-		"fusion: missing ingredient listed")
-	_check(r.weighted_stars() == 1 + 1 + 1 + int(P["fusion_star_weight"]),
-		"fusion: weighted stars count a Fusion star as fusion_star_weight")
+	r.evolved["light"] = 0
+	_check(FusionTable.missing(r, "fire+light") == ["light"] and not FusionTable.can_fuse(r, "fire+light"),
+		"fusion: a part that is not Evolved is listed as missing")
+	r.evolved["light"] = 1
+	_check(r.form_weight() == 4 + int(P["fusion_weight"]), "fusion: form weight counts an Evolved form 1 and a Fusion fusion_weight")
 	r.cards["sovereigns_decree"] = 1
-	_check(is_equal_approx(Army.decree_mult(r), 1.0 + float(P["decree_per_star"]) * r.weighted_stars()),
-		"fusion: Sovereign's Decree uses weighted stars")
+	_check(is_equal_approx(Army.decree_mult(r), 1.0 + float(P["decree_per_weight"]) * r.form_weight()),
+		"fusion: Sovereign's Decree uses the form weight")
 	r.cards.erase("sovereigns_decree")
 	_check(r.present("fire") and r.present("naji") and CardOffer.fusion_types(r) == 1,
 		"fusion: a Fusion keeps its elements and NajiMon on the field")
-	# auto order: a recipe not made this run first, then the pair with the highest Power levels
-	r.evo_stars["fire"] = 1
-	r.base["fire"] = 0
+	# Fusion Power row: no cap, its own price, multiplies the Fusion
+	var hit := func(key: String) -> float:
+		for x: Dictionary in Army.form_list(r, 120):
+			if str(x["key"]) == key:
+				return float(x["per_hit"])
+		return 0.0
+	var h0: float = hit.call("fire+water")
+	var row := "fp:fire+water"
+	_check(Spending.fusion_lines(r) == [row] and not Spending.at_cap(r, row) and is_equal_approx(Spending.price(r, row, 1),
+		Formulas.fusion_power_cost(111, int(StatSystem.add("wave_density")), 0, Spending.rebirth_mult())),
+		"fusion: a bought recipe gets its Fusion Power row (no cap)")
+	r.moncoin = Spending.price(r, row, 3) + 1.0
+	_check(Spending.buy_upgrade(r, row, 3) and r.level(row) == 3 and r.moncoin < 2.0
+		and absf(float(hit.call("fire+water")) / h0 - Formulas.fusion_units(3)) < 1e-9,
+		"fusion: Fusion Power levels multiply the Fusion (x%s at Lv 3)" % str(Formulas.fusion_units(3)))
+	r.upg["cp:fire"] = 20
+	var parts: float = hit.call("fire+water")
+	_check(parts > h0 * Formulas.fusion_units(3) * 1.01, "fusion: its strength follows its parts' Power levels")
+	r.upg.erase("cp:fire")
+	# auto order: a recipe not bought yet, the pair with the highest Power levels first
 	r.upg["cp:fire"] = 10
 	r.upg["cp:water"] = 30
 	r.upg["cp:light"] = 5
@@ -3633,10 +3656,7 @@ func _run_fusion() -> void:
 	Profile.fusion_favorites.clear()
 	_check(FusionTable.auto_choice(r, true) == "", "fusion: no favourites, no auto fusion")
 	# discrete hits: a Fusion applies both elements (Burn from fire, Mark from light)
-	r.fusions["fire+light"] = {"stars": 1}
-	RM._reset_run_side()
-	RM.run = r
-	RM.dev_bonus = {}
+	r.fusions["fire+light"] = 1
 	RM.mark_dirty()
 	RM._refresh_stats()
 	var form: Dictionary = {}
@@ -3651,7 +3671,7 @@ func _run_fusion() -> void:
 		RM.army._on_hit(form, e, cs, 100.0, true)
 	_check((e["dots"] as Dictionary).has("fire+light~fire") and float(e["mark"]) > 0.0,
 		"fusion: one hit burns and marks")
-	# Fusion Reserve: a share of income is kept for fees; auto-buy leaves it
+	# Fusion Reserve: a share of income is kept for recipes; auto-buy leaves it
 	Profile.nodes["auto_upgrade"] = 1
 	Profile.automation["fusion_reserve"] = 0.5
 	RM.mark_dirty()
@@ -3667,35 +3687,37 @@ func _run_fusion() -> void:
 	Profile.automation["fusion_reserve"] = 0.0
 	Profile.nodes["evolve_fire"] = 1
 	Profile.nodes["evolve_water"] = 1
-	r.evo_stars["fire"] = 0
+	r.evolved["fire"] = 0
 	r.base["fire"] = 1
-	r.evo_stars["water"] = 0
+	r.evolved["water"] = 0
 	r.base["water"] = 1
 	r.fusion_bank = 0.0
 	r.moncoin = (Spending.evolve_price(r, "fire") + Spending.evolve_price(r, "water")) * 2.0
-	Spending._buy_loop(r, false, false, true)
-	_check(int(r.evo_stars["fire"]) == 0 and int(r.evo_stars["water"]) > 0, "fusion: Excluded Classes are not auto-evolved")
-	# Auto-Fusion Favorite fuses favourites only
+	Spending._buy_loop(r, false, false, true, false)
+	_check(not r.is_evolved("fire") and r.is_evolved("water"), "fusion: Excluded Classes are not auto-evolved")
+	# Auto-Fusion Favorite buys favourites only
 	Profile.automation["exclude"] = []
 	Profile.nodes.erase("auto_upgrade")
 	RM.mark_dirty()
 	RM._refresh_stats()
-	r.evo_stars["naji"] = 2
-	r.evo_stars["fire"] = 1
-	r.evo_stars["water"] = 1
-	r.evo_stars["light"] = 1
+	r.evolved["fire"] = 1
+	r.base["fire"] = 0
+	r.fusions.erase("fire+light")
 	r.moncoin = fee * 10.0
 	Profile.rb["rb_auto_fusion"] = true
-	Profile.fusion_favorites.assign(["fire+water"])
-	var fw := r.fusion_stars("fire+water")
+	Profile.fusion_favorites.assign(["fire+light"])
 	Spending.auto_spend(r)
-	_check(r.fusion_stars("fire+water") == fw + 1 and r.fusion_stars("water+light") == 0,
-		"fusion: Auto-Fusion Favorite makes favourites only")
-	# run snapshot keeps the Fusions
+	_check(r.has_fusion("fire+light") and not r.has_fusion("water+light") and is_equal_approx(r.moncoin, fee * 9.0),
+		"fusion: Auto-Fusion Favorite buys favourites only, each once")
+	# forced spend (the sim's player): every recipe, the strongest pair first, weighed like Evolve
+	r.moncoin = fee * 1.01
+	Spending.auto_spend(r, true)
+	_check(r.has_fusion("water+light"), "fusion: the forced spend buys the next recipe")
+	# run snapshot keeps the Fusions and the Evolved forms
 	var r2 := RunState.new()
 	r2.unpack(_disk(r.pack(RunState.SNAPSHOT_KEYS)))
-	_check(r2.fusion_stars("fire+water") == r.fusion_stars("fire+water") and r2.fusions["fire+water"]["stars"] is int,
-		"fusion: floor snapshot keeps Fusions")
+	_check(r2.has_fusion("fire+water") and r2.fusions.size() == r.fusions.size() and r2.level(row) == r.level(row)
+		and r2.is_evolved("water") and r2.evolved["water"] is int, "fusion: floor snapshot keeps Fusions, their Power rows and Evolved forms")
 	Profile.reset()
 	RM._reset_run_side()
 	RM.run = null
@@ -4075,8 +4097,9 @@ func _run_perf() -> void:
 		var cid := str(c["id"])
 		RM.run.base[cid] = 0
 		RM.run.upg["cp:" + cid] = 40
-		RM.run.evo_stars[cid] = 3
-	RM.run.fusions["fire+water"] = {"stars": 2}
+		RM.run.evolved[cid] = 1
+	RM.run.fusions["fire+water"] = 1
+	RM.run.upg["fp:fire+water"] = 2
 	RM.mark_dirty()
 	var t_buy := Time.get_ticks_usec()
 	Spending.auto_spend(RM.run)   # the Revive lump is spent before the measurement (one call may not finish it)
@@ -4563,7 +4586,7 @@ func _run_r47() -> void:
 	for c: Dictionary in GameData.classes:
 		var cid := str(c["id"])
 		var want := 1 if Profile.class_unlocked(cid) else 0
-		one = one and int(RM.run.base[cid]) == want and int(RM.run.evo_stars[cid]) == 0
+		one = one and int(RM.run.base[cid]) == want and not RM.run.is_evolved(cid)
 	_check(one and int(RM.run.base["fire"]) == 1 and int(RM.run.base["light"]) == 0,
 		"R47 #1: a run starts with exactly one base MajiMon per unlocked class (none for locked ones)")
 	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
@@ -4605,18 +4628,19 @@ func _run_r47() -> void:
 	var part := int(floor(RM.run.moncoin / price0 * 10.0))
 	_check(part == 5 and Formulas.can_afford(price0, price0), "R47 #2: the bar fills with MonCoin (55%% of the price = %d of 10 parts)" % part)
 	RM.run.moncoin = price0
-	_check(Spending.evolve(RM.run, "naji") and int(RM.run.evo_stars["naji"]) == 1 and int(RM.run.base["naji"]) == 0,
-		"R47 #2: Evolve turns the one NajiMon into NovajiMon ★1")
-	var price1 := Spending.evolve_price(RM.run, "naji")
-	RM.run.moncoin = price1
-	_check(is_equal_approx(price1, price0 * float(P["evolve_cost_growth"])) and Spending.evolve(RM.run, "naji")
-		and int(RM.run.evo_stars["naji"]) >= 2, "R47 #2: the next ★ stage costs x%s and adds a star" % str(P["evolve_cost_growth"]))
+	_check(Spending.evolve(RM.run, "naji") and RM.run.is_evolved("naji") and int(RM.run.base["naji"]) == 0,
+		"R47 #2: Evolve turns the one NajiMon into NovajiMon")
+	RM.run.moncoin = price0 * 10.0
+	panel.call("_refresh_card", "naji")
+	_check(not Spending.evolve(RM.run, "naji") and (d["evo"] as Button).disabled and not (d["segs"] as Control).visible
+		and (d["evo"] as Button).text == tr("ui.majimon.evolved_done"),
+		"R47 #2 / R56 E: Evolve is one purchase; the card then shows Evolved and no bar")
 	RNG.seed_run(Profile.run_seed())
 	RM.start_run()
-	_check(int(RM.run.base["naji"]) == 1 and int(RM.run.evo_stars["naji"]) == 0, "R47 #2: the next run starts in base form again")
+	_check(int(RM.run.base["naji"]) == 1 and not RM.run.is_evolved("naji"), "R47 #2: the next run starts in base form again")
 	Profile.nodes["evo_start_naji"] = 1
 	RM.start_run()
-	_check(int(RM.run.base["naji"]) == 0 and int(RM.run.evo_stars["naji"]) == 1, "R47 #2: Evolved Start starts that class at ★1")
+	_check(int(RM.run.base["naji"]) == 0 and RM.run.is_evolved("naji"), "R47 #2: Evolved Start starts that class Evolved")
 	Profile.nodes.erase("evo_start_naji")
 	panel.queue_free()
 	# 3. no hero Q/W/E anywhere
@@ -4834,14 +4858,16 @@ func _run_r47() -> void:
 	(snap_run["base"] as Dictionary)["naji"] = 9
 	(snap_run["base"] as Dictionary)["fire"] = 0
 	(snap_run["base"] as Dictionary)["water"] = 3
-	(snap_run["evo_stars"] as Dictionary)["water"] = 2
+	snap_run.erase("evolved")   # a save from before Round 56 E holds stars
+	snap_run.erase("evo_base")
+	snap_run["evo_stars"] = {"naji": 0, "fire": 0, "water": 2}
 	old = SaveManager.migrate(old)
 	Profile.reset()
 	Profile.from_dict(old)
 	RM.resume(old["run"])
 	_check(RM.run != null and int(RM.run.base["naji"]) == 1 and int(RM.run.base["fire"]) == 1 and int(RM.run.base["water"]) == 0
-		and int(RM.run.evo_stars["water"]) == 2 and Profile.class_unlocked("fire"),
-		"R47 #9: an old profile with an old mid-run save loads; the army is one MajiMon per class, stars kept")
+		and RM.run.is_evolved("water") and not RM.run.is_evolved("naji") and Profile.class_unlocked("fire"),
+		"R47 #9: an old profile with an old mid-run save loads; the army is one MajiMon per class, a starred class is Evolved")
 	for i in 60:
 		RM.combat_step(RM.DT)
 	_check(RM.run != null, "R47 #9: the resumed old run plays on")
@@ -4862,10 +4888,10 @@ func _run_resume() -> void:
 	old.base["naji"] = 7
 	old.base["fire"] = 0
 	old.base["water"] = 4
-	old.evo_stars["water"] = 2
+	old.evolved["water"] = 1
 	RM.fix_old_army(old)
-	_check(int(old.base["naji"]) == 1 and int(old.base["fire"]) == 1 and int(old.base["water"]) == 0 and int(old.evo_stars["water"]) == 2
-		and int(old.base["light"]) == 0, "resume: an old save gets one MajiMon per unlocked class; stars are kept (Round 49)")
+	_check(int(old.base["naji"]) == 1 and int(old.base["fire"]) == 1 and int(old.base["water"]) == 0 and old.is_evolved("water")
+		and int(old.base["light"]) == 0, "resume: an old save gets one MajiMon per unlocked class; an Evolved one stays Evolved (Round 49)")
 	Profile.nodes = {"awakening": 1, "vitality_1": 2, "sharp_click_1": 2}
 	Profile.nodecoin = 10.0
 	RM.dev_bonus = {}
@@ -5126,12 +5152,8 @@ func _run_r54() -> void:
 	for i in range(1, ys.size()):
 		gap = minf(gap, float(ys[i]) - float(ys[i - 1]))
 	var k: Dictionary = WV.get_script_constant_map()
-	var tag_ok := true
-	for up: String in ["evo", "fusion"]:
-		for low: String in ["base", "evo", "fusion"]:
-			var bottom := float(Visuals.SPRITE_H[up]) * 0.5 - float(k["TAG_RISE"]) + float(k["TAG_DROP"]) + float(k["TAG_H"])
-			tag_ok = tag_ok and bottom <= gap - float(Visuals.SPRITE_H[low]) * 0.5 + 0.01
-	_check(tag_ok, "R54 #5: a star tag never reaches the unit one row lower (rows %d px apart)" % int(gap))
+	_check(not k.has("TAG_RISE") and gap > 0.0,
+		"R54 #5 / R56 E: no star tag stands under a body any more, so nothing reaches the unit one row lower (rows %d px apart)" % int(gap))
 	# 3: cutscene pictures are clipped above their text, and the Act 1 ending has its region art
 	Profile.hints_seen.erase("cutscene.story.act1_end.title")
 	var cs: Control = load("res://scenes/ui/cutscene.gd").new()
@@ -5361,8 +5383,9 @@ func _run_r56() -> void:
 		and is_equal_approx(float(boss40["dmg"]), Formulas.dmg(40, 0) * float(P["boss_dmg_mult"])),
 		"R56 C3/C4: a normal monster hits x1.3 at F40, the Back row 0.6 of the Front row, the Boss is untouched")
 	_check(is_equal_approx(Formulas.stamina_late_mult(50), 1.0) and is_equal_approx(Formulas.stamina_late_mult(100), pow(1.5, 5.0))
-		and is_equal_approx(Formulas.stamina_late_mult(120), 1.0) and Formulas.stamina_late_mult(110) > 1.0 and Formulas.stamina_late_mult(200) == 1.0,
-		"R56 C5: late Act 1 drains Stamina x1.5 per region from F50 (x%.1f at F100), back to 1 at F120" % Formulas.stamina_late_mult(100))
+		and is_equal_approx(Formulas.stamina_late_mult(100 + int(P["stamina_late_fade_floors"])), 1.0) and int(P["stamina_late_fade_floors"]) == 35
+		and Formulas.stamina_late_mult(120) > 1.0 and Formulas.stamina_late_mult(200) == 1.0,
+		"R56 C5: late Act 1 drains Stamina x1.5 per region from F50 (x%.1f at F100), back to 1 at F135 (fade 35 floors, AG R56-C)" % Formulas.stamina_late_mult(100))
 	var want := [1.0, 0.85, 0.7, 0.85, 1.0, 1.3, 1.65, 1.7, 1.4, 1.7]
 	var bh := true
 	for i in 10:
@@ -5371,6 +5394,114 @@ func _run_r56() -> void:
 	_check(is_equal_approx(Formulas.start_ramp(11, 11, float(P["start_ramp_cut"])), 0.7) and Formulas.start_ramp(11, 11, float(P["start_ramp_drain_cut"])) == 1.0,
 		"R56 C2: a region start begins at 70%% monster HP / damage and at full Stamina drain")
 	_r56_tree()
+	_r56_evolve()
+
+
+## Round 56 E (decision 28 Dec 2026): Evolve and a Fusion recipe are one purchase each, no stars; the Evolved row is a
+## function of its total level alone; old saves with stars are lifted.
+func _r56_evolve() -> void:
+	var RM: Node = RunManager
+	var P: Dictionary = GameData.P
+	_check(not P.has("evolve_star_bonus") and not P.has("evolve_cost_growth") and not P.has("fusion_star_weight")
+		and is_equal_approx(float(P["evolve_power_mult"]), 2.0) and is_equal_approx(float(P["evolve_cost_floors"]), 2.0),
+		"R56 E1: Evolve is one purchase: 2 floors of income, power x2, no star stages")
+	_check(absf(Formulas.evolved_units(40) / Formulas.class_units(40) - 2.0 * pow(float(P["evolve_row_growth"]), 4.0)) < 1e-9
+		and is_equal_approx(Formulas.evolve_row_mult(0), 1.0), "R56 E2: the Evolved row gets x%s per 10 levels on ALL its levels" % str(P["evolve_row_growth"]))
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "novaji_evolve": 1, "upgrade_cap_1": 5}
+	var seen: Array = []   # [total level, total cost, power, cap] for Evolve at Lv 0, Lv 50 and at the base cap
+	for at: int in [0, 50, -1]:
+		RM.dev_bonus = {}
+		RNG.seed_run(Profile.run_seed())
+		RM.start_run()
+		var r: RunState = RM.run
+		r.moncoin = 1.0e40
+		var line := "cp:naji"
+		var target: int = Spending.level_cap(r) if at < 0 else at
+		var cost := 0.0
+		if target > 0:
+			cost += Spending.price(r, line, target)
+			Spending.buy_upgrade(r, line, target)
+		cost += Spending.evolve_price(r, "naji")
+		Spending.evolve(r, "naji")
+		var based := int(r.evo_base["naji"])
+		var more: int = Spending.line_cap(r, line) - r.level(line)
+		cost += Spending.price(r, line, more)
+		Spending.buy_upgrade(r, line, more)
+		var hit := 0.0
+		for f: Dictionary in Army.form_list(r, r.floor_num):
+			if str(f["cid"]) == "naji":
+				hit = float(f["per_hit"])
+		seen.append([r.level(line), cost, hit, Spending.line_cap(r, line), based == target and Spending.at_cap(r, line)])
+		RM.retreat()
+	var same := true
+	for k in [1, 2]:
+		same = (same and int(seen[k][0]) == int(seen[0][0]) and absf(float(seen[k][1]) / float(seen[0][1]) - 1.0) < 1e-9
+			and absf(float(seen[k][2]) / float(seen[0][2]) - 1.0) < 1e-9 and bool(seen[k][4]))
+	_check(same and bool(seen[0][4]) and int(seen[0][0]) == int(seen[0][3]) and float(seen[0][2]) > 0.0,
+		"R56 E3: evolving at Lv 0, Lv 50 or at the cap ends at the same level (%d), total cost and power" % int(seen[0][0]))
+	RM.start_run()
+	var run: RunState = RM.run
+	_check(Spending.line_cap(run, "cp:naji") == Spending.level_cap(run) and Spending.line_cap(run, "mouse_attack") == Spending.level_cap(run),
+		"R56 E4: a base row stops at the Upgrade Cap")
+	run.moncoin = 1.0e30
+	Spending.buy_upgrade(run, "cp:naji", 30)
+	Profile.rb["rb_twin_evolution"] = true
+	var chance: float = P["twin_evolution_chance"]
+	P["twin_evolution_chance"] = 1.0
+	var got := [-1]
+	var on_evo := func(_c: String, bonus: int) -> void: got[0] = bonus
+	EventBus.class_evolved.connect(on_evo)
+	Spending.evolve(run, "naji")
+	EventBus.class_evolved.disconnect(on_evo)
+	P["twin_evolution_chance"] = chance
+	Profile.rb.erase("rb_twin_evolution")
+	_check(run.level("cp:naji") == 30 + int(P["twin_evolution_levels"]) and int(run.evo_base["naji"]) == 30 and got[0] == int(P["twin_evolution_levels"])
+		and Spending.line_cap(run, "cp:naji") == Spending.level_cap(run) + int(P["evolve_cap_bonus"]),
+		"R56 E4: the Evolved row's cap is the Upgrade Cap + %d; Twin Evolution gives +%d free levels" % [int(P["evolve_cap_bonus"]), int(P["twin_evolution_levels"])])
+	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.size = Vector2(380, 720)
+	add_child(panel)
+	panel.call("_sync_upgrade_rows")
+	panel.call("_refresh_rows")
+	var row: Dictionary = (panel.get("_rows") as Dictionary).get("cp:naji", {})
+	var want_detail := tr("ui.buy.detail_evolved").format({"level": int(P["twin_evolution_levels"]),
+		"cap": Spending.line_cap(run, "cp:naji") - 30, "base": 30})
+	_check(not row.is_empty() and (row["name"] as Label).text == tr("upgrade.class_power.name").format({"class": tr("class.naji.evo")})
+		and (row["detail"] as Label).text == want_detail and not want_detail.contains("ui."),
+		"R56 E5: the class keeps one row, now '%s' reading '%s'" % [tr("upgrade.class_power.name").format({"class": tr("class.naji.evo")}), want_detail])
+	panel.queue_free()
+	RM.retreat()
+	var stars := 0   # no star left in any text the player reads
+	for key: String in ["ui.majimon.on_field", "ui.majimon.evolved", "ui.majimon.evolved_twin", "ui.fusion.pick", "ui.fusion.auto_tip",
+			"rb.rb_star_resonance.desc", "rb.rb_twin_evolution.desc", "rb.rb_auto_evolve.desc", "node.evo_start_naji.desc",
+			"node.merge_mastery.desc", "card.sovereigns_decree.desc", "ui.guide.fusion"]:
+		stars += 1 if tr(key).contains("★") or tr(key) == key else 0
+	_check(stars == 0, "R56 E6: no ★ in the Evolve / Fusion texts (%d bad)" % stars)
+	# old saves: a class with stars is Evolved, a Fusion with stars is owned; rows raised so nothing is weaker
+	var d := {"upg": {"cp:water": 30, "cp:naji": 10}, "evo_stars": {"naji": 1, "fire": 0, "water": 4},
+		"fusions": {"fire+water": {"stars": 3}, "fire+light": {"stars": 0}}}
+	RunState.lift_stars(d)
+	var old_water := Formulas.class_units(30) * float(P["legacy_evolve_power_mult"]) * (1.0 + float(P["legacy_evolve_star_bonus"]) * 3.0)
+	var new_l := int(d["upg"]["cp:water"])
+	_check(not d.has("evo_stars") and int(d["evolved"]["water"]) == 1 and int(d["evolved"]["naji"]) == 1 and int(d["evolved"]["fire"]) == 0
+		and new_l > 30 and Formulas.evolved_units(new_l) >= old_water and Formulas.evolved_units(new_l - 1) < old_water
+		and int(d["upg"]["cp:naji"]) == 10 and int(d["evo_base"]["water"]) == 30,
+		"R56 E7: an old ★4 Evolved at Lv 30 becomes Evolved at Lv %d (power not lower); ★1 keeps its level" % new_l)
+	var fp := int(d["upg"].get("fp:fire+water", 0))
+	_check(d["fusions"] == {"fire+water": 1} and Formulas.fusion_units(fp) * float(P["evolve_power_mult"]) >= 3.0 * float(P["legacy_evolve_power_mult"])
+		and fp > 0, "R56 E7: an old ★3 Fusion is owned with Fusion Power Lv %d (power not lower)" % fp)
+	var lifted := SaveManager.migrate({"save_version": 2, "run": {"snapshot": {"run": {"upg": {"cp:fire": 5}, "evo_stars": {"fire": 2}, "fusions": {}}},
+		"live": {}}})
+	var lr: Dictionary = lifted["run"]["snapshot"]["run"]
+	var back := RunState.new()
+	back.unpack(lr)
+	_check(int(lifted["save_version"]) == SaveManager.SAVE_VERSION and SaveManager.SAVE_VERSION >= 3 and back.is_evolved("fire")
+		and not back.is_evolved("naji") and back.level("cp:fire") >= 5, "R56 E7: SaveManager lifts a version 2 run save (no stars left)")
+	Profile.reset()
+	RM._reset_run_side()
+	RM.run = null
 
 
 ## Round 56 D (Node Tree): Evolve hangs on Unlock, an Unlock costs 1 MutateCoin + a NodeCoin fee by its place in the

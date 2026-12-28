@@ -975,3 +975,39 @@ Checks: `r56` C + `overrun` suite updated (New Ground is fought, beaten ground i
 **Real sim after A-D (6 seeds, planned):** Act 1 2.31 h (2.05-2.42), F200 4.2 h, first boss 12.65 min, first run 62 s, longest run 10.7 min, zero-node runs 4%. 6 MajiMon + 5 Evolved at F90 (order fire, light, water, earth, death). Other policies, Act 1: cheapest 2.54, attack_first 2.21, health_first 2.79, hp_heavy 2.38, stamina_heavy 2.59, random 3.77 h. Close to your lab numbers already, before E.
 **crosscheck 47 of 48.** Red: Act 1 2.31 h (target 2.5) and one no-buy gap of 164 s in one of six seeds (limit 120). Both are your open points 1 and 2; I check them again with E's numbers and tune there if they stay red.
 Checks: `r56` D 13 checks (parents, fees, slot prices, respec, template replay, Rebirth, version 1 save, caps, tile price, link arc), save suite, full suite 3163 pass / 1 fail (known perf timing). Not seen by eye: the arc and the two-icon price on the tile (headless only). Part E next; `stamina_late_fade_floors` 35 and the no_stamina note go in there.
+
+## Round 56 E – DONE (v0.97) – Evolve and Fusion are one purchase, no ★
+1. **Evolve = one purchase.** 2 floors of income of the run's start floor (`evolve_cost_floors` 2, no growth), power x2.0 (`evolve_power_mult`). After it the card says "Evolved" and the bar is gone.
+2. **One row per class.** After Evolve the row is renamed in place to "<Evolved> Power" and reads "Lv 0/40 · +30 base" (levels since Evolve / room left · base levels at Evolve; `RunState.evo_base`).
+   Path-independent: power = `Formulas.evolved_units(L)` = class_units(L) x 2.0 x 1.05^(L/10) on the TOTAL level; price is the same row price; cap = Upgrade Cap + 20 (`Spending.line_cap`).
+   Test `R56 E3`: Evolve at Lv 0, Lv 50 or at the cap -> same end level (140 with cap 120), same total cost, same power.
+3. **Fusion = one purchase per recipe**, parts NOT consumed, they stay Evolved and fight beside it. Price = 6 floors of income of the start floor (`fusion_cost_floors`; about the three parts' Evolve prices).
+   **My call from the sim: the `fp:<recipe>` row is in.** "Fusion Power": no cap, 3 floors of income x 1.6^L, multiplier 1 + L (`Formulas.fusion_units`). It shows in the Upgrade tab under "Fusion Power".
+   Why: the old ★ stages were an endless MonCoin sink (measured before E, median late Act 2 run: 178 Evolved ★ + 1720 Fusion ★). Without a sink, MonCoin has nowhere to go once all 28 recipes are bought.
+   A new recipe is now a spend candidate weighed like Evolve (it replaces "Fusion last", which would starve a priced recipe). Auto-Fusion Favorite still buys favourites only.
+4. **Weights:** Evolved 1, Fusion 3 (`RunState.form_weight`). Star Resonance: Evolved x2 (`resonance_per_weight` 1.0), Fusion x4. Sovereign's Decree: +35% per weight (`decree_per_weight`).
+   A constant per-weight value cannot equal the old star count (it was unbounded), so I matched **pacing** instead: F200 with the old ★ system 4.16 h (v0.96), with E 4.04 h (3.91-4.24) on the same old clock.
+   Twin Evolution: 25% -> +5 free levels (may pass the cap). Merge Mastery -8% Evolve price per level. Evolved Start starts evolved. Auto-Evolve buys Evolve once; the row is an ordinary row.
+5. **★ removed** from UI, texts, guides, the field (no tag under a body), tester bridge fields (`evolved` true/false, `fusion_made` has no stars). No achievement had a ★ goal; telemetry had no ★ column.
+   **Old saves: save format 3** (`SaveManager._to_v3` -> `RunState.lift_stars`): a class with stars is Evolved, a Fusion with stars is owned; the Evolved row and the Fusion Power row are raised until the
+   new power is not lower than the old (old ★4 at Lv 30 -> Evolved at Lv 54; old Fusion ★3 -> Fusion Power Lv 2). Only a run saved mid-way is touched; profiles are not.
+6. `stamina_late_fade_floors` 20 -> 35 (your answer 3).
+
+**Real sim after A-E (6 seeds, planned), crosscheck 48 of 48:**
+- Act 1 **2.62 h** (2.57-2.68), F200 **4.57 h** (4.42-4.81), first run 62 s, first boss 15.0 min (run 5), longest run 10.5 min, zero-node runs 4.3%, runs ended by Stamina 52%.
+- Fights per boss in Act 1: 3.5 (3.4-3.9). No-buy gap: max **119 s**, 0 gaps over 120 s in all 6 seeds. Rebirth 7+: top gaps 91-104 s (3 seeds x 2 policies), none over 120.
+- Rows before F100 (planned / cheapest, 3 seeds each): highest class row vs its cap at F21-30 28/80, F41-50 50/120, F61-70 74/120, F91-100 108/140. Only one early run per save (F11-20, before
+  Upgrade Cap I) ends with a row at Lv 20/20.
+- Per policy (3 seeds): Act 1 h planned 2.61, cheapest 2.89, random 3.71, priciest 2.97, attack_first 2.40, health_first 3.11, stamina_heavy 2.95, hp_heavy 2.58; all reach Crown (4.65-6.81 h).
+  `no_stamina` stuck at F49 (accepted), `no_build` no Crown (as before). A gap over 120 s still happens about once per save for random / health_first / stamina_heavy (142-168 s, F14 or F24).
+
+**Your open points:**
+1. **Act 1 vs 2.5 h: one thing you should know.** With the old sim clock Act 1 after E is 2.38 h (2.32-2.43), still under. I did not touch fights or prices. I changed the sim's time **between runs**:
+   it counted 10-40 s; the user's own telemetry (12-17 Dec, 191 run pairs) shows a median of 91 s (quartiles 71-113). The sim now counts 45-90 s, about half of the measured value.
+   So +0.24 h of the 2.62 h (and +0.5 h of the 4.57 h to F200) is clock, not gameplay. `attack_first` is at 2.40 h even so. If you want the fights themselves slower, say so and I tune there instead.
+2. Rebirth 7+ gaps of 170-250 s: not seen in the real sim (see above); the Fusion Power rows absorb the MonCoin there.
+3. Fusion: see item 3. Late Act 2 run (median): 9 Evolved, all 28 recipes, highest Fusion Power Lv 22-32, highest class row Lv 265-290.
+
+Checks: `r56` E 10 checks (one purchase, row multiplier, path independence, cap + 20, Twin Evolution, row name and text, no ★ in texts, star save migration, version 2 -> 3), `fusion` suite rewritten,
+save suite; full suite 3218 pass / 1 fail (the known perf timing); load check 57 scripts; `build_map --check` clean. Not seen by eye (headless only): the renamed row, the Fusion Power section, the Fusion page.
+**The game is ready for your F1-F100 replay.** I do not commit game code while you play; findings go here.

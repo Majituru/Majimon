@@ -41,7 +41,7 @@
 - **Yazı tipi:** arayüz Fredoka (başlık, buton, sayı) ve Nunito (gövde) kullanır; pixel font kullanılmaz. Oyun yalnızca İngilizce olduğundan font alt kümesi yalnızca Basic Latin (ASCII 32–126) ve şu sembolleri içerir: {{X:en_glyphs}}. Türkçe ya da başka dillerin harfleri gerekmez. Yeni bir sembol eklenecekse önce `content.EN_ALLOWED_NON_ASCII`'ye ve font alt kümesine eklenir.
 - **v1 metni:** aşağıdaki v1 alıntısındaki pixel arayüz ve pixel font ifadeleri yalnızca dünya katmanı için geçerlidir; arayüz için §12.2.1 geçerlidir.
 - **Sahne yerleşimi (dahili piksel):**
-  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır: 3 sütun × 4 satır (x 22–106), alt satırlar öndedir ve xN / ★ etiketleri her zaman en üstte çizilir. Her sınıf (ve her Fusion) tek gövdedir ve geldiği yuvada kalır (§13.2).
+  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır: 3 sütun × 4 satır (x 22–106), alt satırlar öndedir; gövdelerin altında sayaç ya da ★ etiketi yoktur (Round 49, Round 56 E). Her sınıf (ve her Fusion) tek gövdedir ve geldiği yuvada kalır (§13.2).
   - Düşmanlar görüşün sağ kenarından 40 px içeride, ana karakterden haritanın doğuş mesafesi kadar uzakta (`Formulas.map_spawn_distance`, {{P:map_spawn_base_px}}–{{P:map_spawn_max_px}} px; §2.3) doğar (0.3 sn fade-in ile).
   - Yakın dövüşçüler ana karaktere 30 px, Arka Sıra 200 px kala durur (§3.2).
 
@@ -93,7 +93,7 @@ Efektler PixelLab'in VFX aracıyla kurulur ve hesaptaki **My effects** listesine
 
 **Sahne yoğunluğu testi:** "her türden tek büyük sprite" kuralı toplam tür sayısını sınırlamaz. Ordu 9 temel + 9 Evolved + 28 Fusion türüne kadar çıkabilir.
 
-- **Görünür ordu (karar 9 Aralık 2026):** oyuncunun sahip olduğu **her sınıf sahnede görünür**. Bir sınıf tek gövdedir: Evolved formu varsa o çizilir, temel birimleri aynı etikette sayılır (`★5 · x3`); Evolved yoksa temel form ve `xN` görünür. Her Fusion ayrı bir gövdedir. Böylece 9 sınıf ve Fusion'lar {{P:visible_army_max}} yuvaya sığar; daha fazlası olursa en zayıf gövdenin yerini daha güçlü gelen alır, kalanlar "+N" rozetinde toplanır. Hasar hesabı bütün formları kapsar.
+- **Görünür ordu (karar 9 Aralık 2026):** oyuncunun sahip olduğu **her sınıf sahnede görünür**. Bir sınıf tek gövdedir: Evolved formu varsa o çizilir, yoksa temel form (etiket yok). Her Fusion ayrı bir gövdedir ve parçaları Evolved olarak yanında kalır (Round 56 E). Böylece 9 sınıf ve Fusion'lar {{P:visible_army_max}} yuvaya sığar; daha fazlası olursa en zayıf gövdenin yerini daha güçlü gelen alır, kalanlar "+N" rozetinde toplanır. Hasar hesabı bütün formları kapsar.
 - **Sabit yer:** bir gövde sahneye geldiği yuvada kalır; yeni bir sınıf ya da form gelince kimse yer değiştirmez (yuvalar geliş sırasıyla, ana karaktere en yakın sütundan dolar). Boşalan yuva sıradaki yeni gelene verilir.
 - **Temel saldırıda ışın / mermi yok (karar 9 Aralık 2026):** Majimon'ların temel saldırısında hedefe uçan ışın çizilmez; saldırıyı Majimon'un saldırı klibi ve canavarın üstündeki vuruş efekti gösterir.
 - **Yetenek büyü gibi atılır (14 Aralık 2026 (2), kullanıcı isteği, MC Round 27):** Majimon yeteneğini kahramanın büyüsü gibi atar: sınıf renginde parlayan bir büyü kavisli yoldan {{P:skill_cast_s}} sn'de hedefe uçar, hasar, alan ve skill efekti büyü varınca gelir (`Army.casting`, `world_view.gd::_draw_casts`; sim yeteneği anında sayar).

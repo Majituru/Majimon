@@ -18,8 +18,8 @@ const EVENTS := {
 	"boss_killed": ["floor", "first"], "boss_passed": ["floor"], "run_ended": ["reason", "floor"],
 	"card_earned": ["pending"], "card_picked": ["id", "auto"], "shop_offered": ["wares"], "ware_bought": ["id"],
 	"chest_dropped": ["pos", "seconds"], "chest_opened": ["pos", "moncoin", "nodecoin"], "floor_overrun": ["floor"],
-	"boss_charge": ["what", "pos", "value"], "class_evolved": ["id", "stars"],
-	"fusion_made": ["id", "stars", "discovered"], "node_bought": ["id", "level", "cost"],
+	"boss_charge": ["what", "pos", "value"], "class_evolved": ["id", "bonus"],
+	"fusion_made": ["id", "discovered"], "node_bought": ["id", "level", "cost"],
 	"rebirth_right_earned": ["rights"], "rebirth_done": ["rebirths"], "achievement_unlocked": ["id"],
 }
 ## Events kept between two replies at most (the oldest go first; a long advance through hordes stays small).
@@ -641,6 +641,7 @@ func _lines(run: RunState) -> Array[String]:
 	var out: Array[String] = []
 	out.assign(Spending.ALWAYS_LINES)
 	out.append_array(Spending.class_lines(run))
+	out.append_array(Spending.fusion_lines(run))   # Fusion Power rows of the recipes bought this run (Round 56 E)
 	return out
 
 
@@ -722,7 +723,7 @@ func observe() -> Dictionary:
 		"creatures_left": RunManager.creatures_left(), "enemies": roles, "boss": boss,
 		"boss_charging_s": snappedf(RunManager.charge_left, 0.01), "chests": RunManager.chests.size(),
 		"cards_waiting": run.pending_cards(), "card_offer": _cards(run.offer),
-		"army": run.base.duplicate(), "evolved": run.evo_stars.duplicate(), "fusions": run.fusions.keys(),
+		"army": run.base.duplicate(), "evolved": run.evolved.duplicate(), "fusions": run.fusions.keys(),
 		"cards": run.cards.duplicate(), "wares": run.wares.duplicate(),
 		"ended": str(run.death_reason),
 	}
@@ -744,8 +745,8 @@ func _brief_state() -> Dictionary:
 		return d
 	var army := {}
 	for cid: String in run.base:
-		if int(run.base[cid]) > 0 or int(run.evo_stars[cid]) > 0:
-			army[cid] = [int(run.base[cid]), int(run.evo_stars[cid])]
+		if int(run.base[cid]) > 0 or run.is_evolved(cid):
+			army[cid] = [int(run.base[cid]), 1 if run.is_evolved(cid) else 0]
 	var boss: Variant = null
 	for e: Dictionary in RunManager.combat.enemies:
 		if bool(e.get("boss", false)):
@@ -770,7 +771,7 @@ func _panel(run: RunState) -> Dictionary:
 		var cid: String = c["id"]
 		if not Profile.class_unlocked(cid):
 			continue
-		var u := {"class": cid, "power": run.level("cp:" + cid), "stars": int(run.evo_stars[cid])}
+		var u := {"class": cid, "power": run.level("cp:" + cid), "evolved": run.is_evolved(cid)}
 		if Profile.evolve_unlocked(cid):
 			u["evolve_price"] = Spending.evolve_price(run, cid)
 			u["can_evolve"] = Spending.can_evolve(run, cid) and Formulas.can_afford(run.moncoin, Spending.evolve_price(run, cid))

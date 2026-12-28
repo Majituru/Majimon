@@ -315,7 +315,7 @@
   "kind": "add",
   "cap": null
  },
- "decree_per_star": {
+ "decree_per_weight": {
   "kind": "add",
   "cap": null
  },

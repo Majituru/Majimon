@@ -62,7 +62,7 @@ func _add_passives(run: RunState) -> void:
 			continue
 		var pas: Dictionary = GameData.passives[cid]
 		var types := run.fusion_types(cid)
-		var evo := int(run.evo_stars[cid]) > 0 or types > 0
+		var evo := run.is_evolved(cid) or types > 0
 		var stack := maxf(1.0, k * types)
 		var v := float(pas["base"]) * Formulas.passive_mult(run.level("pas:" + cid)) \
 			* (float(P["evolved_passive_mult"]) if evo else 1.0) * stack * pp

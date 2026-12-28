@@ -71,7 +71,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Evrim | Evolve |
 | Birleşim Masası | Fusion Table |
 | Koleksiyon | Collection |
-| Yıldız (★) | Star (★) |
+| Fusion Gücü | Fusion Power |
 | Kart teklifi | Card Offer |
 | Nadirlik | Rarity |
 | Yenileme hakkı | Reroll |
@@ -98,7 +98,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 - Kullanıcının akış kuralları kabul ölçütü olarak tanımlandı ve simülatörle doğrulandı:
   - **Kısa run, sık Node (Denge v3):** ilk run ~62.4 sn sürer; neredeyse her run sonunda en az 1 Node alınıyor.
   - **Stamina:** her run'ın bir Stamina bütçesi var; derin katlar Stamina Node'ları ve doğru build ister (§2.6).
-  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 164 sn, en uzun run 10.7 dk.
+  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 119 sn, en uzun run 10.5 dk.
   - **Tam sayılar:** vuruşlar, can ve düşümler tam sayıdır (§3.9).
   - **Momentum Climb:** her run seçilen başlangıç katından (bitirilmiş bir bölgenin ilk katı) başlar; kesilmiş Boss'lar tekrar çıkmaz, ordunun erittiği katlar anında düşer.
 - Floor Skip I/II Node'ları kaldırıldı. Ara sürümdeki checkpoint seçici, Stipend, Hazırlık ekranı ve telafi kartları da kaldırıldı; yerlerine **Momentum Climb** (Rekor Boss, Boss Pass, Blitz, Trail Memory) geldi (§2.4).
@@ -127,7 +127,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Motor | Godot 4.x, GDScript; dahili çözünürlük 640×360, integer scaling |
 | Görsel stil | 2D pixel art, yukarıdan bakış, sola akan 3 katmanlı harita |
 | İçerik | 2 Act (F1–F200) + Endless (F201–F999), 20 bölge, 100 Monster, 9 temel + 9 Evolved Majimon, 28 Fusion, 42 kart, 128 Normal Node, 16 Rebirth Node + Crown of Eternity + Eternal Power |
-| Oynanış süresi (simülasyon) | Act 1 ≈ 2.31 sa · F200 ≈ 4.16 sa · Endless (F201–F999) ≈ 5.69 sa; gerçek oyuncu ≈ ×1.3–1.5 |
+| Oynanış süresi (simülasyon) | Act 1 ≈ 2.62 sa · F200 ≈ 4.57 sa · Endless (F201–F999) ≈ 6.61 sa; gerçek oyuncu ≈ ×1.3–1.5 |
 | Denge kaynağı | tools/content.py → Majimon_Balance_v2.0.xlsx ve godot_data/*.json (tek kaynak) |
 | Oyun dili | Yalnızca İngilizce: oyunda görünen her metin İngilizcedir (§0.2, §21). Bu tasarım belgesi Türkçedir. |
 
@@ -140,11 +140,11 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 
 1. **Kesintisiz Gelişim Hissi (kabul ölçütü).** Bu sütun, simülasyonla doğrulanmış sayısal kurallarla tanımlanır:
    - Oyuncu neredeyse her run sonunda en az 1 Node seviyesi alır. Simülasyonda, alınacak Node varken NodeCoin'i yetmediği için hiç Node alamadan biten run oranı %0'dır.
-   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~4.47 dk. Run'ı Stamina (§2.6) ya da can bitirir.
-   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~12.7 dakikada, ~5. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~3.58 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
+   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~4.68 dk. Run'ı Stamina (§2.6) ya da can bitirir.
+   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~15 dakikada, ~5. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~3.54 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
    - Milestone Boss'ları (her 50 katta bir) daha zorludur.
    - Her run oyuncunun seçtiği başlangıç katından başlar; geçilmiş katlar Momentum Climb ile kısalır: kesilmiş Boss'lar tekrar çıkmaz (Boss Pass), bitirilmiş bölgelerin altındaki katlar oynanmaz (Head Start Node'u bir başlangıç parası verir), ordunun bir anda erittiği katlar anında düşer (Overrun). Oyuncu ordusunu Revive durağında kurar ve Start Floor ile savaşa girer (§2.4).
-2. **Temiz Sahne, Görkemli Etki.** Her Majimon sınıfından (ve her Fusion'dan) sahnede tek büyük sprite bulunur; Evolved formu olan sınıf o formuyla görünür (§13.2). Güç artışı kopya yerine Öz Birikimi (xN), Yıldız (★) ve büyüyen efektlerle gösterilir (§4.2).
+2. **Temiz Sahne, Görkemli Etki.** Her Majimon sınıfından (ve her Fusion'dan) sahnede tek büyük sprite bulunur; Evolved formu olan sınıf o formuyla görünür (§13.2). Güç artışı kopya yerine Öz Birikimi (xN), Evolve / Fusion formu ve büyüyen efektlerle gösterilir (§4.2).
 3. **Esnek Build Özgürlüğü.** Act 1'de 10 Boss 10 MutateCoin verir. Oysa tüm sınıflar ve evrimler için 17 MC gerekir. Bu yüzden oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar. Respec run'lar arasında ücretsizdir ve 5 Node Template bulunur.
 4. **Sürtünmesiz Otomasyon, ama oyuncu hep oynar.** Tekrar eden işler, sıkıcılık eşiğinden önce Node ve Rebirth ağaçlarıyla otomatikleşir; otomatik alım açılınca MonCoin yettikçe en ucuzdan alır (sınırsız; karar 10 Aralık 2026 (6)), Evolve (Auto-Evolve'a dek) / Boss'un yüklü saldırısı / sandıklar / tüccar elle oynanır (§3.10, §5.4, Denge v4):
    - **Tıklama:** Auto-Strike, ~F6.
@@ -169,8 +169,8 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Katman | Akış | Ritim (simülasyon) |
 |---|---|---|
 | Mikro (savaş) | Sağdan gelen canavar akışına Mouse ve Majimon ordusuyla saldır. MonCoin ve NodeCoin topla. Sağ panelden Upgrade, Majimon, Evolve ve (Act 2'de) Fusion al. | Saniyeler |
-| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~4.07 dk / ~15.1 kat |
-| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~2.31 sa · F200 ~4.16 sa · Endless ~5.69 sa |
+| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~4.2 dk / ~14.9 kat |
+| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~2.62 sa · F200 ~4.57 sa · Endless ~6.61 sa |
 
 ### 2.2. Realm ve "Revive" Felsefesi
 
@@ -270,13 +270,13 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Trail Memory (seyreltme):** Cruise katlarının canavar yuvası `Formulas.trail_count(yuva, azaltma)` = `round_half_up(yuva × (1 − azaltma))`'dır; azaltma Trail Memory ile seviye başına 0.06 artar, tavanı 0.3'dur (20 → 14 yuva). **Katın toplam MonCoin ve NodeCoin'i değişmez:** öldürme başına düşüm `floor_coin_units(tüm yuvalar) / floor_coin_units(n yuva)` ile çarpılır (`Formulas.trail_coin_scale`). Böylece daha az düşman, daha az hasar ve daha hızlı geçiş demektir; daha az coin demek değildir.
 - **Ekonomi:** Cruise katı normal katla aynı MonCoin ve NodeCoin'i verir. Daha düşük bir başlangıç katı seçmek coin'i azaltmaz, artırır: aradaki katlar savaşılarak (Cruise) coin verir, yalnızca daha uzun sürer. `moncoin_growth` 1.24 olduğu için atlanan katların toplam coin'i başlangıç katının ~4–5 katlık geliri kadardı; Head Start bunun yerini alır.
 - **Respec güvenliği:** ordu her run güncel Node ağacıyla sıfırdan kurulur. Eski run'dan taşınan ordu ya da iade kuralı yoktur.
-- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.88 dk (Act 1–2); Endless'ta ~0.05 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
+- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.43 dk (Act 1–2); Endless'ta ~0 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
 
 | Rekor Boss | Run | Tırmanış (dk, medyan) | Tırmanış (dk, en çok) | Atlanan kat (medyan) | Overrun kat (medyan) | Boss Pass (medyan) | Rekoru aşan run |
 |---|---|---|---|---|---|---|---|
-| F1–F50 | 147 | 0 | 1.3 | 30 | 0 | 3 | %100 |
-| F51–F100 | 67 | 0 | 0 | 80 | 0 | 8 | %100 |
-| F101–F150 | 32 | 0 | 1.3 | 10 | 10 | 12 | %65.6 |
+| F1–F50 | 144 | 0 | 1.3 | 30 | 0 | 3 | %100 |
+| F51–F100 | 68 | 0 | 0.1 | 70 | 0 | 7.5 | %97.1 |
+| F101–F150 | 25 | 0 | 0.7 | 10 | 10 | 12 | %56 |
 
 ### 2.5. Ölüm, Özet Ekranı ve Retreat
 
@@ -294,7 +294,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Max Stamina:** `round((20 + Σstamina_add) × Π(1 + stamina_pct) × 1.4^basamak)`.
   - **Basamak (Rekor Boss):** `basamak = clamp((Rekor Boss − 100) div 10 + 1, 0, 10)`. Act 1'de 0'dır (yalnızca Node'lar). F100'den itibaren bu döngüde kesilen (ya da Remembered Path ile kesilmiş sayılan) her Region Boss Max Stamina'yı ×1.4 yapar; bu, sıradaki bölgenin tüketim artışından (×2.2) bilerek küçüktür (Denge v5): Rebirth sonrası güçlü bir run Boss üstüne Boss keserek sonsuza dek süremez, en uzun run Act 2'de de ~36 dk'yı aşmaz. Boss kesilince Max Stamina hemen büyür ama mevcut Stamina artmaz (Round 47 D: kesim doldurmaz; `RunManager.refresh_max_stamina`); run içinde Max Stamina veren bir kart ya da Node da yalnızca Max'ı büyütür, çubuk run içinde hiç artmaz (karar 17 Aralık 2026, Round 52; Revive durağından çıkışta run dolu başlar). Tüccarın Trail Ration'ı bu yüzden run boyu Stamina tüketimini −%15 yapar.
   - **Rebirth çarpanı yoktur (Denge v3.1, §18.2).** Rebirth Stamina Node'larını sıfırlar; oyuncu her döngüde Stamina dalını yeniden kurar. Böylece Stamina Act 2 ve Endless'ta da run saatidir: sınırdaki bölgenin bütçesi her zaman Act 1'in son bölgesindeki kadardır.
-- **Tüketim (Stamina/sn; karar 13 Aralık 2026 (4) ile kat başına):** `Formulas.stamina_drain(F)` = max(doğrusal, üstel) × `Formulas.stamina_late_mult(F)`. **Geç Act 1 çarpanı (Round 56 C):** F50'den Act 1'in son katına kadar tüketim ayrıca ×1.5^((F − 50) / 10) (F100'de ×7.59), sonra 20 katta 1'e döner; Endurance Node'ları aynı kalır (ölçüm: Max Stamina bölge başına ~×3,4, tüketim ~×2 büyüyordu, F41'den sonra bir bölge çubuğun %1–9'unu harcıyordu; hedef %16–45). Doğrusal kısım 0.27 + 0.015 × (F − 1); üstel kısım 0.45 × 2.2^(bölge sayacı − 1), bölge 2'nin ortasından itibaren (bölge 2'nin ortasında 0.45, sonra her bölgede ×2.2). Kullanıcının örneği salt doğrusaldı (1 + 0,25 × (F − 1)); ölçüldü: bölge 2'deki run'lar 1,6 dk sürüyordu (hedef 3–5 dk) ve salt doğrusal tüketim geç bölgelerde Endurance Node'larının ekonomisini bozuyordu (Node fiyatları bu turda değişmez). F200'ün üstünde artmaz; Endless katları F195,5'in tüketimini kullanır. Node'lar tüketimi `max(0.4, Π(1 + stamina_drain_pct))` ile çarpar.
+- **Tüketim (Stamina/sn; karar 13 Aralık 2026 (4) ile kat başına):** `Formulas.stamina_drain(F)` = max(doğrusal, üstel) × `Formulas.stamina_late_mult(F)`. **Geç Act 1 çarpanı (Round 56 C):** F50'den Act 1'in son katına kadar tüketim ayrıca ×1.5^((F − 50) / 10) (F100'de ×7.59), sonra 35 katta 1'e döner; Endurance Node'ları aynı kalır (ölçüm: Max Stamina bölge başına ~×3,4, tüketim ~×2 büyüyordu, F41'den sonra bir bölge çubuğun %1–9'unu harcıyordu; hedef %16–45). Doğrusal kısım 0.27 + 0.015 × (F − 1); üstel kısım 0.45 × 2.2^(bölge sayacı − 1), bölge 2'nin ortasından itibaren (bölge 2'nin ortasında 0.45, sonra her bölgede ×2.2). Kullanıcının örneği salt doğrusaldı (1 + 0,25 × (F − 1)); ölçüldü: bölge 2'deki run'lar 1,6 dk sürüyordu (hedef 3–5 dk) ve salt doğrusal tüketim geç bölgelerde Endurance Node'larının ekonomisini bozuyordu (Node fiyatları bu turda değişmez). F200'ün üstünde artmaz; Endless katları F195,5'in tüketimini kullanır. Node'lar tüketimi `max(0.4, Π(1 + stamina_drain_pct))` ile çarpar.
 - **Ne zaman azalır:** kat savaşında, **Boss savaşında** (karar 12 Aralık 2026 (3): "Kesince dolmasın"; 13 Aralık 2026 (6), MC Round 3: Region Boss savaşında yarı hızla, ×0.5; 14 Aralık 2026 (3), MC Round 29: Boss savaşında Stamina 1'in altına inmez, Boss'a yenilgi yalnızca ölümle olur, kesimden sonraki kat kalan Stamina'yı harcar) ve kat geçişinde (Cruise ve New Ground). **Revive durağı ve Overrun katları Stamina harcamaz**; HUD bu sırada tüketim yazmaz.
 - **Dolum yok (karar 12 Aralık 2026 (3), 13 Aralık 2026 (4), 17 Aralık 2026 Round 47 D):** kat kesimi, Boss kesimi ve Boss Pass Stamina'yı doldurmaz; Stamina run içinde yalnızca azalır; can da artık tam dolmaz: Max HP'nin 0.25'i kadar iyileşir, en çok Max HP'ye (`RunManager._boss_heal`; kullanıcı: "A boss kill should not fully refill HP (e.g. restore 25%)"). Run'ın tamamı tek Stamina çubuğudur: Boss'a giren oyuncu savaşı Stamina'sı bitmeden bitirmelidir; Stamina'ya yatırım yapmayan oyuncu bölgeleri geçse de yorulur, can ve Armor'a yatırım yapmayan Boss'ta ya da ileri katlarda ölür (test raporu, tasarımcı hedefi 1).
 - **Ritim:** ilk run Node'suz ~62.4 sn sürer. Endurance I–II alındıkça bölge 1 rahatlar ve F10 Boss'u can ile dövüşülür; tüketim kat kat artar ve bölge 2'nin ortasında 0.45/sn olur. Her bölgenin kendi Endurance Node'u vardır (§6).
@@ -302,7 +302,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Run Yorgunluğu (karar 12 Aralık 2026 (5), (6)):** run içinde girilen her yeni bölgede Stamina tüketimi ayrıca ×1 (`Formulas.run_fatigue_mult`; bölgenin kendi ×2.2 artışının üstüne). (6) ile çarpan 1'e indi (etkisiz): uzun katlarda dengeli build ikinci bölgesinde Stamina'sız kalıyordu; run'ı azalan iade ve Geç Yorgunluk sınırlar. Kural yerinde kalır, ayar olarak durur.
 - **Geç Yorgunluk (karar 12 Aralık 2026 (5), (6), "even the best build should end by ~15 min"):** run 540 sn'yi geçince tüketim her 30 sn'de iki katına çıkar (`Formulas.late_fatigue_mult`, run saati `run.time`; ilk kez olduğunda ipucu). Neden: Max Stamina'sı çok büyük, katları yavaş geçen can odaklı build'lerde kat iadesi tüketimi karşılıyor ve bölge tabanlı yorgunluk run'ı durduramıyordu (ölçüldü: Geç Yorgunluk olmadan en uzun run 16 dk). **HUD (karar (6), "show it clearly on the HUD so the run end does not feel arbitrary"):** Stamina satırında başlamadan önceki son dakikada turuncu geri sayım rozeti ("Tired in 20s"), başlayınca kırmızı tüketim çarpanı ("Tired ×2"); üstüne gelince kural yazar (`hud.gd::_update_fatigue`).
 - **Node'lar (Stamina dalı):** Endurance I–XI (Max Stamina), Steady Pace ve Deep Breath (tüketim azaltma).
-- **Simülasyon:** run'ların ~%49.8'i Stamina bitince, kalanı ölümle sona erer.
+- **Simülasyon:** run'ların ~%52.2'i Stamina bitince, kalanı ölümle sona erer.
 
 | Bölge | Katlar | Ad | Tüketim (Stamina/sn) | Element avantajı |
 |---|---|---|---|---|
@@ -316,10 +316,10 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 | 8 | F71–F80 | Sunspire Sanctum | 83.8 | 48 |
 | 9 | F81–F90 | Nullveil Expanse | 277 | 53 |
 | 10 | F91–F100 | Shattered Hearthwood | 913 | 58 |
-| 11 | F101–F110 | Ironwall Bastion | 2.61K | 63 |
-| 12 | F111–F120 | Stonebloom Keep | 2.09K | 68 |
-| 13 | F121–F130 | Port Maris | 1.84K | 73 |
-| 14 | F131–F140 | Cloudcrest Spire | 4.06K | 78 |
+| 11 | F101–F110 | Ironwall Bastion | 2.73K | 63 |
+| 12 | F111–F120 | Stonebloom Keep | 3.37K | 68 |
+| 13 | F121–F130 | Port Maris | 4.15K | 73 |
+| 14 | F131–F140 | Cloudcrest Spire | 5.11K | 78 |
 | 15 | F141–F150 | Pyreforge Foundry | 8.93K | 83 |
 | 16 | F151–F160 | Sylvanhold Haven | 19.6K | 88 |
 | 17 | F161–F170 | Gloomspire Ward | 43.2K | 93 |
@@ -363,7 +363,7 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 - Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
 - Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
 - **Mouse Attack** (manuel tıklama veya Auto-Strike) ekranın herhangi bir noktasındaki düşmanlara — arka sıra dahil — doğrudan hasar verebilir.
-- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~4.16 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
+- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~4.57 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
 
 **Kesinleşen hedefleme kuralları:**
 
@@ -534,7 +534,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 | `crit_coin_bonus` | add | — | Kritik vuruşla öldürülen düşmandan +MonCoin oranı |
 | `power_cost_pct` | pct | — | MajiMon Power satırlarının fiyat çarpanı (Trainer Node'ları, negatif; Round 47 A'da birim fiyatının yerine) |
 | `upgrade_cap` | count | — | Realm Upgrade sert tavan eklentisi (taban 20; tavandaki satır alınmaz, Round 47 F) |
-| `evolve_cost_pct` | pct | — | Evolve ve sonraki ★ aşamalarının MonCoin fiyat çarpanı (Merge Mastery, negatif) |
+| `evolve_cost_pct` | pct | — | Evolve'un MonCoin fiyat çarpanı (Merge Mastery, negatif) |
 | `fusion_transfer` | add | — | Fusion güç aktarım oranına eklenir (taban 1.00) |
 | `wave_density` | count | — | Crowd Density: katın ek yuva grubu (seviye başına +density_slots yuva; taban floor_slots) |
 | `enemy_speed_pct` | pct | — | Düşman yürüme hızı (Enemy Rush) |
@@ -582,7 +582,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 | `overheal_to_dmg` | add | — | Taşan iyileşme, 5 sn boyunca en fazla +değer tüm hasara dönüşür |
 | `magma_tempest` | add | — | Burn+Stun altındaki düşman saniyede değer x Max HP hasar alır (Boss'ta %0.5) |
 | `astral_storm` | add | — | Pull hortumu içindeki düşmanlara +değer alan hasarı (buz sarkıtı) |
-| `decree_per_star` | add | — | Ordu hasarı x (1 + değer x ağırlıklı yıldız); Evolved ★=1, Fusion ★=3 |
+| `decree_per_weight` | add | — | Ordu hasarı x (1 + değer x form ağırlığı); Evolved form = 1, Fusion = 3 |
 | `convergence_nova` | count | — | Her N. Majimon skill'i ekran çapı nova (o skill'in 5 katı) |
 
 ### 3.7. Hasar Hattı
@@ -604,7 +604,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 **Majimon (sınıf c, form f)**
 
 - **Sınıf çarpanı:** `CM(c) = M(L_cp(c)) × Π(1+class_dmg_pct:c) × (1 + Adv(F) bölge avantajıysa)`. `Adv(F) = 0.25 + 0.25 × clamp((bölge sayacı − (5 − 1) / 2) / 5, 0, 3)` (§10.1; kat başına sürekli, karar 13 Aralık 2026 (4); bölge sayacı §2.3): ilerledikçe doğru elementle gelmek daha çok şey değiştirir.
-- **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + 0.35 × ağırlıklı_yıldız`; yalnızca Sovereign's Decree kartı varken uygulanır.
+- **Ortak çarpan:** `ORT = Π(1+majimon_dmg_pct) × Π(1+dmg_all_pct) × [Boss: Π(1+boss_dmg_pct)] × Decree`. `Decree = 1 + 0.35 × form ağırlığı` (Evolved form 1, Fusion 3; Round 56 E); yalnızca Sovereign's Decree kartı varken uygulanır.
 - **Saldırı hızı:** `rate(c) × Π(1+class_speed_pct:c) × Π(1+speed_all_pct)`
 - **Formun vuruş başı hasarı:** formun gücü (`n` birim × sınıf `dmg`; Evolve ve Fusion için §4) `× CM × ORT`. Bu değer stack'in **tamamını** temsil eder, çünkü sahnede tek sprite vardır.
 - **Hedefler:** bir vuruş `targets` düşmana gider. Birincil hedef tam hasar, diğerleri `sec` oranında hasar alır.
@@ -812,21 +812,24 @@ Sahnede her sınıftan tek gövde vardır; altındaki **xN sayacı gücü** gös
 - **x6 FajiMon:** Gövdenin çevresinde element rengiyle hale yanar.
 - Evolve alınabilecek durumdayken (Node alınmış, MonCoin yetiyor) gövdenin etrafında altın halka yanar.
 - Eşikler veridedir: `stack_tier_volley` = 3, `stack_tier_trail` = 6 (birim eşdeğeri). Eşikler görseldir; güç birim eşdeğeriyle doğrusal artar, böylece sim ile oyun aynı kalır.
-- **Focus / Spread:** her sınıf kartında baştan bir anahtar vardır (karar 17 Aralık 2026, Round 49). Sahnede temel formun altında sayaç (xN / Lv) yazmaz; yalnızca Evolved ve Fusion ★N gösterir. **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
+- **Focus / Spread:** her sınıf kartında baştan bir anahtar vardır (karar 17 Aralık 2026, Round 49). Sahnede temel formun altında sayaç (xN / Lv) yazmaz; Evolved ve Fusion da sayaç taşımaz (Round 56 E: yıldız yok). **Focus** bütün yaylımı tek düşmana (en yakın) yollar; Tank ve Boss'a karşı iyidir. **Spread** parçaları yakındaki farklı düşmanlara dağıtır; Sürü'de boşa giden (öldürmeyi aşan) hasarı azaltır. Seçim sınıf başınadır ve run'lar arasında kalır; ilk değer `volley_focus_default` (1 = Focus). Simülasyon Focus varsayar (§3.1).
 - **MajiMon sekmesi** yalnızca sınıf kartlarını gösterir: ad, vuruş türü, Focus / Spread ve Evolve alanı (§4.3).
 
-### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B)
+### 4.3. Evolve (Tier 2; karar 17 Aralık 2026, Round 47 B; tek alım: karar 28 Aralık 2026, Round 56 E)
 
 - **Evolve Node'u alınmadan:** sınıf kartının Evolve alanında yalnızca **"?"** görünür (çubuk, Evolved adı, fiyat yok).
 - **Node alındıktan sonra:** 10 parçalı çubuk (elindeki MonCoin'in Evolve fiyatına oranı) ve **Evolve** düğmesi; MonCoin yetince düğme açılır. Ödenince MajiMon o run boyunca Evolved forma geçer (yeni sprite, ad ve vuruş; temel form sahneden çıkar).
-- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, ★, price, çarpan)` = run'ın **başlangıç katının** 2 katlık MonCoin geliri × 1.6^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı; fiyat run boyu sabittir, 10 parçalı çubuk yalnızca dolar (karar 17 Aralık 2026, Round 49). Evolve Node'u alınmadan kartta yalnızca ipucusuz "?" görünür. Sonraki her **★ aşaması** aynı düğmeyle, kendi (daha yüksek) fiyatıyla alınır; Twin Evolution %25 şansla +2 ★ verir.
-- **Güç:** Evolved DPS = `n × 1.5 × (1 + 0.5 × (★ − 1)) × dmg × hız × CM × ORT × StarRes` (`Formulas.evolve_star_mult`).
+- **Fiyat:** `Formulas.evolve_cost(F, yoğunluk, price, çarpan)` = run'ın **başlangıç katının** 2 katlık MonCoin geliri × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı; fiyat run boyu sabittir, 10 parçalı çubuk yalnızca dolar (karar 17 Aralık 2026, Round 49). Evolve Node'u alınmadan kartta yalnızca ipucusuz "?" görünür. **Evolve tek alımdır (karar 28 Aralık 2026, Round 56 E):** ★ aşaması yoktur; alınınca kart "Evolved" yazar, çubuk kalkar.
+- **Tek satır:** sınıfın MajiMon Power satırı Evolve'dan sonra yerinde **"<Evolved ad> Power"** olur; temel seviyeler geçerli kalır ve ayrı satır olarak görünmez. Satır "Lv 0/40 · +30 base" biçiminde yazar (Evolve'dan sonra alınan seviye / kalan tavan · Evolve anındaki temel seviye; `RunState.evo_base`). Evolved satırın tavanı Upgrade Cap + 20'dir (`Spending.line_cap`).
+- **Yoldan bağımsız:** güç ve fiyat yalnızca satırın **toplam** seviyesi L'nin fonksiyonudur; Lv 0'da, Lv 50'de ya da tavanda Evolve etmek aynı güce ve aynı toplam maliyete varır (test `R56 E3`).
+- **Güç:** Evolved DPS = `Formulas.evolved_units(L) × dmg × hız × CM × ORT × StarRes`; `evolved_units(L)` = `class_units(L)` × 2 × 1.05^(L / 10) (`Formulas.evolve_row_mult`: Evolved form toplam seviyenin her 10'unda ×1.05 ek güç alır).
+- **Twin Evolution** (Rebirth): Evolve anında %25 şansla satır +5 bedava seviye kazanır (tavanı aşabilir).
 - **Evolved statlar:** kritik `taban krit + evo_crit_bonus + Σcrit_chance_add`. Hedef, ikincil, dot, skill ve kontrol değerleri Evolved satırından gelir.
-- **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved ★1 başlatır.
+- **Her run temel formda başlar.** **Evolved Start** Node'ları (sınıf başına bir tane, Evolve / Affinity Node'undan sonra, geç ve pahalı) o sınıfı run'a Evolved başlatır.
 - **Harcama algoritmasında** Evolve bir adaydır; fiyatı 0.2 ile tartılır, en ucuz görünürse ona biriktirilir (§5.4). Otomasyon Evolve'u yalnızca Auto-Evolve (Rebirth) alınmışsa ve Auto-Upgrade açıkken yapar.
-- **Star Resonance** (Rebirth): Evolved form hasarı `x(1 + 0.25 × ★)`.
+- **Star Resonance** (Rebirth): Evolved form hasarı `x(1 + 1)`, Fusion `x(1 + 1 × 3)` (yıldız sayılmaz; ad kaldı).
 
-Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında MonCoin'le **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **+%50 DPS sıçraması** sağlanır.
+Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 MutateCoin) açıldığında MonCoin'le **Evolve** yapılabilir. Evolve edildiğinde sprite görseli, saldırı animasyonu ve skill mekaniği güçlenir; anında **×2 DPS sıçraması** sağlanır.
 
 **0. NajiMon → NovajiMon (Nova / Saf Güç)**
 
@@ -906,7 +909,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 
 - **Değer:** `pasif = taban × P(L) × (1.5 Evolved/Fusion formu sahnedeyse) × katlama × Π(1+passive_power_pct)`
   - `P(L) = 1 + 0.1 × L`. L = Realm Upgrade menüsündeki "<Sınıf> Pasifi" satırının seviyesi.
-  - **Katlama:** `max(1, k × o elementi içeren farklı Fusion türü sayısı)`. `k` = 1, Passive Mastery ile 1.5. Aynı Fusion türünün fazladan yıldızı katlamaz.
+  - **Katlama:** `max(1, k × o elementi içeren farklı Fusion türü sayısı)`. `k` = 1, Passive Mastery ile 1.5. Bir tarif run'da bir kez alınır.
 - **Kaynak türü:** her pasif ayrı bir **kaynaktır**; aynı stattaki Node ve kart kaynaklarıyla çarpılır.
 - **Aktiflik:** pasifin Node'u alınmış ve o sınıfın herhangi bir formu sahnede olmalı. NajiMon/NovajiMon'un pasifi yoktur.
 
@@ -917,14 +920,15 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 ### 4.5. Elemental Fusion (Tier 3, Act 2)
 
 - **Açılış:** 1. Rebirth'te zorunlu ilk RC Node'u Elemental Fusion (Root) alınınca Fusion sekmesi, Birleşim Masası ve Koleksiyon açılır.
-- **Tarif:** NovajiMon ★1 + iki **farklı** elementin Evolved formu (★1 + ★1). 8 elementten 2'li seçim = **28 tarif**, sıra önemsizdir.
-- **Ücret:** `FusionFee(F) = 20 × MonCoinBase(F)`. Bu, o katın **çarpansız** taban Ön Sıra düşümüdür; Rebirth (x10^R) ve Coin Gain çarpanları uygulanmaz. Act 2'de ücret küçük bir coin harcamasıdır; Fusion'ın asıl bedeli harcanan yıldızlardır. Ücret gerçek düşüme bağlanırsa Endless'ta Upgrade'lerle aynı MonCoin'e rakip olur ve simülasyonda F999 süresini 12.75 saatten 40+ saate çıkarır; bu nedenle kullanılmaz (§18).
-- **Harcama (Round 47 A, en basit uyarlama):** her malzemeden 1 ★ harcanır. Yıldızı biten MajiMon run'ın kalanında **temel forma döner** (sınıfın tek MajiMon'u sahneden kalkmaz) ve yeniden Evolve edilebilir.
+- **Tarif:** NovajiMon + iki **farklı** elementin Evolved formu. 8 elementten 2'li seçim = **28 tarif**, sıra önemsizdir.
+- **Tek alım (karar 28 Aralık 2026, Round 56 E):** bir tarif run'da **bir kez** alınır; fiyatı `Formulas.fusion_cost` = run'ın başlangıç katının 6 katlık MonCoin geliri × Rebirth MonCoin çarpanı (run boyu sabit; üç parçanın Evolve fiyatı kadar). Eski "çarpansız küçük ücret + yıldız harcama" kuralı kalktı.
+- **Parçalar harcanmaz:** NovajiMon ve iki Evolved form Evolved kalır ve Fusion'ın yanında savaşmaya devam eder.
+- **Fusion Power satırı (`fp:<tarif>`):** alınan her tarif Upgrade sekmesinde kendi satırını açar. Tavanı yoktur; fiyatı `Formulas.fusion_power_cost` = başlangıç katının 3 katlık geliri × 1.6^L; çarpanı `Formulas.fusion_units(L)` = 1 + 1 × L^1. Act 2'de MonCoin'in gittiği yer burasıdır (eski sınırsız ★ aşamalarının yerine).
 - **Fusion gücü (DPS):**
-  - `★ × (n_naji × dmg_naji × hız_naji + n_A × dmg_A × hız_A + n_B × dmg_B × hız_B) × ortalama hız çarpanı × 1.5 × Aktarım × √(CM_A × CM_B) × ORT × StarRes`; `n` = parçanın **o anki** birim eşdeğeri (MajiMon Power seviyesi, §4.2), yani Fusion parçalarının Power satırlarıyla büyümeye devam eder.
+  - `fusion_units(Fusion Power) × (u_naji × dmg_naji × hız_naji + u_A × dmg_A × hız_A + u_B × dmg_B × hız_B) × ortalama hız çarpanı × Aktarım × √(CM_A × CM_B) × ORT × StarRes`; `u` = parçanın **o anki** Evolved birim eşdeğeri (`Formulas.evolved_units`, §4.3), yani Fusion parçalarının Power satırlarıyla büyümeye devam eder.
   - **Aktarım:** `1 + Fusion Synergy (5 sv × 0.05) + Fusion Overdrive (0.30)`, en fazla 1.55.
   - **Bölge avantajı:** Fusion'a **bir kez** uygulanır, iki elementi de avantajlı olsa bile.
-  - **StarRes:** Star Resonance ile `1 + 0.75 × Fusion ★`. Fusion ★ 3 yıldız sayılır.
+  - **StarRes:** Star Resonance ile `1 + 1 × 3`.
 - **Fusion statları:**
   - Hız: iki elementin ortalaması.
   - Kritik: ikisinin büyüğü + 0.05.
@@ -933,26 +937,27 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
   - DoT: toplam.
   - Skill çarpanı: Evolved ortalaması × 1.3; skill hedefi: büyük + 2; bekleme süresi: ortalama.
   - Mark, Shred ve İnfaz: büyük olan.
-- **Yıldız:** aynı tarif tekrarlanınca aynı Fusion türüne +1 ★ eklenir.
-- **Ağırlıklı yıldız:** Evolved ★ = 1, Fusion ★ = 3. Sovereign's Decree (+%35 / ağırlıklı yıldız, toplamsal) ve Star Resonance için bu ağırlık kullanılır. 3 Evolved yıldızı tek Fusion yıldızına çevirmek, kartın verdiği gücü **azaltmaz**.
-- **NovajiMon darboğazı:** her Fusion bir NovajiMon ★'ı ister; ★ aşamalarının fiyatı her seferinde ×1.6 büyüdüğü için bir run'da yalnızca birkaç Fusion yapılır. 28 tariflik koleksiyon birden fazla run'a yayılır.
+- **Yıldız yok (Round 56 E):** aynı tarif ikinci kez alınamaz; Fusion'ı güçlendiren şey parçalarının Power satırları ve kendi Fusion Power satırıdır.
+- **Form ağırlığı:** Evolved form = 1, Fusion = 3 (`RunState.form_weight`). Sovereign's Decree (+%35 / ağırlık, toplamsal) bu ağırlığı kullanır.
+- **Koleksiyonun hızı:** bir run'da alınabilen tarif sayısını MonCoin belirler (her tarif 6 katlık gelir); 28 tariflik koleksiyon birkaç run'a yayılır. Sim'de geç Act 2 run'ı 28 tarifin hepsini alır.
 - **Koleksiyon:** keşfedilen tarif kalıcıdır; ölüm ve Rebirth'te silinmez. Favori tarifler Auto-Fusion Favorite ile otomatik üretilir. Keşfedilmemiş tarifler "?" olarak görünür.
 
-- **Üst Alan (Envanter):** Oyuncunun o anki NovajiMon ve Evolved Majimon stokları mevcut yıldız (★) sayılarıyla listelenir.
+- **Üst Alan (Envanter):** Oyuncunun o anki NovajiMon ve Evolved MajiMon'ları listelenir (Evolved olmayan soluk).
 - **Alt Alan (3'lü Birleşim Masası / Fusion Table):** Ortada büyük bir **Fusion** butonu, etrafında üçgen dizilimli 3 yuvarlak slot ve her slottan merkeze uzanan 3 enerji yolu yer alır. Slotlardan birinin içinde her zaman silik bir **NovajiMon silueti** görünür; böylece oyuncu o slota NovajiMon yerleştirmesi gerektiğini sezgisel olarak anlar. Diğer 2 slota aynı sınıftan iki Evolved koyulamaz (örn. InfajiMon + InfajiMon engellenir).
-- **Birleşim Animasyonu ve Yıldız Harcaması:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında 3 Evolved birimden 1'er ★ harcanır (★1 → 0 olan temel forma döner; ★2 → ★1 olan Evolved kalır) ve ortaya çıkan Fusion sahneye büyük **★1** formuyla iner. Aynı kombinasyon tekrar yapıldığında 2. kopya çıkmaz; mevcut Fusion **★2, ★3...** seviyesine yükselir.
-- **Template / Collection ve Tek Tık Hızlı Satın Alma:** Keşfedilen her tarif kalıcı olarak **Template / Collection** listesine kaydedilir; ölümde ve Rebirth'te asla silinmez. Keşfedilmemiş tarifler gizlidir. Oyuncu keşfettiği tarifleri favorilere ekleyerek Fusion Table ile uğraşmadan tek tıkla (stok + MonCoin harcayarak) üretebilir; Rebirth'teki Auto-Fusion Favorite ile bu süreç tamamen otomatize edilir.
+- **Birleşim Animasyonu:** Slotlar doldukça her slottan merkeze kendi element renginde ışık hüzmesi akar. 3 slot da dolduğunda merkezdeki buton parlar. Basıldığında fiyat ödenir, parçalar yerinde kalır ve Fusion sahneye iner; masa sıradaki tarif için boşalır. Alınmış tarif "On the field" yazar ve yeniden alınamaz.
+- **Template / Collection ve Tek Tık Hızlı Satın Alma:** Keşfedilen her tarif kalıcı olarak **Template / Collection** listesine kaydedilir; ölümde ve Rebirth'te asla silinmez. Keşfedilmemiş tarifler gizlidir. Oyuncu keşfettiği tarifleri favorilere ekleyerek Fusion Table ile uğraşmadan tek tıkla (MonCoin harcayarak) alabilir; Rebirth'teki Auto-Fusion Favorite ile bu süreç tamamen otomatize edilir.
 
 **Birleşim Katmanları Güç Karşılaştırması (Örnek: temel MajiMon = 100 DPS, aynı Power seviyesi)**
 
 | Katman / Durum | Efektif DPS | Kat | Sinerji & Denge Notu |
 |---|---|---|---|
 | Temel MajiMon (Evolve öncesi) | 100 DPS | 1x | Tekil efekt (referans) |
-| Evolved ★1 | 150 DPS | 1.5x | Gelişmiş skill (Evolve yapınca anında +%50) |
-| 3 ayrı Evolved (★1 + ★1 + ★1) | 450 DPS | 4.5x | Fusion öncesi üç Evolved toplamı |
-| Fusion ★1 — Taban (%100) | 450 DPS | 4.5x | Çift efekt + pasif; parçalar temel forma döner ve yanında savaşmaya devam eder |
-| Fusion ★1 — Node (%125) | 562.5 DPS | 5.625x | Fusion Synergy (Max Lv5) ile +%25 |
-| Fusion ★1 — Rebirth (%155) | 697.5 DPS | 6.975x | Fusion Overdrive + Synergy birleşimi |
+| Evolved (aynı seviye, Lv 0) | 200 DPS | 2x | Gelişmiş skill (Evolve yapınca anında ×2; satır büyüdükçe 10 seviyede bir ×1.05 daha) |
+| 3 ayrı Evolved | 600 DPS | 6x | Fusion öncesi üç Evolved toplamı |
+| Fusion — Taban (%100), Fusion Power Lv 0 | 600 DPS | 6x | Çift efekt + pasif; üç parça Evolved kalır ve yanında savaşır (toplam 1200 DPS) |
+| Fusion — Node (%125) | 750 DPS | 7.5x | Fusion Synergy (Max Lv5) ile +%25 |
+| Fusion — Rebirth (%155) | 930 DPS | 9.3x | Fusion Overdrive + Synergy birleşimi |
+| Fusion Power Lv 5 | ×6 | | Fusion Power satırı çarpanı 1 + L |
 
 ### 4.6. Fusion Kataloğu (28)
 
@@ -1082,7 +1087,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 - **Hero Vitality etkisi:** `V(L) = (1 + 0.1 × L) × 2^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
 - **Pasif etkisi:** `P(L) = 1 + 0.1 × L` (§4.4).
 - **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `20 + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (5 seviye: 40 / 60 / 80 / 100 / 120), Upgrade Cap II +30 (5 seviye: 270; üst Node'u Upgrade Cap I; Round 56 D, karar 28 Aralık 2026: F30'dan F100'e hiçbir satır tavanda beklemesin). Endless'ta tavan `+1 × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × 1.25^L)`).
-  - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve ve sonraki ★ aşamalarıdır (sınırsız, her biri ×1.6).
+  - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve (tek alım; Evolved satırın tavanı +20), Act 2'de Fusion tarifleri ve tavansız Fusion Power satırlarıdır (Round 56 E).
   - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve kısa "Lv 20/20 · At cap" der (uzun "Raise with Upgrade Cap node" ipucu satırın ve düğmenin üstüne gelince çıkar; ayrıntı metni satırı asla genişletmez, fiyat düğmeleri hep ekranda kalır: Round 54), düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
 - **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^0.3`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
@@ -1103,8 +1108,8 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 ### 5.3. Birim Eşdeğeri, Evolve ve Fusion Fiyatları
 
 - **Birim alımı yoktur (karar 17 Aralık 2026, Round 47 A):** sınıf başına tek MajiMon; gücünün birim eşdeğeri MajiMon Power seviyesinden gelir (§4.2). Trainer I–III Node'ları MajiMon Power satırlarının fiyatını düşürür.
-- **Evolve:** run'ın başlangıç katının 2 katlık MonCoin geliri × 1.6^★ × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
-- **Fusion ücreti:** `20 × MonCoinBase(F)` (§4.5).
+- **Evolve:** run'ın başlangıç katının 2 katlık MonCoin geliri × sınıfın `price`'ı × Merge Mastery × Rebirth MonCoin çarpanı (§4.3).
+- **Fusion tarifi:** run'ın başlangıç katının 6 katlık MonCoin geliri × Rebirth MonCoin çarpanı, tarif başına tek alım (§4.5). **Fusion Power** satırı: 3 katlık gelir × 1.6^L, tavansız.
 
 | MajiMon Power seviyesi | Birim eşdeğeri |
 |---|---|
@@ -1118,28 +1123,38 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 | 60 | 41.4 |
 | 100 | 57.9 |
 
-| Kat | Evolve (★1) | ★2 aşaması | ★3 aşaması |
+| Başlangıç katı | Evolve | Fusion tarifi | Fusion Power L1 | L6 | L11 |
+|---|---|---|---|---|---|
+| 5 | 102 | 306 | 153 | 1.61K | 16.8K |
+| 12 | 503 | 1.51K | 755 | 7.91K | 83K |
+| 25 | 8.24K | 24.7K | 12.4K | 130K | 1.36M |
+| 50 | 1.78M | 5.35M | 2.68M | 28.1M | 294M |
+| 75 | 386M | 1.16B | 580M | 6.08B | 63.7B |
+| 100 | 83.7B | 251B | 126B | 1.32T | 13.8T |
+| 150 | 3.92Qa | 11.8Qa | 5.89Qa | 61.7Qa | 647Qa |
+
+| Toplam Power seviyesi | Temel form | Evolved form | Evolved / temel |
 |---|---|---|---|
-| 5 | 102 | 163 | 261 |
-| 12 | 503 | 805 | 1.29K |
-| 25 | 8.24K | 13.2K | 21.1K |
-| 50 | 1.78M | 2.86M | 4.57M |
-| 75 | 386M | 618M | 989M |
-| 100 | 83.7B | 134B | 214B |
-| 150 | 3.92Qa | 6.28Qa | 10Qa |
+| 0 | 1 | 2 | ×2 |
+| 10 | 13.2 | 27.6 | ×2.1 |
+| 20 | 20.3 | 44.9 | ×2.21 |
+| 40 | 31.8 | 77.3 | ×2.43 |
+| 60 | 41.4 | 111 | ×2.68 |
+| 100 | 57.9 | 189 | ×3.26 |
+| 140 | 72.3 | 286 | ×3.96 |
 
 ### 5.4. Harcama Önceliği ve Otomasyon
 
 Otomatik harcama (Auto-Upgrade, Auto-Evolve ve Auto-Fusion) **aynı tek algoritmayı** kullanır. Simülasyon da bu algoritmayla oynar:
 
-1. **Evolve öncelikli:** Evolve Node'u açık her sınıfın sıradaki Evolve / ★ aşaması bir adaydır; fiyatı 0.2 ile tartılarak karşılaştırılır (en ucuz görünürse ona biriktirilir).
+1. **Evolve öncelikli:** Evolve Node'u açık her sınıfın Evolve'u (tek alım) bir adaydır; Fusion açıksa sıradaki **yeni Fusion tarifi** de aynı ağırlıkla bir adaydır (Round 56 E); fiyatı 0.2 ile tartılarak karşılaştırılır (en ucuz görünürse ona biriktirilir).
 2. **En ucuz aday:** açık adaylar şunlardır:
    - Mouse Attack ve Hero Vitality.
    - Sahnedeki her sınıfın Gücü, Skill Mastery'si ve aktif Pasifi.
    - Evolve aşamaları (1. adım).
 
    En ucuz (tartılmış) aday alınır. Yetmiyorsa döngü biter.
-3. **Fusion en son:** Fusion açıksa, NovajiMon ★ ve iki farklı Evolved ★ varken ücret yetiyorsa birleştirilir. Önce koleksiyonda **olmayan** tarif (pasif katlaması için), sonra yıldız başına en güçlü malzeme çifti seçilir. Auto-Fusion Favorite yalnızca favori tarifleri bu sırayla üretir.
+3. **Fusion (Round 56 E; "Fusion en son" kuralının yerine):** yeni tarif adım 1'deki ağırlıklı adaydır (NovajiMon ve iki farklı element Evolved iken; henüz alınmamış, parçalarının Power seviyesi en yüksek çift önce; `FusionTable.auto_choice`, sim `next_fusion`). Alınmış tariflerin Fusion Power satırları sıradan Upgrade satırlarıdır. Otomasyon yeni tarifi yalnızca Auto-Fusion Favorite açıkken ve favorilerden alır; Fusion Reserve tariflere ayrılır.
 
 **Oyuncu kontrolleri (karar §18):** oyunu etkileyen anahtarlar Ayarlar ekranında değil, oyun sırasında elin altında olsun diye Realm'dedir.
 
@@ -1154,7 +1169,7 @@ Otomatik harcama (Auto-Upgrade, Auto-Evolve ve Auto-Fusion) **aynı tek algoritm
   - Auto-Fusion Favorite anahtarı Favorites alt sekmesindedir.
 - Bu seçimler profilde (`automation`) saklanır ve Rebirth'te korunur (§14.3).
 
-**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı alır (Auto-Evolve ile Evolve aşamaları da aday, Fusion en son; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: Evolve (Auto-Evolve'a dek), Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
+**Otomatik alım en ucuzdan alır, sınırı yoktur (karar §18, 10 Aralık 2026 (6); "rekorun payına kadar" kuralının (10 Aralık 2026 (4)) yerine):** Auto-Upgrade açıkken her katta, MonCoin yettikçe **alınabilir en ucuz** satırı alır (Auto-Evolve ile Evolve de aday; Fusion Power satırları sıradan satır, yeni tarif Auto-Fusion Favorite ile; yukarıdaki harcama algoritması). Önceki alımlara, rekora ya da katın yeni olup olmamasına bakmaz; anahtar açıldığı an harcamaya başlar. Muscle Memory Node'ları, "By hand" durumu ve kılavuzu kaldırıldı. Kullanıcı: "Otomatik satın alma açınca alınabilir en ucuzdan satın almaya başlasın. Önceki satın alımlara dikkat etmesin." Oyuncunun elinde kalan işler: Evolve (Auto-Evolve'a dek), Boss'un yüklü saldırısı, sandıklar, tüccar, Node ağacı ve otomasyonu açılmamış alımlar (§3.10).
 
 Manuel alım her zaman mümkündür. Otomatik alımlar aynı bütçeyi kullandığı için ayrı kuyruk tutulmaz: tek algoritma her MonCoin değişiminde (öldürme, kat sonu) bir kez çalışır.
 
@@ -1308,7 +1323,7 @@ Sütunlar:
 | NajiMon Mastery I | `naji_mastery_1` | MajiMon Awakening | 5 | NC | 65 / 210 / 930 / 3K / 9.8K | 10 / 10 / 20 / 20 / 20 | NajiMon/NovajiMon hasarı +%20, saldırı hızı +%5 (seviye başına). | (1,-1) |
 | NajiMon Mastery II | `naji_mastery_2` | NajiMon Mastery I | 4 | NC | 540K / 1.1M / 2.7M / 7.3M | 42.5 / 46 / 50 / 54 | NajiMon/NovajiMon hasarı +%50, saldırı hızı +%10 (seviye başına). | (2,-2) |
 | NovajiMon Evolve | `novaji_evolve` | NajiMon Mastery II | 1 | NC | 20K | — | NajiMon → NovajiMon Evolve'unu açar. | (3,-3) |
-| Evolved Start: NovajiMon | `evo_start_naji` | NovajiMon Evolve | 1 | NC | 2.7M | — | Her run NajiMon, Evolved formu NovajiMon olarak (★1) başlar. | (4,-3) |
+| Evolved Start: NovajiMon | `evo_start_naji` | NovajiMon Evolve | 1 | NC | 2.7M | — | Her run NajiMon, Evolved formu NovajiMon olarak başlar. | (4,-3) |
 
 #### Stamina Gövdesi (Kuzey-Batı)
 
@@ -1350,8 +1365,8 @@ Sütunlar:
 | Trainer III | `recruit_3` | Second Wind | 5 | NC | 2.2Qa / 3.5Qa / 5.6Qa / 9Qa / 14Qa | — / — / — / — / — | MajiMon Power satırlarının fiyatı -%5 (seviye başına). | (1,-7) |
 | Water Affinity | `water_affinity` | Evolve: TsujiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Su elementinin hasarı +%40 (seviye başına): WajiMon, Evolved formu ve Su içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,-5) |
 | Life Affinity | `life_affinity` | Evolve: VerjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Yaşam elementinin hasarı +%40 (seviye başına): LiajiMon, Evolved formu ve Yaşam içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-1,-7) |
-| Evolved Start: TsujiMon | `evo_start_water` | Water Affinity | 1 | NC | 210M | 70 | Her run WajiMon, Evolved formu TsujiMon olarak (★1) başlar. | (1,-6) |
-| Evolved Start: VerjiMon | `evo_start_life` | Life Affinity | 1 | NC | 210M | 70 | Her run LiajiMon, Evolved formu VerjiMon olarak (★1) başlar. | (-1,-8) |
+| Evolved Start: TsujiMon | `evo_start_water` | Water Affinity | 1 | NC | 210M | 70 | Her run WajiMon, Evolved formu TsujiMon olarak başlar. | (1,-6) |
+| Evolved Start: VerjiMon | `evo_start_life` | Life Affinity | 1 | NC | 210M | 70 | Her run LiajiMon, Evolved formu VerjiMon olarak başlar. | (-1,-8) |
 
 #### Attack (Doğu) — Fire, Air
 
@@ -1376,8 +1391,8 @@ Sütunlar:
 | Skill Haste II | `skill_haste_2` | Majimon Might III | 3 | NC | 24Qa / 38Qa / 61Qa | — / — / — | Skill bekleme süresi -%10 (seviye başına; toplam tavan -%55). | (7,0) |
 | Fire Affinity | `fire_affinity` | Evolve: InfajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Ateş elementinin hasarı +%40 (seviye başına): FajiMon, Evolved formu ve Ateş içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (5,1) |
 | Air Affinity | `air_affinity` | Evolve: HurjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Hava elementinin hasarı +%40 (seviye başına): AajiMon, Evolved formu ve Hava içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (7,2) |
-| Evolved Start: InfajiMon | `evo_start_fire` | Fire Affinity | 1 | NC | 210M | 70 | Her run FajiMon, Evolved formu InfajiMon olarak (★1) başlar. | (6,1) |
-| Evolved Start: HurjiMon | `evo_start_air` | Air Affinity | 1 | NC | 210M | 70 | Her run AajiMon, Evolved formu HurjiMon olarak (★1) başlar. | (8,2) |
+| Evolved Start: InfajiMon | `evo_start_fire` | Fire Affinity | 1 | NC | 210M | 70 | Her run FajiMon, Evolved formu InfajiMon olarak başlar. | (6,1) |
+| Evolved Start: HurjiMon | `evo_start_air` | Air Affinity | 1 | NC | 210M | 70 | Her run AajiMon, Evolved formu HurjiMon olarak başlar. | (8,2) |
 
 #### Utility (Batı) — Earth, Void
 
@@ -1402,7 +1417,7 @@ Sütunlar:
 | Enemy Rush | `wave_rush` | Head Start II | 3 | NC | 370M / 670M / 1.6B | 72 / 74 / 77 | Düşman yürüyüş hızı +%20 (seviye başına; hızlı farm için). | (-6,-1) |
 | Node Harvester II | `node_harvester_2` | Swift March | 5 | NC | 370M / 590M / 1.2B / 1.9B / 3B | 72 / 73 / 76 / 77 / 79 | NodeCoin kazanımı +%35 (seviye başına). | (-6,0) |
 | VajiMon Passive | `void_passive` | Unlock: VajiMon | 1 | NC | 1.5K | 22 | VajiMon Mouse Attack alanı pasifini açar. | (-6,2) |
-| Merge Mastery | `merge_mastery` | Enemy Rush | 5 | NC | 5.4B / 8.6B / 14B / 22B / 35B | 82 / 82 / 82 / 82 / 82 | Evolve ve sonraki her ★ aşamasının MonCoin fiyatı -%8 (seviye başına). | (-7,-1) |
+| Merge Mastery | `merge_mastery` | Enemy Rush | 5 | NC | 5.4B / 8.6B / 14B / 22B / 35B | 82 / 82 / 82 / 82 / 82 | Evolve'un MonCoin fiyatı -%8 (seviye başına). | (-7,-1) |
 | Coin Gain III | `coin_gain_3` | Node Harvester II | 3 | NC | 5.4B / 8.6B / 42B | 82 / 84 / 93 | MonCoin kazanımı +%100 (seviye başına). | (-7,0) |
 | Evolve: SinjiMon | `evolve_void` | Unlock: VajiMon | 1 | MC | 1 MC | — | VajiMon → SinjiMon Evolve'unu açar. | (-7,2) |
 | Head Start III | `head_start_3` | Merge Mastery | 2 | NC | 9.4B / 150B | 85 / 100 | Run, başlangıç katının 20 katlık MonCoin geliriyle daha başlar (seviye başına). | (-8,-1) |
@@ -1410,8 +1425,8 @@ Sütunlar:
 | Upgrade Cap II | `upgrade_cap_2` | Upgrade Cap I | 5 | NC | 17B / 150B / 2.7T / 61T / 2.2Qa | 88 / 100 / 112 / 125 / 140 | Realm Upgrade tavanı +30 (seviye başına; 120 → 270). Endless'ta tavan her katta +1 esner. | (-4,-3) |
 | Earth Affinity | `earth_affinity` | Evolve: QuajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Toprak elementinin hasarı +%40 (seviye başına): EajiMon, Evolved formu ve Toprak içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-6,1) |
 | Void Affinity | `void_affinity` | Evolve: SinjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Boşluk elementinin hasarı +%40 (seviye başına): VajiMon, Evolved formu ve Boşluk içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-8,2) |
-| Evolved Start: QuajiMon | `evo_start_earth` | Earth Affinity | 1 | NC | 210M | 70 | Her run EajiMon, Evolved formu QuajiMon olarak (★1) başlar. | (-7,1) |
-| Evolved Start: SinjiMon | `evo_start_void` | Void Affinity | 1 | NC | 210M | 70 | Her run VajiMon, Evolved formu SinjiMon olarak (★1) başlar. | (-9,2) |
+| Evolved Start: QuajiMon | `evo_start_earth` | Earth Affinity | 1 | NC | 210M | 70 | Her run EajiMon, Evolved formu QuajiMon olarak başlar. | (-7,1) |
+| Evolved Start: SinjiMon | `evo_start_void` | Void Affinity | 1 | NC | 210M | 70 | Her run VajiMon, Evolved formu SinjiMon olarak başlar. | (-9,2) |
 
 #### Chance (Güney) — Light, Death
 
@@ -1438,8 +1453,8 @@ Sütunlar:
 | Light Affinity | `light_affinity` | Evolve: RadjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Işık elementinin hasarı +%40 (seviye başına): LajiMon, Evolved formu ve Işık içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,5) |
 | Death Affinity | `death_affinity` | Evolve: ReajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Ölüm elementinin hasarı +%40 (seviye başına): DajiMon, Evolved formu ve Ölüm içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (2,7) |
 | Double Card | `double_card` | Card Luck II | 1 | NC | 260Qa | — | Boss kesince %20 şansla aynı tekliften 2. bir kart seçme hakkı. | (-1,7) |
-| Evolved Start: RadjiMon | `evo_start_light` | Light Affinity | 1 | NC | 210M | 70 | Her run LajiMon, Evolved formu RadjiMon olarak (★1) başlar. | (1,6) |
-| Evolved Start: ReajiMon | `evo_start_death` | Death Affinity | 1 | NC | 210M | 70 | Her run DajiMon, Evolved formu ReajiMon olarak (★1) başlar. | (2,8) |
+| Evolved Start: RadjiMon | `evo_start_light` | Light Affinity | 1 | NC | 210M | 70 | Her run LajiMon, Evolved formu RadjiMon olarak başlar. | (1,6) |
+| Evolved Start: ReajiMon | `evo_start_death` | Death Affinity | 1 | NC | 210M | 70 | Her run DajiMon, Evolved formu ReajiMon olarak başlar. | (2,8) |
 
 #### Pact (Güney-Doğu) — sınıf bağları ve ödünleşimli yollar
 
@@ -1539,7 +1554,7 @@ Sütunlar:
 ### 7.3. Rebirth Ağacı (16 RC Node + Crown + Eternal Power)
 
 - **Toplam bedel:** 16 RC Node'u = **25 RC**. 10 Rebirth 10 RC verir; kalanı Endless eşiklerinden gelir (F210 … F350 ilk geçişleri).
-- **Zorunlu ilk alım:** 1. Rebirth'te alınabilen tek Node **Elemental Fusion (Root)**dur (1 RC). Fusion masası R1'de açılır; ilk Fusion, oyuncu yeni ordusunu kurup NovajiMon ★ + iki farklı Evolved ★ topladığında üretilir (inceleme s.5).
+- **Zorunlu ilk alım:** 1. Rebirth'te alınabilen tek Node **Elemental Fusion (Root)**dur (1 RC). Fusion masası R1'de açılır; ilk Fusion, oyuncu yeni ordusunu kurup NovajiMon'u ve iki farklı elementi Evolve ettiğinde alınır (inceleme s.5).
 - **Satın alma koşulu:** bir Node için üstü alınmış olmalıdır. RC yalnızca Rebirth ekranında veya Node ekranının Rebirth sekmesinde harcanır.
 - **Remembered Path:** Rebirth sonrası, kesilen en yüksek kapı Boss'unun 50 kat altına kadarki Boss'lar (R1: F50, R5: F90, R10: F140) bu döngüde "kesilmiş" sayılır. Rekor Boss oradan başlar ve Boss Pass hemen çalışır; MutateCoin'leri Rebirth anında verilir. Bu Boss'lar **başlangıç katı açmaz** (§2.4): Node ağacı sıfırlandığı için oyuncu F1'den başlar, ordusunu Overrun ve Boss Pass ile hızla yeniden kurar; bir bölgeyi oynayarak geçince oradan başlayabilir.
 - **Swift Return:** her run, başlangıç katının 10 katlık MonCoin geliriyle daha başlar (Head Start'a eklenir, §2.4).
@@ -1549,17 +1564,17 @@ Sütunlar:
 |---|---|---|---|---|---|
 | Elemental Fusion (Root) | `rb_elemental_fusion` | Kök | 1 RC | — | Fusion menüsünü, 3'lü Birleşim Masası'nı ve Fusion Koleksiyonu'nu açar. 1. Rebirth'te zorunlu ilk adım. |
 | Veteran Squad | `rb_auto_recruit` | Otomasyon | 1 RC | Elemental Fusion (Root) | Her run, her MajiMon'un MajiMon Power satırı 3 seviyeyle başlar. |
-| Auto-Evolve | `rb_auto_evolve` | Otomasyon | 1 RC | Veteran Squad | Auto-Upgrade açıkken Evolve ve sonraki ★ aşamaları da en ucuzdan sırayla otomatik alınır. |
+| Auto-Evolve | `rb_auto_evolve` | Otomasyon | 1 RC | Veteran Squad | Auto-Upgrade açıkken Evolve da otomatik alınır (sınıf başına bir kez; fiyatına yaklaşınca ona biriktirir). |
 | Swift Return | `rb_swift_return` | Otomasyon | 1 RC | Veteran Squad | Her run, başlangıç katının 10 katlık MonCoin geliriyle daha başlar (Head Start'a eklenir). |
-| Auto-Fusion Favorite | `rb_auto_fusion` | Otomasyon | 2 RC | Auto-Evolve | Favori Fusion tarifleri için stok ve MonCoin hazır olunca otomatik birleştirir. |
+| Auto-Fusion Favorite | `rb_auto_fusion` | Otomasyon | 2 RC | Auto-Evolve | Favori Fusion tariflerini, parçaları Evolved olup MonCoin yetince otomatik alır. |
 | Auto-Node Architect | `rb_auto_node` | Otomasyon | 2 RC | Swift Return | Seçili Node Template'ini run sonunda en ucuzdan başlayarak otomatik satın alır. |
 | Mutate Abundance I | `rb_mutate_abundance_1` | Ekonomi | 1 RC | Elemental Fusion (Root) | Her Region Boss ilk kesimde 1 yerine 2 MutateCoin düşürür. |
 | Remembered Path | `rb_remembered_path` | Ekonomi | 1 RC | Mutate Abundance I | Rebirth sonrası, kesilen en yüksek Rebirth basamağının 50 kat altına kadar olan Boss'lar kesilmiş sayılır (Rekor Boss R1: F50, R5: F90, R10: F140); Boss Pass ile geçilir ve MutateCoin'leri hemen verilir. |
 | Mutate Abundance II | `rb_mutate_abundance_2` | Ekonomi | 2 RC | Mutate Abundance I | Her Region Boss ilk kesimde 3 MutateCoin düşürür ve her Rebirth başında +2 MutateCoin verir. |
 | Node Overflow | `rb_node_overflow` | Ekonomi | 2 RC | Remembered Path | NodeCoin kat büyüme tabanı 1.18 → 1.19 olur (F100'de ~x2.3, F200'de ~x5.3 NodeCoin). |
 | Keep Merge Mastery | `rb_keep_merge` | Ekonomi | 2 RC | Mutate Abundance II | Normal ağaçtaki Merge Mastery seviyeleri Rebirth'te sıfırlanmaz. |
-| Star Resonance | `rb_star_resonance` | Füzyon & Güç | 1 RC | Elemental Fusion (Root) | Her Evolved/Fusion MajiMon'u, ağırlıklı yıldız başına +%25 hasar alır (Fusion ★ = 3 yıldız; toplamsal). |
-| Twin Evolution | `rb_twin_evolution` | Füzyon & Güç | 2 RC | Star Resonance | Evolve yapıldığında %25 şansla +1 yerine +2 yıldız kazanılır (ikinci yıldız bir ★ aşaması daha sayılır). |
+| Star Resonance | `rb_star_resonance` | Füzyon & Güç | 1 RC | Elemental Fusion (Root) | Evolved MajiMon'lar +%100, Fusion'lar +%300 hasar verir. |
+| Twin Evolution | `rb_twin_evolution` | Füzyon & Güç | 2 RC | Star Resonance | Evolve yapıldığında %25 şansla o MajiMon'un Power satırı +5 bedava seviye kazanır. |
 | Fusion Overdrive | `rb_fusion_overdrive` | Füzyon & Güç | 2 RC | Star Resonance | Fusion'lara aktarılan güç +%30 (Synergy ile birlikte en fazla %155). |
 | Passive Mastery | `rb_passive_mastery` | Füzyon & Güç | 2 RC | Fusion Overdrive | Farklı Fusion türlerinin pasif katlama katsayısı 1 yerine 1.5 olur. |
 | Mythic Awakening | `rb_mythic_awakening` | Füzyon & Güç | 2 RC | Twin Evolution | Mythic kart ağırlığı x2 olur; Sovereign's Decree ve Cataclysmic Convergence kartları havuza girer. |
@@ -1602,19 +1617,19 @@ Sütunlar:
 
 ### 8.2. Eternal Ascension (kendi kendini dengeleyen ilerleme)
 
-- **Crown başlangıcı:** Crown of Eternity alınınca profil 5 Ascension seviyesiyle başlar. Ascension, F186'nın üstündeki her katı geri çeker (Act 2'nin son katları dahil), ama düşmanı F186 statlarının altına indirmez. Böylece Endless'ın ilk katları Crown'ı yeni almış oyuncu için rahattır ve ilk Boss (F210) duvar olmaz. Stamina bütçesi Endless'ta sabittir (10 basamak, §2.6); ilk Endless run'ı ölçümde ~10.4 dk sürer (önceki dengede 2 saatti).
+- **Crown başlangıcı:** Crown of Eternity alınınca profil 5 Ascension seviyesiyle başlar. Ascension, F186'nın üstündeki her katı geri çeker (Act 2'nin son katları dahil), ama düşmanı F186 statlarının altına indirmez. Böylece Endless'ın ilk katları Crown'ı yeni almış oyuncu için rahattır ve ilk Boss (F210) duvar olmaz. Stamina bütçesi Endless'ta sabittir (10 basamak, §2.6); ilk Endless run'ı ölçümde ~10.7 dk sürer (önceki dengede 2 saatti).
 - **Seviye kazanımı:** her Endless run'ında, run başındaki Endless rekorunun en fazla 10 kat altındaki (veya üstündeki) her Endless Boss kesimi **+1 Ascension yükü** verir. Yükler **run sonunda** profile eklenir: `asc += yük`.
 - **Etki:** F186'nın üstündeki katlarda düşman `F_d = max(186, F − 2 × asc)` katının statlarıyla hesaplanır (Crown öncesinde asc = 0 olduğu için F_d = F). Coin'ler gerçek kattan gelir.
 - **Neden dengeli:**
   - Her seviye düşmanı 2 kat geri çeker, ama yük yalnızca rekorun 10 kat bandında kazanılır.
   - Oyuncu rekoru geçemiyorsa band içindeki Boss'ları keserek yavaşça güçlenir. Geçiyorsa band yukarı kayar.
   - 2 < 10 olduğu için kaçak (runaway) güç oluşmaz.
-  - Simülasyon: Crown'dan F999 Final Boss'una **5.69 saat**, 624 run (medyan 0 dk), Ascension 170, Eternal Power 64.
+  - Simülasyon: Crown'dan F999 Final Boss'una **6.61 saat**, 114 run (medyan 2 dk), Ascension 198, Eternal Power 64.
 - **Neden geometrik NC fiyatlı Ascension yok:** simülasyonda iki durumdan birine düştü. Ya tek run'da 191 → 860 kaçağı ya da tamamen duraklama oldu (bıçak sırtı). Boss-bandı kuralı her iki uçtan da güvenlidir (§18).
 
 ### 8.3. Başlangıç Katı ve Sayı Hassasiyeti
 
-- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Bitirilmiş bölgelerin altı atlanır (Head Start ile), kalan geçilmiş katların çoğu ezici güçle anında düşer. Boss Pass, Ascension bandındaki (rekorun en fazla 10 kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~0.05 dk'dır.
+- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Bitirilmiş bölgelerin altı atlanır (Head Start ile), kalan geçilmiş katların çoğu ezici güçle anında düşer. Boss Pass, Ascension bandındaki (rekorun en fazla 10 kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~0 dk'dır.
 - **Sayı türü:**
   - Tüm HP, hasar ve coin değerleri 64-bit float'tır; en büyük değer ~1.8 × 10^308.
   - F999'da coin ~10^105, Upgrade fiyatları ~10^101, düşman HP'si ~10^51 (Ascension sonrası). Float aralığı yeterlidir.
@@ -1720,7 +1735,7 @@ Sütunlar:
 | Astral Storm | `astral_storm` | Legendary | WajiMon + AajiMon | 1 | Pull hortumları içindeki tüm düşmanlara buz sarkıtları yağar (+%80 alan hasarı) | `astral_storm` 0.8 |
 | Prismatic Resonance | `prismatic_resonance` | Mythic | ≥3 element sahnede | 1 | Tüm Majimon ve Fusion hasarı x2.0; aktif pasiflerin tümü +%50 güçlenir | `majimon_dmg_pct` 1, `passive_power_pct` 0.5 |
 | Chrono Overdrive | `chrono_overdrive` | Mythic | — | 1 | Mouse ve Majimon Attack Speed x1.5; Skill Haste tavanı %55 → %65 | `speed_all_pct` 0.5, `skill_haste_cap_chrono` 1 |
-| Sovereign's Decree | `sovereigns_decree` | Mythic | Mythic Awakening + ≥1 Fusion | 1 | Sahnedeki her ağırlıklı yıldız (Evolved ★ = 1, Fusion ★ = 3) tüm orduya +%35 hasar verir (toplamsal) | `decree_per_star` 0.35 |
+| Sovereign's Decree | `sovereigns_decree` | Mythic | Mythic Awakening + ≥1 Fusion | 1 | Sahnedeki her Evolved form tüm orduya +%35 hasar verir; bir Fusion 3 sayılır (toplamsal) | `decree_per_weight` 0.35 |
 | Cataclysmic Convergence | `cataclysmic_convergence` | Mythic | Mythic Awakening + ≥2 Fusion | 1 | Her 10. Majimon skilli ekran çapında elementel nova patlatarak tüm efektleri uygular (o skillin 5 katı hasar) | `convergence_nova` 10 |
 
 ## 10. Dünya, 20 Bölge ve Bestiary
@@ -2101,8 +2116,8 @@ Tekrar eden run'larda ara sahneler "Daha önce izlenenleri atla" ayarıyla otoma
 - **Sol Alt / Karakter Altı:** Ana karakter Can Barı (HP + anlık Regen/sn göstergesi), aktif Armor yüzdesi ve toplanan Roguelite Kart ikonları (üzerine gelince tooltip).
 - **Sağ Panel (3 Sekmeli Satın Alma Alanı):**
 - Upgrade Sekmesi: Mouse Attack ve her açık Majimon grubu için katlanabilir/gruplu stat ve pasif geliştirme kartları (x1 / x10 / Max toplu alım butonları).
-- MajiMon Sekmesi (karar 17 Aralık 2026, Round 47): yalnızca açılmış sınıflar görünür; alım arayüzü yoktur (sınıf başına tek MajiMon). Her sınıf kartında Evolve alanı bulunur: Evolve Node'u alınmadan yalnızca **"?"**, alındıktan sonra MonCoin'in Evolve fiyatına oranını gösteren **10 parçalı çubuk** ve **Evolve** / **★N** düğmesi (MonCoin yetince parlar). x3 yaylımı başlayınca kartta **Focus / Spread** anahtarı görünür (§4.2–4.3).
-- Fusion Sekmesi: Act 1 boyunca üzerinde kilit simgesi vardır ve içeriği gizlidir. Act 2'de açıldığında üstte **Envanter** (NovajiMon + Evolved ★ stokları), altta **3'lü Birleşim Masası** ve yan sekmede **Template / Collection (Favoriler & Tek Tık Hızlı Satın Alma)** bulunur.
+- MajiMon Sekmesi (karar 17 Aralık 2026, Round 47): yalnızca açılmış sınıflar görünür; alım arayüzü yoktur (sınıf başına tek MajiMon). Her sınıf kartında Evolve alanı bulunur: Evolve Node'u alınmadan yalnızca **"?"**, alındıktan sonra MonCoin'in Evolve fiyatına oranını gösteren **10 parçalı çubuk** ve **Evolve** düğmesi (MonCoin yetince parlar; alınınca "Evolved" yazar ve çubuk kalkar, Round 56 E). Evolve'dan sonra Upgrade sekmesinde sınıfın satırı yerinde "<Evolved ad> Power" olur ("Lv 0/40 · +30 base"). x3 yaylımı başlayınca kartta **Focus / Spread** anahtarı görünür (§4.2–4.3).
+- Fusion Sekmesi: Act 1 boyunca üzerinde kilit simgesi vardır ve içeriği gizlidir. Act 2'de açıldığında üstte **Envanter** (NovajiMon + Evolved formlar), altta **3'lü Birleşim Masası** ve yan sekmede **Template / Collection (Favoriler & Tek Tık Hızlı Satın Alma)** bulunur.
 - **Sağ Üst / Köşe Kontrolleri:** Retreat butonu, Duraklat / Ayarlar ikonu.
 - **DPS metre (karar 9 Aralık 2026):** savaş alanının solunda, kat kartının altında küçük bir düğme vardır; tıklanınca altında bir liste açılır, yeniden tıklanınca kapanır (durum ayarlarda saklanır). Liste bu run'da kimin ne kadar hasar verdiğini gösterir: Mouse, her Majimon formu (temel ve Evolved ayrı), her Fusion ve kart etkileri. Satırlar en çok hasar verenden başlar; her satırda son 10 saniyelik savaşın hasar/sn değeri ve run içindeki payı (%) yazar. Öldürme fazlası hasar sayılmaz; zamanla işleyen hasar onu uygulayan forma yazılır. Liste ana karakteri kapatmaz ve tıklamaları engellemez.
 
@@ -2198,7 +2213,7 @@ Sahip olunan ama fullenmemiş Node'un içinde altın **seviye çubuğu** (seviye
    - İlk Revive'da önce "Realm Collapse" ara sahnesi oynar, sonra ilk run başlar (§6.2). LunaMon baştan itibaren ana karakterin yanındadır.
    - `ui.hint.click` ve ardından `ui.hint.stamina` ipuçları gösterilir. Run ~62.4 sn sonra Stamina bitince sona erer; Özet ekranı "Out of Stamina" nedenini gösterir.
    - Node ekranında ortada tek parlayan Node vardır: MajiMon Awakening (1 NC). Alınınca dallar açılır; ilk alımlar 1–2 NC'dir (Endurance I, Sharp Click I).
-2. **Dakika 1–12.7 — Kısa run'lar:**
+2. **Dakika 1–15 — Kısa run'lar:**
    - NajiMon satın alma ve Upgrade menüsü kılavuzlarla tanıtılır (aşağıda).
    - Her run birkaç Node aldırır; ilk Boss (F10) simülasyonda ~5. run'da kesilir. F11'de `ui.hint.stamina_region` tüketimin arttığını söyler.
    - **İpuçlarının yeri:** ipucu balonları ve bildirimler savaş alanının dışında, sol altta Stamina/HP kartının hemen üstünde ve sol üstte coin şeridinin altında durur; düşmanların geldiği sağ yarıyı kapatmaz (karar §18).
@@ -2213,7 +2228,7 @@ Sahip olunan ama fullenmemiş Node'un içinde altın **seviye çubuğu** (seviye
 5. **F100 — İlk Rebirth ve Fusion keşfi:**
    - Act 1 final ara sahnesi oynar ve Rebirth ekranı açılır. Elemental Fusion (Root) zorunlu ilk RC alımıdır.
    - Fusion masasındaki silik NovajiMon silueti oyuncuyu metinsiz biçimde ilk füzyona yönlendirir.
-   - Masa, eksik malzemeleri ayrı ayrı gösterir: NovajiMon ★, Evolved ★ A, Evolved ★ B, MonCoin (inceleme s.5).
+   - Masa, eksik malzemeleri ayrı ayrı gösterir: NovajiMon, Evolved A, Evolved B, MonCoin (inceleme s.5); alınmış tarif "On the field" yazar. Alınan tarifin **Fusion Power** satırı Upgrade sekmesinde ayrı bölümde çıkar.
 
 ### 12.5. Demo ve Test Kayıtları
 
@@ -2263,7 +2278,7 @@ Sahip olunan ama fullenmemiş Node'un içinde altın **seviye çubuğu** (seviye
 - **Yazı tipi:** arayüz Fredoka (başlık, buton, sayı) ve Nunito (gövde) kullanır; pixel font kullanılmaz. Oyun yalnızca İngilizce olduğundan font alt kümesi yalnızca Basic Latin (ASCII 32–126) ve şu sembolleri içerir: ★ × → – — … ·. Türkçe ya da başka dillerin harfleri gerekmez. Yeni bir sembol eklenecekse önce `content.EN_ALLOWED_NON_ASCII`'ye ve font alt kümesine eklenir.
 - **v1 metni:** aşağıdaki v1 alıntısındaki pixel arayüz ve pixel font ifadeleri yalnızca dünya katmanı için geçerlidir; arayüz için §12.2.1 geçerlidir.
 - **Sahne yerleşimi (dahili piksel):**
-  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır: 3 sütun × 4 satır (x 22–106), alt satırlar öndedir ve xN / ★ etiketleri her zaman en üstte çizilir. Her sınıf (ve her Fusion) tek gövdedir ve geldiği yuvada kalır (§13.2).
+  - Ana karakter x = 160'ta durur; ordu formasyonu onun solundadır: 3 sütun × 4 satır (x 22–106), alt satırlar öndedir; gövdelerin altında sayaç ya da ★ etiketi yoktur (Round 49, Round 56 E). Her sınıf (ve her Fusion) tek gövdedir ve geldiği yuvada kalır (§13.2).
   - Düşmanlar görüşün sağ kenarından 40 px içeride, ana karakterden haritanın doğuş mesafesi kadar uzakta (`Formulas.map_spawn_distance`, 300–600 px; §2.3) doğar (0.3 sn fade-in ile).
   - Yakın dövüşçüler ana karaktere 30 px, Arka Sıra 200 px kala durur (§3.2).
 
@@ -2315,7 +2330,7 @@ Efektler PixelLab'in VFX aracıyla kurulur ve hesaptaki **My effects** listesine
 
 **Sahne yoğunluğu testi:** "her türden tek büyük sprite" kuralı toplam tür sayısını sınırlamaz. Ordu 9 temel + 9 Evolved + 28 Fusion türüne kadar çıkabilir.
 
-- **Görünür ordu (karar 9 Aralık 2026):** oyuncunun sahip olduğu **her sınıf sahnede görünür**. Bir sınıf tek gövdedir: Evolved formu varsa o çizilir, temel birimleri aynı etikette sayılır (`★5 · x3`); Evolved yoksa temel form ve `xN` görünür. Her Fusion ayrı bir gövdedir. Böylece 9 sınıf ve Fusion'lar 12 yuvaya sığar; daha fazlası olursa en zayıf gövdenin yerini daha güçlü gelen alır, kalanlar "+N" rozetinde toplanır. Hasar hesabı bütün formları kapsar.
+- **Görünür ordu (karar 9 Aralık 2026):** oyuncunun sahip olduğu **her sınıf sahnede görünür**. Bir sınıf tek gövdedir: Evolved formu varsa o çizilir, yoksa temel form (etiket yok). Her Fusion ayrı bir gövdedir ve parçaları Evolved olarak yanında kalır (Round 56 E). Böylece 9 sınıf ve Fusion'lar 12 yuvaya sığar; daha fazlası olursa en zayıf gövdenin yerini daha güçlü gelen alır, kalanlar "+N" rozetinde toplanır. Hasar hesabı bütün formları kapsar.
 - **Sabit yer:** bir gövde sahneye geldiği yuvada kalır; yeni bir sınıf ya da form gelince kimse yer değiştirmez (yuvalar geliş sırasıyla, ana karaktere en yakın sütundan dolar). Boşalan yuva sıradaki yeni gelene verilir.
 - **Temel saldırıda ışın / mermi yok (karar 9 Aralık 2026):** Majimon'ların temel saldırısında hedefe uçan ışın çizilmez; saldırıyı Majimon'un saldırı klibi ve canavarın üstündeki vuruş efekti gösterir.
 - **Yetenek büyü gibi atılır (14 Aralık 2026 (2), kullanıcı isteği, MC Round 27):** Majimon yeteneğini kahramanın büyüsü gibi atar: sınıf renginde parlayan bir büyü kavisli yoldan 0.35 sn'de hedefe uçar, hasar, alan ve skill efekti büyü varınca gelir (`Army.casting`, `world_view.gd::_draw_casts`; sim yeteneği anında sayar).
@@ -2456,7 +2471,7 @@ Her element bölgesinin kendi parçası vardır; Act 2'de aynı elementin bölge
 | Autoload | Sorumluluk | Not |
 |---|---|---|
 | `GameData` | `data/*.json` dosyalarını açılışta bir kez okur; id → sözlük indeksleri kurar (`node_by_id`, `card_by_id`, `class_by_id`). Salt okunurdur. | Şema sürümü `params.version == "2.0"` değilse hata verir. |
-| `Formulas` | §3–§8'deki saf fonksiyonlar: `enemy_floor()`, `hp()`, `dmg()`, `moncoin()`, `nodecoin()`, `is_boss_floor()`, `is_milestone_floor()`, `region_index()`, `M(L)`, `V(L)`, `upgrade_cost()`, `upgrade_cost_bulk()`, `class_units()`, `evolve_cost()`, `floor_coin_units()`, `top_start_floor()`, `trail_waves()`, `trail_coin_scale()`, `can_afford()` (§15.2). Node fiyatı hesaplanmaz; `nodes.json` → `costs[]` okunur. | **Autoload değildir:** `class_name Formulas` + yalnızca `static func`; her yerden `Formulas.hp(F)` ile çağrılır. (Godot 4'te aynı adlı autoload ve `class_name` "hides an autoload singleton" hatası verir.) `test_vectors.json` ile birebir doğrulanır. |
+| `Formulas` | §3–§8'deki saf fonksiyonlar: `enemy_floor()`, `hp()`, `dmg()`, `moncoin()`, `nodecoin()`, `is_boss_floor()`, `is_milestone_floor()`, `region_index()`, `M(L)`, `V(L)`, `upgrade_cost()`, `upgrade_cost_bulk()`, `class_units()`, `evolved_units()`, `evolve_cost()`, `fusion_cost()`, `fusion_power_cost()`, `fusion_units()`, `floor_coin_units()`, `top_start_floor()`, `trail_waves()`, `trail_coin_scale()`, `can_afford()` (§15.2). Node fiyatı hesaplanmaz; `nodes.json` → `costs[]` okunur. | **Autoload değildir:** `class_name Formulas` + yalnızca `static func`; her yerden `Formulas.hp(F)` ile çağrılır. (Godot 4'te aynı adlı autoload ve `class_name` "hides an autoload singleton" hatası verir.) `test_vectors.json` ile birebir doğrulanır. |
 | `StatSystem` | Kaynaklardan (Node, kart, pasif, Rebirth, Eternal Power) stat toplar; §3.6 kuralını uygular. `mult(stat)`, `add(stat)`. | Her kaynak değişiminde "kirli" işaretlenir; bir sonraki sorguda yeniden hesaplanır. |
 | `Profile` | Kalıcı durum: Node seviyeleri, NC/MC/RC, Rebirth, Rebirth Node'ları, kesilen Boss'lar (Rekor Boss bunlardan hesaplanır), Fusion koleksiyonu, Endless rekoru, Ascension, Eternal Power, otomasyon anahtarları ve harcama kuralları (`automation`), ayarlar, şablonlar. | Tek doğruluk kaynağı; `SaveManager` bunu yazar. |
 | `RunManager` | Bir run'ın durum makinesi (§15.5): başlangıç katı (altı atlanır) → Cruise katları (Boss Pass) → New Ground katları (tek canavar akışı) → Boss → … → bitiş. Her 10 katta `pending_cards` 1 artar; kart seçimi oyun durumundan bağımsız bir katmandır (Select Card). MonCoin, ordu, kartlar, `card_rng`. | Run durumu `RunState` nesnesinde tutulur. |
@@ -2800,7 +2815,7 @@ IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … 
 | 2 | F10 zafer / yenilgi | Boss'a 0 kartla girilir; zaferde 1 kart hakkı doğar ve seçim ekranı kendiliğinden açılmaz. Yenilgide Boss ödülü ve kart hakkı 0'dır. Aynı döngüde ikinci kesim MC vermez, kart hakkı verir. |
 | 3 | Momentum Climb | Rekor Boss F50 ile Revive F41'de başlar ve Revive durağında bekler (düşman yok, Stamina azalmaz); seçenekler F1, F11, F21, F31, F41; F1 … F40 oynanmaz ve coin vermez (NodeCoin değişmez), 4 Boss Pass ve 4 kart hakkı gelir, MonCoin yalnızca Head Start'tan gelir; Remembered Path'in Boss'ları başlangıç açmaz; durak kaydedilip yeniden açılınca hiçbir şey iki kez ödenmez; Start Floor F41'i (Cruise) başlatır; seçilen başlangıç F11 yalnızca F1–10'u atlar; bölge ortası (F45) sunulmaz; Head Start'sız run da bitirilmiş bölgeden başlar (yalnızca parası yoktur); Head Start 2 iki katlık F1 MonCoin'i verir; Auto Floor Start durağı kendiliğinden bitirir. Trail Memory 5 ile Cruise katı 20 yerine 14 yuvadır ve katın MonCoin toplamı tam katla aynıdır (±1e-9). Ordunun 1.5 sn'de erittiği kat Overrun ile anında düşer ve Stamina harcamaz. |
 | 4 | Node fiyatı | Coin Gain I'in bütün seviyeleri tek tek ve toplu alındığında aynı toplamı verir (`costs[]` toplamı). |
-| 5 | R1 ve ilk Fusion | Masa açıktır ve malzemeler yeni ordudan gelir. 13 FajiMon ile Evolve sonrası 3 temel + 1 ★ kalır. Fusion, NovajiMon ve iki Evolved'dan birer ★ düşürür. Aynı tarif tekrarlanınca tek Fusion türünün ★'ı artar. |
+| 5 | R1 ve ilk Fusion | Masa açıktır ve parçalar yeni ordudan gelir: NovajiMon ve iki farklı element Evolve edilir, tarif bir kez alınır, parçalar Evolved kalır, Fusion Power satırı açılır; aynı tarif ikinci kez alınamaz (Round 56 E). |
 | 6 | R10 → F200 → Endless RC | F190 kapı Boss'u son Rebirth hakkını verir (run durmaz); F200 ilk Rebirth'ten beri açıktır. F200 Relic'i, Relic de Crown'u açar. F200→F250 ilk ilerleme +5 RC verir. F250'de kayıt yükleme +0, F210 tekrarı +0, F260'ın ilk kesimi +1 RC verir. |
 | 7 | Savaş modeli sapması | Sabit bir orduyla F30, F60 ve F100'de dörder tam kat (tek canavar akışı) oynatılır. Yetenek patlamaları kat sonuçlarını zamanlamaya duyarlı yapar; bu yüzden sim'de 4 katın, Godot'ta 8 tohum × 4 katın ortalaması alınır. Godot'taki ortalama kat süresi `sim.py::fight` sonucunun ±%15 içinde olmalıdır. Alınan hasar ±%30 içinde olmalıdır; F100'de bilinen model farkı yüzünden ±%70 (§16.7). Tam sayı vuruşları ve gerçek kontrol süreleri hasar gürültüsünü büyütür; katlar arası Majimon yeniden doldurma süresi senaryoda 2 sn sabittir ve iki tarafta da yetenek sayaçlarını doldurur. Kontrol etkilerinin gerçek etkisi `cc_factor` yaklaşımıyla karşılaştırılır; fark büyükse `ENEMY_ROLES.interval` değil, sınıfların `cc` değerleri güncellenir. |
 | 8 | Kart teklifi | Aynı tohumla 10 000 teklif üretilir. Nadirlik frekansları ağırlıkların ±%1 içinde olmalıdır. Kopya teklif ve uygunsuz kart görülmemelidir. |
@@ -2840,32 +2855,32 @@ IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … 
 
 `tools/sim_report.py` 6 farklı tohumla (1–6) tam oyunu F200'e kadar oynatır. Ayrıca tohum 1 için Endless'ı F999 Final Boss'una kadar sürdürür. Sonuçlar `tools/sim_results.json` dosyasına yazılır; aşağıdaki tablolar bu dosyadan üretilir.
 
-**Simülasyon oyuncusu** hızlı karar verir ve harcama algoritmasını kusursuz uygular. Gerçek oyuncunun süresi tahminen **×1.3–1.5** olur: menülerde düşünme, ara sahneler, manuel tıklama. Süre hedefleri bu yüzden "simülasyon saati" olarak okunmalıdır.
+**Simülasyon oyuncusu** hızlı karar verir ve harcama algoritmasını kusursuz uygular. Gerçek oyuncunun süresi tahminen **×1.3–1.5** olur: menülerde düşünme, ara sahneler, manuel tıklama. Süre hedefleri bu yüzden "simülasyon saati" olarak okunmalıdır. **Run arası süre (Round 56 E, 28 Aralık 2026):** sim her run'ın sonuna bitiş esi + Özet + Node ağacı için 45 sn + alınan Node seviyesi başına 2 sn ekler (en çok 90 sn; `sim.OVERHEAD_*`). Eski değer 10–40 sn idi; denge günlüğündeki gerçek oyunda (12–17 Aralık 2026, 191 ardışık run çifti) bu ara medyan 91 sn (çeyrekler 71–113) ölçüldü, sim hâlâ yaklaşık yarısını sayar.
 
 ### 16.2. Kabul Ölçütleri
 
 | Ölçüt | Hedef | Sonuç (6 tohum: min – maks) | Durum |
 |---|---|---|---|
-| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 2.05 – 2.42 (ort. 2.31) sa | ✘ |
-| F200 (Crown) süresi | 3.5–16.0 sa | 3.76 – 4.25 (ort. 4.16) sa | ✔ |
+| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 2.56 – 2.68 (ort. 2.62) sa | ✔ |
+| F200 (Crown) süresi | 3.5–16.0 sa | 4.42 – 4.81 (ort. 4.57) sa | ✔ |
 | İlk run süresi | 40.0–90.0 sn | 62.4 – 62.4 (ort. 62.4) sn | ✔ |
-| İlk Boss (F10) kesimi | 12.0–35.0 dk | 12.6 – 12.7 (ort. 12.7) dk, 5. run | ✔ |
-| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 4 – 4.4 (ort. 4.15) % | ✔ |
-| Normal Boss başına run, Act 1 (ort.) | — | 3.38 – 3.88 (ort. 3.58) | bilgi |
-| Normal Boss başına run, tüm oyun (ort.) | — | 1.67 – 1.88 (ort. 1.76) | bilgi |
+| İlk Boss (F10) kesimi | 12.0–35.0 dk | 15 – 15.1 (ort. 15) dk, 5. run | ✔ |
+| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 4.1 – 4.4 (ort. 4.28) % | ✔ |
+| Normal Boss başına run, Act 1 (ort.) | — | 3.38 – 3.88 (ort. 3.54) | bilgi |
+| Normal Boss başına run, tüm oyun (ort.) | — | 1.69 – 1.82 (ort. 1.75) | bilgi |
 | Normal Boss başına run (en kötü) | ≤ 12 | 5 – 5 (ort. 5) | ✔ |
-| Milestone Boss başına run | ≤ 14 | 0 – 5 (ort. 1.87) | ✔ |
-| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.5 – 1 (ort. 0.88) dk | ✔ |
-| Run içinde en uzun alımsız süre | ≤ 120 sn | 90.8 – 164 (ort. 107) sn | ✘ |
-| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 10.7 dk / 10.7 dk / 11.7 dk | ✔ |
-| Stamina bitince sona eren run | — | 46.2 – 55.3 (ort. 49.8) % | bilgi |
-| Act 1 run sayısı | — | 25 – 28 (ort. 26.7) | bilgi |
-| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 5.69 sa, 624 run, Final Boss: kesildi | ✔ |
-| Run süresi (medyan) | — | 3.8 – 4.2 (ort. 4.07) dk | bilgi |
-| Run başına kat (medyan) | — | 14 – 16 (ort. 15.1) | bilgi |
-| F200'e kadar toplam run | — | 47 – 52 (ort. 50.3) | bilgi |
+| Milestone Boss başına run | ≤ 14 | 0 – 6 (ort. 1.82) | ✔ |
+| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.3 – 0.6 (ort. 0.43) dk | ✔ |
+| Run içinde en uzun alımsız süre | ≤ 120 sn | 77.3 – 119 (ort. 94.5) sn | ✔ |
+| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 10.5 dk / 10.5 dk / 10.7 dk | ✔ |
+| Stamina bitince sona eren run | — | 43.8 – 56.2 (ort. 52.2) % | bilgi |
+| Act 1 run sayısı | — | 26 – 28 (ort. 26.7) | bilgi |
+| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 6.61 sa, 114 run, Final Boss: kesildi | ✔ |
+| Run süresi (medyan) | — | 4.1 – 4.4 (ort. 4.2) dk | bilgi |
+| Run başına kat (medyan) | — | 14.5 – 15 (ort. 14.9) | bilgi |
+| F200'e kadar toplam run | — | 47 – 51 (ort. 48.5) | bilgi |
 
-**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~4.47 dk) ve Act 1 ~26.7 run sürer; normal bir Boss Act 1'de ortalama ~3.58 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 2.31 saat ve F200 ≈ 4.16 saattir; gerçek oyuncu ×1.3–1.5 sürer.
+**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~4.68 dk) ve Act 1 ~26.7 run sürer; normal bir Boss Act 1'de ortalama ~3.54 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 2.62 saat ve F200 ≈ 4.57 saattir; gerçek oyuncu ×1.3–1.5 sürer.
 
 ### 16.3. Boss Başına Run Sayısı
 
@@ -2873,59 +2888,65 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 
 | Döngü | Boss | Tür | Run (ort.) | Run (en kötü) | İlk kesim (sa, ort.) |
 |---|---|---|---|---|---|
-| R0 | F10 | Normal | 5 | 5 | 0.21 |
-| R0 | F20 | Normal | 4 | 4 | 0.4 |
-| R0 | F30 | Normal | 3.33 | 4 | 0.6 |
-| R0 | F40 | Normal | 4.5 | 5 | 0.87 |
-| R0 | F50 | Milestone | 4.33 | 5 | 1.28 |
-| R0 | F60 | Normal | 3 | 4 | 1.6 |
-| R0 | F70 | Normal | 3 | 4 | 1.87 |
-| R0 | F80 | Normal | 2.67 | 4 | 2.04 |
-| R0 | F90 | Normal | 3.17 | 4 | 2.19 |
-| R0 | F100 | Milestone | 2.5 | 3 | 2.31 |
-| R1 | F50 | Milestone | 3.17 | 4 | 2.86 |
-| R1 | F100 | Milestone | 1.33 | 2 | 3.08 |
-| R1 | F110 | Kapı | 1.33 | 2 | 3.12 |
-| R1 | F120 | Normal | 1 | 1 | 3.14 |
-| R1 | F130 | Normal | 1 | 1 | 2.82 |
-| R1 | F140 | Normal | 1 | 1 | 2.84 |
-| R1 | F150 | Milestone | 1 | 1 | 2.86 |
-| R2 | F50 | Milestone | 1 | 1 | 3.38 |
-| R2 | F100 | Milestone | 1 | 1 | 3.55 |
-| R2 | F110 | Normal | 1 | 1 | 3.57 |
-| R2 | F120 | Kapı | 2 | 2 | 3.61 |
-| R2 | F130 | Normal | 1 | 1 | 3.63 |
-| R2 | F140 | Normal | 1 | 1 | 3.65 |
-| R2 | F150 | Milestone | 1 | 1 | 3.67 |
-| R2 | F160 | Normal | 1 | 1 | 3.69 |
-| R2 | F170 | Normal | 1 | 1 | 3.71 |
-| R2 | F180 | Normal | 1 | 1 | 3.73 |
-| R3 | F50 | Milestone | 2 | 2 | 3.46 |
-| R3 | F100 | Milestone | 1 | 1 | 3.61 |
-| R3 | F120 | Normal | 1 | 1 | 3.67 |
-| R3 | F130 | Kapı | 1 | 1 | 3.69 |
-| R3 | F140 | Normal | 1 | 1 | 3.71 |
-| R3 | F150 | Milestone | 1 | 1 | 3.74 |
-| R3 | F160 | Normal | 1 | 1 | 3.75 |
-| R3 | F170 | Normal | 1 | 1 | 3.78 |
-| R6 | F50 | Milestone | 2 | 2 | 3.04 |
-| R6 | F100 | Milestone | 2 | 2 | 3.16 |
-| R6 | F150 | Milestone | 1 | 1 | 3.26 |
-| R6 | F160 | Kapı | 1 | 1 | 3.28 |
-| R6 | F170 | Normal | 1 | 1 | 3.3 |
-| R8 | F150 | Milestone | 1 | 1 | 3.84 |
-| R8 | F170 | Normal | 1 | 1 | 3.88 |
-| R8 | F180 | Kapı | 1 | 1 | 3.9 |
-| R8 | F190 | Normal | 1 | 1 | 3.92 |
-| R9 | F50 | Milestone | 1 | 1 | 3.9 |
-| R9 | F100 | Milestone | 1 | 1 | 4.02 |
-| R9 | F150 | Milestone | 1 | 1 | 4.15 |
-| R9 | F180 | Normal | 0 | 0 | 4.21 |
-| R9 | F190 | Kapı | 0 | 0 | 4.23 |
-| R9 | F200 | Milestone | 0 | 0 | 4.25 |
-| R10 | F150 | Milestone | 2 | 2 | 4.03 |
-| R10 | F190 | Normal | 1 | 1 | 4.11 |
-| R10 | F200 | Milestone | 1 | 1 | 4.13 |
+| R0 | F10 | Normal | 5 | 5 | 0.25 |
+| R0 | F20 | Normal | 4 | 4 | 0.46 |
+| R0 | F30 | Normal | 3.17 | 4 | 0.67 |
+| R0 | F40 | Normal | 4.5 | 5 | 0.97 |
+| R0 | F50 | Milestone | 4.67 | 6 | 1.43 |
+| R0 | F60 | Normal | 3 | 3 | 1.76 |
+| R0 | F70 | Normal | 3.33 | 4 | 2.09 |
+| R0 | F80 | Normal | 2.5 | 3 | 2.27 |
+| R0 | F90 | Normal | 2.83 | 4 | 2.44 |
+| R0 | F100 | Milestone | 2.67 | 3 | 2.61 |
+| R1 | F50 | Milestone | 3 | 3 | 3.22 |
+| R1 | F100 | Milestone | 1.67 | 2 | 3.52 |
+| R1 | F110 | Kapı | 1.33 | 2 | 3.55 |
+| R1 | F120 | Normal | 1 | 1 | 3.57 |
+| R1 | F130 | Normal | 1 | 1 | 3.6 |
+| R1 | F140 | Normal | 1 | 1 | 3.58 |
+| R3 | F50 | Milestone | 2 | 2 | 3.83 |
+| R3 | F100 | Milestone | 1 | 1 | 4 |
+| R3 | F120 | Normal | 1 | 1 | 4.07 |
+| R3 | F130 | Kapı | 1 | 1 | 4.09 |
+| R3 | F140 | Normal | 1 | 1 | 4.11 |
+| R3 | F150 | Milestone | 1 | 1 | 4.13 |
+| R3 | F160 | Normal | 1 | 1 | 4.15 |
+| R3 | F170 | Normal | 1 | 1 | 4.21 |
+| R4 | F50 | Milestone | 1 | 1 | 3.86 |
+| R4 | F100 | Milestone | 1 | 1 | 4.03 |
+| R4 | F130 | Normal | 2 | 2 | 4.12 |
+| R4 | F140 | Kapı | 1 | 1 | 4.13 |
+| R4 | F150 | Milestone | 1 | 1 | 4.15 |
+| R4 | F160 | Normal | 1 | 1 | 4.18 |
+| R4 | F170 | Normal | 1 | 1 | 4.2 |
+| R4 | F180 | Normal | 1 | 1 | 4.21 |
+| R5 | F50 | Milestone | 1 | 1 | 3.81 |
+| R5 | F100 | Milestone | 1 | 1 | 3.96 |
+| R5 | F140 | Normal | 1 | 1 | 4.04 |
+| R5 | F150 | Milestone | 1 | 1 | 4.06 |
+| R6 | F150 | Milestone | 1 | 1 | 4.27 |
+| R6 | F160 | Kapı | 1 | 1 | 4.33 |
+| R6 | F170 | Normal | 0 | 0 | 4.35 |
+| R6 | F180 | Normal | 0 | 0 | 4.37 |
+| R6 | F190 | Normal | 0 | 0 | 4.39 |
+| R6 | F200 | Milestone | 0 | 0 | 4.41 |
+| R7 | F150 | Milestone | 1 | 1 | 4.3 |
+| R7 | F160 | Normal | 1 | 1 | 4.35 |
+| R7 | F170 | Kapı | 0 | 0 | 4.37 |
+| R7 | F180 | Normal | 0 | 0 | 4.39 |
+| R7 | F190 | Normal | 0 | 0 | 4.41 |
+| R7 | F200 | Milestone | 0 | 0 | 4.43 |
+| R8 | F150 | Milestone | 1 | 1 | 4.42 |
+| R8 | F170 | Normal | 1 | 1 | 4.46 |
+| R8 | F180 | Kapı | 1 | 1 | 4.48 |
+| R8 | F190 | Normal | 1 | 1 | 4.5 |
+| R9 | F150 | Milestone | 0 | 0 | 4.39 |
+| R9 | F180 | Normal | 0 | 0 | 4.46 |
+| R9 | F190 | Kapı | 0 | 0 | 4.47 |
+| R9 | F200 | Milestone | 0 | 0 | 4.49 |
+| R10 | F150 | Milestone | 1.5 | 2 | 4.66 |
+| R10 | F190 | Normal | 1 | 1 | 4.73 |
+| R10 | F200 | Milestone | 1 | 1 | 4.75 |
 
 Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; kabul ölçütüne dahildir.
 
@@ -2933,36 +2954,36 @@ Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilm
 
 | Döngü | Bu döngüyü oynayan tohum | Döngü süresi (sa, ort.) | Döngüdeki run (ort.) |
 |---|---|---|---|
-| R0 | 6 / 6 | 2.31 | 26.7 |
-| R1 | 6 / 6 | 0.87 | 12.2 |
-| R2 | 1 / 6 | 0.62 | 7 |
-| R3 | 4 / 6 | 0.53 | 6 |
-| R4 | 0 / 6 | — | — |
-| R5 | 0 / 6 | — | — |
-| R6 | 1 / 6 | 0.41 | 4 |
-| R7 | 0 / 6 | — | — |
-| R8 | 5 / 6 | 0.25 | 3 |
-| R9 | 1 / 6 | 0.38 | 3 |
-| R10 | 6 / 6 | 0.18 | 2.67 |
+| R0 | 6 / 6 | 2.62 | 26.7 |
+| R1 | 6 / 6 | 1 | 12.2 |
+| R2 | 0 / 6 | — | — |
+| R3 | 3 / 6 | 0.6 | 6 |
+| R4 | 2 / 6 | 0.6 | 5 |
+| R5 | 1 / 6 | 0.46 | 4 |
+| R6 | 1 / 6 | 0.22 | 3 |
+| R7 | 1 / 6 | 0.21 | 3 |
+| R8 | 2 / 6 | 0.3 | 3 |
+| R9 | 2 / 6 | 0.1 | 2 |
+| R10 | 6 / 6 | 0.17 | 1.67 |
 
-Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 2.31 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
+Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 2.62 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
 
 ### 16.5. Endless İlerlemesi (tohum 1)
 
 | İlk ulaşılan kat | Crown'dan sonra (sa) | Ascension | Toplam kazanılan RC | Eternal Power |
 |---|---|---|---|---|
-| F210 | 0.18 | 13 | 18 | 0 |
-| F250 | 0.18 | 13 | 18 | 0 |
-| F300 | 0.35 | 22 | 26 | 1 |
-| F350 | 0.35 | 22 | 26 | 1 |
-| F400 | 0.54 | 32 | 34 | 9 |
-| F500 | 0.75 | 43 | 43 | 18 |
-| F600 | 0.94 | 51 | 49 | 24 |
-| F700 | 1.67 | 71 | 59 | 34 |
-| F800 | 3.06 | 105 | 69 | 44 |
-| F900 | 4.24 | 135 | 79 | 54 |
-| F990 | 5.4 | 164 | 88 | 63 |
-| F999 (Final Boss) | 5.69 | 170 | 89 | 64 |
+| F210 | 0.19 | 13 | 18 | 0 |
+| F250 | 0.19 | 13 | 18 | 0 |
+| F300 | 0.38 | 22 | 26 | 1 |
+| F350 | 0.38 | 22 | 26 | 1 |
+| F400 | 0.54 | 29 | 32 | 7 |
+| F500 | 1 | 44 | 39 | 14 |
+| F600 | 2.03 | 74 | 49 | 24 |
+| F700 | 3.08 | 103 | 59 | 34 |
+| F800 | 4.21 | 133 | 69 | 44 |
+| F900 | 5.38 | 164 | 79 | 54 |
+| F990 | 6.42 | 192 | 88 | 63 |
+| F999 (Final Boss) | 6.61 | 198 | 89 | 64 |
 
 ### 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı)
 
@@ -2993,24 +3014,24 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 
 | Oyuncu tipi | Node alışkanlığı | İlk Boss | Act 1 | Crown (F200) | En uzun tıkanma | Node'suz run |
 |---|---|---|---|---|---|---|
-| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 12.7 dk | 2.33 sa, 26.7 run | 4.24 sa | 2 run / 0.1 sa (R0 F20) | 4.11 % |
-| En ucuzu alan | her zaman en ucuz seviyeyi alır | 10.6 dk | 2.54 sa, 26.7 run | 4.31 sa | 3 run / 0.2 sa (R0 F100) | 4.3 % |
-| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 10.6 dk | 3.77 sa, 33.3 run | 6.41 sa | 3 run / 0.2 sa (R0 F20) | 1.48 % |
-| En pahalıyı alan | alabildiğinin en pahalısını alır | 14 dk | 2.53 sa, 46 run | 5.58 sa | 8 run / 0.4 sa (R0 F40) | 6.36 % |
-| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 13 dk | 2.21 sa, 31 run | 3.88 sa | 4 run / 0.2 sa (R0 F100) | 3.63 % |
-| Cana yüklenen | önce Health dalı, artanla diğerleri | 13.8 dk | 2.79 sa, 30.7 run | 4.76 sa | 3 run / 0.3 sa (R0 F100) | 3.58 % |
-| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 13.7 dk | 2.59 sa, 29 run | 4.59 sa | 4 run / 0.5 sa (R0 F50) | 6.44 % |
-| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 12.8 dk | 2.38 sa, 28.3 run | 4.24 sa | 2 run / 0.1 sa (R0 F20) | 1.29 % |
-| Stamina almayan | Stamina gövdesine hiç dokunmaz | 9.31 dk | — | ulaşamadı (R0 F49) | 1779 run / 37.4 sa (R0 F49) | 93.6 % |
-| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 12.7 dk | 7.79 sa, 54.3 run | ulaşamadı (R6 F160) | 15 run / 3.6 sa (R5 F150) | 33.6 % |
+| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 15 dk | 2.61 sa, 26.3 run | 4.65 sa | 2 run / 0.1 sa (R0 F20) | 4.23 % |
+| En ucuzu alan | her zaman en ucuz seviyeyi alır | 12.4 dk | 2.89 sa, 28.3 run | 4.74 sa | 3 run / 0.2 sa (R0 F100) | 4.29 % |
+| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 12.4 dk | 3.71 sa, 32.7 run | 6.17 sa | 3 run / 0.2 sa (R0 F20) | 0.54 % |
+| En pahalıyı alan | alabildiğinin en pahalısını alır | 16.3 dk | 2.97 sa, 47.7 run | 6.81 sa | 7 run / 0.3 sa (R0 F40) | 6 % |
+| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 15.3 dk | 2.4 sa, 30.3 run | 4.73 sa | 2 run / 0.1 sa (R0 F20) | 3.89 % |
+| Cana yüklenen | önce Health dalı, artanla diğerleri | 16.1 dk | 3.11 sa, 31.3 run | 5.59 sa | 3 run / 0.2 sa (R0 F100) | 3.4 % |
+| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 16 dk | 2.95 sa, 30 run | 5.39 sa | 4 run / 0.5 sa (R0 F50) | 6.17 % |
+| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 15.1 dk | 2.58 sa, 27.7 run | 4.78 sa | 2 run / 0.1 sa (R0 F20) | 1.91 % |
+| Stamina almayan | Stamina gövdesine hiç dokunmaz | 11.6 dk | — | ulaşamadı (R0 F49) | 1181 run / 36.3 sa (R0 F49) | 91 % |
+| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 15 dk | 8.32 sa, 54.3 run | ulaşamadı (R6 F158) | 15 run / 3.8 sa (R5 F150) | 30.4 % |
 
 **Okuma:**
 
 - **Sıra önemsiz, ihmal önemli.** Planlı, en ucuzu alan ve rastgele alan oyuncu birbirine yakın sürede bitirir: her run'da bir şey alan oyuncu cezalandırılmaz. Tek dala yüklenen ya da yalnızca pahalı Node'u bekleyen oyuncu yavaşlar ama bitirir.
 - **Stamina almayan oyuncu Act 1'i bitiremez** (kullanıcı kararı: Stamina Node'u almadan derine gidilemez; Round 56 C'den beri F49'da kalır: tehdit rampası + bölge başında tam tüketim + geç Act 1 tüketim çarpanı. "Her oyuncu tipi Act 1'i bitirir" beklentisi bu tip için geçerli değildir; Endurance her an alınabildiği için çıkmaz değildir, MC kararı 28 Aralık 2026). Özet ekranı bitiş nedenine göre ne alınacağını söyler (`ui.summary.tip_exhausted`, `ui.summary.tip_death`), ipuçları Stamina dalını gösterir.
 - **Build yapmayan oyuncu Act 2'yi geçemez** (kullanıcı kararı): element sınıfı ve Evolve açmayan oyuncu ilk Rebirth'lerden sonra duvara toslar.
-- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 164 sn, en uzun run 10.7 dk'dır (Endless 11.7 dk).
-- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 12.1 dk'dır ve bu sürede alımsız dönem yoktur.
+- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 119 sn, en uzun run 10.5 dk'dır (Endless 10.7 dk).
+- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 12.5 dk'dır ve bu sürede alımsız dönem yoktur.
 
 **Gerçek motorda karşılaştırma:** aynı test Godot'ta bot ile de oynatılır (`game/tests/run_tests.gd`, `-- --only=playtest --until=crown`): bot yeni profilden başlar, Auto-Strike gibi vurur, harcama algoritmasıyla (§5.4) alır, kartları Auto-Pick kuralıyla seçer, Node'ları politikasına göre alır ve her Rebirth'ü yapar. İlk Boss, Act 1, Crown süreleri ve en uzun alımsız süre simülasyonla karşılaştırılır; fark büyükse önce simülasyon düzeltilir (§15.6).
 
@@ -3035,7 +3056,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | 13 | İlk Fusion'ın yolu ve en az 5 MC; masada eksik malzemeler (s.5) | R1'de masa açılır. Masa eksik malzemeleri ayrı gösterir. | §4.5, §12.4 |
 | 14 | DPS örneği gerçek statlara bağlansın (s.5) | Fusion DPS formülü sınıf statları, birim gücü ve aktarımla tanımlandı. | §4.5 |
 | 15 | Merge Mastery kararı (s.5) | Karar: Evolved güç, harcanan birimle orantılıdır. | §4.3 |
-| 16 | Sovereign's Decree çarpımsal patlaması, yıldız harcama paradoksu (s.5) | Toplamsal +%35 / ağırlıklı yıldız; Fusion ★ = 3. | §4.5 |
+| 16 | Sovereign's Decree çarpımsal patlaması, yıldız harcama paradoksu (s.5) | Toplamsal +%35 / form ağırlığı; Fusion = 3 (Round 56 E: yıldız kalktı, parçalar harcanmaz). | §4.5 |
 | 17 | NovajiMon darboğazı (s.5) | Run başına en fazla 20 Fusion; koleksiyon birden fazla run'a yayılır. | §4.5 |
 | 18 | Boss HP'si, oyuncu DPS'i, zırh ve ritim (s.6) | Boss HP/hasar/aralık/direnç, öfke, yetenek bütçesi ve simülasyon. | §3.4, §16 |
 | 19 | Kritik tavanı mı taban mı (s.6) | Sınıf kritiği tabandır; tek ortak tavan %100'dür. | §3.6 |
@@ -3077,7 +3098,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Dil | GDScript |
 | Run ortası çıkış | Kat başından devam |
 | Merge Mastery | Evolved güç harcanan birimle orantılıdır |
-| Yıldız kuralı | Toplamsal; Fusion ★ = 3 |
+| Yıldız kuralı | Yıldız Round 56 E ile kalktı (28 Aralık 2026); yerine form ağırlığı: toplamsal, Evolved 1, Fusion 3 |
 | Endless | Float + F999 tavanı |
 | Ana karakter HP'si | Upgrade menüsüne Hero Vitality eklendi |
 | Kart zamanlaması (7 Aralık 2026; önceki "Boss kesilince kart" kuralının yerine) | Kart Boss'tan bağımsızdır: run'da her 10 kat temizlenince 1 kart hakkı birikir. Seçim ekranı kendiliğinden açılmaz; HUD'daki **Select Card** butonundan oyuncu istediği an açar. Seçilmeyen haklar run sonunda silinir (§9.1). |
@@ -3132,7 +3153,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Denge v4, adım 4: otomasyon yalnızca geçilmiş katlarda** (9 Aralık 2026 (7); 10 Aralık 2026 (4) ile "rekorun payına kadar" kuralı, 10 Aralık 2026 (6) ile sınırsız en ucuzdan alım yerine geçti) | Otomatik alım (Upgrade, Majimon, Evolve, Fusion) Blitz ve Cruise'da çalışır, New Ground'da durur; yeni katlarda oyuncu alır (§5.4). "Sürtünmesiz otomasyon" sütunu bu sınırla güncellendi (§1.4). Auto-Pick Cards değişmedi. |
 | **Denge v4, adım 5: MonCoin'e anlamlı harcama** (9 Aralık 2026 (7)) | **Tüccar:** savaşılan F5, F15, … katlarında üç maldan biri (run boyu bonus; fiyat katın gelirine bağlı). **Skill Mastery:** sınıfa özel, pahalı skill hasarı satırı (§5.4.1). |
 | **Denge v4, adım 6: derin Node ağacı** (9 Aralık 2026 (7)) | 17 yeni Node (128 toplam): Kinship ve dört Bond (sınıf sinerjisi), üç **birbirini dışlayan** ödünleşimli çift (Glass Cannon / Iron Hide, Spellblade / Beastmaster, Marathoner / Plunderer), her Rebirth'le açılan altı Echo Node'u (§6.6). İlerleme hızı `node_cost_stretch` ile dengelendi. |
-| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~2.31 sa, F200 ~4.16 sa, Endless ~5.69 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
+| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~2.62 sa, F200 ~4.57 sa, Endless ~6.61 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
 | **Node simgeleri özelliğe göre** (10 Aralık 2026) | Her Node'un simgesi bulunduğu dala göre değil **verdiği özelliğe** göre seçilir ("Health dalında diye hepsi can simgesi olmasın"); aynı özelliği veren Node'lar aynı simgeyi kullanabilir. Simgeler PixelLab'te üretilir. Unlock Node'u o Majimon'un kendi görselini, Evolve Node'u Evolved görselini, Passive Node'u element amblemini gösterir (§13.1). |
 | **Adım 3 ve 5 görselleri PixelLab'te** (10 Aralık 2026) | Yetenek simgeleri, Boss'un zayıf noktası, sandık (kapalı / açık), tüccar ve altı malı PixelLab'te üretildi ("gerekli görselleri pixellab'da yap"). Haleler ve sersemleme yıldızları çizim olarak kalır. |
 | **Serbest tıklama** (10 Aralık 2026 (2)) | Oyuncu tıkladığı kadar vurur: elle vuruşta bekleme ve zamanlama yoktur (bekleme halkası kalktı); otomatik tıklayıcıya karşı tavan saniyede 10 vuruş. Taban hasar 2'ye indi, oyun başı DPS'i aynı kaldı (§3.7). | "Mouse vuruşunda oyuncu tıkladığı kadar vurabilsin… Tabi hile yapacak kişiler için buna bir minimum limit koyalım." |
@@ -3148,9 +3169,9 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Start Wave durağı** (10 Aralık 2026 (3)) | Kullanıcı: "Revive dedikten sonrada start wave gibi bişey ekleyelim ki kişi parasını harcayıp ekibini kursun." Revive'dan sonra harcanacak coin ya da kart varsa run durakta bekler (düşman yok, Stamina azalmaz), HUD'da Start Wave düğmesi ve ilk kez bir kılavuz çıkar. "Start/Play butonu yok" kararı yerinde: oyuna giriş yine Revive'dır, Start Wave run'ın içindeki ilk dalgayı başlatır. |
 | **Head Start ve Auto Wave Start Node'ları** (10 Aralık 2026 (3); Head Start miktarı 10 Aralık 2026 (4) ile değişti) | Kullanıcı: "Node'lara minimum bir başlama goldu node'u koyalım … Otomatik wave start node da koyalım." Head Start (5 seviye) her run'a başlangıç katının seviye başına 1 katlık MonCoin gelirini verir; Auto Wave Start (Auto şeridinde Wave anahtarı) durağı otomatik alımdan sonra kendiliğinden bitirir. |
 | **Element Affinity Node'ları** (10 Aralık 2026 (3)) | Kullanıcı: "node'lara farklı farklı elemental damage arttıran nodelar koymalıyız. böylelikle fusion yapmanın mantığı olur." Sekiz Node, her biri kendi Evolve Node'unun yanında, seviye başına +%40 element hasarı; Fusion iki elementinin bonusunu çarparak alır. Node sayısı 128. |
-| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~4.16 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
+| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~4.57 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
 | **Sürü: yüzlerce canavar, aynı coin** (10 Aralık 2026 (3)) | Kullanıcı: "oyun ilerledikle gelen yaratıkların sayıları yüzlerce olmalı … bir floorda kazanılan coin değişmez ama yaratık başına verdiği coin azaltılarak denge tutturulur." Her yuva bölge başına büyüyen bir pakettir (F160'ta 16 üye); üyeler kendi canını taşır (paket canı × max(1, üye × 0.3)); coin üyelere bölünür, katın coin'i aynı kalır. Ölçüm: önceden sınır katlarında bir dalga ~0,6 sn'de eriyordu ve canavarlar doğdukları yerde ölüyordu; şimdi sınırda dalga erime medyanı ~1,5 sn, p90 ~3,5 sn, Boss savaşı ~13 sn. |
-| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~2.31 sa, F200 ~4.16 sa). |
+| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~2.62 sa, F200 ~4.57 sa). |
 | **Sesler ve bölge müzikleri** (10 Aralık 2026 (3)) | Kullanıcı: "Oyuna sesleri ekle … bölümlere göre örnek müzikler de koy. Seslerin çok üst üste binmediğinden ve karmaşık olmadığından emin ol. Bana sormadan oyuna ekle." Ses tasarımı §13.3'te: 43 efekt, 14 parça (8 element bölgesi, köy, yıkık köy, kale, Boss, Ana Menü, Node ağacı), PixelLab ile üretildi; kopya sınırı, bekleme, öncelik, müzik kısma ve çapraz geçişle `Audio` autoload'u çalar. |
 | **Başlangıç yalnızca bitirilmiş bölgeden** (10 Aralık 2026 (4)) | Kullanıcı: "bir oyuncu 91. flooru açtığında 91den başlayamaz. 100. floor bossunu kesince 91. den başlayabilir. Yani Region bitince o Region'dan başlama özelliği açılır." Başlangıç seçenekleri F1 ve bu döngüde **oynanarak** bitirilmiş her bölgenin ilk katıdır (`Formulas.top_start_floor(Profile.cycle_cleared)`); Remembered Path'in kesilmiş saydığı Boss'lar başlangıç açmaz (Node'ları sıfırlanmış oyuncu oynamadığı bölgeden başlayıp ilk vuruşta ölüyordu). F1'in üstünden başlamak Head Start ister. Blitz / Cruise uzunluğu tablosu ve Blitz Path Node'ları kalktı. |
 | **Atlanan katlar coin vermez; başlangıç parası Node'dan** (10 Aralık 2026 (4)) | Kullanıcı: "91. kata kadar kazanacağı parayı vermek yerine node ağacından belirli bir coin ile başlamayı açsın … 91. flooru geçebileceği kadar bir para birimi olmalı … oyunu çok basitleştirmemeli ama oyuncu alt regionlarda tıkanıp kalmamalı." Atlanan katlar MonCoin ve NodeCoin vermez; kart hakları ve Boss Pass sayacı gelir. Head Start I (5 sv.), II (3 sv., eski Blitz Path I) ve III (2 sv., eski Blitz Path II) run'ı başlangıç katının seviye başına 3 / 8 / 20 katlık MonCoin geliriyle başlatır; Swift Return +10 kat. Miktar simülasyonla seçildi: Act 1 süresi eski toplu ödemeli düzenle aynı kalır (6.3–6.6 sa), hiçbir run başlangıç katında takılmaz. |
@@ -3195,12 +3216,13 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Kalabalık akış: canavarlar gruplar hâlinde gelir** (10 Aralık 2026 (7)) | Kullanıcı: "Hala testlerde canavar ölüm süresi 0.5 sn falan diyor … oyuncu yaratığı görmeden ölmüş falan oluyor … yaratıklar herzaman tek tek geliyor. Biri ölünce diğeri spawn oluyor … Özellikle Region'ların ilk floorlarında düz yaratıklar biraz uzun yaşamalı bir çoğu gelip karaktere vurabilmeli … F25'e geldiğinde ana karakterin öldüğünü ve kullanıcının Node farmı yaparak güçlenmeye çalıştığını görmeliyiz … F30'da boss olduğu için 1-2 run yapar ve bossu keser gibi bir mantık olmalı. Bunu exact bir kural gibi yapmamalıyız … hızlı yaratıklar slow yemediği sürece gelip ana karaktere vuracak cana falan sahip olmalı." Kat 3 grupta gelir (ilk katlarda grup 2 + (F − 1) yuvayla sınırlı); gruplar 7 sn arayla saate bağlı gelir, ordunun öldürme hızını beklemez; sahne boşsa sıradaki grup hemen gelir. Üyeler 0,6 sn içinde ayrı şeritlerden girer (17 Aralık 2026'da rastgele doğuşla kalktı); Sürü grubun arkasından koşar ve canı iki katına çıktı (Ön Sıra'nın %30'u → %60'ı). Harita kapasitesi 8 + 2/bölge (en çok 24); şerit sayısı kapasiteden ayrıldı (max(3, bölge), kamera aynı kaldı); canavar hızı haritayla büyür, her haritayı aynı sürede geçer. Daha çok canavar ulaştığı için düşman taban hasarı 1.2'ye (eskiden 2), Arka Sıra'nın hasar çarpanı 0,5'ten 0,3'e indi (gruplar hâlinde gelen Arka Sıra uzaktan hasarın çoğunu veriyordu; artık yarıdan fazlası yakın dövüşçülerden gelir). Ölçüm (sim, 10 tohum; Majimon yetenekleri oyundaki gibi patlama, §16.7): canavar ömrü medyanı bölge başında 0,2 → 1,2–1,8 sn, bölge sonunda 0,5 → 2,0–2,3 sn; ana karaktere vuran paket F21 %9, F25 %7, F27 %20, F29 %27, F30 Boss %31; Act 1 run'larının %85'i ölümle biter (eskiden %39; Stamina %30 → %9); kat başına ölüm riski bölge boyunca %6'dan %23'e çıkar; F21–30'da run'lar F25–F29'da ölmeye başlar, F30 Boss'u ortalama 3 denemede kesilir (eskiden 5,6), sonraki Boss'lar 1–1,1 denemede. İlk run 20 sn, ilk Boss 12,7 dk, Act 1 3,5 sa, F200 5,4 sa, run medyanı 2,6 dk (eskiden 6,1). Yetenek patlaması run başına Node ilerlemesini yavaşlattığı için NodeCoin tabanı 1 → 1.2, Resolve yükü %3 → %15 (en kötü normal Boss 13–16 → 10–11 run). Endless hasar büyümesi ×1.23 → ×1.2 (ulaşan tek canavar Max HP'yi aşıyordu; Crown → F999 2,6 sa). | §2.3, §3.1, §3.2 |
 | **Round 47: tek Majimon, alım yok, Q/W/E yok** (17 Aralık 2026) | Kullanıcı (MC'ye yazdığı kendi sözleri, INBOX Round 47; kullanıcı aynı gün "MC yapılacakları sana söyleyecek" dedi): "Majimon bölmesinden satın almayı kaldıralım. 1 adet majimon satın alınsın sonra evolve yapılacaksa evolve yapılsın. Maji mon güçlendirmesi sadece upgrade kısmından olsun …", "auto distribute'te kalksın. Majimon Node'u satın alındığında … o majimon direkt gelsin", "Kullanılabilir skilleri ve node'larını kaldıralım", "Floor yada boss atlandığında stamina dolmayı kaldıralım", "Oyuncu Node almadan oyuna para ile başlamamalı", "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin", "Yaratıkların tamamı random olarak generate olsun", "Boss vuruşları ve animasyonları hala tutmuyor. Region 2 bossu terse bakıyor." Evolve: "Oyuncu Evolve node'unu alacak ve sonra parası yettiğinde evolve yapabilecek. Her oyunda Temel Majimon ile başlayacak … Sonra bir node daha koyacağız o da Evolve hali ile başlamasını sağlayacak." Uygulanan: Boss vuruşu darbe karesinde ve Ironbark yönü (H), rastgele doğuş (G), Q/W/E yetenekleri kaldırıldı (C); sınıf başına tek Majimon, Evolve Node + MonCoin, Evolved Start (A+B), kat / Boss Stamina iadesi yok, başlangıç parası yalnızca Head Start, sert Upgrade tavanı 20 (D+E+F). Bu kararlar ordu sayısı, Auto-distribute, kendini ayarlayan kese, yumuşak tavan ve ana karakter yetenekleri kararlarının yerini alır. Kullanıcı: "Balance testi yapma onu ben kendim yapıcam." | §2.4, §2.6, §3.10, §4, §5 |
 | **Round 49: Evolve fiyatı sabit, "?" ipucusuz, sahnede sayaç yok, Focus / Spread baştan, rastgele türler** (17 Aralık 2026, kullanıcıdan MC aracılığıyla; AG R47-1 / R47-2) | Evolve fiyatı run'ın başlangıç katından alınır ve run boyu değişmez (çubuk geri gitmez); Evolve Node'u alınmadan "?" hiçbir ipucu göstermez ("oyuncu ne olacağını bilmesin"); sahnede temel MajiMon'un altında xN / Lv yazmaz; Focus / Spread her sınıfta baştan; otomasyon dışlama ipucu "never evolves"; Round 47 öncesi kayıttan devam eden run'da açık sınıfın MajiMon'u yoksa 1 temel gelir, hem temel hem ★ varsa ★ kalır (`RunManager.fix_old_army`); Boss yeteneğinin her vuruşu kahramanda efekt gösterir, Breath pozu dondurmaz, yetenek sürerken Boss'un normal vuruşu bekler; kattaki canavar türlerinin sırası rastgeledir (kullanıcı: "Yaratıkların tamamı random olarak generate olsun"; rol sayıları aynı). |
-| **Round 47 denge ayarı** (17 Aralık 2026; kullanıcı Round 47'de "rebalance (sim, done by VSCC)" dedi, denge testini kendisi yapar; Round 48: "the first run should not end in 20 s") | Sim ile: Boss canı ×200 (72'den; F10 Boss'u ilk denemede düşüyordu, şimdi ~5. run, ilk Boss ≥ 12 dk), Evolve ★ aşaması ×1.6 pahalı (4'ten; sert tavandan sonra MonCoin'in çıkışı ★ aşamalarıdır, ×4'te Act 1 sonunda 2–3 dk alım olmuyordu), Head Start I–III seviye başına 3 / 8 / 20 kat (10 / 25 / 60 run başında her satırı tavana çıkarıyordu), Stamina tüketim tabanı 0.27; ilk run hedefi 40–90 sn (önce 15–30). |
+| **Round 47 denge ayarı** (17 Aralık 2026; kullanıcı Round 47'de "rebalance (sim, done by VSCC)" dedi, denge testini kendisi yapar; Round 48: "the first run should not end in 20 s") | Sim ile: Boss canı ×200 (72'den; F10 Boss'u ilk denemede düşüyordu, şimdi ~5. run, ilk Boss ≥ 12 dk), Evolve ★ aşaması ×1.6 pahalı (4'ten; ★ aşamaları Round 56 E ile kalktı; sert tavandan sonra MonCoin'in çıkışı ★ aşamalarıdır, ×4'te Act 1 sonunda 2–3 dk alım olmuyordu), Head Start I–III seviye başına 3 / 8 / 20 kat (10 / 25 / 60 run başında her satırı tavana çıkarıyordu), Stamina tüketim tabanı 0.27; ilk run hedefi 40–90 sn (önce 15–30). |
 | **Round 52: Stamina run içinde hiç artmaz, Trail Ration, Upgrade Cap I'in yeri, Boss vuruşu** (17 Aralık 2026, MC kararları; AG R47-3 / R47-4, MC Round 51) | Run içinde Max Stamina büyüyünce (kart, Node, Boss basamağı) yalnızca Max büyür, mevcut Stamina artmaz; tüccarın Trail Ration'ı +%10 Max Stamina yerine run boyu Stamina tüketimi −%15 verir (yoksa boş kalırdı). Upgrade Cap I artık Head Start gerektirmez: Head Start I ile aynı ebeveyne (Armor I) bağlanır, Head Start II Head Start I'e bağlanır (fiyatlar aynı; Auto-Upgrade / Auto Floor Start bir hücre sola). Kullanılmayan Q/W/E sesleri silindi. Boss yetenek oynatırken normal vuruşu kurulmaz; yetenek bitince tam bir kurulumla başlar (bütçe korunur). |
 | **Round 56 A: vuruş ve efekt aynı anda** (28 Aralık 2026; kullanıcı: "efekt görünmeden hasar gelmesi sorunu giderildi mi netleştirilmeli", "Benden onay almadan her şeyi düzeltin"; plan MC + AG + VSCC, Round 55 / 56) | Ölçüm: can düşüşlerinin hepsinde aynı adımda bir işaret vardı, tek gerçek gecikme Arka Sıra'nın atışıydı (can düşer, mermi 0,18 sn sonra varırdı). Artık atış önce uçar, can mermi varınca düşer (canavarı o arada ölse de mermi varır; `CombatSim.shots`). Wave Blast Boss'tan çıkıp ana karaktere yürüyen bir dalgadır (vardığı an vurur), Laser Rain'in her ışını önce yerini işaretler sonra iner. Ana karakterin üstünde her vuruşta kırmızı "-N" çıkar (aynı anın vuruşları toplanır), vurulma pozu büyü atarken de oynar, efektler Minimal'de de renk parlaması + sade bir patlama kalır, Boss darbelerinin patlaması 1,5 kat büyüktür. | §3.4, §13.2 |
 | **Round 56 B: Boss'un sakin açılışı, sonra Öfke** (28 Aralık 2026; kullanıcı: "Boss'ların yetenek kullanması için belirli bir sürenin geçmesi gerekiyor. Örneğin kesilemediğinde 20–30 saniye sonra Rage moduna geçip skill atabilir... Böylece ilk katlardaki boss'ların aşırı hasar çıkarması engellenir"; plan MC + AG + VSCC. "Yetenekler savaşın 0. saniyesinden sayılır" kuralının yerine geçer) | Savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde (25 sn; bölge 5'ten sonra bölge başına −2 sn, en az 15 sn: geç Boss'lar hızlı kesilir, süre aynı kalsa yetenek hiç görülmezdi) Boss yalnızca düz vurur. Süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'tan kırmızı halkalar, kükreme): yetenek sayaçları o an başlar, ilk yüklü saldırı 6 sn sonra yüklenir. Eski 60 sn'lik hasar artışı aynı Öfke'nin ikinci adımıdır (aynı rozet, çarpanıyla); `boss_dmg_mult` değişmedi. Ölçüm (`--only=boss_dps`, 60 sn, zırhsız): yüklü saldırıları hiç kesmeyen oyuncu %17–29 daha az, hepsini kesen %14–21 daha çok hasar alır (daha az sersemletme). | §3.4, §3.10 |
 | **Round 56 C: normal katlar yeniden önemli** (28 Aralık 2026; kullanıcı: "Oyun hâlâ boss rush gibi hissettiriyor; boss dışında oyuncuyu zorlayan bir yapı eksik. Yeni haritaya geçildiğinde ne stamina tükeniyor ne de yaratıklar gelip saldırabiliyor; bu durum düzeltilmeli"; plan MC + AG + VSCC. 13 Aralık 2026 (9) "tek Boss can eğrisi, bölge istisnası yok" kuralının yerine geçer) | 1) Overrun yalnızca Rekor Boss'a kadar; New Ground hep savaşılır. 2) Bölge başı rampası: canavar canı / hasarı ilk katta %70 (önce %50), Stamina tüketiminde rampa yok. 3) Tehdit rampası: normal canavarlar F5'ten F25'e doğrusal artarak can ×2.1, hasar ×1.3; saldıran sınırı 4 kalır. 4) Arka Sıra vuruşu 0,3 → 0.6. 5) Stamina tüketimi F50–F100 arası bölge başına ek ×1.5 (F100'de ×7.59), F120'de 1'e döner; Endurance Node'ları ve `run_fatigue` aynı. 6) Act 1 Region Boss canı bölgeye göre: ×1 / ×0.85 / ×0.7 / ×0.85 / ×1 / ×1.3 / ×1.65 / ×1.7 / ×1.4 / ×1.7 (erken Boss'lar 4–5 deneme istiyordu, F60–F89 1–2 denemede geçiliyordu); Act 2'de 1. Hedef: yenilen run'ların ~%30–40'ı normal katlarda (canavar ya da Stamina) bitsin. | §2.3, §2.4, §2.6, §3.4 |
 | **Round 56 D: Node ağacı** (28 Aralık 2026; kullanıcı: "Node fiyatları seçim sırasına göre dinamik olsun", "F90'a 4 Evolve ile gelinsin", "satırlar erken tavana vuruyor") | (1) `evolve_<sınıf>`'ın üst Node'u `unlock_<sınıf>`; Air / Void / Death'in Unlock'u Fire / Earth / Light'ın Unlock'una bağlı. (2) MutateCoin Boss başına 1 ve Node başına 1 kalır; Unlock ayrıca açılış sırasına göre NodeCoin ister (0 / 2K / 13K / 80K / 500K / 3M / 20M / 120M); NovajiMon Evolve 20K NodeCoin, MutateCoin yok. (3) Alım sırasına göre fiyat: Passive / Affinity / Evolved Start sınıfın yuvasına göre (`Formulas.class_slot` / `node_slot_cost`); karo gerçek fiyatı, kilitli sınıf sıradaki yuvanın fiyatını gösterir. (4) Profil sırayı ve ödeneni saklar; respec tam ödeneni geri verir ve sırayı siler, şablon sırasını yeniden oynar, Rebirth sırayı siler; eski kayıt ağaç sırasını alır, yeniden ücretlendirilmez (kayıt sürümü 2). (5) Upgrade Cap I 5 × +20 (tavan 120), Upgrade Cap II üst Node'u Upgrade Cap I, 5 × +30 (tavan 270). "MC Node'ları her zaman yalnızca 1 MutateCoin" ve "Evolve için Passive gerekir" kurallarının yerine geçer. | §6.1, §6.4, §5.2 |
+| **Round 56 E: Evolve ve Fusion tek alım, ★ yok** (28 Aralık 2026; kullanıcı: "Evolve bir kez alınsın, yıldızları kaldıralım", "Fusion'da parçalar harcanmasın"; MC planı, AG'nin "yoldan bağımsız" şartıyla) | (1) **Evolve tek alımdır:** fiyatı run'ın başlangıç katının 2 katlık geliri (büyüme yok), gücü ×2; ★ aşamaları kalktı. (2) **Sınıfın tek satırı** Evolve'dan sonra yerinde "<Evolved> Power" olur; temel seviyeler geçerlidir ve "Lv 0/40 · +30 base" biçiminde gösterilir. Güç ve fiyat yalnızca **toplam** seviyenin fonksiyonudur (`Formulas.evolved_units`): Evolved form her 10 seviyede ×1.05 ek güç alır; Evolved satırın tavanı Upgrade Cap + 20. Lv 0'da, Lv 50'de ya da tavanda Evolve etmek aynı güce ve aynı toplam maliyete varır. (3) **Fusion tarif başına tek alımdır** (6 katlık gelir); parçalar harcanmaz ve Evolved kalır. Act 2'de MonCoin'in gideceği yer olarak her tarifin tavansız **Fusion Power** satırı eklendi (`fp:<tarif>`: 3 katlık gelir × 1.6^L, çarpan 1 + L). (4) **Form ağırlığı** Evolved 1, Fusion 3: Star Resonance Evolved ×(1 + 1), Fusion ×(1 + 1 × 3); Sovereign's Decree +%35 / ağırlık. Twin Evolution: %25 şansla +5 bedava seviye. Merge Mastery Evolve fiyatını düşürür; Evolved Start o sınıfı Evolved başlatır; yeni tarif harcama sırasında Evolve gibi tartılan bir adaydır ("Fusion en son" kalktı). (5) ★ arayüzden, metinlerden ve sahneden kalktı. Eski kayıt (sürüm 3): yıldızı olan sınıf Evolved, yıldızı olan Fusion alınmış sayılır; satırlar yeni güç eskisinden düşük olmayacak kadar yükseltilir. (6) AG R56-C: `stamina_late_fade_floors` 20 → 35. (7) **Sim saati:** run arası süre 10–40 sn → 45–90 sn (denge günlüğündeki 191 gerçek run çiftinin medyanı 91 sn; sim yaklaşık yarısını sayar). Savaşlar ve fiyatlar değişmedi. | Yıldızlar iki ayrı sayaçtı (Evolved ★, Fusion ★) ve Fusion parçayı harcayıp geri temel forma çeviriyordu: oyuncu neyin güçlendiğini izleyemiyordu. Eski sistemde ★ aşamaları sınırsız bir MonCoin çukuruydu (geç Act 2 run'ında medyan 178 Evolved ★ + 1720 Fusion ★); sabit bir "ağırlık başına" değer bunu karşılayamaz, bu yüzden çukur Fusion Power satırı oldu. Sim (6 tohum, `planned`): Act 1 ~2.62 sa, F200 ~4.57 sa. Bu satır "Yıldız kuralı: toplamsal; Fusion ★ = 3", "Evolve ★ aşamaları" (Round 47 B) ve "Fusion en son" kurallarının yerine geçer. |
 | **Act 2 Boss canı arttı** (10 Aralık 2026 (5)) | Kullanıcı: "Tamam önerilerini yap" (öneri: Act 2 Boss'ları 0.1–10 sn'de düşüyordu). Act 2 Boss canı bölge başına ×1.2 (önce ×1.15; F200 Boss'u ×4 yerine ×6.2). ×1.25 denendi: zayıf build'ler F200 Boss'unda 1.4–3.7 saat takılıyordu, ×1.2'de en uzun takılma 1 saatin altında kaldı. | §7.1 |
 
 ### 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı)
@@ -3218,12 +3240,12 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Stamina ayrıntıları (Denge v3) | Tüketim F21'den sonra da her bölgede ×2.2 büyür; Blitz ve Boss savaşı Stamina harcamaz; Boss kesimi ve Boss Pass Stamina'yı doldurur; F100'den itibaren kesilen her Region Boss Max Stamina'yı ×1.4 yapar (Rekor Boss basamağı; Rebirth çarpanı yok, Denge v3.1); tüketim azaltma tabanı ×0.4 | Kullanıcının "F10'da neredeyse sınırsız, F11'de yine zor" ritmi her bölgede tekrar etsin: her bölge kendi Endurance Node'unu ister. Boss'ta tüketim olmaması "Boss'la canı sayesinde savaşır" isteğinin karşılığıdır. Blitz'in ücretsiz olması tırmanışı ≤ 5 dk tutar. |
 | Tam sayı yöntemi (Denge v3) | Ağırlıklı yuvarlama: 5.4 → %60 5, %40 6; en az 1. Havuzlar en yakın tam sayı; DoT ve yenilenme birikimli; 1000 altındaki fiyatlar tam sayı | Beklenen değer korunur, böylece simülatör ve formüller aynı kalır; yüzde bonusları küçük sayılarda da hissedilir (hep aşağı yuvarlama +%20'yi yok ederdi). |
 | Düşük sayılı oyun başı (Denge v3) | Mouse tabanı 2, F1 düşmanı 15 can / 1.2 hasar; ilk Node'lar düz bonus (+1 hasar, +5 can, +8 Stamina) | Küçük tam sayılar okunur ve her +1 hissedilir (Nodebuster yaklaşımı); yüzde çarpanları sayılar büyüyünce gelir. |
-| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~3.58 run, ama run medyanı ~4.47 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
+| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~3.54 run, ama run medyanı ~4.68 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
 | Ölü zamanlar (Denge v3) | Dalga arası 1 sn (10 Aralık 2026 (5) ile dalga kalktı), kat geçişi 2 sn, Cruise taban uzunluğu kısaldı, düşmanlar ~%25 hızlı | Stamina saniyeyle harcandığı için bekleme süreleri oyuncuya ceza gibi gelmesin. |
-| Crown bonusu (Denge v3.1) | Crown 5 Ascension seviyesi verir; Ascension düşmanı F186 statlarına kadar geri çeker (F186 üstündeki Act 2 katları dahil). Stamina'da ek Crown basamağı yok. | Önceki dengede ilk Endless Boss'u duvar olmasın diye Stamina bütçesi büyütülmüştü; bu, ilk Endless run'ını 2 saatlik bir sürünmeye çeviriyordu. Yeni kuralla ilk Endless run'ı ~10.4 dk sürer. |
+| Crown bonusu (Denge v3.1) | Crown 5 Ascension seviyesi verir; Ascension düşmanı F186 statlarına kadar geri çeker (F186 üstündeki Act 2 katları dahil). Stamina'da ek Crown basamağı yok. | Önceki dengede ilk Endless Boss'u duvar olmasın diye Stamina bütçesi büyütülmüştü; bu, ilk Endless run'ını 2 saatlik bir sürünmeye çeviriyordu. Yeni kuralla ilk Endless run'ı ~10.7 dk sürer. |
 | Yumuşak Upgrade tavanı (Denge v3.1) | Tavan alımı durdurmaz; tavanın üstündeki n. seviye ×1,2^n pahalıdır (§5.2) | Kullanıcı kuralı "oyuncu 2–3 dk boyunca hiçbir şey satın almadan kalmamalı". Sert tavanda Act 2'de toplam ~4.6 saat alımsız geçiyordu (oyuncu tipi testi, §16.8). |
-| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 10.7 dk. |
-| Blitz hızı (Denge v3.1; Denge v4 ile Blitz savaşsız tek sahne oldu, 10 Aralık 2026 (3) ile sahne kalktı) | Ezici güçle düşen kat 0.3 sn; Blitz katları Revive anında ödenir | Endless'ta F900'e yeniden tırmanış 8 dakikayı buluyordu; medyan ~0.05 dk'ya indi. |
+| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 10.5 dk. |
+| Blitz hızı (Denge v3.1; Denge v4 ile Blitz savaşsız tek sahne oldu, 10 Aralık 2026 (3) ile sahne kalktı) | Ezici güçle düşen kat 0.3 sn; Blitz katları Revive anında ödenir | Endless'ta F900'e yeniden tırmanış 8 dakikayı buluyordu; medyan ~0 dk'ya indi. |
 | Özet ekranı önerisi (Denge v3.1) | Run Stamina ile bittiyse Endurance, ölümle bittiyse Vitality / Attack Node'ları önerilir | Oyuncu tipi testinde Stamina dalına hiç dokunmayan oyuncu F1'de kalıyor; oyun nedenini söylemeli. |
 | Kayıt klasörü (kullanıcı onayı, 8 Aralık 2026) | `use_custom_user_dir`: kayıtlar `%APPDATA%/Majimon` (macOS `~/Library/Application Support/Majimon`) altındadır | Steam Auto-Cloud kuralı Godot'un genel klasörüne değil oyunun kendi klasörüne yazılır. |
 | Geliştirici test profilleri (kullanıcı kararı, 8 Aralık 2026) | F12 menüsünden yüklenen test profili hiçbir zaman kaydedilmez; oyun yeniden açılınca oyuncunun kendi kaydı döner | Test profili oyuncunun yuvasının üstüne yazılmasın. |
@@ -3373,7 +3395,7 @@ Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozm
 
 Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.csv` dosyasından okunur (§0.2, §14.6). Bu bölüm o dosyanın okunabilir özetidir ve aynı kaynaktan (`content.py`) üretilir. `{ad}` biçimindeki parçalar çalışma zamanında doldurulur. Sınıf, Fusion, bölge ve canavar adları zaten İngilizcedir; ilgili tablolarda (§4, §10) oldukları gibi kullanılır.
 
-### 21.1. Arayüz Metinleri (`ui.*`, 383 anahtar)
+### 21.1. Arayüz Metinleri (`ui.*`, 389 anahtar)
 
 | Anahtar | Oyundaki metin (EN) |
 |---|---|
@@ -3483,11 +3505,12 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.majimon.evolve` | Evolve |
 | `ui.majimon.only_unlocked` | Only unlocked classes |
 | `ui.majimon.evolve_cost` | Evolve · {cost} |
-| `ui.majimon.star_cost` | ★{stars} · {cost} |
+| `ui.majimon.evolved_done` | Evolved |
 | `ui.majimon.evolve_unknown` | ? |
 | `ui.majimon.evolve_tip` | Pay MonCoin to evolve this MajiMon for the rest of the run. The bar fills as your MonCoin nears the price. |
-| `ui.majimon.on_field` | {form} ★{stars} on the field |
-| `ui.majimon.evolved` | {form} evolved! ★{stars} |
+| `ui.majimon.on_field` | {form} on the field |
+| `ui.majimon.evolved` | {form} evolved! |
+| `ui.majimon.evolved_twin` | {form} evolved! Twin Evolution: +{levels} Power levels |
 | `ui.majimon.focus` | Focus |
 | `ui.majimon.spread` | Spread |
 | `ui.majimon.target_tip` | Focus: the whole volley hits one enemy. Spread: the bolts split across nearby enemies. Click to switch. |
@@ -3495,6 +3518,10 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.upgrade.passives` | Passives |
 | `ui.buy.detail_passive` | Lv {level}/{cap} · power ×{mult} |
 | `ui.buy.detail_skill` | Lv {level}/{cap} · skill ×{mult} |
+| `ui.buy.detail_evolved` | Lv {level}/{cap} · +{base} base |
+| `ui.buy.detail_fusion` | Lv {level} · power ×{mult} |
+| `ui.upgrade.fusion` | Fusion Power |
+| `ui.upgrade.fusion_row` | {name} Power |
 | `ui.upgrade.skills` | Skill Mastery |
 | `ui.fusion.inventory` | Inventory |
 | `ui.fusion.table` | Fusion Table |
@@ -3502,22 +3529,23 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.fusion.favorites` | Favorites |
 | `ui.fusion.fuse` | Fuse |
 | `ui.fusion.missing` | Missing: {items} |
-| `ui.fusion.fee` | Fee: {cost} MonCoin |
+| `ui.fusion.fee` | Price: {cost} MonCoin |
+| `ui.fusion.owned` | On the field |
 | `ui.fusion.reserve` | Fusion Reserve |
-| `ui.fusion.reserve_tip` | Auto-buy keeps {pct}% of MonCoin for Fusion fees. |
+| `ui.fusion.reserve_tip` | Auto-buy keeps {pct}% of MonCoin for Fusion recipes. |
 | `ui.fusion.exclude` | Excluded Classes |
 | `ui.fusion.exclude_tip` | Auto-buy never evolves these classes. |
 | `ui.fusion.ready` | Ready |
 | `ui.fusion.unknown` | ??? |
 | `ui.fusion.undiscovered` | Undiscovered recipe |
-| `ui.fusion.pick` | Pick NovajiMon and two Evolved Majimon. Each gives one star; a MajiMon left without stars returns to its base form. |
+| `ui.fusion.pick` | Pick two Evolved MajiMon; NovajiMon joins them. You buy a recipe once per run and its parts stay on the field. |
 | `ui.fusion.discovered` | Discovered {count}/{total} |
 | `ui.fusion.favorite_tip` | Click a discovered recipe to add it to Favorites. |
 | `ui.fusion.no_favorites` | No favourites yet. Add them in the Collection. |
 | `ui.fusion.auto` | Auto-Fusion Favorite |
-| `ui.fusion.auto_tip` | Fuses favourites when stars and MonCoin are ready. |
+| `ui.fusion.auto_tip` | Buys favourites once their parts are Evolved and the MonCoin is there. |
 | `ui.fusion.more` | +{count} |
-| `ui.fusion.made` | {name} ★{stars} |
+| `ui.fusion.made` | {name} joined the field |
 | `ui.card.title` | Choose a Card |
 | `ui.card.reroll` | Reroll ({count}) |
 | `ui.card.double` | Double Card! Choose one more. |
@@ -3725,7 +3753,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.guide.evolve.title` | Ready to Evolve |
 | `ui.guide.evolve` | You can afford to Evolve this MajiMon. Click Evolve: it becomes its stronger Evolved form for the rest of this run. |
 | `ui.guide.fusion.title` | Fusion is possible |
-| `ui.guide.fusion` | NovajiMon and two Evolved Majimon can become one Fusion. Open the Fusion tab and choose a recipe. |
+| `ui.guide.fusion` | NovajiMon and two Evolved MajiMon can make a Fusion. Open the Fusion tab and choose a recipe: you buy it once, its parts stay, and it gets its own Power row. |
 | `ui.guide.chest.title` | A chest dropped! |
 | `ui.guide.chest` | Click the chest before it fades. It holds extra MonCoin and NodeCoin of this floor. Nothing opens it for you. |
 | `ui.guide.charge.title` | The Boss is charging! |
@@ -3857,7 +3885,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Enemy Rush | Enemy walk speed +20% per level (faster farming). |
 | Node Harvester II | NodeCoin gain +35% per level. |
 | VajiMon Passive | Activates the VajiMon Mouse Attack Area passive. |
-| Merge Mastery | Evolve and every later ★ stage cost -8% MonCoin per level. |
+| Merge Mastery | Evolve costs -8% MonCoin per level. |
 | Coin Gain III | MonCoin gain +100% per level. |
 | Evolve: SinjiMon | Unlocks VajiMon → SinjiMon evolution. |
 | Head Start III | Each run starts with 20 more floors' MonCoin income of its start floor per level. |
@@ -3890,15 +3918,15 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Light Affinity | Light damage +40% per level: LajiMon, its Evolved form and every Fusion with Light. A Fusion multiplies the bonuses of both its elements. |
 | Death Affinity | Death damage +40% per level: DajiMon, its Evolved form and every Fusion with Death. A Fusion multiplies the bonuses of both its elements. |
 | Double Card | 20% chance to pick a 2nd card from the same offer after a boss. |
-| Evolved Start: NovajiMon | Every run starts with NajiMon already evolved into NovajiMon (★1). |
-| Evolved Start: TsujiMon | Every run starts with WajiMon already evolved into TsujiMon (★1). |
-| Evolved Start: VerjiMon | Every run starts with LiajiMon already evolved into VerjiMon (★1). |
-| Evolved Start: InfajiMon | Every run starts with FajiMon already evolved into InfajiMon (★1). |
-| Evolved Start: HurjiMon | Every run starts with AajiMon already evolved into HurjiMon (★1). |
-| Evolved Start: QuajiMon | Every run starts with EajiMon already evolved into QuajiMon (★1). |
-| Evolved Start: SinjiMon | Every run starts with VajiMon already evolved into SinjiMon (★1). |
-| Evolved Start: RadjiMon | Every run starts with LajiMon already evolved into RadjiMon (★1). |
-| Evolved Start: ReajiMon | Every run starts with DajiMon already evolved into ReajiMon (★1). |
+| Evolved Start: NovajiMon | Every run starts with NajiMon already evolved into NovajiMon. |
+| Evolved Start: TsujiMon | Every run starts with WajiMon already evolved into TsujiMon. |
+| Evolved Start: VerjiMon | Every run starts with LiajiMon already evolved into VerjiMon. |
+| Evolved Start: InfajiMon | Every run starts with FajiMon already evolved into InfajiMon. |
+| Evolved Start: HurjiMon | Every run starts with AajiMon already evolved into HurjiMon. |
+| Evolved Start: QuajiMon | Every run starts with EajiMon already evolved into QuajiMon. |
+| Evolved Start: SinjiMon | Every run starts with VajiMon already evolved into SinjiMon. |
+| Evolved Start: RadjiMon | Every run starts with LajiMon already evolved into RadjiMon. |
+| Evolved Start: ReajiMon | Every run starts with DajiMon already evolved into ReajiMon. |
 | Kinship | Majimon damage +2% per level for every different Majimon class on the field. |
 | Radiant Bond | While the FajiMon and LajiMon classes are both on the field, both deal +20% damage per level. |
 | Glass Cannon | All damage +35%, Max HP -30%. Cannot be taken with Iron Hide. |
@@ -3923,17 +3951,17 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 |---|---|
 | Elemental Fusion (Root) | Unlocks the Fusion tab, the 3-slot Fusion Table and the Fusion Collection. Mandatory first pick. |
 | Veteran Squad | Every run, each MajiMon's Power row starts at level 3. |
-| Auto-Evolve | While Auto-Upgrade is on, Evolve and later ★ stages are bought too, cheapest first. |
+| Auto-Evolve | While Auto-Upgrade is on, Evolve is bought too (once per MajiMon; it saves up when the price is near). |
 | Swift Return | Every run starts with 10 more floors' MonCoin income of its start floor (adds to Head Start). |
-| Auto-Fusion Favorite | Auto-fuses favourite recipes when stars and MonCoin are ready. |
+| Auto-Fusion Favorite | Buys favourite Fusion recipes on its own once their parts are Evolved and the MonCoin is there. |
 | Auto-Node Architect | At run end, auto-buys the selected Node Template cheapest-first. |
 | Mutate Abundance I | Each Region Boss first kill drops 2 MutateCoin instead of 1. |
 | Remembered Path | After Rebirth, Bosses up to 50 floors below the highest Gate Boss you cleared count as defeated (Record Boss R1: F50, R5: F90, R10: F140); Boss Pass skips them and their MutateCoin is granted at once. |
 | Mutate Abundance II | Each Region Boss first kill drops 3 MutateCoin; +2 MutateCoin at the start of each Rebirth. |
 | Node Overflow | NodeCoin floor growth base 1.18 → 1.19 (~x2.3 at F100, ~x5.3 at F200). |
 | Keep Merge Mastery | Merge Mastery levels are kept through Rebirth. |
-| Star Resonance | Each Evolved/Fusion MajiMon gains +25% damage per weighted star (a Fusion star counts as 3; additive). |
-| Twin Evolution | 25% chance to gain +2 stars instead of +1 when evolving (the bonus star counts as one more ★ stage). |
+| Star Resonance | Evolved MajiMon deal +100% damage and Fusions +300%. |
+| Twin Evolution | 25% chance that an Evolve also gives that MajiMon's Power row +5 free levels. |
 | Fusion Overdrive | Fusion power transfer +30% (up to 155% with Synergy). |
 | Passive Mastery | Passive stacking coefficient per distinct Fusion type becomes 1.5 instead of 1. |
 | Mythic Awakening | Mythic card weight x2; adds Sovereign's Decree and Cataclysmic Convergence to the pool. |
@@ -3984,7 +4012,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Astral Storm | Legendary | Icicles rain on enemies inside Pull vortexes (+80% area damage) |
 | Prismatic Resonance | Mythic | All Majimon & Fusion damage x2.0; all active passives +50% |
 | Chrono Overdrive | Mythic | Mouse & Majimon Attack Speed x1.5; Skill Haste cap 55% → 65% |
-| Sovereign's Decree | Mythic | Each weighted star on the field (Evolved ★ = 1, Fusion ★ = 3) gives the army +35% damage (additive) |
+| Sovereign's Decree | Mythic | Each Evolved form on the field gives the army +35% damage; a Fusion counts as 3 (additive) |
 | Cataclysmic Convergence | Mythic | Every 10th Majimon skill triggers a screen-wide elemental nova (5x that skill's damage) |
 
 ### 21.6. Steam Başarımları (31)

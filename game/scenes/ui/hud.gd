@@ -695,8 +695,7 @@ func _on_blitz_finished(_from: int, to: int, moncoin: float, _nodecoin: float) -
 	_notify(tr("ui.climb.blitz_reward").format({"to": to, "moncoin": NumberFormat.fmt(moncoin)}))
 
 
-## Evolve notice with the class's total stars.
-func _on_class_evolved(cid: String, _stars: int) -> void:
-	var run := RunManager.run
-	var total := 0 if run == null else int(run.evo_stars[cid])
-	_notify(tr("ui.majimon.evolved").format({"form": tr("class.%s.evo" % cid), "stars": total}))
+## Evolve notice; Twin Evolution's free Power levels are named when it struck.
+func _on_class_evolved(cid: String, bonus: int) -> void:
+	_notify(tr("ui.majimon.evolved_twin" if bonus > 0 else "ui.majimon.evolved").format(
+		{"form": tr("class.%s.evo" % cid), "levels": bonus}))
