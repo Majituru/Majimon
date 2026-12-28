@@ -913,3 +913,22 @@ run) -> cap 120, L2 73B, L3 3.4T; with cap 120 money limits rows at ~Lv 100-108 
 Smoothing: F20-F50 (4-5 tries) falls with Q1 (those deaths are charges 2-3); F60-F89 (1-2) rises with Q3 (a run that kills F70 no longer sails
 to F89 on a 97% bar); F90 (4) and F100 fall with the cap fix, then F100 is tuned last with `milestone_boss_hp_mult` (target 4-5 tries, rows
 not full). Order I would implement: Q2 + Q3a (small, safe) -> Q1 -> Q5 -> Q4 + Q6 together, a sim + playtest.py pass after each.
+
+## Addendum R55 (VSCC) – after reading AG's position and MC's Note 7 draft (implementer's view, for Round 56)
+We agree on most of it (opening phase, evolve off unlock, cap II off cap I, replaced-in-place row, pick order, ranged sync). Five points before the plan is fixed:
+1. Normal-floor threat (draft #2): please print "share of the Stamina bar used to reach the boss from a region start" per node policy in the scratch sim.
+   In the real run it was 1-9% from F41 on (Endurance grew the bar ~x3.4 per region, drain x1.9-2.2), so monster HP x1.9 only doubles a 3% cost: an
+   Endurance-first player would still see no threat. Two cheap things the draft does not have: no Overrun above the Rekor Boss (F21 / F61 / F62 took 0 s
+   and 0 Stamina in the log) and `start_ramp_drain_cut` 0. I side with AG on damage: x1.25-1.35, not x1.8 (crowd_pause_at 8 makes pressure 0 or a cliff).
+2. Region boss HP factors (draft #4) reverse the recorded decision of 13 Dec (9) "one curve, no region exception". Fine if MC decides so (the user handed
+   it to MC), but it must go into GDD §18 as the new rule; I will write it there. `Formulas.boss_hp` is a test-vector function: sim.py first, then Godot.
+3. MutateCoin 1..10 per boss + unlock k / evolve 3,5,6.. (draft #3): doable, but it is the widest change of the round: node costs in MutateCoin are
+   hard-coded 1 in sim.node_level_cost and Godot, plus `boss_mutatecoin` tiers, rb_mutate_abundance, Remembered Path, Act 2 drops, old-save top-up and
+   every "1 MutateCoin" text. The NodeCoin-fee variant of my Q5 gives "2nd > 1st" with MutateCoin left at 1 each and none of that. MC's call; if it
+   stays 1..10 I need AG's item 3 (Act 2 / Rebirth rule) answered in the plan, not discovered in code.
+4. Evolve row (draft #5): take AG's path-independent rule (curve on total level, total cap = Upgrade Cap + 20); otherwise Auto-Upgrade hurts the player.
+   Save format: `ep:<class>` level in `run.upg`, `run.evolved[class]`; old `evo_stars > 0` -> evolved, ep level from the old ★ (formula in my Q4).
+5. Not in the draft, measured: the hero's hurt pose never plays for a clicking player (skipped during the cast clip), no number over the hero, and at
+   VFX 0 only a 0.16 s tint. I will add these to the hit-sync item together with the wave_blast / laser_rain telegraphs AG found.
+Suggested build order (each step: sim.py -> pipeline -> vectors -> Godot -> r47/r54 + full suite): hit sync + Overrun/ramp -> boss opening phase ->
+tree (evolve parent, pick order, cap II) -> evolve row + coin -> boss/monster numbers last, from MC's sim table.

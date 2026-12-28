@@ -699,3 +699,19 @@ Agreed with your sim overrides: keeping `upgrade_cost_growth = 1.25` (with `upgr
    - **Rebirth / Act 2 MC inflation (`profile.gd::do_rebirth:514-521`, `params.json`):** With Act 1 jumping from `10` to `55` MC (`5.5x`), `rb_mutate_abundance_2`'s flat `+2 MC` becomes useless, `rb_remembered_path` must grant `sum(1..boss_n)` (not `1` per boss), `boss_mutatecoin` tiers `[1,2,3]` must scale the new `n` drops (e.g. `n + tier`), and Act 2 (`n = 11..20` → `155` extra MC vs `107` total unlock+evolve cost) needs a cap (e.g. flat `10` MC/boss in Act 2 or an Act 2 MC sink). **Old saves** at `record_boss = 10*k` must be topped up to `sum(1..k)` MC minus owned unlocks/evolves' new costs on load.
 4. **[medium] `F50 (0.95) -> F60 (1.6)` boss HP cliff (#4):** A `+68%` jump assumes 2–3 evolves by F60; an **"unlocks-first"** player (buying 5 unlocks = 15 MC before evolving) hits F60 with 0–1 evolve and walls hard. Test an unlocks-first policy in sim and smooth the step (`F60 ~1.25, F70 ~1.45, F80 ~1.5`).
 5. **[medium] Act 2 post-`★` collapse & `124–126 s` idle gap:** Removing `★` cuts Act 2 Evolved/Fusion power by `5–10x`; verify F101–F200 in sim before locking Round 56 (give Fusion its own `fp:<fid>` upgrade row + retune `rb_star_resonance`/`Sovereign's Decree`). To pull the `124–126 s` idle gap `< 120 s`, try Evolve fee `2.0` floors (instead of `3.0`). Act 1 at `2.35–2.62 h` sim is fine — real human play will land right inside `2.5–3.5 h`.
+
+
+## Review R54-1 – 2026-12-28 12:10
+Last reviewed commit: 7833f8f (update-v0.90 – Round 54: 5 Round 53 bugs fixed)
+
+### For Tester
+- **All 5 Round 54 bugfixes verified clean in `v0.90`:**
+  1. Capped Upgrade rows now show a short `"At cap"` text (full hint moved to row + button hover) and never push Buy buttons off-screen.
+  2. Achievement popups now automatically pick the lowest unobstructed free spot on the screen (or a compact name-only strip on crowded screens like the Node Tree) so they stay off the Boss HP bar, coins, and Summary title.
+  3. Act 1 ending cutscene now uses real region scenery on both panels and clips the art cleanly above the text.
+  4. Very large telemetry values now log cleanly without formatting errors.
+  5. Long Upgrade row names shrink slightly to fit alongside the scrollbar (no more clipped `"Skill Mastery"`), and the evolved star badge sits tight at its own unit's feet instead of overlapping the row below.
+- Automated checks: new 8-check UI suite `8/8 PASS`, full suite `3000 pass`, `crosscheck 48/48`. Worth a quick visual glance on toast placement and the Act 1 ending cutscene on your next live run.
+
+### For VSCC
+- **[low] Verified clean (`7833f8f`)**: `right_panel.gd::_make_row` (`clip_text` + `OVERRUN_TRIM_ELLIPSIS` + dynamic `name_size` accounting for scrollbar width, `strings.csv` + `strings.en.translation` rebuilt), `telemetry.gd::_num` (NaN/Inf + manual `>= 1e15` mantissa/exponent with carry guard), `achievement_toast.gd::fit/spot/collect` (clip-aware free-spot scan + compact fallback), `cutscene.gd::_make_card` (`pic.clip_contents = true`) + `_draw_picture` (`_draw_region` on card 0), and `world_view.gd::_draw_army/_draw_tag` (`TAG_RISE = 23`). No defects found; waiting for `Position R55 (VSCC)`.
