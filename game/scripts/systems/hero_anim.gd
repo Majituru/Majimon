@@ -8,6 +8,8 @@ const WALK_PACE := 8.0
 const RUN_PACE := 60.0
 ## Seconds before a second "hurt" clip may play (the hit flash still shows every hit).
 const HURT_GAP := 1.4
+## Seconds the hurt clip holds against new casts, so a player who keeps clicking still sees the hit (Round 56 A).
+const HURT_HOLD := 0.3
 ## First frame played of a clip that opens on the standing pose: the cast skips its wind-up because the spell has
 ## already left the hand; the hurt clip skips its reference frame.
 const CAST_FROM := 3
@@ -40,14 +42,14 @@ func tick(delta: float, pace: float) -> void:
 
 ## A Mouse spell left the hand.
 func cast() -> void:
-	if held or intro:
+	if held or intro or (shot == "hurt" and shot_t < HURT_FROM / Visuals.hero_clip_fps("hurt") + HURT_HOLD):
 		return
 	_play("cast", CAST_FROM)
 
 
-## The hero took a hit; returns true when the hurt clip started (casting and the cooldown keep it away).
+## The hero took a hit; returns true when the hurt clip started (it interrupts a cast; the cooldown keeps it away).
 func hurt() -> bool:
-	if held or intro or shot == "cast" or hurt_cd > 0.0:
+	if held or intro or hurt_cd > 0.0:
 		return false
 	hurt_cd = HURT_GAP
 	_play("hurt", HURT_FROM)

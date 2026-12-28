@@ -50,6 +50,7 @@
 | Atmosfer partikülü, yer gölgesi | `game/scripts/systems/atmosphere.gd::set_region` · `game/scripts/systems/atmosphere.gd::tick` · `game/scripts/systems/atmosphere.gd::draw` · `game/scripts/systems/visuals.gd::draw_shadow` · `game/scenes/realm/world_view.gd::_draw_shadows` · `tools/art_import.py::fx` |
 | Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` · `game/scripts/systems/unit_anim.gd::tick` · `game/scripts/systems/unit_anim.gd::play` · `game/scripts/systems/unit_anim.gd::enemy_pose` · `game/scripts/systems/visuals.gd::unit_sheet` · `game/scripts/systems/visuals.gd::draw_unit` · `game/scripts/systems/visuals.gd::drop_unit_sheets` · `game/scenes/realm/world_view.gd::_tick_units` · `game/scenes/realm/world_view.gd::_on_enemy_fell` · `game/scenes/realm/world_view.gd::_on_shot` |
 | Majimon yeteneğinin uçuşu ve canavar vuruş efekti (MC Round 27) | `game/scripts/combat/army.gd::_land_skills` · `game/scripts/combat/army.gd::_resolve_skill` · `game/scenes/realm/world_view.gd::_on_skill_cast` · `game/scenes/realm/world_view.gd::_draw_casts` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_strikes` · `tools/art_import.py::walk_reverse` · `tools/art_import.py::scrub_effects` |
+| Ana karakterin aldığı vuruşun görünmesi (Round 56 A: Arka Sıra atışı varınca vurur, "-N", dalga / ışın) | `game/scripts/combat/combat_sim.gd::enemy_attacks` · `game/scripts/combat/combat_sim.gd::_land_shots` · `game/scripts/combat/boss_ai.gd::_hit` · `game/autoload/run_manager.gd::_hero_tick` · `game/scenes/realm/world_view.gd::_on_hero_hit` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_boss_kit` · `game/scripts/systems/hero_anim.gd::hurt` |
 | Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` · `game/scripts/systems/hero_anim.gd::end_clip` · `game/scripts/systems/visuals.gd::draw_hero` · `game/scripts/systems/visuals.gd::hero_frame` · `game/scenes/realm/world_view.gd::pace_target` · `game/scenes/realm/world_view.gd::_on_hero_hp` · `tools/art_import.py::hero_anims` |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` · `game/scenes/ui/run_end_banner.gd::_draw` · `game/scenes/ui/run_end_banner.gd::skip` · `game/scenes/realm/realm.gd::show_run_end` · `game/scenes/main.gd::_on_run_ended` · `game/scenes/main.gd::_after_run_end` |
 | Revive esi | `tools/content.py::PARAMS` · `game/autoload/run_manager.gd::begin_intro` · `game/scenes/main.gd::revive` |
@@ -990,7 +991,8 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `chest_opened(pos: Vector2, moncoin: float, nodecoin: float)` | signal | A chest was opened by a click: the coins it paid. |
 | `floor_overrun(floor_num: int)` | signal | The army overruns this floor: it falls at once (no Stamina cost, no transition). |
 | `majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)` | signal | A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot. |
-| `enemy_struck(enemy: Dictionary)` | signal | An enemy's attack landed on the hero (display only, MC Round 27: monster sprites carry no baked-in fire or water; |
+| `enemy_struck(enemy: Dictionary)` | signal | An enemy's attack landed on the hero, in the step its HP drops (display only, MC Round 27: monster sprites carry no |
+| `hero_hit(amount: float)` | signal | The hero lost `amount` HP in this step (every source summed; display: number, tint and hurt pose). |
 | `majimon_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | signal | A Majimon form cast its skill (MC Round 27): the spell flies from the form to `enemy` for `seconds`; the damage and |
 | `majimon_hit(cid: String, evolved: bool, enemy: Dictionary, skill: bool, primary: bool)` | signal | A Majimon attack or skill struck an enemy record (primary = its main target; the view plays the hit / skill effect). |
 | `majimon_skill_area(cid: String, evolved: bool, areas: Array, points: Array[Vector2])` | signal | A Majimon skill struck its area (GDD 4.1): areas [[shape, size px], ...] (content.SKILL_SHAPES), points = world |
@@ -1479,8 +1481,11 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `SPELL_HEAD` | const |  |
 | `CAST_MAX` | const | Most Majimon skill spells drawn in flight at once. |
 | `STRIKE_MAX` | const | Most enemy strikes drawn at once; a back-row shot's flight and a melee burst's life in seconds. |
-| `STRIKE_BOLT_S` | const |  |
 | `STRIKE_BURST_S` | const |  |
+| `STRIKE_BOSS_SCALE` | const | Burst size of a boss blow against a monster's (Round 56 A). |
+| `BEAM_S` | const | Seconds a Laser Rain beam stays lit after it hits, and its height above the hero. |
+| `BEAM_H` | const |  |
+| `HERO_NUMBER_MERGE_S` | const | Seconds within which the hero's damage numbers add up into one (hits of the same moment read as one number). |
 | `SPARK_LIFE` | const | Impact spark lifetime in seconds. |
 | `CORPSE_MAX` | const | Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first). |
 | `FX_MAX` | const | Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's |
@@ -1512,7 +1517,8 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `screen_point(p: Vector2)` | func | Where a world point is on the screen (guides point at chests and weak points; GDD 12.4). |
 | `_unhandled_input(event: InputEvent)` | func | A left click inside the world is one manual Mouse strike at that point; a right click turns Auto-Strike on / off. |
 | `pace_target()` | static func | Walking pace the hero wants now: 0 while it fights or waits, a run between floors and through a floor the army |
-| `_on_hero_hp(hp: float, _max_hp: float)` | func | Hero HP changed: a drop flashes the sprite and may play the hurt clip. |
+| `_on_hero_hp(hp: float, _max_hp: float)` | func | Hero HP changed (kept for the next comparison). |
+| `_on_hero_hit(amount: float)` | func | The hero lost HP in this step (Round 56 A): the sprite flashes at every VFX level, the hurt clip may play (it |
 | `_draw()` | func | Draws hero, army, enemies, shots, rings and numbers (the region layers are drawn by _draw_back / _draw_front). |
 | `_draw_shadows(foes: Array, hero_at: Vector2, hero_h: float)` | func | Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body. |
 | `_draw_spells()` | func | Mouse spells in flight (GDD 3.7): each leaves the hero's hand and bends to a random side on its way to the target. |
@@ -1534,8 +1540,11 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_on_damage(pos: Vector2, amount: float, crit: bool)` | func | Adds a floating damage number. |
 | `_on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts: int)` | func | A Majimon form attacked one target: its body plays the attack or skill clip (a class shows one body for its base |
 | `_on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | func | A Majimon form cast its skill (MC Round 27): its body plays the skill clip and a spell in the class colour flies |
-| `_on_enemy_struck(enemy: Dictionary)` | func | An enemy's attack landed (MC Round 27): a back-row monster's shot flies to the hero, a melee blow flashes a small |
-| `_draw_strikes()` | func | Draws the enemy strikes: shots as a short glowing dart with a tail, blows as a star burst that fades out. |
+| `_on_boss_ability(id: String)` | func | The boss began an ability: a non-damaging one plays the skill clip (a damaging one plays the attack clip on its |
+| `_region_color()` | func | The region's element colour (enemy strikes and boss abilities are drawn in it). |
+| `beam_x(k: int)` | static func | Lane x of Laser Rain beam k around the hero. |
+| `_on_enemy_struck(enemy: Dictionary)` | func | An enemy's attack landed, in the step the HP drops (MC Round 27, Round 56 A): a burst in front of the hero in the |
+| `_draw_strikes()` | func | Draws the enemy strikes: Back-row shots in flight (a glowing dart with a tail; CombatSim.shots, so the dart |
 | `_draw_hero(hero_at: Vector2, hero_h: float, hero_tint: Color)` | func | Draws the hero (its clip, or the still sprite, or the shape) and LunaMon at its heel. |
 | `_draw_casts()` | func | Majimon skill spells in flight: a glowing orb in the class colour with a fading trail on a bent path. |
 | `_on_skill_area(cid: String, _evolved: bool, areas: Array, points: Array[Vector2])` | func | A Majimon skill struck its area (GDD 4.1): the area flashes on the ground for skill_area_flash_s in the class colour. |
@@ -2116,15 +2125,17 @@ _class_name BossAI · extends RefCounted — Region Boss kit (GDD 3.4, 10.2): ab
 | Sembol | Tür | Açıklama |
 |---|---|---|
 | `STRIKE_LEAD` | const | Wind-up before an ability hit that has no warning ring, so the attack clip reaches its impact frame first (Round 47). |
+| `WAVE_S` | const | Seconds Wave Blast rolls from the Boss to the hero; the damage lands when it arrives (Round 56 A). |
 | `_init(e: Dictionary, F: int, ascension: int)` | func | Sets up the kit of the boss on floor F. |
 | `ab(id: String)` | static func | Ability data row. |
 | `busy()` | func | True while a damaging ability is still playing out (no overlap). |
 | `pending()` | func | True while any ability damage is still on its way (a wind-up, queued hits, a breath or a flying projectile): a |
-| `tick(dt: float, cs: CombatSim)` | func | One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "skill_delay": seconds}. |
+| `tick(dt: float, cs: CombatSim)` | func | One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "ids": the ability id of each hit, |
 | `_damaging(id: String)` | static func | Abilities that hit the hero (the damage budget applies to them). |
 | `budget(id: String)` | static func | Total damage of an ability in normal-hit multiples (its budget). |
 | `_use(id: String, cs: CombatSim, out: Dictionary)` | func | Starts an ability; damaging ones push the next normal hits back by their budget. |
 | `_play(dt: float, out: Dictionary)` | func | Advances wind-ups, queued hits, breath pulses and projectile spawns. |
+| `_hit(out: Dictionary, mult: float, id: String)` | func | Records one ability hit on the hero for this step. |
 | `next_strike()` | func | Seconds until the next ability strike lands or lets a projectile go (INF: none; 0 while a breath pours out). |
 | `_move_projectiles(dt: float, out: Dictionary)` | func | Projectiles fly to the hero and hit on arrival. |
 | `projectile_near(center: Vector2, radius: float)` | func | True when a projectile is inside a circle (a single-target Mouse strike aims at it instead of the body behind it). |
@@ -2141,6 +2152,7 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | Sembol | Tür | Açıklama |
 |---|---|---|
 | `HERO_POS` | const | Hero position in world pixels (GDD 13.1 scene layout; visual constant). |
+| `SHOT_S` | const | Seconds a Back-row monster's shot flies before it hits the hero (Round 56 A: the HP drops when the bolt arrives). |
 | `LANE_SPREAD` | const | Vertical spread of enemy lanes around the hero line (world px). |
 | `LANE_BASE_SIDE` | const | Lanes on each side of the hero line that fit the view without pulling the camera back (GDD 13.1). |
 | `LANE_MAX_SIDE` | const | Most lanes on each side of the hero line; a larger crowd shares lanes. |
@@ -2195,6 +2207,7 @@ _class_name CombatSim · extends RefCounted — Logic-only battlefield: enemy re
 | `spread_burn(dead: Dictionary, n: int)` | func | Wildfire Spread: a burning enemy that died passes its Burn to the n nearest living enemies. |
 | `take_dead()` | func | Removes and returns dead enemies. |
 | `enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float)` | func | Total damage enemies deal to the hero this tick (attack timers fire once per interval; stun stops them). |
+| `_land_shots(dt: float)` | func | Advances the Back-row shots in flight; returns the damage of those that reach the hero in this step. |
 | `total_hp()` | func | Sum of current HP of every enemy. |
 | `lane_count(n: int)` | static func | Lanes in use for n bodies on the field: one each, up to LANE_MAX_SIDE on both sides of the hero line. |
 | `lanes_for(F: int)` | static func | Lanes of floor F's map (GDD 13.1, display only): max(map_lanes_min, region), so maps widen as regions grow. |
@@ -2449,11 +2462,12 @@ _class_name HeroAnim · extends RefCounted — Picks the hero's animation clip (
 | `WALK_PACE` | const | Walking pace (world px per second) above which the base clip is "walk", then "run". |
 | `RUN_PACE` | const |  |
 | `HURT_GAP` | const | Seconds before a second "hurt" clip may play (the hit flash still shows every hit). |
+| `HURT_HOLD` | const | Seconds the hurt clip holds against new casts, so a player who keeps clicking still sees the hit (Round 56 A). |
 | `CAST_FROM` | const | First frame played of a clip that opens on the standing pose: the cast skips its wind-up because the spell has |
 | `HURT_FROM` | const |  |
 | `tick(delta: float, pace: float)` | func | Advances the clips and picks the base clip from the walking pace. |
 | `cast()` | func | A Mouse spell left the hand. |
-| `hurt()` | func | The hero took a hit; returns true when the hurt clip started (casting and the cooldown keep it away). |
+| `hurt()` | func | The hero took a hit; returns true when the hurt clip started (it interrupts a cast; the cooldown keeps it away). |
 | `play_intro(kind: StringName)` | func | Revive: plays the intro clip ("revive" or "get_up") once before the first wave. |
 | `end(reason: StringName)` | func | The run ended: plays the clip of that ending and keeps it. |
 | `clip()` | func | Clip shown right now. |
@@ -2722,6 +2736,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_check(ok: bool, name: String)` | func | Counts one named assertion. |
 | `_err(msg: String)` | func | Records and prints one failure. |
 | `_run_r54()` | func | Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name, |
+| `_run_r56()` | func | Round 56 A, hit sync: every step in which the hero loses HP shows it in the same step (tint, a red number and a |
 
 ### game/tests/run_tests.tscn
 

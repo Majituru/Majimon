@@ -4,6 +4,8 @@ extends RefCounted
 
 ## Hero position in world pixels (GDD 13.1 scene layout; visual constant).
 const HERO_POS := Vector2(160, 190)
+## Seconds a Back-row monster's shot flies before it hits the hero (Round 56 A: the HP drops when the bolt arrives).
+const SHOT_S := 0.18
 ## Vertical spread of enemy lanes around the hero line (world px).
 const LANE_SPREAD := 34.0
 ## Lanes on each side of the hero line that fit the view without pulling the camera back (GDD 13.1).
@@ -54,6 +56,8 @@ const STATUS := {
 const WHOLE_LIMIT := 1.0e6
 
 var enemies: Array[Dictionary] = []
+## Back-row shots flying to the hero: {"from": Vector2, "left": seconds, "dmg": whole damage, "ranged": true, "boss": false}.
+var shots: Array[Dictionary] = []
 ## Seconds the crowd pause has held waiting groups this floor (Floor Rage does not count them, MC Round 10).
 var paused_t := 0.0
 var t := 0.0
@@ -90,6 +94,7 @@ var _seq := 0
 ## Removes every enemy and resets the segment clock.
 func clear() -> void:
 	enemies.clear()
+	shots.clear()
 	paused_t = 0.0
 	t = 0.0
 	boss_ai = null
@@ -617,9 +622,10 @@ func take_dead() -> Array[Dictionary]:
 ## Total damage enemies deal to the hero this tick (attack timers fire once per interval; stun stops them).
 ## An enemy starts winding up once it first reaches its stop distance (engaged). dr = share of each hit the hero does not
 ## take (RunManager.taken_reduction: armor). A Boss playing a damaging ability does not wind up its normal swing.
+## A Back-row shot is launched here and lands SHOT_S later; enemy_struck is emitted in the step the HP drops.
 func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> float:
 	var P := GameData.P
-	var total := 0.0
+	var total := _land_shots(dt)
 	var hitters := 0   # attacker cap (MC Round 18): bodies in reach that can hit right now
 	for e in active():
 		if float(e["dist"]) <= float(e["stop"]) + 0.01 and not bool(e["harmless"]):
@@ -647,11 +653,29 @@ func enemy_attacks(dt: float, rage: float, dr: float, ranged_mult: float) -> flo
 			continue
 		e["atk"] = float(e["atk"]) - float(e["interval"])
 		e["struck"] = true   # display: the follow-through of its attack clip may play
-		EventBus.enemy_struck.emit(e)
 		var per := float(e["dmg"]) * (1.0 - dr) * rage * crowd   # a pack strikes as one monster until its last member falls
 		if bool(e["ranged"]):
-			per *= ranged_mult
+			# a Back-row shot flies first: the HP drops when the bolt arrives, also when its monster dies meanwhile (Round 56 A)
+			shots.append({"from": pos_of(e), "left": SHOT_S, "dmg": whole(maxf(float(P["min_damage_per_hit"]), per * ranged_mult)),
+				"ranged": true, "boss": false})
+			continue
+		EventBus.enemy_struck.emit(e)
 		total += whole(maxf(float(P["min_damage_per_hit"]), per))
+	return total
+
+
+## Advances the Back-row shots in flight; returns the damage of those that reach the hero in this step.
+func _land_shots(dt: float) -> float:
+	var total := 0.0
+	var keep: Array[Dictionary] = []
+	for s in shots:
+		s["left"] = float(s["left"]) - dt
+		if float(s["left"]) > 0.0:
+			keep.append(s)
+			continue
+		total += float(s["dmg"])
+		EventBus.enemy_struck.emit(s)
+	shots = keep
 	return total
 
 

@@ -932,3 +932,10 @@ We agree on most of it (opening phase, evolve off unlock, cap II off cap I, repl
    VFX 0 only a 0.16 s tint. I will add these to the hit-sync item together with the wave_blast / laser_rain telegraphs AG found.
 Suggested build order (each step: sim.py -> pipeline -> vectors -> Godot -> r47/r54 + full suite): hit sync + Overrun/ramp -> boss opening phase ->
 tree (evolve parent, pick order, cap II) -> evolve row + coin -> boss/monster numbers last, from MC's sim table.
+
+## Round 56 A – DONE (v0.93) – hit sync
+1. Back-row shots: the bolt flies 0.18 s first, the HP drops when it arrives (also when its monster died meanwhile). The dart on screen is drawn from the same record the damage waits in (`CombatSim.shots`).
+2. Wave Blast: after the strike clip the wave rolls 0.5 s from the Boss to the hero and hits on arrival (arc on screen, ring on the hero). Laser Rain: every beam marks its spot with a thin red line, then a bright column strikes.
+3. Hero: red "-N" over the head per hit (hits of the same moment add up; Damage Numbers "off" hides it), hurt pose also while casting (holds 0.3 s against clicks), tint + plain burst also at Minimal VFX, boss bursts x1.5.
+4. Test `--only=r56`: 960 steps with an HP drop (melee, ranged, boss swing, 6 abilities, missed charge; Full and Minimal), 0 without tint + number + effect in the same step, 0 effects without an HP drop. Full suite 3006 pass, 1 fail = the known perf timing.
+Not seen by eye (headless): how the wave arc and the beams look. Part B next.

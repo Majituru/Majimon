@@ -21,7 +21,8 @@ var stance_left := 0.0
 var hold := false
 ## Seconds before another damaging ability may start once the last one has fully landed (AG Review 16, 13 Dec 2026).
 var gap_left := 0.0
-## Pending hits in normal-damage multiples: {"t": delay, "mult": m, "id": ability}.
+## Pending hits in normal-damage multiples: {"t": delay, "mult": m, "id": ability, "k": index in its ability, "fly":
+## seconds the hit travels after the strike clip's impact (Wave Blast: WAVE_S, else 0), "total": its first delay}.
 var queue: Array[Dictionary] = []
 ## Heavy Strike wind-up: seconds left (<= 0: none) and its length (for the warning ring).
 var warn_left := 0.0
@@ -41,6 +42,8 @@ var since_strike := 99.0
 
 ## Wind-up before an ability hit that has no warning ring, so the attack clip reaches its impact frame first (Round 47).
 const STRIKE_LEAD := 0.3
+## Seconds Wave Blast rolls from the Boss to the hero; the damage lands when it arrives (Round 56 A).
+const WAVE_S := 0.5
 
 
 ## Sets up the kit of the boss on floor F.
@@ -70,9 +73,10 @@ func pending() -> bool:
 	return busy() or not projectiles.is_empty()
 
 
-## One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "skill_delay": seconds}.
+## One step. Returns {"hits": Array of normal-damage multiples landing on the hero, "ids": the ability id of each hit,
+## "skill_delay": seconds}.
 func tick(dt: float, cs: CombatSim) -> Dictionary:
-	var out := {"hits": [], "skill_delay": 0.0}
+	var out := {"hits": [], "ids": [], "skill_delay": 0.0}
 	if float(boss["hp"]) <= 0.0:
 		return out
 	_phase_check()
@@ -132,7 +136,8 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 				warn_left = lead
 				warn_mult = 0.0
 			for i in int(a["hits"]):
-				queue.append({"t": maxf(lead, STRIKE_LEAD) + i * float(a["gap_s"]), "mult": float(a["dmg_mult"]), "id": id})
+				var at := maxf(lead, STRIKE_LEAD) + i * float(a["gap_s"])
+				queue.append({"t": at, "total": at, "mult": float(a["dmg_mult"]), "id": id, "k": i, "fly": 0.0})
 		"projectile_volley":
 			volley_mult = float(a["dmg_mult"])
 			var lead := float(a.get("warn_s", 0.0))   # the warning ring first (MC Round 7)
@@ -146,8 +151,9 @@ func _use(id: String, cs: CombatSim, out: Dictionary) -> void:
 			breath_left = float(a["duration"])
 			breath_pulse = 0.0
 			breath_mult = float(a["dmg_mult"]) * float(a["tick_s"])
-		"wave_blast":
-			queue.append({"t": STRIKE_LEAD, "mult": float(a["dmg_mult"]), "id": id})
+		"wave_blast":   # the clip strikes after STRIKE_LEAD, then the wave rolls WAVE_S to the hero and hits
+			queue.append({"t": STRIKE_LEAD + WAVE_S, "total": STRIKE_LEAD + WAVE_S, "mult": float(a["dmg_mult"]), "id": id, "k": 0,
+				"fly": WAVE_S})
 		"armor_stance":
 			stance_left = float(a["duration"])
 		"summon_adds":
@@ -162,23 +168,27 @@ func _play(dt: float, out: Dictionary) -> void:
 	if warn_left > 0.0:
 		warn_left -= dt
 		if warn_left <= 0.0 and warn_mult > 0.0:
-			out["hits"].append(warn_mult)
+			_hit(out, warn_mult, "heavy_strike")
 			since_strike = 0.0
 	for q in queue:
-		q["t"] = float(q["t"]) - dt
+		var before := float(q["t"])
+		q["t"] = before - dt
+		if float(q["fly"]) > 0.0 and before > float(q["fly"]) and float(q["t"]) <= float(q["fly"]):
+			since_strike = 0.0   # the clip's impact: the wave leaves the Boss now
 	while not queue.is_empty() and float(queue[0]["t"]) <= 0.0:
 		var q: Dictionary = queue.pop_front()
-		out["hits"].append(float(q["mult"]))
+		_hit(out, float(q["mult"]), str(q["id"]))
 		if str(q["id"]) == "wave_blast":
 			out["skill_delay"] = float(ab("wave_blast")["skill_delay_s"])
-		since_strike = 0.0
+		elif float(q["fly"]) <= 0.0:
+			since_strike = 0.0
 	if breath_left > 0.0:
 		breath_left -= dt
 		breath_pulse += dt
 		var step := float(ab("breath_cone")["tick_s"])
 		while breath_pulse >= step:
 			breath_pulse -= step
-			out["hits"].append(breath_mult)
+			_hit(out, breath_mult, "breath_cone")
 			since_strike = 0.0
 	for i in volley_spawns.size():
 		volley_spawns[i] -= dt
@@ -189,6 +199,12 @@ func _play(dt: float, out: Dictionary) -> void:
 		projectiles.append({"pos": CombatSim.pos_of(boss), "hp": hp, "max_hp": hp, "mult": volley_mult})
 
 
+## Records one ability hit on the hero for this step.
+func _hit(out: Dictionary, mult: float, id: String) -> void:
+	out["hits"].append(mult)
+	(out["ids"] as Array).append(id)
+
+
 ## Seconds until the next ability strike lands or lets a projectile go (INF: none; 0 while a breath pours out).
 func next_strike() -> float:
 	if breath_left > 0.0:   # the next breath pulse (the pose pulses with it instead of freezing on the impact frame)
@@ -196,8 +212,10 @@ func next_strike() -> float:
 	var t := INF
 	if warn_left > 0.0 and warn_mult > 0.0:
 		t = warn_left
-	if not queue.is_empty():
-		t = minf(t, float(queue[0]["t"]))
+	for q in queue:   # a rolling wave has already left the Boss: its clip is past the impact
+		if float(q["t"]) > float(q["fly"]):
+			t = minf(t, float(q["t"]) - float(q["fly"]))
+			break
 	if not volley_spawns.is_empty():
 		t = minf(t, volley_spawns[0])
 	return t
@@ -211,7 +229,7 @@ func _move_projectiles(dt: float, out: Dictionary) -> void:
 		var pos: Vector2 = p["pos"]
 		var to := CombatSim.HERO_POS - pos
 		if to.length() <= speed * dt:
-			out["hits"].append(float(p["mult"]))
+			_hit(out, float(p["mult"]), "projectile_volley")
 			continue
 		p["pos"] = pos + to.normalized() * speed * dt
 		keep.append(p)

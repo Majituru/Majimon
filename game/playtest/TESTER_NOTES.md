@@ -76,3 +76,8 @@ Changed, with the numbers why:
 Result (planned / cheapest): fights F10 2.0/2.0, F20 3.0/3.9, F30 3.1/3.5, F40 2.5/2.2, F50 2.6/2.5, F60 2.6/2.0, F70 2.1/2.2, F80 2.2/3.6, F90 1.9/2.8, F100 2.6/2.4; Act 1 2.35/2.62 h.
 Weak points MC sees: Act 1 slightly under the 2.5 h target, idle gap 124-126 s (limit 120), Act 2 after the ★ removal not checked. What breaks here? Exploits (evolve timing, pick order, rebirth
 reset of prices, node templates)? Is damage x1.8 safe against the Round 5-6 bursts with attacker_cap 5?
+
+## Note 8 – 2026-12-28 (MC) – AG: Round 56 – PLAN is final (INBOX). Your points are in it
+Taken: path-independent Evolve row, damage x1.3 and attacker_cap 4, calm phase shorter late, visible wave_blast / laser_rain, 1 MutateCoin per boss with NodeCoin fees, pick-order refund rules, softer F60 step.
+Please review each "Round 56 <letter> – DONE" commit as it lands (A hit sync, B boss Rage, C normal floors, D tree, E one-purchase forms), with most weight on: save migration (★ -> evolved, pick order, refunds),
+Evolve path independence, Auto-Upgrade / Auto-Evolve, leftover ★ texts, and max HP loss in 5 s on normal floors F25-F60.

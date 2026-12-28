@@ -421,7 +421,7 @@ func combat_step(dt: float) -> void:
 	if state == State.END:
 		return
 	# 11 floor end: the stream is cleared (a boss kill already moved the state on)
-	if (state == State.FIGHT or state == State.OVERRUN) and combat.enemies.is_empty():
+	if (state == State.FIGHT or state == State.OVERRUN) and combat.enemies.is_empty() and combat.shots.is_empty():
 		_on_floor_fight_cleared()
 
 
@@ -436,11 +436,13 @@ func _boss_kit_tick(dt: float) -> float:
 	if float(res["skill_delay"]) > 0.0:
 		army.delay_front_skills(float(res["skill_delay"]))
 	var total := 0.0
-	for m: float in res["hits"]:
+	for i in (res["hits"] as Array).size():
+		var m := float(res["hits"][i])
 		var per := minf(float(ai.boss["dmg"]) * m * (1.0 - taken_reduction()) * rage_mult(), boss_hit_cap())
 		total += CombatSim.whole(maxf(float(GameData.P["min_damage_per_hit"]), per))
 		var blow := ai.boss.duplicate()   # every ability hit flashes a burst on the hero (AG R47-1: one hit = one effect)
 		blow["ranged"] = false
+		blow["ability"] = str(res["ids"][i])   # the view draws the wave / the beam of that ability (Round 56 A)
 		EventBus.enemy_struck.emit(blow)
 	return total
 
@@ -799,6 +801,8 @@ func _hero_tick(dt: float, incoming: float) -> void:
 	var P := GameData.P
 	_heal(regen_per_s() * dt)
 	run.hero_hp -= incoming
+	if incoming > 0.0:
+		EventBus.hero_hit.emit(incoming)
 	if run.hero_hp <= 0.0:
 		if StatSystem.flag("second_wind") and not run.second_wind_used:
 			run.second_wind_used = true

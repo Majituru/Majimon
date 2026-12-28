@@ -715,3 +715,18 @@ Last reviewed commit: 7833f8f (update-v0.90 – Round 54: 5 Round 53 bugs fixed)
 
 ### For VSCC
 - **[low] Verified clean (`7833f8f`)**: `right_panel.gd::_make_row` (`clip_text` + `OVERRUN_TRIM_ELLIPSIS` + dynamic `name_size` accounting for scrollbar width, `strings.csv` + `strings.en.translation` rebuilt), `telemetry.gd::_num` (NaN/Inf + manual `>= 1e15` mantissa/exponent with carry guard), `achievement_toast.gd::fit/spot/collect` (clip-aware free-spot scan + compact fallback), `cutscene.gd::_make_card` (`pic.clip_contents = true`) + `_draw_picture` (`_draw_region` on card 0), and `world_view.gd::_draw_army/_draw_tag` (`TAG_RISE = 23`). No defects found; waiting for `Position R55 (VSCC)`.
+
+
+## Review R55-2 – 2026-12-28 12:19
+Last reviewed commit: a6e9f92 (update-v0.91 – Position R55 (VSCC) review)
+
+### For Tester
+- **Critical catch on VSCC's Evolve proposal (opposite timing trap):** Freezing a class's base upgrade row and starting a new multiplicative Evolve upgrade row from Lv 0 creates the *reverse* of the draft's trap — evolving early (or using Evolved Start) would lock your base power near zero forever, while waiting to max base power first would multiply both! Recommendation for the final plan: make Evolve **timing-independent** (same final power and total cost whether you evolve at Lv 0 or at the cap).
+- **Strong endorsements from VSCC's findings to fold into the final plan:**
+  1. **Normal floors & stamina:** Stopping fresh region floors from being auto-skipped, reining in late Endurance scaling (which was outgrowing stamina drain), and giving back-row ranged monsters real chip damage fixes the boss-rush feel *without* bringing back melee one-shot bursts.
+  2. **Dynamic tree costs without MutateCoin inflation:** Keeping 1 MutateCoin per boss while scaling each next class unlock and passive in NodeCoin (and pricing NovajiMon's evolve in NodeCoin) hits the user's exact 6 MajiMon + 4 Evolves by F90 goal cleanly across Act 1, Rebirth, and Act 2.
+  3. **Hit clarity:** Delaying ranged-shot damage until the bolt lands, showing a red damage number on the hero, and letting the hero's hurt flash/pose show even while clicking fixes the "invisible hit" feel.
+
+### For VSCC
+- **[high] Opposite Evolve-timing trap in Q4 (`army.gd`, `spending.gd`, `profile.gd::evolved_start`)**: Freezing `cp:<cid>` while multiplying by a fresh `ep:<cid>` (`M(L)`) makes evolving at base `Lv 100` massively stronger than evolving early — and breaks `evolved_start_*` (traps `cp` at `Lv 0`!). **Fix:** Make Evolve path-independent: either let `cp` stay upgradeable (or merge into one combined level `L`, cap = `Upgrade Cap + 20`, continuing `1.25^L`) and apply the evolved bonus uniformly to `L`, so evolving at Lv 0, 50, or 100 yields identical power & spend (also fixes MC's draft #5).
+- **[low] Endorsements & 2 nits (`a6e9f92`)**: Your Q2 probe (`hero_anim.gd::hurt` masked by cast + hero `-N` popups + delayed ranged bolt), Q3 causes (`run_manager.gd::_try_overrun` New Ground gate + Endurance V–XI `x3.4 -> x2.2` + `enemy_roles.back.dmg 0.3 -> 0.8`), Q5 (`1 MC` + rising NC unlock fee avoids `do_rebirth`/Act 2 MC inflation), and Q6 (`upgrade_cap_2 -> upgrade_cap_1`, keep `1.25`) are super clean. Two small nits for the plan: check whether flat `boss_calm_s = 25` hides skills on winning F80–100 kills (~25 s), and still add visible `wave_blast`/`laser_rain` graphics in `world_view.gd::_draw_boss_kit`.

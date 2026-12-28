@@ -64,9 +64,12 @@ signal chest_opened(pos: Vector2, moncoin: float, nodecoin: float)
 signal floor_overrun(floor_num: int)
 ## A Majimon form attacked one target (skill = true for its skill; bolts = volley bolts flying to it); the world view draws the shot.
 signal majimon_attacked(cid: String, evolved: bool, target: Vector2, skill: bool, bolts: int)
-## An enemy's attack landed on the hero (display only, MC Round 27: monster sprites carry no baked-in fire or water;
-## world_view draws the strike in the region's element colour).
+## An enemy's attack landed on the hero, in the step its HP drops (display only, MC Round 27: monster sprites carry no
+## baked-in fire or water; world_view draws the strike in the region's element colour). `enemy` is the monster, an
+## arrived shot (CombatSim.shots) or a copy of the boss with "ability" = the ability id.
 signal enemy_struck(enemy: Dictionary)
+## The hero lost `amount` HP in this step (every source summed; display: number, tint and hurt pose).
+signal hero_hit(amount: float)
 ## A Majimon form cast its skill (MC Round 27): the spell flies from the form to `enemy` for `seconds`; the damage and
 ## the area flash come when it lands (majimon_attacked / majimon_skill_area).
 signal majimon_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)

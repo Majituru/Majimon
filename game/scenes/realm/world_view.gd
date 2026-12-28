@@ -52,8 +52,14 @@ const SPELL_HEAD := 3.2
 const CAST_MAX := 40
 ## Most enemy strikes drawn at once; a back-row shot's flight and a melee burst's life in seconds.
 const STRIKE_MAX := 30
-const STRIKE_BOLT_S := 0.18
 const STRIKE_BURST_S := 0.22
+## Burst size of a boss blow against a monster's (Round 56 A).
+const STRIKE_BOSS_SCALE := 1.5
+## Seconds a Laser Rain beam stays lit after it hits, and its height above the hero.
+const BEAM_S := 0.14
+const BEAM_H := 150.0
+## Seconds within which the hero's damage numbers add up into one (hits of the same moment read as one number).
+const HERO_NUMBER_MERGE_S := 0.12
 ## Impact spark lifetime in seconds.
 const SPARK_LIFE := 0.22
 ## Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first).
@@ -89,7 +95,9 @@ const CHEST_OPEN_S := 1.5
 const CHEST_COINS := 14
 var _army: Array[Dictionary] = []   # army on the field, one entry per class or Fusion: {id, cid, evo, fusion, base, stars, dps, slot}
 var _slots: Dictionary = {}         # entry id -> formation slot, kept while the entry stays on the field
-var _strikes: Array[Dictionary] = []   # enemy attacks (MC Round 27): {kind "bolt" | "burst", from, to, p, t, life, c}
+var _strikes: Array[Dictionary] = []   # enemy blows on the hero (MC Round 27): {kind "burst" | "beam", p, a, t, life, c, s, min}
+var _hero_number := {}                 # the hero's newest damage number (hits within HERO_NUMBER_MERGE_S add up in it)
+var _beam_n := 0                       # Laser Rain beams landed since the ability began (the next beam's lane)
 var _casts: Array[Dictionary] = []   # Majimon skill spells in flight (MC Round 27): {from, at, e, left, total, c, bend, big}
 var _sparks: Array[Dictionary] = []   # Mouse spell impacts: {p, t, a (start angle)}
 var _zoom := 1.0        # camera zoom: 1 = normal view, smaller = pulled back
@@ -150,11 +158,12 @@ func _ready() -> void:
 	EventBus.chest_dropped.connect(_on_chest_dropped)
 	EventBus.mouse_cast.connect(func(_target: Vector2, _manual: bool) -> void: _hero.cast())
 	EventBus.hero_hp_changed.connect(_on_hero_hp)
+	EventBus.hero_hit.connect(_on_hero_hit)
 	EventBus.run_intro.connect(func(kind: StringName, _seconds: float) -> void: _hero.play_intro(kind))
 	EventBus.run_ended.connect(func(reason: StringName, _floor_num: int) -> void: _hero.end(reason))
 	EventBus.enemy_fell.connect(_on_enemy_fell)
 	# a damaging ability plays the attack clip timed to its hits (UnitAnim.enemy_pose); the others the skill clip
-	EventBus.boss_ability.connect(func(id: String) -> void: _boss_skill = -1.0 if BossAI._damaging(id) else 0.0)
+	EventBus.boss_ability.connect(_on_boss_ability)
 
 
 ## Updates camera, cursor and effects, and redraws every frame.
@@ -343,12 +352,27 @@ static func pace_target() -> float:
 	return 0.0
 
 
-## Hero HP changed: a drop flashes the sprite and may play the hurt clip.
+## Hero HP changed (kept for the next comparison).
 func _on_hero_hp(hp: float, _max_hp: float) -> void:
-	if _hero_hp >= 0.0 and hp < _hero_hp - 0.5:
-		_hero_flash = HURT_FLASH
-		_hero.hurt()
 	_hero_hp = hp
+
+
+## The hero lost HP in this step (Round 56 A): the sprite flashes at every VFX level, the hurt clip may play (it
+## interrupts a cast) and a red "-N" rises over the head (hits of the same moment add up; Damage Numbers "off" hides it).
+func _on_hero_hit(amount: float) -> void:
+	_hero_flash = HURT_FLASH
+	_hero.hurt()
+	if GameSettings.dmg_numbers() == "off":
+		return
+	if not _hero_number.is_empty() and float(_hero_number["t"]) < HERO_NUMBER_MERGE_S and _numbers.has(_hero_number):
+		_hero_number["v"] = float(_hero_number["v"]) + amount
+		_hero_number["s"] = "-" + NumberFormat.fmt(float(_hero_number["v"]))
+		return
+	if _numbers.size() >= NUMBER_MAX:
+		_numbers.pop_front()
+	_hero_number = {"p": CombatSim.HERO_POS + Vector2(-6, -float(Visuals.SPRITE_H["hero"]) - 4.0), "v": amount,
+		"s": "-" + NumberFormat.fmt(amount), "crit": false, "t": 0.0, "c": UiTheme.HP}
+	_numbers.append(_hero_number)
 
 
 ## Draws hero, army, enemies, shots, rings and numbers (the region layers are drawn by _draw_back / _draw_front).
@@ -443,9 +467,9 @@ func _draw() -> void:
 		draw_arc(rg["p"], float(rg["r"]) * (0.6 + 0.4 * k), 0.0, TAU, 24, Color(rg.get("c", Visuals.STRIKE_COLOR), 1.0 - k), 2.0)
 	for n in _numbers:
 		var a := 1.0 - float(n["t"]) / NUMBER_LIFE
-		var nc := Color(UiTheme.GOLD if bool(n["crit"]) else Color.WHITE, a)
+		var nc := Color(n.get("c", UiTheme.GOLD if bool(n["crit"]) else Color.WHITE), a)
 		draw_string(_font, n["p"], str(n["s"]), HORIZONTAL_ALIGNMENT_CENTER, -1,
-			roundi((12.0 if bool(n["crit"]) else 10.0) / _zoom), nc)   # numbers keep their size on screen
+			roundi((12.0 if bool(n["crit"]) or n.has("c") else 10.0) / _zoom), nc)   # numbers keep their size on screen
 
 
 ## Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body.
@@ -694,6 +718,22 @@ func _draw_boss_kit() -> void:
 		var side := dir.orthogonal() * 26.0
 		var tip := CombatSim.HERO_POS + dir * 10.0
 		draw_colored_polygon(PackedVector2Array([bp + dir * br, tip + side, tip - side]), Color(Visuals.BREATH_COLOR, 0.30))
+	for q in ai.queue:
+		var left := float(q["t"])
+		if str(q["id"]) == "wave_blast" and left <= float(q["fly"]):
+			# Wave Blast rolls from the Boss: an arc that grows until it reaches the hero, where the damage lands
+			var to := CombatSim.HERO_POS - bp
+			var wr := to.length() * (1.0 - left / float(q["fly"]))
+			var mid := to.angle()
+			draw_arc(bp, wr, mid - 0.9, mid + 0.9, 28, Color(_region_color(), 0.85), 4.0)
+			draw_arc(bp, maxf(0.0, wr - 6.0), mid - 0.8, mid + 0.8, 24, Color(_region_color().lightened(0.5), 0.45), 2.0)
+		elif str(q["id"]) == "laser_rain":
+			# Laser Rain: every beam marks its spot first (a thin line that brightens), then strikes
+			var bx := beam_x(int(q["k"]))
+			var foot := Vector2(bx, CombatSim.HERO_POS.y + HERO_SPRITE_OFFSET.y)
+			var near := 1.0 - clampf(left / maxf(0.001, float(q["total"])), 0.0, 1.0)
+			draw_line(foot - Vector2(0, BEAM_H), foot, Color(UiTheme.HP, 0.25 + 0.6 * near), 1.5)
+			draw_circle(foot, 2.0 + 2.0 * near, Color(UiTheme.HP, 0.3 + 0.5 * near))
 	for p in ai.projectiles:
 		var pos: Vector2 = p["pos"]
 		draw_circle(pos, BossAI.PROJECTILE_RADIUS, Visuals.PROJECTILE_COLOR)
@@ -948,43 +988,77 @@ func _on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: floa
 		"bend": (1.0 if randf() < 0.5 else -1.0) * randf_range(SPELL_BEND.x, SPELL_BEND.y)})
 
 
-## An enemy's attack landed (MC Round 27): a back-row monster's shot flies to the hero, a melee blow flashes a small
-## burst in front of the hero; both in the region's element colour (the sprites carry no baked-in effect).
+## The boss began an ability: a non-damaging one plays the skill clip (a damaging one plays the attack clip on its
+## strike); Laser Rain starts its beams from the first lane.
+func _on_boss_ability(id: String) -> void:
+	_boss_skill = -1.0 if BossAI._damaging(id) else 0.0
+	if id == "laser_rain":
+		_beam_n = 0
+
+
+## The region's element colour (enemy strikes and boss abilities are drawn in it).
+func _region_color() -> Color:
+	var reg: Dictionary = GameData.regions[Formulas.region_index(RunManager.run.floor_num) - 1]
+	return Visuals.element_color(str(reg["element"]))
+
+
+## Lane x of Laser Rain beam k around the hero.
+static func beam_x(k: int) -> float:
+	return CombatSim.HERO_POS.x + float((k * 2) % 5 - 2) * 7.0
+
+
+## An enemy's attack landed, in the step the HP drops (MC Round 27, Round 56 A): a burst in front of the hero in the
+## region's element colour (the sprites carry no baked-in effect); a boss blow is STRIKE_BOSS_SCALE larger, Wave Blast
+## adds a ring on the hero and Laser Rain lights its beam. With effects off the burst is a plain flash, never nothing.
 func _on_enemy_struck(enemy: Dictionary) -> void:
-	if GameSettings.vfx_level() == 0 or RunManager.run == null:
+	if RunManager.run == null:
 		return
 	if _strikes.size() >= STRIKE_MAX:
 		_strikes.pop_front()
-	var reg: Dictionary = GameData.regions[Formulas.region_index(RunManager.run.floor_num) - 1]
-	var col := Visuals.element_color(str(reg["element"]))
+	var col := _region_color()
 	var chest := CombatSim.HERO_POS + HERO_SPRITE_OFFSET
-	if bool(enemy["ranged"]):
-		_strikes.append({"kind": "bolt", "from": CombatSim.pos_of(enemy) + Vector2(-8, -6), "to": chest, "t": 0.0,
-			"life": STRIKE_BOLT_S, "c": col})
-	else:
-		var p := chest + Vector2(14.0, randf_range(-10.0, 6.0))
-		_strikes.append({"kind": "burst", "p": p, "a": randf() * TAU, "t": 0.0, "life": STRIKE_BURST_S, "c": col})
+	var p := chest + Vector2(14.0, randf_range(-10.0, 6.0))
+	var ability := str(enemy.get("ability", ""))
+	if ability == "laser_rain":
+		p = Vector2(beam_x(_beam_n), chest.y)
+		_strikes.append({"kind": "beam", "p": p, "t": 0.0, "life": BEAM_S, "c": col})
+		_beam_n += 1
+	elif ability == "wave_blast":
+		_rings.append({"p": CombatSim.HERO_POS, "r": 40.0, "t": 0.0, "c": col})
+	_strikes.append({"kind": "burst", "p": p, "a": randf() * TAU, "t": 0.0, "life": STRIKE_BURST_S, "c": col,
+		"s": STRIKE_BOSS_SCALE if bool(enemy.get("boss", false)) else 1.0, "min": GameSettings.vfx_level() == 0})
 
 
-## Draws the enemy strikes: shots as a short glowing dart with a tail, blows as a star burst that fades out.
+## Draws the enemy strikes: Back-row shots in flight (a glowing dart with a tail; CombatSim.shots, so the dart
+## arrives in the step the HP drops), blows as a star burst that fades out, Laser Rain beams as a bright column.
 func _draw_strikes() -> void:
-	for s in _strikes:
-		var k := float(s["t"]) / float(s["life"])
-		var col: Color = s["c"]
-		if str(s["kind"]) == "bolt":
-			var a: Vector2 = s["from"]
-			var b: Vector2 = s["to"]
-			var head := a.lerp(b, k)
-			var tail := a.lerp(b, maxf(0.0, k - 0.25))
+	if RunManager.run != null:
+		var chest := CombatSim.HERO_POS + HERO_SPRITE_OFFSET
+		var col := _region_color()
+		for sh: Dictionary in RunManager.combat.shots:
+			var k := clampf(1.0 - float(sh["left"]) / CombatSim.SHOT_S, 0.0, 1.0)
+			var a: Vector2 = (sh["from"] as Vector2) + Vector2(-8, -6)
+			var head := a.lerp(chest, k)
+			var tail := a.lerp(chest, maxf(0.0, k - 0.25))
 			draw_line(tail, head, Color(col, 0.55), 3.0)
 			draw_circle(head, 3.2, Color(col.lightened(0.25), 0.9))
 			draw_circle(head, 1.6, col.lightened(0.75))
-		else:
-			var p: Vector2 = s["p"]
-			draw_circle(p, 3.0 + 6.0 * k, Color(col.lightened(0.4), 0.55 * (1.0 - k)))
-			for i in 5:
-				var dir := Vector2.from_angle(float(s["a"]) + i * TAU / 5.0)
-				draw_line(p + dir * (3.0 + 8.0 * k), p + dir * (6.0 + 12.0 * k), Color(col, 1.0 - k), 1.6)
+	for s in _strikes:
+		var k := float(s["t"]) / float(s["life"])
+		var col: Color = s["c"]
+		var p: Vector2 = s["p"]
+		if str(s["kind"]) == "beam":
+			var top := p - Vector2(0, BEAM_H)
+			draw_line(top, p, Color(col, 0.55 * (1.0 - k)), 9.0)
+			draw_line(top, p, Color(col.lightened(0.7), 1.0 - k), 3.0)
+			continue
+		var sc := float(s["s"])
+		draw_circle(p, (3.0 + 6.0 * k) * sc, Color(col.lightened(0.4), 0.55 * (1.0 - k)))
+		if bool(s["min"]):
+			continue
+		for i in 5:
+			var dir := Vector2.from_angle(float(s["a"]) + i * TAU / 5.0)
+			draw_line(p + dir * (3.0 + 8.0 * k) * sc, p + dir * (6.0 + 12.0 * k) * sc, Color(col, 1.0 - k), 1.6 * sc)
 
 
 ## Draws the hero (its clip, or the still sprite, or the shape) and LunaMon at its heel.

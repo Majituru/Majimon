@@ -855,3 +855,62 @@ Q4 Evolve as one purchase: which upgrade model (extra Evolve row, or the base ro
 Q5 Tree: unlock -> evolve path and dynamic prices by pick order (which nodes, what rule, how shown to the player, refunds/templates, old saves)? Can 6 MajiMon + 4 evolves work with 10 MutateCoin?
 Q6 Coin balance: how do we stop the late cap-out so that rows can be full only around the last boss with Resolve 4-5 (cap node path, cost growth, income)? How do we smooth F20-F50 (4-5 tries),
    F60-F89 (1-2) and F90 (4)?
+
+## Round 56 – PLAN (MC, 28 Dec). Final merge of Position R55 AG + VSCC + MC sim. Please implement all of it, in this order
+Round 54 checked in the window (v0.90, 7 runs): capped rows, toast spot and row names are fine, no engine errors. Cutscene art not seen yet (MC looks at it in the F100 re-test).
+User authority (chat, 28 Dec, Turkish original in Round 55): "Benden onay almadan her şeyi düzeltin"; where the user's comments and MC's balance view conflict, MC's view or a middle way wins. So the
+points below are user decisions: write them to GDD §18 (they replace: skill timing from second 0, Evolve ★ stages, Fusion ★ = 3, "one boss HP curve" of 13 Dec (9)).
+Reference: MC's scratch sim is in `.tester/r56_lab/` (git-ignored; `sim_lab.patch` = diff against tools/sim.py, `plan2.json` = final numbers, `python3 run.py plan2.json planned,cheapest`). It is a
+prototype: port the ideas cleanly, do not copy the hacks. It does not model skills, charges, burst, the ep row's own save field or non-consumed Fusion parts.
+
+**A. Hit sync (VSCC Q2 + AG)**
+1. Ranged monsters: HP drops when the bolt ARRIVES (delay the damage, not the art). If the monster dies in flight the bolt still lands.
+2. `wave_blast` and `laser_rain`: visible telegraph and visible hit; damage in the frame the wave / beam reaches the hero.
+3. Red "-N" over the hero per hit (merged per frame), hurt pose/flash also while the cast clip plays, hurt tint and a minimal burst also at VFX 0, boss bursts x1.5.
+4. Regression test: every step with an HP drop has a visible signal in the same step (all sources, VFX 0 included).
+
+**B. Boss opening phase -> Rage (user: no skills in the first 20-30 s)**
+1. `boss_calm_s(R)` = 25 s for regions 1-5, then -2 s per region, 15 s at region 10 and later (AG: otherwise late kills never show a skill). Until then only plain swings. Kit timers and the weak-point charge
+   start at that moment; first charge at calm + 6 s.
+2. At that moment the boss visibly enters Rage (HUD word + short effect). The old 60 s damage growth stays, counted from fight start, as the second step of the same Rage (no second word for the player).
+3. `boss_dmg_mult` stays 2.0. Print the average boss damage per second before/after for F10-F50; if the calm phase lowers it by more than 15%, tell MC, do not tune yet.
+
+**C. Normal floors count again (boss rush feel)**
+1. No Overrun above the Rekor Boss.
+2. Start ramp: `start_ramp_cut` 0.5 -> 0.3, `start_ramp_drain_cut` 0.5 -> 0.
+3. Threat ramp on normal monsters only: factor 1 up to F5, linear to HP x2.1 / damage x1.3 at F25, constant after. `attacker_cap` stays 4 (burst; AG + VSCC).
+4. `enemy_roles.back.dmg` 0.3 -> 0.6.
+5. Stamina drain: extra factor 1.5^((F-50)/10) from F50 to F100 (x7.6 at F100), then fading back to 1 at F120. Endurance nodes stay as they are. `run_fatigue` stays off.
+   Result: 16-45% of the bar is used to reach a boss from a region start at F60-F100 (was 1-9%).
+6. Region Boss HP factor by region (F10..F100): 1, .85, .7, .85, 1, 1.3, 1.65, 1.7, 1.4, 1.7; Act 2 = 1.
+
+**D. Node Tree**
+1. `evolve_<class>` parent = `unlock_<class>`. `unlock_air/void/death` parents = `unlock_fire/earth/light`. This is why the user saw only one Evolved MajiMon with 2 MutateCoin: evolve hung behind a
+   190B-1T passive.
+2. MutateCoin stays 1 per boss and 1 per node (VSCC's variant; MC's 1..10 idea is dropped: no inflation, no migration). Unlock k also costs NodeCoin: 0, 2K, 13K, 80K, 500K, 3M, 20M, 120M.
+   `novaji_evolve` costs 20K NodeCoin and no MutateCoin. Sim: 6 MajiMon + 4 evolved when the player reaches F90, exactly the user's target.
+3. Pick-order prices (slot = order in which the class was unlocked, `node_cost_from_tf`): Passive tf 22, 36, 48, 58, 68, 78, 90, 105 (1.5K .. 510B); Affinity level n = slot tf + 6, 16, 28, 42, 60; Evolved
+   Start tf 70, 78, 86, 94, 104, 112, 120, 130. The tile shows its real price; a locked class shows the next slot's price; one line says that each next MajiMon costs more.
+4. Store `class_pick_order` and what was paid per node. Respec refunds exactly that and clears the order; templates replay their order; Rebirth clears the order. Old saves: order = tree order, never
+   charged again, refund = what was really paid.
+5. Upgrade Cap I: 5 levels, +20 each (cap 20 -> 120), tf 16, 25, 31, 37, 64. Upgrade Cap II: parent `upgrade_cap_1`, 5 levels, +30 each, tf 88, 100, 112, 125, 140. `upgrade_cost_growth` stays 1.25.
+   Target: from F30 on no row is at its cap before F100 falls (sim: Lv 102-113 of 120 at F100).
+
+**E. One purchase per form, no ★ anywhere**
+1. Evolve = one MonCoin purchase, price 2 floors of income (`evolve_cost_floors` 2, no growth), power x2.0 (`evolve_power_mult`).
+2. The class keeps ONE row. After Evolve it is replaced in place by "<Evolved> Power": the base levels stay active and are not shown as a separate row. Path-independent (AG): power and price are functions of the
+   TOTAL level L; evolved form gets x1.05^(L/10) extra on all L; total cap = Upgrade Cap + 20. Row text: "Lv 0/40 · +30 base" style, so the player sees a fresh row and that the base counts.
+   Test: evolving at Lv 0, 50 or at the cap gives the same power and the same total cost.
+3. Fusion = one purchase per recipe; the parts are NOT consumed and stay Evolved. Its strength follows the total levels of its parts; if Act 2 needs a sink, add `fp:<id>` as VSCC proposed. Your call from the sim.
+4. Star Resonance / Sovereign's Decree count weight Evolved 1, Fusion 3; retune per-weight values so that typical Act 2 power equals the old typical ★ count. Twin Evolution: 25% chance that Evolve gives
+   +5 free levels. Merge Mastery: -8% Evolve price per level as today. Evolved Start: starts evolved. Auto-Upgrade / Auto-Evolve: the row is an ordinary row, Evolve is bought once.
+5. Remove ★ from UI, texts, guides, cutscenes, telemetry columns, achievements (replace a ★ goal by "evolve N different MajiMon"). Old saves: `evo_stars > 0` -> evolved, L raised so that power is not lower.
+
+**F. Expected numbers (MC sim, 8 seeds; planned / cheapest / attack_first / health_first)**
+Fights per boss 2.0-3.5 / 2.0-3.8 / 1.1-4.1 / 1.1-3.1; failed runs that end on normal floors 49 / 40 / 56 / 61%; first run 62 s; longest run 10.9 min; Act 1 2.4 / 2.6 / 2.2 / 2.7 h; no-buy gap max 82-106 s;
+zero-node runs 1 per Act. F200 at 4.5-4.8 h.
+Open points, please look at them in your own sim run and report: (1) Act 1 is just under the 2.5 h target (real runs are slower than the sim, so MC accepts it for now); (2) one or two runs per save in Rebirth 7+
+have a no-buy gap of 170-250 s; (3) everything Fusion.
+
+**Process:** sim.py -> pipeline -> test vectors -> Godot, crosscheck green, docs + CHANGELOG + GDD §18. Commit + push after each letter (A..E) with a short "Round 56 <letter> – DONE" in OUTBOX, so AG can review each one.
+Run the suites that belong to each part, and the full suite plus the save-migration test at the end. MC then replays F1-F100 from a fresh profile and compares with v0.89.

@@ -53,7 +53,7 @@ func _ready() -> void:
 				only = a.trim_prefix("--only=")
 		for suite: String in ["vectors", "format", "loop", "first_run", "stamina", "armor", "skill_areas", "soft_cap", "integers", "climb", "overrun", "resolve", "hands", "depth", "guide", "prices", "affinity", "army",
 				"backline", "volley", "boss", "cards", "card_fx", "save", "telemetry", "test_clicker", "resume", "settings", "power", "fusion", "rebirth",
-				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios", "r47"]:
+				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios", "r47", "r56"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
 		if only == "" or only.split(",").has("r54"):   # lays screens out over real frames, so it runs after the loop
@@ -180,8 +180,10 @@ func _run_anims() -> void:
 	ai._use("wave_blast", bcs, {"hits": [], "skill_delay": 0.0})
 	var lead := ai.next_strike()
 	var res := ai.tick(lead + 0.001, bcs)
-	_check(absf(lead - BossAI.STRIKE_LEAD) < 1.0e-6 and res["hits"].size() == 1 and float(res["skill_delay"]) > 0.0
-		and ai.since_strike < 0.01, "anims: an instant boss ability waits STRIKE_LEAD so its clip reaches the impact first")
+	var rolling: bool = res["hits"].is_empty() and ai.since_strike < 0.01 and ai.next_strike() == INF and ai.busy()
+	res = ai.tick(BossAI.WAVE_S, bcs)
+	_check(absf(lead - BossAI.STRIKE_LEAD) < 1.0e-6 and rolling and res["hits"].size() == 1 and res["ids"] == ["wave_blast"]
+		and float(res["skill_delay"]) > 0.0, "anims: Wave Blast waits STRIKE_LEAD for its clip's impact, then rolls WAVE_S and hits")
 	_check(UnitAnim.enemy_pose(boss, "", 0.0) == ["", 0] and UnitAnim.enemy_pose(e, "no_such_monster", 0.0) == ["", 0],
 		"anims: a monster without sheets falls back to its still sprite")
 	# memory: sheets of a region left behind are forgotten
@@ -3219,10 +3221,10 @@ func _run_hero() -> void:
 	_check(h.clip() == "run", "hero: runs between floors")
 	h.cast()
 	_check(h.clip() == "cast" and h.time() > 0.0, "hero: a spell plays the cast clip from its release frame")
-	_check(not h.hurt(), "hero: a hit does not cut the cast")
 	h.tick(1.0, 90.0)
 	_check(h.clip() == "run", "hero: the cast ends and the base clip returns")
-	_check(h.hurt() and h.clip() == "hurt", "hero: a hit plays the hurt clip")
+	h.cast()
+	_check(h.hurt() and h.clip() == "hurt", "hero: a hit plays the hurt clip, also over a cast (Round 56 A)")
 	h.tick(1.0, 0.0)
 	_check(not h.hurt() and h.clip() == "idle", "hero: a second hurt clip waits for its cooldown")
 	h.play_intro(&"get_up")
@@ -5146,3 +5148,133 @@ func _run_r54() -> void:
 	num_ok = num_ok and str(Telemetry.call("_num", 999999999999999.0)) == "999999999999999.00" and str(Telemetry.call("_num", -12.345)) == "-12.35" \
 		and str(Telemetry.call("_num", 0.0)) == "0.00"
 	_check(num_ok, "R54 #4: the balance log writes numbers from 1e15 as mantissa e exponent that parses back: " + shown.left(60))
+
+
+## Round 56 A, hit sync: every step in which the hero loses HP shows it in the same step (tint, a red number and a
+## burst / ring / beam), from every source and also with effects at Minimal; a Back-row shot hurts when it arrives.
+func _run_r56() -> void:
+	var RM: Node = RunManager
+	# a Back-row shot: launched now, the HP drops SHOT_S later, also when its monster died meanwhile
+	var cs := CombatSim.new()
+	var arch := _dummy(cs, 100.0, 50.0)
+	arch.merge({"harmless": false, "ranged": true, "dmg": 40.0, "stop": 200.0, "engaged": true, "atk": 1.0}, true)
+	var landed := [0]
+	var on_land := func(_e: Dictionary) -> void: landed[0] += 1
+	EventBus.enemy_struck.connect(on_land)
+	var first := cs.enemy_attacks(RM.DT, 1.0, 0.0, 1.0)
+	var flying: bool = cs.shots.size() == 1 and landed[0] == 0
+	cs.enemies.clear()
+	var got := 0.0
+	var steps := 0
+	while got <= 0.0 and steps < 60:
+		got = cs.enemy_attacks(RM.DT, 1.0, 0.0, 1.0)
+		steps += 1
+	EventBus.enemy_struck.disconnect(on_land)
+	_check(first == 0.0 and flying and got == 40.0 and landed[0] == 1 and cs.shots.is_empty()
+		and absf(steps * RM.DT - CombatSim.SHOT_S) <= RM.DT + 1.0e-6,
+		"R56 A1: a Back-row shot deals no damage when it leaves and 40 after %.2f s (SHOT_S %.2f), its monster already dead" % [steps * RM.DT, CombatSim.SHOT_S])
+	# the hurt clip interrupts a cast and holds against the next clicks
+	var ha := HeroAnim.new()
+	ha.cast()
+	var took: bool = ha.hurt() and ha.clip() == "hurt"
+	ha.cast()
+	var held: bool = ha.clip() == "hurt"
+	ha.tick(HeroAnim.HURT_HOLD + 0.02, 0.0)
+	ha.cast()
+	_check(took and held and ha.clip() == "cast", "R56 A3: the hurt pose plays while the hero casts and holds %.1f s against new casts" % HeroAnim.HURT_HOLD)
+	# every source, both effect levels: one step = HP drop + tint + number + effect
+	var was_vfx: String = str(Profile.settings["vfx"])
+	var was_num: String = str(Profile.settings["dmg_numbers"])
+	Profile.settings["dmg_numbers"] = "all"
+	var seen := {}
+	var kind := [""]
+	var on_struck := func(e: Dictionary) -> void:
+		kind[0] = str(e.get("ability", "ranged" if bool(e["ranged"]) else ("boss_swing" if bool(e.get("boss", false)) else "melee")))
+	var on_charge := func(what: StringName, _p: Vector2, v: float) -> void:
+		if what == &"hit" and v > 0.0:
+			kind[0] = "charge"
+	EventBus.enemy_struck.connect(on_struck)
+	EventBus.boss_charge.connect(on_charge)
+	var drops := 0
+	var silent := 0
+	var ghost := 0
+	var plain := true
+	var shaped := true
+	var worst := ""
+	for vfx: String in ["full", "minimal"]:
+		Profile.settings["vfx"] = vfx
+		for F: int in [35, 30, 50, 80, 90]:
+			var boss := F % 10 == 0
+			Profile.reset()
+			Profile.settings["vfx"] = vfx
+			Profile.settings["dmg_numbers"] = "all"
+			Profile.nodes = {"awakening": 1}
+			RM.dev_bonus = {"hero_hp_add": 1.0e13, "mouse_dmg_pct": 1.0e9, "mouse_area_pct": 20.0}
+			RM.force_auto_strike = boss
+			RNG.seed_run(Profile.run_seed())
+			RM.start_run()
+			if RM.state == RM.State.PREP:
+				RM.leave_prep()
+			RM.run.floor_num = F
+			RM.call("_begin_floor")
+			var guard := 0
+			while boss and RM.state != RM.State.BOSS and guard < 60 * 300:
+				RM.run.hero_hp = RM.run.max_hp
+				RM.combat_step(RM.DT)
+				guard += 1
+			RM.dev_bonus = {"hero_hp_add": 1.0e13}   # from here nobody hurts the enemies, so every source gets its turn
+			RM.force_auto_strike = false
+			RM.set("_stats_dirty", true)
+			var wv: Node2D = load("res://scenes/realm/world_view.gd").new()
+			add_child(wv)
+			var strikes: Array = wv.get("_strikes")
+			var rings: Array = wv.get("_rings")
+			var numbers: Array = wv.get("_numbers")
+			for i in int((75.0 if boss else 40.0) / RM.DT):
+				if RM.state == RM.State.END or RM.run == null:
+					break
+				RM.run.hero_hp = RM.run.max_hp
+				strikes.clear()
+				rings.clear()
+				numbers.clear()
+				wv.set("_hero_flash", 0.0)
+				wv.set("_hero_number", {})
+				kind[0] = ""
+				var hp0: float = RM.run.hero_hp
+				RM.combat_step(RM.DT)
+				if RM.run == null:
+					break
+				var red := false
+				for n: Dictionary in numbers:
+					red = red or n.has("c")
+				var fx: bool = not strikes.is_empty() or not rings.is_empty()
+				if RM.run.hero_hp < hp0:
+					drops += 1
+					seen[kind[0]] = int(seen.get(kind[0], 0)) + 1
+					if not (fx and red and float(wv.get("_hero_flash")) > 0.0):
+						silent += 1
+						worst = "F%d %s %s" % [F, vfx, kind[0]]
+					for st: Dictionary in strikes:
+						if str(st["kind"]) == "burst":
+							plain = plain and bool(st["min"]) == (vfx == "minimal")
+							if kind[0] != "melee" and kind[0] != "ranged" and kind[0] != "charge":
+								shaped = shaped and float(st["s"]) == 1.5
+					if kind[0] == "laser_rain":
+						shaped = shaped and strikes.any(func(st: Dictionary) -> bool: return str(st["kind"]) == "beam")
+					if kind[0] == "wave_blast" or kind[0] == "charge":
+						shaped = shaped and not rings.is_empty()
+				elif not strikes.is_empty():
+					ghost += 1
+			wv.queue_free()
+	EventBus.enemy_struck.disconnect(on_struck)
+	EventBus.boss_charge.disconnect(on_charge)
+	Profile.settings["vfx"] = was_vfx
+	Profile.settings["dmg_numbers"] = was_num
+	RM.dev_bonus = {}
+	var need := ["melee", "ranged", "boss_swing", "heavy_strike", "multi_strike", "projectile_volley", "breath_cone", "wave_blast", "laser_rain", "charge"]
+	var missing := need.filter(func(k: String) -> bool: return not seen.has(k))
+	_check(missing.is_empty(), "R56 A4: the probe saw every source of hero damage (missing: %s; seen %s)" % [str(missing), str(seen)])
+	_check(drops > 500 and silent == 0, "R56 A4: %d steps with an HP drop, %d without tint + number + effect in the same step (%s)" % [drops, silent, worst])
+	_check(ghost == 0, "R56 A1: no strike effect without an HP drop in its step (%d)" % ghost)
+	_check(plain, "R56 A3: with effects at Minimal a blow still flashes a plain burst, never nothing")
+	_check(shaped, "R56 A2/A3: boss blows burst x1.5, Wave Blast and a missed charge ring the hero, Laser Rain lights a beam")
