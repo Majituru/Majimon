@@ -1154,7 +1154,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `refresh_max_stamina(grow_current: bool = false)` | func | Recomputes Max Stamina from Endurance Nodes and the Record Boss steps of this cycle (GDD 2.6). In a run only the |
 | `stamina_draining()` | func | Stamina is draining now: floor fights, Boss fights (decision 12 Dec 2026 (3)) and floor transitions cost Stamina; |
 | `stamina_drain_per_s()` | func | Stamina spent per second on the current floor (region rate x Node multiplier x Run Fatigue x region-start ramp x |
-| `floor_ramp()` | func | Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026). |
+| `floor_ramp()` | func | Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026). A start |
 | `_stamina_tick(dt: float)` | func | Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended. In a Region Boss fight |
 | `combat_step(dt: float)` | func | One fixed combat step in the GDD 15.4 order. |
 | `_boss_kit_tick(dt: float)` | func | Boss kit step (GDD 3.4): ability hits in normal-hit multiples go through armor and rage like normal hits; |
@@ -2739,6 +2739,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `BOT_MC_ORDER` | const | Order in which the playtest bot spends MutateCoin and Rebirth Coin (the simulator's player uses the same order). |
 | `BOT_RC_ORDER` | const |  |
 | `_run_playtest()` | func | Bot playthrough in the real game loop (developer report, never part of the default run): |
+| `_start_probe()` | func | Developer probe (MC Round 58: "the first start at F11 is a coin flip"): many starts of one profile with different |
 | `BOT_WARES` | const | Simulator preference order of the Merchant's wares (content.WARES sim_rank). |
 | `_playtest_shop(run: RunState)` | func | The playtest bot at the Merchant (GDD 5.4.1), the simulator's player: while an offer waits it sets sim_shop_save of |
 | `_playtest_hands(rng: RandomNumberGenerator)` | func | The playtest bot's hands (GDD 3.10): opens sim_chest_collect of the chests. |
@@ -3102,7 +3103,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 128 kayıt |
-| `godot_data/params.json` | nesne, 286 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 288 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

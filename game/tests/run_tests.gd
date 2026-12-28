@@ -66,6 +66,8 @@ func _ready() -> void:
 			_dev_dump()
 		if only.split(",").has("playtest"):   # developer: bot playthrough report, never part of the default run
 			_run_playtest()
+		if only.split(",").has("start_probe"):   # developer: how often a region start dies at once (MC Round 58), never default
+			_start_probe()
 	print("TESTS: %d passed, %d failed" % [_pass, _fail])
 	Audio.stop_all(true)   # the audio server lets stopped sounds go on its next mix, before quitting
 	await get_tree().create_timer(0.15, true, false, true).timeout
@@ -1206,6 +1208,131 @@ func _run_playtest() -> void:
 	RM.force_auto_strike = false
 	RM.stamina_free = true
 	Profile.reset()
+
+
+## Developer probe (MC Round 58: "the first start at F11 is a coin flip"): many starts of one profile with different
+## seeds, played by the playtest bot; prints how many end early.
+##   -- --only=start_probe --nodes=id:lv,id:lv,... [--cleared=10] [--resolve=1] [--runs=3] [--starts=100] [--cps=5] [--list] [--set=param:value]
+## Nodes are bought in the given order (parents first). --cleared = highest Region Boss killed (the run starts behind it).
+## --cps: a hand clicking the sim's Mouse target that often, on top of the real Auto-Strike (without it: the simulator's
+## expected Mouse rate, Formulas.mouse_rate).
+func _start_probe() -> void:
+	var RM: Node = RunManager
+	var want: Array = []
+	var cleared := 10
+	var resolve := 1
+	var runs := 3
+	var starts := 100
+	var list := false
+	var cps := 0.0
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--set="):   # try a number: --set=param:value (this process only)
+			GameData.P[a.trim_prefix("--set=").get_slice(":", 0)] = float(a.get_slice(":", 1))
+			print("start_probe: %s" % a)
+		elif a.begins_with("--cps="):
+			cps = float(a.trim_prefix("--cps="))
+		elif a.begins_with("--nodes="):
+			for part: String in a.trim_prefix("--nodes=").split(",", false):
+				want.append([part.get_slice(":", 0), int(part.get_slice(":", 1)) if part.contains(":") else 1])
+		elif a.begins_with("--cleared="):
+			cleared = int(a.trim_prefix("--cleared="))
+		elif a.begins_with("--resolve="):
+			resolve = int(a.trim_prefix("--resolve="))
+		elif a.begins_with("--runs="):
+			runs = int(a.trim_prefix("--runs="))
+		elif a.begins_with("--starts="):
+			starts = int(a.trim_prefix("--starts="))
+		elif a == "--list":
+			list = true
+	RM.stamina_free = false
+	RM.no_overrun = false
+	RM.force_auto_strike = cps <= 0.0
+	RM.dev_bonus = {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 58
+	var times: Array[float] = []
+	var early := 0
+	var before_13 := 0
+	var before_60 := 0
+	var no_kill := 0
+	var start_floor := 0
+	var start_text := ""
+	for sd in range(1, starts + 1):
+		Profile.reset()
+		Profile.prologue_done = true
+		Profile.nodecoin = 1e15
+		Profile.mutatecoin = 99
+		for w: Array in want:
+			for i in int(w[1]):
+				if not Profile.buy_node(str(w[0])):
+					print("start_probe: cannot buy %s level %d" % [str(w[0]), i + 1])
+		Profile.nodecoin = 0.0
+		Profile.mutatecoin = 0
+		Profile.runs = runs
+		Profile.resolve = resolve
+		Profile.best_floor = cleared + 1
+		Profile.cycle_cleared = cleared
+		for b in range(10, cleared + 1, 10):
+			Profile.boss_killed_cycle.append(b)
+			Profile.boss_killed_ever.append(b)
+		RNG.seed_run(580000 + sd)
+		RM.start_run()
+		var run: RunState = RM.run
+		if sd == 1:
+			start_floor = run.start_floor
+			start_text = "F%d, %s MonCoin, %d HP, %d Stamina" % [run.start_floor, NumberFormat.fmt(run.moncoin), int(run.max_hp), int(run.max_stamina)]
+		var step := 0
+		var charge_seen := false
+		var hand := 0.0
+		while RM.state != RM.State.END and step < 60 * 60 * 30:
+			hand += cps * RM.DT
+			if hand >= 1.0:
+				hand -= 1.0
+				var act: Array = RM.combat.active()
+				if not act.is_empty():
+					RM.click(CombatSim.pos_of(RM._sim_mouse_target(act)))
+			RM.combat_step(RM.DT)
+			step += 1
+			if step % 6 != 0:
+				continue
+			while run.pending_cards() > 0 and RM.state != RM.State.END:
+				var offer: Array = RM.card_offer()
+				if offer.is_empty():
+					break
+				RM.pick_card(CardOffer.auto_pick(offer), true)
+			var hold := _playtest_shop(run)
+			run.moncoin -= hold
+			Spending.auto_spend(run, true)
+			run.moncoin += hold
+			_bot_seen = run.moncoin
+			_playtest_hands(rng)
+			if RM.charge_left > 0.0 and not charge_seen:
+				charge_seen = true
+				if rng.randf() < float(GameData.P["sim_interrupt"]):
+					RM.click(RM.weak_at)
+			elif RM.charge_left <= 0.0:
+				charge_seen = false
+		times.append(run.time)
+		var short := run.time < 60.0
+		var low := run.floor_num < start_floor + 2
+		before_60 += 1 if short else 0
+		before_13 += 1 if low else 0
+		early += 1 if short and low else 0
+		no_kill += 1 if run.nc_earned <= 0.0 else 0
+		if list or (short and low):
+			print("  start %3d: F%d, %.1f s, %s, NodeCoin %s, kills %d" % [sd, run.floor_num, run.time, run.death_reason,
+				NumberFormat.fmt(run.nc_earned), run.packs_killed])
+	times.sort()
+	print("start_probe: %d starts at %s (Boss %d cleared, Resolve %d, %s)" % [starts, start_text, cleared, resolve,
+		"hand %.1f clicks / s + Auto-Strike" % cps if cps > 0.0 else "the simulator's Mouse rate"])
+	print("  end before F%d and before 60 s: %d (%.1f%%); before F%d: %d; before 60 s: %d; without NodeCoin: %d" % [
+		start_floor + 2, early, 100.0 * early / starts, start_floor + 2, before_13, before_60, no_kill])
+	print("  run length: shortest %.1f s, 10th of 100 %.1f s, median %.1f s, longest %.1f s" % [
+		times[0], times[mini(times.size() - 1, times.size() / 10)], times[times.size() / 2], times[-1]])
+	RM.force_auto_strike = false
+	RM.stamina_free = true
+	Profile.reset()
+	RM.run = null
 
 
 ## Simulator preference order of the Merchant's wares (content.WARES sim_rank).
@@ -5562,6 +5689,40 @@ func _r57() -> void:
 		"R57 #4: in a Boss fight the hero's '-N' starts left of the hero, %d px above the Boss's HP bar, and is larger" % int(boss_bar_y - bp.y))
 	wv.queue_free()
 	RM.combat.clear()
+	RM.retreat()
+	# Round 58: a region start with an empty purse (no Head Start) has softer first floors; with Head Start or at F1 nothing changes
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1}
+	Profile.cycle_cleared = 10
+	Profile.boss_killed_cycle = [10] as Array[int]
+	RM.start_run()
+	var empty_cut := float(P["start_ramp_cut_empty"])
+	var e11: bool = RM.run.start_floor == 11 and RM.run.moncoin == 0.0 and RM.run.empty_start and is_equal_approx(RM.floor_ramp(), 1.0 - empty_cut)
+	RM.run.floor_num = 12
+	var e12: bool = is_equal_approx(RM.floor_ramp(), 1.0 - empty_cut * 2.0 / 3.0)
+	RM.run.floor_num = 14
+	var e14: bool = RM.floor_ramp() == 1.0
+	var kept := RunState.new()
+	kept.unpack(JSON.parse_string(JSON.stringify(RM.run.pack(RunState.SNAPSHOT_KEYS))))
+	RM.retreat()
+	Profile.nodes["head_start"] = 1
+	RM._stats_dirty = true
+	RM.start_run()
+	var with_hs: bool = RM.run.start_floor == 11 and RM.run.moncoin > 0.0 and not RM.run.empty_start and is_equal_approx(RM.floor_ramp(), 1.0 - float(P["start_ramp_cut"]))
+	RM.retreat()
+	Profile.nodes.erase("head_start")
+	Profile.cycle_cleared = 0
+	Profile.boss_killed_cycle = [] as Array[int]
+	RM.start_run()
+	var from_f1: bool = RM.run.start_floor == 1 and not RM.run.empty_start and RM.floor_ramp() == 1.0
+	RM.retreat()
+	Profile.cycle_cleared = 30
+	Profile.boss_killed_cycle = [10, 20, 30] as Array[int]
+	RM.start_run()
+	var f31: bool = RM.run.start_floor == 31 and RM.run.moncoin == 0.0 and not RM.run.empty_start and is_equal_approx(RM.floor_ramp(), 1.0 - float(P["start_ramp_cut"]))
+	_check(e11 and e12 and e14 and kept.empty_start and with_hs and from_f1 and f31,
+		"R58: a start at F11 / F21 with 0 MonCoin begins at %d%% monster HP / damage (3 floors, kept in the save); with Head Start 70%%, from F1 no ramp, F31 as before" % roundi(100.0 * (1.0 - empty_cut)))
 	RM.retreat()
 	Profile.reset()
 	RM._reset_run_side()

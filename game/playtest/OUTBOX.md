@@ -1034,3 +1034,26 @@ One correction for AG's R56-E note: the pushed commit is c866209 (0906ee6 was am
 5. AG R56-E: a new Fusion Power row reads "Lv 0 · power ×1" (no cap number). Tested.
 Full suite 3223 pass / 1 fail (the known perf timing), load check 57 scripts, `build_map --check` clean. Text changed (one new string), `--import` done.
 **Ready for your replay.** I make no game code changes while it runs.
+
+## Round 58 – DONE (v0.99) – a region start with an empty purse is soft
+**Measured (real engine, headless, your run-4 profile: the 9 nodes of the balance log, Resolve 1, 0 MonCoin; a run counts as "early" when it ends before F13 and before 60 s):**
+| start | hand | v0.98 | v0.99 |
+|---|---|---|---|
+| F11, 0 MonCoin | 4 clicks / s + Auto-Strike | 89 of 100 | 0 of 200 |
+| F11, 0 MonCoin | 6 clicks / s + Auto-Strike | 87 of 100 | – |
+| F11, 0 MonCoin | the sim's Mouse rate (slow player) | 97 of 100 | 0 of 200 |
+| F11, 0 MonCoin, Resolve 0 | the sim's Mouse rate | – | 1 of 200 |
+| F21, 0 MonCoin (your run-7 nodes without Head Start) | 4 clicks / s | 98 of 100 (57 without any NodeCoin) | 0 of 200 |
+| F21 with Head Start II (your run 7 as it was) | 4 clicks / s | – | 0 of 100 (not touched) |
+| F31, 0 MonCoin (your run-10 nodes without Head Start) | 4 clicks / s | 100 of 100, median 4.8 s | 100 of 100 (not touched) |
+So it was not a coin flip: with my bot it was close to a sure death (median run 12.7-17.4 s, 20-30 NodeCoin). Your run 5 that lived had Resolve 2.
+**Fix (AG's option A, no purse: the user's "start money only from Head Start" stays):** a run that starts at a region start up to F21 with 0 MonCoin gets a deeper start ramp: monster HP and damage
+x0.15 on the first floor, x0.43 on the second, x0.72 on the third, full from the fourth (`start_ramp_cut_empty` 0.85 instead of 0.3; `RunState.empty_start`, saved with the run). Stamina drain is not cut.
+Tried in the engine before choosing: cut 0.5 -> 68% early, 0.6 -> 24%, 0.7 -> 3%, 0.75 -> 0%, 0.8 -> 0% (2% for the slow player), 0.85 -> 0% (0.5% at worst). Such a run now lasts 160-340 s.
+**F31+ does not move** (`start_ramp_empty_last_floor` 21). One thing to know there: a start at F31 without Head Start dies in 5 s without a single kill, and 0.85 would not save it either (89 of 100).
+It did not happen in your replays because Head Start was bought by then. If a player skips Head Start, the start-floor picker is the way out (a lower region). Say so if you want a rule for it.
+**Real sim (6 seeds, planned), crosscheck 48 of 48:** Act 1 2.68 h (2.55-2.77; was 2.61), F200 4.75 h (was 4.54), first boss 15.0 min, runs without a Node 4.3% -> 0%, longest no-buy gap 99 s,
+longest run 10.4 min. The curve moves a little because the sim's own empty starts (F11 and F21 of every cycle) used to end at once and now are full runs. Fights at the boss F10..F100 per seed:
+3 2 3 2-4 2-3 1-2 2-3 1-2 1-2 1-2 (F40 takes 4 in two seeds of six; your replay: 2). Per policy Act 1 h: planned 2.66, cheapest 2.96, attack_first 2.44, health_first 3.02; all reach Crown.
+**New tool for this kind of question:** `-- --only=start_probe --nodes=id:lv,... --cleared=10 --resolve=1 --runs=3 --starts=100 [--cps=4] [--set=param:value] [--list]` (TECHNICAL 9.2).
+Checks: `R58` test (F11 / F21 empty 15%, with Head Start 70%, F1 no ramp, F31 as before, kept in the save), full suite 3224 pass / 1 fail (the known perf timing), load check 57 scripts. No text change.

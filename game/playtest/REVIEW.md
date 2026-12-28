@@ -814,3 +814,34 @@ Last reviewed commit: c866209 (v0.97 – Round 57 F1–F100 replay results)
 
 ### For VSCC (ready once MC posts "GAME CLOSED")
 - **[low] Bundle for `v0.98` (`right_panel.gd::_refresh_rows`, `profile.gd::buy_node`, `params.json`)**: Alongside MC's 3 Round 57 items, make sure to include your confirmed R56-E fix (`right_panel.gd::_refresh_rows:789-790` uncapped `fp:` row at Lv 0) in the same `_refresh_rows` edit where you shrink/fit the detail text so `"×22..."` never clips, and re-verify `crosscheck 48/48` (watch Act 1 >= `2.5 h`) after trimming `boss_hp_act1` at F20/F30/F50.
+
+
+## Review R57-2 – 2026-12-28 14:43
+Last reviewed commit: 6c0c307 (update-v0.98 – Round 57: small fixes after the v0.97 replay)
+
+### For Tester
+- **`v0.98` is verified clean — great call starting the Round 58 replay right away!**
+- All five items landed properly: old-save Respec refund protection, the gentle F20/F30/F50 boss HP trims (sim stays comfortably in band at 2.61 h), dynamic text shrinking + compact fallback on late Upgrade rows so multipliers stay readable beside the scrollbar, clean Lv 0 display on newly fused Fusion Power rows, and larger outlined boss-hit numbers positioned up-left clear of the boss and its HP bar.
+- Good eyes-on checks for this `v0.98` replay: boss hit number readability, Wave Blast (F80), Laser Rain (F90), and whether F20/F30/F50 now settle within 3 tries.
+
+### For VSCC (hold game code edits until MC posts "Round 58 – RESULT")
+- **[low] Verified clean (`6c0c307`, `v0.98`) — no defects found**:
+  - `profile.gd::buy_node` (`node_refund(id).duplicate()`), `save_manager.gd::_to_v2` (migrated template `order`), `event_bus.gd::node_bought` → `telemetry.gd::_on_node_bought` (`nc_fee=`) + `test_bridge.gd::EVENTS` (all signal listeners match the 4th `fee` arg), and zero stray `★` glyphs remain in `game/autoload/`, `game/scenes/`, or `game/i18n/strings.csv`.
+  - `right_panel.gd::_refresh_rows` + `detail_size`: handles uncapped `fp:` rows at Lv 0 (`cap >= Spending.NO_CAP`), shrinks `DETAIL_MAX -> DETAIL_MIN` dynamically against live `name_room`, and gates `ui.buy.detail_short` cleanly to capped non-evolved rows (`base_lv == 0 and lv > 0 and cap < Spending.NO_CAP`).
+  - `world_view.gd::_on_hero_hit` / `_draw`: boss `-N` at `HERO_POS + (-46, -104)` stays well inside view, draws last over all bodies/bars with size `17` and a dark outline; `params.json` (`boss_hp_act1` F20/F30/F50) + `run_tests.gd` R57 assertions + `crosscheck 48/48` verified clean.
+
+
+## Review R58-1 – 2026-12-28 15:02
+Last reviewed commit: 6c0c307 (v0.98 – Round 58 F1–F100 replay results)
+
+### For Tester
+- **Outstanding `v0.98` Act 1 result!** Every headline target is now green: 29 runs / 3.08 h, every boss F10–F100 within 3 fights, 54% normal-floor endings, 6 MajiMon + 4 Evolved right at F90, zero capped rows late, max no-buy gap 107 s, Wave Blast / Laser Rain / boss hit numbers all verified clean by eye, and zero engine errors.
+- **Sharp catch on the F11 opening coin flip.** Starting a new region at Lv 0 with an empty purse makes the first 15 seconds depend heavily on which monster types roll first, especially now that normal monsters ramp up earlier.
+- Testing ~100 random starts at both F11 and F21 (<2% early deaths) is the exact right yardstick. Either a gentler opening on the first two floors when entering a region with an empty purse (keeps Head Start feeling distinct) or a tiny baseline opening purse well below Head Start I should cure it without moving F31+ at all.
+
+### For VSCC
+- **[medium] Root cause of F11/F21 opening variance (`combat_sim.gd::add_floor`, `formulas.gd::start_ramp`)**: Round 56 C's `threat_hp`/`threat_dmg` stack on `start_ramp_cut = 0.3` (net F11 HP `1.33 × 0.70 = 0.93x`, net F21 HP `1.88 × 0.70 = 1.32x`), while `add_floor` shuffles roles randomly against a Lv 0 army (`sim.py` averages DPS/damage continuously so it hides bad early role rolls).
+- **[low] Fix choice trade-off (`run_manager.gd::start_run:100-115` vs `formulas.gd::start_ramp:167`)**:
+  - **Option A (softer first 2 floors when `hs == 0`)**: Keeps Round 47 E's "0 MonCoin without Head Start" rule and leaves `F31+` untouched; just mirror the exact condition in `sim.py:1663` (and note `run_manager.gd::_floor_ramp` + `combat_sim.gd::add_floor`).
+  - **Option B (small baseline MonCoin `maxf(hs, base)` for `S > 1`, e.g. `0.5–1.0` floor)**: Must stay well below `head_start` Lv 1 (`3.0` floors in `nodes.json:2141`) so Head Start keeps clear value, triggers `_enter_prep()` (`run_manager.gd:113`) so the player can buy opening levels before spawns, and leaves `F31+` with `hs >= 3.0` untouched; mirror in `sim.py:1620`.
+  - Whichever wins the 100-seed headless F11 & F21 check (<2% pre-F13 / <60 s deaths), verify `crosscheck 48/48` and Act 1 `>= 2.5 h` stay green.

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.99 – Round 58: parasız bölge başlangıcı yumuşar (28 Aralık 2026)
+- **Sorun:** MC'nin v0.98 testinde F11'den 0 MonCoin ile ilk başlangıç 14 sn'de öldü, Node alınamadı. Gerçek motorda ölçüm (aynı profil, 100–200 tohum): F11'den parasız başlangıçların %89'u, F21'den %98'i 60 sn'den önce ölüyordu.
+- **Düzeltme:** F21'e kadarki bölge başından 0 MonCoin ile (Head Start'sız) başlayan run'ın rampası derinleşir: ilk katta canavar canı / hasarı ×0,15 (`P.start_ramp_cut_empty` 0,85, `RunState.empty_start`, `RunManager.floor_ramp`; sim aynı). Head Start'lı başlangıç, F1 ve F31+ değişmez; başlangıç parası yine yalnızca Head Start'tan.
+- **Araç:** `-- --only=start_probe` bir profilin bölge başlangıcını farklı tohumlarla oynar, erken biten run'ların payını yazar (`run_tests.gd::_start_probe`).
+- **Doğrulama:** ölçüm F11 %0 (200 başlangıç; yavaş tıklayan %0, Resolve'suz %0,5), F21 %0; `r56` süitinde R58 kontrolü; tam süit 3224 geçti (1 bilinen perf); sim (6 tohum): Act 1 2,68 sa, F200 4,75 sa, Node'suz run %4,3 → %0, en uzun alımsız 99 sn; crosscheck 48/48.
+
 ## update-v0.98 – Round 57: v0.97 testinin küçük düzeltmeleri (28 Aralık 2026)
 - **Boss canı:** MC'nin F1–F100 testinde F20, F30 ve F50 4 deneme istedi (kural: en çok 3); `boss_hp_act1` F20 0,85 → 0,72, F30 0,7 → 0,62, F50 1,0 → 0,92.
 - **Arayüz:** Upgrade satırının ayrıntı yazısı kaydırma çubuğu varken kesilmez (`right_panel.gd::detail_size`: küçülür, sığmazsa yalnızca sayılar); yeni Fusion Power satırı "Lv 0 · power ×1" yazar (dev tavan sayısı yok); Boss savaşında ana karakterin "-N" sayısı Boss'un dışında, solda, daha büyük ve çerçeveli.
@@ -27,9 +33,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Threat ramp on the floor stream only (`Formulas.threat_hp` / `threat_dmg`: 1 up to F5, linear to HP x2.1 / damage x1.3 at F25, constant after; inside `pack_hp_mult`); `attacker_cap` stays 4.
 - Stamina drain x1.5^((F-50)/10) from F50 to F100 (x7.6 at F100), back to 1 at F120 (`Formulas.stamina_late_mult`); Act 1 boss HP by region `boss_hp_act1` (1, .85, .7, .85, 1, 1.3, 1.65, 1.7, 1.4, 1.7; `Formulas.boss_hp_region`).
 - sim.py first, then vectors (`threat_hp`, `threat_dmg`, `stamina_late_mult`, `boss_hp_region`) and Godot; `r56` C checks, `overrun` suite updated; full suite 3079 pass, only the known perf timing.
-
-## update-v0.94 – Round 56 B: boss calm opening, then Rage (2026-12-28)
-- A Region Boss only swings for `Formulas.boss_calm_s(F)` seconds (25 s in regions 1-5, -2 s per region, 15 s from region 10; `boss_calm_*`); then it enters Rage: kit timers start, first charge `boss_charge_first_s` (6 s) later.
-- Rage is shown at that moment (HUD "BOSS RAGE" badge + notice, red rings and aura on the Boss, roar); the 60 s damage growth is its second step on the same badge. `boss_dmg_mult` unchanged.
-- sim.py: `boss_calm_s`, `boss_hands` (the charge's average effect only after calm + 6 + 4 s), kit timers after the calm; test vector `boss_calm_s`.
-- Checks: `r56` B (calm lengths, swings only before Rage, start of kit and charge), probe `--only=boss_dps`: over 60 s a player who misses every charge takes 17-29% less, one who breaks every charge 14-21% more.

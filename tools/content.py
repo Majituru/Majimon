@@ -258,6 +258,11 @@ PARAMS = {
     "start_ramp_floors": 3,            # karar 13 Aralik 2026: bolge basindan baslayan run'in ilk bu kadar kati hafif gelir (rampa;
                                        #   "her run en az 3-5 floor ilerlesin"; Formulas.start_ramp)
     "start_ramp_cut": 0.3,             # rampanin ilk katinda canavar cani ve hasari bu kadar az; sonraki katlarda esit adimla 0'a iner
+    "start_ramp_cut_empty": 0.85,      # Round 58 (MC'nin v0.98 testi): parasiz (Head Start'siz, 0 MonCoin) bolge baslangicinda rampanin
+                                       #   ilk kati bu kadar az. Olcum (gercek motor, 100-200 baslangic): F11'den parasiz baslangiclarin
+                                       #   %89'u, F21'den %98'i 60 sn'den once oluyordu ("ilk F11 baslangici yazi tura": 14 sn'de olum, Node yok)
+    "start_ramp_empty_last_floor": 21, #   yalnizca bu kata kadarki baslangiclarda (F11, F21): F31+'da parasiz baslangic 0.85 ile de hemen oluyor
+                                       #   (%89), sim'in analitik savasi ise onu iyi gecmis sayiyordu; MC: "F31+ and the rest of the curve should not move"
     "start_ramp_drain_cut": 0.0,       # rampanin ilk katinda Stamina tuketimi bu kadar az (kat suresini grup saati belirler; can
                                        #   indirimi tek basina Stamina'yi kurtarmiyordu)
     "run_fatigue": 1.0,                # Run Yorgunlugu: run icinde girilen her yeni bolgede Stamina tuketimi x bu (12 Aralik 2026 (5); (6): 1.5 -> 1.0,

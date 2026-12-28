@@ -181,6 +181,8 @@
  "fusion_extra_skill_targets": 2,
  "start_ramp_floors": 3,
  "start_ramp_cut": 0.3,
+ "start_ramp_cut_empty": 0.85,
+ "start_ramp_empty_last_floor": 21,
  "start_ramp_drain_cut": 0.0,
  "run_fatigue": 1.0,
  "first_kill_dmg_mult": 0.5,

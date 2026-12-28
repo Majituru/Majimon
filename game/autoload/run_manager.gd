@@ -105,6 +105,8 @@ func start_run(start := 0) -> void:
 		mc += CombatSim.whole(Formulas.head_start_moncoin(S, int(StatSystem.add("wave_density")), hs)
 			* StatSystem.mult("moncoin_pct") * pow(float(GameData.P["rebirth_moncoin_mult"]), Profile.rebirths))
 	run.moncoin += mc
+	# no Head Start at an early region start (F11, F21): the first floors are softer (Round 58)
+	run.empty_start = S > 1 and S <= int(GameData.P["start_ramp_empty_last_floor"]) and run.moncoin <= 0.0
 	run.hero_hp = run.max_hp
 	run.stamina = run.max_stamina
 	EventBus.currency_changed.emit(&"moncoin", run.moncoin)
@@ -349,9 +351,11 @@ func stamina_drain_per_s() -> float:
 		* (float(GameData.P["boss_stamina_drain_mult"]) if state == State.BOSS else 1.0)   # half drain in a Region Boss fight
 
 
-## Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026).
+## Region-start ramp of the current floor on enemy HP and damage (Formulas.start_ramp, decision 13 Dec 2026). A start
+## with an empty purse (no Head Start) gets the deeper cut start_ramp_cut_empty (Round 58: such a start died in seconds).
 func floor_ramp() -> float:
-	return Formulas.start_ramp(run.floor_num, run.start_floor, float(GameData.P["start_ramp_cut"]))
+	return Formulas.start_ramp(run.floor_num, run.start_floor,
+		float(GameData.P["start_ramp_cut_empty" if run.empty_start else "start_ramp_cut"]))
 
 
 ## Spends Stamina for this step; at 0 the run ends as "exhausted". Returns true when it ended. In a Region Boss fight

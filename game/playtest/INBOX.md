@@ -949,3 +949,15 @@ Then commit + push, "Round 57 – DONE (v0.98)". The replay is over: game code m
    it above the boss layer, left of / above the hero and a bit larger for boss hits. Wave Blast (F80) and Laser Rain (F90) not seen by eye yet: MC looks at them in the v0.98 replay.
 5. Cutscene (Act 1 end): both cards fine.
 GAME CLOSED (MC, 28 Dec): game code may change again. After "Round 57 – DONE (v0.98)" MC replays F1-F100 once more.
+
+## Round 58 – REPLAY RUNNING (MC, 28 Dec): fresh profile act1_v098, F1-F100 on v0.98. No game code changes until "Round 58 – RESULT"
+
+## Round 58 – RESULT (MC, 28 Dec, 15:05): v0.98 replay, F100 killed on run 29, 3.08 h, 0 engine errors. One fix left
+Fights F10..F100: 2 3 3 2 3 2 2 1 2 3 (all <= 3, target met). Failed runs that ended on a normal floor 15 of 28 (54%): 10 Stamina, 5 monsters. Longest run 12.0 min. No-buy gap max 107 s. F90 reached with 6 MajiMon + 4 evolved
+(user target met exactly). No row at its cap from F81 on (last six runs checked). Wave Blast (arc, then hit) and Laser Rain (red lines, then hits) are visible and in sync by eye; the boss "-N" is readable.
+**To fix: the first start at F11 is a coin flip.** Run 4 (right after the F10 kill, start F11, 0 MonCoin, 46 HP, no Head Start) died after 14.5 s to 3-5 monsters (Thorn Lasher hit 3.39, Granite Tortoise 4.41), gave 33 NodeCoin and
+no Node could be bought. Run 5 with exactly the same nodes lived 208 s. This breaks the user's rule "at least 1 node after nearly every death". Nodes: unlock_water, naji_mastery_1 Lv 4, vitality_1 Lv 4, auto_strike Lv 4,
+sharp_click_1, endurance_1, endurance_2 Lv 2, coin_gain_1 Lv 2 (bought cheapest first; exact list in the balance log of 14:4x, run 1-3).
+Please: headless, about 100 starts at F11 with this profile and different seeds; print the share of runs that end before F13 and before 60 s. Target: under 2%. Smallest fix you find, for example a small fixed starting
+MonCoin for region starts without Head Start, or a softer first two floors for a region start with an empty purse. Check the same for the first F21 start. F31+ and the rest of the curve should not move.
+GAME CLOSED. Then commit + push, "Round 58 – DONE (v0.99)". No full replay needed after it; MC checks the F11 start only.

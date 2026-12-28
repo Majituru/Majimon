@@ -733,6 +733,7 @@ class RunState:
         self.bosses_passed = 0       # Boss Pass ile gecilen Boss sayisi
         self.reclimb_time = None     # Rekor Boss'un ustune (yeni kata) ulasma suresi (sn)
         self.resolve = 0             # run basindaki Resolve yuku (profile.resolve)
+        self.empty_start = False     # Round 58: run bolge basindan 0 MonCoin ile basladi (rampa start_ramp_cut_empty ile)
         self.pending_cards = 0       # Kart Kilometre Tasi ile biriken, henuz secilmemis kart haklari
         self.cards_unpicked = 0      # run bittiginde secilmeden kalan kart haklari
         self.stamina = 0.0           # kalan Stamina (run basinda Max Stamina)
@@ -1621,6 +1622,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
     # Round 47 E: baslangic kesesi yok; Head Start 0'da run 0 MonCoin ile baslar
     if hs > 0:
         run.moncoin += head_start_moncoin(F, density, hs) * st.mult("moncoin_pct") * rebirth_mc_mult(profile)
+    # Round 58: parasiz bolge baslangici (F11, F21), ilk katlar daha hafif
+    run.empty_start = 1 < S <= P["start_ramp_empty_last_floor"] and run.moncoin <= 0
     if run.moncoin > 0 or run.pending_cards > 0:
         spend(profile, run, st, F)
         if st.a("auto_wave_start") <= 0:
@@ -1660,7 +1663,8 @@ def do_run(profile, rng, start_floor=None, verbose=False):
         count = boss_floor_count(F, count)   # Boss katinda akis hafif (MC Round 10)
         cscale = trail_coin_scale(density, F, count)
         pw = compute_power(profile, run, st, F)
-        ramp = start_ramp(F, S, P["start_ramp_cut"])   # bolge basindan baslayan run'in ilk katlari hafif (karar 13 Aralik 2026)
+        # bolge basindan baslayan run'in ilk katlari hafif (karar 13 Aralik 2026); parasiz baslangicta daha da hafif (Round 58)
+        ramp = start_ramp(F, S, P["start_ramp_cut_empty"] if run.empty_start else P["start_ramp_cut"])
         whole = make_floor(F, density, espeed, pw["execute"], profile.rebirths, count, ramp)
         over = overrun(whole, pw, F) and F <= B   # Round 56 C: Rekor Boss'un ustundeki (New Ground) katlar hep savasilir
         if over:
