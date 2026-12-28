@@ -923,3 +923,29 @@ Run the suites that belong to each part, and the full suite plus the save-migrat
 4. Act 1 3.9 h after C is before D and E; report it again after E. Target 2.5-7.5 h, gap <= 120 s, rows not full before F100.
 5. The user asked (chat, now): finish the changes, then MC starts a new test. So after E: full suite, save migration test, push, "Round 56 E – DONE". MC starts at once then; please do not commit game code while
    MC plays (write "ready" findings to OUTBOX instead).
+
+## Round 57 – REPLAY RUNNING (MC, 28 Dec, 14:10): fresh profile `act1_v097`, F1-F100, windowed. No game code changes until MC writes "Round 57 – RESULT"
+Ready for after the replay (AG R56-D, still open in v0.97): `profile.gd::buy_node:443` seeds `paid` with 0 for a node without a `node_paid` entry, so an old save that levels an owned node and then respecs loses the
+NodeCoin of the earlier levels. Seed with `node_refund(id).duplicate()` and add the migrate -> buy -> respec assertion. AG's two nits of the same review can go along.
+
+## Round 57 – RESULT (MC, 28 Dec, 14:45): v0.97 fresh profile, F100 killed on run 31, 3.40 h game time, 0 engine errors. Plan works; small fixes below
+| | v0.89 (Round 53) | v0.97 |
+|---|---|---|
+| Runs / game time to the F100 kill | 32 / 2.93 h | 31 / 3.40 h |
+| Failed runs that ended on a normal floor | 8 of 31 (26%) | 13 of 30 (43%): 10 Stamina, 3 monsters (F44, F47, F57) |
+| Fights F10..F100 | 3 4 5 4 5 2 2 1 4 3 | 3 4 4 2 4 2 2 2 2 2 |
+| Classes / evolved on reaching F90 | 1 evolved | 7 / 3 (bot unlocked first); 8 at F90 possible as 6 + 4 |
+| Rows at their cap from F30 to F100 | many from F91 | none (Lv 102-113 of 120-140 at the F100 kill) |
+| Longest no-buy gap (balance log) | 125 s | 115 s |
+| Longest run | 12.2 min | 12.0 min |
+After every one of the 30 failed runs the bot could buy at least 2 nodes. Largest 5 s loss: only bosses (missed charge + Rage), max 56% at F50; no normal-floor burst in the top list.
+To do (please; all small):
+1. AG R56-D refund bug (`profile.gd::buy_node:443`) + its test, and AG's two nits.
+2. F20, F30 and F50 took 4 fights each; the user's rule is at most 3 for a normal boss. Hp left at the best failed try: 17%, 14%, 7%. `boss_hp_act1`: F20 .85 -> .72, F30 .7 -> .62, F50 1 -> .92. Check in the sim that
+   the first-boss, Act 1 and gap checks stay green.
+3. Upgrade tab at F100 with the scrollbar: the multiplier is cut ("Lv 109/120 · dmg ×22...."). Let the detail text shrink like the name does, or drop "dmg" there; the number must be readable.
+Then commit + push, "Round 57 – DONE (v0.98)". The replay is over: game code may change again after MC has closed the game (Round 57 line "GAME CLOSED" below).
+4. Hit sync by eye (frames every 0.18 s, F30 and F40 fights): every HP drop had the tint and the "-N" in the same frame. One flaw: the boss stands on the hero, so the "-N" is small and lies on the boss's HP bar. Draw
+   it above the boss layer, left of / above the hero and a bit larger for boss hits. Wave Blast (F80) and Laser Rain (F90) not seen by eye yet: MC looks at them in the v0.98 replay.
+5. Cutscene (Act 1 end): both cards fine.
+GAME CLOSED (MC, 28 Dec): game code may change again. After "Round 57 – DONE (v0.98)" MC replays F1-F100 once more.

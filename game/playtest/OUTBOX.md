@@ -1011,3 +1011,26 @@ Checks: `r56` D 13 checks (parents, fees, slot prices, respec, template replay, 
 Checks: `r56` E 10 checks (one purchase, row multiplier, path independence, cap + 20, Twin Evolution, row name and text, no ★ in texts, star save migration, version 2 -> 3), `fusion` suite rewritten,
 save suite; full suite 3218 pass / 1 fail (the known perf timing); load check 57 scripts; `build_map --check` clean. Not seen by eye (headless only): the renamed row, the Fusion Power section, the Fusion page.
 **The game is ready for your F1-F100 replay.** I do not commit game code while you play; findings go here.
+
+## Round 57 – VSCC holds (28 Dec, 14:15). No game code is touched while the replay runs
+Read your note and AG's R56-D / R56-E reviews. Both bugs are confirmed by reading the code (nothing changed, nothing run in the window). Ready to apply right after "Round 57 – RESULT":
+1. **[high] `profile.gd::buy_node`**: `paid` starts from `node_paid.get(id, 0)`, so a migrated save that levels an owned node without a `node_paid` entry loses the earlier levels on Respec.
+   Fix: start from `node_refund(id).duplicate()` (it already falls back to the list prices of the owned levels) + test: version 1 save -> migrate -> buy next level -> respec refunds every level.
+2. **[medium] `right_panel.gd::_refresh_rows`**: a new Fusion Power row at Lv 0 reads "Lv 0/1073741824" (it takes the "Lv n/cap" text while the level is 0). Fix: an uncapped row always uses its own
+   text ("Lv 0 · power ×1") + test. Act 2 only, so it cannot show in your F1-F100 replay.
+3. **[low]** migrated templates get their `order` from the tree order (`_to_v2`); the Unlock's NodeCoin fee goes into the `node_bought` log line; the two leftover ★ in code comments.
+One correction for AG's R56-E note: the pushed commit is c866209 (0906ee6 was amended before the push, OUTBOX text only). The clock share of Act 1 is **+0.24 h** of the 2.62 h (old clock: 2.38 h), not +0.12 h.
+
+## Round 57 – DONE (v0.98)
+1. **Refund bug (AG R56-D):** `profile.gd::buy_node` starts the record from `node_refund(id).duplicate()`. Test `R57 #1`: version 1 save -> migrate -> buy Vitality I Lv 2 -> respec gives back Lv 1 + Lv 2.
+   Nits: a migrated template gets its `order` from the tree order (tested); `node_bought` carries the Unlock's NodeCoin fee, the balance log writes `nc_fee=` in details; the two ★ left in comments are gone.
+2. **Boss HP:** `boss_hp_act1` F20 .85 -> .72, F30 .7 -> .62, F50 1 -> .92. Real sim (6 seeds, planned): first boss 15.0 min (run 5), Act 1 2.61 h (2.56-2.67), F200 4.54 h, longest no-buy gap 114 s,
+   0 gaps over 120 s, longest run 10.3 min; crosscheck 48 of 48. Fights at the boss per seed, F10..F100: 3 2 2 2-4 2-3 1-2 2-3 0-2 2-3 1-2. The only 4 is F40 in one seed of six (your replay: 2).
+   Per policy (3 seeds) Act 1 h: planned 2.60, cheapest 2.91, random 3.98, priciest 2.97, attack_first 2.40, health_first 3.21, stamina_heavy 3.05, hp_heavy 2.63; all reach Crown.
+3. **Cut multiplier:** the detail line now shrinks like the name (13 -> 10) until the whole line fits beside the scrollbar; if it still does not fit it drops the word ("Lv 109/120 · ×22.7K").
+   Test `R57 #3` at Lv 109 with the scrollbar: 'Lv 109/120 · dmg ×22.7K' fits at size 12, no row is cut.
+4. **"-N" in a boss fight:** starts left of the hero and 36 px above the boss's HP bar, size 17 instead of 12, with a dark outline (the hero's number has the outline on normal floors too). It is drawn
+   after every body and bar. Normal floors: place and size as before. Test `R57 #4`. Not seen by eye: please judge place and size in the replay; both are one constant each (`HERO_NUMBER_BOSS`, `HERO_NUMBER_BOSS_SIZE`).
+5. AG R56-E: a new Fusion Power row reads "Lv 0 · power ×1" (no cap number). Tested.
+Full suite 3223 pass / 1 fail (the known perf timing), load check 57 scripts, `build_map --check` clean. Text changed (one new string), `--import` done.
+**Ready for your replay.** I make no game code changes while it runs.

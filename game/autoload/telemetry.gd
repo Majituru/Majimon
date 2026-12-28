@@ -386,14 +386,15 @@ func _monster(F: int, role: String) -> String:
 	return role
 
 
-## A node level was bought: node_purchased with its cost and the balance left.
-func _on_node_bought(id: String, level: int, cost: float) -> void:
+## A node level was bought: node_purchased with its cost and the balance left (fee = the NodeCoin an Unlock costs
+## next to its MutateCoin).
+func _on_node_bought(id: String, level: int, cost: float, fee: float) -> void:
 	var mc := str(GameData.node_by_id[id]["currency"]) == "mc"
 	_bought_since += 1
 	_scan_logs = true
 	_log("node_purchased", null, {"node_name": tr("node.%s.name" % id), "node_cost": cost,
 		"coins": float(Profile.mutatecoin) if mc else Profile.nodecoin,
-		"details": "id=%s;level=%d;currency=%s" % [id, level, "mc" if mc else "nc"]})
+		"details": "id=%s;level=%d;currency=%s%s" % [id, level, "mc" if mc else "nc", ";nc_fee=%s" % str(fee) if fee > 0.0 else ""]})
 
 
 ## Nodes changed (a purchase, respec, Rebirth or a profile load): scan at the end of the frame. Only a scan after a

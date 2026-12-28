@@ -2,6 +2,12 @@
 
 En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: ne değişti, neden, doğrulama. Yalnızca son 5 sürüm burada kalır; eskiler ve (1)–(42) ayrıntılı girdileri `docs/archive/CHANGELOG_old.md`'dedir.
 
+## update-v0.98 – Round 57: v0.97 testinin küçük düzeltmeleri (28 Aralık 2026)
+- **Boss canı:** MC'nin F1–F100 testinde F20, F30 ve F50 4 deneme istedi (kural: en çok 3); `boss_hp_act1` F20 0,85 → 0,72, F30 0,7 → 0,62, F50 1,0 → 0,92.
+- **Arayüz:** Upgrade satırının ayrıntı yazısı kaydırma çubuğu varken kesilmez (`right_panel.gd::detail_size`: küçülür, sığmazsa yalnızca sayılar); yeni Fusion Power satırı "Lv 0 · power ×1" yazar (dev tavan sayısı yok); Boss savaşında ana karakterin "-N" sayısı Boss'un dışında, solda, daha büyük ve çerçeveli.
+- **Eski kayıt (AG R56-D):** `node_paid` kaydı olmayan Node'un seviyesi alınıp Respec yapılınca önceki seviyeler de geri gelir (`profile.gd::buy_node`); eski şablonlar ağaç sırasını alır; Unlock'un NodeCoin ücreti günlüğe yazılır.
+- **Doğrulama:** `r56` süitinde 5 yeni R57 kontrolü; tam süit 3223 geçti (1 bilinen perf); sim (6 tohum): Act 1 2,61 sa, F200 4,54 sa, ilk Boss 15,0 dk, en uzun alımsız 114 sn, Act 1 Boss başına deneme en çok 3 (bir tohumda F40 4); crosscheck 48/48.
+
 ## update-v0.97 – Round 56 E: Evolve ve Fusion tek alım, ★ yok (28 Aralık 2026)
 - **Ne:** Evolve bir kez alınır (2 katlık gelir, güç ×2, ★ aşaması yok); sınıfın tek satırı yerinde "<Evolved> Power" olur ("Lv 0/40 · +30 base"), güç yalnızca toplam seviyeye bağlı (`Formulas.evolved_units`: ×1,05 / 10 seviye), tavan Upgrade Cap + 20. Fusion tarif başına tek alım (6 katlık gelir), parçalar harcanmaz; her tarifin tavansız Fusion Power satırı (`fp:<tarif>`).
 - **Bağlı kurallar:** form ağırlığı Evolved 1 / Fusion 3 (Star Resonance ×2 / ×4, Decree +%35 / ağırlık), Twin Evolution +5 bedava seviye, yeni tarif harcama sırasında Evolve gibi tartılır ("Fusion en son" kalktı); ★ metinlerden, sahneden ve arayüzden kalktı; `stamina_late_fade_floors` 20 → 35.
@@ -27,9 +33,3 @@ En yeni sürüm en üsttedir. Sürüm başına **bir girdi, en çok 5 satır**: 
 - Rage is shown at that moment (HUD "BOSS RAGE" badge + notice, red rings and aura on the Boss, roar); the 60 s damage growth is its second step on the same badge. `boss_dmg_mult` unchanged.
 - sim.py: `boss_calm_s`, `boss_hands` (the charge's average effect only after calm + 6 + 4 s), kit timers after the calm; test vector `boss_calm_s`.
 - Checks: `r56` B (calm lengths, swings only before Rage, start of kit and charge), probe `--only=boss_dps`: over 60 s a player who misses every charge takes 17-29% less, one who breaks every charge 14-21% more.
-
-## update-v0.93 – Round 56 A: hit sync (2026-12-28)
-- Back-row shots fly first: the HP drops when the bolt arrives (`CombatSim.shots`, `SHOT_S` 0.18 s; the bolt lands even if its monster died); `enemy_struck` is now always emitted in the step of the HP drop.
-- Wave Blast rolls from the Boss to the hero (`BossAI.WAVE_S` 0.5 s) and hits on arrival; Laser Rain marks every beam, then strikes; ability hits carry their id (`res["ids"]`).
-- Hero: red "-N" per hit (new `EventBus.hero_hit`, same-moment hits add up), hurt pose also while casting (holds 0.3 s against clicks), plain burst + tint at Minimal VFX, boss bursts x1.5.
-- Checks: new `r56` suite (7 checks; 960 HP-drop steps over 10 sources x 2 VFX levels, 0 without tint + number + effect); full suite 3006 pass, only the known perf timing.

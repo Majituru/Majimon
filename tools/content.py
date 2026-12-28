@@ -78,8 +78,9 @@ PARAMS = {
     # Round 56 C (karar 28 Aralik 2026; 13 Aralik 2026 (9) "tek egri, bolge istisnasi yok" kuralinin yerine): Act 1'in
     #   Region Boss'larinin can carpani, bolge 1..10 (F10..F100). Erken Boss'lar hafifler (F20-F50 4-5 deneme
     #   istiyordu), gec Boss'lar agirlasir (4 Evolve o bolgelerde gelir, F60-F89 1-2 denemede geciliyordu).
-    #   Act 2 ve Endless'ta 1.
-    "boss_hp_act1": [1.0, 0.85, 0.7, 0.85, 1.0, 1.3, 1.65, 1.7, 1.4, 1.7],
+    #   Act 2 ve Endless'ta 1. Round 57 (MC'nin v0.97 F1-F100 testi): F20 0.85 -> 0.72, F30 0.7 -> 0.62,
+    #   F50 1.0 -> 0.92 (ucu de 4 deneme istedi; kural: normal Boss en cok 3 deneme).
+    "boss_hp_act1": [1.0, 0.72, 0.62, 0.85, 0.92, 1.3, 1.65, 1.7, 1.4, 1.7],
     # Round 56 C: normal canavarlarin tehdit rampasi ("oyun hala boss rush gibi": Boss disinda zorlayan yapi yoktu).
     #   threat_from_floor'a kadar carpan 1, sonra threat_span_floors kat boyunca dogrusal artar, sonra sabit:
     #   can x threat_hp_mult, hasar x threat_dmg_mult. Yalnizca kat akisinin canavarlari (Boss ve cagirdiklari degil).
@@ -2013,6 +2014,7 @@ UI_STRINGS = {
     "ui.buy.detail_passive": "Lv {level}/{cap} · power ×{mult}",
     "ui.buy.detail_skill": "Lv {level}/{cap} · skill ×{mult}",
     "ui.buy.detail_evolved": "Lv {level}/{cap} · +{base} base",
+    "ui.buy.detail_short": "Lv {level}/{cap} · ×{mult}",
     "ui.buy.detail_fusion": "Lv {level} · power ×{mult}",
     "ui.upgrade.fusion": "Fusion Power",
     "ui.upgrade.fusion_row": "{name} Power",

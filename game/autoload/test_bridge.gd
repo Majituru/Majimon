@@ -19,7 +19,7 @@ const EVENTS := {
 	"card_earned": ["pending"], "card_picked": ["id", "auto"], "shop_offered": ["wares"], "ware_bought": ["id"],
 	"chest_dropped": ["pos", "seconds"], "chest_opened": ["pos", "moncoin", "nodecoin"], "floor_overrun": ["floor"],
 	"boss_charge": ["what", "pos", "value"], "class_evolved": ["id", "bonus"],
-	"fusion_made": ["id", "discovered"], "node_bought": ["id", "level", "cost"],
+	"fusion_made": ["id", "discovered"], "node_bought": ["id", "level", "cost", "fee"],
 	"rebirth_right_earned": ["rights"], "rebirth_done": ["rebirths"], "achievement_unlocked": ["id"],
 }
 ## Events kept between two replies at most (the oldest go first; a long advance through hordes stays small).

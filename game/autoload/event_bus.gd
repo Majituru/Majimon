@@ -106,6 +106,6 @@ signal profile_loaded()
 ## MonCoin was paid into the run (kills, Boss reward, Boss Pass, chest); the balance log counts income from it.
 signal moncoin_paid(amount: float)
 ## One node level was bought (cost in its own currency); the balance log writes it.
-signal node_bought(id: String, level: int, cost: float)
+signal node_bought(id: String, level: int, cost: float, fee: float)
 ## The TEST-ONLY click simulator was turned on (or changed its rate) or off; the balance log writes it.
 signal test_clicker_toggled(on: bool, cps: int)

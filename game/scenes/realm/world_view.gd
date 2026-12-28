@@ -53,6 +53,10 @@ const BEAM_S := 0.14
 const BEAM_H := 150.0
 ## Seconds within which the hero's damage numbers add up into one (hits of the same moment read as one number).
 const HERO_NUMBER_MERGE_S := 0.12
+## Where the hero's "-N" starts in a Boss fight (from the hero's feet): left of the hero and above the Boss's HP bar.
+const HERO_NUMBER_BOSS := Vector2(-46.0, -104.0)
+## Font size of the hero's "-N" in a Boss fight (12 elsewhere).
+const HERO_NUMBER_BOSS_SIZE := 17.0
 ## Impact spark lifetime in seconds.
 const SPARK_LIFE := 0.22
 ## Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first).
@@ -364,8 +368,11 @@ func _on_hero_hit(amount: float) -> void:
 		return
 	if _numbers.size() >= NUMBER_MAX:
 		_numbers.pop_front()
-	_hero_number = {"p": CombatSim.HERO_POS + Vector2(-6, -float(Visuals.SPRITE_H["hero"]) - 4.0), "v": amount,
-		"s": "-" + NumberFormat.fmt(amount), "crit": false, "t": 0.0, "c": UiTheme.HP}
+	# in a Boss fight the Boss stands on the hero: the number goes up and to the left, clear of the Boss and its HP bar,
+	# and is larger (MC Round 57)
+	var boss := RunManager.combat.enemies.any(func(e: Dictionary) -> bool: return bool(e["boss"]))
+	_hero_number = {"p": CombatSim.HERO_POS + (HERO_NUMBER_BOSS if boss else Vector2(-6, -float(Visuals.SPRITE_H["hero"]) - 4.0)), "v": amount,
+		"s": "-" + NumberFormat.fmt(amount), "crit": false, "t": 0.0, "c": UiTheme.HP, "big": boss}
 	_numbers.append(_hero_number)
 
 
@@ -462,8 +469,10 @@ func _draw() -> void:
 	for n in _numbers:
 		var a := 1.0 - float(n["t"]) / NUMBER_LIFE
 		var nc := Color(n.get("c", UiTheme.GOLD if bool(n["crit"]) else Color.WHITE), a)
-		draw_string(_font, n["p"], str(n["s"]), HORIZONTAL_ALIGNMENT_CENTER, -1,
-			roundi((12.0 if bool(n["crit"]) or n.has("c") else 10.0) / _zoom), nc)   # numbers keep their size on screen
+		var fs := roundi((HERO_NUMBER_BOSS_SIZE if bool(n.get("big", false)) else (12.0 if bool(n["crit"]) or n.has("c") else 10.0)) / _zoom)   # numbers keep their size on screen
+		if n.has("c"):   # the hero's own "-N" stays readable over any body or bar
+			draw_string_outline(_font, n["p"], str(n["s"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fs, maxi(2, roundi(3.0 / _zoom)), Color(0, 0, 0, 0.75 * a))
+		draw_string(_font, n["p"], str(n["s"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fs, nc)
 
 
 ## Ground shadows of the army, the hero, LunaMon and the enemies (GDD 13.1), drawn before any body.

@@ -5386,7 +5386,7 @@ func _run_r56() -> void:
 		and is_equal_approx(Formulas.stamina_late_mult(100 + int(P["stamina_late_fade_floors"])), 1.0) and int(P["stamina_late_fade_floors"]) == 35
 		and Formulas.stamina_late_mult(120) > 1.0 and Formulas.stamina_late_mult(200) == 1.0,
 		"R56 C5: late Act 1 drains Stamina x1.5 per region from F50 (x%.1f at F100), back to 1 at F135 (fade 35 floors, AG R56-C)" % Formulas.stamina_late_mult(100))
-	var want := [1.0, 0.85, 0.7, 0.85, 1.0, 1.3, 1.65, 1.7, 1.4, 1.7]
+	var want := [1.0, 0.72, 0.62, 0.85, 0.92, 1.3, 1.65, 1.7, 1.4, 1.7]   # F20, F30, F50 lowered in Round 57 (4 fights each in MC's replay)
 	var bh := true
 	for i in 10:
 		bh = bh and is_equal_approx(Formulas.boss_hp_region(10 * (i + 1)), float(want[i]))
@@ -5395,6 +5395,7 @@ func _run_r56() -> void:
 		"R56 C2: a region start begins at 70%% monster HP / damage and at full Stamina drain")
 	_r56_tree()
 	_r56_evolve()
+	_r57()
 
 
 ## Round 56 E (decision 28 Dec 2026): Evolve and a Fusion recipe are one purchase each, no stars; the Evolved row is a
@@ -5504,6 +5505,69 @@ func _r56_evolve() -> void:
 	RM.run = null
 
 
+## Round 57 (MC's F1-F100 replay of v0.97): Upgrade rows stay readable, a Fusion Power row at Lv 0 shows no cap, the
+## hero's "-N" stands clear of the Boss.
+func _r57() -> void:
+	var RM: Node = RunManager
+	var P: Dictionary = GameData.P
+	Profile.reset()
+	Profile.runs = 3
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1, "unlock_water": 1, "upgrade_cap_1": 5}
+	Profile.rb["rb_elemental_fusion"] = true
+	RM.dev_bonus = {}
+	RM.start_run()
+	var run: RunState = RM.run
+	for c: String in ["naji", "fire", "water"]:
+		run.upg["cp:" + c] = 109
+	run.fusions["fire+water"] = 1
+	RM.mark_dirty()
+	RM._refresh_stats()
+	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.size = Vector2(380, 720)
+	add_child(panel)
+	panel.call("_sync_upgrade_rows")
+	panel.call("_refresh_rows")
+	var rows: Dictionary = panel.get("_rows")
+	var f := UiTheme.font("body")
+	var cut := 0
+	var smallest := 99
+	for line: String in rows:
+		var l: Label = rows[line]["detail"]
+		var fs := l.get_theme_font_size("font_size")
+		smallest = mini(smallest, fs)
+		if f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > float(panel.call("name_room", float(rows[line]["tile_w"]))) + 0.01:
+			cut += 1
+	var naji: Label = rows["cp:naji"]["detail"]
+	_check(cut == 0 and smallest >= 10 and naji.text.contains("109/120") and naji.text.ends_with(NumberFormat.fmt(Formulas.M(109))),
+		"R57 #3: every Upgrade row's detail fits beside the scrollbar, multiplier and all ('%s' at size %d)" % [naji.text, naji.get_theme_font_size("font_size")])
+	var fp: Label = rows["fp:fire+water"]["detail"]
+	_check(not fp.text.contains(str(Spending.NO_CAP)) and fp.text == tr("ui.buy.detail_fusion").format({"level": 0, "mult": NumberFormat.fmt(1.0)}),
+		"R57 (AG R56-E): a new Fusion Power row reads '%s', no cap number" % fp.text)
+	panel.queue_free()
+	# the hero's "-N": over the head on a normal floor; in a Boss fight left of the hero, above the Boss's HP bar and larger
+	var wv: Node2D = load("res://scenes/realm/world_view.gd").new()
+	add_child(wv)
+	RM.combat.clear()
+	EventBus.hero_hit.emit(5.0)
+	var plain: Dictionary = (wv.get("_hero_number") as Dictionary).duplicate()
+	wv.set("_numbers", [] as Array[Dictionary])
+	wv.set("_hero_number", {})
+	RM.combat.add_boss(30, 1.0)
+	EventBus.hero_hit.emit(7.0)
+	var big: Dictionary = wv.get("_hero_number")
+	var boss_bar_y := CombatSim.HERO_POS.y - float(Visuals.SPRITE_H["boss"]) * 0.5 - 6.0
+	var bp: Vector2 = big["p"]
+	_check(not bool(plain.get("big", false)) and bool(big.get("big", false)) and bp.x < CombatSim.HERO_POS.x - 30.0
+		and bp.y < boss_bar_y - 20.0 and float(wv.get_script().get_script_constant_map()["HERO_NUMBER_BOSS_SIZE"]) > 12.0,
+		"R57 #4: in a Boss fight the hero's '-N' starts left of the hero, %d px above the Boss's HP bar, and is larger" % int(boss_bar_y - bp.y))
+	wv.queue_free()
+	RM.combat.clear()
+	RM.retreat()
+	Profile.reset()
+	RM._reset_run_side()
+	RM.run = null
+
+
 ## Round 56 D (Node Tree): Evolve hangs on Unlock, an Unlock costs 1 MutateCoin + a NodeCoin fee by its place in the
 ## order, the Passive / Affinity / Evolved Start of a class are priced by that place, respec refunds what was paid,
 ## templates replay their order, Rebirth clears it, an old save is never charged again, Upgrade Cap I / II.
@@ -5578,7 +5642,7 @@ func _r56_tree() -> void:
 	var old := {"save_version": 1, "currencies": {"nc": 5000.0, "mc": 1, "rc": 0, "rc_earned": 0},
 		"nodes": {"awakening": 1, "unlock_fire": 1, "unlock_water": 1, "fire_passive": 1, "water_affinity": 2, "upgrade_cap_1": 4,
 			"upgrade_cap_2": 2, "novaji_evolve": 1, "vitality_1": 1},
-		"templates": [{"nodes": {"awakening": 1, "upgrade_cap_2": 3}}]}
+		"templates": [{"nodes": {"awakening": 1, "upgrade_cap_2": 3}}, {"nodes": {"awakening": 1, "unlock_fire": 1, "unlock_water": 1}}]}
 	var lifted: Dictionary = SaveManager.migrate(_disk(old))
 	Profile.from_dict(lifted)
 	var cap_levels: bool = (Profile.node_level("upgrade_cap_1") == 4 and Profile.node_level("upgrade_cap_2") == 4
@@ -5596,6 +5660,20 @@ func _r56_tree() -> void:
 	_check(int(lifted["save_version"]) == SaveManager.SAVE_VERSION and old_order == ["water", "fire"] and charged and cap_levels
 		and is_equal_approx(Profile.nodecoin, want_nc) and Profile.mutatecoin == 1 + 2 + 1,
 		"R56 D4: an old save takes the tree order, is not charged again, and a respec refunds what it really paid (%s NodeCoin, 4 MutateCoin)" % NumberFormat.fmt(want_nc))
+	# Round 57 (AG R56-D): an old save levels an owned node that has no node_paid entry, then respecs: every level comes back
+	Profile.from_dict(SaveManager.migrate(_disk(old)))
+	var v2 := float(NB["vitality_1"]["costs"][1])
+	var t_order: Array = Profile.templates[1].get("order", [])
+	Profile.nodecoin = v2 + 10.0
+	var had_entry := Profile.node_paid.has("vitality_1")
+	var bought_v2 := Profile.buy_node("vitality_1")
+	var rec: Dictionary = Profile.node_paid.get("vitality_1", {})
+	Profile.respec()
+	_check(not had_entry and bought_v2 and is_equal_approx(float(rec.get("nc", 0.0)), float(NB["vitality_1"]["costs"][0]) + v2)
+		and absf(Profile.nodecoin - (10.0 + want_nc - 5000.0 + v2)) < 1e-6,
+		"R57 #1: an old save that levels an owned node gets every level back on respec (Vitality I Lv 1 + Lv 2)")
+	_check(t_order == ["water", "fire"] and (Profile.templates[0].get("order", ["x"]) as Array).is_empty(),
+		"R57 #1: a migrated template replays the tree order")
 	var c1: Dictionary = NB["upgrade_cap_1"]
 	var c2: Dictionary = NB["upgrade_cap_2"]
 	_check(int(c1["max_lv"]) == 5 and float(c1["effects"][0][1]) == 20.0 and int(c2["max_lv"]) == 5 and float(c2["effects"][0][1]) == 30.0

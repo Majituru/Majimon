@@ -1036,7 +1036,7 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `achievement_unlocked(id: String)` | signal | An achievement was unlocked (GDD 14.6); SteamBridge reports it, the toast shows it. |
 | `profile_loaded()` | signal | A profile slot was loaded (or started fresh). |
 | `moncoin_paid(amount: float)` | signal | MonCoin was paid into the run (kills, Boss reward, Boss Pass, chest); the balance log counts income from it. |
-| `node_bought(id: String, level: int, cost: float)` | signal | One node level was bought (cost in its own currency); the balance log writes it. |
+| `node_bought(id: String, level: int, cost: float, fee: float)` | signal | One node level was bought (cost in its own currency); the balance log writes it. |
 | `test_clicker_toggled(on: bool, cps: int)` | signal | The TEST-ONLY click simulator was turned on (or changed its rate) or off; the balance log writes it. |
 
 ### game/autoload/game_data.gd
@@ -1080,7 +1080,7 @@ _extends Node — Persistent player state (GDD 14.3); the single source of truth
 | `has_rb(id: String)` | func | True when a Rebirth node is owned. |
 | `class_unlocked(cid: String)` | func | Class is unlocked: NajiMon by the Root, the others by their Unlock node (GDD 4.2). |
 | `evolve_unlocked(cid: String)` | func | The class's Evolve node is owned (GDD 4.3). |
-| `evolved_start(cid: String)` | func | The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved (★1). |
+| `evolved_start(cid: String)` | func | The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved. |
 | `passive_active(cid: String)` | func | The element's passive node is owned (NajiMon has none; GDD 4.4). |
 | `focus_on(cid: String)` | func | True when the class's volley hits one enemy (Focus); false when its bolts split across nearby enemies (Spread). |
 | `toggle_focus(cid: String)` | func | Switches a class between Focus and Spread (kept across runs). |
@@ -1317,7 +1317,7 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `_check_burst(now: float)` | func | burst_damage (MC Round 18b): the hero lost more than BURST_SHARE of Max HP within BURST_S; the row names what was |
 | `_boss_left()` | func | Share of the boss's Max HP still left (boss_failed, MC Round 19); 1 when no boss is on the field. |
 | `_monster(F: int, role: String)` | func | Name of the region monster that plays a role on floor F (regions.json), or the role itself. |
-| `_on_node_bought(id: String, level: int, cost: float)` | func | A node level was bought: node_purchased with its cost and the balance left. |
+| `_on_node_bought(id: String, level: int, cost: float, fee: float)` | func | A node level was bought: node_purchased with its cost and the balance left (fee = the NodeCoin an Unlock costs |
 | `_on_nodes_changed()` | func | Nodes changed (a purchase, respec, Rebirth or a profile load): scan at the end of the frame. Only a scan after a |
 | `_on_rebirth(_rebirths: int)` | func | A Rebirth can open nodes that need Rebirths. |
 | `_scan_later()` | func | The deferred node scan. |
@@ -1517,6 +1517,8 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `BEAM_S` | const | Seconds a Laser Rain beam stays lit after it hits, and its height above the hero. |
 | `BEAM_H` | const |  |
 | `HERO_NUMBER_MERGE_S` | const | Seconds within which the hero's damage numbers add up into one (hits of the same moment read as one number). |
+| `HERO_NUMBER_BOSS` | const | Where the hero's "-N" starts in a Boss fight (from the hero's feet): left of the hero and above the Boss's HP bar. |
+| `HERO_NUMBER_BOSS_SIZE` | const | Font size of the hero's "-N" in a Boss fight (12 elsewhere). |
 | `SPARK_LIFE` | const | Impact spark lifetime in seconds. |
 | `CORPSE_MAX` | const | Most death clips shown at once (a Blitz floor fells a crowd in one moment; the oldest clip goes first). |
 | `FX_MAX` | const | Most hit and skill effects playing at once (the oldest drops first), the pause between the effects of a Fusion's |
@@ -1747,7 +1749,7 @@ _extends Control — Fusion tab of the right panel (GDD 4.5, 5.4, 12.2; UI refer
 | `_ready()` | func | Builds the sub-tabs, the three pages and the rules box (size is set by the panel before it enters the tree). |
 | `_build_subtabs()` | func | Segmented Fusion Table / Collection / Favorites switch. |
 | `_select(i: int)` | func | Shows one sub-tab. |
-| `_build_table(pg: Control)` | func | Inventory grid (NovajiMon and the unlocked elements with their ★) and the table card. |
+| `_build_table(pg: Control)` | func | Inventory grid (NovajiMon and the unlocked elements; the Evolved ones are bright) and the table card. |
 | `_slot_tile(k: int)` | func | One round table slot: 0 = NovajiMon (faint silhouette until it has a star), 1-2 = the chosen elements. |
 | `_sync_inventory()` | func | Rebuilds the Inventory tiles when the set of unlocked classes changes. |
 | `_toggle_slot(cid: String)` | func | Puts an element on the table or takes it off (the second slot is replaced when both are full). |
@@ -1990,6 +1992,8 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `BUY_W` | const | Width of a row's buy button. |
 | `NAME_MAX` | const | Largest font size of a row name; it shrinks until the name fits (name_size). |
 | `NAME_MIN` | const | Smallest font size of a row name. |
+| `DETAIL_MAX` | const | Font size of a row's detail line; it shrinks down to DETAIL_MIN until the whole line (the multiplier at its end) fits. |
+| `DETAIL_MIN` | const | Smallest font size of a row's detail line; a line still too long drops its word and keeps the numbers. |
 | `EVOLVE_BLUE` | const |  |
 | `_ready()` | func | Builds the panel. |
 | `_unhandled_key_input(event: InputEvent)` | func | Tab keys (default 1/2/3, rebindable) switch tabs (GDD 12.3); the Fusion tab stays locked in Act 1. |
@@ -2012,6 +2016,7 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_make_row(line: String, tile: Control, title: String, detail_key: String, fn: String)` | func | One upgrade row: icon tile, name, level detail and the gold buy button. |
 | `name_room(tile_w: float)` | func | Width left for a row's name and detail next to a tile of this width, with the scrollbar showing. |
 | `name_size(title: String, room: float)` | func | Largest font size (NAME_MAX down to NAME_MIN) at which a row name fits the room. |
+| `detail_size(text: String, room: float)` | func | Largest font size (DETAIL_MAX down to DETAIL_MIN) at which a row's detail line fits the room; 0 when it does not |
 | `_gold_button(min_size: Vector2)` | func | Gold buy button with a MonCoin icon on its left. |
 | `_build_majimon_page()` | func | MajiMon tab: a card per unlocked class (no buying: one MajiMon per class, Round 47 A). |
 | `_sync_cards()` | func | Rebuilds class cards when the unlocked set changes. |
@@ -2791,6 +2796,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_r54()` | func | Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name, |
 | `_run_r56()` | func | Round 56 A, hit sync: every step in which the hero loses HP shows it in the same step (tint, a red number and a |
 | `_r56_evolve()` | func | Round 56 E (decision 28 Dec 2026): Evolve and a Fusion recipe are one purchase each, no stars; the Evolved row is a |
+| `_r57()` | func | Round 57 (MC's F1-F100 replay of v0.97): Upgrade rows stay readable, a Fusion Power row at Lv 0 shows no cap, the |
 | `_r56_tree()` | func | Round 56 D (Node Tree): Evolve hangs on Unlock, an Unlock costs 1 MutateCoin + a NodeCoin fee by its place in the |
 | `_boss_dps_probe()` | func | Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as |
 
@@ -3048,7 +3054,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 389 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 390 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)

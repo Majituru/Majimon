@@ -39,6 +39,10 @@ const BUY_W := 104.0
 const NAME_MAX := 16
 ## Smallest font size of a row name.
 const NAME_MIN := 11
+## Font size of a row's detail line; it shrinks down to DETAIL_MIN until the whole line (the multiplier at its end) fits.
+const DETAIL_MAX := 13
+## Smallest font size of a row's detail line; a line still too long drops its word and keeps the numbers.
+const DETAIL_MIN := 10
 const EVOLVE_BLUE := Color("#4A6FD8")
 
 var _tab := 0
@@ -439,14 +443,15 @@ func _make_row(line: String, tile: Control, title: String, detail_key: String, f
 	name_l.add_theme_font_size_override("font_size", name_size(title, name_room(tile.custom_minimum_size.x)))
 	texts.add_child(name_l)
 	# the detail never widens the row: whatever its text, the buy buttons of every row stay on screen (MC Round 53)
-	var detail := UiTheme.label("", 13, UiTheme.TEXT_DIM)
+	var detail := UiTheme.label("", DETAIL_MAX, UiTheme.TEXT_DIM)
 	detail.clip_text = true
 	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	texts.add_child(detail)
 	var buy := _gold_button(Vector2(BUY_W, 40))
 	buy.pressed.connect(func() -> void: _buy(line))
 	h.add_child(buy)
-	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key, "panel": pc, "name": name_l}
+	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key, "panel": pc, "name": name_l,
+		"tile_w": tile.custom_minimum_size.x}
 	return pc
 
 
@@ -463,6 +468,16 @@ func name_size(title: String, room: float) -> int:
 		if f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room:
 			return fs
 	return NAME_MIN
+
+
+## Largest font size (DETAIL_MAX down to DETAIL_MIN) at which a row's detail line fits the room; 0 when it does not
+## fit even at DETAIL_MIN (MC Round 57: "Lv 109/120 · dmg ×22...." was cut at the multiplier).
+func detail_size(text: String, room: float) -> int:
+	var f := UiTheme.font("body")
+	for fs in range(DETAIL_MAX, DETAIL_MIN - 1, -1):
+		if f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room:
+			return fs
+	return 0
 
 
 ## Gold buy button with a MonCoin icon on its left.
@@ -785,15 +800,24 @@ func _refresh_rows() -> void:
 		# hard cap (Round 47 F): "Lv n/cap"; at the cap the row stops, turns gold and points to the Upgrade Cap Node
 		var cap := Spending.line_cap(run, line)
 		var full := Spending.at_cap(run, line)
+		# an uncapped row (Fusion Power) always uses its own text: it has no "/cap" to show (AG R56-E)
 		var detail := tr(str(r["key"])).format({"level": lv, "cap": cap, "mult": NumberFormat.fmt(mult)}) \
-			if lv > 0 else tr("ui.buy.level").format({"level": lv, "cap": cap})
+			if lv > 0 or cap >= Spending.NO_CAP else tr("ui.buy.level").format({"level": lv, "cap": cap})
+		var shown_lv := lv
 		# an Evolved row reads as a fresh row on top of its base levels: "Lv 0/40 · +30 base" (Round 56 E)
 		var base_lv := int(run.evo_base.get(line.trim_prefix("cp:"), 0)) if line.begins_with("cp:") and run.is_evolved(line.trim_prefix("cp:")) else 0
 		if base_lv > 0:
-			lv = maxi(0, lv - base_lv)
+			shown_lv = maxi(0, lv - base_lv)
 			cap -= base_lv
-			detail = tr("ui.buy.detail_evolved").format({"level": lv, "cap": cap, "base": base_lv})
-		(r["detail"] as Label).text = tr("ui.buy.detail_at_cap").format({"cap": cap}) if full else detail
+			detail = tr("ui.buy.detail_evolved").format({"level": shown_lv, "cap": cap, "base": base_lv})
+		var line_text := tr("ui.buy.detail_at_cap").format({"cap": cap}) if full else detail
+		var room := name_room(float(r["tile_w"]))   # measured now: the scrollbar may have come since the row was built
+		var fs := detail_size(line_text, room)
+		if fs == 0 and not full and base_lv == 0 and lv > 0 and cap < Spending.NO_CAP:   # still too long: numbers only
+			line_text = tr("ui.buy.detail_short").format({"level": lv, "cap": cap, "mult": NumberFormat.fmt(mult)})
+			fs = detail_size(line_text, room)
+		(r["detail"] as Label).text = line_text
+		(r["detail"] as Label).add_theme_font_size_override("font_size", fs if fs > 0 else DETAIL_MIN)
 		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if full else UiTheme.TEXT_DIM)
 		b.tooltip_text = tr("ui.buy.at_cap").format({"cap": cap}) if full else ""
 		(r["panel"] as Control).tooltip_text = b.tooltip_text   # the short row text + the full hint on hover

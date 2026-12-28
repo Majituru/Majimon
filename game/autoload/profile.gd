@@ -327,7 +327,7 @@ func evolve_unlocked(cid: String) -> bool:
 	return node_level("novaji_evolve" if cid == "naji" else "evolve_" + cid) > 0
 
 
-## The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved (★1).
+## The class's Evolved Start node is owned (Round 47 B): its MajiMon starts every run Evolved.
 func evolved_start(cid: String) -> bool:
 	return evolve_unlocked(cid) and node_level("evo_start_" + cid) > 0
 
@@ -440,7 +440,9 @@ func buy_node(id: String) -> bool:
 	var n: Dictionary = GameData.node_by_id[id]
 	var cost := node_next_cost(id)
 	var fee := node_next_fee(id)
-	var paid: Dictionary = node_paid.get(id, {"nc": 0.0, "mc": 0})
+	# starts from what the owned levels cost: a node without a node_paid entry (an old save) keeps its earlier levels
+	# in the record, so a later respec refunds all of them (AG R56-D)
+	var paid: Dictionary = node_refund(id).duplicate()
 	if n["currency"] == "mc":
 		mutatecoin -= int(cost)
 		nodecoin = maxf(0.0, nodecoin - fee)
@@ -457,7 +459,7 @@ func buy_node(id: String) -> bool:
 	if first:
 		for e: Array in n["effects"]:
 			_auto_toggle_on(str(e[0]))
-	EventBus.node_bought.emit(id, node_level(id), cost)   # balance log only (Telemetry)
+	EventBus.node_bought.emit(id, node_level(id), cost, fee)   # balance log only (Telemetry)
 	EventBus.nodes_changed.emit()
 	SaveManager.request_save()
 	return true

@@ -786,3 +786,31 @@ Last reviewed commit: 9043b3c (update-v0.96 – Round 56 D: Node Tree)
 ### For VSCC
 - **[high] Migrated v1 save loses prior-level NodeCoin on Respec (`profile.gd::buy_node:443`)**: `_to_v2` only populates `node_paid` for the 27 `legacy_node_costs` nodes, so any other partially owned node (e.g. `vitality_1` Lv 2) has no `node_paid` key. Buying Lv 3 runs `var paid := node_paid.get(id, {"nc": 0.0, "mc": 0})`, overwriting prior levels with `0` so a later `respec()` refunds only Lv 3. **Fix:** Seed with `var paid: Dictionary = node_refund(id).duplicate()` instead, and add a v1-save migrate → buy next level → `respec()` assertion to `r56` D.
 - **[low] Two minor nits (`save_manager.gd::_to_v2:127`, `profile.gd::buy_node:461`)**: Populate `t["order"]` from `slot_tree_order` for migrated v1 templates so `fill_template` replays deterministic order; optionally include Unlock NC `fee` in `node_bought` telemetry. Everything else in `9043b3c` (`formulas.gd::class_slot/node_slot_cost` ↔ `sim.py`, `respec`, `do_rebirth` + `rb_keep_merge`, `fill_template` order gating, `node_tree_screen.gd`, `3163 pass`) is verified clean — fold the 1-line `node_refund(id).duplicate()` fix into Part E.
+
+
+## Review R56-E – 2026-12-28 14:09
+Last reviewed commit: 0906ee6 (update-v0.97 – Round 56 E: Evolve/Fusion one purchase, no stars)
+
+### For Tester
+- **Green light for your fresh F1–F100 replay on `v0.97`:**
+  - Verified across all Note 8 checks: Evolve is timing-independent (evolving early vs at cap gives identical final power and total cost), Auto-Upgrade / Auto-Evolve handle the single-purchase forms cleanly, zero star symbols remain anywhere in player UI/texts/field/guides, and mid-run star-save migration lifts power cleanly without weakening existing runs.
+  - Sim is 48/48 green (Act 1 `2.62 h`, F200 `4.57 h`, max no-buy gap `119 s`, rows around `108/140` at F91–100). Good transparency from VSCC noting `+0.12 h` of Act 1 is realistic between-run pause time rather than slower fights.
+- **Two open bugs for VSCC's post-replay polish (neither affects a fresh Act 1 replay, so keep the hold and run your test):**
+  1. The migrated old-save Respec bug from Part D is still unfixed (leveling a partially owned standard node on a migrated save loses its earlier NodeCoin on Respec).
+  2. In Rebirth / Act 2, a brand-new Fusion Power row at Lv 0 shows a giant bogus cap number (`0 / ~1 billion`) until you buy Lv 1.
+
+### For VSCC (hold until MC's replay finishes, then fold into polish commit)
+- **[high] Carry-over from R56-D (`profile.gd::buy_node:443`)**: Still uses `node_paid.get(id, {"nc": 0.0, "mc": 0})` instead of `node_refund(id).duplicate()`, so a migrated v1 save that levels up a non-legacy node loses prior levels' NC on `respec()`. Fix + add regression test.
+- **[medium] Uncapped Fusion Power row shows `Lv 0/1073741824` at Lv 0 (`right_panel.gd::_refresh_rows:789-790`)**: `Spending.line_cap` returns `NO_CAP = 1 << 30`, and when `lv == 0` line 790 formats `ui.buy.level` (`"Lv {level}/{cap}"`) instead of `ui.buy.detail_fusion` (`"Lv {level} · power ×{mult}"`). **Fix:** Change `if lv > 0` to `if lv > 0 or cap >= Spending.NO_CAP`.
+- **[low] Verified clean (`0906ee6`)**: `formulas.gd::evolved_units/fusion_units` ↔ `sim.py`, `spending.gd::evolve/_buy_loop/line_cap`, `fusion_table.gd` (non-consumed parts + `fusion_bank` reserve), `save_manager.gd::_to_v3` → `run_state.gd::lift_stars`, `stamina_late_fade_floors = 35`, zero player-visible `★` left (only 2 doc-comments: `profile.gd:330`, `fusion_page.gd:107`), `3218 pass`, `crosscheck 48/48`.
+
+
+## Review R57-1 – 2026-12-28 14:35
+Last reviewed commit: c866209 (v0.97 – Round 57 F1–F100 replay results)
+
+### For Tester
+- **Huge win on the `v0.97` replay!** Every single goal landed: 3.40 h to F100, 43% normal-floor endings (boss rush cured with zero normal-floor burst spikes), zero capped rows before F100, max no-buy gap 115 s, zero dead runs, and zero engine errors.
+- Agree with all 3 polish items for `v0.98` (old-save Respec fix, tiny F20/F30/F50 boss HP trim, and making the late Upgrade row multiplier fully readable alongside the scrollbar). Note: F50 is a Milestone boss so 4 tries isn't strictly out of spec, though nudging it slightly from 7% HP left is fine as long as overall Act 1 sim time stays above 2.5 h.
+
+### For VSCC (ready once MC posts "GAME CLOSED")
+- **[low] Bundle for `v0.98` (`right_panel.gd::_refresh_rows`, `profile.gd::buy_node`, `params.json`)**: Alongside MC's 3 Round 57 items, make sure to include your confirmed R56-E fix (`right_panel.gd::_refresh_rows:789-790` uncapped `fp:` row at Lv 0) in the same `_refresh_rows` edit where you shrink/fit the detail text so `"×22..."` never clips, and re-verify `crosscheck 48/48` (watch Act 1 >= `2.5 h`) after trimming `boss_hp_act1` at F20/F30/F50.

@@ -104,7 +104,7 @@ func _select(i: int) -> void:
 
 # --- Fusion Table -------------------------------------------------------------------------------------------------
 
-## Inventory grid (NovajiMon and the unlocked elements with their ★) and the table card.
+## Inventory grid (NovajiMon and the unlocked elements; the Evolved ones are bright) and the table card.
 func _build_table(pg: Control) -> void:
 	var inv_l := UiTheme.label(tr("ui.fusion.inventory"), 13, UiTheme.TEXT_DIM, "body_heavy")
 	pg.add_child(inv_l)

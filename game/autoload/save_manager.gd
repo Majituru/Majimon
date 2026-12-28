@@ -141,6 +141,12 @@ func _to_v2(data: Dictionary) -> void:
 	for t: Variant in data.get("templates", []):
 		if t is Dictionary:
 			trees.append(t.get("nodes", {}))
+			if not t.has("order"):   # an old template replays the tree order too (AG R56-D)
+				var t_order: Array = []
+				for c: String in P["slot_tree_order"]:
+					if int((t.get("nodes", {}) as Dictionary).get("unlock_" + c, 0)) > 0:
+						t_order.append(c)
+				t["order"] = t_order
 	for tree: Dictionary in trees:
 		for id: String in remap:
 			var lv := int(tree.get(id, 0))

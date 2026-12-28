@@ -119,6 +119,7 @@ ui.upgrade.passives,Passives
 ui.buy.detail_passive,Lv {level}/{cap} · power ×{mult}
 ui.buy.detail_skill,Lv {level}/{cap} · skill ×{mult}
 ui.buy.detail_evolved,Lv {level}/{cap} · +{base} base
+ui.buy.detail_short,Lv {level}/{cap} · ×{mult}
 ui.buy.detail_fusion,Lv {level} · power ×{mult}
 ui.upgrade.fusion,Fusion Power
 ui.upgrade.fusion_row,{name} Power
