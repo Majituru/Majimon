@@ -98,7 +98,22 @@ static func stamina_drain(F: int) -> float:
 	var lin := float(P["stamina_drain_base"]) + float(P["stamina_drain_per_floor"]) * (minf(float(F), float(P["act2_last_floor"])) - 1.0)
 	var x := region_pos(F)
 	var expo := float(P["stamina_drain_r2"]) * pow(float(P["stamina_drain_growth"]), x - 1.0) if x >= 1.0 else 0.0
-	return maxf(lin, expo)
+	return maxf(lin, expo) * stamina_late_mult(F)
+
+
+## Extra Stamina drain of late Act 1 (GDD 2.6, Round 56 C): x stamina_late_growth^((F - from) / 10) from floor
+## stamina_late_from to the last floor of Act 1, then back to 1 over stamina_late_fade_floors floors.
+static func stamina_late_mult(F: int) -> float:
+	var P := _p()
+	var from := int(P["stamina_late_from"])
+	var g := float(P["stamina_late_growth"])
+	var last := int(P["act1_last_floor"])
+	if F <= from:
+		return 1.0
+	if F <= last:
+		return pow(g, float(F - from) / 10.0)
+	var top := pow(g, float(last - from) / 10.0)
+	return maxf(1.0, pow(top, 1.0 - float(F - last) / float(P["stamina_late_fade_floors"])))
 
 
 ## Max Stamina steps: one per Region Boss from stamina_step_from_boss up to the Record Boss (0 in Act 1, capped).
@@ -238,8 +253,18 @@ static func region_index(F: int) -> int:
 ## Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body: only horde^boss_horde_share (MC Round 14).
 static func boss_hp(F: int, asc: int = 0) -> float:
 	var P := _p()
-	var m: float = float(P["boss_hp_mult"]) * (float(P["milestone_boss_hp_mult"]) if is_milestone_floor(F) else 1.0)
+	var m: float = float(P["boss_hp_mult"]) * (float(P["milestone_boss_hp_mult"]) if is_milestone_floor(F) else 1.0) * boss_hp_region(F)
 	return round_stat(hp(F, asc) * m * boss_act2_mult(F) * pow(horde_hp_mult(F), float(P["boss_horde_share"])))
+
+
+## HP factor of an Act 1 Region Boss by region (GDD 3.4, Round 56 C): boss_hp_act1[region - 1] up to the last floor
+## of Act 1; 1 in Act 2 and Endless.
+static func boss_hp_region(F: int) -> float:
+	var P := _p()
+	if F > int(P["act1_last_floor"]):
+		return 1.0
+	var table: Array = P["boss_hp_act1"]
+	return float(table[clampi((F - 1) / int(P["boss_every"]) + 1, 1, table.size()) - 1])
 
 
 ## Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses
@@ -255,9 +280,28 @@ static func act2_steps(F: int) -> float:
 	return minf(float(P["boss_act2_steps_max"]), maxf(0.0, float(F - int(P["act1_last_floor"])) / float(P["boss_every"])))
 
 
-## HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) (bosses: boss_act2_mult).
+## Threat ramp of normal monsters (GDD 2.3, Round 56 C): 1 up to threat_from_floor, linear to `top` over
+## threat_span_floors floors, constant after.
+static func threat(F: int, top: float) -> float:
+	var P := _p()
+	var k := clampf(float(F - int(P["threat_from_floor"])) / float(P["threat_span_floors"]), 0.0, 1.0)
+	return 1.0 + (top - 1.0) * k
+
+
+## HP factor of the floor stream's monsters (threat ramp; not the Boss).
+static func threat_hp(F: int) -> float:
+	return threat(F, float(_p()["threat_hp_mult"]))
+
+
+## Damage factor of the floor stream's monsters (threat ramp; not the Boss).
+static func threat_dmg(F: int) -> float:
+	return threat(F, float(_p()["threat_dmg_mult"]))
+
+
+## HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) x threat_hp(F) (bosses:
+## boss_act2_mult, no threat ramp).
 static func pack_hp_mult(F: int) -> float:
-	return horde_hp_mult(F) * pow(float(_p()["act2_wave_growth"]), act2_steps(F))
+	return horde_hp_mult(F) * pow(float(_p()["act2_wave_growth"]), act2_steps(F)) * threat_hp(F)
 
 
 ## Elemental Ward (Balance v5, GDD 3.1): Act 2 monsters cut the damage of Majimon that are not Fusions by

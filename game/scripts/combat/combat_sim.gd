@@ -133,7 +133,7 @@ func add_floor(F: int, density: int, speed_mult: float, harmless: bool, asc: int
 		for k in cnt:
 			var hp := Formulas.round_stat(Formulas.enemy_hp(F, asc, float(r["hp"]) * Formulas.pack_hp_mult(F)) * ramp)   # integer rule (AG)
 			var e := {
-				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult * ramp,
+				"role": role, "hp": hp, "max_hp": hp, "dmg": Formulas.dmg(F, asc) * float(r["dmg"]) * dmg_mult * ramp * Formulas.threat_dmg(F),
 				"interval": float(r["interval"]), "speed": float(r["speed"]) * vm,
 				"stop": float(r["stop"]), "resist": float(r["resist"]),
 				"coin": float(r["coin"]), "ranged": bool(r["ranged"]),

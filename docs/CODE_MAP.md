@@ -52,6 +52,7 @@
 | Majimon yeteneğinin uçuşu ve canavar vuruş efekti (MC Round 27) | `game/scripts/combat/army.gd::_land_skills` · `game/scripts/combat/army.gd::_resolve_skill` · `game/scenes/realm/world_view.gd::_on_skill_cast` · `game/scenes/realm/world_view.gd::_draw_casts` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_strikes` · `tools/art_import.py::walk_reverse` · `tools/art_import.py::scrub_effects` |
 | Ana karakterin aldığı vuruşun görünmesi (Round 56 A: Arka Sıra atışı varınca vurur, "-N", dalga / ışın) | `game/scripts/combat/combat_sim.gd::enemy_attacks` · `game/scripts/combat/combat_sim.gd::_land_shots` · `game/scripts/combat/boss_ai.gd::_hit` · `game/autoload/run_manager.gd::_hero_tick` · `game/scenes/realm/world_view.gd::_on_hero_hit` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_boss_kit` · `game/scripts/systems/hero_anim.gd::hurt` |
 | Boss'un sakin açılışı ve Öfke'ye girişi (Round 56 B) | `tools/sim.py::boss_calm_s` · `tools/sim.py::boss_hands` · `game/scripts/systems/formulas.gd::boss_calm_s` · `game/scripts/combat/boss_ai.gd::tick` · `game/autoload/run_manager.gd::_charge_tick` · `game/autoload/run_manager.gd::boss_enraged` · `game/scenes/realm/world_view.gd::_on_boss_rage` |
+| Normal katların tehdidi (Round 56 C: tehdit rampası, geç Act 1 Stamina çarpanı, Act 1 Boss can çarpanı, Overrun yalnızca Rekor Boss'a kadar) | `tools/sim.py::threat` · `tools/sim.py::stamina_late_mult` · `tools/sim.py::boss_hp_region` · `game/scripts/systems/formulas.gd::threat` · `game/scripts/systems/formulas.gd::stamina_late_mult` · `game/scripts/systems/formulas.gd::boss_hp_region` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/autoload/run_manager.gd::_try_overrun` |
 | Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` · `game/scripts/systems/hero_anim.gd::end_clip` · `game/scripts/systems/visuals.gd::draw_hero` · `game/scripts/systems/visuals.gd::hero_frame` · `game/scenes/realm/world_view.gd::pace_target` · `game/scenes/realm/world_view.gd::_on_hero_hp` · `tools/art_import.py::hero_anims` |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` · `game/scenes/ui/run_end_banner.gd::_draw` · `game/scenes/ui/run_end_banner.gd::skip` · `game/scenes/realm/realm.gd::show_run_end` · `game/scenes/main.gd::_on_run_ended` · `game/scenes/main.gd::_after_run_end` |
 | Revive esi | `tools/content.py::PARAMS` · `game/autoload/run_manager.gd::begin_intro` · `game/scenes/main.gd::revive` |
@@ -756,8 +757,12 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `act2_steps(F)` | def | Act 2 basamagi (surekli, karar 13 Aralik 2026 (4)): F100'e dek 0, sonra kat basina 0.1 (F110 = 1, F200 = 10; |
 | `mouse_floor_area(F)` | def | Mouse'un yerlesik alani (karar 13 Aralik 2026 (6), MC Round 3): region_pos(F) mouse_area_from_pos'u gecince bolge |
 | `act2_ward(F)` | def | Elemental Ward (Denge v5, GDD 3.1): Act 2 canavarlari Fusion olmayan Majimon'un hasarini act2_steps(F) x |
-| `pack_hp_mult(F)` | def | Kat paketinin can carpani: suru carpani x act2_wave_growth^act2_steps(F) (Boss'larda boss_act2_mult). |
+| `threat(F, top)` | def | Normal canavarlarin tehdit rampasi (Round 56 C): threat_from_floor'a kadar 1, threat_span_floors kat boyunca |
+| `threat_hp(F)` | def | Kat akisindaki canavarlarin can carpani (tehdit rampasi; Boss'ta yok). |
+| `threat_dmg(F)` | def | Kat akisindaki canavarlarin hasar carpani (tehdit rampasi; Boss'ta yok). |
+| `pack_hp_mult(F)` | def | Kat paketinin can carpani: suru carpani x act2_wave_growth^act2_steps(F) x threat_hp(F) (Boss'larda |
 | `stamina_drain(F)` | def | Saniyelik taban Stamina tuketimi (kat basina, karar 13 Aralik 2026 (4)): dogrusal kisim stamina_drain_base + |
+| `stamina_late_mult(F)` | def | Gec Act 1'in ek Stamina tuketimi (Round 56 C): F stamina_late_from'dan act1_last_floor'a kadar |
 | `max_stamina(stamina_add, stamina_mult, steps)` | def | Max Stamina = round((stamina_base + duz ek) x yuzde carpani x stamina_step_mult^basamak). |
 | `stamina_steps(record_boss)` | def | Max Stamina basamagi: Rekor Boss stamina_step_from_boss'tan itibaren her Region Boss icin 1 (en cok stamina_step_max). |
 | `crowd_hit_mult(n)` | def | Saldiran sinir (13 Aralik 2026 (15), MC Round 18): kahramana ayni anda n canavar vuruyorsa ilk attacker_cap tam, |
@@ -785,6 +790,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `boss_act2_mult(F)` | def | Act 2 Boss dayanikliligi: x boss_act2_growth^act2_steps(F) (F110 = 1 basamak ... F200 = 10; Endless'ta F200 |
 | `boss_calm_s(F)` | def | Boss'un sakin acilis evresi (Round 56 B, karar 28 Aralik 2026): savasin ilk bu kadar saniyesinde Boss yalnizca |
 | `boss_hp(F)` | def | Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani^boss_horde_share |
+| `boss_hp_region(F)` | def | Act 1 Region Boss'unun bolge can carpani (Round 56 C): boss_hp_act1[bolge - 1], F act1_last_floor'a kadar; |
 | `boss_coin_mult(F)` | def | Boss coin carpani (Milestone ise ek carpan). |
 | `upg_dmg_mult(L)` | def | Upgrade hasar egrisi M(L) (Mouse Attack / Majimon Damage). |
 | `upg_hp_mult(L)` | def | Hero Vitality egrisi V(L). |
@@ -1173,7 +1179,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `_floor_count(F: int)` | func | Enemy slots of floor F: every slot on new ground, Trail Memory's thinned count on a Cruise floor (GDD 2.4). |
 | `_begin_floor()` | func | Sets up a new floor and picks its Momentum Climb zone (GDD 2.4). |
 | `_skip_floor(F: int)` | func | Skips one floor of a finished region at Revive (GDD 2.4): it pays no coins; a boss floor counts as a Boss Pass |
-| `_try_overrun()` | func | Overrun (GDD 2.4): when the army's total DPS melts the floor's whole HP within overrun_s, its stream comes harmless |
+| `_try_overrun()` | func | Overrun (GDD 2.4): on floors up to the Record Boss (Round 56 C: New Ground is always fought), when the army's total |
 | `army_dps()` | func | Expected total damage per second of Mouse and army (sim.army_total_dps), used for Overrun. |
 | `_start_fight()` | func | Starts the current floor's enemy stream (GDD 2.3). |
 | `_on_floor_fight_cleared()` | func | Called when every enemy of the floor's stream is dead (or the Overrun floor fell): chest and Merchant on a fought |
@@ -2326,6 +2332,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `horde_size(F: int, i: int = 0)` | static func | Horde (GDD 2.3): pack size of floor slot i. The mean is horde_members(F); its fraction spreads over the slots |
 | `region_number(F: int)` | static func | Non-cycling region number 1..20 (Endless stays at 20); drives Stamina drain and the element advantage. |
 | `stamina_drain(F: int)` | static func | Base Stamina drain per second on floor F (decision 13 Dec 2026 (4), grows every floor): the larger of the linear part |
+| `stamina_late_mult(F: int)` | static func | Extra Stamina drain of late Act 1 (GDD 2.6, Round 56 C): x stamina_late_growth^((F - from) / 10) from floor |
 | `stamina_steps(record_boss: int)` | static func | Max Stamina steps: one per Region Boss from stamina_step_from_boss up to the Record Boss (0 in Act 1, capped). |
 | `max_stamina(stamina_add: float, stamina_mult: float, steps: int)` | static func | Max Stamina = round((stamina_base + flat adds) x percent multiplier x stamina_step_mult^steps). |
 | `crowd_hit_mult(n: int)` | static func | Attacker cap (MC Round 18): with n enemies hitting the hero, the first attacker_cap hit fully and the rest hit for |
@@ -2345,9 +2352,13 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `is_milestone_floor(F: int)` | static func | True on milestone boss floors. |
 | `region_index(F: int)` | static func | Region index 1..20; Endless floors cycle back to region 1. |
 | `boss_hp(F: int, asc: int = 0)` | static func | Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body: only horde^boss_horde_share (MC Round 14). |
+| `boss_hp_region(F: int)` | static func | HP factor of an Act 1 Region Boss by region (GDD 3.4, Round 56 C): boss_hp_act1[region - 1] up to the last floor |
 | `horde_hp_mult(F: int)` | static func | Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses |
 | `act2_steps(F: int)` | static func | Act 2 step (continuous, decision 13 Dec 2026 (4)): 0 up to F100, then 0.1 a floor (F110 = 1, F200 = 10; the old |
-| `pack_hp_mult(F: int)` | static func | HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) (bosses: boss_act2_mult). |
+| `threat(F: int, top: float)` | static func | Threat ramp of normal monsters (GDD 2.3, Round 56 C): 1 up to threat_from_floor, linear to `top` over |
+| `threat_hp(F: int)` | static func | HP factor of the floor stream's monsters (threat ramp; not the Boss). |
+| `threat_dmg(F: int)` | static func | Damage factor of the floor stream's monsters (threat ramp; not the Boss). |
+| `pack_hp_mult(F: int)` | static func | HP multiplier of a floor pack: the horde multiplier x act2_wave_growth^act2_steps(F) x threat_hp(F) (bosses: |
 | `act2_ward(F: int)` | static func | Elemental Ward (Balance v5, GDD 3.1): Act 2 monsters cut the damage of Majimon that are not Fusions by |
 | `boss_act2_mult(F: int)` | static func | Act 2 Boss HP multiplier (GDD 7.1): boss_act2_growth^act2_steps(F) (F110 = 1 step ... F200 = 10; flat in Endless). |
 | `rebirth_enemy_dmg_mult(rebirths: int)` | static func | Enemy damage multiplier after `rebirths` Rebirths (GDD 7.1); enemy HP does not change. |
@@ -3044,11 +3055,11 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/boss_abilities.json` | nesne, 10 anahtar: heavy_strike, multi_strike, projectile_volley, armor_stance, regen, breath_cone, … |
 | `godot_data/cards.json` | nesne, 7 anahtar: rarities, rarity_weights, luck1_delta, luck2_delta, mythic_awakening_mult, rarity_colors, … |
 | `godot_data/classes.json` | liste, 9 kayıt |
-| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, crown, act2 |
+| `godot_data/dev_profiles.json` | nesne, 5 anahtar: f50, f100, r1, act2, crown |
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 128 kayıt |
-| `godot_data/params.json` | nesne, 264 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 272 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

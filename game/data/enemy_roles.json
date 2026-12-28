@@ -22,7 +22,7 @@
   },
   "back": {
    "hp": 0.7,
-   "dmg": 0.3,
+   "dmg": 0.6,
    "interval": 1.8,
    "speed": 90,
    "stop": 200,

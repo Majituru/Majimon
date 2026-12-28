@@ -126,9 +126,27 @@ def act2_ward(F):
     return 1.0 - min(P["act2_ward_max"], P["act2_ward_per_region"] * act2_steps(F))
 
 
+def threat(F, top):
+    """Normal canavarlarin tehdit rampasi (Round 56 C): threat_from_floor'a kadar 1, threat_span_floors kat boyunca
+    dogrusal olarak `top`'a cikar, sonra sabit kalir."""
+    k = min(1.0, max(0.0, (F - P["threat_from_floor"]) / float(P["threat_span_floors"])))
+    return 1.0 + (top - 1.0) * k
+
+
+def threat_hp(F):
+    """Kat akisindaki canavarlarin can carpani (tehdit rampasi; Boss'ta yok)."""
+    return threat(F, P["threat_hp_mult"])
+
+
+def threat_dmg(F):
+    """Kat akisindaki canavarlarin hasar carpani (tehdit rampasi; Boss'ta yok)."""
+    return threat(F, P["threat_dmg_mult"])
+
+
 def pack_hp_mult(F):
-    """Kat paketinin can carpani: suru carpani x act2_wave_growth^act2_steps(F) (Boss'larda boss_act2_mult)."""
-    return horde_hp_mult(F) * P["act2_wave_growth"] ** act2_steps(F)
+    """Kat paketinin can carpani: suru carpani x act2_wave_growth^act2_steps(F) x threat_hp(F) (Boss'larda
+    boss_act2_mult; tehdit rampasi Boss'a islemez)."""
+    return horde_hp_mult(F) * P["act2_wave_growth"] ** act2_steps(F) * threat_hp(F)
 
 
 def stamina_drain(F):
@@ -138,7 +156,19 @@ def stamina_drain(F):
     lin = P["stamina_drain_base"] + P["stamina_drain_per_floor"] * (min(float(F), P["act2_last_floor"]) - 1)
     x = region_pos(F)
     expo = P["stamina_drain_r2"] * P["stamina_drain_growth"] ** (x - 1) if x >= 1 else 0.0
-    return max(lin, expo)
+    return max(lin, expo) * stamina_late_mult(F)
+
+
+def stamina_late_mult(F):
+    """Gec Act 1'in ek Stamina tuketimi (Round 56 C): F stamina_late_from'dan act1_last_floor'a kadar
+    x stamina_late_growth^((F - from) / 10); sonra stamina_late_fade_floors kat icinde ustel olarak 1'e doner."""
+    lf, g, last = P["stamina_late_from"], P["stamina_late_growth"], P["act1_last_floor"]
+    if F <= lf:
+        return 1.0
+    if F <= last:
+        return g ** ((F - lf) / 10.0)
+    top = g ** ((last - lf) / 10.0)
+    return max(1.0, top ** (1.0 - (F - last) / float(P["stamina_late_fade_floors"])))
 
 def max_stamina(stamina_add, stamina_mult, steps):
     """Max Stamina = round((stamina_base + duz ek) x yuzde carpani x stamina_step_mult^basamak)."""
@@ -317,8 +347,16 @@ def boss_calm_s(F):
 def boss_hp(F):
     """Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani^boss_horde_share
     (13 Aralik 2026 (13), MC Round 14/14b: Boss tek govdedir; tam suru carpani tek hedef hasarini cezalandiriyordu)."""
-    m = P["boss_hp_mult"] * (P["milestone_boss_hp_mult"] if is_milestone_floor(F) else 1.0)
+    m = P["boss_hp_mult"] * (P["milestone_boss_hp_mult"] if is_milestone_floor(F) else 1.0) * boss_hp_region(F)
     return round_stat(hp_base(F) * m * boss_act2_mult(F) * horde_hp_mult(F) ** P["boss_horde_share"])
+
+
+def boss_hp_region(F):
+    """Act 1 Region Boss'unun bolge can carpani (Round 56 C): boss_hp_act1[bolge - 1], F act1_last_floor'a kadar;
+    Act 2 ve Endless'ta 1."""
+    if F > P["act1_last_floor"]:
+        return 1.0
+    return P["boss_hp_act1"][min(len(P["boss_hp_act1"]), max(1, (F - 1) // P["boss_every"] + 1)) - 1]
 
 def boss_coin_mult(F):
     """Boss coin carpani (Milestone ise ek carpan)."""
@@ -996,7 +1034,7 @@ def make_floor(F, density, enemy_speed_mult, execute, rebirths=0, count=None, ra
         h = horde_size(F, i)
         for _ in range(cnt):
             hp = enemy_hp(F, r["hp"] * pack_hp_mult(F)) * (1 - execute) * ramp
-            enemies.append(dict(role=role, hp=hp, dmg=dmg_base(F) * r["dmg"] * rm * ramp, interval=r["interval"],
+            enemies.append(dict(role=role, hp=hp, dmg=dmg_base(F) * r["dmg"] * rm * ramp * threat_dmg(F), interval=r["interval"],
                                 speed=r["speed"] * vm, stop=r["stop"], resist=r["resist"],
                                 coin=r["coin"], dist=dist, spawn=slot_spawn_s(i, F, n_slots),
                                 ranged=r["ranged"], count=h, member_hp=hp / h))
@@ -1586,7 +1624,7 @@ def do_run(profile, rng, start_floor=None, verbose=False):
         pw = compute_power(profile, run, st, F)
         ramp = start_ramp(F, S, P["start_ramp_cut"])   # bolge basindan baslayan run'in ilk katlari hafif (karar 13 Aralik 2026)
         whole = make_floor(F, density, espeed, pw["execute"], profile.rebirths, count, ramp)
-        over = overrun(whole, pw, F)
+        over = overrun(whole, pw, F) and F <= B   # Round 56 C: Rekor Boss'un ustundeki (New Ground) katlar hep savasilir
         if over:
             # --- Overrun: ordu katin toplam canini overrun_s icinde eritiyor; kat aninda duser, Stamina azalmaz
             run.time += P["overrun_floor_s"]

@@ -1540,7 +1540,11 @@ func _run_overrun() -> void:
 	RM.retreat()
 	RM.dev_bonus = {"mouse_dmg_pct": 1.0e7, "mouse_area_pct": 20.0}
 	RM.start_run()
-	_check(RM.state == RM.State.OVERRUN and RM.overrun and not RM.stamina_draining(), "overrun: a strong army overruns F1")
+	_check(RM.state == RM.State.FIGHT and not RM.overrun, "overrun: New Ground is always fought, also by a strong army (Round 56 C)")
+	RM.retreat()
+	Profile.boss_killed_cycle = [20]   # F1-F20 are beaten ground now (the F10 boss itself was never killed)
+	RM.start_run()
+	_check(RM.state == RM.State.OVERRUN and RM.overrun and not RM.stamina_draining(), "overrun: a strong army overruns F1 below the Record Boss")
 	var bodies: int = RM.combat.enemies.size()
 	var hp_all := 0.0
 	for e: Dictionary in RM.combat.enemies:
@@ -5339,6 +5343,31 @@ func _run_r56() -> void:
 	EventBus.boss_charge.disconnect(on_ch)
 	RM.dev_bonus = {}
 	_check(timing and early[0] == 0, "R56 B1/B2: plain swings only until Rage, then the kit and the charge (calm + 6 s, after an ability that began in the same moment): " + line)
+	# C: normal floors count again
+	var P: Dictionary = GameData.P
+	_check(Formulas.threat_hp(5) == 1.0 and is_equal_approx(Formulas.threat_hp(25), 2.1) and is_equal_approx(Formulas.threat_dmg(25), 1.3)
+		and is_equal_approx(Formulas.threat_hp(15), 1.55) and Formulas.threat_hp(150) == Formulas.threat_hp(25),
+		"R56 C3: the threat ramp is 1 up to F5, HP x2.1 / damage x1.3 from F25, linear between")
+	RNG.combat_rng.seed = 7
+	var c1 := CombatSim.new()
+	c1.add_floor(40, 0, 1.0, false)
+	var front: Dictionary = c1.enemies.filter(func(e: Dictionary) -> bool: return str(e["role"]) == "front")[0]
+	var back: Dictionary = c1.enemies.filter(func(e: Dictionary) -> bool: return str(e["role"]) == "back")[0]
+	c1.add_boss(40, 1.0)
+	var boss40: Dictionary = c1.boss_ai.boss
+	_check(is_equal_approx(float(front["dmg"]), Formulas.dmg(40, 0) * 1.3) and is_equal_approx(float(back["dmg"]) / float(front["dmg"]), 0.6)
+		and is_equal_approx(float(boss40["dmg"]), Formulas.dmg(40, 0) * float(P["boss_dmg_mult"])),
+		"R56 C3/C4: a normal monster hits x1.3 at F40, the Back row 0.6 of the Front row, the Boss is untouched")
+	_check(is_equal_approx(Formulas.stamina_late_mult(50), 1.0) and is_equal_approx(Formulas.stamina_late_mult(100), pow(1.5, 5.0))
+		and is_equal_approx(Formulas.stamina_late_mult(120), 1.0) and Formulas.stamina_late_mult(110) > 1.0 and Formulas.stamina_late_mult(200) == 1.0,
+		"R56 C5: late Act 1 drains Stamina x1.5 per region from F50 (x%.1f at F100), back to 1 at F120" % Formulas.stamina_late_mult(100))
+	var want := [1.0, 0.85, 0.7, 0.85, 1.0, 1.3, 1.65, 1.7, 1.4, 1.7]
+	var bh := true
+	for i in 10:
+		bh = bh and is_equal_approx(Formulas.boss_hp_region(10 * (i + 1)), float(want[i]))
+	_check(bh and Formulas.boss_hp_region(110) == 1.0 and Formulas.boss_hp_region(310) == 1.0, "R56 C6: Act 1 boss HP factors by region, 1 in Act 2 and Endless")
+	_check(is_equal_approx(Formulas.start_ramp(11, 11, float(P["start_ramp_cut"])), 0.7) and Formulas.start_ramp(11, 11, float(P["start_ramp_drain_cut"])) == 1.0,
+		"R56 C2: a region start begins at 70%% monster HP / damage and at full Stamina drain")
 
 
 ## Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as
@@ -5395,4 +5424,3 @@ func _boss_dps_probe() -> void:
 	for k: String in keep:
 		P[k] = keep[k]
 	RM.dev_bonus = {}
-

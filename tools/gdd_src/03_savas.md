@@ -54,7 +54,7 @@
 
 | Kural | Değer |
 |---|---|
-| Boss HP | `HP(F) × {{P:boss_hp_mult}} × sürü çarpanı^{{P:boss_horde_share}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) |
+| Boss HP | `HP(F) × {{P:boss_hp_mult}} × sürü çarpanı^{{P:boss_horde_share}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) × Act 1 bölge çarpanı `Formulas.boss_hp_region(F)` (Round 56 C; F10…F100: {{X:boss_hp_act1}}; Act 2 ve Endless'ta 1) |
 | Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}` (karar 13 Aralık 2026 (9): 3 → {{P:boss_dmg_mult}}, bölge istisnaları kaldırıldı), {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
 | Boss Öfkesi | **İki adım, oyuncu için tek ad (Round 56 B, karar 28 Aralık 2026).** 1) Sakin açılış: savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde ({{P:boss_calm_s}} sn; bölge {{P:boss_calm_from_region}}'ten sonra bölge başına −{{P:boss_calm_step_s}} sn, en az {{P:boss_calm_min_s}} sn) Boss yalnızca düz vurur; süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'un çevresinde kısa bir patlama): yetenek sayaçları ve yüklü saldırı o an başlar. 2) Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` (aynı rozet çarpanı da yazar) |
 | Kat Öfkesi | Bir katın canavar akışı {{P:floor_rage_start_s}} sn'de temizlenmezse (kalabalık duraklamasının tuttuğu süre sayılmaz, karar 13 Aralık 2026 (11)) tüm düşman hasarı `x{{P:floor_rage_mult}}^(1 + ⌊(t − {{P:floor_rage_start_s}}) / {{P:floor_rage_step_s}}⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |

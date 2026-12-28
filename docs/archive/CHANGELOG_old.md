@@ -7,6 +7,12 @@ Satır numarası yazılmaz; güncel yerler için `docs/CODE_MAP.md`'ye bakılır
 
 ---
 
+## (özet, 0.95 ile taşındı) update-v0.87 – Round 47 rebalance + R47 functional suite (2026-12-17)
+- Sim rebalance after Round 47: Boss HP x72 -> x200 (F10 fell on try 1, run 4, ~9 min; now ~run 5, 12.6 min), Evolve ★ stage x4 -> x1.6 (the MonCoin sink after the hard cap), Head Start per level 10/25/60 -> 3/8/20 floors (capped every row at run start), drain base 0.3 -> 0.27; first-run target 40–90 s (Round 48).
+- Why: tek MajiMon + sert tavan + no refill changed the curve; crosscheck failed first run / first boss / idle.
+- New `r47` suite: MC's 9-item functional checklist headless (MC Round 50: the user plays last, MC does not launch the game). Tests: F11 drain, first-run NC adjusted.
+- Checks: crosscheck 48/48; suite 2989 pass, only the old perf test fails; playtest.py 4: first boss 12.6–12.7 min, Act 1 2.8–3.7 h.
+
 ## (özet, 0.94 ile taşındı) update-v0.86 – Round 47 D+E+F + Round 49: no stamina refill, Head Start money, hard cap 20 (2026-12-17)
 - D: floor refund gone; a boss step grows Max Stamina only; drain ×~0.3. E: no start purse, start MonCoin only from Head Start I–III (10/25/60 floors). F: hard Lv 20 cap on every row incl. Skill Mastery (`Spending.at_cap`), Upgrade Cap nodes raise it, panel shows "Lv n/cap" + hint.
 - Round 49: Evolve price fixed at the run's start floor; "?" has no tooltip; no xN tag on the field; Focus / Spread from the start; old saves fixed on resume (`RunManager.fix_old_army`).

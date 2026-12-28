@@ -98,7 +98,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 - Kullanıcının akış kuralları kabul ölçütü olarak tanımlandı ve simülatörle doğrulandı:
   - **Kısa run, sık Node (Denge v3):** ilk run ~62.4 sn sürer; neredeyse her run sonunda en az 1 Node alınıyor.
   - **Stamina:** her run'ın bir Stamina bütçesi var; derin katlar Stamina Node'ları ve doğru build ister (§2.6).
-  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 112 sn, en uzun run 12.9 dk.
+  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 164 sn, en uzun run 12.5 dk.
   - **Tam sayılar:** vuruşlar, can ve düşümler tam sayıdır (§3.9).
   - **Momentum Climb:** her run seçilen başlangıç katından (bitirilmiş bir bölgenin ilk katı) başlar; kesilmiş Boss'lar tekrar çıkmaz, ordunun erittiği katlar anında düşer.
 - Floor Skip I/II Node'ları kaldırıldı. Ara sürümdeki checkpoint seçici, Stipend, Hazırlık ekranı ve telafi kartları da kaldırıldı; yerlerine **Momentum Climb** (Rekor Boss, Boss Pass, Blitz, Trail Memory) geldi (§2.4).
@@ -127,7 +127,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Motor | Godot 4.x, GDScript; dahili çözünürlük 640×360, integer scaling |
 | Görsel stil | 2D pixel art, yukarıdan bakış, sola akan 3 katmanlı harita |
 | İçerik | 2 Act (F1–F200) + Endless (F201–F999), 20 bölge, 100 Monster, 9 temel + 9 Evolved Majimon, 28 Fusion, 42 kart, 128 Normal Node, 16 Rebirth Node + Crown of Eternity + Eternal Power |
-| Oynanış süresi (simülasyon) | Act 1 ≈ 2.86 sa · F200 ≈ 5.05 sa · Endless (F201–F999) ≈ 2.91 sa; gerçek oyuncu ≈ ×1.3–1.5 |
+| Oynanış süresi (simülasyon) | Act 1 ≈ 3.91 sa · F200 ≈ 7.81 sa · Endless (F201–F999) ≈ 6.02 sa; gerçek oyuncu ≈ ×1.3–1.5 |
 | Denge kaynağı | tools/content.py → Majimon_Balance_v2.0.xlsx ve godot_data/*.json (tek kaynak) |
 | Oyun dili | Yalnızca İngilizce: oyunda görünen her metin İngilizcedir (§0.2, §21). Bu tasarım belgesi Türkçedir. |
 
@@ -140,8 +140,8 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 
 1. **Kesintisiz Gelişim Hissi (kabul ölçütü).** Bu sütun, simülasyonla doğrulanmış sayısal kurallarla tanımlanır:
    - Oyuncu neredeyse her run sonunda en az 1 Node seviyesi alır. Simülasyonda, alınacak Node varken NodeCoin'i yetmediği için hiç Node alamadan biten run oranı %0'dır.
-   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~4.17 dk. Run'ı Stamina (§2.6) ya da can bitirir.
-   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~11.3 dakikada, ~4.33. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~4.19 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
+   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~5.77 dk. Run'ı Stamina (§2.6) ya da can bitirir.
+   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~12.7 dakikada, ~5. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~4.34 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
    - Milestone Boss'ları (her 50 katta bir) daha zorludur.
    - Her run oyuncunun seçtiği başlangıç katından başlar; geçilmiş katlar Momentum Climb ile kısalır: kesilmiş Boss'lar tekrar çıkmaz (Boss Pass), bitirilmiş bölgelerin altındaki katlar oynanmaz (Head Start Node'u bir başlangıç parası verir), ordunun bir anda erittiği katlar anında düşer (Overrun). Oyuncu ordusunu Revive durağında kurar ve Start Floor ile savaşa girer (§2.4).
 2. **Temiz Sahne, Görkemli Etki.** Her Majimon sınıfından (ve her Fusion'dan) sahnede tek büyük sprite bulunur; Evolved formu olan sınıf o formuyla görünür (§13.2). Güç artışı kopya yerine Öz Birikimi (xN), Yıldız (★) ve büyüyen efektlerle gösterilir (§4.2).
@@ -169,8 +169,8 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Katman | Akış | Ritim (simülasyon) |
 |---|---|---|
 | Mikro (savaş) | Sağdan gelen canavar akışına Mouse ve Majimon ordusuyla saldır. MonCoin ve NodeCoin topla. Sağ panelden Upgrade, Majimon, Evolve ve (Act 2'de) Fusion al. | Saniyeler |
-| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~3.68 dk / ~10.6 kat |
-| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~2.86 sa · F200 ~5.05 sa · Endless ~2.91 sa |
+| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~5.67 dk / ~10.8 kat |
+| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~3.91 sa · F200 ~7.81 sa · Endless ~6.02 sa |
 
 ### 2.2. Realm ve "Revive" Felsefesi
 
@@ -186,6 +186,7 @@ Oyunun geçtiği dünyaya şimdilik **Realm** adı verilir; ana karakterin adın
 - **Rol kilitleri:** bir rolün açılış katından önce o yuvaya Ön Sıra gelir (§3.2).
 - **Sürü:** "Sürü" yuvası tek düşman değil, 3 kişilik bir gruptur. Üyeler **ayrı noktalardan** gelir (kullanıcı kararı, §18): her biri kendi şeridinde yürür ve aralarında bir gövde boyu mesafe vardır; tek vuruş grubun tamamını düşüremez.
 - **Kat başına düzgün zorluk (kullanıcı kararı 13 Aralık 2026 (4), "Difficulty must grow per floor, not in steps at region borders"):** canavar sayısı, can, hasar ve Stamina tüketimi her katta biraz artar; bölge sınırında basamak yoktur. Ölçü **bölge sayacıdır**: `Formulas.region_pos(F)` = (F − 1 − 4,5) / 10 (F200'ün üstünde bölge 20'nin ortasında kalır). Sayaç bölgenin ortasında tam sayıdır (F5,5 = 0, F15,5 = 1 …), böylece eski bölge basamağının değeri bölgenin ortasına oturur: bölge başı biraz kolay, sonu biraz zordur, bölgenin ortalaması değişmez. Bölgenin görselleri, canavar türleri ve Boss'u bölgeye bağlı kalır. Act 2 basamağı da kat başınadır: `Formulas.act2_steps(F)` = (F − 100) / 10 (F110 = 1, F200 = 10; Boss katlarında eskisiyle aynı). Kullanıcı neden: oyuncu bir bölge sınırında takılıp sonraki bölgeye atlayınca geri düşüyordu ("stuck, jump, drop back").
+- **Tehdit rampası (Round 56 C, karar 28 Aralık 2026; kullanıcı: "Oyun hâlâ boss rush gibi hissettiriyor; boss dışında oyuncuyu zorlayan bir yapı eksik"):** kat akışının canavarları (Boss ve çağırdıkları değil) F5'e kadar ×1, sonra 20 kat boyunca doğrusal artarak can ×2.1, hasar ×1.3 olur ve öyle kalır (`Formulas.threat_hp` / `threat_dmg`; can `pack_hp_mult`'in içindedir). Katın coin'i değişmez. Saldıran sınırı aynı kalır (ani patlama olmasın); Arka Sıra'nın vuruşu Ön Sıra'nınkinin 0.6 katıdır (önce 0,3: ön hattın arkasından gelen sürekli küçük hasar).
 - **Sürü paketleri (horde; kullanıcı kararı 10 Aralık 2026 (3), 13 Aralık 2026 (4) ile kat başına):** her yuva tek canavar değil, bir pakettir. Ortalama üye sayısı `Formulas.horde_members(F)` = 1 + 1 × bölge sayacı (en az 1, en çok 20); yuva `i`'nin paket boyu `Formulas.horde_size(F, i)` bunun kesrini yuvalara dağıtır (yuva `i`, ((37 i) mod 100) / 100 kaydırmasıyla yukarı yuvarlanır), böylece katın canavar sayısı her katta biraz artar (bir katta yüzlerce gövde). Paketin canı bir havuzdur: tek canavarın canı × `Formulas.pack_hp_mult(F)` = max(1, ortalama üye × 0.3) × 1.15^Act 2 basamağı. Can azaldıkça üyeler önden başlayarak tek tek düşer ve her biri paketin coin'inden payını öder: **katın toplam coin'i değişmez, yaratık başına coin azalır.** Paket, son üyesi düşene dek tek bir canavar gibi vurur; Boss tek gövdedir: sürü çarpanının yalnızca ^0.9 üssüyle büyür (`Formulas.boss_hp`; karar 13 Aralık 2026 (13), önce tam çarpan). Üyeler paketin arkasına sıra sıra dizilir; can çubuğu paket başına birdir, vuruş efekti paket başına en çok bir tanedir.
 
 **Harita (kullanıcı kararı 10 Aralık 2026 (5)):** her bölgenin haritası bir büyüklüktür. İlk haritalar küçüktür: canavar yakından gelir. Bölge ilerledikçe harita büyür: canavarlar daha uzaktan, daha kalabalık ve daha güçlü gelir. Canavar her haritayı **aynı sürede** geçer: büyük haritada daha hızlı yürür (karar 10 Aralık 2026 (7)).
@@ -240,7 +241,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 
 **Karar (§18; 10 Aralık 2026 (3), (4) ve 12 Aralık 2026 (3) ile güncellendi):** Revive **0 Majimon ve 0 MonCoin** ile **başlangıç katından** başlar: kendiliğinden bu döngüde oynanarak aşılan en yüksek Boss'un **ardındaki bölgenin ilk katı** (F10 kesilince F11; F100 kesilince Rebirth'e dek F91); oyuncu Node ağacında Revive'ın yanındaki seçiciden daha alçak bir kat seçebilir (kullanıcı: "Atlansın, para verilmesin"). Başlangıç katı her zaman bir bölgenin ilk katıdır ve ondan önceki bölge bitmiş olmalıdır: F91'den başlamak için F90 Boss'unu kesmiş olmak gerekir, F91'e ulaşmak yetmez (10 Aralık 2026 (4): "Region bitince o Region'dan başlama özelliği açılır"; 12 Aralık 2026 (3) ile bitirilen bölge yeniden oynatılmaz, raporun önerisi 5). Seçenekler F1'den ilk bitmemiş bölgeye kadar her bölgenin ilk katıdır (`RunManager.start_floors`); en yüksek olanı varsayılandır (`RunManager.max_start_floor` = `Formulas.top_start_floor(Profile.cycle_cleared)`, `Profile.start_floor` = 0). `Profile.cycle_cleared`, bu döngüde bir run'ın kesip ya da Boss Pass ile geçip **oynayarak** aştığı en yüksek Boss katıdır; Remembered Path'in Rebirth'te kesilmiş saydığı Boss'lar başlangıç açmaz (Node'ları sıfırlanmış oyuncu oynamadığı bir bölgeden başlayıp ilk vuruşta ölüyordu). Bitirilmiş bölgeden başlamak Node istemez (12 Aralık 2026 (3); önceden Head Start isterdi ve test oyuncusu bitirdiği bölgeleri yeniden oynamak zorunda kalıyordu); **Başlangıç kesesi yoktur (karar 17 Aralık 2026, Round 47 E; 13 Aralık 2026 (4)'ün kendini ayarlayan kesesinin yerine):** Head Start Node'u olmayan run 0 MonCoin ile başlar (kullanıcı: "Oyuncu Node almadan oyuna para ile başlamamalı"); başlangıç parası yalnızca Head Start I–III'ten gelir: seviye başına başlangıç katının sırasıyla 3 / 8 / 20 katlık MonCoin geliri (`Formulas.head_start_moncoin`; eski kesenin parası bu seviyelere taşındı).
 
-**Bölge başı rampası (karar 13 Aralık 2026):** F1'in üstünde bir bölgenin ilk katından başlayan run'ın ilk 3 katı hafif gelir (`Formulas.start_ramp`): ilk katta canavar canı ve hasarı ×(1 − 0.5), Stamina tüketimi ×(1 − 0.5); sonraki katlarda eşit adımla tam değere çıkar. Kat süresini grupların saati belirlediği için Stamina'ya ayrı rampa gerekir (can indirimi tek başına run'ı uzatmıyordu). Hedef: her run en az 3–5 kat ilerlesin (sim: dengeli build'de bölge başından başlayan run'ların hiçbiri 3 kattan az ilerlemiyor). Atlanan katlar yine coin vermez; **Head Start** keseye ek başlangıç parası verir.
+**Bölge başı rampası (karar 13 Aralık 2026):** F1'in üstünde bir bölgenin ilk katından başlayan run'ın ilk 3 katı hafif gelir (`Formulas.start_ramp`): ilk katta canavar canı ve hasarı ×(1 − 0.3), Stamina tüketimi ×(1 − 0); sonraki katlarda eşit adımla tam değere çıkar. Round 56 C (28 Aralık 2026): can / hasar indirimi 0,5'ten 0.3'e indi, Stamina tüketiminde rampa kalktı (0): bölge başı artık bedava değildir. Hedef: her run en az 3–5 kat ilerlesin (sim: dengeli build'de bölge başından başlayan run'ların hiçbiri 3 kattan az ilerlemiyor). Atlanan katlar yine coin vermez; **Head Start** keseye ek başlangıç parası verir.
 
 - **Atlanan katlar:** başlangıç katının altındaki katlar **oynanmaz ve coin vermez** (ne MonCoin ne NodeCoin; kullanıcı: "91. kata kadar kazanacağı parayı vermek yerine node ağacından belirli bir coin ile başlamayı açsın"). Kart hakları (her 10 kat) ve Boss Pass sayacı / Ascension yükü Revive anında gelir (`RunManager._skip_floor`).
 - **Başlangıç parası (Head Start):** run, başlangıç katının **N katlık MonCoin geliriyle** başlar (`Formulas.head_start_moncoin` × MonCoin çarpanları × Rebirth çarpanı); N Head Start I–III ve Swift Return'den gelir:
@@ -262,20 +263,21 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 | **New Ground** | B + 1 ve üstü | Normal oyun: katın bütün canavarları, Boss savaşı, tam kat geçişi. |
 
 - **Neden oynanmaz (kullanıcı kararları, 9 Aralık 2026 (7), 10 Aralık 2026 (3) ve (4)):** geçilmiş katları her run yeniden izlemek oyuncuya yapacak iş bırakmıyordu; ardından gelen savaşsız koşu sahnesi de "karakter boş sahnede koşuyor" görüntüsü verdi. Atlanan katların toplu ödemesi de kaldırıldı: başlangıç parası artık açıkça bir Node'dan gelir.
-- **Ezici güç (Overrun):** başlangıç katından itibaren **her katta** (Cruise ya da New Ground) ordunun toplam DPS'i (tek hedef + AoE) katın toplam canını 1.5 sn içinde eritiyorsa kat anında düşer (0.3 sn; düşmanlar doğar doğmaz patlar, ödül tam, **Stamina azalmaz**, kat geçişi beklenmez). Boss katında Boss yine savaşılır. Böylece "her şey anında ölüyor, ben izliyorum" durumu oluşmaz: oyuncu saniyeler içinde gücünün yettiği son kata gelir ve run saati (Stamina) yalnızca gerçek savaşta işler. Rebirth sonrası ilk katlar da bu kuralla saniyeler içinde geçilir. **Pencere (karar 12 Aralık 2026 (6), "Reduce Overrun after a Boss Streak stack so the next region's first floors are not cleared instantly"):** 1.5 sn (önce 5): 5 sn'lik pencere sonraki Boss'u ~15 sn'de kesebilen her güce bölgenin ilk katlarını da erittiriyordu; yeni bölge artık savaşılır, yalnızca ezici fark (bölgenin altında kalan katlar, Rebirth gücü) anında düşer. Endless'ta (F200 üstü) pencere 5 sn kalır (`Formulas.overrun_window`; karar 12 Aralık 2026 (7): dar pencere ve yoğun katlar Endless'ı 2.1 → 8.2 sa yapıyordu).
+- **Ezici güç (Overrun):** başlangıç katından **Rekor Boss'a kadar** (Round 56 C, karar 28 Aralık 2026: Rekor Boss'un üstündeki New Ground katları hep savaşılır; önce her katta geçerliydi ve bölge başındaki katlar 0 saniyede, Stamina harcamadan düşüyordu) ordunun toplam DPS'i (tek hedef + AoE) katın toplam canını 1.5 sn içinde eritiyorsa kat anında düşer (0.3 sn; düşmanlar doğar doğmaz patlar, ödül tam, **Stamina azalmaz**, kat geçişi beklenmez). Boss katında Boss yine savaşılır. Böylece "her şey anında ölüyor, ben izliyorum" durumu oluşmaz: oyuncu saniyeler içinde gücünün yettiği son kata gelir ve run saati (Stamina) yalnızca gerçek savaşta işler. Rebirth sonrası ilk katlar da bu kuralla saniyeler içinde geçilir. **Pencere (karar 12 Aralık 2026 (6), "Reduce Overrun after a Boss Streak stack so the next region's first floors are not cleared instantly"):** 1.5 sn (önce 5): 5 sn'lik pencere sonraki Boss'u ~15 sn'de kesebilen her güce bölgenin ilk katlarını da erittiriyordu; yeni bölge artık savaşılır, yalnızca ezici fark (bölgenin altında kalan katlar, Rebirth gücü) anında düşer. Endless'ta (F200 üstü) pencere 5 sn kalır (`Formulas.overrun_window`; karar 12 Aralık 2026 (7): dar pencere ve yoğun katlar Endless'ı 2.1 → 8.2 sa yapıyordu).
 - **Boss Streak kaldırıldı (karar 13 Aralık 2026 (3)):** 12 Aralık 2026 (5)–(7)'de run'da kesilen her yeni Region Boss run sonuna dek hasarı çarpan bir yük veriyordu (en çok 3 yük, her biri ×4). Kullanıcı isteğiyle kaldırıldı: ilerleme şansa bağlı kalıyordu (yükün tuttuğu run büyük sıçrama yapıyor, tutmayan run yerinde sayıyordu). Bir run yine birkaç Boss geçebilir, ama yalnızca Node'ların, run içi alımların ve kartların gücüyle; run'ı Stamina ve Geç Yorgunluk bitirir.
 - **Resolve (kullanıcı kararı, 9 Aralık 2026 (7)):** yeni bir Region Boss kesilmeden biten her run (ölüm, yorulma, Boss yenilgisi) 1 Resolve yükü verir (`Formulas.resolve_after_run`; en çok 30). Yük başına tüm hasar, Max HP ve Max Stamina +%15 (tek kaynak, toplanır); 2. yükten sonraki her yük +0.5 verir (`Formulas.resolve_bonus`; 14 Aralık 2026 (3), MC Round 29: Boss başına en çok 3 run kuralı, 4. deneme 3.'den belirgin güçlü). Yeni bir Region Boss kesilince yarıya iner (aşağı yuvarlanır; kullanıcı kararı 13 Aralık 2026 (14), önce sıfırlanırdı), Rebirth'te sıfırlanır; Retreat yük vermez; yük run başında sabitlenir. Amaç: oyun hiçbir yerde kilitlenmez (yanlış Node seçen oyuncu da yavaş yavaş ilerler); HUD'da küçük bir rozet olarak görünür.
 - **Boss Pass:** bu döngüde kesilmiş bir Boss tekrar karşına çıkmaz; **ödülleri yine verilir**: 10x coin (Milestone 20x), %25 iyileşme ve (Endless'ta) Ascension yükü; Stamina dolmaz (12 Aralık 2026 (3)). MutateCoin döngüde yalnızca ilk kesimde verildiği için tekrar gelmez. Kart Boss'a bağlı değildir: her 10 katta bir kart hakkı birikir; atlanan katların hakları Revive anında gelir ve **Select Card** butonunda bekler (§9.1). Rekor Boss'un iyileşmesi sayesinde oyuncu New Ground'a tam canla girer.
 - **Trail Memory (seyreltme):** Cruise katlarının canavar yuvası `Formulas.trail_count(yuva, azaltma)` = `round_half_up(yuva × (1 − azaltma))`'dır; azaltma Trail Memory ile seviye başına 0.06 artar, tavanı 0.3'dur (20 → 14 yuva). **Katın toplam MonCoin ve NodeCoin'i değişmez:** öldürme başına düşüm `floor_coin_units(tüm yuvalar) / floor_coin_units(n yuva)` ile çarpılır (`Formulas.trail_coin_scale`). Böylece daha az düşman, daha az hasar ve daha hızlı geçiş demektir; daha az coin demek değildir.
 - **Ekonomi:** Cruise katı normal katla aynı MonCoin ve NodeCoin'i verir. Daha düşük bir başlangıç katı seçmek coin'i azaltmaz, artırır: aradaki katlar savaşılarak (Cruise) coin verir, yalnızca daha uzun sürer. `moncoin_growth` 1.24 olduğu için atlanan katların toplam coin'i başlangıç katının ~4–5 katlık geliri kadardı; Head Start bunun yerini alır.
 - **Respec güvenliği:** ordu her run güncel Node ağacıyla sıfırdan kurulur. Eski run'dan taşınan ordu ya da iade kuralı yoktur.
-- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.85 dk (Act 1–2); Endless'ta ~0.1 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
+- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.72 dk (Act 1–2); Endless'ta ~0.05 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
 
 | Rekor Boss | Run | Tırmanış (dk, medyan) | Tırmanış (dk, en çok) | Atlanan kat (medyan) | Overrun kat (medyan) | Boss Pass (medyan) | Rekoru aşan run |
 |---|---|---|---|---|---|---|---|
-| F1–F50 | 205 | 0 | 1.7 | 30 | 1 | 3 | %100 |
-| F51–F100 | 112 | 0 | 0 | 80 | 4 | 8 | %100 |
-| F101–F150 | 6 | 0 | 0 | 110 | 90 | 11 | %100 |
+| F1–F50 | 217 | 0 | 1.3 | 30 | 0 | 3 | %100 |
+| F51–F100 | 135 | 0 | 0 | 80 | 0 | 8 | %100 |
+| F101–F150 | 12 | 0 | 0.2 | 100 | 5 | 11 | %66.7 |
+| F151–F200 | 5 | 0 | 0 | 170 | 0 | 17 | %100 |
 
 ### 2.5. Ölüm, Özet Ekranı ve Retreat
 
@@ -293,7 +295,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Max Stamina:** `round((20 + Σstamina_add) × Π(1 + stamina_pct) × 1.4^basamak)`.
   - **Basamak (Rekor Boss):** `basamak = clamp((Rekor Boss − 100) div 10 + 1, 0, 10)`. Act 1'de 0'dır (yalnızca Node'lar). F100'den itibaren bu döngüde kesilen (ya da Remembered Path ile kesilmiş sayılan) her Region Boss Max Stamina'yı ×1.4 yapar; bu, sıradaki bölgenin tüketim artışından (×2.2) bilerek küçüktür (Denge v5): Rebirth sonrası güçlü bir run Boss üstüne Boss keserek sonsuza dek süremez, en uzun run Act 2'de de ~36 dk'yı aşmaz. Boss kesilince Max Stamina hemen büyür ama mevcut Stamina artmaz (Round 47 D: kesim doldurmaz; `RunManager.refresh_max_stamina`); run içinde Max Stamina veren bir kart ya da Node da yalnızca Max'ı büyütür, çubuk run içinde hiç artmaz (karar 17 Aralık 2026, Round 52; Revive durağından çıkışta run dolu başlar). Tüccarın Trail Ration'ı bu yüzden run boyu Stamina tüketimini −%15 yapar.
   - **Rebirth çarpanı yoktur (Denge v3.1, §18.2).** Rebirth Stamina Node'larını sıfırlar; oyuncu her döngüde Stamina dalını yeniden kurar. Böylece Stamina Act 2 ve Endless'ta da run saatidir: sınırdaki bölgenin bütçesi her zaman Act 1'in son bölgesindeki kadardır.
-- **Tüketim (Stamina/sn; karar 13 Aralık 2026 (4) ile kat başına):** `Formulas.stamina_drain(F)` = max(doğrusal, üstel). Doğrusal kısım 0.27 + 0.015 × (F − 1); üstel kısım 0.45 × 2.2^(bölge sayacı − 1), bölge 2'nin ortasından itibaren (bölge 2'nin ortasında 0.45, sonra her bölgede ×2.2). Kullanıcının örneği salt doğrusaldı (1 + 0,25 × (F − 1)); ölçüldü: bölge 2'deki run'lar 1,6 dk sürüyordu (hedef 3–5 dk) ve salt doğrusal tüketim geç bölgelerde Endurance Node'larının ekonomisini bozuyordu (Node fiyatları bu turda değişmez). F200'ün üstünde artmaz; Endless katları F195,5'in tüketimini kullanır. Node'lar tüketimi `max(0.4, Π(1 + stamina_drain_pct))` ile çarpar.
+- **Tüketim (Stamina/sn; karar 13 Aralık 2026 (4) ile kat başına):** `Formulas.stamina_drain(F)` = max(doğrusal, üstel) × `Formulas.stamina_late_mult(F)`. **Geç Act 1 çarpanı (Round 56 C):** F50'den Act 1'in son katına kadar tüketim ayrıca ×1.5^((F − 50) / 10) (F100'de ×7.59), sonra 20 katta 1'e döner; Endurance Node'ları aynı kalır (ölçüm: Max Stamina bölge başına ~×3,4, tüketim ~×2 büyüyordu, F41'den sonra bir bölge çubuğun %1–9'unu harcıyordu; hedef %16–45). Doğrusal kısım 0.27 + 0.015 × (F − 1); üstel kısım 0.45 × 2.2^(bölge sayacı − 1), bölge 2'nin ortasından itibaren (bölge 2'nin ortasında 0.45, sonra her bölgede ×2.2). Kullanıcının örneği salt doğrusaldı (1 + 0,25 × (F − 1)); ölçüldü: bölge 2'deki run'lar 1,6 dk sürüyordu (hedef 3–5 dk) ve salt doğrusal tüketim geç bölgelerde Endurance Node'larının ekonomisini bozuyordu (Node fiyatları bu turda değişmez). F200'ün üstünde artmaz; Endless katları F195,5'in tüketimini kullanır. Node'lar tüketimi `max(0.4, Π(1 + stamina_drain_pct))` ile çarpar.
 - **Ne zaman azalır:** kat savaşında, **Boss savaşında** (karar 12 Aralık 2026 (3): "Kesince dolmasın"; 13 Aralık 2026 (6), MC Round 3: Region Boss savaşında yarı hızla, ×0.5; 14 Aralık 2026 (3), MC Round 29: Boss savaşında Stamina 1'in altına inmez, Boss'a yenilgi yalnızca ölümle olur, kesimden sonraki kat kalan Stamina'yı harcar) ve kat geçişinde (Cruise ve New Ground). **Revive durağı ve Overrun katları Stamina harcamaz**; HUD bu sırada tüketim yazmaz.
 - **Dolum yok (karar 12 Aralık 2026 (3), 13 Aralık 2026 (4), 17 Aralık 2026 Round 47 D):** kat kesimi, Boss kesimi ve Boss Pass Stamina'yı doldurmaz; Stamina run içinde yalnızca azalır; can da artık tam dolmaz: Max HP'nin 0.25'i kadar iyileşir, en çok Max HP'ye (`RunManager._boss_heal`; kullanıcı: "A boss kill should not fully refill HP (e.g. restore 25%)"). Run'ın tamamı tek Stamina çubuğudur: Boss'a giren oyuncu savaşı Stamina'sı bitmeden bitirmelidir; Stamina'ya yatırım yapmayan oyuncu bölgeleri geçse de yorulur, can ve Armor'a yatırım yapmayan Boss'ta ya da ileri katlarda ölür (test raporu, tasarımcı hedefi 1).
 - **Ritim:** ilk run Node'suz ~62.4 sn sürer. Endurance I–II alındıkça bölge 1 rahatlar ve F10 Boss'u can ile dövüşülür; tüketim kat kat artar ve bölge 2'nin ortasında 0.45/sn olur. Her bölgenin kendi Endurance Node'u vardır (§6).
@@ -301,7 +303,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Run Yorgunluğu (karar 12 Aralık 2026 (5), (6)):** run içinde girilen her yeni bölgede Stamina tüketimi ayrıca ×1 (`Formulas.run_fatigue_mult`; bölgenin kendi ×2.2 artışının üstüne). (6) ile çarpan 1'e indi (etkisiz): uzun katlarda dengeli build ikinci bölgesinde Stamina'sız kalıyordu; run'ı azalan iade ve Geç Yorgunluk sınırlar. Kural yerinde kalır, ayar olarak durur.
 - **Geç Yorgunluk (karar 12 Aralık 2026 (5), (6), "even the best build should end by ~15 min"):** run 540 sn'yi geçince tüketim her 30 sn'de iki katına çıkar (`Formulas.late_fatigue_mult`, run saati `run.time`; ilk kez olduğunda ipucu). Neden: Max Stamina'sı çok büyük, katları yavaş geçen can odaklı build'lerde kat iadesi tüketimi karşılıyor ve bölge tabanlı yorgunluk run'ı durduramıyordu (ölçüldü: Geç Yorgunluk olmadan en uzun run 16 dk). **HUD (karar (6), "show it clearly on the HUD so the run end does not feel arbitrary"):** Stamina satırında başlamadan önceki son dakikada turuncu geri sayım rozeti ("Tired in 20s"), başlayınca kırmızı tüketim çarpanı ("Tired ×2"); üstüne gelince kural yazar (`hud.gd::_update_fatigue`).
 - **Node'lar (Stamina dalı):** Endurance I–XI (Max Stamina), Steady Pace ve Deep Breath (tüketim azaltma).
-- **Simülasyon:** run'ların ~%21.6'i Stamina bitince, kalanı ölümle sona erer.
+- **Simülasyon:** run'ların ~%38.6'i Stamina bitince, kalanı ölümle sona erer.
 
 | Bölge | Katlar | Ad | Tüketim (Stamina/sn) | Element avantajı |
 |---|---|---|---|---|
@@ -310,13 +312,13 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 | 3 | F21–F30 | Tidebreak Coast | 0.69 | 25 |
 | 4 | F31–F40 | Windspire Ridge | 1.53 | 28 |
 | 5 | F41–F50 | Cinderfall Caldera | 3.36 | 33 |
-| 6 | F51–F60 | Elderbloom Canopy | 7.39 | 38 |
-| 7 | F61–F70 | Ashen Hollow | 16.3 | 43 |
-| 8 | F71–F80 | Sunspire Sanctum | 35.8 | 48 |
-| 9 | F81–F90 | Nullveil Expanse | 78.7 | 53 |
-| 10 | F91–F100 | Shattered Hearthwood | 173 | 58 |
-| 11 | F101–F110 | Ironwall Bastion | 381 | 63 |
-| 12 | F111–F120 | Stonebloom Keep | 838 | 68 |
+| 6 | F51–F60 | Elderbloom Canopy | 7.7 | 38 |
+| 7 | F61–F70 | Ashen Hollow | 25.4 | 43 |
+| 8 | F71–F80 | Sunspire Sanctum | 83.8 | 48 |
+| 9 | F81–F90 | Nullveil Expanse | 277 | 53 |
+| 10 | F91–F100 | Shattered Hearthwood | 913 | 58 |
+| 11 | F101–F110 | Ironwall Bastion | 2.61K | 63 |
+| 12 | F111–F120 | Stonebloom Keep | 2.09K | 68 |
 | 13 | F121–F130 | Port Maris | 1.84K | 73 |
 | 14 | F131–F140 | Cloudcrest Spire | 4.06K | 78 |
 | 15 | F141–F150 | Pyreforge Foundry | 8.93K | 83 |
@@ -362,7 +364,7 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 - Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
 - Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
 - **Mouse Attack** (manuel tıklama veya Auto-Strike) ekranın herhangi bir noktasındaki düşmanlara — arka sıra dahil — doğrudan hasar verebilir.
-- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~5.05 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
+- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~7.81 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
 
 **Kesinleşen hedefleme kuralları:**
 
@@ -380,7 +382,7 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 |---|---|---|---|---|---|---|---|---|---|
 | Ön Sıra | ×1 | ×1 | 1 | 100 | 30 | 0 | ×1 | hayır | F1 |
 | Tank | ×2.5 | ×1.3 | 1.6 | 60 | 30 | 0.2 | ×2 | hayır | F6 |
-| Arka Sıra | ×0.7 | ×0.3 | 1.8 | 90 | 200 | 0 | ×1.2 | evet | F4 |
+| Arka Sıra | ×0.7 | ×0.6 | 1.8 | 90 | 200 | 0 | ×1.2 | evet | F4 |
 | Sürü (x3 grup) | ×0.6 | ×0.21 | 0.7 | 150 | 30 | 0 | ×0.4 | hayır | F2 |
 | Region Boss | §3.4 | §3.4 | 1.5 | 60 | 50 | 0.25 | §2.3 | hayır | her 10. kat |
 
@@ -419,15 +421,15 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 | F2 | 18.4 | 1.37 | — | 1.24 | 1.42 | 1.43 | Hearthwood Village |
 | F5 | 34.3 | 2.03 | — | 2.36 | 2.33 | 2.41 | Hearthwood Village |
 | F10 | 96.7 | 3.9 | 19.3K | 6.93 | 5.32 | 5.74 | Hearthwood Village |
-| F20 | 766 | 14.5 | 153K | 59.6 | 27.9 | 32.7 | Brambledeep Wilds |
-| F30 | 6.07K | 53.6 | 1.25M | 512 | 146 | 186 | Tidebreak Coast |
-| F40 | 48.1K | 199 | 12.5M | 4.4K | 763 | 1.06K | Windspire Ridge |
+| F20 | 766 | 14.5 | 130K | 59.6 | 27.9 | 32.7 | Brambledeep Wilds |
+| F30 | 6.07K | 53.6 | 877K | 512 | 146 | 186 | Tidebreak Coast |
+| F40 | 48.1K | 199 | 10.6M | 4.4K | 763 | 1.06K | Windspire Ridge |
 | F50 | 381K | 737 | 154M | 37.8K | 3.99K | 6.04K | Cinderfall Caldera |
-| F60 | 3.02M | 2.73K | 1.1B | 325K | 20.9K | 34.4K | Elderbloom Canopy |
-| F70 | 24M | 10.1K | 9.88B | 2.79M | 109K | 196K | Ashen Hollow |
-| F80 | 190M | 37.6K | 87.7B | 24M | 573K | 1.12M | Sunspire Sanctum |
-| F90 | 1.51B | 139K | 769B | 206M | 3M | 6.35M | Nullveil Expanse |
-| F100 | 11.9B | 516K | 8.68T | 1.77B | 15.7M | 36.2M | Shattered Hearthwood |
+| F60 | 3.02M | 2.73K | 1.42B | 325K | 20.9K | 34.4K | Elderbloom Canopy |
+| F70 | 24M | 10.1K | 16.3B | 2.79M | 109K | 196K | Ashen Hollow |
+| F80 | 190M | 37.6K | 149B | 24M | 573K | 1.12M | Sunspire Sanctum |
+| F90 | 1.51B | 139K | 1.08T | 206M | 3M | 6.35M | Nullveil Expanse |
+| F100 | 11.9B | 516K | 14.7T | 1.77B | 15.7M | 36.2M | Shattered Hearthwood |
 | F110 | 94.6B | 1.91M | 68.9T | 15.2B | 82.1M | 206M | Ironwall Bastion |
 | F120 | 750B | 7.09M | 707T | 131B | 430M | 1.17B | Stonebloom Keep |
 | F150 | 373T | 361M | 960Qa | 83.1T | 61.6B | 217B | Pyreforge Foundry |
@@ -445,7 +447,7 @@ Endless satırları Ascension 0 içindir; Ascension L'de düşman değerleri `F 
 
 | Kural | Değer |
 |---|---|
-| Boss HP | `HP(F) × 200 × sürü çarpanı^0.9` (Milestone: ek x1.3) |
+| Boss HP | `HP(F) × 200 × sürü çarpanı^0.9` (Milestone: ek x1.3) × Act 1 bölge çarpanı `Formulas.boss_hp_region(F)` (Round 56 C; F10…F100: ×1 / ×0.85 / ×0.7 / ×0.85 / ×1 / ×1.3 / ×1.65 / ×1.7 / ×1.4 / ×1.7; Act 2 ve Endless'ta 1) |
 | Boss normal vuruşu | `DMG(F) × 2` (karar 13 Aralık 2026 (9): 3 → 2, bölge istisnaları kaldırıldı), 1.5 sn arayla, direnç 0.25, hız 60 px/sn, durma 50 px |
 | Boss Öfkesi | **İki adım, oyuncu için tek ad (Round 56 B, karar 28 Aralık 2026).** 1) Sakin açılış: savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde (25 sn; bölge 5'ten sonra bölge başına −2 sn, en az 15 sn) Boss yalnızca düz vurur; süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'un çevresinde kısa bir patlama): yetenek sayaçları ve yüklü saldırı o an başlar. 2) Savaş 60 sn'yi geçerse Boss hasarı `x1.5^(1 + ⌊(t − 60) / 10⌋)` (aynı rozet çarpanı da yazar) |
 | Kat Öfkesi | Bir katın canavar akışı 45 sn'de temizlenmezse (kalabalık duraklamasının tuttuğu süre sayılmaz, karar 13 Aralık 2026 (11)) tüm düşman hasarı `x1.5^(1 + ⌊(t − 45) / 5⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
@@ -1593,19 +1595,19 @@ Sütunlar:
 
 ### 8.2. Eternal Ascension (kendi kendini dengeleyen ilerleme)
 
-- **Crown başlangıcı:** Crown of Eternity alınınca profil 5 Ascension seviyesiyle başlar. Ascension, F186'nın üstündeki her katı geri çeker (Act 2'nin son katları dahil), ama düşmanı F186 statlarının altına indirmez. Böylece Endless'ın ilk katları Crown'ı yeni almış oyuncu için rahattır ve ilk Boss (F210) duvar olmaz. Stamina bütçesi Endless'ta sabittir (10 basamak, §2.6); ilk Endless run'ı ölçümde ~1.1 dk sürer (önceki dengede 2 saatti).
+- **Crown başlangıcı:** Crown of Eternity alınınca profil 5 Ascension seviyesiyle başlar. Ascension, F186'nın üstündeki her katı geri çeker (Act 2'nin son katları dahil), ama düşmanı F186 statlarının altına indirmez. Böylece Endless'ın ilk katları Crown'ı yeni almış oyuncu için rahattır ve ilk Boss (F210) duvar olmaz. Stamina bütçesi Endless'ta sabittir (10 basamak, §2.6); ilk Endless run'ı ölçümde ~10.4 dk sürer (önceki dengede 2 saatti).
 - **Seviye kazanımı:** her Endless run'ında, run başındaki Endless rekorunun en fazla 10 kat altındaki (veya üstündeki) her Endless Boss kesimi **+1 Ascension yükü** verir. Yükler **run sonunda** profile eklenir: `asc += yük`.
 - **Etki:** F186'nın üstündeki katlarda düşman `F_d = max(186, F − 2 × asc)` katının statlarıyla hesaplanır (Crown öncesinde asc = 0 olduğu için F_d = F). Coin'ler gerçek kattan gelir.
 - **Neden dengeli:**
   - Her seviye düşmanı 2 kat geri çeker, ama yük yalnızca rekorun 10 kat bandında kazanılır.
   - Oyuncu rekoru geçemiyorsa band içindeki Boss'ları keserek yavaşça güçlenir. Geçiyorsa band yukarı kayar.
   - 2 < 10 olduğu için kaçak (runaway) güç oluşmaz.
-  - Simülasyon: Crown'dan F999 Final Boss'una **2.91 saat**, 626 run (medyan 0 dk), Ascension 173, Eternal Power 64.
+  - Simülasyon: Crown'dan F999 Final Boss'una **6.02 saat**, 661 run (medyan 0 dk), Ascension 172, Eternal Power 64.
 - **Neden geometrik NC fiyatlı Ascension yok:** simülasyonda iki durumdan birine düştü. Ya tek run'da 191 → 860 kaçağı ya da tamamen duraklama oldu (bıçak sırtı). Boss-bandı kuralı her iki uçtan da güvenlidir (§18).
 
 ### 8.3. Başlangıç Katı ve Sayı Hassasiyeti
 
-- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Bitirilmiş bölgelerin altı atlanır (Head Start ile), kalan geçilmiş katların çoğu ezici güçle anında düşer. Boss Pass, Ascension bandındaki (rekorun en fazla 10 kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~0.1 dk'dır.
+- **Başlangıç:** Endless'ta da run F1'den başlar (Momentum Climb, §2.4). Bitirilmiş bölgelerin altı atlanır (Head Start ile), kalan geçilmiş katların çoğu ezici güçle anında düşer. Boss Pass, Ascension bandındaki (rekorun en fazla 10 kat altı) geçilen Boss'lar için Ascension yükünü de verir. Ölçülen tırmanış medyanı ~0.05 dk'dır.
 - **Sayı türü:**
   - Tüm HP, hasar ve coin değerleri 64-bit float'tır; en büyük değer ~1.8 × 10^308.
   - F999'da coin ~10^105, Upgrade fiyatları ~10^101, düşman HP'si ~10^51 (Ascension sonrası). Float aralığı yeterlidir.
@@ -2189,9 +2191,9 @@ Sahip olunan ama fullenmemiş Node'un içinde altın **seviye çubuğu** (seviye
    - İlk Revive'da önce "Realm Collapse" ara sahnesi oynar, sonra ilk run başlar (§6.2). LunaMon baştan itibaren ana karakterin yanındadır.
    - `ui.hint.click` ve ardından `ui.hint.stamina` ipuçları gösterilir. Run ~62.4 sn sonra Stamina bitince sona erer; Özet ekranı "Out of Stamina" nedenini gösterir.
    - Node ekranında ortada tek parlayan Node vardır: MajiMon Awakening (1 NC). Alınınca dallar açılır; ilk alımlar 1–2 NC'dir (Endurance I, Sharp Click I).
-2. **Dakika 1–11.3 — Kısa run'lar:**
+2. **Dakika 1–12.7 — Kısa run'lar:**
    - NajiMon satın alma ve Upgrade menüsü kılavuzlarla tanıtılır (aşağıda).
-   - Her run birkaç Node aldırır; ilk Boss (F10) simülasyonda ~4.33. run'da kesilir. F11'de `ui.hint.stamina_region` tüketimin arttığını söyler.
+   - Her run birkaç Node aldırır; ilk Boss (F10) simülasyonda ~5. run'da kesilir. F11'de `ui.hint.stamina_region` tüketimin arttığını söyler.
    - **İpuçlarının yeri:** ipucu balonları ve bildirimler savaş alanının dışında, sol altta Stamina/HP kartının hemen üstünde ve sol üstte coin şeridinin altında durur; düşmanların geldiği sağ yarıyı kapatmaz (karar §18).
    - **Bildirimler tıklayınca kapanır (karar 9 Aralık 2026):** başarım kutusu, Boss Pass / Evolve / Boss uyarısı bildirimi ve Auto-pick bildirimi kısa süre görünür ve kendiliğinden kaybolur; üstlerine sol tıklamak hemen kapatır (sırada başka başarım varsa o gelir). Bu tıklama Mouse vuruşu sayılmaz.
    - F10 Boss'unda ilk MutateCoin tanıtılır. F10 temizlenince ilk kart hakkı doğar; kart kılavuzu Select Card butonunu gösterir.
@@ -2837,26 +2839,26 @@ IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … 
 
 | Ölçüt | Hedef | Sonuç (6 tohum: min – maks) | Durum |
 |---|---|---|---|
-| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 2.69 – 2.93 (ort. 2.86) sa | ✔ |
-| F200 (Crown) süresi | 3.5–16.0 sa | 4.88 – 5.29 (ort. 5.05) sa | ✔ |
+| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 3.65 – 4.08 (ort. 3.91) sa | ✔ |
+| F200 (Crown) süresi | 3.5–16.0 sa | 7.24 – 8.53 (ort. 7.81) sa | ✔ |
 | İlk run süresi | 40.0–90.0 sn | 62.4 – 62.4 (ort. 62.4) sn | ✔ |
-| İlk Boss (F10) kesimi | 12.0–35.0 dk | 10.4 – 12.9 (ort. 11.3) dk, 4.33. run | ✘ |
-| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 1.6 – 5.2 (ort. 2.78) % | ✔ |
-| Normal Boss başına run, Act 1 (ort.) | — | 4.12 – 4.38 (ort. 4.19) | bilgi |
-| Normal Boss başına run, tüm oyun (ort.) | — | 1.95 – 2.24 (ort. 2.17) | bilgi |
-| Normal Boss başına run (en kötü) | ≤ 12 | 5 – 6 (ort. 5.67) | ✔ |
-| Milestone Boss başına run | ≤ 14 | 0 – 6 (ort. 2.18) | ✔ |
-| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.3 – 1 (ort. 0.85) dk | ✔ |
-| Run içinde en uzun alımsız süre | ≤ 120 sn | 98.2 – 112 (ort. 106) sn | ✔ |
-| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 12.9 dk / 12.9 dk / 2.7 dk | ✔ |
-| Stamina bitince sona eren run | — | 19.4 – 23 (ort. 21.6) % | bilgi |
-| Act 1 run sayısı | — | 32 – 34 (ort. 33) | bilgi |
-| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 2.91 sa, 626 run, Final Boss: kesildi | ✔ |
-| Run süresi (medyan) | — | 3.5 – 4.3 (ort. 3.68) dk | bilgi |
-| Run başına kat (medyan) | — | 10 – 13.5 (ort. 10.6) | bilgi |
-| F200'e kadar toplam run | — | 60 – 66 (ort. 62.5) | bilgi |
+| İlk Boss (F10) kesimi | 12.0–35.0 dk | 12.6 – 12.7 (ort. 12.7) dk, 5. run | ✔ |
+| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 2.5 – 3 (ort. 2.83) % | ✔ |
+| Normal Boss başına run, Act 1 (ort.) | — | 4 – 4.5 (ort. 4.34) | bilgi |
+| Normal Boss başına run, tüm oyun (ort.) | — | 1.98 – 2.12 (ort. 2.06) | bilgi |
+| Normal Boss başına run (en kötü) | ≤ 12 | 5 – 6 (ort. 5.17) | ✔ |
+| Milestone Boss başına run | ≤ 14 | 0 – 7 (ort. 2.21) | ✔ |
+| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.3 – 0.8 (ort. 0.72) dk | ✔ |
+| Run içinde en uzun alımsız süre | ≤ 120 sn | 120 – 164 (ort. 152) sn | ✘ |
+| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 12.5 dk / 12.5 dk / 11.8 dk | ✔ |
+| Stamina bitince sona eren run | — | 36.5 – 41.2 (ort. 38.6) % | bilgi |
+| Act 1 run sayısı | — | 34 – 38 (ort. 36.2) | bilgi |
+| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 6.02 sa, 661 run, Final Boss: kesildi | ✔ |
+| Run süresi (medyan) | — | 5.4 – 5.9 (ort. 5.67) dk | bilgi |
+| Run başına kat (medyan) | — | 10 – 15 (ort. 10.8) | bilgi |
+| F200'e kadar toplam run | — | 68 – 81 (ort. 72.5) | bilgi |
 
-**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~4.17 dk) ve Act 1 ~33 run sürer; normal bir Boss Act 1'de ortalama ~4.19 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 2.86 saat ve F200 ≈ 5.05 saattir; gerçek oyuncu ×1.3–1.5 sürer.
+**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~5.77 dk) ve Act 1 ~36.2 run sürer; normal bir Boss Act 1'de ortalama ~4.34 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 3.91 saat ve F200 ≈ 7.81 saattir; gerçek oyuncu ×1.3–1.5 sürer.
 
 ### 16.3. Boss Başına Run Sayısı
 
@@ -2864,42 +2866,47 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 
 | Döngü | Boss | Tür | Run (ort.) | Run (en kötü) | İlk kesim (sa, ort.) |
 |---|---|---|---|---|---|
-| R0 | F10 | Normal | 4.33 | 5 | 0.18 |
-| R0 | F20 | Normal | 4.67 | 5 | 0.38 |
-| R0 | F30 | Normal | 5.5 | 6 | 0.63 |
-| R0 | F40 | Normal | 4.83 | 6 | 0.91 |
-| R0 | F50 | Milestone | 5.5 | 6 | 1.45 |
-| R0 | F60 | Normal | 4.33 | 5 | 2 |
-| R0 | F70 | Normal | 2.67 | 3 | 2.24 |
-| R0 | F80 | Normal | 2.5 | 4 | 2.39 |
-| R0 | F90 | Normal | 4.67 | 5 | 2.67 |
-| R0 | F100 | Milestone | 3 | 3 | 2.86 |
-| R1 | F50 | Milestone | 3.33 | 4 | 3.48 |
-| R1 | F100 | Milestone | 2 | 2 | 4.17 |
-| R1 | F110 | Kapı | 1.83 | 2 | 4.25 |
-| R2 | F50 | Milestone | 2 | 2 | 4.58 |
-| R2 | F100 | Milestone | 1.83 | 2 | 4.86 |
-| R2 | F110 | Normal | 1 | 1 | 4.87 |
-| R2 | F120 | Kapı | 1 | 1 | 4.96 |
-| R2 | F130 | Normal | 0 | 0 | 4.99 |
-| R2 | F140 | Normal | 0 | 0 | 4.99 |
-| R2 | F150 | Milestone | 0 | 0 | 4.99 |
-| R2 | F160 | Normal | 0 | 0 | 4.99 |
-| R2 | F170 | Normal | 0 | 0 | 4.99 |
-| R2 | F180 | Normal | 0 | 0 | 5 |
-| R2 | F190 | Normal | 0 | 0 | 5 |
-| R2 | F200 | Milestone | 0 | 0 | 5 |
-| R3 | F50 | Milestone | 2 | 2 | 5.02 |
-| R3 | F100 | Milestone | 1 | 1 | 5.19 |
-| R3 | F120 | Normal | 1 | 1 | 5.27 |
-| R3 | F130 | Kapı | 0 | 0 | 5.27 |
-| R3 | F140 | Normal | 0 | 0 | 5.28 |
-| R3 | F150 | Milestone | 0 | 0 | 5.28 |
-| R3 | F160 | Normal | 0 | 0 | 5.28 |
-| R3 | F170 | Normal | 0 | 0 | 5.28 |
-| R3 | F180 | Normal | 0 | 0 | 5.28 |
-| R3 | F190 | Normal | 0 | 0 | 5.28 |
-| R3 | F200 | Milestone | 0 | 0 | 5.28 |
+| R0 | F10 | Normal | 5 | 5 | 0.21 |
+| R0 | F20 | Normal | 4 | 4 | 0.39 |
+| R0 | F30 | Normal | 4.67 | 5 | 0.7 |
+| R0 | F40 | Normal | 5.17 | 6 | 1.14 |
+| R0 | F50 | Milestone | 6.5 | 7 | 1.87 |
+| R0 | F60 | Normal | 4.83 | 5 | 2.56 |
+| R0 | F70 | Normal | 3.17 | 4 | 2.88 |
+| R0 | F80 | Normal | 2.83 | 4 | 3.13 |
+| R0 | F90 | Normal | 5 | 5 | 3.57 |
+| R0 | F100 | Milestone | 4 | 5 | 3.91 |
+| R1 | F50 | Milestone | 3.67 | 4 | 4.75 |
+| R1 | F100 | Milestone | 2 | 2 | 5.7 |
+| R1 | F110 | Kapı | 1.5 | 2 | 5.8 |
+| R2 | F50 | Milestone | 2.17 | 3 | 6.26 |
+| R2 | F100 | Milestone | 1.5 | 2 | 6.83 |
+| R2 | F110 | Normal | 1 | 1 | 6.86 |
+| R2 | F120 | Kapı | 1.83 | 2 | 6.97 |
+| R2 | F130 | Normal | 1 | 1 | 6.97 |
+| R2 | F140 | Normal | 1 | 1 | 6.99 |
+| R2 | F150 | Milestone | 1 | 1 | 7.01 |
+| R2 | F160 | Normal | 1 | 1 | 7.03 |
+| R2 | F170 | Normal | 1 | 1 | 7.05 |
+| R2 | F180 | Normal | 1 | 1 | 7.07 |
+| R3 | F50 | Milestone | 1 | 1 | 7.43 |
+| R3 | F100 | Milestone | 1 | 1 | 7.78 |
+| R3 | F120 | Normal | 2 | 2 | 7.92 |
+| R3 | F130 | Kapı | 1 | 1 | 7.94 |
+| R3 | F140 | Normal | 1 | 1 | 7.96 |
+| R3 | F150 | Milestone | 1 | 1 | 7.98 |
+| R3 | F160 | Normal | 1 | 1 | 8 |
+| R3 | F170 | Normal | 1 | 1 | 8.02 |
+| R3 | F180 | Normal | 1 | 1 | 8.04 |
+| R9 | F50 | Milestone | 1 | 1 | 7.25 |
+| R9 | F100 | Milestone | 1.6 | 2 | 7.42 |
+| R9 | F150 | Milestone | 1 | 1 | 7.65 |
+| R9 | F180 | Normal | 1 | 1 | 7.72 |
+| R9 | F190 | Kapı | 0.5 | 1 | 7.74 |
+| R9 | F200 | Milestone | 0 | 0 | 7.66 |
+| R10 | F150 | Milestone | 1 | 1 | 8.42 |
+| R10 | F190 | Normal | 1 | 1 | 8.5 |
+| R10 | F200 | Milestone | 1 | 1 | 8.52 |
 
 Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; kabul ölçütüne dahildir.
 
@@ -2907,36 +2914,36 @@ Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilm
 
 | Döngü | Bu döngüyü oynayan tohum | Döngü süresi (sa, ort.) | Döngüdeki run (ort.) |
 |---|---|---|---|
-| R0 | 6 / 6 | 2.86 | 33 |
-| R1 | 6 / 6 | 1.48 | 18.5 |
-| R2 | 6 / 6 | 0.64 | 9 |
-| R3 | 1 / 6 | 0.36 | 6 |
+| R0 | 6 / 6 | 3.91 | 36.2 |
+| R1 | 6 / 6 | 1.97 | 19.2 |
+| R2 | 6 / 6 | 1.22 | 10.7 |
+| R3 | 1 / 6 | 0.9 | 8 |
 | R4 | 0 / 6 | — | — |
 | R5 | 0 / 6 | — | — |
 | R6 | 0 / 6 | — | — |
 | R7 | 0 / 6 | — | — |
 | R8 | 0 / 6 | — | — |
-| R9 | 0 / 6 | — | — |
-| R10 | 6 / 6 | 0.02 | 1 |
+| R9 | 6 / 6 | 0.47 | 3.83 |
+| R10 | 6 / 6 | 0.08 | 1.33 |
 
-Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 2.86 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
+Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 3.91 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
 
 ### 16.5. Endless İlerlemesi (tohum 1)
 
 | İlk ulaşılan kat | Crown'dan sonra (sa) | Ascension | Toplam kazanılan RC | Eternal Power |
 |---|---|---|---|---|
-| F210 | 0.02 | 20 | 25 | 0 |
-| F250 | 0.02 | 20 | 25 | 0 |
-| F300 | 0.02 | 20 | 25 | 0 |
-| F350 | 0.02 | 20 | 25 | 0 |
-| F400 | 0.05 | 35 | 38 | 13 |
-| F500 | 0.09 | 44 | 45 | 20 |
-| F600 | 0.15 | 50 | 49 | 24 |
-| F700 | 0.69 | 76 | 59 | 34 |
-| F800 | 1.32 | 106 | 69 | 44 |
-| F900 | 2.06 | 138 | 79 | 54 |
-| F990 | 2.71 | 167 | 88 | 63 |
-| F999 (Final Boss) | 2.91 | 173 | 89 | 64 |
+| F210 | 0.18 | 13 | 18 | 0 |
+| F250 | 0.18 | 13 | 18 | 0 |
+| F300 | 0.35 | 22 | 26 | 1 |
+| F350 | 0.35 | 22 | 26 | 1 |
+| F400 | 0.54 | 32 | 34 | 9 |
+| F500 | 0.76 | 43 | 43 | 18 |
+| F600 | 0.97 | 51 | 49 | 24 |
+| F700 | 1.9 | 75 | 59 | 34 |
+| F800 | 3.26 | 107 | 69 | 44 |
+| F900 | 4.59 | 139 | 79 | 54 |
+| F990 | 5.71 | 166 | 88 | 63 |
+| F999 (Final Boss) | 6.02 | 172 | 89 | 64 |
 
 ### 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı)
 
@@ -2967,24 +2974,24 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 
 | Oyuncu tipi | Node alışkanlığı | İlk Boss | Act 1 | Crown (F200) | En uzun tıkanma | Node'suz run |
 |---|---|---|---|---|---|---|
-| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 11.3 dk | 2.83 sa, 32.3 run | 5.09 sa | 4 run / 0.2 sa (R0 F30) | 2.81 % |
-| En ucuzu alan | her zaman en ucuz seviyeyi alır | 10.3 dk | 3.17 sa, 33.3 run | 5.67 sa | 4 run / 0.5 sa (R0 F50) | 1.65 % |
-| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 10.4 dk | 3.3 sa, 37.3 run | 6.14 sa | 6 run / 0.5 sa (R0 F100) | 1.59 % |
-| En pahalıyı alan | alabildiğinin en pahalısını alır | 13.7 dk | 3.15 sa, 44.3 run | 5.18 sa | 9 run / 0.4 sa (R0 F30) | 5.17 % |
-| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 12.7 dk | 2.86 sa, 36.7 run | 5.3 sa | 5 run / 0.4 sa (R0 F90) | 2.04 % |
-| Cana yüklenen | önce Health dalı, artanla diğerleri | 13.5 dk | 3.72 sa, 38 run | 6.15 sa | 5 run / 0.7 sa (R0 F60) | 3.02 % |
-| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 13.3 dk | 2.9 sa, 35 run | 5.11 sa | 6 run / 0.6 sa (R0 F50) | 3.11 % |
-| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 13 dk | 3.14 sa, 33 run | 5.85 sa | 4 run / 0.3 sa (R0 F40) | 0 % |
-| Stamina almayan | Stamina gövdesine hiç dokunmaz | 9.17 dk | 1.15 sa, 76.3 run | 2.02 sa | 9 run / 0.2 sa (R0 F49) | 2.96 % |
-| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 11.3 dk | 5.89 sa, 47.3 run | ulaşamadı (R6 F160) | 35 run / 8.1 sa (R6 F160) | 41.2 % |
+| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 12.7 dk | 3.77 sa, 35 run | 7.53 sa | 3 run / 0.3 sa (R0 F40) | 2.96 % |
+| En ucuzu alan | her zaman en ucuz seviyeyi alır | 10.6 dk | 4.3 sa, 38 run | 8.46 sa | 4 run / 0.4 sa (R0 F100) | 2.73 % |
+| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 10.6 dk | 4.25 sa, 40 run | 9.5 sa | 5 run / 0.5 sa (R0 F100) | 1.19 % |
+| En pahalıyı alan | alabildiğinin en pahalısını alır | 14 dk | 3.82 sa, 52.7 run | 8.94 sa | 6 run / 0.9 sa (R0 F100) | 4.93 % |
+| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 13 dk | 3.53 sa, 38 run | 7.87 sa | 5 run / 0.5 sa (R0 F90) | 4.4 % |
+| Cana yüklenen | önce Health dalı, artanla diğerleri | 13.8 dk | 4.68 sa, 41 run | 8.66 sa | 3 run / 0.4 sa (R0 F50) | 2.12 % |
+| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 13.7 dk | 4.26 sa, 40.3 run | 8.56 sa | 6 run / 0.7 sa (R0 F50) | 4.2 % |
+| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 12.8 dk | 4.01 sa, 37 run | 7.9 sa | 2 run / 0.1 sa (R0 F20) | 1.4 % |
+| Stamina almayan | Stamina gövdesine hiç dokunmaz | 9.31 dk | — | ulaşamadı (R0 F49) | 1768 run / 37.2 sa (R0 F49) | 93.7 % |
+| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 12.7 dk | 7.62 sa, 57 run | ulaşamadı (R6 F160) | 14 run / 3.4 sa (R5 F150) | 32.6 % |
 
 **Okuma:**
 
 - **Sıra önemsiz, ihmal önemli.** Planlı, en ucuzu alan ve rastgele alan oyuncu birbirine yakın sürede bitirir: her run'da bir şey alan oyuncu cezalandırılmaz. Tek dala yüklenen ya da yalnızca pahalı Node'u bekleyen oyuncu yavaşlar ama bitirir.
 - **Stamina almayan oyuncu F1'de kalır** (kullanıcı kararı: Stamina Node'u almadan derine gidilemez). Özet ekranı bitiş nedenine göre ne alınacağını söyler (`ui.summary.tip_exhausted`, `ui.summary.tip_death`), ipuçları Stamina dalını gösterir.
 - **Build yapmayan oyuncu Act 2'yi geçemez** (kullanıcı kararı): element sınıfı ve Evolve açmayan oyuncu ilk Rebirth'lerden sonra duvara toslar.
-- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 112 sn, en uzun run 12.9 dk'dır (Endless 2.7 dk).
-- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 12.8 dk'dır ve bu sürede alımsız dönem yoktur.
+- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 164 sn, en uzun run 12.5 dk'dır (Endless 11.8 dk).
+- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 13 dk'dır ve bu sürede alımsız dönem yoktur.
 
 **Gerçek motorda karşılaştırma:** aynı test Godot'ta bot ile de oynatılır (`game/tests/run_tests.gd`, `-- --only=playtest --until=crown`): bot yeni profilden başlar, Auto-Strike gibi vurur, harcama algoritmasıyla (§5.4) alır, kartları Auto-Pick kuralıyla seçer, Node'ları politikasına göre alır ve her Rebirth'ü yapar. İlk Boss, Act 1, Crown süreleri ve en uzun alımsız süre simülasyonla karşılaştırılır; fark büyükse önce simülasyon düzeltilir (§15.6).
 
@@ -3106,7 +3113,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Denge v4, adım 4: otomasyon yalnızca geçilmiş katlarda** (9 Aralık 2026 (7); 10 Aralık 2026 (4) ile "rekorun payına kadar" kuralı, 10 Aralık 2026 (6) ile sınırsız en ucuzdan alım yerine geçti) | Otomatik alım (Upgrade, Majimon, Evolve, Fusion) Blitz ve Cruise'da çalışır, New Ground'da durur; yeni katlarda oyuncu alır (§5.4). "Sürtünmesiz otomasyon" sütunu bu sınırla güncellendi (§1.4). Auto-Pick Cards değişmedi. |
 | **Denge v4, adım 5: MonCoin'e anlamlı harcama** (9 Aralık 2026 (7)) | **Tüccar:** savaşılan F5, F15, … katlarında üç maldan biri (run boyu bonus; fiyat katın gelirine bağlı). **Skill Mastery:** sınıfa özel, pahalı skill hasarı satırı (§5.4.1). |
 | **Denge v4, adım 6: derin Node ağacı** (9 Aralık 2026 (7)) | 17 yeni Node (128 toplam): Kinship ve dört Bond (sınıf sinerjisi), üç **birbirini dışlayan** ödünleşimli çift (Glass Cannon / Iron Hide, Spellblade / Beastmaster, Marathoner / Plunderer), her Rebirth'le açılan altı Echo Node'u (§6.6). İlerleme hızı `node_cost_stretch` ile dengelendi. |
-| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~2.86 sa, F200 ~5.05 sa, Endless ~2.91 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
+| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~3.91 sa, F200 ~7.81 sa, Endless ~6.02 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
 | **Node simgeleri özelliğe göre** (10 Aralık 2026) | Her Node'un simgesi bulunduğu dala göre değil **verdiği özelliğe** göre seçilir ("Health dalında diye hepsi can simgesi olmasın"); aynı özelliği veren Node'lar aynı simgeyi kullanabilir. Simgeler PixelLab'te üretilir. Unlock Node'u o Majimon'un kendi görselini, Evolve Node'u Evolved görselini, Passive Node'u element amblemini gösterir (§13.1). |
 | **Adım 3 ve 5 görselleri PixelLab'te** (10 Aralık 2026) | Yetenek simgeleri, Boss'un zayıf noktası, sandık (kapalı / açık), tüccar ve altı malı PixelLab'te üretildi ("gerekli görselleri pixellab'da yap"). Haleler ve sersemleme yıldızları çizim olarak kalır. |
 | **Serbest tıklama** (10 Aralık 2026 (2)) | Oyuncu tıkladığı kadar vurur: elle vuruşta bekleme ve zamanlama yoktur (bekleme halkası kalktı); otomatik tıklayıcıya karşı tavan saniyede 10 vuruş. Taban hasar 2'ye indi, oyun başı DPS'i aynı kaldı (§3.7). | "Mouse vuruşunda oyuncu tıkladığı kadar vurabilsin… Tabi hile yapacak kişiler için buna bir minimum limit koyalım." |
@@ -3122,9 +3129,9 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Start Wave durağı** (10 Aralık 2026 (3)) | Kullanıcı: "Revive dedikten sonrada start wave gibi bişey ekleyelim ki kişi parasını harcayıp ekibini kursun." Revive'dan sonra harcanacak coin ya da kart varsa run durakta bekler (düşman yok, Stamina azalmaz), HUD'da Start Wave düğmesi ve ilk kez bir kılavuz çıkar. "Start/Play butonu yok" kararı yerinde: oyuna giriş yine Revive'dır, Start Wave run'ın içindeki ilk dalgayı başlatır. |
 | **Head Start ve Auto Wave Start Node'ları** (10 Aralık 2026 (3); Head Start miktarı 10 Aralık 2026 (4) ile değişti) | Kullanıcı: "Node'lara minimum bir başlama goldu node'u koyalım … Otomatik wave start node da koyalım." Head Start (5 seviye) her run'a başlangıç katının seviye başına 1 katlık MonCoin gelirini verir; Auto Wave Start (Auto şeridinde Wave anahtarı) durağı otomatik alımdan sonra kendiliğinden bitirir. |
 | **Element Affinity Node'ları** (10 Aralık 2026 (3)) | Kullanıcı: "node'lara farklı farklı elemental damage arttıran nodelar koymalıyız. böylelikle fusion yapmanın mantığı olur." Sekiz Node, her biri kendi Evolve Node'unun yanında, seviye başına +%40 element hasarı; Fusion iki elementinin bonusunu çarparak alır. Node sayısı 128. |
-| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~5.05 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
+| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~7.81 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
 | **Sürü: yüzlerce canavar, aynı coin** (10 Aralık 2026 (3)) | Kullanıcı: "oyun ilerledikle gelen yaratıkların sayıları yüzlerce olmalı … bir floorda kazanılan coin değişmez ama yaratık başına verdiği coin azaltılarak denge tutturulur." Her yuva bölge başına büyüyen bir pakettir (F160'ta 16 üye); üyeler kendi canını taşır (paket canı × max(1, üye × 0.3)); coin üyelere bölünür, katın coin'i aynı kalır. Ölçüm: önceden sınır katlarında bir dalga ~0,6 sn'de eriyordu ve canavarlar doğdukları yerde ölüyordu; şimdi sınırda dalga erime medyanı ~1,5 sn, p90 ~3,5 sn, Boss savaşı ~13 sn. |
-| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~2.86 sa, F200 ~5.05 sa). |
+| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~3.91 sa, F200 ~7.81 sa). |
 | **Sesler ve bölge müzikleri** (10 Aralık 2026 (3)) | Kullanıcı: "Oyuna sesleri ekle … bölümlere göre örnek müzikler de koy. Seslerin çok üst üste binmediğinden ve karmaşık olmadığından emin ol. Bana sormadan oyuna ekle." Ses tasarımı §13.3'te: 43 efekt, 14 parça (8 element bölgesi, köy, yıkık köy, kale, Boss, Ana Menü, Node ağacı), PixelLab ile üretildi; kopya sınırı, bekleme, öncelik, müzik kısma ve çapraz geçişle `Audio` autoload'u çalar. |
 | **Başlangıç yalnızca bitirilmiş bölgeden** (10 Aralık 2026 (4)) | Kullanıcı: "bir oyuncu 91. flooru açtığında 91den başlayamaz. 100. floor bossunu kesince 91. den başlayabilir. Yani Region bitince o Region'dan başlama özelliği açılır." Başlangıç seçenekleri F1 ve bu döngüde **oynanarak** bitirilmiş her bölgenin ilk katıdır (`Formulas.top_start_floor(Profile.cycle_cleared)`); Remembered Path'in kesilmiş saydığı Boss'lar başlangıç açmaz (Node'ları sıfırlanmış oyuncu oynamadığı bölgeden başlayıp ilk vuruşta ölüyordu). F1'in üstünden başlamak Head Start ister. Blitz / Cruise uzunluğu tablosu ve Blitz Path Node'ları kalktı. |
 | **Atlanan katlar coin vermez; başlangıç parası Node'dan** (10 Aralık 2026 (4)) | Kullanıcı: "91. kata kadar kazanacağı parayı vermek yerine node ağacından belirli bir coin ile başlamayı açsın … 91. flooru geçebileceği kadar bir para birimi olmalı … oyunu çok basitleştirmemeli ama oyuncu alt regionlarda tıkanıp kalmamalı." Atlanan katlar MonCoin ve NodeCoin vermez; kart hakları ve Boss Pass sayacı gelir. Head Start I (5 sv.), II (3 sv., eski Blitz Path I) ve III (2 sv., eski Blitz Path II) run'ı başlangıç katının seviye başına 3 / 8 / 20 katlık MonCoin geliriyle başlatır; Swift Return +10 kat. Miktar simülasyonla seçildi: Act 1 süresi eski toplu ödemeli düzenle aynı kalır (6.3–6.6 sa), hiçbir run başlangıç katında takılmaz. |
@@ -3141,7 +3148,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Uzun katlar (bölge 3+), Boss Streak yalnız hasar, Geç Yorgunluk HUD'da** (12 Aralık 2026 (6)) | Kullanıcı: "Do NOT relax the boss criteria (keep ≤12 runs normal, ≤14 milestone). A 20-run wall is 40–60 min stuck, which is worse than before. Go with longer floors instead, without adding new systems: From region 3 on, make floors denser so a fought floor takes ~25–30 s. Reduce Overrun after a Boss Streak stack so the next region's first floors are not cleared instantly. Tune the streak multipliers rather than adding mechanics. Target: balanced build passing 2–3 bosses = 8–12 min runs. Also fix: Stamina-only must never finish Act 1 fastest. Its rare lucky runs should not pass 3 bosses; make the region boss HP/armor check stricter for low-HP builds. HP/armor-only should end by stamina in the majority of runs (>60%). Constraint: no new systems this round, only retune the existing ones (Boss Streak, refund decay, Run Fatigue, Late Fatigue). If Late Fatigue is still needed, show it clearly on the HUD so the run end does not feel arbitrary." Uygulanan: (1) bölge 3'ten itibaren kat 8 grupta gelir (önce 3); savaşılan kat medyanı ~19 sn → ~26 sn. Katın canını ×2 yapmak denendi: kat yalnızca ~%10 uzadı (sahne boşalınca sıradaki grup hemen gelir, kat süresini grup sayısı × harita geçişi belirler). (2) Boss Streak hasar ×(1+3), Max HP ×(1+0): yük can vermez, sonraki bölge düşük canlı build için can / zırh kontrolü olur; daha küçük hasar yükü sonraki bölgenin ilk katlarını Overrun'dan çıkarır. Boss'un vuruşunu ×2–3 artırmak yalnız Stamina build'ini ayırmadı (Boss'u %90+ canla geçiyordu, asıl eleme bölgenin kendi katlarıydı). (3) Kat iadesi Max Stamina'nın 0.25'i, bölge başına −0.07 (13 Aralık 2026'da katta harcanan Stamina'nın payı oldu); Run Yorgunluğu ×1 (etkisiz; uzun katlarda dengeli build ikinci bölgede Stamina'sız kalıyordu). (4) Geç Yorgunluk 540 sn'den sonra her 30 sn'de ×2 kalır (olmadan en uzun run 16 dk); HUD'da son dakikada geri sayım, sonra çarpan rozeti. (5) Node fiyatı kaldırması 0.6 (katlar uzayınca Act 1 de uzadı). (6) **Overrun penceresi** 5 → 1.5 sn (listelenen dört ayarın dışında; kullanıcıya raporlandı): build'in ilk Boss'u kestiği run F1'den başlar ve yük çarpanıyla F1–F40'ın ~30 katını Overrun'la düşürüyordu (yalnız Stamina build'i bu run'da 4 Boss geçiyordu). Ölçüm: yük 0 → Overrun 0 ama run 1 Boss; yük ×2 → 8–15 Overrun katı. Sonraki Boss'a taşıyan her yük, 5 sn pencerede bölgenin ilk katlarını da eritiyordu; pencere 1.5 sn ile ilk Boss run'ında Overrun 0–8 kat, yalnız Stamina en çok 3 Boss. Boss ölçütleri (≤12 / ≤14 run) değişmedi. | §2.3, §2.4, §2.6, §16 |
 | **Öncelik kalır; Boss Streak dengeye göre; Endless eski hızında; alımsız süre ipucu** (12 Aralık 2026 (7)) | Kullanıcı: "Keep the current priority: stamina-only never fastest, max 3 bosses per run. Accept the current run lengths (early regions 1–3 min, later 4–7 min median, max ~11 min). Keep the Overrun 1.5 s change. Optional, only if it needs no new system: scale the Boss Streak reward by the weaker of the two stats (stamina vs HP/armor investment), so balanced builds pass 2–3 bosses a bit more often (~10–15%) while one-sided builds don't gain. Questions / small fixes: 1. Endless went from 2.1 h to 8.2 h. Was that intended? If it's a side effect of denser floors, bring it back to ~2–3 h. 2. Weak builds can go 120–161 s without a purchase. Add a hint after ~90 s without a purchase that suggests Retreat and checking the Node Tree. Then commit this version and tell me when it's ready for a manual playtest." Uygulanan: (1) Boss Streak yük başına hasarı 3 + 0 × denge (Stamina ve can / zırh Node'larına harcanan NodeCoin'in küçüğü / büyüğü); ölçüm: dengeli build'in denge medyanı ~0.5, yalnız Stamina ~0.02, can / zırh ~0.2; bonus 2 ile Boss kesen dengeli run'ların 2–3 Boss geçen payı %4 → %12, yalnız Stamina değişmedi, **ama** can / zırh build'i ilk Boss run'ında (85 / 102 NC, denge 0.83) 3–4 Boss geçti; "one-sided builds don't gain" ve "max 3 bosses" bozulduğu için bonus 0 (kapalı), kural ve kod yerinde (kullanıcıya raporlandı). (2) Endless'ın uzaması kasıtlı değildi: yoğun katlar 8.2 → 3.6 sa, dar Overrun penceresi 3.6 → 2.1 sa etkiliyordu; ikisi de Act 1–2 içindi, Endless 3 grup ve 5 sn pencereye döndü. (3) Savaşta 90 sn alım yoksa ve hiçbir şeye para yetmiyorsa run'da bir kez Retreat + Node ağacı ipucu. | §2.3, §2.4, §12.4 |
 | **Node ağacı görünümü, uzun bitiş yazısı, test etiketi** (13 Aralık 2026, tasarımcı isteği) | Kullanıcı (tasarımcının isteği): "UI/UX changes. Do NOT change any balance values." (1) Node ağacı: 12 Aralık 2026 (3)'ün iki değişikliği geri alındı: sürükleme yönü özgün hâline döndü, açılışta sığdırma ve ekran kenarındaki oklar kalktı; tekerlek bütün ağaç görünene kadar uzaklaşır. (2) Run bitiş yazıları anında kapanmaz: en az 1.6 sn ekranda kalır (bu sürede tıklama yok sayılır), sonra tıklama ya da 3 sn kapatır. (3) "TEST CLICKER" etiketi sol alttaki ipucu balonunu (Boss Streak ipucu) örtüyordu; sağ sütuna, Merchant düğmesinin altına taşındı. Denge değerleri değişmedi. | §2.5, §12.1 |
-| **Kat iadesi harcanan Stamina'dan, bölge başı rampası, bölgeye göre kese; Node ağacı çizgileri** (13 Aralık 2026 (2)) | Kullanıcı: "Asıl sorun hızlanmanın kendisi değil, ilerlemenin dengesiz dağılması … İadeyi max stamina'nın yüzdesi olarak değil, floor'da harcanan stamina'nın yüzdesi olarak verin (örneğin %40–60) … Region başından başlayan run'lara bir rampa ekleyin. O region'ın ilk 2–3 floor'u daha hafif gelsin. Hedef: her run en az 3–5 floor ilerlesin. Başlangıç kesesini region'a göre ölçekleyin." (1) Kat iadesi = o katın savaşında harcanan Stamina'nın 0,75'i (bölge başına −0); %50 da denendi, %60 bölge 3'te iadeyi biraz büyütür (kullanıcının örneğinde 100 → 105). (2) Rampa: bölge başından başlayan run'ın ilk 3 katında canavar canı / hasarı ×(1 − 0.5) ve Stamina tüketimi ×(1 − 0.5), eşit adımla tam değere; yalnız can / hasar indirimi Stamina'yı kurtarmıyordu (kat süresini grup saati belirler). (3) Kese bölge 3'ten itibaren bölge başına +2.5 kat, en çok 15 (bölge başına +5 / en çok 40 ile F91'de 170 sn alımsız kalınıyordu; 13 Aralık 2026 (4) ile kendini ayarlayan keseye döndü). (4) Node ağacında görünüm kenara çekilince bağlantı çizgileri kayboluyordu (çizgiler ağacın ortasındaki boyutsuz bir noktanın çizimiydi); artık ağacın tamamını kaplayan bir katmanda. | §2.4, §2.6, §12.1 |
+| **Kat iadesi harcanan Stamina'dan, bölge başı rampası, bölgeye göre kese; Node ağacı çizgileri** (13 Aralık 2026 (2)) | Kullanıcı: "Asıl sorun hızlanmanın kendisi değil, ilerlemenin dengesiz dağılması … İadeyi max stamina'nın yüzdesi olarak değil, floor'da harcanan stamina'nın yüzdesi olarak verin (örneğin %40–60) … Region başından başlayan run'lara bir rampa ekleyin. O region'ın ilk 2–3 floor'u daha hafif gelsin. Hedef: her run en az 3–5 floor ilerlesin. Başlangıç kesesini region'a göre ölçekleyin." (1) Kat iadesi = o katın savaşında harcanan Stamina'nın 0,75'i (bölge başına −0); %50 da denendi, %60 bölge 3'te iadeyi biraz büyütür (kullanıcının örneğinde 100 → 105). (2) Rampa: bölge başından başlayan run'ın ilk 3 katında canavar canı / hasarı ×(1 − 0.3) ve Stamina tüketimi ×(1 − 0), eşit adımla tam değere; yalnız can / hasar indirimi Stamina'yı kurtarmıyordu (kat süresini grup saati belirler). (3) Kese bölge 3'ten itibaren bölge başına +2.5 kat, en çok 15 (bölge başına +5 / en çok 40 ile F91'de 170 sn alımsız kalınıyordu; 13 Aralık 2026 (4) ile kendini ayarlayan keseye döndü). (4) Node ağacında görünüm kenara çekilince bağlantı çizgileri kayboluyordu (çizgiler ağacın ortasındaki boyutsuz bir noktanın çizimiydi); artık ağacın tamamını kaplayan bir katmanda. | §2.4, §2.6, §12.1 |
 | **Boss Streak kaldırıldı** (13 Aralık 2026 (3)) | Kullanıcı: "Bu arada boss Streak özelliğini kaldır." Run'da kesilen her yeni Region Boss'un run sonuna dek verdiği hasar yükü (12 Aralık 2026 (5)–(7)) kodun, sim'in, HUD rozetinin, ipucunun ve metinlerin hepsinden çıktı; eski kayıtlardaki alan yok sayılır. Bir run yine birkaç Boss geçebilir, ama yalnızca Node'ların, run içi alımların ve kartların gücüyle. Başka değer değişmedi; ölçüm (sim, 6 tohum): Act 1 3.42 → 3.62 sa, F200 5.7 → 7.3 sa, Boss başına en çok 11 run (Milestone 10), en uzun run 11.4 dk, alımsız süre en çok 107 sn, Node'suz biten run %0.2 → %3.3. Ölçütlerin hepsi geçiyor. | §2.4 |
 | **Kat başına düzgün zorluk, %25 Boss iyileşmesi, kendini ayarlayan kese, Auto-distribute** (13 Aralık 2026 (4)) | Kullanıcı: "the main problem is a "stuck, jump, drop back" pattern … 1. Difficulty must grow per floor, not in steps at region borders. Enemy count, HP, damage and stamina drain should rise a little every floor (e.g. enemies ≈ 20 + 2.5×(floor−1), drain ≈ 1 + 0.25×(floor−1)/s). Keep region visuals/enemy types/bosses. A boss should be ~3–4× one floor's threat. … 2. … A boss kill should not fully refill HP (e.g. restore 25%). 3. Starting purse for frontier starts = ~70% of the MonCoin the player earned on those floors in their previous run (self-adjusting), plus a 2–3 floor ramp at the start of a region. Add an "Auto-distribute" button on the prep screen; Max must not dump the whole purse into one row. 4. Floor-clear refund = 40–60% of the stamina spent on that floor … Do not touch node prices yet." (1) Bölge sayacı `region_pos` (bölge ortasında tam sayı) sürü üye sayısını, paket canını, harita kapasitesini, element avantajını ve Act 2 basamağını kat başına sürer; grup sayısı F1'de 3'ten F21'de 8'e kat kat çıkar. (2) Tüketim max(doğrusal 0.27 + 0.015 × (F − 1), üstel 0.45 × 2.2^(sayaç − 1)). Örnekteki 0.25/kat eğim bölge 2'deki run'ları 1.6 dk'ya indiriyordu (hedef 3–5); salt doğrusal geç tüketim de Node fiyatları değişmeden Endurance ekonomisini bozardı. (3) Boss kesimi ve Boss Pass canın 0.25'ini verir; Boss canı 25 → 200 (Boss duvarı dengeli build'de en çok 3 run kalsın). (4) Kese = atlanan katların son kayıtlarının 0,7'i (`Profile.floor_coin`), rampa 3 kat kalır, kat iadesi 0,75. (5) Revive durağında Auto-distribute; Max bir satıra paranın en çok 0.5'ini harcar. Ölçüm (sim, dengeli 6 tohum / zayıf = rastgele alım 4 tohum, Act 1): rekor en geç 4 run'da bir (zayıf 5), NodeCoin'in önceki run'a göre %30'dan çok düştüğü run'lar %4.3 (zayıf %4.7), sınırdan başlayan run medyan 7 kat ilerler, Boss duvarı en çok 3 run (zayıf 6), run medyanı bölge 1 / 2 / 3+ = 1.4 / 3.0 / 4.0 dk (en uzun 9.8), ölümle biten %62, Node'suz run %0.3; Act 1 3.86 sa, F200 7.55 sa. **Açık nokta:** Boss'un gücü kat tehdidinin 3–4 katı değil, medyan 1.2 katı (Boss'u yenmek için gereken güç / aynı katın akışı için gereken güç); Boss canını 50'ye ya da vuruşunu ×2'ye çıkarmak oranı ~1.9'a getirdi ama Boss duvarını 7–9 run'a çıkardı (ölçüt ≤ 3). | §2.3, §2.4, §2.6, §3.5, §5 |
 | **Boss darbe tavanı, ilk run yumuşak, Max alımı, UI** (13 Aralık 2026 (5), test oyuncusu MC Round 2) | Kullanıcı (MC'nin isteği): "Missing should hurt, not end the run." Boss'un tek darbesi (kesilmeyen yüklü saldırı ya da tek yetenek vuruşu, örneğin Heavy Strike) en çok Max HP'nin 0.45 katı, Milestone Boss'ta 0.7 katı; kesilmeyen yüklü saldırı öldürmez (aynı andaki vuruşlarla birlikte en az 1 can bırakır); Round 2b: yüklü saldırı sürerken Boss hasar yeteneği başlatmaz, yüklü saldırı da süren bir yeteneğin hasarı (uçan mermiler dahil) inmeden başlamaz; 0.35 korunur. Profilin ilk run'ında canavar vuruşları ayrıca ×0.5. Max, alınabilen 1 seviye varken boş kalmaz; alım modu (x1 / x10 / Max) run'lar arasında korunur. Test tıklayıcısı (yalnızca debug) yüklü saldırıda zayıf noktaya 0,3–0,8 sn sonra tıklar; etiketi alt ortada durur, açılır pencerelerde gizlenir. Resolve rozeti coin satırına taşındı. Node ağacı tut-sürükle: tutulan nokta imlecin altında kalır. Node fiyatları değişmedi. | §3.4, §3.10, §5, §12.1 |
@@ -3173,6 +3180,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Round 52: Stamina run içinde hiç artmaz, Trail Ration, Upgrade Cap I'in yeri, Boss vuruşu** (17 Aralık 2026, MC kararları; AG R47-3 / R47-4, MC Round 51) | Run içinde Max Stamina büyüyünce (kart, Node, Boss basamağı) yalnızca Max büyür, mevcut Stamina artmaz; tüccarın Trail Ration'ı +%10 Max Stamina yerine run boyu Stamina tüketimi −%15 verir (yoksa boş kalırdı). Upgrade Cap I artık Head Start gerektirmez: Head Start I ile aynı ebeveyne (Armor I) bağlanır, Head Start II Head Start I'e bağlanır (fiyatlar aynı; Auto-Upgrade / Auto Floor Start bir hücre sola). Kullanılmayan Q/W/E sesleri silindi. Boss yetenek oynatırken normal vuruşu kurulmaz; yetenek bitince tam bir kurulumla başlar (bütçe korunur). |
 | **Round 56 A: vuruş ve efekt aynı anda** (28 Aralık 2026; kullanıcı: "efekt görünmeden hasar gelmesi sorunu giderildi mi netleştirilmeli", "Benden onay almadan her şeyi düzeltin"; plan MC + AG + VSCC, Round 55 / 56) | Ölçüm: can düşüşlerinin hepsinde aynı adımda bir işaret vardı, tek gerçek gecikme Arka Sıra'nın atışıydı (can düşer, mermi 0,18 sn sonra varırdı). Artık atış önce uçar, can mermi varınca düşer (canavarı o arada ölse de mermi varır; `CombatSim.shots`). Wave Blast Boss'tan çıkıp ana karaktere yürüyen bir dalgadır (vardığı an vurur), Laser Rain'in her ışını önce yerini işaretler sonra iner. Ana karakterin üstünde her vuruşta kırmızı "-N" çıkar (aynı anın vuruşları toplanır), vurulma pozu büyü atarken de oynar, efektler Minimal'de de renk parlaması + sade bir patlama kalır, Boss darbelerinin patlaması 1,5 kat büyüktür. | §3.4, §13.2 |
 | **Round 56 B: Boss'un sakin açılışı, sonra Öfke** (28 Aralık 2026; kullanıcı: "Boss'ların yetenek kullanması için belirli bir sürenin geçmesi gerekiyor. Örneğin kesilemediğinde 20–30 saniye sonra Rage moduna geçip skill atabilir... Böylece ilk katlardaki boss'ların aşırı hasar çıkarması engellenir"; plan MC + AG + VSCC. "Yetenekler savaşın 0. saniyesinden sayılır" kuralının yerine geçer) | Savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde (25 sn; bölge 5'ten sonra bölge başına −2 sn, en az 15 sn: geç Boss'lar hızlı kesilir, süre aynı kalsa yetenek hiç görülmezdi) Boss yalnızca düz vurur. Süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'tan kırmızı halkalar, kükreme): yetenek sayaçları o an başlar, ilk yüklü saldırı 6 sn sonra yüklenir. Eski 60 sn'lik hasar artışı aynı Öfke'nin ikinci adımıdır (aynı rozet, çarpanıyla); `boss_dmg_mult` değişmedi. Ölçüm (`--only=boss_dps`, 60 sn, zırhsız): yüklü saldırıları hiç kesmeyen oyuncu %17–29 daha az, hepsini kesen %14–21 daha çok hasar alır (daha az sersemletme). | §3.4, §3.10 |
+| **Round 56 C: normal katlar yeniden önemli** (28 Aralık 2026; kullanıcı: "Oyun hâlâ boss rush gibi hissettiriyor; boss dışında oyuncuyu zorlayan bir yapı eksik. Yeni haritaya geçildiğinde ne stamina tükeniyor ne de yaratıklar gelip saldırabiliyor; bu durum düzeltilmeli"; plan MC + AG + VSCC. 13 Aralık 2026 (9) "tek Boss can eğrisi, bölge istisnası yok" kuralının yerine geçer) | 1) Overrun yalnızca Rekor Boss'a kadar; New Ground hep savaşılır. 2) Bölge başı rampası: canavar canı / hasarı ilk katta %70 (önce %50), Stamina tüketiminde rampa yok. 3) Tehdit rampası: normal canavarlar F5'ten F25'e doğrusal artarak can ×2.1, hasar ×1.3; saldıran sınırı 4 kalır. 4) Arka Sıra vuruşu 0,3 → 0.6. 5) Stamina tüketimi F50–F100 arası bölge başına ek ×1.5 (F100'de ×7.59), F120'de 1'e döner; Endurance Node'ları ve `run_fatigue` aynı. 6) Act 1 Region Boss canı bölgeye göre: ×1 / ×0.85 / ×0.7 / ×0.85 / ×1 / ×1.3 / ×1.65 / ×1.7 / ×1.4 / ×1.7 (erken Boss'lar 4–5 deneme istiyordu, F60–F89 1–2 denemede geçiliyordu); Act 2'de 1. Hedef: yenilen run'ların ~%30–40'ı normal katlarda (canavar ya da Stamina) bitsin. | §2.3, §2.4, §2.6, §3.4 |
 | **Act 2 Boss canı arttı** (10 Aralık 2026 (5)) | Kullanıcı: "Tamam önerilerini yap" (öneri: Act 2 Boss'ları 0.1–10 sn'de düşüyordu). Act 2 Boss canı bölge başına ×1.2 (önce ×1.15; F200 Boss'u ×4 yerine ×6.2). ×1.25 denendi: zayıf build'ler F200 Boss'unda 1.4–3.7 saat takılıyordu, ×1.2'de en uzun takılma 1 saatin altında kaldı. | §7.1 |
 
 ### 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı)
@@ -3190,12 +3198,12 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Stamina ayrıntıları (Denge v3) | Tüketim F21'den sonra da her bölgede ×2.2 büyür; Blitz ve Boss savaşı Stamina harcamaz; Boss kesimi ve Boss Pass Stamina'yı doldurur; F100'den itibaren kesilen her Region Boss Max Stamina'yı ×1.4 yapar (Rekor Boss basamağı; Rebirth çarpanı yok, Denge v3.1); tüketim azaltma tabanı ×0.4 | Kullanıcının "F10'da neredeyse sınırsız, F11'de yine zor" ritmi her bölgede tekrar etsin: her bölge kendi Endurance Node'unu ister. Boss'ta tüketim olmaması "Boss'la canı sayesinde savaşır" isteğinin karşılığıdır. Blitz'in ücretsiz olması tırmanışı ≤ 5 dk tutar. |
 | Tam sayı yöntemi (Denge v3) | Ağırlıklı yuvarlama: 5.4 → %60 5, %40 6; en az 1. Havuzlar en yakın tam sayı; DoT ve yenilenme birikimli; 1000 altındaki fiyatlar tam sayı | Beklenen değer korunur, böylece simülatör ve formüller aynı kalır; yüzde bonusları küçük sayılarda da hissedilir (hep aşağı yuvarlama +%20'yi yok ederdi). |
 | Düşük sayılı oyun başı (Denge v3) | Mouse tabanı 2, F1 düşmanı 15 can / 1.2 hasar; ilk Node'lar düz bonus (+1 hasar, +5 can, +8 Stamina) | Küçük tam sayılar okunur ve her +1 hissedilir (Nodebuster yaklaşımı); yüzde çarpanları sayılar büyüyünce gelir. |
-| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~4.19 run, ama run medyanı ~4.17 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
+| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~4.34 run, ama run medyanı ~5.77 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
 | Ölü zamanlar (Denge v3) | Dalga arası 1 sn (10 Aralık 2026 (5) ile dalga kalktı), kat geçişi 2 sn, Cruise taban uzunluğu kısaldı, düşmanlar ~%25 hızlı | Stamina saniyeyle harcandığı için bekleme süreleri oyuncuya ceza gibi gelmesin. |
-| Crown bonusu (Denge v3.1) | Crown 5 Ascension seviyesi verir; Ascension düşmanı F186 statlarına kadar geri çeker (F186 üstündeki Act 2 katları dahil). Stamina'da ek Crown basamağı yok. | Önceki dengede ilk Endless Boss'u duvar olmasın diye Stamina bütçesi büyütülmüştü; bu, ilk Endless run'ını 2 saatlik bir sürünmeye çeviriyordu. Yeni kuralla ilk Endless run'ı ~1.1 dk sürer. |
+| Crown bonusu (Denge v3.1) | Crown 5 Ascension seviyesi verir; Ascension düşmanı F186 statlarına kadar geri çeker (F186 üstündeki Act 2 katları dahil). Stamina'da ek Crown basamağı yok. | Önceki dengede ilk Endless Boss'u duvar olmasın diye Stamina bütçesi büyütülmüştü; bu, ilk Endless run'ını 2 saatlik bir sürünmeye çeviriyordu. Yeni kuralla ilk Endless run'ı ~10.4 dk sürer. |
 | Yumuşak Upgrade tavanı (Denge v3.1) | Tavan alımı durdurmaz; tavanın üstündeki n. seviye ×1,2^n pahalıdır (§5.2) | Kullanıcı kuralı "oyuncu 2–3 dk boyunca hiçbir şey satın almadan kalmamalı". Sert tavanda Act 2'de toplam ~4.6 saat alımsız geçiyordu (oyuncu tipi testi, §16.8). |
-| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 12.9 dk. |
-| Blitz hızı (Denge v3.1; Denge v4 ile Blitz savaşsız tek sahne oldu, 10 Aralık 2026 (3) ile sahne kalktı) | Ezici güçle düşen kat 0.3 sn; Blitz katları Revive anında ödenir | Endless'ta F900'e yeniden tırmanış 8 dakikayı buluyordu; medyan ~0.1 dk'ya indi. |
+| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 12.5 dk. |
+| Blitz hızı (Denge v3.1; Denge v4 ile Blitz savaşsız tek sahne oldu, 10 Aralık 2026 (3) ile sahne kalktı) | Ezici güçle düşen kat 0.3 sn; Blitz katları Revive anında ödenir | Endless'ta F900'e yeniden tırmanış 8 dakikayı buluyordu; medyan ~0.05 dk'ya indi. |
 | Özet ekranı önerisi (Denge v3.1) | Run Stamina ile bittiyse Endurance, ölümle bittiyse Vitality / Attack Node'ları önerilir | Oyuncu tipi testinde Stamina dalına hiç dokunmayan oyuncu F1'de kalıyor; oyun nedenini söylemeli. |
 | Kayıt klasörü (kullanıcı onayı, 8 Aralık 2026) | `use_custom_user_dir`: kayıtlar `%APPDATA%/Majimon` (macOS `~/Library/Application Support/Majimon`) altındadır | Steam Auto-Cloud kuralı Godot'un genel klasörüne değil oyunun kendi klasörüne yazılır. |
 | Geliştirici test profilleri (kullanıcı kararı, 8 Aralık 2026) | F12 menüsünden yüklenen test profili hiçbir zaman kaydedilmez; oyun yeniden açılınca oyuncunun kendi kaydı döner | Test profili oyuncunun yuvasının üstüne yazılmasın. |

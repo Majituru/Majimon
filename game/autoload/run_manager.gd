@@ -1057,13 +1057,14 @@ func _skip_floor(F: int) -> void:
 	_card_right(F, false)
 
 
-## Overrun (GDD 2.4): when the army's total DPS melts the floor's whole HP within overrun_s, its stream comes harmless
+## Overrun (GDD 2.4): on floors up to the Record Boss (Round 56 C: New Ground is always fought), when the army's total
+## DPS melts the floor's whole HP within overrun_s, its stream comes harmless
 ## and falls after overrun_floor_s. The floor pays in full, costs no Stamina and has no transition; a boss that was
 ## never killed is still fought.
 func _try_overrun() -> bool:
 	var P := GameData.P
 	var density := int(StatSystem.add("wave_density"))
-	if no_overrun:
+	if no_overrun or run.floor_num > run.record_boss:
 		return false
 	if army_dps() * Formulas.overrun_window(run.floor_num) < CombatSim.floor_hp(run.floor_num, density, Profile.asc, floor_count,
 			floor_ramp()):

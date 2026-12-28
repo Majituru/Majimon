@@ -952,3 +952,16 @@ Not seen by eye (headless): how the wave arc and the beams look. Part B next.
    **Sim after B alone: first boss (F10) 11.3 min mean (10.4-12.9), target 12-35, so crosscheck has 1 red check (47 of 48) in this commit.** Act 1 2.86 h, first run 62 s, idle max 112 s.
    I expect C's threat ramp (x1.28 HP at F10) to bring it back; if not I report it with C instead of tuning the boss alone.
 Checks: `r56` B (calm lengths, swings only before Rage, kit / charge start), full suite 3017 pass, 1 fail = the known perf timing. Part C next.
+
+## Round 56 C – DONE (v0.95) – normal floors count again
+1. No Overrun above the Record Boss (`run_manager.gd::_try_overrun`, sim `do_run`): New Ground is always fought.
+2. `start_ramp_cut` 0.5 -> 0.3, `start_ramp_drain_cut` 0.5 -> 0.
+3. Threat ramp on the floor stream only: `Formulas.threat_hp` / `threat_dmg` (1 up to F5, linear to HP x2.1 / damage x1.3 at F25, constant after; params `threat_*`). HP sits inside `pack_hp_mult`, so the Overrun check and the sim use it too; the Boss and its summons are untouched; coins unchanged; `attacker_cap` 4.
+4. `enemy_roles.back.dmg` 0.3 -> 0.6.
+5. `Formulas.stamina_late_mult(F)`: x1.5^((F-50)/10) from F50 to F100 (x7.59 at F100), x2.76 at F110, 1 from F120 (params `stamina_late_*`). Endurance untouched, `run_fatigue` 1.
+6. Act 1 boss HP by region `boss_hp_act1` = 1, .85, .7, .85, 1, 1.3, 1.65, 1.7, 1.4, 1.7 (`Formulas.boss_hp_region`; 1 above F100). Written to GDD §18 as the rule that replaces "one boss HP curve" (13 Dec (9)).
+**Real sim after A+B+C (6 seeds, planned; D and E not in yet):** Act 1 3.91 h (3.66-4.08), F200 7.8 h, first boss 12.65 min, first run 62 s, longest run 12.5 min, runs ended by Stamina 39%, zero-node runs 2.8%.
+**Two things to know:**
+- crosscheck: 47 of 48. Red = longest no-buy gap 164 s in the worst seed (limit 120; 2.2 gaps per save). Rows still stop at Lv 100 here; your plan fixes that with D5 (cap 120) and E (evolved row), so I leave it red for this commit and check again after D and E.
+- Node policy `no_stamina` (a player who never buys Endurance) no longer finishes Act 1: stuck at F49 in all 3 seeds (before C it was the fastest policy, 1.15 h). The late drain makes Endurance mandatory from F50. Is that wanted? If not, the smallest fix is a softer `stamina_late_growth` (1.5 -> ~1.3); I did not change it.
+Checks: `r56` C + `overrun` suite updated (New Ground is fought, beaten ground is overrun); full suite 3079 pass, 1 fail = the known perf timing. Part D next (the largest: tree, pick order, save format).

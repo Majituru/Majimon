@@ -396,6 +396,14 @@ for F in [1, 100, 101, 105, 110, 111, 150, 200, 201, 999]:
 for F in [1, 5, 10, 11, 15, 20, 21, 50, 99, 100, 101, 105, 110, 111, 150, 191, 200, 201, 500, 999]:
     tv("horde_hp_mult", [F], S.horde_hp_mult(F))
     tv("pack_hp_mult", [F], S.pack_hp_mult(F))
+# Round 56 C: tehdit rampasi, gec Act 1 Stamina tuketimi, Act 1 Boss can carpani
+for F in [1, 5, 6, 10, 15, 24, 25, 26, 60, 100, 150, 201, 999]:
+    tv("threat_hp", [F], S.threat_hp(F))
+    tv("threat_dmg", [F], S.threat_dmg(F))
+for F in [1, 50, 51, 55, 60, 75, 99, 100, 101, 105, 110, 119, 120, 121, 200, 500]:
+    tv("stamina_late_mult", [F], S.stamina_late_mult(F))
+for F in [1, 10, 11, 20, 30, 45, 50, 60, 70, 80, 90, 100, 101, 110, 200, 210, 300]:
+    tv("boss_hp_region", [F], S.boss_hp_region(F))
     tv("act2_ward", [F], S.act2_ward(F))
 for F, d, n in [(1, 0, 1.0), (1, 2, 3.0), (11, 0, 0.5), (51, 1, 5.0), (121, 3, 2.0), (191, 0, 4.0)]:
     tv("head_start_moncoin", [F, d, n], S.head_start_moncoin(F, d, n))

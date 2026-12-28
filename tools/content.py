@@ -75,6 +75,24 @@ PARAMS = {
                                        #   ayni katin normal akisindan 2.4-2.8 kat guc istiyordu)
     "boss_horde_share": 0.9,           # 14 Aralik 2026 (1) kullanici karari, MC Round 26: 0.5 -> 0.9 (gec bolge Boss'lari da 2-3 deneme ister). Boss cani suru carpaninin bu ussuyle buyur (13 Aralik 2026 (13) MC Round 14/14b: 1 -> 0 -> 0.5;
                                        #   Boss tek govdedir; 0 F60'i kartla cok kolaylastirdi, F60 195M -> 109M)
+    # Round 56 C (karar 28 Aralik 2026; 13 Aralik 2026 (9) "tek egri, bolge istisnasi yok" kuralinin yerine): Act 1'in
+    #   Region Boss'larinin can carpani, bolge 1..10 (F10..F100). Erken Boss'lar hafifler (F20-F50 4-5 deneme
+    #   istiyordu), gec Boss'lar agirlasir (4 Evolve o bolgelerde gelir, F60-F89 1-2 denemede geciliyordu).
+    #   Act 2 ve Endless'ta 1.
+    "boss_hp_act1": [1.0, 0.85, 0.7, 0.85, 1.0, 1.3, 1.65, 1.7, 1.4, 1.7],
+    # Round 56 C: normal canavarlarin tehdit rampasi ("oyun hala boss rush gibi": Boss disinda zorlayan yapi yoktu).
+    #   threat_from_floor'a kadar carpan 1, sonra threat_span_floors kat boyunca dogrusal artar, sonra sabit:
+    #   can x threat_hp_mult, hasar x threat_dmg_mult. Yalnizca kat akisinin canavarlari (Boss ve cagirdiklari degil).
+    "threat_from_floor": 5,
+    "threat_span_floors": 20,
+    "threat_hp_mult": 2.1,
+    "threat_dmg_mult": 1.3,
+    # Round 56 C: gec Act 1'de Stamina yeniden run saati. F stamina_late_from'dan Act 1'in son katina kadar tuketim
+    #   ayrica x stamina_late_growth^((F - from) / 10) (F100'de x7.6); sonra stamina_late_fade_floors katta 1'e doner.
+    #   (Max Stamina bolge basina ~x3.4, tuketim ~x2 buyuyordu: F41'den sonra cubuk bir bolgede %1-9 azaliyordu.)
+    "stamina_late_from": 50,
+    "stamina_late_growth": 1.5,
+    "stamina_late_fade_floors": 20,
     "milestone_boss_hp_mult": 1.3,     # F50/F100/F150/F200 boss'larina EK carpan (MC Round 11b: v0.23'un 1.0'i geri alindi)
     "boss_dmg_mult": 2.0,              # karar 13 Aralik 2026 (9) (AG Review 22/23, MC Round 7): 3.0 -> 2.0 (Boss vurusu bolge basina x3.7
                                        #   buyur, kahraman cani ~x2.5: F30 / F40 Boss'lari Max HP'nin ~%10-12'sini vuruyordu; bolge bazli
@@ -236,8 +254,8 @@ PARAMS = {
     "fusion_extra_skill_targets": 2,   # Fusion skill hedefi = buyuk Evolved skill hedefi + 2
     "start_ramp_floors": 3,            # karar 13 Aralik 2026: bolge basindan baslayan run'in ilk bu kadar kati hafif gelir (rampa;
                                        #   "her run en az 3-5 floor ilerlesin"; Formulas.start_ramp)
-    "start_ramp_cut": 0.5,             # rampanin ilk katinda canavar cani ve hasari bu kadar az; sonraki katlarda esit adimla 0'a iner
-    "start_ramp_drain_cut": 0.5,       # rampanin ilk katinda Stamina tuketimi bu kadar az (kat suresini grup saati belirler; can
+    "start_ramp_cut": 0.3,             # rampanin ilk katinda canavar cani ve hasari bu kadar az; sonraki katlarda esit adimla 0'a iner
+    "start_ramp_drain_cut": 0.0,       # rampanin ilk katinda Stamina tuketimi bu kadar az (kat suresini grup saati belirler; can
                                        #   indirimi tek basina Stamina'yi kurtarmiyordu)
     "run_fatigue": 1.0,                # Run Yorgunlugu: run icinde girilen her yeni bolgede Stamina tuketimi x bu (12 Aralik 2026 (5); (6): 1.5 -> 1.0,
                                        #   uzun katlarda dengeli build 2. bolgede Stamina'siz kaliyordu; sinir azalan iade + Gec Yorgunluk)
@@ -447,7 +465,7 @@ ENEMY_ROLES = {
     #        hp_mult dmg_mult atk_int  speed  stop_px resist coin_mult  ranged
     "front": dict(hp=1.0, dmg=1.0, interval=1.0, speed=100, stop=30, resist=0.00, coin=1.0, ranged=False, name_tr="Ön Sıra"),
     "tank":  dict(hp=2.5, dmg=1.3, interval=1.6, speed=60, stop=30, resist=0.20, coin=2.0, ranged=False, name_tr="Tank"),
-    "back":  dict(hp=0.7, dmg=0.3, interval=1.8, speed=90, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
+    "back":  dict(hp=0.7, dmg=0.6, interval=1.8, speed=90, stop=200, resist=0.00, coin=1.2, ranged=True, name_tr="Arka Sıra"),
     "swarm": dict(hp=0.6, dmg=0.21, interval=0.7, speed=150, stop=30, resist=0.00, coin=0.4, ranged=False, name_tr="Sürü (x3 grup)"),
     "boss":  dict(hp=None, dmg=None, interval=1.5, speed=60, stop=50, resist=0.25, coin=None, ranged=False, name_tr="Region Boss"),
 }

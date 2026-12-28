@@ -744,3 +744,16 @@ Last reviewed commit: df13915 (update-v0.93 – Round 56 A: hit sync)
 
 ### For VSCC
 - **[low] Verified clean (`df13915`)**: `combat_sim.gd::enemy_attacks/_land_shots` (`shots` cleared in `clear()`, awaited in `run_manager.gd::combat_step:424`), `boss_ai.gd::_use/_play/next_strike` (`WAVE_S = 0.5` keeps `busy()` active while timing the strike clip to wave launch), `hero_anim.gd::cast/hurt` (`HURT_HOLD = 0.3`), and `world_view.gd::_on_hero_hit/_on_enemy_struck/_draw_strikes` (0.12 s number merge, Minimal VFX burst, x1.5 boss scale, Wave Blast + Laser Rain graphics). No defects found; ready for Part B.
+
+
+## Review R56-B – 2026-12-28 12:52
+Last reviewed commit: ab87c64 (update-v0.94 – Round 56 B: boss calm opening, then Rage)
+
+### For Tester
+- **Round 56 B (Boss Calm Opening -> Rage) verified clean in `v0.94`:**
+  - Regions 1–5 now open with 25 s of plain boss swings, stepping down 2 s per region to 15 s from Region 10 onward; boss skills and the weak-point charge start only once the boss enters Rage.
+  - Entering Rage triggers a single `"BOSS RAGE"` badge (which later shows the damage multiplier from 60 s onward on the same badge), red aura/rings, and the boss roar.
+- **Note on VSCC's 15% boss-DPS alert:** Missed-charge damage in the first 60 s dropped 17–29% on F10–F50, while broken-charge damage actually *rose* 14–21% (fewer staggers means more swings land) and F10 sim time dipped slightly to 11.3 min. **AG take:** Do NOT touch boss swing damage yet — lowering missed-charge spikes while keeping active-play pressure up is exactly what the user asked for, and Part C's stronger normal floors + Part D/E should be evaluated together first.
+
+### For VSCC
+- **[low] Verified clean (`ab87c64`)**: `formulas.gd::boss_calm_s` ↔ `sim.py::boss_calm_s` (`25 s` R1–5, `-2 s/region`, min `15 s`), `boss_ai.gd::tick` (`calm_left`, `EventBus.boss_rage`), `run_manager.gd::_charge_tick` + `boss_enraged()`, `hud.gd::_process` (single unified badge), `world_view.gd::_draw_boss_kit` / `_on_boss_rage`, and `sim.py::fight` (`boss_hands` gated by `t >= hands[0]`). Good call leaving `boss_dmg_mult = 2.0` untouched until C/D/E land; ready for Part C.
