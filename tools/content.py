@@ -684,7 +684,8 @@ NODES = [
       "NajiMon Mastery II", "NajiMon/NovajiMon hasarı +%40, saldırı hızı +%8 (seviye başına).",
       "NajiMon/NovajiMon damage +40%, attack speed +8% per level."),
     N("novaji_evolve", "naji", 2, 3, 0, "naji_mastery_2", 1, 1, 1.0, [], "NovajiMon Evolve",
-      "NajiMon → NovajiMon Evolve'unu açar.", "Unlocks NajiMon → NovajiMon evolution.", currency="mc", unlocks=["evolve:naji"]),
+      "NajiMon → NovajiMon Evolve'unu açar.", "Unlocks NajiMon → NovajiMon evolution.", unlocks=["evolve:naji"], sim_w=10),
+    # Round 56 D (28 Aralik 2026): NodeCoin ile alinir (NODE_COST_FIX), MutateCoin istemez; MutateCoin yalnizca element siniflarina gider
 
     # ---------------- STAMINA (Kuzey-Bati diyagonali; run saati) ----------------
     # Endurance I-II: 1. bolge (duz ek). Endurance III: 2. bolge (x5). Endurance IV-XI: 3.-10. bolgeler (her biri x3).
@@ -737,13 +738,13 @@ NODES = [
       "LiajiMon sınıfını açar.", "Unlocks the LiajiMon class.", currency="mc", unlocks=["class:life"]),
     N("recruit_2", "health", 2, 4, 0, "vitality_2", 5, 15000, R_ECO, [("power_cost_pct", -0.04)], "Trainer II",
       "MajiMon Power satırlarının fiyatı -%4 (seviye başına).", "MajiMon Power upgrade price -4% per level."),
-    N("evolve_water", "health", 2, 4, 1, "water_passive", 1, 1, 1.0, [], "Evolve: TsujiMon",
+    N("evolve_water", "health", 2, 4, 1, "unlock_water", 1, 1, 1.0, [], "Evolve: TsujiMon",
       "WajiMon → TsujiMon Evolve'unu açar.", "Unlocks WajiMon → TsujiMon evolution.", currency="mc", unlocks=["evolve:water"]),
     N("life_passive", "health", 2, 5, -1, "unlock_life", 1, 9000, 1.0, [], "LiajiMon Passive",
       "LiajiMon Max HP pasifini açar.", "Activates the LiajiMon Max HP passive.", unlocks=["passive:life"]),
     N("vitality_3", "health", 3, 5, 0, "recruit_2", 5, 150000, R_STD, [("hero_hp_pct", 0.50)], "Vitality III",
       "Ana karakter Max HP +%50 (seviye başına).", "Hero Max HP +50% per level."),
-    N("evolve_life", "health", 3, 6, -1, "life_passive", 1, 1, 1.0, [], "Evolve: VerjiMon",
+    N("evolve_life", "health", 3, 6, -1, "unlock_life", 1, 1, 1.0, [], "Evolve: VerjiMon",
       "LiajiMon → VerjiMon Evolve'unu açar.", "Unlocks LiajiMon → VerjiMon evolution.", currency="mc", unlocks=["evolve:life"]),
     N("second_wind", "health", 3, 6, 0, "vitality_3", 1, 800000, 1.0, [("second_wind", 1)], "Second Wind",
       "Her run'da 1 kez can 0'a inince %30 HP ile hayatta kalır.", "Once per run, survive lethal damage at 30% HP."),
@@ -773,9 +774,9 @@ NODES = [
       "1 / 2 / 3 chosen Majimon classes may target ranged back-row enemies directly.", sim_w=0.4),
     N("majimon_might_2", "attack", 3, 4, 0, "majimon_might_1", 5, 250000, R_STD, [("majimon_dmg_pct", 0.45)], "Majimon Might II",
       "Tüm Majimon hasarı +%45 (seviye başına).", "All Majimon damage +45% per level."),
-    N("evolve_fire", "attack", 2, 4, 1, "fire_passive", 1, 1, 1.0, [], "Evolve: InfajiMon",
+    N("evolve_fire", "attack", 2, 4, 1, "unlock_fire", 1, 1, 1.0, [], "Evolve: InfajiMon",
       "FajiMon → InfajiMon Evolve'unu açar.", "Unlocks FajiMon → InfajiMon evolution.", currency="mc", unlocks=["evolve:fire"]),
-    N("unlock_air", "attack", 2, 4, 2, "fire_passive", 1, 1, 1.0, [], "Unlock: AajiMon",
+    N("unlock_air", "attack", 2, 4, 2, "unlock_fire", 1, 1, 1.0, [], "Unlock: AajiMon",
       "AajiMon sınıfını açar.", "Unlocks the AajiMon class.", currency="mc", unlocks=["class:air"]),
     N("swift_strike_2", "attack", 3, 5, -1, "backline_focus", 5, 120000, R_STD, [("speed_all_pct", 0.15)], "Swift Strike II",
       "Mouse ve tüm Majimon Attack Speed +%15 (seviye başına).", "Mouse and all Majimon Attack Speed +15% per level."),
@@ -785,7 +786,7 @@ NODES = [
       "AajiMon Attack Speed % pasifini açar.", "Activates the AajiMon Attack Speed % passive.", unlocks=["passive:air"]),
     N("majimon_might_3", "attack", 4, 6, 0, "skill_haste_1", 5, 25000000, R_STD, [("majimon_dmg_pct", 0.75)], "Majimon Might III",
       "Tüm Majimon hasarı +%75 (seviye başına).", "All Majimon damage +75% per level."),
-    N("evolve_air", "attack", 3, 6, 2, "air_passive", 1, 1, 1.0, [], "Evolve: HurjiMon",
+    N("evolve_air", "attack", 3, 6, 2, "unlock_air", 1, 1, 1.0, [], "Evolve: HurjiMon",
       "AajiMon → HurjiMon Evolve'unu açar.", "Unlocks AajiMon → HurjiMon evolution.", currency="mc", unlocks=["evolve:air"]),
     N("skill_haste_2", "attack", 4, 7, 0, "majimon_might_3", 5, 60000000, R_ECO, [("skill_haste", 0.06)], "Skill Haste II",
       "Skill bekleme süresi -%6 (seviye başına; toplam tavan -%55).", "Skill cooldown -6% per level (total cap -55%)."),
@@ -819,8 +820,8 @@ NODES = [
     N("unlock_earth", "utility", 1, 3, 1, "blast_radius_1", 1, 1, 1.0, [], "Unlock: EajiMon",
       "EajiMon sınıfını açar.", "Unlocks the EajiMon class.", currency="mc", unlocks=["class:earth"]),
     # Round 52 (17 Aralik 2026): Upgrade Cap I Head Start'a bagli degil, Head Start I ile ayni ebeveyn (Armor I)
-    N("upgrade_cap_1", "utility", 1, 4, -1, "armor_1", 5, 300, 8.0, [("upgrade_cap", 16)], "Upgrade Cap I",
-      "Realm Upgrade tavanı +16 (seviye başına; 20 → 40 → 60 → 80 → 100). Tavandaki satır bu Node olmadan yükselmez.", "Realm Upgrade cap +16 per level (20 → 40 → 60 → 80 → 100). A row at its cap goes no higher without it.", grid=(-3, -2), sim_w=3),
+    N("upgrade_cap_1", "utility", 1, 4, -1, "armor_1", 5, 300, 8.0, [("upgrade_cap", 20)], "Upgrade Cap I",
+      "Realm Upgrade tavanı +20 (seviye başına; 20 → 40 → 60 → 80 → 100 → 120). Tavandaki satır bu Node olmadan yükselmez.", "Realm Upgrade cap +20 per level (20 → 40 → 60 → 80 → 100 → 120). A row at its cap goes no higher without it.", grid=(-3, -2), sim_w=3),
     N("node_harvester_1", "utility", 2, 4, 0, "coin_gain_2", 5, 2500, R_ECO, [("nodecoin_pct", 0.20)], "Node Harvester I",
       "NodeCoin kazanımı +%20 (seviye başına).", "NodeCoin gain +20% per level.", sim_w=1.2),
     N("earth_passive", "utility", 1, 4, 1, "unlock_earth", 1, 200, 1.0, [], "EajiMon Passive",
@@ -832,9 +833,9 @@ NODES = [
     N("swift_march", "utility", 3, 5, 0, "node_harvester_1", 1, 80000, 1.0, [("swift_march", 1)], "Swift March",
       "Kat geçişi %s sn → %s sn olur." % (fmt_tr(PARAMS["floor_transition_s"]), fmt_tr(PARAMS["swift_march_transition_s"])),
       "Floor transition %s s → %s s." % (fmt_en(PARAMS["floor_transition_s"]), fmt_en(PARAMS["swift_march_transition_s"])), sim_w=0.8),
-    N("evolve_earth", "utility", 2, 5, 1, "earth_passive", 1, 1, 1.0, [], "Evolve: QuajiMon",
+    N("evolve_earth", "utility", 2, 5, 1, "unlock_earth", 1, 1, 1.0, [], "Evolve: QuajiMon",
       "EajiMon → QuajiMon Evolve'unu açar.", "Unlocks EajiMon → QuajiMon evolution.", currency="mc", unlocks=["evolve:earth"]),
-    N("unlock_void", "utility", 2, 5, 2, "earth_passive", 1, 1, 1.0, [], "Unlock: VajiMon",
+    N("unlock_void", "utility", 2, 5, 2, "unlock_earth", 1, 1, 1.0, [], "Unlock: VajiMon",
       "VajiMon sınıfını açar.", "Unlocks the VajiMon class.", currency="mc", unlocks=["class:void"]),
     N("wave_rush", "utility", 3, 6, -1, "head_start_2", 5, 150000, R_STD, [("enemy_speed_pct", 0.12)], "Enemy Rush",
       "Düşman yürüyüş hızı +%12 (seviye başına; hızlı farm için).", "Enemy walk speed +12% per level (faster farming).", sim_w=0.3),
@@ -847,7 +848,7 @@ NODES = [
       "Evolve and every later ★ stage cost -8% MonCoin per level."),
     N("coin_gain_3", "utility", 4, 7, 0, "node_harvester_2", 5, 15000000, R_ECO, [("moncoin_pct", 0.60)], "Coin Gain III",
       "MonCoin kazanımı +%60 (seviye başına).", "MonCoin gain +60% per level."),
-    N("evolve_void", "utility", 3, 7, 2, "void_passive", 1, 1, 1.0, [], "Evolve: SinjiMon",
+    N("evolve_void", "utility", 3, 7, 2, "unlock_void", 1, 1, 1.0, [], "Evolve: SinjiMon",
       "VajiMon → SinjiMon Evolve'unu açar.", "Unlocks VajiMon → SinjiMon evolution.", currency="mc", unlocks=["evolve:void"]),
     N("head_start_3", "utility", 3, 8, -1, "merge_mastery", 2, 1000000, R_ECO, [("head_start", HEAD_START_FLOORS[2])], "Head Start III",
       "Run, başlangıç katının %s katlık MonCoin geliriyle daha başlar (seviye başına)." % fmt_tr(HEAD_START_FLOORS[2]),
@@ -855,8 +856,8 @@ NODES = [
     N("fusion_synergy", "utility", 4, 8, 0, "coin_gain_3", 5, 30000000, R_ECO, [("fusion_transfer", 0.05)], "Fusion Synergy",
       "Fusion'a aktarılan güç +%5 (seviye başına; %100 → %125). Act 1'de mühürlüdür.",
       "Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1.", sealed_until_rebirth=True),
-    N("upgrade_cap_2", "utility", 4, 9, -1, "head_start_3", 5, 3000000, 8.0, [("upgrade_cap", 30)], "Upgrade Cap II",
-      "Realm Upgrade tavanı +30 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner.", "Realm Upgrade cap +30 per level (100 → 250). In Endless the cap stretches +1 per floor.", sim_w=3),
+    N("upgrade_cap_2", "utility", 4, 9, -1, "upgrade_cap_1", 5, 3000000, 8.0, [("upgrade_cap", 30)], "Upgrade Cap II",
+      "Realm Upgrade tavanı +30 (seviye başına; 120 → 270). Endless'ta tavan her katta +1 esner.", "Realm Upgrade cap +30 per level (120 → 270). In Endless the cap stretches +1 per floor.", grid=(-4, -3), sim_w=3),
 
     # ---------------- CHANCE (Guney) ----------------
     N("crit_chance_1", "chance", 1, 1, 0, "awakening", 5, 10, R_ECO, [("crit_chance_add", 0.02)], "Crit Chance I",
@@ -882,9 +883,9 @@ NODES = [
     N("trail_memory", "chance", 2, 4, -1, "card_reroll", 5, 3000, R_ECO, [("trail_thin", 0.06)], "Trail Memory",
       "Geçilmiş katlarda (Rekor Boss'a kadar) canavar sayısı -%6 (seviye başına; 20 → 14). Katın toplam MonCoin ve NodeCoin'i değişmez.",
       "Cleared floors (up to your Record Boss) bring 6% fewer enemies per level (20 → 14). Floor MonCoin and NodeCoin totals stay the same.", sim_w=0.9),
-    N("evolve_light", "chance", 2, 4, 1, "light_passive", 1, 1, 1.0, [], "Evolve: RadjiMon",
+    N("evolve_light", "chance", 2, 4, 1, "unlock_light", 1, 1, 1.0, [], "Evolve: RadjiMon",
       "LajiMon → RadjiMon Evolve'unu açar.", "Unlocks LajiMon → RadjiMon evolution.", currency="mc", unlocks=["evolve:light"]),
-    N("unlock_death", "chance", 2, 4, 2, "light_passive", 1, 1, 1.0, [], "Unlock: DajiMon",
+    N("unlock_death", "chance", 2, 4, 2, "unlock_light", 1, 1, 1.0, [], "Unlock: DajiMon",
       "DajiMon sınıfını açar.", "Unlocks the DajiMon class.", currency="mc", unlocks=["class:death"]),
     N("crit_power_2", "chance", 3, 5, 0, "crit_chance_2", 5, 300000, R_STD, [("crit_damage_add", 0.35)], "Crit Power II",
       "Crit Damage +0.35x (seviye başına).", "Crit Damage +0.35x per level."),
@@ -897,7 +898,7 @@ NODES = [
     N("card_luck_2", "chance", 3, 6, -1, "card_choice", 5, 1200000, R_ECO, [("card_luck_2", 1)], "Card Luck II",
       "Kart nadirlik ağırlığı: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 (seviye başına).",
       "Card rarity weights: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 per level.", sim_w=0.6),
-    N("evolve_death", "chance", 3, 6, 2, "death_passive", 1, 1, 1.0, [], "Evolve: ReajiMon",
+    N("evolve_death", "chance", 3, 6, 2, "unlock_death", 1, 1, 1.0, [], "Evolve: ReajiMon",
       "DajiMon → ReajiMon Evolve'unu açar.", "Unlocks DajiMon → ReajiMon evolution.", currency="mc", unlocks=["evolve:death"]),
     # Element Affinity (karar 10 Aralik 2026 (3)): Evolve Node'unun yaninda; Fusion iki elementin bonusunu carparak alir
     N("fire_affinity", "attack", 3, 0, 0, "evolve_fire", 5, 1, R_STD, [("element_dmg_pct:fire", 0.40)], "Fire Affinity",
@@ -1052,11 +1053,9 @@ RELEVEL = {
     "coin_gain_1": (4, (0.25,), [("+%20", "+%25")], [("+20%", "+25%")]),
     "armor_1": (3, (0.05,), [("+3 puan", "+5 puan")], [("+3 points", "+5 points")]),
     "blast_radius_1": (3, (0.25,), [("+%15", "+%25")], [("+15%", "+25%")]),
-    "upgrade_cap_1": (4, (20,), [("+16", "+20")], [("+16", "+20")]),
     "node_harvester_1": (4, (0.25,), [("+%20", "+%25")], [("+20%", "+25%")]),
     "wave_rush": (3, (0.20,), [("+%12", "+%20")], [("+12%", "+20%")]),
     "coin_gain_3": (3, (1.0,), [("+%60", "+%100")], [("+60%", "+100%")]),
-    "upgrade_cap_2": (3, (50,), [("+30", "+50")], [("+30", "+50")]),
     "crit_chance_1": (2, (0.05,), [("+%2", "+%5")], [("+2%", "+5%")]),
     "crit_power_1": (3, (0.25,), [("+0.15x", "+0.25x")], [("+0.15x", "+0.25x")]),
     "crit_chance_2": (3, (0.05,), [("+%3", "+%5")], [("+3%", "+5%")]),
@@ -1201,7 +1200,10 @@ NODE_LEVEL_TF_FIX = {
     "naji_mastery_2": [42.5, 46, 50, 54],
     # karar 13 Aralik 2026 (6) (MC Round 3): Upgrade Cap I'in 3. seviyesi F40'ta gerekir (Mouse / Vitality / Power tavanda kaliyordu)
     # MC Round 23: L1 -> L2 x27 (2.1K -> 57K) tam tavana takilinan yerde (F21); 2. / 3. / 4. seviye F26 / F31 / F37 (~x3.5 adim)
-    "upgrade_cap_1": [20, 26, 31, 37],
+    # Round 56 D (28 Aralik 2026): 5 seviye x +20 (tavan 120); son seviye F64 (F30'dan F100'e hicbir satir tavanda beklemesin)
+    "upgrade_cap_1": [16, 25, 31, 37, 64],
+    # Round 56 D: ust Node'u Upgrade Cap I, 5 seviye x +30 (tavan 270)
+    "upgrade_cap_2": [88, 100, 112, 125, 140],
     # karar 13 Aralik 2026 (7) (MC Round 4): Head Start I 7.4K -> 180K (x24) sicramasi; 4. / 5. seviye ayni cepheye (F34 / F42)
     "head_start": [10, 17, 26, 34, 42],
 }
@@ -1227,9 +1229,89 @@ def node_cost_from_tf(tf):
     return round_price(10 ** node_cost_log10(tf))
 
 
+# Round 56 D (28 Aralik 2026): hedef kat yerine dogrudan fiyat verilen Node'lar (merdiven kurali islemez: tek seviye)
+NODE_COST_FIX = {"novaji_evolve": [20000]}
+
+# Round 56 D: ALIM SIRASINA GORE FIYAT. Bir element sinifinin Node'lari, o sinifin kacinci acildigina (yuva, 0..7) gore
+# fiyatlanir: oyuncu hangi sinifi once secerse onun Node'lari ucuz, sonraki her sinif daha pahalidir.
+#   unlock    : 1 MutateCoin + SLOT_UNLOCK_NC[yuva] NodeCoin
+#   passive   : SLOT_PASSIVE_TF[yuva] hedef katinin fiyati
+#   affinity  : seviye n = yuvanin Passive hedef kati + SLOT_AFFINITY_ADD[n-1]
+#   evo_start : SLOT_EVO_START_TF[yuva] (NovajiMon'un Evolved Start'i yuva disi, kendi fiyatinda)
+SLOT_UNLOCK_NC = [0, 2000, 13000, 80000, 500000, 3000000, 20000000, 120000000]
+SLOT_PASSIVE_TF = [22, 36, 48, 58, 68, 78, 90, 105]
+SLOT_AFFINITY_ADD = [6, 16, 28, 42, 60]
+SLOT_EVO_START_TF = [70, 78, 86, 94, 104, 112, 120, 130]
+# Eski kayitlarin yuva sirasi (alim sirasi kaydedilmemis profil): siniflar agactaki sirayla sayilir
+SLOT_TREE_ORDER = ["water", "life", "fire", "air", "earth", "void", "light", "death"]
+
+
+# Kayit gocu (save_version 1 -> 2): Round 56 D'de fiyati / seviye sayisi degisen Node'larin ESKI fiyatlari. Eski kayitta
+# alinmis seviyeler yeniden ucretlendirilmez; respec tam olarak odenmis olan bu tutari geri verir.
+LEGACY_NODE_COSTS = {
+    "novaji_evolve": ("mc", [1]),
+    "upgrade_cap_1": ("nc", [930, 4500, 18000, 72000]),
+    "upgrade_cap_2": ("nc", [5400000000, 73000000000, 3400000000000]),
+    "water_passive": ("nc", [310000000000]), "life_passive": ("nc", [640000000000]), "fire_passive": ("nc", [190000000000]),
+    "air_passive": ("nc", [510000000000]), "earth_passive": ("nc", [400000000000]), "void_passive": ("nc", [820000000000]),
+    "light_passive": ("nc", [250000000000]), "death_passive": ("nc", [1000000000000]),
+    "fire_affinity": ("nc", [16000, 920000, 48000000, 5400000000, 510000000000]),
+    "air_affinity": ("nc", [9400000, 210000000, 14000000000, 820000000000, 200000000000000]),
+    "water_affinity": ("nc", [180000, 5700000, 210000000, 24000000000, 3400000000000]),
+    "life_affinity": ("nc", [33000000, 890000000, 35000000000, 2700000000000, 660000000000000]),
+    "earth_affinity": ("nc", [490000, 16000000, 670000000, 50000000000, 9000000000000]),
+    "void_affinity": ("nc", [69000000, 2800000000, 73000000000, 7100000000000, 1700000000000000]),
+    "light_affinity": ("nc", [54000, 2200000, 100000000, 11000000000, 1300000000000]),
+    "death_affinity": ("nc", [150000000, 6500000000, 150000000000, 18000000000000, 4500000000000000]),
+    "evo_start_water": ("nc", [2100000000]), "evo_start_life": ("nc", [150000000000]), "evo_start_fire": ("nc", [210000000]),
+    "evo_start_air": ("nc", [61000000000]), "evo_start_earth": ("nc", [5400000000]), "evo_start_void": ("nc", [400000000000]),
+    "evo_start_light": ("nc", [670000000]), "evo_start_death": ("nc", [1000000000000]),
+}
+# Eski seviye -> yeni seviye (etki dusmesin): Upgrade Cap II 3 x +50 idi, simdi 5 x +30
+LEGACY_NODE_LEVELS = {"upgrade_cap_2": [2, 4, 5]}
+
+
+def node_slot(n):
+    """Node bir element sinifinin yuva fiyatli Node'u ise (tur, sinif), degilse None."""
+    i = n["id"]
+    for kind, pre, suf in (("unlock", "unlock_", ""), ("passive", "", "_passive"), ("affinity", "", "_affinity"),
+                           ("evo_start", "evo_start_", "")):
+        if i.startswith(pre) and i.endswith(suf) and i[len(pre):len(i) - len(suf)] in ELEMENTS:
+            return (kind, i[len(pre):len(i) - len(suf)])
+    return None
+
+
+def apply_slots():
+    """Yuva fiyat tablolarini PARAMS'a yazar; yuva Node'larinin statik `costs` alani ILK yuvanin fiyatidir (belgeler icin),
+    gercek fiyat sim.node_level_cost / Profile.node_next_cost ile alim sirasindan gelir."""
+    aff = [[node_cost_from_tf(b + d) for d in SLOT_AFFINITY_ADD] for b in SLOT_PASSIVE_TF]
+    for row in aff:   # seviye merdiveni kurali tabloda da gecerli olmali
+        for a, b in zip(row, row[1:]):
+            assert b >= round_price(a * ladder_ratio(row[0])), row
+    PARAMS["slot_unlock_nc"] = list(SLOT_UNLOCK_NC)
+    PARAMS["slot_tree_order"] = list(SLOT_TREE_ORDER)
+    PARAMS["legacy_node_costs"] = {k: {"cur": c, "costs": list(v)} for k, (c, v) in LEGACY_NODE_COSTS.items()}
+    PARAMS["legacy_node_levels"] = {k: list(v) for k, v in LEGACY_NODE_LEVELS.items()}
+    PARAMS["slot_passive_nc"] = [node_cost_from_tf(t) for t in SLOT_PASSIVE_TF]
+    PARAMS["slot_affinity_nc"] = aff
+    PARAMS["slot_evo_start_nc"] = [node_cost_from_tf(t) for t in SLOT_EVO_START_TF]
+    for n in NODES:
+        n["slot"] = node_slot(n)
+        if n["slot"] is None or n["slot"][0] == "unlock":
+            continue
+        kind = n["slot"][0]
+        n["costs"] = list(aff[0]) if kind == "affinity" else [PARAMS["slot_%s_nc" % kind][0]]
+        n["level_tf"] = ([SLOT_PASSIVE_TF[0] + d for d in SLOT_AFFINITY_ADD] if kind == "affinity"
+                         else [(SLOT_PASSIVE_TF if kind == "passive" else SLOT_EVO_START_TF)[0]])
+        n["cost"] = n["costs"][0]
+        n["tf"] = n["level_tf"][0]
+
+
 def apply_node_tf():
     for n in NODES:
-        if n["currency"] == "nc" and n["id"] in NODE_TF:
+        if n["id"] in NODE_COST_FIX:
+            n["tf"] = None
+        elif n["currency"] == "nc" and n["id"] in NODE_TF:
             n["tf"] = NODE_TF[n["id"]]
             n["cost"] = node_cost_from_tf(n["tf"])
         else:
@@ -1243,9 +1325,10 @@ def apply_level_costs():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content_levels.json")
     lv = json.load(open(path)) if os.path.exists(path) else {}
     for n in NODES:
-        if n["currency"] != "nc":
-            n["costs"] = [1] * n["max_lv"]
+        if n["currency"] != "nc" or n["id"] in NODE_COST_FIX:
+            n["costs"] = list(NODE_COST_FIX.get(n["id"], [1] * n["max_lv"]))
             n["level_tf"] = [None] * n["max_lv"]
+            n["cost"] = n["costs"][0]
             continue
         tfs = list(NODE_LEVEL_TF_FIX.get(n["id"]) or lv.get(n["id"], NODE_LEVEL_TF.get(n["id"], [])))
         if len(tfs) > n["max_lv"]:   # seviye sayisi azaldi (RELEVEL): eski hedef katlardan esit aralikla ornek (ilk ve son kalir)
@@ -1344,6 +1427,7 @@ CHAIN_ABOVE = {"endurance_3"}
 apply_node_tf()
 apply_level_costs()
 apply_ladders()
+apply_slots()
 
 
 def node_grid_pos(n):
@@ -2022,6 +2106,7 @@ UI_STRINGS = {
     "ui.nodes.sealed": "Sealed",
     "ui.nodes.level": "Lv {level}/{max}",
     "ui.nodes.cost": "Cost: {cost}",
+    "ui.nodes.slot_note": "The order you unlock MajiMon sets this price: each next MajiMon costs more.",
     "ui.nodes.locked": "Requires {node}",
     "ui.nodes.buy": "Buy · {cost}",
     "ui.nodes.next": "Next: Lv {level}",

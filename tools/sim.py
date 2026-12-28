@@ -436,11 +436,36 @@ def evolve_cost(F, density, stars, price=1.0, cost_mult=1.0):
     return round_coin(head_start_moncoin(F, density, P["evolve_cost_floors"]) * P["evolve_cost_growth"] ** stars * price
                       * cost_mult)
 
-def node_level_cost(node, L):
-    """L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi)."""
+def class_slot(order, cid):
+    """Bir element sinifinin fiyat yuvasi (Round 56 D): kacinci acildigi (0 = ilk); acilmamissa siradaki yuva.
+    order = profilin sinif alim sirasi. En cok slot_passive_nc'nin son yuvasi."""
+    k = list(order).index(cid) if cid in order else len(order)
+    return min(k, len(P["slot_passive_nc"]) - 1)
+
+
+def node_slot_cost(kind, slot, L=1):
+    """Yuva fiyatli Node'un NodeCoin fiyati (Round 56 D): kind = unlock (NodeCoin ucreti; 1 MutateCoin ayrica) / passive /
+    affinity (L = seviye) / evo_start; slot = class_slot."""
+    row = P["slot_%s_nc" % kind][slot]
+    return float(row[L - 1] if kind == "affinity" else row)
+
+
+def node_level_cost(node, L, order=()):
+    """L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi).
+    Node'un kendi para biriminde: MutateCoin Node'u 1 MC (Unlock'un NodeCoin ucreti icin node_nc_fee); element sinifinin
+    Passive / Affinity / Evolved Start Node'lari alim sirasina (order) gore fiyatlanir."""
     if node["currency"] == "mc":
         return 1
+    if node.get("slot"):
+        return node_slot_cost(node["slot"][0], class_slot(order, node["slot"][1]), L)
     return node["costs"][L - 1]
+
+
+def node_nc_fee(node, order=()):
+    """Unlock Node'unun MutateCoin'e EK NodeCoin ucreti (Round 56 D): k. acilan sinif slot_unlock_nc[k]; baska Node'da 0."""
+    if node.get("slot") and node["slot"][0] == "unlock":
+        return node_slot_cost("unlock", class_slot(order, node["slot"][1]))
+    return 0.0
 
 def floor_slots(density=0):
     """Katin canavar yuvasi (karar 10 Aralik 2026 (5): dalga yok, kat tek akistir): floor_slots + density_slots x Crowd Density."""
@@ -602,6 +627,7 @@ def trail_coin_scale(density, F, count):
 class Profile:
     def __init__(self):
         self.nodes = {}            # id -> level
+        self.order = []            # element siniflarinin acilma sirasi (Round 56 D: Node fiyat yuvasi)
         self.nc = 0.0
         self.mc = 0
         self.rc = 0
@@ -1818,9 +1844,10 @@ def finish_run(profile, run, verbose, rebirth=False):
 # 9) NODE / MC / RC SATIN ALMA POLITIKASI
 # ===========================================================================
 STAMINA_W_WHEN_KILLED = 0.25
-MC_PRIORITY = ["unlock_fire", "unlock_light", "evolve_fire", "unlock_death", "evolve_light", "unlock_air",
-               "evolve_death", "evolve_air", "novaji_evolve", "unlock_water", "unlock_earth", "unlock_void",
-               "unlock_life", "evolve_water", "evolve_earth", "evolve_void", "evolve_life"]
+# Round 56 D: Evolve'un ust Node'u Unlock (Passive degil), NovajiMon Evolve NodeCoin ile alinir (listede yok)
+MC_PRIORITY = ["unlock_fire", "unlock_light", "evolve_fire", "unlock_water", "evolve_light", "unlock_earth", "evolve_water",
+               "unlock_death", "evolve_earth", "unlock_air", "evolve_death", "evolve_air", "unlock_void", "unlock_life",
+               "evolve_void", "evolve_life"]
 RC_PRIORITY = ["rb_elemental_fusion", "rb_mutate_abundance_1", "rb_remembered_path", "rb_auto_recruit",
                "rb_swift_return", "rb_auto_evolve", "rb_star_resonance", "rb_fusion_overdrive", "rb_twin_evolution",
                "rb_mythic_awakening", "rb_passive_mastery", "rb_node_overflow", "rb_mutate_abundance_2", "rb_keep_merge",
@@ -1878,7 +1905,9 @@ def nc_candidates(profile):
     for n in NODES:
         if n["currency"] != "nc" or not node_available(profile, n):
             continue
-        out.append((node_level_cost(n, profile.lv(n["id"]) + 1), n))
+        if profile.policy == "no_build" and n["id"] == "novaji_evolve":
+            continue                         # no_build hic Evolve acmaz (NovajiMon'unki NodeCoin ile alinsa da)
+        out.append((node_level_cost(n, profile.lv(n["id"]) + 1, profile.order), n))
     return out
 
 
@@ -1929,9 +1958,17 @@ def buy_mc_nodes(profile):
             profile.policy_rng.shuffle(order)
         for nid in order:
             n = NODE_BY_ID[nid]
-            if node_available(profile, n) and profile.mc >= 1:
+            if not node_available(profile, n):
+                continue
+            fee = node_nc_fee(n, profile.order)
+            if profile.nc < fee:
+                return bought                # siradaki sinifin NodeCoin ucreti yetmiyor: MutateCoin onu bekler
+            if profile.mc >= 1:
                 profile.mc -= 1
+                profile.nc -= fee
                 profile.nodes[nid] = 1
+                if n["slot"]:
+                    profile.order.append(n["slot"][1])
                 bought += 1
                 changed = True
                 break
@@ -1990,6 +2027,7 @@ def do_rebirth(profile):
     profile.resolve = 0
     keep_merge = profile.lv("merge_mastery") if "rb_keep_merge" in profile.rb else 0
     profile.nodes = {"awakening": 1}     # Root (MajiMon Awakening) Rebirth'te sifirlanmaz
+    profile.order = []                   # sinif alim sirasi da sifirlanir (Round 56 D)
     if keep_merge:
         profile.nodes["merge_mastery"] = keep_merge
     profile.nc = 0.0

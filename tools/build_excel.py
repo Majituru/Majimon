@@ -619,9 +619,9 @@ for n in C.NODES:
         if L == 1 and tf is None and n["currency"] == "nc" and n["id"] != "awakening":
             tf = n["tf"]   # seviye hedef katlari yoksa (Act 2 Node'lari) L1 = Node'un tf'si; sonraki seviyeler r carpaniyla
         D, E, Fh, G, H = ("%s%d" % (c_, rL) for c_ in "DEFGH")
-        if n["currency"] == "mc" or n["id"] == "awakening":
+        if n["currency"] == "mc" or n["id"] == "awakening" or n["id"] in C.NODE_COST_FIX:   # dogrudan verilen fiyat
             put(wsL, rL, 4, tf if tf is not None else "", "in")
-            put(wsL, rL, 7, 1, "in")
+            put(wsL, rL, 7, C.NODE_COST_FIX.get(n["id"], [1] * n["max_lv"])[L - 1], "in")
             put(wsL, rL, 8, "=G%d" % rL, "calc", FMT_INT)
         else:
             if tf is not None:

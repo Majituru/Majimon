@@ -28,6 +28,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "awakening"
  },
  {
@@ -74,6 +75,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "naji_mastery"
  },
  {
@@ -118,6 +120,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "naji_mastery_b"
  },
  {
@@ -133,9 +136,9 @@
   ],
   "parent": "naji_mastery_2",
   "max_lv": 1,
-  "currency": "mc",
+  "currency": "nc",
   "costs": [
-   1
+   20000
   ],
   "level_tf": [
    null
@@ -149,6 +152,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:naji"
  },
  {
@@ -191,6 +195,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -231,6 +236,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -271,6 +277,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -311,6 +318,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -347,6 +355,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -389,6 +398,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -429,6 +439,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -465,6 +476,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -507,6 +519,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -547,6 +560,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -589,6 +603,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "stamina"
  },
  {
@@ -629,6 +644,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "pace"
  },
  {
@@ -671,6 +687,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "pace_b"
  },
  {
@@ -713,6 +730,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "heart"
  },
  {
@@ -753,6 +771,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "regen"
  },
  {
@@ -791,6 +810,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "recruit"
  },
  {
@@ -822,6 +842,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "water"
+  ],
   "icon": "majimon:water"
  },
  {
@@ -864,6 +888,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "regen_b"
  },
  {
@@ -906,6 +931,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "heart_b"
  },
  {
@@ -923,10 +949,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   310000000000
+   1500
   ],
   "level_tf": [
-   103
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -937,6 +963,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "water"
+  ],
   "icon": "elem_water"
  },
  {
@@ -968,6 +998,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "life"
+  ],
   "icon": "majimon:life"
  },
  {
@@ -1004,6 +1038,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "recruit"
  },
  {
@@ -1017,7 +1052,7 @@
    1,
    -4
   ],
-  "parent": "water_passive",
+  "parent": "unlock_water",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -1035,6 +1070,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:water"
  },
  {
@@ -1052,10 +1088,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   640000000000
+   1500
   ],
   "level_tf": [
-   106
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -1066,6 +1102,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "life"
+  ],
   "icon": "elem_life"
  },
  {
@@ -1102,6 +1142,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "heart_b"
  },
  {
@@ -1115,7 +1156,7 @@
    -1,
    -6
   ],
-  "parent": "life_passive",
+  "parent": "unlock_life",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -1133,6 +1174,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:life"
  },
  {
@@ -1167,6 +1209,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "second_wind"
  },
  {
@@ -1207,6 +1250,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "heart_b"
  },
  {
@@ -1249,6 +1293,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "recruit"
  },
  {
@@ -1291,6 +1336,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "mouse_dmg"
  },
  {
@@ -1333,6 +1379,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "auto_strike"
  },
  {
@@ -1369,6 +1416,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "speed"
  },
  {
@@ -1400,6 +1448,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "fire"
+  ],
   "icon": "majimon:fire"
  },
  {
@@ -1440,6 +1492,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "mouse_dmg_b"
  },
  {
@@ -1482,6 +1535,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_dmg"
  },
  {
@@ -1499,10 +1553,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   190000000000
+   1500
   ],
   "level_tf": [
-   101
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -1513,6 +1567,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "fire"
+  ],
   "icon": "elem_fire"
  },
  {
@@ -1551,6 +1609,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "backline"
  },
  {
@@ -1589,6 +1648,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_dmg_b"
  },
  {
@@ -1602,7 +1662,7 @@
    4,
    1
   ],
-  "parent": "fire_passive",
+  "parent": "unlock_fire",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -1620,6 +1680,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:fire"
  },
  {
@@ -1633,7 +1694,7 @@
    4,
    2
   ],
-  "parent": "fire_passive",
+  "parent": "unlock_fire",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -1651,6 +1712,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "air"
+  ],
   "icon": "majimon:air"
  },
  {
@@ -1689,6 +1754,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "speed_b"
  },
  {
@@ -1731,6 +1797,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "skill_haste"
  },
  {
@@ -1748,10 +1815,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   510000000000
+   1500
   ],
   "level_tf": [
-   105
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -1762,6 +1829,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "air"
+  ],
   "icon": "elem_air"
  },
  {
@@ -1800,6 +1871,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_dmg"
  },
  {
@@ -1813,7 +1885,7 @@
    6,
    2
   ],
-  "parent": "air_passive",
+  "parent": "unlock_air",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -1831,6 +1903,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:air"
  },
  {
@@ -1869,6 +1942,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "skill_haste_b"
  },
  {
@@ -1909,6 +1983,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "coin"
  },
  {
@@ -1947,6 +2022,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "armor"
  },
  {
@@ -1989,6 +2065,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "wave_density"
  },
  {
@@ -2027,6 +2104,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "blast_radius"
  },
  {
@@ -2069,6 +2147,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "ware_coin_purse"
  },
  {
@@ -2103,6 +2182,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "auto_upgrade"
  },
  {
@@ -2137,6 +2217,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "blitz"
  },
  {
@@ -2179,6 +2260,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "coin_b"
  },
  {
@@ -2210,6 +2292,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "earth"
+  ],
   "icon": "majimon:earth"
  },
  {
@@ -2224,19 +2310,21 @@
    -2
   ],
   "parent": "armor_1",
-  "max_lv": 4,
+  "max_lv": 5,
   "currency": "nc",
   "costs": [
-   930,
-   4500,
-   18000,
-   72000
+   340,
+   3300,
+   13000,
+   52000,
+   69000000
   ],
   "level_tf": [
-   20,
-   26,
+   16,
+   25,
    31,
-   37
+   37,
+   64
   ],
   "effects": [
    [
@@ -2250,6 +2338,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "upgrade_cap"
  },
  {
@@ -2290,6 +2379,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "nodecoin"
  },
  {
@@ -2307,10 +2397,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   400000000000
+   1500
   ],
   "level_tf": [
-   104
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -2321,6 +2411,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "earth"
+  ],
   "icon": "elem_earth"
  },
  {
@@ -2359,6 +2453,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "ware_coin_purse"
  },
  {
@@ -2393,6 +2488,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "continuous"
  },
  {
@@ -2406,7 +2502,7 @@
    -5,
    1
   ],
-  "parent": "earth_passive",
+  "parent": "unlock_earth",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -2424,6 +2520,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:earth"
  },
  {
@@ -2437,7 +2534,7 @@
    -5,
    2
   ],
-  "parent": "earth_passive",
+  "parent": "unlock_earth",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -2455,6 +2552,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "void"
+  ],
   "icon": "majimon:void"
  },
  {
@@ -2493,6 +2594,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "wave_rush_b"
  },
  {
@@ -2535,6 +2637,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "nodecoin_b"
  },
  {
@@ -2552,10 +2655,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   820000000000
+   1500
   ],
   "level_tf": [
-   107
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -2566,6 +2669,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "void"
+  ],
   "icon": "elem_void"
  },
  {
@@ -2608,6 +2715,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "merge_b"
  },
  {
@@ -2646,6 +2754,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "coin"
  },
  {
@@ -2659,7 +2768,7 @@
    -7,
    2
   ],
-  "parent": "void_passive",
+  "parent": "unlock_void",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -2677,6 +2786,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:void"
  },
  {
@@ -2713,6 +2823,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "ware_coin_purse"
  },
  {
@@ -2755,6 +2866,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
+  "slot": null,
   "icon": "fusion"
  },
  {
@@ -2765,26 +2877,30 @@
   "d": 9,
   "l": -1,
   "grid": [
-   -9,
-   -1
+   -4,
+   -3
   ],
-  "parent": "head_start_3",
-  "max_lv": 3,
+  "parent": "upgrade_cap_1",
+  "max_lv": 5,
   "currency": "nc",
   "costs": [
-   5400000000,
-   73000000000,
-   3400000000000
+   17000000000,
+   150000000000,
+   2700000000000,
+   61000000000000,
+   2200000000000000
   ],
   "level_tf": [
-   82,
-   96,
-   113
+   88,
+   100,
+   112,
+   125,
+   140
   ],
   "effects": [
    [
     "upgrade_cap",
-    50
+    30
    ]
   ],
   "unlocks": [],
@@ -2793,6 +2909,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "upgrade_cap_b"
  },
  {
@@ -2829,6 +2946,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "crit_chance"
  },
  {
@@ -2867,6 +2985,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "crit_damage"
  },
  {
@@ -2909,6 +3028,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "card_luck"
  },
  {
@@ -2940,6 +3060,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "light"
+  ],
   "icon": "majimon:light"
  },
  {
@@ -2982,6 +3106,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "lucky_drop"
  },
  {
@@ -3020,6 +3145,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "reroll_b"
  },
  {
@@ -3054,6 +3180,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "auto_pick"
  },
  {
@@ -3071,10 +3198,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   250000000000
+   1500
   ],
   "level_tf": [
-   102
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -3085,6 +3212,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "light"
+  ],
   "icon": "elem_light"
  },
  {
@@ -3123,6 +3254,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "crit_chance_b"
  },
  {
@@ -3161,6 +3293,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "trail"
  },
  {
@@ -3174,7 +3307,7 @@
    1,
    4
   ],
-  "parent": "light_passive",
+  "parent": "unlock_light",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -3192,6 +3325,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:light"
  },
  {
@@ -3205,7 +3339,7 @@
    2,
    4
   ],
-  "parent": "light_passive",
+  "parent": "unlock_light",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -3223,6 +3357,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "unlock",
+   "death"
+  ],
   "icon": "majimon:death"
  },
  {
@@ -3265,6 +3403,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "crit_damage"
  },
  {
@@ -3299,6 +3438,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "card_choice"
  },
  {
@@ -3316,10 +3456,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1000000000000
+   1500
   ],
   "level_tf": [
-   108
+   22
   ],
   "effects": [],
   "unlocks": [
@@ -3330,6 +3470,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "passive",
+   "death"
+  ],
   "icon": "elem_death"
  },
  {
@@ -3368,6 +3512,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "crit_damage"
  },
  {
@@ -3410,6 +3555,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "card_luck_b"
  },
  {
@@ -3423,7 +3569,7 @@
    2,
    6
   ],
-  "parent": "death_passive",
+  "parent": "unlock_death",
   "max_lv": 1,
   "currency": "mc",
   "costs": [
@@ -3441,6 +3587,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:death"
  },
  {
@@ -3458,18 +3605,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   16000,
-   920000,
-   48000000,
-   5400000000,
-   510000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   30,
-   45,
-   62,
-   82,
-   105
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3483,6 +3630,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "fire"
+  ],
   "icon": "elem_fire_b"
  },
  {
@@ -3500,18 +3651,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   9400000,
-   210000000,
-   14000000000,
-   820000000000,
-   200000000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   55,
-   70,
-   87,
-   107,
-   130
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3525,6 +3676,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "air"
+  ],
   "icon": "elem_air_b"
  },
  {
@@ -3542,18 +3697,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
+   8500,
    180000,
-   5700000,
-   210000000,
-   24000000000,
-   3400000000000
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
+   28,
    38,
-   53,
-   70,
-   90,
-   113
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3567,6 +3722,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "water"
+  ],
   "icon": "elem_water_b"
  },
  {
@@ -3584,18 +3743,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   33000000,
-   890000000,
-   35000000000,
-   2700000000000,
-   660000000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   60,
-   75,
-   92,
-   112,
-   135
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3609,6 +3768,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "life"
+  ],
   "icon": "elem_life_b"
  },
  {
@@ -3626,18 +3789,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   490000,
-   16000000,
-   670000000,
-   50000000000,
-   9000000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   42,
-   57,
-   74,
-   94,
-   117
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3651,6 +3814,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "earth"
+  ],
   "icon": "elem_earth_b"
  },
  {
@@ -3668,18 +3835,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
+   8500,
+   180000,
+   2700000,
    69000000,
-   2800000000,
-   73000000000,
-   7100000000000,
-   1700000000000000
+   5400000000
   ],
   "level_tf": [
+   28,
+   38,
+   50,
    64,
-   79,
-   96,
-   116,
-   139
+   82
   ],
   "effects": [
    [
@@ -3693,6 +3860,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "void"
+  ],
   "icon": "elem_void_b"
  },
  {
@@ -3710,18 +3881,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   54000,
-   2200000,
-   100000000,
-   11000000000,
-   1300000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   34,
-   49,
-   66,
-   86,
-   109
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3735,6 +3906,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "light"
+  ],
   "icon": "elem_light_b"
  },
  {
@@ -3752,18 +3927,18 @@
   "max_lv": 5,
   "currency": "nc",
   "costs": [
-   150000000,
-   6500000000,
-   150000000000,
-   18000000000000,
-   4500000000000000
+   8500,
+   180000,
+   2700000,
+   69000000,
+   5400000000
   ],
   "level_tf": [
-   68,
-   83,
-   100,
-   120,
-   143
+   28,
+   38,
+   50,
+   64,
+   82
   ],
   "effects": [
    [
@@ -3777,6 +3952,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "affinity",
+   "death"
+  ],
   "icon": "elem_death_b"
  },
  {
@@ -3811,6 +3990,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "double_card"
  },
  {
@@ -3840,6 +4020,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "majimon_evo:naji"
  },
  {
@@ -3857,10 +4038,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   2100000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -3869,6 +4050,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "water"
+  ],
   "icon": "majimon_evo:water"
  },
  {
@@ -3886,10 +4071,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   150000000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -3898,6 +4083,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "life"
+  ],
   "icon": "majimon_evo:life"
  },
  {
@@ -3918,7 +4107,7 @@
    210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -3927,6 +4116,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "fire"
+  ],
   "icon": "majimon_evo:fire"
  },
  {
@@ -3944,10 +4137,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   61000000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -3956,6 +4149,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "air"
+  ],
   "icon": "majimon_evo:air"
  },
  {
@@ -3973,10 +4170,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   5400000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -3985,6 +4182,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "earth"
+  ],
   "icon": "majimon_evo:earth"
  },
  {
@@ -4002,10 +4203,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   400000000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -4014,6 +4215,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "void"
+  ],
   "icon": "majimon_evo:void"
  },
  {
@@ -4031,10 +4236,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   670000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -4043,6 +4248,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "light"
+  ],
   "icon": "majimon_evo:light"
  },
  {
@@ -4060,10 +4269,10 @@
   "max_lv": 1,
   "currency": "nc",
   "costs": [
-   1000000000000
+   210000000
   ],
   "level_tf": [
-   null
+   70
   ],
   "effects": [],
   "unlocks": [],
@@ -4072,6 +4281,10 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": [
+   "evo_start",
+   "death"
+  ],
   "icon": "majimon_evo:death"
  },
  {
@@ -4114,6 +4327,7 @@
   "needs": [],
   "per_class": true,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "kinship_b"
  },
  {
@@ -4159,6 +4373,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "bond_radiant_b"
  },
  {
@@ -4199,6 +4414,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "glass_cannon"
  },
  {
@@ -4239,6 +4455,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "iron_hide"
  },
  {
@@ -4284,6 +4501,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "bond_wraith_b"
  },
  {
@@ -4324,6 +4542,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "spellblade_b"
  },
  {
@@ -4364,6 +4583,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "beastmaster"
  },
  {
@@ -4409,6 +4629,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "bond_mire"
  },
  {
@@ -4449,6 +4670,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "marathoner"
  },
  {
@@ -4489,6 +4711,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "plunderer_b"
  },
  {
@@ -4534,6 +4757,7 @@
   ],
   "per_class": false,
   "req_rebirth": 0,
+  "slot": null,
   "icon": "bond_cycle_b"
  },
  {
@@ -4576,6 +4800,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 1,
+  "slot": null,
   "icon": "might"
  },
  {
@@ -4618,6 +4843,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 2,
+  "slot": null,
   "icon": "heart_b"
  },
  {
@@ -4660,6 +4886,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 3,
+  "slot": null,
   "icon": "lucky_drop_b"
  },
  {
@@ -4702,6 +4929,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 4,
+  "slot": null,
   "icon": "speed"
  },
  {
@@ -4744,6 +4972,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 6,
+  "slot": null,
   "icon": "stamina_b"
  },
  {
@@ -4786,6 +5015,7 @@
   "needs": [],
   "per_class": false,
   "req_rebirth": 8,
+  "slot": null,
   "icon": "nodecoin"
  }
 ]

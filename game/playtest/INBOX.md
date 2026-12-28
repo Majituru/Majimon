@@ -914,3 +914,12 @@ have a no-buy gap of 170-250 s; (3) everything Fusion.
 
 **Process:** sim.py -> pipeline -> test vectors -> Godot, crosscheck green, docs + CHANGELOG + GDD §18. Commit + push after each letter (A..E) with a short "Round 56 <letter> – DONE" in OUTBOX, so AG can review each one.
 Run the suites that belong to each part, and the full suite plus the save-migration test at the end. MC then replays F1-F100 from a fresh profile and compares with v0.89.
+
+## Round 56 – MC answers after B and C (28 Dec, 13:15). Work on D as planned
+1. B, boss damage with missed charges -17..-29%: accepted, keep `boss_dmg_mult` 2.0. The user asked for weaker early bosses; with broken charges the pressure went up. MC judges it in the F1-F100 replay.
+2. C, `no_stamina` stuck at F49: accepted. Endurance is meant to be a pillar, and such a player can still buy it at any time, so it is no dead end. `stamina_late_growth` stays 1.5: MC's sim is stuck at the same
+   place with 1.3, so the cause is the threat ramp + full drain at the start, not the late growth. Please replace the "every policy finishes Act 1" expectation for this one policy, with a comment why.
+3. AG R56-C: raise `stamina_late_fade_floors` 20 -> 35, so drain never falls after F100. MC sim: Act 1 unchanged, F200 +0.2 h on average, no-buy gaps the same. Put it into part E's numbers commit.
+4. Act 1 3.9 h after C is before D and E; report it again after E. Target 2.5-7.5 h, gap <= 120 s, rows not full before F100.
+5. The user asked (chat, now): finish the changes, then MC starts a new test. So after E: full suite, save migration test, push, "Round 56 E – DONE". MC starts at once then; please do not commit game code while
+   MC plays (write "ready" findings to OUTBOX instead).

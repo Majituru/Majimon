@@ -22,6 +22,8 @@ const DEFAULT_SETTINGS := {
 }
 
 var nodes: Dictionary = {}            # node id -> level
+var class_order: Array[String] = []   # element classes in the order they were unlocked: the price slot of their nodes (GDD 6.6)
+var node_paid: Dictionary = {}        # node id -> {"nc": float, "mc": int} really paid for its levels (what respec refunds)
 var nodecoin := 0.0
 var mutatecoin := 0
 var rebirthcoin := 0
@@ -63,6 +65,8 @@ var evolved_classes: Array[String] = []   # classes ever Evolved (Fully Evolved 
 ## Clears everything (new profile).
 func reset() -> void:
 	nodes = {}
+	class_order = []
+	node_paid = {}
 	nodecoin = 0.0
 	mutatecoin = 0
 	rebirthcoin = 0
@@ -152,6 +156,7 @@ func to_dict() -> Dictionary:
 		"profile_seed": profile_seed, "hero_name": hero_name,
 		"currencies": {"nc": nodecoin, "mc": mutatecoin, "rc": rebirthcoin, "rc_earned": rc_earned},
 		"nodes": nodes.duplicate(), "templates": templates.duplicate(true), "node_template": node_template,
+		"class_order": class_order.duplicate(), "node_paid": node_paid.duplicate(true),
 		"rebirths": rebirths, "rb_nodes": rb_list, "eternal_power": eternal_power, "relic": relic,
 		"resolve": resolve,
 		"endless": {"asc": asc, "record": endless_record, "rewarded": endless_rewarded, "complete": eternity_complete},
@@ -178,14 +183,28 @@ func from_dict(d: Dictionary) -> void:
 	rc_earned = int(cur.get("rc_earned", 0))
 	for id: String in (d.get("nodes", {}) as Dictionary):
 		if GameData.node_by_id.has(id):
-			nodes[id] = int(d["nodes"][id])
+			nodes[id] = mini(int(d["nodes"][id]), int(GameData.node_by_id[id]["max_lv"]))
+	for c in d.get("class_order", []):
+		if class_unlocked(str(c)) and not class_order.has(str(c)):
+			class_order.append(str(c))
+	for c: String in GameData.P["slot_tree_order"]:   # a class owned without a place in the order goes last, in tree order
+		if class_unlocked(c) and not class_order.has(c):
+			class_order.append(c)
+	var pd: Dictionary = d.get("node_paid", {})
+	for id: String in pd:
+		if nodes.has(id) and pd[id] is Dictionary:
+			node_paid[id] = {"nc": float(pd[id].get("nc", 0.0)), "mc": int(pd[id].get("mc", 0))}
 	var tl: Array = d.get("templates", [])
 	for i in mini(tl.size(), TEMPLATE_SLOTS):
 		if tl[i] is Dictionary:
 			var tn := {}
 			for id: String in (tl[i]["nodes"] as Dictionary):
-				tn[id] = int(tl[i]["nodes"][id])
-			templates[i] = {"nodes": tn}
+				if GameData.node_by_id.has(id):
+					tn[id] = mini(int(tl[i]["nodes"][id]), int(GameData.node_by_id[id]["max_lv"]))
+			var to: Array[String] = []
+			for c in tl[i].get("order", []):
+				to.append(str(c))
+			templates[i] = {"nodes": tn, "order": to}
 	node_template = clampi(int(d.get("node_template", 0)), 0, TEMPLATE_SLOTS - 1)
 	rebirths = int(d.get("rebirths", 0))
 	for id in d.get("rb_nodes", []):
@@ -256,7 +275,7 @@ func from_dict(d: Dictionary) -> void:
 
 ## Stores the current tree in a template slot (GDD 6.1).
 func save_template(i: int) -> void:
-	templates[i] = {"nodes": nodes.duplicate()}
+	templates[i] = {"nodes": nodes.duplicate(), "order": class_order.duplicate()}
 	SaveManager.request_save()
 
 
@@ -371,13 +390,31 @@ func node_barred_by(id: String) -> String:
 	return ""
 
 
+## Price of level L of a node in its own currency (GDD 6.6, Round 56 D): the Passive, Affinity and Evolved Start of an
+## element class are priced by the slot of the class (the order it was unlocked in; a locked class shows the next slot).
+func node_level_cost(id: String, L: int) -> float:
+	var n: Dictionary = GameData.node_by_id[id]
+	var slot: Variant = n.get("slot")
+	if slot is Array and n["currency"] != "mc":
+		return Formulas.node_slot_cost(str(slot[0]), Formulas.class_slot(class_order, str(slot[1])), L)
+	return float(n["costs"][L - 1])
+
+
 ## Price of the next level of a node, or -1 when maxed.
 func node_next_cost(id: String) -> float:
-	var n: Dictionary = GameData.node_by_id[id]
 	var lv := node_level(id)
-	if lv >= int(n["max_lv"]):
+	if lv >= int(GameData.node_by_id[id]["max_lv"]):
 		return -1.0
-	return float(n["costs"][lv])
+	return node_level_cost(id, lv + 1)
+
+
+## NodeCoin fee an Unlock node costs next to its MutateCoin (GDD 6.6, Round 56 D): by the number of classes unlocked
+## so far; 0 for every other node and for an owned Unlock.
+func node_next_fee(id: String) -> float:
+	var slot: Variant = GameData.node_by_id[id].get("slot")
+	if not slot is Array or str(slot[0]) != "unlock" or node_level(id) > 0:
+		return 0.0
+	return Formulas.node_slot_cost("unlock", Formulas.class_slot(class_order, str(slot[1])))
 
 
 ## True when the next level can be bought now.
@@ -391,7 +428,8 @@ func can_buy_node(id: String) -> bool:
 	if cost < 0.0:
 		return false
 	if n["currency"] == "mc":
-		return mutatecoin >= int(cost)
+		var fee := node_next_fee(id)
+		return mutatecoin >= int(cost) and (fee <= 0.0 or Formulas.can_afford(nodecoin, fee))
 	return Formulas.can_afford(nodecoin, cost)
 
 
@@ -401,12 +439,21 @@ func buy_node(id: String) -> bool:
 		return false
 	var n: Dictionary = GameData.node_by_id[id]
 	var cost := node_next_cost(id)
+	var fee := node_next_fee(id)
+	var paid: Dictionary = node_paid.get(id, {"nc": 0.0, "mc": 0})
 	if n["currency"] == "mc":
 		mutatecoin -= int(cost)
+		nodecoin = maxf(0.0, nodecoin - fee)
+		paid = {"nc": float(paid["nc"]) + fee, "mc": int(paid["mc"]) + int(cost)}
 	else:
 		nodecoin = maxf(0.0, nodecoin - cost)
+		paid = {"nc": float(paid["nc"]) + cost, "mc": int(paid["mc"])}
+	node_paid[id] = paid
 	var first := node_level(id) == 0
 	nodes[id] = node_level(id) + 1
+	var slot: Variant = n.get("slot")
+	if first and slot is Array and str(slot[0]) == "unlock" and not class_order.has(str(slot[1])):
+		class_order.append(str(slot[1]))
 	if first:
 		for e: Array in n["effects"]:
 			_auto_toggle_on(str(e[0]))
@@ -416,18 +463,31 @@ func buy_node(id: String) -> bool:
 	return true
 
 
-## Free respec: refunds every node except the root (GDD 6.1).
+## What the owned levels of a node cost: the recorded payment (node_paid), else its list prices (a save from before
+## the record; SaveManager fills the nodes whose prices changed since).
+func node_refund(id: String) -> Dictionary:
+	if node_paid.has(id):
+		return node_paid[id]
+	var n: Dictionary = GameData.node_by_id[id]
+	var total := 0.0
+	for i in node_level(id):
+		total += float(n["costs"][i])
+	return {"nc": 0.0, "mc": int(total)} if n["currency"] == "mc" else {"nc": total, "mc": 0}
+
+
+## Free respec: refunds every node except the root (GDD 6.1) with exactly what was paid for it, and clears the class
+## order: the next tree is priced by its own order (GDD 6.6, Round 56 D).
 func respec() -> void:
 	for id: String in nodes.keys():
 		var n: Dictionary = GameData.node_by_id[id]
 		if n["parent"] == null:
 			continue
-		for i in int(nodes[id]):
-			if n["currency"] == "mc":
-				mutatecoin += int(n["costs"][i])
-			else:
-				nodecoin += float(n["costs"][i])
+		var back := node_refund(id)
+		mutatecoin += int(back["mc"])
+		nodecoin += float(back["nc"])
 		nodes.erase(id)
+		node_paid.erase(id)
+	class_order = []
 	EventBus.nodes_changed.emit()
 	SaveManager.request_save()
 
@@ -510,6 +570,10 @@ func do_rebirth() -> void:
 	if keep_merge > 0:
 		kept["merge_mastery"] = keep_merge
 	nodes = kept
+	class_order = []   # the next cycle's classes are priced by their new order (Round 56 D)
+	for id: String in node_paid.keys():
+		if not kept.has(id):
+			node_paid.erase(id)
 	nodecoin = 0.0
 	mutatecoin = int(P["mutate_abundance_rebirth_mc"]) if has_rb("rb_mutate_abundance_2") else 0
 	boss_killed_cycle = []
@@ -585,12 +649,21 @@ func fill_template(i: int) -> int:
 	if i < 0 or i >= TEMPLATE_SLOTS or not templates[i] is Dictionary:
 		return 0
 	var want: Dictionary = templates[i]["nodes"]
+	var order: Array = templates[i].get("order", [])
 	var bought := 0
 	while true:
+		var next_class := ""   # the template's classes are unlocked in its own order: the prices follow that order
+		for c: String in order:
+			if want.has("unlock_" + c) and node_level("unlock_" + c) == 0:
+				next_class = c
+				break
 		var best := ""
 		var best_cost := INF
 		for id: String in want:
 			if not GameData.node_by_id.has(id) or node_level(id) >= int(want[id]) or not can_buy_node(id):
+				continue
+			var slot: Variant = GameData.node_by_id[id].get("slot")
+			if next_class != "" and slot is Array and str(slot[0]) == "unlock" and str(slot[1]) != next_class:
 				continue
 			var c := node_next_cost(id)
 			if GameData.node_by_id[id]["currency"] == "mc":

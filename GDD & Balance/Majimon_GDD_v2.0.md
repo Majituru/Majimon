@@ -98,7 +98,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 - Kullanıcının akış kuralları kabul ölçütü olarak tanımlandı ve simülatörle doğrulandı:
   - **Kısa run, sık Node (Denge v3):** ilk run ~62.4 sn sürer; neredeyse her run sonunda en az 1 Node alınıyor.
   - **Stamina:** her run'ın bir Stamina bütçesi var; derin katlar Stamina Node'ları ve doğru build ister (§2.6).
-  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 164 sn, en uzun run 12.5 dk.
+  - **Denge v3.1 (oyuncu tipi testi, §16.8):** Upgrade tavanı yumuşaktır (alım hiç durmaz, §5.2); Max Stamina Act 2'de Rebirth sayısıyla değil kesilen Boss'la büyür (§2.6); Endless girişi yumuşatıldı (§8.2). Run içinde en uzun alımsız süre 164 sn, en uzun run 10.7 dk.
   - **Tam sayılar:** vuruşlar, can ve düşümler tam sayıdır (§3.9).
   - **Momentum Climb:** her run seçilen başlangıç katından (bitirilmiş bir bölgenin ilk katı) başlar; kesilmiş Boss'lar tekrar çıkmaz, ordunun erittiği katlar anında düşer.
 - Floor Skip I/II Node'ları kaldırıldı. Ara sürümdeki checkpoint seçici, Stipend, Hazırlık ekranı ve telafi kartları da kaldırıldı; yerlerine **Momentum Climb** (Rekor Boss, Boss Pass, Blitz, Trail Memory) geldi (§2.4).
@@ -127,7 +127,7 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Motor | Godot 4.x, GDScript; dahili çözünürlük 640×360, integer scaling |
 | Görsel stil | 2D pixel art, yukarıdan bakış, sola akan 3 katmanlı harita |
 | İçerik | 2 Act (F1–F200) + Endless (F201–F999), 20 bölge, 100 Monster, 9 temel + 9 Evolved Majimon, 28 Fusion, 42 kart, 128 Normal Node, 16 Rebirth Node + Crown of Eternity + Eternal Power |
-| Oynanış süresi (simülasyon) | Act 1 ≈ 3.91 sa · F200 ≈ 7.81 sa · Endless (F201–F999) ≈ 6.02 sa; gerçek oyuncu ≈ ×1.3–1.5 |
+| Oynanış süresi (simülasyon) | Act 1 ≈ 2.31 sa · F200 ≈ 4.16 sa · Endless (F201–F999) ≈ 5.69 sa; gerçek oyuncu ≈ ×1.3–1.5 |
 | Denge kaynağı | tools/content.py → Majimon_Balance_v2.0.xlsx ve godot_data/*.json (tek kaynak) |
 | Oyun dili | Yalnızca İngilizce: oyunda görünen her metin İngilizcedir (§0.2, §21). Bu tasarım belgesi Türkçedir. |
 
@@ -140,8 +140,8 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 
 1. **Kesintisiz Gelişim Hissi (kabul ölçütü).** Bu sütun, simülasyonla doğrulanmış sayısal kurallarla tanımlanır:
    - Oyuncu neredeyse her run sonunda en az 1 Node seviyesi alır. Simülasyonda, alınacak Node varken NodeCoin'i yetmediği için hiç Node alamadan biten run oranı %0'dır.
-   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~5.77 dk. Run'ı Stamina (§2.6) ya da can bitirir.
-   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~12.7 dakikada, ~5. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~4.34 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
+   - **Run'lar kısadır:** ilk run ~62.4 sn, Act 1 run medyanı ~4.47 dk. Run'ı Stamina (§2.6) ya da can bitirir.
+   - **Oyun başı zorlar, build ödüllendirir (Denge v3, §18):** ilk Boss (F10) ~12.7 dakikada, ~5. run'da kesilir. Act 1'de normal bir Region Boss ortalama ~3.58 run ister; Stamina dalını ve ordu build'ini ihmal eden oyuncu ilerleyemez.
    - Milestone Boss'ları (her 50 katta bir) daha zorludur.
    - Her run oyuncunun seçtiği başlangıç katından başlar; geçilmiş katlar Momentum Climb ile kısalır: kesilmiş Boss'lar tekrar çıkmaz (Boss Pass), bitirilmiş bölgelerin altındaki katlar oynanmaz (Head Start Node'u bir başlangıç parası verir), ordunun bir anda erittiği katlar anında düşer (Overrun). Oyuncu ordusunu Revive durağında kurar ve Start Floor ile savaşa girer (§2.4).
 2. **Temiz Sahne, Görkemli Etki.** Her Majimon sınıfından (ve her Fusion'dan) sahnede tek büyük sprite bulunur; Evolved formu olan sınıf o formuyla görünür (§13.2). Güç artışı kopya yerine Öz Birikimi (xN), Yıldız (★) ve büyüyen efektlerle gösterilir (§4.2).
@@ -169,8 +169,8 @@ Bir sayı değişecekse **yalnızca content.py** değişir, ardından `python to
 | Katman | Akış | Ritim (simülasyon) |
 |---|---|---|
 | Mikro (savaş) | Sağdan gelen canavar akışına Mouse ve Majimon ordusuyla saldır. MonCoin ve NodeCoin topla. Sağ panelden Upgrade, Majimon, Evolve ve (Act 2'de) Fusion al. | Saniyeler |
-| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~5.67 dk / ~10.8 kat |
-| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~3.91 sa · F200 ~7.81 sa · Endless ~6.02 sa |
+| Mezo (run ve Node) | 1 kat = tek canavar akışı (hepsi kesilince kat geçilir); her 10. katta Region Boss. Boss kesilince MutateCoin (döngüde ilk kesimde) gelir ve Boss Rekor Boss olur. Her 10 katta bir kart hakkı birikir; oyuncu kartını HUD'daki **Select Card** butonuyla istediği an seçer (§9.1). Can ya da Stamina 0 olunca run biter (§2.6). Node ağacında kalıcı güçlenme alınır; Revive kendiliğinden son bitirilen bölgenin ilk katından girer (Node ağacında daha alçak bir kat seçilebilir); alttaki katlar atlanır ve coin vermez (Momentum Climb, §2.4). | Run medyanı ~4.07 dk / ~15.1 kat |
+| Makro (Rebirth, Act 2, Endless) | F100 Boss'unu kes (Act 1 biter), Rebirth yap ve Act 2'ye gir. Act 2'de kat sınırı yoktur: F110, F120 … F190 Boss'ları birer Rebirth hakkı biriktirir, run durmaz. Rebirth biriken hakları birden kullanır: basamak başına x10 MonCoin, x3 NodeCoin, +1 RC. F200 = Crown → Endless F201–F999. | Act 1 ~2.31 sa · F200 ~4.16 sa · Endless ~5.69 sa |
 
 ### 2.2. Realm ve "Revive" Felsefesi
 
@@ -270,14 +270,13 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Trail Memory (seyreltme):** Cruise katlarının canavar yuvası `Formulas.trail_count(yuva, azaltma)` = `round_half_up(yuva × (1 − azaltma))`'dır; azaltma Trail Memory ile seviye başına 0.06 artar, tavanı 0.3'dur (20 → 14 yuva). **Katın toplam MonCoin ve NodeCoin'i değişmez:** öldürme başına düşüm `floor_coin_units(tüm yuvalar) / floor_coin_units(n yuva)` ile çarpılır (`Formulas.trail_coin_scale`). Böylece daha az düşman, daha az hasar ve daha hızlı geçiş demektir; daha az coin demek değildir.
 - **Ekonomi:** Cruise katı normal katla aynı MonCoin ve NodeCoin'i verir. Daha düşük bir başlangıç katı seçmek coin'i azaltmaz, artırır: aradaki katlar savaşılarak (Cruise) coin verir, yalnızca daha uzun sürer. `moncoin_growth` 1.24 olduğu için atlanan katların toplam coin'i başlangıç katının ~4–5 katlık geliri kadardı; Head Start bunun yerini alır.
 - **Respec güvenliği:** ordu her run güncel Node ağacıyla sıfırdan kurulur. Eski run'dan taşınan ordu ya da iade kuralı yoktur.
-- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.72 dk (Act 1–2); Endless'ta ~0.05 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
+- **Ölçülen tırmanış (simülasyon, 6 tohum):** Rekor Boss'un üstüne çıkış medyanı ~0.88 dk (Act 1–2); Endless'ta ~0.05 dk. Kabul ölçütü: en kötü tohumda medyan ≤ 5 dk.
 
 | Rekor Boss | Run | Tırmanış (dk, medyan) | Tırmanış (dk, en çok) | Atlanan kat (medyan) | Overrun kat (medyan) | Boss Pass (medyan) | Rekoru aşan run |
 |---|---|---|---|---|---|---|---|
-| F1–F50 | 217 | 0 | 1.3 | 30 | 0 | 3 | %100 |
-| F51–F100 | 135 | 0 | 0 | 80 | 0 | 8 | %100 |
-| F101–F150 | 12 | 0 | 0.2 | 100 | 5 | 11 | %66.7 |
-| F151–F200 | 5 | 0 | 0 | 170 | 0 | 17 | %100 |
+| F1–F50 | 147 | 0 | 1.3 | 30 | 0 | 3 | %100 |
+| F51–F100 | 67 | 0 | 0 | 80 | 0 | 8 | %100 |
+| F101–F150 | 32 | 0 | 1.3 | 10 | 10 | 12 | %65.6 |
 
 ### 2.5. Ölüm, Özet Ekranı ve Retreat
 
@@ -303,7 +302,7 @@ F200'ün üstünde (Endless) harita bölge 20'ninkidir. Kamera uzaklığı bölg
 - **Run Yorgunluğu (karar 12 Aralık 2026 (5), (6)):** run içinde girilen her yeni bölgede Stamina tüketimi ayrıca ×1 (`Formulas.run_fatigue_mult`; bölgenin kendi ×2.2 artışının üstüne). (6) ile çarpan 1'e indi (etkisiz): uzun katlarda dengeli build ikinci bölgesinde Stamina'sız kalıyordu; run'ı azalan iade ve Geç Yorgunluk sınırlar. Kural yerinde kalır, ayar olarak durur.
 - **Geç Yorgunluk (karar 12 Aralık 2026 (5), (6), "even the best build should end by ~15 min"):** run 540 sn'yi geçince tüketim her 30 sn'de iki katına çıkar (`Formulas.late_fatigue_mult`, run saati `run.time`; ilk kez olduğunda ipucu). Neden: Max Stamina'sı çok büyük, katları yavaş geçen can odaklı build'lerde kat iadesi tüketimi karşılıyor ve bölge tabanlı yorgunluk run'ı durduramıyordu (ölçüldü: Geç Yorgunluk olmadan en uzun run 16 dk). **HUD (karar (6), "show it clearly on the HUD so the run end does not feel arbitrary"):** Stamina satırında başlamadan önceki son dakikada turuncu geri sayım rozeti ("Tired in 20s"), başlayınca kırmızı tüketim çarpanı ("Tired ×2"); üstüne gelince kural yazar (`hud.gd::_update_fatigue`).
 - **Node'lar (Stamina dalı):** Endurance I–XI (Max Stamina), Steady Pace ve Deep Breath (tüketim azaltma).
-- **Simülasyon:** run'ların ~%38.6'i Stamina bitince, kalanı ölümle sona erer.
+- **Simülasyon:** run'ların ~%49.8'i Stamina bitince, kalanı ölümle sona erer.
 
 | Bölge | Katlar | Ad | Tüketim (Stamina/sn) | Element avantajı |
 |---|---|---|---|---|
@@ -364,7 +363,7 @@ Node'suz Max Stamina (Rekor Boss basamağı):
 - Standart Majimon'lar ön sıradakileri temizlemeden arka sıraya vuramaz.
 - Attack ağacındaki Backline Focus Node'u ile seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli Monster'lara odaklanabilir.
 - **Mouse Attack** (manuel tıklama veya Auto-Strike) ekranın herhangi bir noktasındaki düşmanlara — arka sıra dahil — doğrudan hasar verebilir.
-- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~7.81 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
+- **Element Kalkanı (Elemental Ward; Denge v5, kullanıcı kararı 10 Aralık 2026 (3)):** Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90; `Formulas.act2_ward`). **Fusion'lar ve Mouse tam vurur.** Böylece Fusion yapmayan, element kurmayan oyuncu Act 2'nin sonuna gidemez (sim: Fusion'sız oyuncu 25 saatte F190'da takılır, Fusion'lı oyuncu F200'e ~4.16 sa'te varır). Element Affinity Node'ları (§6) Fusion'ı iki elementin bonusuyla çarparak bu duvarın anahtarı olur.
 
 **Kesinleşen hedefleme kuralları:**
 
@@ -789,7 +788,7 @@ Her Majimon sınıfının kendine özgü bir düz vuruşu, vuruş etkisi ve beli
 
 ### 4.2. Sınıf Başına Tek MajiMon (karar 17 Aralık 2026, Round 47 A)
 
-- **Açılış:** NajiMon Awakening (Root) ile, diğer 8 sınıf **Unlock** Node'larıyla (1 MutateCoin) açılır. Açık her sınıf **her run'a tek MajiMon olarak, temel formda** gelir (`RunManager.start_army`, `sim.start_army`); NajiMon başlangıçtan beri oradadır.
+- **Açılış:** NajiMon Awakening (Root) ile, diğer 8 sınıf **Unlock** Node'larıyla (1 MutateCoin + açılış sırasına göre NodeCoin ücreti, §6.1) açılır. Açık her sınıf **her run'a tek MajiMon olarak, temel formda** gelir (`RunManager.start_army`, `sim.start_army`); NajiMon başlangıçtan beri oradadır.
 - **Birim alımı yoktur:** x1 / x10 / Max birim düğmeleri, birim fiyatı, "Owned" ve ordu sayısı, Auto Majimon anahtarı ve Revive durağının Auto-distribute düğmesi kalktı.
 - **Güç yalnızca Upgrade sekmesinden** (MajiMon Power, Skill Mastery, Pasif) ve Node / kart / mal çarpanlarından gelir. Eski ordunun birim sayısının yerini **birim eşdeğeri** alır: `n = 1 + 2.6 × L^0.67` (`Formulas.class_units`; L = sınıfın MajiMon Power seviyesi). Bu eğri eski sim oyuncusunun sınıf başına birim sayısına (F12 ~14, F50 ~37, F100 ~58) oturtuldu; böylece tek MajiMon eski ordunun yükünü taşır.
 - **Güç:** temel formun DPS'i `n × dmg × hız × CM × ORT` (§3.7). Sınıfın fiyat çarpanı (`classes.json` `price`, `price_step`) artık MajiMon Power satırının fiyatını belirler (Trainer I–III Node'ları bu satırların fiyatını düşürür).
@@ -1059,7 +1058,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 |---|---|---|---|---|---|
 | MonCoin (MC değil, "Mon") | float | Her öldürme: `MonCoinBase(F) × rol_coin × Π(1+moncoin_pct) × 10^R × (Lucky Drop ise ×2)`. Boss: ×10 (Milestone ek ×2). Run 0 MonCoin ile başlar (§2.4). | Realm Upgrade, birim, Evolve ücreti, Fusion ücreti | Silinir | Silinir |
 | NodeCoin (NC) | float | Her öldürme: `NodeCoinBase(F) × rol_coin × Π(1+nodecoin_pct) × 3^R × (Lucky Drop ise ×2)`. Boss ×10 (Milestone ek ×2). | Normal Node ağacı (NC Node'ları) | **Korunur** (anında profile yazılır) | Bakiye **sıfırlanır** |
-| MutateCoin (MC) | int | Bir Region Boss'u bu Rebirth döngüsünde **ilk kez** kesmek: 1 MC (Mutate Abundance I: 2, II: 3). Mutate Abundance II her Rebirth başında +2 MC. | Unlock ve Evolve Node'ları (her biri 1 MC) | Korunur | Bakiye sıfırlanır; harcananlar Node'larla birlikte sıfırlanır |
+| MutateCoin (MC) | int | Bir Region Boss'u bu Rebirth döngüsünde **ilk kez** kesmek: 1 MC (Mutate Abundance I: 2, II: 3). Mutate Abundance II her Rebirth başında +2 MC. | Unlock ve Evolve Node'ları (her biri 1 MC; Unlock ayrıca sırasına göre NodeCoin ister, §6.1) | Korunur | Bakiye sıfırlanır; harcananlar Node'larla birlikte sıfırlanır |
 | Rebirth Coin (RC) | int | Her Rebirth +1 RC. Endless'ta F200 üstü her yeni 10'luk Boss eşiğinin ilk kesimi +1 RC. | Rebirth ağacı; ağaç bitince Eternal Power | Korunur | **Korunur** (kalıcı) |
 
 - **Taban eğriler:** `MonCoinBase(F) = 1 × 1.24^(F−1)`, `NodeCoinBase(F) = 1.2 × 1.18^(F−1)` (Node Overflow ile taban 1.19).
@@ -1082,7 +1081,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 - **Hasar etkisi:** `M(L) = (1 + 0.1 × L) × 2^(L/10)`. Üs süreklidir; Godot'ta `pow(2.0, L / 10.0)`.
 - **Hero Vitality etkisi:** `V(L) = (1 + 0.1 × L) × 2^(L/10)`. Seviye alındığında Max HP artar; mevcut can da aynı miktarda artar (iyileştirme değildir, fark eklenir).
 - **Pasif etkisi:** `P(L) = 1 + 0.1 × L` (§4.4).
-- **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `20 + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (40 / 60 / 80 / 100), Upgrade Cap II +50 (250). Endless'ta tavan `+1 × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × 1.25^L)`).
+- **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `20 + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (5 seviye: 40 / 60 / 80 / 100 / 120), Upgrade Cap II +30 (5 seviye: 270; üst Node'u Upgrade Cap I; Round 56 D, karar 28 Aralık 2026: F30'dan F100'e hiçbir satır tavanda beklemesin). Endless'ta tavan `+1 × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × 1.25^L)`).
   - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve ve sonraki ★ aşamalarıdır (sınırsız, her biri ×1.6).
   - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve kısa "Lv 20/20 · At cap" der (uzun "Raise with Upgrade Cap node" ipucu satırın ve düğmenin üstüne gelince çıkar; ayrıntı metni satırı asla genişletmez, fiyat düğmeleri hep ekranda kalır: Round 54), düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
 - **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^0.3`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
@@ -1218,7 +1217,15 @@ Manuel alım her zaman mümkündür. Otomatik alımlar aynı bütçeyi kullandı
   - **Chance:** Light, Death.
 - **Satın alma koşulu:** bir Node'un ilk seviyesi için **üst Node'unun en az 1 seviyesi** alınmış olmalıdır. Seviyeler tek tek alınır.
 - **Kilit yok, fiyat sıralar (kullanıcı kararı 12 Aralık 2026 (2), §18):** üst basamak (Endurance II …) da alt basamağın 1 seviyesiyle açılır. Onu uzak tutan fiyattır: seviye merdiveni ve basamak kuralı (§6.3) üst basamağın ilk seviyesini alt basamağın son iki seviyesinin arasına koyar, ilk run'ın NodeCoin'i ona yetmez. (12 Aralık 2026'daki "alt basamak tam dolmadan açılmaz" kilidi kaldırıldı.)
-- **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir.
+- **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir; Unlock ayrıca NodeCoin ister (aşağıda).
+- **Alım sırasına göre fiyat (Round 56 D, karar 28 Aralık 2026):** bir element sınıfının Node'ları, o sınıfın **kaçıncı açıldığına** (yuva) göre fiyatlanır; oyuncu hangi sınıfı önce seçerse onunkiler ucuzdur, sonraki her sınıf daha pahalıdır (`Formulas.class_slot`, `Formulas.node_slot_cost`; `Profile.class_order`).
+  - **Unlock:** 1 MutateCoin + NodeCoin ücreti, açılış sırasıyla 0 / 2K / 13K / 80K / 500K / 3M / 20M / 120M.
+  - **Passive:** 1.5K / 97K / 1.8M / 20M / 150M / 2.1B / 24B / 510B.
+  - **Affinity:** ilk sınıfta 8.5K / 180K / 2.7M / 69M / 5.4B, sekizincide 2.1T / 23T / 410T / 12Qa / 870Qa (seviye 1–5).
+  - **Evolved Start:** 210M / 2.1B / 11B / 50B / 400B / 2.7T / 18T / 200T (NovajiMon'unki yuva dışıdır, kendi fiyatındadır).
+  - Karo gerçek fiyatını gösterir; henüz açılmamış sınıfın Node'ları sıradaki yuvanın fiyatını gösterir ve ayrıntı panelinde "her yeni MajiMon daha pahalıdır" satırı vardır (`ui.nodes.slot_note`).
+  - Profil sırayı ve her Node'a **gerçekten ödeneni** saklar (`Profile.node_paid`): respec tam olarak onu geri verir ve sırayı siler; şablon kendi sırasını yeniden oynar (`Profile.fill_template`); Rebirth sırayı siler. Eski kayıt (sürüm 1): sıra = ağaç sırası, yeniden ücret alınmaz, respec eski fiyatları geri verir (`SaveManager._to_v2`, `content.LEGACY_NODE_COSTS`).
+- **Üst Node'lar (Round 56 D):** `evolve_<sınıf>`'ın üst Node'u `unlock_<sınıf>`'tır (Passive değil: Evolve için Passive almak gerekmez; çizgi aradaki Passive karosunun çevresinden dolanır, `node_tree_screen.gd::link_points`); Air / Void / Death'in Unlock'u Fire / Earth / Light'ın Unlock'una bağlıdır. **NovajiMon Evolve** 20K NodeCoin'dir, MutateCoin istemez.
 - **Ne zaman alınır:** yalnızca Node ekranında, yani run dışında (ölüm, Retreat veya Rebirth sonrası).
 - **Respec (ücretsiz):** Node ekranında "Sıfırla" Root dışındaki bütün Node'ların NC ve MC bedelini tam iade eder. Respec yalnızca **run'lar arasında** yapılır. Run içinde ağaç değişmez; böylece run'daki birim fiyatı, Second Wind ve pasiflerle ilgili belirsizlik oluşmaz (inceleme s.8).
 - **5 Node Template:** oyuncu mevcut ağacını 5 yuvadan birine kaydeder. "Uygula" respec yapar ve şablondaki Node'ları **en ucuzdan başlayarak** bakiye yettiğince alır. Auto-Node Architect (Rebirth) bunu her run sonunda otomatik yapar.
@@ -1252,7 +1259,7 @@ Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyu
 - **Basamak kuralı (kullanıcı kararı 10 Aralık 2026 (2), §18):** aynı ailenin bir üst basamağı doğrudan alt basamağa bağlıysa (Endurance I → II → … → XI, Majimon Might I → II), üst basamağın **ilk seviyesinin fiyatı, alt basamağın son iki seviyesinin fiyatları arasındadır** (5 seviyeli Node'da 4. ile 5. seviye arası). Böylece alt basamağı dört seviye alan oyuncu "biraz daha verip üst basamağı açayım mı" seçimini yapar; alt basamak neredeyse dolmadan üst basamağa para yetmez. Hesap (12 Aralık 2026 (2)): alt basamağın merdiveni önce kurulur; üst basamağın hedef kattan gelen ilk fiyatı alt basamağın sondan bir önceki seviyesini geçmiyorsa ikisinin geometrik ortasına çekilir; ham fiyat alt basamağın son seviyesini bir merdiven adımından az aşıyorsa da araya çekilir (12 Aralık 2026 (3): fiyat eğrisi gerilince Endurance VI–IX kuralın dışına taşıyordu; `content.apply_ladders`). Çok daha yüksekse (NajiMon Mastery II gibi 2. kademe duvarları, Critical Power III) o kalır.
 - **2. kademe duvarları (12 Aralık 2026 (3), test raporunun önerisi 3):** Sharp Click II, Vitality II, Regeneration II ve NajiMon Mastery II'nin seviye hedef katları F37–43'e indi (`content.NODE_LEVEL_TF_FIX`); bir önceki anlamlı alımın ~×10–30'u kadardır (önce ×100'ün üstü, oyuncu ~2 saat anlamlı bir şey alamıyordu). Fiyat eğrisinin F10 sonrası gerilmesi 0.8, tf 10–35 arasında yükselip sonra sabit kalan kaldırması +0.6 (log10) olur (14 Aralık 2026 (2), MC Round 28: önce tf 10–20; F30 duvarı); ilk Node'lar (tf ≤ 10) değişmez. Bitirilen bölgeler atlanınca Act 1 2.1 saate inmişti; yalnızca gerilmeyle yapılınca F90 duvarı 14 run'a çıktı. Resolve yük başına 0.15 (önce 0.05). Steady Pace seviye başına −%10'dur (önce −%5).
 - **Endurance III istisnası (kullanıcı kararı 12 Aralık 2026 (4)):** basamak kuralı korunur, yalnızca Endurance III'ün ilk seviyesi Endurance II'nin **son** seviyesinin ×2 katıdır (`content.CHAIN_ABOVE`; 4.1K → 8.2K) ve etkisi seviye başına +%50'dir (önce +%100): Endurance II dolmadan III'e para yetmez ve tek bir Node oyunu kırmaz. Endurance IV ve sonrası kurala göre III'ün son iki seviyesinin arasındadır.
-- **Seviye sayısı (kullanıcı kararı 12 Aralık 2026 (2), §18):** Node'lar 1, 2, 3, 4 ya da 5 seviyelidir (1 seviyeli 48, 2 seviyeli 7, 3 seviyeli 21, 4 seviyeli 13, 5 seviyeli 39); oyuncu her Node'da 5 seviye almaz. Seviye sayısı değişen Node'larda toplam etki korunur, seviye başına değer büyür (örn. Endurance V: 2 × %100, Crit Chance I: 2 × %5; `content.RELEVEL`).
+- **Seviye sayısı (kullanıcı kararı 12 Aralık 2026 (2), §18):** Node'lar 1, 2, 3, 4 ya da 5 seviyelidir (1 seviyeli 48, 2 seviyeli 7, 3 seviyeli 20, 4 seviyeli 12, 5 seviyeli 41); oyuncu her Node'da 5 seviye almaz. Seviye sayısı değişen Node'larda toplam etki korunur, seviye başına değer büyür (örn. Endurance V: 2 × %100, Crit Chance I: 2 × %5; `content.RELEVEL`).
 - **Oyun başı (karar §18):** ilk Node'lar 1–2 NodeCoin'dir (Endurance I ve Sharp Click I'in ilk seviyeleri 1 NC); fiyatlar hedef katla birlikte üstel büyür.
 - **Yuvarlama:**
   - 100'ün altı tam sayıya yuvarlanır.
@@ -1264,24 +1271,24 @@ Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyu
 | Dal | Node | MC Node | NC seviyesi | Tüm NC seviyeleri toplam bedeli |
 |---|---|---|---|---|
 | Root | 1 | 0 | 1 | 1 |
-| NajiMon | 4 | 1 | 10 | 14.4M |
+| NajiMon | 4 | 0 | 11 | 14.4M |
 | Stamina | 13 | 0 | 53 | 1.38T |
-| Health | 20 | 4 | 50 | 35.5Qa |
+| Health | 20 | 4 | 50 | 34.9Qa |
 | Attack | 21 | 4 | 55 | 123Qa |
-| Utility | 29 | 4 | 79 | 4.87Qa |
-| Chance | 23 | 4 | 54 | 265Qa |
+| Utility | 29 | 4 | 82 | 5.41Qa |
+| Chance | 23 | 4 | 54 | 260Qa |
 | Pact | 11 | 0 | 23 | 203B |
 | Echo | 6 | 0 | 30 | 84.8Qa |
-| **Toplam** | 128 | 17 | 355 | 513Qa |
+| **Toplam** | 128 | 16 | 359 | 508Qa |
 
 ### 6.4. MutateCoin Bütçesi
 
-- **Act 1 bütçesi:** 10 Region Boss (F10…F100) → **10 MC**. 8 element Unlock + 9 Evolve (NovajiMon dahil) = **17 MC**. Act 1'de oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar (inceleme s.3).
+- **Act 1 bütçesi:** 10 Region Boss (F10…F100) → **10 MC**. 8 element Unlock + 8 Evolve = **16 MC** (NovajiMon Evolve NodeCoin ile alınır, Round 56 D). Act 1'de oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar (inceleme s.3); sim'in oyuncusu F90'a 6 MajiMon ve 4–5 Evolved ile gelir.
 - **Act 2 bütçesi:**
   - Her Rebirth döngüsünde Boss'ların ilk kesim hakları yenilenir.
   - Mutate Abundance I (2 MC/Boss) ve II (3 MC/Boss, +2 MC/Rebirth) ile tüm ağaç 1–2 döngüde tamamlanır.
   - Remembered Path korunan Boss'ların MC'sini Rebirth anında verir (§7.3).
-- **Simülasyonun MC sırası (önerilen varsayılan):** Fire, Light, Fire Evolve, Death, Light Evolve, Air, Death Evolve, Air Evolve, NovajiMon Evolve, sonra kalanlar. Oyuncu bunu serbestçe değiştirir; simülasyon farklı sıralarla da akış kurallarını sağlar.
+- **Simülasyonun MC sırası (önerilen varsayılan):** Fire, Light, Fire Evolve, Water, Light Evolve, Earth, Water Evolve, Death, Earth Evolve, Air, sonra kalanlar; sıradaki Unlock'un NodeCoin ücreti yetmiyorsa MutateCoin onu bekler (`sim.buy_mc_nodes`). Oyuncu bunu serbestçe değiştirir; simülasyon farklı sıralarla da akış kurallarını sağlar.
 
 ### 6.5. Dal Tabloları
 
@@ -1300,7 +1307,7 @@ Sütunlar:
 | MajiMon Awakening | `awakening` | — | 1 | NC | 1 | 1 | NajiMon satın almayı açar; ağacın dallarını görünür kılar. | (0,0) |
 | NajiMon Mastery I | `naji_mastery_1` | MajiMon Awakening | 5 | NC | 65 / 210 / 930 / 3K / 9.8K | 10 / 10 / 20 / 20 / 20 | NajiMon/NovajiMon hasarı +%20, saldırı hızı +%5 (seviye başına). | (1,-1) |
 | NajiMon Mastery II | `naji_mastery_2` | NajiMon Mastery I | 4 | NC | 540K / 1.1M / 2.7M / 7.3M | 42.5 / 46 / 50 / 54 | NajiMon/NovajiMon hasarı +%50, saldırı hızı +%10 (seviye başına). | (2,-2) |
-| NovajiMon Evolve | `novaji_evolve` | NajiMon Mastery II | 1 | MC | 1 MC | — | NajiMon → NovajiMon Evolve'unu açar. | (3,-3) |
+| NovajiMon Evolve | `novaji_evolve` | NajiMon Mastery II | 1 | NC | 20K | — | NajiMon → NovajiMon Evolve'unu açar. | (3,-3) |
 | Evolved Start: NovajiMon | `evo_start_naji` | NovajiMon Evolve | 1 | NC | 2.7M | — | Her run NajiMon, Evolved formu NovajiMon olarak (★1) başlar. | (4,-3) |
 
 #### Stamina Gövdesi (Kuzey-Batı)
@@ -1331,20 +1338,20 @@ Sütunlar:
 | Unlock: WajiMon | `unlock_water` | Vitality I | 1 | MC | 1 MC | — | WajiMon sınıfını açar. | (1,-2) |
 | Regeneration II | `regen_2` | Regeneration I | 5 | NC | 200K / 490K / 920K / 1.7M / 3.2M | 40 / 42 / 44 / 46 / 48 | Tüm Health Regen etkisi +%25 (seviye başına; can yenilemeyi çarpar). | (-1,-3) |
 | Vitality II | `vitality_2` | Trainer I | 5 | NC | 130K / 250K / 490K / 960K / 1.9M | 37 / 39 / 41 / 43 / 46 | Ana karakter Max HP +%35 (seviye başına). | (0,-3) |
-| WajiMon Passive | `water_passive` | Unlock: WajiMon | 1 | NC | 310B | 103 | WajiMon Health Regen pasifini açar (Upgrade menüsünde geliştirilir). | (1,-3) |
+| WajiMon Passive | `water_passive` | Unlock: WajiMon | 1 | NC | 1.5K | 22 | WajiMon Health Regen pasifini açar (Upgrade menüsünde geliştirilir). | (1,-3) |
 | Unlock: LiajiMon | `unlock_life` | Regeneration II | 1 | MC | 1 MC | — | LiajiMon sınıfını açar. | (-1,-4) |
 | Trainer II | `recruit_2` | Vitality II | 2 | NC | 5.7M / 9.1M | 53 / 53 | MajiMon Power satırlarının fiyatı -%10 (seviye başına). | (0,-4) |
-| Evolve: TsujiMon | `evolve_water` | WajiMon Passive | 1 | MC | 1 MC | — | WajiMon → TsujiMon Evolve'unu açar. | (1,-4) |
-| LiajiMon Passive | `life_passive` | Unlock: LiajiMon | 1 | NC | 640B | 106 | LiajiMon Max HP pasifini açar. | (-1,-5) |
+| Evolve: TsujiMon | `evolve_water` | Unlock: WajiMon | 1 | MC | 1 MC | — | WajiMon → TsujiMon Evolve'unu açar. | (1,-4) |
+| LiajiMon Passive | `life_passive` | Unlock: LiajiMon | 1 | NC | 1.5K | 22 | LiajiMon Max HP pasifini açar. | (-1,-5) |
 | Vitality III | `vitality_3` | Trainer II | 2 | NC | 2.8B / 5.4B | 79 / 82 | Ana karakter Max HP +%125 (seviye başına). | (0,-5) |
-| Evolve: VerjiMon | `evolve_life` | LiajiMon Passive | 1 | MC | 1 MC | — | LiajiMon → VerjiMon Evolve'unu açar. | (-1,-6) |
+| Evolve: VerjiMon | `evolve_life` | Unlock: LiajiMon | 1 | MC | 1 MC | — | LiajiMon → VerjiMon Evolve'unu açar. | (-1,-6) |
 | Second Wind | `second_wind` | Vitality III | 1 | NC | 5.4B | 82 | Her run'da 1 kez can 0'a inince %30 HP ile hayatta kalır. | (0,-6) |
 | Vitality IV | `vitality_4` | Second Wind | 4 | NC | 61T / 98T / 160T / 260T | — / — / — / — | Ana karakter Max HP +%100 (seviye başına). | (0,-7) |
 | Trainer III | `recruit_3` | Second Wind | 5 | NC | 2.2Qa / 3.5Qa / 5.6Qa / 9Qa / 14Qa | — / — / — / — / — | MajiMon Power satırlarının fiyatı -%5 (seviye başına). | (1,-7) |
-| Water Affinity | `water_affinity` | Evolve: TsujiMon | 5 | NC | 180K / 5.7M / 210M / 24B / 3.4T | 38 / 53 / 70 / 90 / 113 | Su elementinin hasarı +%40 (seviye başına): WajiMon, Evolved formu ve Su içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,-5) |
-| Life Affinity | `life_affinity` | Evolve: VerjiMon | 5 | NC | 33M / 890M / 35B / 2.7T / 660T | 60 / 75 / 92 / 112 / 135 | Yaşam elementinin hasarı +%40 (seviye başına): LiajiMon, Evolved formu ve Yaşam içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-1,-7) |
-| Evolved Start: TsujiMon | `evo_start_water` | Water Affinity | 1 | NC | 2.1B | — | Her run WajiMon, Evolved formu TsujiMon olarak (★1) başlar. | (1,-6) |
-| Evolved Start: VerjiMon | `evo_start_life` | Life Affinity | 1 | NC | 150B | — | Her run LiajiMon, Evolved formu VerjiMon olarak (★1) başlar. | (-1,-8) |
+| Water Affinity | `water_affinity` | Evolve: TsujiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Su elementinin hasarı +%40 (seviye başına): WajiMon, Evolved formu ve Su içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,-5) |
+| Life Affinity | `life_affinity` | Evolve: VerjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Yaşam elementinin hasarı +%40 (seviye başına): LiajiMon, Evolved formu ve Yaşam içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-1,-7) |
+| Evolved Start: TsujiMon | `evo_start_water` | Water Affinity | 1 | NC | 210M | 70 | Her run WajiMon, Evolved formu TsujiMon olarak (★1) başlar. | (1,-6) |
+| Evolved Start: VerjiMon | `evo_start_life` | Life Affinity | 1 | NC | 210M | 70 | Her run LiajiMon, Evolved formu VerjiMon olarak (★1) başlar. | (-1,-8) |
 
 #### Attack (Doğu) — Fire, Air
 
@@ -1356,21 +1363,21 @@ Sütunlar:
 | Unlock: FajiMon | `unlock_fire` | Sharp Click I | 1 | MC | 1 MC | — | FajiMon sınıfını açar. | (2,1) |
 | Sharp Click II | `sharp_click_2` | Auto-Strike | 4 | NC | 180K / 340K / 650K / 1.2M | 38 / 40 / 42 / 45 | Mouse Attack hasarı +%50 (seviye başına). | (3,-1) |
 | Majimon Might I | `majimon_might_1` | Swift Strike I | 5 | NC | 320K / 580K / 1M / 1.8M / 3.2M | 40 / 40 / 43 / 45 / 46 | Tüm Majimon'ların düz vuruş ve skill hasarı +%25 (seviye başına). | (3,0) |
-| FajiMon Passive | `fire_passive` | Unlock: FajiMon | 1 | NC | 190B | 101 | FajiMon Attack % pasifini açar. | (3,1) |
+| FajiMon Passive | `fire_passive` | Unlock: FajiMon | 1 | NC | 1.5K | 22 | FajiMon Attack % pasifini açar. | (3,1) |
 | Backline Focus | `backline_focus` | Sharp Click II | 3 | NC | 5.7M / 9.1M / 15M | 53 / 53 / 53 | Seçilen 1 / 2 / 3 Majimon sınıfı doğrudan arka sıradaki menzilli düşmanlara odaklanır. | (4,-1) |
 | Majimon Might II | `majimon_might_2` | Majimon Might I | 3 | NC | 5.7M / 48M / 150M | 53 / 62 / 68 | Tüm Majimon hasarı +%75 (seviye başına). | (4,0) |
-| Evolve: InfajiMon | `evolve_fire` | FajiMon Passive | 1 | MC | 1 MC | — | FajiMon → InfajiMon Evolve'unu açar. | (4,1) |
-| Unlock: AajiMon | `unlock_air` | FajiMon Passive | 1 | MC | 1 MC | — | AajiMon sınıfını açar. | (4,2) |
+| Evolve: InfajiMon | `evolve_fire` | Unlock: FajiMon | 1 | MC | 1 MC | — | FajiMon → InfajiMon Evolve'unu açar. | (4,1) |
+| Unlock: AajiMon | `unlock_air` | Unlock: FajiMon | 1 | MC | 1 MC | — | AajiMon sınıfını açar. | (4,2) |
 | Swift Strike II | `swift_strike_2` | Backline Focus | 3 | NC | 370M / 890M / 2.1B | 72 / 75 / 78 | Mouse ve tüm Majimon Attack Speed +%25 (seviye başına). | (5,-1) |
 | Skill Haste I | `skill_haste_1` | Majimon Might II | 5 | NC | 5.4B / 8.6B / 14B / 22B / 35B | 82 / 82 / 82 / 82 / 82 | Majimon skill bekleme süresi -%5 (seviye başına). | (5,0) |
-| AajiMon Passive | `air_passive` | Unlock: AajiMon | 1 | NC | 510B | 105 | AajiMon Attack Speed % pasifini açar. | (5,2) |
+| AajiMon Passive | `air_passive` | Unlock: AajiMon | 1 | NC | 1.5K | 22 | AajiMon Attack Speed % pasifini açar. | (5,2) |
 | Majimon Might III | `majimon_might_3` | Skill Haste I | 3 | NC | 9.4B / 50B / 110B | 85 / 94 / 98 | Tüm Majimon hasarı +%125 (seviye başına). | (6,0) |
-| Evolve: HurjiMon | `evolve_air` | AajiMon Passive | 1 | MC | 1 MC | — | AajiMon → HurjiMon Evolve'unu açar. | (6,2) |
+| Evolve: HurjiMon | `evolve_air` | Unlock: AajiMon | 1 | MC | 1 MC | — | AajiMon → HurjiMon Evolve'unu açar. | (6,2) |
 | Skill Haste II | `skill_haste_2` | Majimon Might III | 3 | NC | 24Qa / 38Qa / 61Qa | — / — / — | Skill bekleme süresi -%10 (seviye başına; toplam tavan -%55). | (7,0) |
-| Fire Affinity | `fire_affinity` | Evolve: InfajiMon | 5 | NC | 16K / 920K / 48M / 5.4B / 510B | 30 / 45 / 62 / 82 / 105 | Ateş elementinin hasarı +%40 (seviye başına): FajiMon, Evolved formu ve Ateş içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (5,1) |
-| Air Affinity | `air_affinity` | Evolve: HurjiMon | 5 | NC | 9.4M / 210M / 14B / 820B / 200T | 55 / 70 / 87 / 107 / 130 | Hava elementinin hasarı +%40 (seviye başına): AajiMon, Evolved formu ve Hava içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (7,2) |
-| Evolved Start: InfajiMon | `evo_start_fire` | Fire Affinity | 1 | NC | 210M | — | Her run FajiMon, Evolved formu InfajiMon olarak (★1) başlar. | (6,1) |
-| Evolved Start: HurjiMon | `evo_start_air` | Air Affinity | 1 | NC | 61B | — | Her run AajiMon, Evolved formu HurjiMon olarak (★1) başlar. | (8,2) |
+| Fire Affinity | `fire_affinity` | Evolve: InfajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Ateş elementinin hasarı +%40 (seviye başına): FajiMon, Evolved formu ve Ateş içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (5,1) |
+| Air Affinity | `air_affinity` | Evolve: HurjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Hava elementinin hasarı +%40 (seviye başına): AajiMon, Evolved formu ve Hava içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (7,2) |
+| Evolved Start: InfajiMon | `evo_start_fire` | Fire Affinity | 1 | NC | 210M | 70 | Her run FajiMon, Evolved formu InfajiMon olarak (★1) başlar. | (6,1) |
+| Evolved Start: HurjiMon | `evo_start_air` | Air Affinity | 1 | NC | 210M | 70 | Her run AajiMon, Evolved formu HurjiMon olarak (★1) başlar. | (8,2) |
 
 #### Utility (Batı) — Earth, Void
 
@@ -1385,26 +1392,26 @@ Sütunlar:
 | Auto Floor Start | `auto_wave_start` | Auto-Upgrade | 1 | NC | 29K | — | Revive'dan sonra, otomatik alım harcayınca kat kendiliğinden başlar (Auto şeridinden aç/kapa). | (-5,-2) |
 | Coin Gain II | `coin_gain_2` | Crowd Density I | 5 | NC | 1.4M / 2.2M / 3.5M / 5.6M / 9M | 47 / 48 / 49 / 50 / 50 | MonCoin kazanımı +%35 (seviye başına). | (-3,0) |
 | Unlock: EajiMon | `unlock_earth` | Blast Radius I | 1 | MC | 1 MC | — | EajiMon sınıfını açar. | (-3,1) |
-| Upgrade Cap I | `upgrade_cap_1` | Armor I | 4 | NC | 930 / 4.5K / 18K / 72K | 20 / 26 / 31 / 37 | Realm Upgrade tavanı +20 (seviye başına; 20 → 40 → 60 → 80 → 100). Tavandaki satır bu Node olmadan yükselmez. | (-3,-2) |
+| Upgrade Cap I | `upgrade_cap_1` | Armor I | 5 | NC | 340 / 3.3K / 13K / 52K / 69M | 16 / 25 / 31 / 37 / 64 | Realm Upgrade tavanı +20 (seviye başına; 20 → 40 → 60 → 80 → 100 → 120). Tavandaki satır bu Node olmadan yükselmez. | (-3,-2) |
 | Node Harvester I | `node_harvester_1` | Coin Gain II | 4 | NC | 2.7M / 5.7M / 9.1M / 15M | 50 / 53 / 53 / 53 | NodeCoin kazanımı +%25 (seviye başına). | (-4,0) |
-| EajiMon Passive | `earth_passive` | Unlock: EajiMon | 1 | NC | 400B | 104 | EajiMon Armor pasifini açar. | (-4,1) |
+| EajiMon Passive | `earth_passive` | Unlock: EajiMon | 1 | NC | 1.5K | 22 | EajiMon Armor pasifini açar. | (-4,1) |
 | Head Start II | `head_start_2` | Head Start I | 3 | NC | 1.8M / 7.2M / 29M | 48 / 56 / 64 | Run, başlangıç katının 8 katlık MonCoin geliriyle daha başlar (seviye başına). | (-4,-1) |
 | Swift March | `swift_march` | Node Harvester I | 1 | NC | 5.7M | 53 | Kat geçişi 2 sn → 0,5 sn olur. | (-5,0) |
-| Evolve: QuajiMon | `evolve_earth` | EajiMon Passive | 1 | MC | 1 MC | — | EajiMon → QuajiMon Evolve'unu açar. | (-5,1) |
-| Unlock: VajiMon | `unlock_void` | EajiMon Passive | 1 | MC | 1 MC | — | VajiMon sınıfını açar. | (-5,2) |
+| Evolve: QuajiMon | `evolve_earth` | Unlock: EajiMon | 1 | MC | 1 MC | — | EajiMon → QuajiMon Evolve'unu açar. | (-5,1) |
+| Unlock: VajiMon | `unlock_void` | Unlock: EajiMon | 1 | MC | 1 MC | — | VajiMon sınıfını açar. | (-5,2) |
 | Enemy Rush | `wave_rush` | Head Start II | 3 | NC | 370M / 670M / 1.6B | 72 / 74 / 77 | Düşman yürüyüş hızı +%20 (seviye başına; hızlı farm için). | (-6,-1) |
 | Node Harvester II | `node_harvester_2` | Swift March | 5 | NC | 370M / 590M / 1.2B / 1.9B / 3B | 72 / 73 / 76 / 77 / 79 | NodeCoin kazanımı +%35 (seviye başına). | (-6,0) |
-| VajiMon Passive | `void_passive` | Unlock: VajiMon | 1 | NC | 820B | 107 | VajiMon Mouse Attack alanı pasifini açar. | (-6,2) |
+| VajiMon Passive | `void_passive` | Unlock: VajiMon | 1 | NC | 1.5K | 22 | VajiMon Mouse Attack alanı pasifini açar. | (-6,2) |
 | Merge Mastery | `merge_mastery` | Enemy Rush | 5 | NC | 5.4B / 8.6B / 14B / 22B / 35B | 82 / 82 / 82 / 82 / 82 | Evolve ve sonraki her ★ aşamasının MonCoin fiyatı -%8 (seviye başına). | (-7,-1) |
 | Coin Gain III | `coin_gain_3` | Node Harvester II | 3 | NC | 5.4B / 8.6B / 42B | 82 / 84 / 93 | MonCoin kazanımı +%100 (seviye başına). | (-7,0) |
-| Evolve: SinjiMon | `evolve_void` | VajiMon Passive | 1 | MC | 1 MC | — | VajiMon → SinjiMon Evolve'unu açar. | (-7,2) |
+| Evolve: SinjiMon | `evolve_void` | Unlock: VajiMon | 1 | MC | 1 MC | — | VajiMon → SinjiMon Evolve'unu açar. | (-7,2) |
 | Head Start III | `head_start_3` | Merge Mastery | 2 | NC | 9.4B / 150B | 85 / 100 | Run, başlangıç katının 20 katlık MonCoin geliriyle daha başlar (seviye başına). | (-8,-1) |
 | Fusion Synergy (Act 1'de mühürlü) | `fusion_synergy` | Coin Gain III | 5 | NC | 200T / 320T / 510T / 820T / 1.3Qa | — / — / — / — / — | Fusion'a aktarılan güç +%5 (seviye başına; %100 → %125). Act 1'de mühürlüdür. | (-8,0) |
-| Upgrade Cap II | `upgrade_cap_2` | Head Start III | 3 | NC | 5.4B / 73B / 3.4T | 82 / 96 / 113 | Realm Upgrade tavanı +50 (seviye başına; 100 → 250). Endless'ta tavan her katta +1 esner. | (-9,-1) |
-| Earth Affinity | `earth_affinity` | Evolve: QuajiMon | 5 | NC | 490K / 16M / 670M / 50B / 9T | 42 / 57 / 74 / 94 / 117 | Toprak elementinin hasarı +%40 (seviye başına): EajiMon, Evolved formu ve Toprak içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-6,1) |
-| Void Affinity | `void_affinity` | Evolve: SinjiMon | 5 | NC | 69M / 2.8B / 73B / 7.1T / 1.7Qa | 64 / 79 / 96 / 116 / 139 | Boşluk elementinin hasarı +%40 (seviye başına): VajiMon, Evolved formu ve Boşluk içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-8,2) |
-| Evolved Start: QuajiMon | `evo_start_earth` | Earth Affinity | 1 | NC | 5.4B | — | Her run EajiMon, Evolved formu QuajiMon olarak (★1) başlar. | (-7,1) |
-| Evolved Start: SinjiMon | `evo_start_void` | Void Affinity | 1 | NC | 400B | — | Her run VajiMon, Evolved formu SinjiMon olarak (★1) başlar. | (-9,2) |
+| Upgrade Cap II | `upgrade_cap_2` | Upgrade Cap I | 5 | NC | 17B / 150B / 2.7T / 61T / 2.2Qa | 88 / 100 / 112 / 125 / 140 | Realm Upgrade tavanı +30 (seviye başına; 120 → 270). Endless'ta tavan her katta +1 esner. | (-4,-3) |
+| Earth Affinity | `earth_affinity` | Evolve: QuajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Toprak elementinin hasarı +%40 (seviye başına): EajiMon, Evolved formu ve Toprak içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-6,1) |
+| Void Affinity | `void_affinity` | Evolve: SinjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Boşluk elementinin hasarı +%40 (seviye başına): VajiMon, Evolved formu ve Boşluk içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (-8,2) |
+| Evolved Start: QuajiMon | `evo_start_earth` | Earth Affinity | 1 | NC | 210M | 70 | Her run EajiMon, Evolved formu QuajiMon olarak (★1) başlar. | (-7,1) |
+| Evolved Start: SinjiMon | `evo_start_void` | Void Affinity | 1 | NC | 210M | 70 | Her run VajiMon, Evolved formu SinjiMon olarak (★1) başlar. | (-9,2) |
 
 #### Chance (Güney) — Light, Death
 
@@ -1417,22 +1424,22 @@ Sütunlar:
 | Lucky Drop I | `lucky_drop_1` | Crit Power I | 5 | NC | 2.7M / 4.3M / 6.9M / 11M / 18M | 50 / 50 / 53 / 53 / 53 | Düşman ölünce %5 şansla (seviye başına) 2x MonCoin & NodeCoin düşer. | (0,3) |
 | Card Reroll | `card_reroll` | Card Luck I | 3 | NC | 5.7M / 9.1M / 15M | 53 / 53 / 53 | Her kart seçiminde 1 / 2 / 3 ücretsiz yenileme hakkı. | (-1,3) |
 | Auto-Pick Cards | `auto_pick_cards` | Card Luck I | 1 | NC | 920K | 45 | Kart hakkı gelince seçim ekranı açılmadan teklifin en yüksek nadirlikteki kartı alınır (eşitlikte en soldaki; Reroll kullanılmaz). Realm Auto şeridinde aç/kapa. | (-2,3) |
-| LajiMon Passive | `light_passive` | Unlock: LajiMon | 1 | NC | 250B | 102 | LajiMon Crit Chance pasifini açar. | (1,3) |
+| LajiMon Passive | `light_passive` | Unlock: LajiMon | 1 | NC | 1.5K | 22 | LajiMon Crit Chance pasifini açar. | (1,3) |
 | Crit Chance II | `crit_chance_2` | Lucky Drop I | 3 | NC | 150M / 370M / 890M | 68 / 72 / 75 | Crit Chance +%5 (seviye başına; toplam tavan %100). | (0,4) |
 | Trail Memory | `trail_memory` | Card Reroll | 3 | NC | 5.7M / 9.1M / 15M | 53 / 53 / 53 | Geçilmiş katlarda (Rekor Boss'a kadar) canavar sayısı -%10 (seviye başına; 20 → 14). Katın toplam MonCoin ve NodeCoin'i değişmez. | (-1,4) |
-| Evolve: RadjiMon | `evolve_light` | LajiMon Passive | 1 | MC | 1 MC | — | LajiMon → RadjiMon Evolve'unu açar. | (1,4) |
-| Unlock: DajiMon | `unlock_death` | LajiMon Passive | 1 | MC | 1 MC | — | DajiMon sınıfını açar. | (2,4) |
+| Evolve: RadjiMon | `evolve_light` | Unlock: LajiMon | 1 | MC | 1 MC | — | LajiMon → RadjiMon Evolve'unu açar. | (1,4) |
+| Unlock: DajiMon | `unlock_death` | Unlock: LajiMon | 1 | MC | 1 MC | — | DajiMon sınıfını açar. | (2,4) |
 | Crit Power II | `crit_power_2` | Crit Chance II | 5 | NC | 670M / 1.2B / 1.9B / 3B / 4.8B | 74 / 76 / 77 / 79 / 79 | Crit Damage +0.35x (seviye başına). | (0,5) |
 | Card Choice +1 | `card_choice` | Trail Memory | 1 | NC | 5.4B | 82 | Kart seçiminde 3 yerine 4 kart sunulur. | (-1,5) |
-| DajiMon Passive | `death_passive` | Unlock: DajiMon | 1 | NC | 1T | 108 | DajiMon Crit Damage pasifini açar. | (2,5) |
+| DajiMon Passive | `death_passive` | Unlock: DajiMon | 1 | NC | 1.5K | 22 | DajiMon Crit Damage pasifini açar. | (2,5) |
 | Crit Power III | `crit_power_3` | Crit Power II | 3 | NC | 110B / 1.3T / 2.1T | 98 / 109 / 111 | Crit Damage +1.25x (seviye başına). | (0,6) |
 | Card Luck II | `card_luck_2` | Card Choice +1 | 5 | NC | 5.4B / 8.6B / 14B / 22B / 35B | 82 / 82 / 82 / 82 / 82 | Kart nadirlik ağırlığı: Common -3, Uncommon -1.6, Rare +0.4, Epic +2.2, Legendary +1.6, Mythic +0.4 (seviye başına). | (-1,6) |
-| Evolve: ReajiMon | `evolve_death` | DajiMon Passive | 1 | MC | 1 MC | — | DajiMon → ReajiMon Evolve'unu açar. | (2,6) |
-| Light Affinity | `light_affinity` | Evolve: RadjiMon | 5 | NC | 54K / 2.2M / 100M / 11B / 1.3T | 34 / 49 / 66 / 86 / 109 | Işık elementinin hasarı +%40 (seviye başına): LajiMon, Evolved formu ve Işık içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,5) |
-| Death Affinity | `death_affinity` | Evolve: ReajiMon | 5 | NC | 150M / 6.5B / 150B / 18T / 4.5Qa | 68 / 83 / 100 / 120 / 143 | Ölüm elementinin hasarı +%40 (seviye başına): DajiMon, Evolved formu ve Ölüm içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (2,7) |
+| Evolve: ReajiMon | `evolve_death` | Unlock: DajiMon | 1 | MC | 1 MC | — | DajiMon → ReajiMon Evolve'unu açar. | (2,6) |
+| Light Affinity | `light_affinity` | Evolve: RadjiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Işık elementinin hasarı +%40 (seviye başına): LajiMon, Evolved formu ve Işık içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (1,5) |
+| Death Affinity | `death_affinity` | Evolve: ReajiMon | 5 | NC | 8.5K / 180K / 2.7M / 69M / 5.4B | 28 / 38 / 50 / 64 / 82 | Ölüm elementinin hasarı +%40 (seviye başına): DajiMon, Evolved formu ve Ölüm içeren her Fusion. Fusion iki elementinin bonusunu da çarparak alır. | (2,7) |
 | Double Card | `double_card` | Card Luck II | 1 | NC | 260Qa | — | Boss kesince %20 şansla aynı tekliften 2. bir kart seçme hakkı. | (-1,7) |
-| Evolved Start: RadjiMon | `evo_start_light` | Light Affinity | 1 | NC | 670M | — | Her run LajiMon, Evolved formu RadjiMon olarak (★1) başlar. | (1,6) |
-| Evolved Start: ReajiMon | `evo_start_death` | Death Affinity | 1 | NC | 1T | — | Her run DajiMon, Evolved formu ReajiMon olarak (★1) başlar. | (2,8) |
+| Evolved Start: RadjiMon | `evo_start_light` | Light Affinity | 1 | NC | 210M | 70 | Her run LajiMon, Evolved formu RadjiMon olarak (★1) başlar. | (1,6) |
+| Evolved Start: ReajiMon | `evo_start_death` | Death Affinity | 1 | NC | 210M | 70 | Her run DajiMon, Evolved formu ReajiMon olarak (★1) başlar. | (2,8) |
 
 #### Pact (Güney-Doğu) — sınıf bağları ve ödünleşimli yollar
 
@@ -1602,7 +1609,7 @@ Sütunlar:
   - Her seviye düşmanı 2 kat geri çeker, ama yük yalnızca rekorun 10 kat bandında kazanılır.
   - Oyuncu rekoru geçemiyorsa band içindeki Boss'ları keserek yavaşça güçlenir. Geçiyorsa band yukarı kayar.
   - 2 < 10 olduğu için kaçak (runaway) güç oluşmaz.
-  - Simülasyon: Crown'dan F999 Final Boss'una **6.02 saat**, 661 run (medyan 0 dk), Ascension 172, Eternal Power 64.
+  - Simülasyon: Crown'dan F999 Final Boss'una **5.69 saat**, 624 run (medyan 0 dk), Ascension 170, Eternal Power 64.
 - **Neden geometrik NC fiyatlı Ascension yok:** simülasyonda iki durumdan birine düştü. Ya tek run'da 191 → 860 kaçağı ya da tamamen duraklama oldu (bıçak sırtı). Boss-bandı kuralı her iki uçtan da güvenlidir (§18).
 
 ### 8.3. Başlangıç Katı ve Sayı Hassasiyeti
@@ -2839,26 +2846,26 @@ IDLE → START (başlangıç katı S ≤ top_start_floor(cycle_cleared); F1 … 
 
 | Ölçüt | Hedef | Sonuç (6 tohum: min – maks) | Durum |
 |---|---|---|---|
-| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 3.65 – 4.08 (ort. 3.91) sa | ✔ |
-| F200 (Crown) süresi | 3.5–16.0 sa | 7.24 – 8.53 (ort. 7.81) sa | ✔ |
+| Act 1 (F100 kapısı) süresi | 2.5–7.5 sa | 2.05 – 2.42 (ort. 2.31) sa | ✘ |
+| F200 (Crown) süresi | 3.5–16.0 sa | 3.76 – 4.25 (ort. 4.16) sa | ✔ |
 | İlk run süresi | 40.0–90.0 sn | 62.4 – 62.4 (ort. 62.4) sn | ✔ |
 | İlk Boss (F10) kesimi | 12.0–35.0 dk | 12.6 – 12.7 (ort. 12.7) dk, 5. run | ✔ |
-| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 2.5 – 3 (ort. 2.83) % | ✔ |
-| Normal Boss başına run, Act 1 (ort.) | — | 4 – 4.5 (ort. 4.34) | bilgi |
-| Normal Boss başına run, tüm oyun (ort.) | — | 1.98 – 2.12 (ort. 2.06) | bilgi |
-| Normal Boss başına run (en kötü) | ≤ 12 | 5 – 6 (ort. 5.17) | ✔ |
-| Milestone Boss başına run | ≤ 14 | 0 – 7 (ort. 2.21) | ✔ |
-| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.3 – 0.8 (ort. 0.72) dk | ✔ |
-| Run içinde en uzun alımsız süre | ≤ 120 sn | 120 – 164 (ort. 152) sn | ✘ |
-| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 12.5 dk / 12.5 dk / 11.8 dk | ✔ |
-| Stamina bitince sona eren run | — | 36.5 – 41.2 (ort. 38.6) % | bilgi |
-| Act 1 run sayısı | — | 34 – 38 (ort. 36.2) | bilgi |
-| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 6.02 sa, 661 run, Final Boss: kesildi | ✔ |
-| Run süresi (medyan) | — | 5.4 – 5.9 (ort. 5.67) dk | bilgi |
-| Run başına kat (medyan) | — | 10 – 15 (ort. 10.8) | bilgi |
-| F200'e kadar toplam run | — | 68 – 81 (ort. 72.5) | bilgi |
+| Node alamadan biten run (alınacak Node varken) | ≤ %10 | 4 – 4.4 (ort. 4.15) % | ✔ |
+| Normal Boss başına run, Act 1 (ort.) | — | 3.38 – 3.88 (ort. 3.58) | bilgi |
+| Normal Boss başına run, tüm oyun (ort.) | — | 1.67 – 1.88 (ort. 1.76) | bilgi |
+| Normal Boss başına run (en kötü) | ≤ 12 | 5 – 5 (ort. 5) | ✔ |
+| Milestone Boss başına run | ≤ 14 | 0 – 5 (ort. 1.87) | ✔ |
+| Rekor Boss'a yeniden tırmanış (medyan) | ≤ 5 dk | 0.5 – 1 (ort. 0.88) dk | ✔ |
+| Run içinde en uzun alımsız süre | ≤ 120 sn | 90.8 – 164 (ort. 107) sn | ✘ |
+| En uzun run (Act 1 / Act 2 / Endless) | ≤ 15 / 15 / 15 dk | 10.7 dk / 10.7 dk / 11.7 dk | ✔ |
+| Stamina bitince sona eren run | — | 46.2 – 55.3 (ort. 49.8) % | bilgi |
+| Act 1 run sayısı | — | 25 – 28 (ort. 26.7) | bilgi |
+| Endless: Crown → F999 Final Boss | 1.5–14.0 sa | 5.69 sa, 624 run, Final Boss: kesildi | ✔ |
+| Run süresi (medyan) | — | 3.8 – 4.2 (ort. 4.07) dk | bilgi |
+| Run başına kat (medyan) | — | 14 – 16 (ort. 15.1) | bilgi |
+| F200'e kadar toplam run | — | 47 – 52 (ort. 50.3) | bilgi |
 
-**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~5.77 dk) ve Act 1 ~36.2 run sürer; normal bir Boss Act 1'de ortalama ~4.34 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 3.91 saat ve F200 ≈ 7.81 saattir; gerçek oyuncu ×1.3–1.5 sürer.
+**Karar notu (8 Aralık 2026, Denge v3):** denge baştan kuruldu (§18): Stamina run saati, tam sayılar, düşük sayılı oyun başı, 1–2 NC'lik ilk Node'lar. Run'lar kısadır (Act 1 medyanı ~4.47 dk) ve Act 1 ~26.7 run sürer; normal bir Boss Act 1'de ortalama ~3.58 run ister. Önceki "normal Boss ≤ 3 run" ölçütü bu sürümde **geçerli değildir**; yerine "ilk run ~20 sn", "neredeyse her run sonunda Node" ve "tırmanış ≤ 5 dk" ölçütleri kullanılır. Simülasyonda Act 1 ≈ 2.31 saat ve F200 ≈ 4.16 saattir; gerçek oyuncu ×1.3–1.5 sürer.
 
 ### 16.3. Boss Başına Run Sayısı
 
@@ -2867,46 +2874,58 @@ Her Boss için ölçülen değer: o bölgeye bu Rebirth döngüsünde ilk giriş
 | Döngü | Boss | Tür | Run (ort.) | Run (en kötü) | İlk kesim (sa, ort.) |
 |---|---|---|---|---|---|
 | R0 | F10 | Normal | 5 | 5 | 0.21 |
-| R0 | F20 | Normal | 4 | 4 | 0.39 |
-| R0 | F30 | Normal | 4.67 | 5 | 0.7 |
-| R0 | F40 | Normal | 5.17 | 6 | 1.14 |
-| R0 | F50 | Milestone | 6.5 | 7 | 1.87 |
-| R0 | F60 | Normal | 4.83 | 5 | 2.56 |
-| R0 | F70 | Normal | 3.17 | 4 | 2.88 |
-| R0 | F80 | Normal | 2.83 | 4 | 3.13 |
-| R0 | F90 | Normal | 5 | 5 | 3.57 |
-| R0 | F100 | Milestone | 4 | 5 | 3.91 |
-| R1 | F50 | Milestone | 3.67 | 4 | 4.75 |
-| R1 | F100 | Milestone | 2 | 2 | 5.7 |
-| R1 | F110 | Kapı | 1.5 | 2 | 5.8 |
-| R2 | F50 | Milestone | 2.17 | 3 | 6.26 |
-| R2 | F100 | Milestone | 1.5 | 2 | 6.83 |
-| R2 | F110 | Normal | 1 | 1 | 6.86 |
-| R2 | F120 | Kapı | 1.83 | 2 | 6.97 |
-| R2 | F130 | Normal | 1 | 1 | 6.97 |
-| R2 | F140 | Normal | 1 | 1 | 6.99 |
-| R2 | F150 | Milestone | 1 | 1 | 7.01 |
-| R2 | F160 | Normal | 1 | 1 | 7.03 |
-| R2 | F170 | Normal | 1 | 1 | 7.05 |
-| R2 | F180 | Normal | 1 | 1 | 7.07 |
-| R3 | F50 | Milestone | 1 | 1 | 7.43 |
-| R3 | F100 | Milestone | 1 | 1 | 7.78 |
-| R3 | F120 | Normal | 2 | 2 | 7.92 |
-| R3 | F130 | Kapı | 1 | 1 | 7.94 |
-| R3 | F140 | Normal | 1 | 1 | 7.96 |
-| R3 | F150 | Milestone | 1 | 1 | 7.98 |
-| R3 | F160 | Normal | 1 | 1 | 8 |
-| R3 | F170 | Normal | 1 | 1 | 8.02 |
-| R3 | F180 | Normal | 1 | 1 | 8.04 |
-| R9 | F50 | Milestone | 1 | 1 | 7.25 |
-| R9 | F100 | Milestone | 1.6 | 2 | 7.42 |
-| R9 | F150 | Milestone | 1 | 1 | 7.65 |
-| R9 | F180 | Normal | 1 | 1 | 7.72 |
-| R9 | F190 | Kapı | 0.5 | 1 | 7.74 |
-| R9 | F200 | Milestone | 0 | 0 | 7.66 |
-| R10 | F150 | Milestone | 1 | 1 | 8.42 |
-| R10 | F190 | Normal | 1 | 1 | 8.5 |
-| R10 | F200 | Milestone | 1 | 1 | 8.52 |
+| R0 | F20 | Normal | 4 | 4 | 0.4 |
+| R0 | F30 | Normal | 3.33 | 4 | 0.6 |
+| R0 | F40 | Normal | 4.5 | 5 | 0.87 |
+| R0 | F50 | Milestone | 4.33 | 5 | 1.28 |
+| R0 | F60 | Normal | 3 | 4 | 1.6 |
+| R0 | F70 | Normal | 3 | 4 | 1.87 |
+| R0 | F80 | Normal | 2.67 | 4 | 2.04 |
+| R0 | F90 | Normal | 3.17 | 4 | 2.19 |
+| R0 | F100 | Milestone | 2.5 | 3 | 2.31 |
+| R1 | F50 | Milestone | 3.17 | 4 | 2.86 |
+| R1 | F100 | Milestone | 1.33 | 2 | 3.08 |
+| R1 | F110 | Kapı | 1.33 | 2 | 3.12 |
+| R1 | F120 | Normal | 1 | 1 | 3.14 |
+| R1 | F130 | Normal | 1 | 1 | 2.82 |
+| R1 | F140 | Normal | 1 | 1 | 2.84 |
+| R1 | F150 | Milestone | 1 | 1 | 2.86 |
+| R2 | F50 | Milestone | 1 | 1 | 3.38 |
+| R2 | F100 | Milestone | 1 | 1 | 3.55 |
+| R2 | F110 | Normal | 1 | 1 | 3.57 |
+| R2 | F120 | Kapı | 2 | 2 | 3.61 |
+| R2 | F130 | Normal | 1 | 1 | 3.63 |
+| R2 | F140 | Normal | 1 | 1 | 3.65 |
+| R2 | F150 | Milestone | 1 | 1 | 3.67 |
+| R2 | F160 | Normal | 1 | 1 | 3.69 |
+| R2 | F170 | Normal | 1 | 1 | 3.71 |
+| R2 | F180 | Normal | 1 | 1 | 3.73 |
+| R3 | F50 | Milestone | 2 | 2 | 3.46 |
+| R3 | F100 | Milestone | 1 | 1 | 3.61 |
+| R3 | F120 | Normal | 1 | 1 | 3.67 |
+| R3 | F130 | Kapı | 1 | 1 | 3.69 |
+| R3 | F140 | Normal | 1 | 1 | 3.71 |
+| R3 | F150 | Milestone | 1 | 1 | 3.74 |
+| R3 | F160 | Normal | 1 | 1 | 3.75 |
+| R3 | F170 | Normal | 1 | 1 | 3.78 |
+| R6 | F50 | Milestone | 2 | 2 | 3.04 |
+| R6 | F100 | Milestone | 2 | 2 | 3.16 |
+| R6 | F150 | Milestone | 1 | 1 | 3.26 |
+| R6 | F160 | Kapı | 1 | 1 | 3.28 |
+| R6 | F170 | Normal | 1 | 1 | 3.3 |
+| R8 | F150 | Milestone | 1 | 1 | 3.84 |
+| R8 | F170 | Normal | 1 | 1 | 3.88 |
+| R8 | F180 | Kapı | 1 | 1 | 3.9 |
+| R8 | F190 | Normal | 1 | 1 | 3.92 |
+| R9 | F50 | Milestone | 1 | 1 | 3.9 |
+| R9 | F100 | Milestone | 1 | 1 | 4.02 |
+| R9 | F150 | Milestone | 1 | 1 | 4.15 |
+| R9 | F180 | Normal | 0 | 0 | 4.21 |
+| R9 | F190 | Kapı | 0 | 0 | 4.23 |
+| R9 | F200 | Milestone | 0 | 0 | 4.25 |
+| R10 | F150 | Milestone | 2 | 2 | 4.03 |
+| R10 | F190 | Normal | 1 | 1 | 4.11 |
+| R10 | F200 | Milestone | 1 | 1 | 4.13 |
 
 Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilmez; kabul ölçütüne dahildir.
 
@@ -2914,19 +2933,19 @@ Act 2 döngülerinde (R1+) eski bölgelerin normal Boss'ları tabloda gösterilm
 
 | Döngü | Bu döngüyü oynayan tohum | Döngü süresi (sa, ort.) | Döngüdeki run (ort.) |
 |---|---|---|---|
-| R0 | 6 / 6 | 3.91 | 36.2 |
-| R1 | 6 / 6 | 1.97 | 19.2 |
-| R2 | 6 / 6 | 1.22 | 10.7 |
-| R3 | 1 / 6 | 0.9 | 8 |
+| R0 | 6 / 6 | 2.31 | 26.7 |
+| R1 | 6 / 6 | 0.87 | 12.2 |
+| R2 | 1 / 6 | 0.62 | 7 |
+| R3 | 4 / 6 | 0.53 | 6 |
 | R4 | 0 / 6 | — | — |
 | R5 | 0 / 6 | — | — |
-| R6 | 0 / 6 | — | — |
+| R6 | 1 / 6 | 0.41 | 4 |
 | R7 | 0 / 6 | — | — |
-| R8 | 0 / 6 | — | — |
-| R9 | 6 / 6 | 0.47 | 3.83 |
-| R10 | 6 / 6 | 0.08 | 1.33 |
+| R8 | 5 / 6 | 0.25 | 3 |
+| R9 | 1 / 6 | 0.38 | 3 |
+| R10 | 6 / 6 | 0.18 | 2.67 |
 
-Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 3.91 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
+Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı Boss'unu kesebilir; Rebirth o hakların hepsini birden kullanır ve aradaki R değerleri atlanır (ör. R1 → R3). Bu yüzden her tohum yalnızca bazı döngüleri oynar. R0 ≈ 2.31 sa sürer; Act 2 döngüleri çok daha kısadır. Pecorella'nın prestige ölçütü (prestige sonrası eski rekora dönüş süresi) bu tabloyla izlenir.
 
 ### 16.5. Endless İlerlemesi (tohum 1)
 
@@ -2937,13 +2956,13 @@ Act 2'de kat sınırı olmadığı için bir run birden çok Rebirth basamağı 
 | F300 | 0.35 | 22 | 26 | 1 |
 | F350 | 0.35 | 22 | 26 | 1 |
 | F400 | 0.54 | 32 | 34 | 9 |
-| F500 | 0.76 | 43 | 43 | 18 |
-| F600 | 0.97 | 51 | 49 | 24 |
-| F700 | 1.9 | 75 | 59 | 34 |
-| F800 | 3.26 | 107 | 69 | 44 |
-| F900 | 4.59 | 139 | 79 | 54 |
-| F990 | 5.71 | 166 | 88 | 63 |
-| F999 (Final Boss) | 6.02 | 172 | 89 | 64 |
+| F500 | 0.75 | 43 | 43 | 18 |
+| F600 | 0.94 | 51 | 49 | 24 |
+| F700 | 1.67 | 71 | 59 | 34 |
+| F800 | 3.06 | 105 | 69 | 44 |
+| F900 | 4.24 | 135 | 79 | 54 |
+| F990 | 5.4 | 164 | 88 | 63 |
+| F999 (Final Boss) | 5.69 | 170 | 89 | 64 |
 
 ### 16.6. Zaman Düğmeleri (akışı değiştirmeden süre ayarı)
 
@@ -2974,24 +2993,24 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 
 | Oyuncu tipi | Node alışkanlığı | İlk Boss | Act 1 | Crown (F200) | En uzun tıkanma | Node'suz run |
 |---|---|---|---|---|---|---|
-| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 12.7 dk | 3.77 sa, 35 run | 7.53 sa | 3 run / 0.3 sa (R0 F40) | 2.96 % |
-| En ucuzu alan | her zaman en ucuz seviyeyi alır | 10.6 dk | 4.3 sa, 38 run | 8.46 sa | 4 run / 0.4 sa (R0 F100) | 2.73 % |
-| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 10.6 dk | 4.25 sa, 40 run | 9.5 sa | 5 run / 0.5 sa (R0 F100) | 1.19 % |
-| En pahalıyı alan | alabildiğinin en pahalısını alır | 14 dk | 3.82 sa, 52.7 run | 8.94 sa | 6 run / 0.9 sa (R0 F100) | 4.93 % |
-| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 13 dk | 3.53 sa, 38 run | 7.87 sa | 5 run / 0.5 sa (R0 F90) | 4.4 % |
-| Cana yüklenen | önce Health dalı, artanla diğerleri | 13.8 dk | 4.68 sa, 41 run | 8.66 sa | 3 run / 0.4 sa (R0 F50) | 2.12 % |
-| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 13.7 dk | 4.26 sa, 40.3 run | 8.56 sa | 6 run / 0.7 sa (R0 F50) | 4.2 % |
-| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 12.8 dk | 4.01 sa, 37 run | 7.9 sa | 2 run / 0.1 sa (R0 F20) | 1.4 % |
-| Stamina almayan | Stamina gövdesine hiç dokunmaz | 9.31 dk | — | ulaşamadı (R0 F49) | 1768 run / 37.2 sa (R0 F49) | 93.7 % |
-| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 12.7 dk | 7.62 sa, 57 run | ulaşamadı (R6 F160) | 14 run / 3.4 sa (R5 F150) | 32.6 % |
+| Planlı | fiyat / değer sırasıyla alır (sim oyuncusu) | 12.7 dk | 2.33 sa, 26.7 run | 4.24 sa | 2 run / 0.1 sa (R0 F20) | 4.11 % |
+| En ucuzu alan | her zaman en ucuz seviyeyi alır | 10.6 dk | 2.54 sa, 26.7 run | 4.31 sa | 3 run / 0.2 sa (R0 F100) | 4.3 % |
+| Rastgele | alabildiklerinden rastgele alır; MutateCoin'i de rastgele harcar | 10.6 dk | 3.77 sa, 33.3 run | 6.41 sa | 3 run / 0.2 sa (R0 F20) | 1.48 % |
+| En pahalıyı alan | alabildiğinin en pahalısını alır | 14 dk | 2.53 sa, 46 run | 5.58 sa | 8 run / 0.4 sa (R0 F40) | 6.36 % |
+| Saldırıya yüklenen | önce Attack + NajiMon dalları, artanla diğerleri | 13 dk | 2.21 sa, 31 run | 3.88 sa | 4 run / 0.2 sa (R0 F100) | 3.63 % |
+| Cana yüklenen | önce Health dalı, artanla diğerleri | 13.8 dk | 2.79 sa, 30.7 run | 4.76 sa | 3 run / 0.3 sa (R0 F100) | 3.58 % |
+| Stamina'ya yüklenen | Stamina ×2, can / zırh ×0.25 ağırlık (Boss'ta ölmeli) | 13.7 dk | 2.59 sa, 29 run | 4.59 sa | 4 run / 0.5 sa (R0 F50) | 6.44 % |
+| Cana / zırha yüklenen | can / zırh ×2, Stamina ×0.25 ağırlık (Stamina'sı bitmeli) | 12.8 dk | 2.38 sa, 28.3 run | 4.24 sa | 2 run / 0.1 sa (R0 F20) | 1.29 % |
+| Stamina almayan | Stamina gövdesine hiç dokunmaz | 9.31 dk | — | ulaşamadı (R0 F49) | 1779 run / 37.4 sa (R0 F49) | 93.6 % |
+| Build yapmayan | MutateCoin harcamaz: element sınıfı ve Evolve açmaz | 12.7 dk | 7.79 sa, 54.3 run | ulaşamadı (R6 F160) | 15 run / 3.6 sa (R5 F150) | 33.6 % |
 
 **Okuma:**
 
 - **Sıra önemsiz, ihmal önemli.** Planlı, en ucuzu alan ve rastgele alan oyuncu birbirine yakın sürede bitirir: her run'da bir şey alan oyuncu cezalandırılmaz. Tek dala yüklenen ya da yalnızca pahalı Node'u bekleyen oyuncu yavaşlar ama bitirir.
-- **Stamina almayan oyuncu F1'de kalır** (kullanıcı kararı: Stamina Node'u almadan derine gidilemez). Özet ekranı bitiş nedenine göre ne alınacağını söyler (`ui.summary.tip_exhausted`, `ui.summary.tip_death`), ipuçları Stamina dalını gösterir.
+- **Stamina almayan oyuncu Act 1'i bitiremez** (kullanıcı kararı: Stamina Node'u almadan derine gidilemez; Round 56 C'den beri F49'da kalır: tehdit rampası + bölge başında tam tüketim + geç Act 1 tüketim çarpanı. "Her oyuncu tipi Act 1'i bitirir" beklentisi bu tip için geçerli değildir; Endurance her an alınabildiği için çıkmaz değildir, MC kararı 28 Aralık 2026). Özet ekranı bitiş nedenine göre ne alınacağını söyler (`ui.summary.tip_exhausted`, `ui.summary.tip_death`), ipuçları Stamina dalını gösterir.
 - **Build yapmayan oyuncu Act 2'yi geçemez** (kullanıcı kararı): element sınıfı ve Evolve açmayan oyuncu ilk Rebirth'lerden sonra duvara toslar.
-- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 164 sn, en uzun run 12.5 dk'dır (Endless 11.8 dk).
-- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 13 dk'dır ve bu sürede alımsız dönem yoktur.
+- **Alımsız süre:** hiçbir oyuncu tipinde run içinde 120 sn'den uzun alımsız dönem kalmadı (yumuşak Upgrade tavanı, §5.2). Planlı oyuncuda en uzun değer 164 sn, en uzun run 10.7 dk'dır (Endless 11.7 dk).
+- **En uzun run:** hedef Act 1 ve Endless'ta 15 dk, Act 2'de 15 dk'dır (karar 9 Aralık 2026). Act 2'de kat sınırı olmadığı için tek run'da 60–80 kat çıkılan büyük tırmanışlar uzar; oyuncu tiplerinde en uzun run 12.1 dk'dır ve bu sürede alımsız dönem yoktur.
 
 **Gerçek motorda karşılaştırma:** aynı test Godot'ta bot ile de oynatılır (`game/tests/run_tests.gd`, `-- --only=playtest --until=crown`): bot yeni profilden başlar, Auto-Strike gibi vurur, harcama algoritmasıyla (§5.4) alır, kartları Auto-Pick kuralıyla seçer, Node'ları politikasına göre alır ve her Rebirth'ü yapar. İlk Boss, Act 1, Crown süreleri ve en uzun alımsız süre simülasyonla karşılaştırılır; fark büyükse önce simülasyon düzeltilir (§15.6).
 
@@ -3113,7 +3132,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Denge v4, adım 4: otomasyon yalnızca geçilmiş katlarda** (9 Aralık 2026 (7); 10 Aralık 2026 (4) ile "rekorun payına kadar" kuralı, 10 Aralık 2026 (6) ile sınırsız en ucuzdan alım yerine geçti) | Otomatik alım (Upgrade, Majimon, Evolve, Fusion) Blitz ve Cruise'da çalışır, New Ground'da durur; yeni katlarda oyuncu alır (§5.4). "Sürtünmesiz otomasyon" sütunu bu sınırla güncellendi (§1.4). Auto-Pick Cards değişmedi. |
 | **Denge v4, adım 5: MonCoin'e anlamlı harcama** (9 Aralık 2026 (7)) | **Tüccar:** savaşılan F5, F15, … katlarında üç maldan biri (run boyu bonus; fiyat katın gelirine bağlı). **Skill Mastery:** sınıfa özel, pahalı skill hasarı satırı (§5.4.1). |
 | **Denge v4, adım 6: derin Node ağacı** (9 Aralık 2026 (7)) | 17 yeni Node (128 toplam): Kinship ve dört Bond (sınıf sinerjisi), üç **birbirini dışlayan** ödünleşimli çift (Glass Cannon / Iron Hide, Spellblade / Beastmaster, Marathoner / Plunderer), her Rebirth'le açılan altı Echo Node'u (§6.6). İlerleme hızı `node_cost_stretch` ile dengelendi. |
-| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~3.91 sa, F200 ~7.81 sa, Endless ~6.02 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
+| **Oyun süresi: şimdilik kısa kalır** (10 Aralık 2026) | Denge v4 ile izleme süresi kalktı ve oyun kısaldı (sim saati: Act 1 ~2.31 sa, F200 ~4.16 sa, Endless ~5.69 sa). Kullanıcıya soruldu; kararı: "Şimdilik kısa kalsın." Süre hedeflerinin indirilmiş alt sınırları (`content.TARGETS`) geçerlidir; oyunu uzatmak (özellikle Act 2) ileride ayrıca ele alınır. |
 | **Node simgeleri özelliğe göre** (10 Aralık 2026) | Her Node'un simgesi bulunduğu dala göre değil **verdiği özelliğe** göre seçilir ("Health dalında diye hepsi can simgesi olmasın"); aynı özelliği veren Node'lar aynı simgeyi kullanabilir. Simgeler PixelLab'te üretilir. Unlock Node'u o Majimon'un kendi görselini, Evolve Node'u Evolved görselini, Passive Node'u element amblemini gösterir (§13.1). |
 | **Adım 3 ve 5 görselleri PixelLab'te** (10 Aralık 2026) | Yetenek simgeleri, Boss'un zayıf noktası, sandık (kapalı / açık), tüccar ve altı malı PixelLab'te üretildi ("gerekli görselleri pixellab'da yap"). Haleler ve sersemleme yıldızları çizim olarak kalır. |
 | **Serbest tıklama** (10 Aralık 2026 (2)) | Oyuncu tıkladığı kadar vurur: elle vuruşta bekleme ve zamanlama yoktur (bekleme halkası kalktı); otomatik tıklayıcıya karşı tavan saniyede 10 vuruş. Taban hasar 2'ye indi, oyun başı DPS'i aynı kaldı (§3.7). | "Mouse vuruşunda oyuncu tıkladığı kadar vurabilsin… Tabi hile yapacak kişiler için buna bir minimum limit koyalım." |
@@ -3129,9 +3148,9 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Start Wave durağı** (10 Aralık 2026 (3)) | Kullanıcı: "Revive dedikten sonrada start wave gibi bişey ekleyelim ki kişi parasını harcayıp ekibini kursun." Revive'dan sonra harcanacak coin ya da kart varsa run durakta bekler (düşman yok, Stamina azalmaz), HUD'da Start Wave düğmesi ve ilk kez bir kılavuz çıkar. "Start/Play butonu yok" kararı yerinde: oyuna giriş yine Revive'dır, Start Wave run'ın içindeki ilk dalgayı başlatır. |
 | **Head Start ve Auto Wave Start Node'ları** (10 Aralık 2026 (3); Head Start miktarı 10 Aralık 2026 (4) ile değişti) | Kullanıcı: "Node'lara minimum bir başlama goldu node'u koyalım … Otomatik wave start node da koyalım." Head Start (5 seviye) her run'a başlangıç katının seviye başına 1 katlık MonCoin gelirini verir; Auto Wave Start (Auto şeridinde Wave anahtarı) durağı otomatik alımdan sonra kendiliğinden bitirir. |
 | **Element Affinity Node'ları** (10 Aralık 2026 (3)) | Kullanıcı: "node'lara farklı farklı elemental damage arttıran nodelar koymalıyız. böylelikle fusion yapmanın mantığı olur." Sekiz Node, her biri kendi Evolve Node'unun yanında, seviye başına +%40 element hasarı; Fusion iki elementinin bonusunu çarparak alır. Node sayısı 128. |
-| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~7.81 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
+| **Fusion'sız Act 2 bitmez: Element Kalkanı** (10 Aralık 2026 (3)) | Kullanıcı: "floor 150den başlıyorum fusion yapmadan oyunu oynayabiliyorum … Oyuncu Fusion yapıp build yapmadan bu kadar ileri levellere gidememeli." Ölçüm: Fusion'sız sim oyuncusu F200'e Fusion'lı oyuncuyla aynı sürede varıyordu. Act 2 canavarları Fusion olmayan Majimon'un hasarını F100'ün üstündeki her bölge için %10 azaltır (en çok %90); Fusion ve Mouse tam vurur. Sonuç (sim, 3 tohum): Fusion'lı oyuncu F200 ~4.16 sa; Fusion'sız oyuncu 25 saatte F190'da takılı kalır. |
 | **Sürü: yüzlerce canavar, aynı coin** (10 Aralık 2026 (3)) | Kullanıcı: "oyun ilerledikle gelen yaratıkların sayıları yüzlerce olmalı … bir floorda kazanılan coin değişmez ama yaratık başına verdiği coin azaltılarak denge tutturulur." Her yuva bölge başına büyüyen bir pakettir (F160'ta 16 üye); üyeler kendi canını taşır (paket canı × max(1, üye × 0.3)); coin üyelere bölünür, katın coin'i aynı kalır. Ölçüm: önceden sınır katlarında bir dalga ~0,6 sn'de eriyordu ve canavarlar doğdukları yerde ölüyordu; şimdi sınırda dalga erime medyanı ~1,5 sn, p90 ~3,5 sn, Boss savaşı ~13 sn. |
-| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~3.91 sa, F200 ~7.81 sa). |
+| **Denge v5** (10 Aralık 2026 (3)) | Stamina tüketimi bölge başına ×2.2 (önce ×3), Rekor Boss basamağı ×1.4 (önce ×3); Act 2 Boss ve kat canavarlarının canı bölge başına büyür (Boss ×1.2; 10 Aralık 2026 (5) ile arttı). Neden: run'ların %93'ü Stamina bitince bitiyordu, savaş hiç zorlamıyordu; şimdi run'lar daha çok Boss duvarında biter ve Rebirth sonrası tek run 36 dk'yı aşmaz. Süre hedefleri korunur (Act 1 ~2.31 sa, F200 ~4.16 sa). |
 | **Sesler ve bölge müzikleri** (10 Aralık 2026 (3)) | Kullanıcı: "Oyuna sesleri ekle … bölümlere göre örnek müzikler de koy. Seslerin çok üst üste binmediğinden ve karmaşık olmadığından emin ol. Bana sormadan oyuna ekle." Ses tasarımı §13.3'te: 43 efekt, 14 parça (8 element bölgesi, köy, yıkık köy, kale, Boss, Ana Menü, Node ağacı), PixelLab ile üretildi; kopya sınırı, bekleme, öncelik, müzik kısma ve çapraz geçişle `Audio` autoload'u çalar. |
 | **Başlangıç yalnızca bitirilmiş bölgeden** (10 Aralık 2026 (4)) | Kullanıcı: "bir oyuncu 91. flooru açtığında 91den başlayamaz. 100. floor bossunu kesince 91. den başlayabilir. Yani Region bitince o Region'dan başlama özelliği açılır." Başlangıç seçenekleri F1 ve bu döngüde **oynanarak** bitirilmiş her bölgenin ilk katıdır (`Formulas.top_start_floor(Profile.cycle_cleared)`); Remembered Path'in kesilmiş saydığı Boss'lar başlangıç açmaz (Node'ları sıfırlanmış oyuncu oynamadığı bölgeden başlayıp ilk vuruşta ölüyordu). F1'in üstünden başlamak Head Start ister. Blitz / Cruise uzunluğu tablosu ve Blitz Path Node'ları kalktı. |
 | **Atlanan katlar coin vermez; başlangıç parası Node'dan** (10 Aralık 2026 (4)) | Kullanıcı: "91. kata kadar kazanacağı parayı vermek yerine node ağacından belirli bir coin ile başlamayı açsın … 91. flooru geçebileceği kadar bir para birimi olmalı … oyunu çok basitleştirmemeli ama oyuncu alt regionlarda tıkanıp kalmamalı." Atlanan katlar MonCoin ve NodeCoin vermez; kart hakları ve Boss Pass sayacı gelir. Head Start I (5 sv.), II (3 sv., eski Blitz Path I) ve III (2 sv., eski Blitz Path II) run'ı başlangıç katının seviye başına 3 / 8 / 20 katlık MonCoin geliriyle başlatır; Swift Return +10 kat. Miktar simülasyonla seçildi: Act 1 süresi eski toplu ödemeli düzenle aynı kalır (6.3–6.6 sa), hiçbir run başlangıç katında takılmaz. |
@@ -3141,7 +3160,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Harita büyür: yakın başlar, uzaklaşır** (10 Aralık 2026 (5)) | Kullanıcı: "oyun başında yaratıklar daha yakında canlanıp … oyun ilerledikçe haritanın büyüdüğü ve daha uzaktan daha güçlü yaratıkların geldiği bir sistem olabilir." Her bölgenin haritası bir doğuş mesafesi (300 px'ten bölge başına +30, en çok 600) ve bir kapasitesi vardır (8 gövdeden bölge başına +2, en çok 24); fazlası kapıda bekler. İlk haritada canavar yakından gelir (ilk değerler kapasite 1 + 1/bölge idi; 10 Aralık 2026 (7) ile canavarlar gruplar hâlinde gelir, kapasite büyüdü ve hız haritayla büyür). Mesafe ve kapasite simülasyonda da gerçektir. | §2.3 |
 | **Kamera haritaya göre sabit** (10 Aralık 2026 (5)) | Kullanıcı: "kamera uzaklığı haritalara göre sabit olsun. Çünkü oyunda bazen sürekli zoom-in zoom-out yapıyor kamera ve göz yoruyor. Büyük bir yaratık grubu geleceğini bildiğimiz haritalarda zoom-out sabit kalsın." Uzaklık bölgenin şeritlerinden (10 Aralık 2026 (7)'den beri kapasiteden ayrı: max(3, bölge)) ve doğuş mesafesinden hesaplanır, bölge boyunca değişmez, bölge değişince bir kez yumuşakça geçer (§13.1). 9 Aralık 2026'daki "Genişleyen görüş" kararının yerine geçer. | §13.1 |
 | **Kesimsiz NodeCoin yok; basamak kilidi** (12 Aralık 2026; kilit 12 Aralık 2026 (2) ile kaldırıldı) | Kullanıcı: "Oyuna başlar başlamaz 1 adet Nodecoin veriyoruz ve her revive'a hiç yaratık kesmese bile 1 node coin alıyor bu saçma olmuş … yaratık kesmeden node coin vermeyelim … 20 stamina var ve yaklaşık 20 sn canlı kalıyoruz. 10 tane falan yaratık kesebiliyoruz ve bu 10 node coin ile Endurance II'yi alabiliyoruz. ikinci seviye bir Node oyuna başladığımız ilk andan itibaren alınıyor olması mantıksız … Oyuncu 2. seviyelere geçmek için azda olsa uğraşmalı." (1) İlk run'ın Root garantisi kalktı: NodeCoin yalnızca canavar kesimiyle gelir. (2) Basamak kilidi: bir ailenin üst basamağı (Endurance II …) alt basamak tam dolmadan açılmaz (§6.1). Zincir fiyat kuralı (10 Aralık 2026 (2)) üst basamağın fiyatını alt basamağın son iki seviyesi arasına koyuyordu, ama alt basamakta 1 seviye yettiği için oyuncu onu atlayabiliyordu. Sim (planlı oyuncu): 1. run 8 NC (Root + Endurance I ×2 + Sharp Click I), 2. run Endurance I'i bitirir, Endurance II ilk kez 3. run'da (~1 dk) alınır. | §5.1, §6.1, §6.2 |
-| **Kilit yerine Node fiyat merdiveni ve seviye çeşitliliği** (12 Aralık 2026 (2)) | Kullanıcı: "İkinci seviye Node ilk seviye full olmadan alınmıyor gibi birşey olmamalı. Balance öyle bir ayarlanmalıki 1. seviye node 4 olmadan 5. alınacak paraya sahip olmamalı, 2. seviye node 4 olmadan 3. seviye alınacak paraya sahip olmamalı … Daha ilk Runda 2. seviye alacak coine sahip olmamalıyız. Yani ilk run yaklaşık 10 coin veriyorsa 2. seviye bir node min 100 coin falan istemeli. 1. seviye node'ın 4. seviyeside 70 coin falan istemeliki oyuncu hemen bütün node'ları alıp oyunu bitirmesin. Bazı node'lar 5 seviye bazısı 1 bazısı 2-3 yada 4 olmalı …" (1) Basamak kilidi kalktı: üst basamak alt basamağın 1 seviyesiyle açılır. (2) **Seviye merdiveni:** her seviye öncekinin en az ×g'si (L1'i 1 NC olan Node'da ×4, pahalılarda en az ×1.6); Endurance I 1 → 4 → 16 → 64 → 260, Endurance II 130'dan başlar. (3) Basamak kuralı ileri yönde: üst basamağın ilk fiyatı alt basamağın son iki seviyesinin arasına itilir. (4) Seviye sayısı 1–5 arası dağıtıldı (1 seviyeli 48, 2 seviyeli 7, 3 seviyeli 21, 4 seviyeli 13, 5 seviyeli 39), toplam etki korundu. (5) İlk Boss 12 run sınırında kalsın diye Endurance I seviye başına +8'den +10 Stamina'ya çıktı. Sim (planlı oyuncu, tohum 1): 1. run 8 NC; Endurance I'in 4. seviyesi 6. run'da (~5 dk), Endurance II 10. run'da (~10 dk); ilk Boss 11. run'da (~15 dk). | §6.1, §6.3 |
+| **Kilit yerine Node fiyat merdiveni ve seviye çeşitliliği** (12 Aralık 2026 (2)) | Kullanıcı: "İkinci seviye Node ilk seviye full olmadan alınmıyor gibi birşey olmamalı. Balance öyle bir ayarlanmalıki 1. seviye node 4 olmadan 5. alınacak paraya sahip olmamalı, 2. seviye node 4 olmadan 3. seviye alınacak paraya sahip olmamalı … Daha ilk Runda 2. seviye alacak coine sahip olmamalıyız. Yani ilk run yaklaşık 10 coin veriyorsa 2. seviye bir node min 100 coin falan istemeli. 1. seviye node'ın 4. seviyeside 70 coin falan istemeliki oyuncu hemen bütün node'ları alıp oyunu bitirmesin. Bazı node'lar 5 seviye bazısı 1 bazısı 2-3 yada 4 olmalı …" (1) Basamak kilidi kalktı: üst basamak alt basamağın 1 seviyesiyle açılır. (2) **Seviye merdiveni:** her seviye öncekinin en az ×g'si (L1'i 1 NC olan Node'da ×4, pahalılarda en az ×1.6); Endurance I 1 → 4 → 16 → 64 → 260, Endurance II 130'dan başlar. (3) Basamak kuralı ileri yönde: üst basamağın ilk fiyatı alt basamağın son iki seviyesinin arasına itilir. (4) Seviye sayısı 1–5 arası dağıtıldı (1 seviyeli 48, 2 seviyeli 7, 3 seviyeli 20, 4 seviyeli 12, 5 seviyeli 41), toplam etki korundu. (5) İlk Boss 12 run sınırında kalsın diye Endurance I seviye başına +8'den +10 Stamina'ya çıktı. Sim (planlı oyuncu, tohum 1): 1. run 8 NC; Endurance I'in 4. seviyesi 6. run'da (~5 dk), Endurance II 10. run'da (~10 dk); ilk Boss 11. run'da (~15 dk). | §6.1, §6.3 |
 | **Test raporu: iki sınır, Armor, yetenek alanları, bölge atlama** (12 Aralık 2026 (3)) | Kullanıcı: "klasöre Majimon denge ve bug test raporu adında bir rapor koydum onu incele ve içindekileri yap." Yanıtlar: Boss kesimi için "Kesince dolmasın"; bitirilen bölgeler için "Atlansın, para verilmesin"; orta oyun run'ı için "Biraz uzasın, 4–8 dk" (12 Aralık 2026 (4) ile 8–15 dk); ödül eşikleri için "Ödüller dediği önemli ve farklı node geliştirmeleri örneğin yeni Majimon açmak gibi yada büyük bir geliştirme yada 3. seviye node lar 4. seviye nodeların açılması gibi düşündüm". Uygulanan: (1) Stamina Boss savaşında da azalır; Boss kesimi ve Boss Pass doldurmaz; Max Stamina büyüyünce yalnızca kazanç eklenir; tüketim 1 → 0.45 → ×2.2/bölge. (2) Revive kendiliğinden aşılan en yüksek Boss'un ardındaki bölgeden başlar (Node gerekmez); atlanan katlar coin vermez; F1 üstü başlangıç 10 katlık başlangıç kesesiyle gelir (kesesiz F11 run'ı 12 sn'de 0 NodeCoin ile bitiyordu), Head Start buna ekler. (3) Armor payı = A / (A + 60 × katın vuruşu / Max HP), en çok 0.75; vuruş başına oran denendi, Boss'ta zırh ~0'a iniyordu. (4) Her Majimon'un yeteneği kendi alanına vurur; toplam hasar korunur. (5) İlk kesime dek canavar vuruşu ×0.5; run'ın ilk tüccarı ×0.4; Steady Pace −%10/seviye; 2. kademe Node'lar ~F37–43'e indi; fiyat eğrisi gerilmesi 0.8 + F10 sonrası kaldırma 0.6 (ilk Node'lar aynı; Act 1 ≥ 2.5 sa kalsın); Resolve 0.15/yük (F90 duvarı ≤ 12 run); Eternal Ascension seviye başına 2 kat (Endless ≥ 1.5 sa). Ödül eşikleri: F10 / F20 Boss'larının MutateCoin'i yeni Majimon açar, 2. kademe Node'lar öne geldi. Endurance II / III sırası (rapor önerisi 1) 12 Aralık 2026 (4) ile fiyatla düzeltildi. Run'lar bitirilen bölge atlandığı için kısaldı (Bölge 2 ~1 dk, Bölge 4–10 ~2–3 dk); 4–8 dk hedefi henüz tutmuyor. | §2.4, §2.6, §3.5, §4, §5.4.1, §6 |
 | **Run 8–15 dk; kat iadesi; Endurance III fiyatla sıralanır** (12 Aralık 2026 (4)) | Kullanıcı: "Run length target is 8–15 min (not 4–8). Do NOT add floors to regions. Instead: a) Raise the starting purse for runs that start above F1 from 3 floors' income to about 8–10 floors' income, so the player can build an army in the first minute of a new region. b) Add a stamina refund on floor clear: +10–15% of max Stamina per floor cleared (tune it). Run length should come from playing well, while a stamina-only build still dies to monsters. Report run lengths per region after the change." ve "Keep the step rule. Fix the Endurance order by price instead: set Endurance III Lv1 above Endurance II's last level (e.g. 8K) and reduce its effect from +100% to about +50% per level, so no single node breaks the game. Keep Endurance II as it is." Uygulanan: başlangıç kesesi 10 kat; savaşılan kat başına Max Stamina'nın bir payı geri gelir (13 Aralık 2026'ya dek %25; o gün katta harcanan Stamina'nın payı oldu) (Boss kesimi, Boss Pass ve Overrun vermez; "Kesince dolmasın" korunur); Endurance III L1 = Endurance II L4 × 2, +%50/seviye. Pacing için fiyat eğrisi gerilmesi 0.8, kaldırma 0.6. Ölçüm (6 tohum): Act 1 Bölge 2+ run medyanı 1.6 → 2.0 dk, bölge başına medyan 1–3.5 dk; Bölge 5'ten sonra run'ların %75–100'ü ölümle biter (Stamina bağlamaz, iade az etki eder). Kat başına ~20 sn ile 8–15 dk'lık run 25–45 kat (3–4 bölge) demektir; bugünkü bölge başına ~7 run ile Act 1 10 saati aşar, MonCoin'i hızlandırmak (deneme 1.24 → 1.26) run sayısını azaltır ama run'ı uzatmaz. Hedef kullanıcıya soruldu. | §2.4, §2.6, §6 |
 | **Bir run birkaç Boss geçebilir: Boss Streak, Run Yorgunluğu, azalan kat iadesi** (12 Aralık 2026 (5); Boss Streak 13 Aralık 2026 (3) ile kaldırıldı, sayılar son değerleridir) | Kullanıcı: "Go with option 2: a run can pass several bosses, so run length comes from the build. Targets and guardrails: Weak/unbalanced builds: 2–4 min runs, die at the first region boss. Good balanced builds: pass 2–3 bosses, 8–15 min runs. Hard cap: even the best build should end by ~15 min. Keep the \"two limits\" rule: Every region boss is an HP/armor check: a stamina-only build dies there. The floor-clear stamina refund decays per region inside a run (e.g. 15% in the first region of the run, then -3% per region), so an HP/armor-only build still runs out of stamina. Keep Act 1 within your 2.5–7.5 h bounds by retuning node prices/region difficulty, not by adding floors." Uygulanan (sayılar bugünkü değerdir; 12 Aralık 2026 (6) ile değişti): (1) **Boss Streak:** run'da kesilen her yeni Region Boss (F200'e kadar) run sonuna dek hasar ×(1+3), Max HP ×(1+0), en çok 3 yük. Neden: run içi upgrade gücü kat başına ~×1.10 büyür, düşman canı ×1.23; yük olmadan Boss'u geçen run bile sonraki bölgenin 3–5 katında ölüyordu (ölçüldü: sonsuz Stamina ile de). Büyük Boss MonCoin'i (50 katlık gelir bile) ve yükseltme tavanını kaldırmak işe yaramadı. (2) **Kat iadesi** Max Stamina'nın payı, run'ın her yeni bölgesinde azalır (13 Aralık 2026'da katta harcanan Stamina'nın payı oldu). (3) **Run Yorgunluğu:** run'ın her yeni bölgesinde tüketim ×1 (iade azalması tek başına Max Stamina'sı büyük build'leri durdurmuyordu); **Geç Yorgunluk:** 540 sn'den sonra tüketim her 30 sn'de ×2 (kesin ~15 dk tavanı; can odaklı build Act 2'de 20 dk sürüyordu). (4) Run tavanı hedefi 30/36 → 15 dk. (5) Act 1 için Node fiyatı kaldırması 0.6, Resolve 0.15. Sim'e iki build tipi: `stamina_heavy`, `hp_heavy`. Ölçüm ve açık noktalar kullanıcı raporunda: Act 1 ≥ 2.5 sa ile run başına 2–3 Boss birlikte olunca run'ların çoğu ilk Boss'ta biten hazırlık run'larıdır. | §2.4, §2.6, §16 |
@@ -3181,6 +3200,7 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | **Round 56 A: vuruş ve efekt aynı anda** (28 Aralık 2026; kullanıcı: "efekt görünmeden hasar gelmesi sorunu giderildi mi netleştirilmeli", "Benden onay almadan her şeyi düzeltin"; plan MC + AG + VSCC, Round 55 / 56) | Ölçüm: can düşüşlerinin hepsinde aynı adımda bir işaret vardı, tek gerçek gecikme Arka Sıra'nın atışıydı (can düşer, mermi 0,18 sn sonra varırdı). Artık atış önce uçar, can mermi varınca düşer (canavarı o arada ölse de mermi varır; `CombatSim.shots`). Wave Blast Boss'tan çıkıp ana karaktere yürüyen bir dalgadır (vardığı an vurur), Laser Rain'in her ışını önce yerini işaretler sonra iner. Ana karakterin üstünde her vuruşta kırmızı "-N" çıkar (aynı anın vuruşları toplanır), vurulma pozu büyü atarken de oynar, efektler Minimal'de de renk parlaması + sade bir patlama kalır, Boss darbelerinin patlaması 1,5 kat büyüktür. | §3.4, §13.2 |
 | **Round 56 B: Boss'un sakin açılışı, sonra Öfke** (28 Aralık 2026; kullanıcı: "Boss'ların yetenek kullanması için belirli bir sürenin geçmesi gerekiyor. Örneğin kesilemediğinde 20–30 saniye sonra Rage moduna geçip skill atabilir... Böylece ilk katlardaki boss'ların aşırı hasar çıkarması engellenir"; plan MC + AG + VSCC. "Yetenekler savaşın 0. saniyesinden sayılır" kuralının yerine geçer) | Savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde (25 sn; bölge 5'ten sonra bölge başına −2 sn, en az 15 sn: geç Boss'lar hızlı kesilir, süre aynı kalsa yetenek hiç görülmezdi) Boss yalnızca düz vurur. Süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'tan kırmızı halkalar, kükreme): yetenek sayaçları o an başlar, ilk yüklü saldırı 6 sn sonra yüklenir. Eski 60 sn'lik hasar artışı aynı Öfke'nin ikinci adımıdır (aynı rozet, çarpanıyla); `boss_dmg_mult` değişmedi. Ölçüm (`--only=boss_dps`, 60 sn, zırhsız): yüklü saldırıları hiç kesmeyen oyuncu %17–29 daha az, hepsini kesen %14–21 daha çok hasar alır (daha az sersemletme). | §3.4, §3.10 |
 | **Round 56 C: normal katlar yeniden önemli** (28 Aralık 2026; kullanıcı: "Oyun hâlâ boss rush gibi hissettiriyor; boss dışında oyuncuyu zorlayan bir yapı eksik. Yeni haritaya geçildiğinde ne stamina tükeniyor ne de yaratıklar gelip saldırabiliyor; bu durum düzeltilmeli"; plan MC + AG + VSCC. 13 Aralık 2026 (9) "tek Boss can eğrisi, bölge istisnası yok" kuralının yerine geçer) | 1) Overrun yalnızca Rekor Boss'a kadar; New Ground hep savaşılır. 2) Bölge başı rampası: canavar canı / hasarı ilk katta %70 (önce %50), Stamina tüketiminde rampa yok. 3) Tehdit rampası: normal canavarlar F5'ten F25'e doğrusal artarak can ×2.1, hasar ×1.3; saldıran sınırı 4 kalır. 4) Arka Sıra vuruşu 0,3 → 0.6. 5) Stamina tüketimi F50–F100 arası bölge başına ek ×1.5 (F100'de ×7.59), F120'de 1'e döner; Endurance Node'ları ve `run_fatigue` aynı. 6) Act 1 Region Boss canı bölgeye göre: ×1 / ×0.85 / ×0.7 / ×0.85 / ×1 / ×1.3 / ×1.65 / ×1.7 / ×1.4 / ×1.7 (erken Boss'lar 4–5 deneme istiyordu, F60–F89 1–2 denemede geçiliyordu); Act 2'de 1. Hedef: yenilen run'ların ~%30–40'ı normal katlarda (canavar ya da Stamina) bitsin. | §2.3, §2.4, §2.6, §3.4 |
+| **Round 56 D: Node ağacı** (28 Aralık 2026; kullanıcı: "Node fiyatları seçim sırasına göre dinamik olsun", "F90'a 4 Evolve ile gelinsin", "satırlar erken tavana vuruyor") | (1) `evolve_<sınıf>`'ın üst Node'u `unlock_<sınıf>`; Air / Void / Death'in Unlock'u Fire / Earth / Light'ın Unlock'una bağlı. (2) MutateCoin Boss başına 1 ve Node başına 1 kalır; Unlock ayrıca açılış sırasına göre NodeCoin ister (0 / 2K / 13K / 80K / 500K / 3M / 20M / 120M); NovajiMon Evolve 20K NodeCoin, MutateCoin yok. (3) Alım sırasına göre fiyat: Passive / Affinity / Evolved Start sınıfın yuvasına göre (`Formulas.class_slot` / `node_slot_cost`); karo gerçek fiyatı, kilitli sınıf sıradaki yuvanın fiyatını gösterir. (4) Profil sırayı ve ödeneni saklar; respec tam ödeneni geri verir ve sırayı siler, şablon sırasını yeniden oynar, Rebirth sırayı siler; eski kayıt ağaç sırasını alır, yeniden ücretlendirilmez (kayıt sürümü 2). (5) Upgrade Cap I 5 × +20 (tavan 120), Upgrade Cap II üst Node'u Upgrade Cap I, 5 × +30 (tavan 270). "MC Node'ları her zaman yalnızca 1 MutateCoin" ve "Evolve için Passive gerekir" kurallarının yerine geçer. | §6.1, §6.4, §5.2 |
 | **Act 2 Boss canı arttı** (10 Aralık 2026 (5)) | Kullanıcı: "Tamam önerilerini yap" (öneri: Act 2 Boss'ları 0.1–10 sn'de düşüyordu). Act 2 Boss canı bölge başına ×1.2 (önce ×1.15; F200 Boss'u ×4 yerine ×6.2). ×1.25 denendi: zayıf build'ler F200 Boss'unda 1.4–3.7 saat takılıyordu, ×1.2'de en uzun takılma 1 saatin altında kaldı. | §7.1 |
 
 ### 18.2. Tasarım Varsayılanları (bu belgeyle karara bağlandı)
@@ -3198,11 +3218,11 @@ Bu yaklaşımların oyundaki gerçek karşılığı §15.6 test 7 ile ölçülü
 | Stamina ayrıntıları (Denge v3) | Tüketim F21'den sonra da her bölgede ×2.2 büyür; Blitz ve Boss savaşı Stamina harcamaz; Boss kesimi ve Boss Pass Stamina'yı doldurur; F100'den itibaren kesilen her Region Boss Max Stamina'yı ×1.4 yapar (Rekor Boss basamağı; Rebirth çarpanı yok, Denge v3.1); tüketim azaltma tabanı ×0.4 | Kullanıcının "F10'da neredeyse sınırsız, F11'de yine zor" ritmi her bölgede tekrar etsin: her bölge kendi Endurance Node'unu ister. Boss'ta tüketim olmaması "Boss'la canı sayesinde savaşır" isteğinin karşılığıdır. Blitz'in ücretsiz olması tırmanışı ≤ 5 dk tutar. |
 | Tam sayı yöntemi (Denge v3) | Ağırlıklı yuvarlama: 5.4 → %60 5, %40 6; en az 1. Havuzlar en yakın tam sayı; DoT ve yenilenme birikimli; 1000 altındaki fiyatlar tam sayı | Beklenen değer korunur, böylece simülatör ve formüller aynı kalır; yüzde bonusları küçük sayılarda da hissedilir (hep aşağı yuvarlama +%20'yi yok ederdi). |
 | Düşük sayılı oyun başı (Denge v3) | Mouse tabanı 2, F1 düşmanı 15 can / 1.2 hasar; ilk Node'lar düz bonus (+1 hasar, +5 can, +8 Stamina) | Küçük tam sayılar okunur ve her +1 hissedilir (Nodebuster yaklaşımı); yüzde çarpanları sayılar büyüyünce gelir. |
-| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~4.34 run, ama run medyanı ~5.77 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
+| Boss başına run (Denge v3; kullanıcı 8 Aralık 2026'da "şimdilik böyle kalsın" dedi) | "Normal Boss ≤ 3 run" ölçütü kaldırıldı: Act 1'de normal Boss ortalama ~3.58 run, ama run medyanı ~4.47 dk | Stamina run'ları kısalttığı için aynı sürede daha çok run oynanır; Boss başına süre benzer kalır. Kullanıcı daha az run isterse `COST_FRACTION` ve Stamina Node değerleri ayarlanır. |
 | Ölü zamanlar (Denge v3) | Dalga arası 1 sn (10 Aralık 2026 (5) ile dalga kalktı), kat geçişi 2 sn, Cruise taban uzunluğu kısaldı, düşmanlar ~%25 hızlı | Stamina saniyeyle harcandığı için bekleme süreleri oyuncuya ceza gibi gelmesin. |
 | Crown bonusu (Denge v3.1) | Crown 5 Ascension seviyesi verir; Ascension düşmanı F186 statlarına kadar geri çeker (F186 üstündeki Act 2 katları dahil). Stamina'da ek Crown basamağı yok. | Önceki dengede ilk Endless Boss'u duvar olmasın diye Stamina bütçesi büyütülmüştü; bu, ilk Endless run'ını 2 saatlik bir sürünmeye çeviriyordu. Yeni kuralla ilk Endless run'ı ~10.4 dk sürer. |
 | Yumuşak Upgrade tavanı (Denge v3.1) | Tavan alımı durdurmaz; tavanın üstündeki n. seviye ×1,2^n pahalıdır (§5.2) | Kullanıcı kuralı "oyuncu 2–3 dk boyunca hiçbir şey satın almadan kalmamalı". Sert tavanda Act 2'de toplam ~4.6 saat alımsız geçiyordu (oyuncu tipi testi, §16.8). |
-| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 12.5 dk. |
+| Stamina basamağı (Denge v3.1) | Max Stamina çarpanı Rebirth sayısına değil Rekor Boss'a bağlıdır; çarpan tüketim artışına eşittir (×1.4) | Rebirth çarpanıyla Stamina Act 2'de hiç bitmiyor, run'lar güç yetmediği yerde 20–70 dakika sürünüyordu. Yeni kuralla Act 2 run'larının çoğu Stamina ile biter; en uzun run 10.7 dk. |
 | Blitz hızı (Denge v3.1; Denge v4 ile Blitz savaşsız tek sahne oldu, 10 Aralık 2026 (3) ile sahne kalktı) | Ezici güçle düşen kat 0.3 sn; Blitz katları Revive anında ödenir | Endless'ta F900'e yeniden tırmanış 8 dakikayı buluyordu; medyan ~0.05 dk'ya indi. |
 | Özet ekranı önerisi (Denge v3.1) | Run Stamina ile bittiyse Endurance, ölümle bittiyse Vitality / Attack Node'ları önerilir | Oyuncu tipi testinde Stamina dalına hiç dokunmayan oyuncu F1'de kalıyor; oyun nedenini söylemeli. |
 | Kayıt klasörü (kullanıcı onayı, 8 Aralık 2026) | `use_custom_user_dir`: kayıtlar `%APPDATA%/Majimon` (macOS `~/Library/Application Support/Majimon`) altındadır | Steam Auto-Cloud kuralı Godot'un genel klasörüne değil oyunun kendi klasörüne yazılır. |
@@ -3353,7 +3373,7 @@ Veri odaklı mimari sayesinde çıkış sonrası şu içerikler ana sistemi bozm
 
 Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.csv` dosyasından okunur (§0.2, §14.6). Bu bölüm o dosyanın okunabilir özetidir ve aynı kaynaktan (`content.py`) üretilir. `{ad}` biçimindeki parçalar çalışma zamanında doldurulur. Sınıf, Fusion, bölge ve canavar adları zaten İngilizcedir; ilgili tablolarda (§4, §10) oldukları gibi kullanılır.
 
-### 21.1. Arayüz Metinleri (`ui.*`, 382 anahtar)
+### 21.1. Arayüz Metinleri (`ui.*`, 383 anahtar)
 
 | Anahtar | Oyundaki metin (EN) |
 |---|---|
@@ -3574,6 +3594,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.nodes.sealed` | Sealed |
 | `ui.nodes.level` | Lv {level}/{max} |
 | `ui.nodes.cost` | Cost: {cost} |
+| `ui.nodes.slot_note` | The order you unlock MajiMon sets this price: each next MajiMon costs more. |
 | `ui.nodes.locked` | Requires {node} |
 | `ui.nodes.buy` | Buy · {cost} |
 | `ui.nodes.next` | Next: Lv {level} |
@@ -3826,7 +3847,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Auto Floor Start | After Revive the floor starts by itself once auto-buy has spent (switch on the Auto strip). |
 | Coin Gain II | MonCoin gain +35% per level. |
 | Unlock: EajiMon | Unlocks the EajiMon class. |
-| Upgrade Cap I | Realm Upgrade cap +20 per level (20 → 40 → 60 → 80 → 100). A row at its cap goes no higher without it. |
+| Upgrade Cap I | Realm Upgrade cap +20 per level (20 → 40 → 60 → 80 → 100 → 120). A row at its cap goes no higher without it. |
 | Node Harvester I | NodeCoin gain +25% per level. |
 | EajiMon Passive | Activates the EajiMon Armor passive. |
 | Head Start II | Each run starts with 8 more floors' MonCoin income of its start floor per level. |
@@ -3841,7 +3862,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | Evolve: SinjiMon | Unlocks VajiMon → SinjiMon evolution. |
 | Head Start III | Each run starts with 20 more floors' MonCoin income of its start floor per level. |
 | Fusion Synergy | Power transferred into Fusions +5% per level (100% → 125%). Sealed during Act 1. |
-| Upgrade Cap II | Realm Upgrade cap +50 per level (100 → 250). In Endless the cap stretches +1 per floor. |
+| Upgrade Cap II | Realm Upgrade cap +30 per level (120 → 270). In Endless the cap stretches +1 per floor. |
 | Crit Chance I | Mouse and all Majimon Crit Chance +5% per level. |
 | Crit Power I | Crit Damage multiplier +0.25x per level (x1.50 → x2.25 at max level). |
 | Card Luck I | Card rarity weights: Common -3, Uncommon +1, Rare +2 per level. |

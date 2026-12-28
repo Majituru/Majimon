@@ -14,6 +14,8 @@ signal ascension_pressed
 const CELL := 150.0
 ## Node tile size at zoom 1.
 const TILE := 76.0
+const LINK_BOW := 46.0             # how far a link bows out when it has to pass a tile that lies between its two ends
+const LINK_BOW_STEPS := 12
 ## Icon box inside a tile: 32 px icon art is drawn at twice its size, a form's sprite is fitted; glyphs use GLYPH.
 const ICON := 56.0
 const GLYPH := 32.0
@@ -317,9 +319,15 @@ func _make_tile(n: Dictionary) -> void:
 	price.add_child(price_icon)
 	var price_text := UiTheme.label("", 13, BUY, "button")
 	price.add_child(price_text)
+	var fee_icon := UiIcon.make("nodecoin", BUY, 12)   # an Unlock also costs NodeCoin from the second class on (GDD 6.6)
+	fee_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	price.add_child(fee_icon)
+	var fee_text := UiTheme.label("", 13, BUY, "button")
+	price.add_child(fee_text)
 	b.add_child(price)
 	_tiles[id] = {"button": b, "icon": ic, "badge": badge, "name": name, "req": req, "center": center, "ring": ring, "bar": bar,
-		"mark": mark, "mark_icon": mark_icon, "price": price, "price_icon": price_icon, "price_text": price_text}
+		"mark": mark, "mark_icon": mark_icon, "price": price, "price_icon": price_icon, "price_text": price_text,
+		"fee_icon": fee_icon, "fee_text": fee_text}
 
 
 ## Level bar of a tile: one gold segment per owned level (a plain share bar for long Nodes); drawn only while the
@@ -481,6 +489,16 @@ func _refresh() -> void:
 			var pt: Label = t["price_text"]
 			pt.text = NumberFormat.fmt(Profile.node_next_cost(id))
 			pt.add_theme_color_override("font_color", pcol)
+			var fee := Profile.node_next_fee(id)
+			var fcol := BUY if Formulas.can_afford(Profile.nodecoin, fee) else SHORT
+			var fi: UiIcon = t["fee_icon"]
+			var ft: Label = t["fee_text"]
+			fi.visible = fee > 0.0
+			ft.visible = fee > 0.0
+			fi.color = fcol
+			fi.queue_redraw()
+			ft.text = NumberFormat.fmt(fee)
+			ft.add_theme_color_override("font_color", fcol)
 	_links.queue_redraw()
 	_update_detail()
 
@@ -526,12 +544,44 @@ func _draw_links() -> void:
 			continue
 		var a: Vector2 = (_tiles[str(n["parent"])]["center"] as Vector2) - o
 		var b: Vector2 = (_tiles[id]["center"] as Vector2) - o
+		var col := Color(1, 1, 1, 0.22)
+		var w := 3.0
 		if lk == "locked":
-			_links.draw_dashed_line(a, b, Color(1, 1, 1, 0.18), 3.0, 8.0)
+			col = Color(1, 1, 1, 0.18)
 		elif Profile.node_level(id) > 0:
-			_links.draw_line(a, b, Color(BRANCH.get(str(n["branch"]), [Color.WHITE])[0], 0.85), 4.0, true)
-		else:
-			_links.draw_line(a, b, Color(1, 1, 1, 0.22), 3.0, true)
+			col = Color(BRANCH.get(str(n["branch"]), [Color.WHITE])[0], 0.85)
+			w = 4.0
+		var pts := link_points(str(n["parent"]), id, a, b)
+		for i in pts.size() - 1:
+			if lk == "locked":
+				_links.draw_dashed_line(pts[i], pts[i + 1], col, w, 8.0)
+			else:
+				_links.draw_line(pts[i], pts[i + 1], col, w, true)
+
+
+## Points of the link from a parent tile to its child: a straight line, or an arc around a tile that sits between the
+## two (Round 56 D: Evolve hangs on Unlock, the Passive lies between them and is not part of that link).
+static func link_points(parent: String, id: String, a: Vector2, b: Vector2) -> PackedVector2Array:
+	var ga: Array = GameData.node_by_id[parent]["grid"]
+	var gb: Array = GameData.node_by_id[id]["grid"]
+	var blocked := false
+	for n: Dictionary in GameData.nodes:
+		var g: Array = n["grid"]
+		var cross := (int(gb[0]) - int(ga[0])) * (int(g[1]) - int(ga[1])) - (int(gb[1]) - int(ga[1])) * (int(g[0]) - int(ga[0]))
+		var dot := (int(g[0]) - int(ga[0])) * (int(gb[0]) - int(g[0])) + (int(g[1]) - int(ga[1])) * (int(gb[1]) - int(g[1]))
+		if cross == 0 and dot > 0:
+			blocked = true
+			break
+	if not blocked:
+		return PackedVector2Array([a, b])
+	var side := (b - a).orthogonal().normalized() * LINK_BOW
+	if side.y > 0.0:
+		side = -side   # a level link bows upward: the names and prices hang under the tiles
+	var pts := PackedVector2Array()
+	for i in LINK_BOW_STEPS + 1:
+		var t := float(i) / LINK_BOW_STEPS
+		pts.append(a.lerp(b, t) + side * 4.0 * t * (1.0 - t))
+	return pts
 
 
 ## Right-hand detail panel: icon, branch, name, level, description, next costs, Buy, legend.
@@ -718,7 +768,8 @@ func _update_detail() -> void:
 	(_d["branch"] as Label).add_theme_color_override("font_color", br[0])
 	(_d["name"] as Label).text = tr("ui.nodes.sealed") if sealed else tr("node.%s.name" % id)
 	(_d["lvl"].get_node("Text") as Label).text = tr("ui.nodes.level").format({"level": lv, "max": mx})
-	(_d["desc"] as Label).text = "" if sealed else tr("node.%s.desc" % id)
+	var slotted: bool = n.get("slot") is Array
+	(_d["desc"] as Label).text = "" if sealed else tr("node.%s.desc" % id) + ("\n" + tr("ui.nodes.slot_note") if slotted else "")
 	var next: Dictionary = _d["next"]
 	var then: Dictionary = _d["then"]
 	var buy: Button = _d["buy"]
@@ -731,7 +782,8 @@ func _update_detail() -> void:
 	buy.visible = true
 	if not Profile.node_parent_ok(id):
 		(next["a"] as Label).text = _parent_text(id)
-		(next["b"] as Label).text = ""
+		(next["b"] as Label).text = _cost_text(id) if slotted and not sealed else ""   # a locked class shows its next price
+		(next["b"] as Label).add_theme_color_override("font_color", UiTheme.TEXT_DIM)
 		buy.text = tr("ui.nodes.sealed") if sealed else tr("ui.nodes.legend_locked")
 		buy.disabled = true
 		return
@@ -745,15 +797,25 @@ func _update_detail() -> void:
 	var cost := Profile.node_next_cost(id)
 	var can := Profile.can_buy_node(id)
 	(next["a"] as Label).text = tr("ui.nodes.next").format({"level": lv + 1})
-	(next["b"] as Label).text = tr("ui.nodes.cost").format({"cost": "%s %s" % [NumberFormat.fmt(cost), cur]})
+	(next["b"] as Label).text = _cost_text(id)
 	(next["b"] as Label).add_theme_color_override("font_color", (UiTheme.MUTATECOIN if mc else BUY) if can else SHORT)
-	var costs: Array = n["costs"]
-	if lv + 1 < mx and lv + 1 < costs.size():
+	if lv + 1 < mx:
 		(then["panel"] as Control).visible = true
 		(then["a"] as Label).text = tr("ui.nodes.then").format({"level": lv + 2})
-		(then["b"] as Label).text = tr("ui.nodes.cost").format({"cost": "%s %s" % [NumberFormat.fmt(float(costs[lv + 1])), cur]})
-	buy.text = tr("ui.nodes.buy").format({"cost": NumberFormat.fmt(cost)})
+		(then["b"] as Label).text = tr("ui.nodes.cost").format({"cost": "%s %s" % [NumberFormat.fmt(Profile.node_level_cost(id, lv + 2)), cur]})
+	var fee := Profile.node_next_fee(id)
+	buy.text = tr("ui.nodes.buy").format({"cost": NumberFormat.fmt(cost) + (" + " + NumberFormat.fmt(fee) if fee > 0.0 else "")})
 	buy.disabled = not can
+
+
+## "Cost: N <currency>" of the next level of a node; an Unlock with a NodeCoin fee names both currencies.
+func _cost_text(id: String) -> String:
+	var mc: bool = GameData.node_by_id[id]["currency"] == "mc"
+	var text := "%s %s" % [NumberFormat.fmt(Profile.node_next_cost(id)), tr("ui.currency.mutatecoin") if mc else tr("ui.currency.nodecoin")]
+	var fee := Profile.node_next_fee(id)
+	if fee > 0.0:
+		text += " + %s %s" % [NumberFormat.fmt(fee), tr("ui.currency.nodecoin")]
+	return tr("ui.nodes.cost").format({"cost": text})
 
 
 ## Selects a node on click (ignored after a drag).

@@ -757,3 +757,17 @@ Last reviewed commit: ab87c64 (update-v0.94 – Round 56 B: boss calm opening, t
 
 ### For VSCC
 - **[low] Verified clean (`ab87c64`)**: `formulas.gd::boss_calm_s` ↔ `sim.py::boss_calm_s` (`25 s` R1–5, `-2 s/region`, min `15 s`), `boss_ai.gd::tick` (`calm_left`, `EventBus.boss_rage`), `run_manager.gd::_charge_tick` + `boss_enraged()`, `hud.gd::_process` (single unified badge), `world_view.gd::_draw_boss_kit` / `_on_boss_rage`, and `sim.py::fight` (`boss_hands` gated by `t >= hands[0]`). Good call leaving `boss_dmg_mult = 2.0` untouched until C/D/E land; ready for Part C.
+
+
+## Review R56-C – 2026-12-28 13:11
+Last reviewed commit: 7eab413 (update-v0.95 – Round 56 C: normal floors count again)
+
+### For Tester
+- **Round 56 C verified clean in `v0.95`** — all 6 items match the plan, first-boss sim time bounced back to `12.65 min` (inside the 12–35 min window), and Stamina now accounts for 39% of run endings.
+- **Normal-floor burst check (F25–F60): SAFE.** Against your Round 53 Hero HP curve, even a full crowd of 4 attackers hitting nonstop for 5 seconds deals only ~19–29% of Max HP before Armor (~14–22% after Armor) — meaningful chip without bringing back burst one-shots.
+- **On VSCC's zero-Endurance question:** Getting stuck around F49 when buying zero Endurance is **good design** (previously skipping Endurance entirely was the fastest Act 1 exploit); keep it so Stamina remains a real pillar.
+- **Minor Act 2 catch:** Because the late-Act-1 Stamina drain boost fades out quickly after F100, the first two Act 2 regions (F101–F120) actually drain up to ~36% *less* Stamina per second than F100 before rising again at F130. Recommend stretching that fade-out slightly longer once D+E land.
+
+### For VSCC
+- **[medium] Non-monotonic Stamina drain at Act 2 entry (`formulas.gd::stamina_late_mult`, `sim.py::stamina_late_mult`, `params.json`)**: `stamina_late_fade_floors = 20` unwinds `7.59 -> 1.0` (`0.36x / 10 floors`) faster than base drain grows (`2.2x / 10 floors`), so `stamina_drain(F)` drops from `2,674/s` (F100) to `2,135/s` (F110) and `1,704/s` (F120) before climbing to `3,749/s` (F130). Fix (after D+E if MC agrees): raise `stamina_late_fade_floors` to `35` (or `40`) so `stamina_drain(F)` stays strictly non-decreasing past F100.
+- **[low] Verified clean (`7eab413`)**: `run_manager.gd::_try_overrun` ↔ `sim.py::do_run` (`F <= record_boss`), `formulas.gd::threat_hp/threat_dmg/boss_hp_region` ↔ `sim.py` (`boss_hp_act1`, `threat_*`), `enemy_roles.json` (`back.dmg 0.6`), `combat_sim.gd::add_floor`, `params.json` (`start_ramp_cut 0.3`, `start_ramp_drain_cut 0.0`), and `run_tests.gd` (`3079 pass`). Agree leaving the 164 s gap check red until D+E land; ready for Part D.

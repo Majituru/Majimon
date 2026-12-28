@@ -4126,13 +4126,15 @@ func _run_save() -> void:
 	Profile.best_floor = 64
 	Profile.prologue_done = true
 	Profile.nodes = {"awakening": 1, "vitality_1": 3, "unlock_fire": 1}
+	Profile.class_order = ["fire"]
+	Profile.node_paid = {"vitality_1": {"nc": 21.0, "mc": 0}, "unlock_fire": {"nc": 0.0, "mc": 1}}
 	Profile.boss_killed_cycle = [10, 20]
 	Profile.boss_killed_ever = [10, 20, 30]
 	Profile.automation["upgrades"] = true
 	Profile.focus = {"fire": false}
 	Profile.backline = ["fire"]
 	Profile.hints_seen = {"click": true}
-	Profile.templates[2] = {"nodes": {"awakening": 1, "vitality_1": 2}}
+	Profile.templates[2] = {"nodes": {"awakening": 1, "vitality_1": 2}, "order": ["fire"]}
 	Profile.stats["kills"] = 1234
 	Profile.stats["play_seconds"] = 77.25
 	var before := JSON.stringify(Profile.to_dict(), "", true, true)
@@ -5368,6 +5370,138 @@ func _run_r56() -> void:
 	_check(bh and Formulas.boss_hp_region(110) == 1.0 and Formulas.boss_hp_region(310) == 1.0, "R56 C6: Act 1 boss HP factors by region, 1 in Act 2 and Endless")
 	_check(is_equal_approx(Formulas.start_ramp(11, 11, float(P["start_ramp_cut"])), 0.7) and Formulas.start_ramp(11, 11, float(P["start_ramp_drain_cut"])) == 1.0,
 		"R56 C2: a region start begins at 70%% monster HP / damage and at full Stamina drain")
+	_r56_tree()
+
+
+## Round 56 D (Node Tree): Evolve hangs on Unlock, an Unlock costs 1 MutateCoin + a NodeCoin fee by its place in the
+## order, the Passive / Affinity / Evolved Start of a class are priced by that place, respec refunds what was paid,
+## templates replay their order, Rebirth clears it, an old save is never charged again, Upgrade Cap I / II.
+func _r56_tree() -> void:
+	var P: Dictionary = GameData.P
+	var NB: Dictionary = GameData.node_by_id
+	var els := ["fire", "water", "earth", "air", "light", "void", "life", "death"]
+	var parents := true
+	for e: String in els:
+		parents = parents and str(NB["evolve_" + e]["parent"]) == "unlock_" + e and str(NB[e + "_passive"]["parent"]) == "unlock_" + e
+	_check(parents and str(NB["unlock_air"]["parent"]) == "unlock_fire" and str(NB["unlock_void"]["parent"]) == "unlock_earth"
+		and str(NB["unlock_death"]["parent"]) == "unlock_light", "R56 D1: Evolve hangs on Unlock; Air / Void / Death hang on Fire / Earth / Light")
+	_check(str(NB["novaji_evolve"]["currency"]) == "nc" and float(NB["novaji_evolve"]["costs"][0]) == 20000.0,
+		"R56 D2: NovajiMon Evolve costs 20K NodeCoin and no MutateCoin")
+	Profile.reset()
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "crit_chance_1": 1, "vitality_1": 1}
+	Profile.nodecoin = 1.0e9
+	Profile.mutatecoin = 5
+	var nc0 := Profile.nodecoin
+	var first_fee := Profile.node_next_fee("unlock_fire")
+	Profile.buy_node("unlock_fire")
+	var second_fee := Profile.node_next_fee("unlock_light")
+	Profile.nodecoin = 1999.0
+	var short_fee := not Profile.can_buy_node("unlock_light")
+	Profile.nodecoin = nc0
+	Profile.buy_node("unlock_light")
+	var fees: Array = P["slot_unlock_nc"]
+	_check(first_fee == 0.0 and second_fee == 2000.0 and short_fee and Profile.mutatecoin == 3 and Profile.nodecoin == nc0 - 2000.0
+		and Profile.class_order == ["fire", "light"] and Profile.node_next_fee("unlock_water") == float(fees[2])
+		and fees == [0.0, 2000.0, 13000.0, 80000.0, 500000.0, 3.0e6, 2.0e7, 1.2e8],
+		"R56 D2: an Unlock costs 1 MutateCoin + a NodeCoin fee by its place (0, 2K, 13K ...; the second is refused at 1 999 NodeCoin)")
+	var pas: Array = P["slot_passive_nc"]
+	var aff: Array = P["slot_affinity_nc"]
+	var evs: Array = P["slot_evo_start_nc"]
+	_check(Profile.node_next_cost("fire_passive") == float(pas[0]) and Profile.node_next_cost("light_passive") == float(pas[1])
+		and Profile.node_next_cost("water_passive") == float(pas[2]) and Profile.node_next_cost("death_passive") == float(pas[2])
+		and Profile.node_level_cost("light_affinity", 3) == float(aff[1][2]) and Profile.node_next_cost("evo_start_fire") == float(evs[0])
+		and Profile.node_next_cost("evo_start_water") == float(evs[2]) and float(pas[0]) == 1500.0 and float(pas[7]) == 5.1e11,
+		"R56 D3: Passive / Affinity / Evolved Start cost by the class's place; a locked class shows the next place (%s, %s, %s)" % [
+			NumberFormat.fmt(float(pas[0])), NumberFormat.fmt(float(pas[1])), NumberFormat.fmt(float(pas[2]))])
+	Profile.buy_node("light_passive")
+	Profile.buy_node("evolve_fire")
+	Profile.buy_node("fire_affinity")
+	Profile.buy_node("fire_affinity")
+	var owned := Profile.nodes.duplicate()
+	var spent_nc := nc0 - Profile.nodecoin
+	var paid_ok := spent_nc == 2000.0 + float(pas[1]) + float(aff[0][0]) + float(aff[0][1]) and Profile.mutatecoin == 2
+	Profile.save_template(0)
+	Profile.respec()
+	# the three starting nodes were set without a payment: they refund their list prices (the old rule)
+	var preset := float(NB["sharp_click_1"]["costs"][0]) + float(NB["crit_chance_1"]["costs"][0]) + float(NB["vitality_1"]["costs"][0])
+	var back_ok := Profile.nodecoin == nc0 + preset and Profile.mutatecoin == 5 and Profile.class_order.is_empty() and Profile.node_paid.is_empty()
+	Profile.nodecoin = nc0
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "crit_chance_1": 1, "vitality_1": 1}
+	Profile.fill_template(0)
+	_check(paid_ok and back_ok, "R56 D4: respec refunds exactly what was paid (NodeCoin fee and slot prices) and clears the order")
+	_check(Profile.nodes == owned and Profile.class_order == ["fire", "light"] and nc0 - Profile.nodecoin == spent_nc,
+		"R56 D4: a template replays its class order: same nodes, same prices (%s)" % str(Profile.class_order))
+	# the other order costs the same in total for the unlocks but swaps the slot prices
+	Profile.respec()
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "crit_chance_1": 1, "vitality_1": 1}
+	Profile.buy_node("unlock_light")
+	Profile.buy_node("unlock_fire")
+	_check(Profile.node_next_cost("light_passive") == float(pas[0]) and Profile.node_next_cost("fire_passive") == float(pas[1]),
+		"R56 D3: the class picked first is the cheap one, whichever it is")
+	Profile.rebirths = 0
+	Profile.boss_killed_cycle = [100]
+	Profile.do_rebirth()
+	_check(Profile.class_order.is_empty() and not Profile.node_paid.has("unlock_fire") and Profile.node_next_fee("unlock_fire") == 0.0,
+		"R56 D4: Rebirth clears the class order")
+	# an old save (version 1): tree order, nothing charged, the old prices come back on respec, levels keep their effect
+	var old := {"save_version": 1, "currencies": {"nc": 5000.0, "mc": 1, "rc": 0, "rc_earned": 0},
+		"nodes": {"awakening": 1, "unlock_fire": 1, "unlock_water": 1, "fire_passive": 1, "water_affinity": 2, "upgrade_cap_1": 4,
+			"upgrade_cap_2": 2, "novaji_evolve": 1, "vitality_1": 1},
+		"templates": [{"nodes": {"awakening": 1, "upgrade_cap_2": 3}}]}
+	var lifted: Dictionary = SaveManager.migrate(_disk(old))
+	Profile.from_dict(lifted)
+	var cap_levels: bool = (Profile.node_level("upgrade_cap_1") == 4 and Profile.node_level("upgrade_cap_2") == 4
+		and int(Profile.templates[0]["nodes"]["upgrade_cap_2"]) == 5 and Profile.node_stat("upgrade_cap") >= 4 * 20.0 + 2 * 50.0)
+	var charged := Profile.nodecoin == 5000.0 and Profile.mutatecoin == 1
+	var old_order := Profile.class_order.duplicate()
+	Profile.respec()
+	var legacy: Dictionary = P["legacy_node_costs"]
+	var want_nc: float = (5000.0 + float(legacy["fire_passive"]["costs"][0]) + float(legacy["water_affinity"]["costs"][0])
+		+ float(legacy["water_affinity"]["costs"][1]) + float(NB["vitality_1"]["costs"][0]))
+	for i in 4:
+		want_nc += float(legacy["upgrade_cap_1"]["costs"][i])
+	for i in 2:
+		want_nc += float(legacy["upgrade_cap_2"]["costs"][i])
+	_check(int(lifted["save_version"]) == SaveManager.SAVE_VERSION and old_order == ["water", "fire"] and charged and cap_levels
+		and is_equal_approx(Profile.nodecoin, want_nc) and Profile.mutatecoin == 1 + 2 + 1,
+		"R56 D4: an old save takes the tree order, is not charged again, and a respec refunds what it really paid (%s NodeCoin, 4 MutateCoin)" % NumberFormat.fmt(want_nc))
+	var c1: Dictionary = NB["upgrade_cap_1"]
+	var c2: Dictionary = NB["upgrade_cap_2"]
+	_check(int(c1["max_lv"]) == 5 and float(c1["effects"][0][1]) == 20.0 and int(c2["max_lv"]) == 5 and float(c2["effects"][0][1]) == 30.0
+		and str(c2["parent"]) == "upgrade_cap_1" and c1["level_tf"] == [16.0, 25.0, 31.0, 37.0, 64.0] and c2["level_tf"] == [88.0, 100.0, 112.0, 125.0, 140.0]
+		and Formulas.upgrade_cap(5 * 20.0, 0) == 120 and Formulas.upgrade_cap(5 * 20.0 + 5 * 30.0, 0) == 270,
+		"R56 D5: Upgrade Cap I 5 x +20 (cap 120), Upgrade Cap II on it, 5 x +30 (cap 270)")
+	# the tree screen: the tile shows the real price, the Evolve link bows around the Passive tile
+	Profile.reset()
+	Profile.nodes = {"awakening": 1, "sharp_click_1": 1, "crit_chance_1": 1, "unlock_fire": 1}
+	Profile.class_order = ["fire"]
+	Profile.mutatecoin = 1
+	Profile.nodecoin = 100.0
+	var t: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	add_child(t)
+	var tiles: Dictionary = t.get("_tiles")
+	var lt: Dictionary = tiles["unlock_light"]
+	_check(t.call("look", "unlock_light") == "short" and (lt["price_text"] as Label).text == "1" and (lt["fee_text"] as Label).visible
+		and (lt["fee_text"] as Label).text == NumberFormat.fmt(2000.0) and (tiles["fire_passive"]["price_text"] as Label).text == NumberFormat.fmt(1500.0)
+		and not (tiles["evolve_fire"]["fee_text"] as Label).visible,
+		"R56 D3: the tile shows its real price (Unlock: 1 MutateCoin + %s NodeCoin; first Passive %s)" % [NumberFormat.fmt(2000.0), NumberFormat.fmt(1500.0)])
+	t.set("_selected", "water_passive")
+	t.call("_update_detail")
+	var dd: Dictionary = t.get("_d")
+	_check(((dd["next"]["b"] as Label).text).contains(NumberFormat.fmt(float(pas[1]))) and ((dd["desc"] as Label).text).contains(tr("ui.nodes.slot_note"))
+		and tr("ui.nodes.slot_note") != "ui.nodes.slot_note",
+		"R56 D3: a locked class shows the next place's price and the line that each next MajiMon costs more")
+	var a: Vector2 = tiles["unlock_fire"]["center"]
+	var b: Vector2 = tiles["evolve_fire"]["center"]
+	var mid: Vector2 = tiles["fire_passive"]["center"]
+	var arc: PackedVector2Array = t.call("link_points", "unlock_fire", "evolve_fire", a, b)
+	var clear := arc.size() > 2
+	for q: Vector2 in arc:
+		clear = clear and (absf(q.x - mid.x) > 38.0 or absf(q.y - mid.y) > 38.0)
+	_check(clear and (t.call("link_points", "unlock_fire", "fire_passive", a, mid) as PackedVector2Array).size() == 2,
+		"R56 D1: the Unlock -> Evolve link bows around the Passive tile; a plain link stays straight")
+	t.queue_free()
+	Profile.reset()
 
 
 ## Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as

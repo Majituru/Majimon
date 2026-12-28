@@ -18,7 +18,15 @@
   - **Chance:** Light, Death.
 - **Satın alma koşulu:** bir Node'un ilk seviyesi için **üst Node'unun en az 1 seviyesi** alınmış olmalıdır. Seviyeler tek tek alınır.
 - **Kilit yok, fiyat sıralar (kullanıcı kararı 12 Aralık 2026 (2), §18):** üst basamak (Endurance II …) da alt basamağın 1 seviyesiyle açılır. Onu uzak tutan fiyattır: seviye merdiveni ve basamak kuralı (§6.3) üst basamağın ilk seviyesini alt basamağın son iki seviyesinin arasına koyar, ilk run'ın NodeCoin'i ona yetmez. (12 Aralık 2026'daki "alt basamak tam dolmadan açılmaz" kilidi kaldırıldı.)
-- **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir.
+- **Fiyat tabloları:** NC Node'larının her seviyesinin fiyatı ayrı ayrı tablodadır. MC Node'ları her zaman 1 MutateCoin'dir; Unlock ayrıca NodeCoin ister (aşağıda).
+- **Alım sırasına göre fiyat (Round 56 D, karar 28 Aralık 2026):** bir element sınıfının Node'ları, o sınıfın **kaçıncı açıldığına** (yuva) göre fiyatlanır; oyuncu hangi sınıfı önce seçerse onunkiler ucuzdur, sonraki her sınıf daha pahalıdır (`Formulas.class_slot`, `Formulas.node_slot_cost`; `Profile.class_order`).
+  - **Unlock:** 1 MutateCoin + NodeCoin ücreti, açılış sırasıyla {{X:slot_unlock_nc}}.
+  - **Passive:** {{X:slot_passive_nc}}.
+  - **Affinity:** ilk sınıfta {{X:slot_affinity_first}}, sekizincide {{X:slot_affinity_last}} (seviye 1–5).
+  - **Evolved Start:** {{X:slot_evo_start_nc}} (NovajiMon'unki yuva dışıdır, kendi fiyatındadır).
+  - Karo gerçek fiyatını gösterir; henüz açılmamış sınıfın Node'ları sıradaki yuvanın fiyatını gösterir ve ayrıntı panelinde "her yeni MajiMon daha pahalıdır" satırı vardır (`ui.nodes.slot_note`).
+  - Profil sırayı ve her Node'a **gerçekten ödeneni** saklar (`Profile.node_paid`): respec tam olarak onu geri verir ve sırayı siler; şablon kendi sırasını yeniden oynar (`Profile.fill_template`); Rebirth sırayı siler. Eski kayıt (sürüm 1): sıra = ağaç sırası, yeniden ücret alınmaz, respec eski fiyatları geri verir (`SaveManager._to_v2`, `content.LEGACY_NODE_COSTS`).
+- **Üst Node'lar (Round 56 D):** `evolve_<sınıf>`'ın üst Node'u `unlock_<sınıf>`'tır (Passive değil: Evolve için Passive almak gerekmez; çizgi aradaki Passive karosunun çevresinden dolanır, `node_tree_screen.gd::link_points`); Air / Void / Death'in Unlock'u Fire / Earth / Light'ın Unlock'una bağlıdır. **NovajiMon Evolve** {{X:novaji_evolve_nc}} NodeCoin'dir, MutateCoin istemez.
 - **Ne zaman alınır:** yalnızca Node ekranında, yani run dışında (ölüm, Retreat veya Rebirth sonrası).
 - **Respec (ücretsiz):** Node ekranında "Sıfırla" Root dışındaki bütün Node'ların NC ve MC bedelini tam iade eder. Respec yalnızca **run'lar arasında** yapılır. Run içinde ağaç değişmez; böylece run'daki birim fiyatı, Second Wind ve pasiflerle ilgili belirsizlik oluşmaz (inceleme s.8).
 - **5 Node Template:** oyuncu mevcut ağacını 5 yuvadan birine kaydeder. "Uygula" respec yapar ve şablondaki Node'ları **en ucuzdan başlayarak** bakiye yettiğince alır. Auto-Node Architect (Rebirth) bunu her run sonunda otomatik yapar.
@@ -65,12 +73,12 @@ Her NC Node seviyesi için bir **hedef kat** (`tf_L`) vardır. Bu kat, tipik oyu
 
 ### 6.4. MutateCoin Bütçesi
 
-- **Act 1 bütçesi:** 10 Region Boss (F10…F100) → **10 MC**. 8 element Unlock + 9 Evolve (NovajiMon dahil) = **17 MC**. Act 1'de oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar (inceleme s.3).
+- **Act 1 bütçesi:** 10 Region Boss (F10…F100) → **10 MC**. 8 element Unlock + 8 Evolve = **16 MC** (NovajiMon Evolve NodeCoin ile alınır, Round 56 D). Act 1'de oyuncu sınıf çeşitliliği ile evrim derinliği arasında seçim yapar (inceleme s.3); sim'in oyuncusu F90'a 6 MajiMon ve 4–5 Evolved ile gelir.
 - **Act 2 bütçesi:**
   - Her Rebirth döngüsünde Boss'ların ilk kesim hakları yenilenir.
   - Mutate Abundance I (2 MC/Boss) ve II (3 MC/Boss, +2 MC/Rebirth) ile tüm ağaç 1–2 döngüde tamamlanır.
   - Remembered Path korunan Boss'ların MC'sini Rebirth anında verir (§7.3).
-- **Simülasyonun MC sırası (önerilen varsayılan):** Fire, Light, Fire Evolve, Death, Light Evolve, Air, Death Evolve, Air Evolve, NovajiMon Evolve, sonra kalanlar. Oyuncu bunu serbestçe değiştirir; simülasyon farklı sıralarla da akış kurallarını sağlar.
+- **Simülasyonun MC sırası (önerilen varsayılan):** Fire, Light, Fire Evolve, Water, Light Evolve, Earth, Water Evolve, Death, Earth Evolve, Air, sonra kalanlar; sıradaki Unlock'un NodeCoin ücreti yetmiyorsa MutateCoin onu bekler (`sim.buy_mc_nodes`). Oyuncu bunu serbestçe değiştirir; simülasyon farklı sıralarla da akış kurallarını sağlar.
 
 ### 6.5. Dal Tabloları
 

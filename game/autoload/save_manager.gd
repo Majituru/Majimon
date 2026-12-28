@@ -3,7 +3,7 @@
 extends Node
 
 ## Current save format; migrate() lifts older files step by step.
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 ## Profile slots (0..SLOTS-1).
 const SLOTS := 3
 
@@ -89,13 +89,50 @@ func read_slot(s: int) -> Dictionary:
 	return {}
 
 
-## Lifts an older save to SAVE_VERSION one version at a time (none yet: version 1 is the first).
+## Lifts an older save to SAVE_VERSION one version at a time.
 func migrate(data: Dictionary) -> Dictionary:
 	var v := int(data.get("save_version", 1))
 	while v < SAVE_VERSION:
 		v += 1
+		if v == 2:
+			_to_v2(data)
 	data["save_version"] = v
 	return data
+
+
+## Version 2 (Round 56 D, GDD 6.6): node prices follow the order the classes were unlocked in. An old save gets the
+## tree order, is never charged again, and keeps what it really paid (the old prices) for a later respec; a node whose
+## level count changed keeps at least its old effect.
+func _to_v2(data: Dictionary) -> void:
+	var P := GameData.P
+	var owned: Dictionary = data.get("nodes", {})
+	var order: Array = []
+	for c: String in P["slot_tree_order"]:
+		if int(owned.get("unlock_" + c, 0)) > 0:
+			order.append(c)
+	data["class_order"] = order
+	var paid := {}
+	var old_costs: Dictionary = P["legacy_node_costs"]
+	for id: String in old_costs:
+		var lv := int(owned.get(id, 0))
+		if lv <= 0:
+			continue
+		var costs: Array = old_costs[id]["costs"]
+		var total := 0.0
+		for i in mini(lv, costs.size()):
+			total += float(costs[i])
+		paid[id] = {"nc": 0.0, "mc": int(total)} if str(old_costs[id]["cur"]) == "mc" else {"nc": total, "mc": 0}
+	data["node_paid"] = paid
+	var remap: Dictionary = P["legacy_node_levels"]
+	var trees: Array = [owned]
+	for t: Variant in data.get("templates", []):
+		if t is Dictionary:
+			trees.append(t.get("nodes", {}))
+	for tree: Dictionary in trees:
+		for id: String in remap:
+			var lv := int(tree.get(id, 0))
+			if lv > 0:
+				tree[id] = int((remap[id] as Array)[mini(lv, (remap[id] as Array).size()) - 1])
 
 
 ## Loads a slot into Profile (a fresh profile when the slot is empty) and makes it active; returns the saved run or null.

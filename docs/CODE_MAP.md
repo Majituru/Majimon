@@ -53,6 +53,7 @@
 | Ana karakterin aldığı vuruşun görünmesi (Round 56 A: Arka Sıra atışı varınca vurur, "-N", dalga / ışın) | `game/scripts/combat/combat_sim.gd::enemy_attacks` · `game/scripts/combat/combat_sim.gd::_land_shots` · `game/scripts/combat/boss_ai.gd::_hit` · `game/autoload/run_manager.gd::_hero_tick` · `game/scenes/realm/world_view.gd::_on_hero_hit` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_boss_kit` · `game/scripts/systems/hero_anim.gd::hurt` |
 | Boss'un sakin açılışı ve Öfke'ye girişi (Round 56 B) | `tools/sim.py::boss_calm_s` · `tools/sim.py::boss_hands` · `game/scripts/systems/formulas.gd::boss_calm_s` · `game/scripts/combat/boss_ai.gd::tick` · `game/autoload/run_manager.gd::_charge_tick` · `game/autoload/run_manager.gd::boss_enraged` · `game/scenes/realm/world_view.gd::_on_boss_rage` |
 | Normal katların tehdidi (Round 56 C: tehdit rampası, geç Act 1 Stamina çarpanı, Act 1 Boss can çarpanı, Overrun yalnızca Rekor Boss'a kadar) | `tools/sim.py::threat` · `tools/sim.py::stamina_late_mult` · `tools/sim.py::boss_hp_region` · `game/scripts/systems/formulas.gd::threat` · `game/scripts/systems/formulas.gd::stamina_late_mult` · `game/scripts/systems/formulas.gd::boss_hp_region` · `game/scripts/combat/combat_sim.gd::add_floor` · `game/autoload/run_manager.gd::_try_overrun` |
+| Alım sırasına göre Node fiyatı (Round 56 D: Unlock NodeCoin ücreti, Passive / Affinity / Evolved Start yuva fiyatı, ödenenin iadesi, eski kayıt) | `tools/content.py::apply_slots` · `tools/content.py::node_slot` · `tools/sim.py::class_slot` · `tools/sim.py::node_slot_cost` · `tools/sim.py::node_level_cost` · `tools/sim.py::node_nc_fee` · `tools/sim.py::buy_mc_nodes` · `game/scripts/systems/formulas.gd::class_slot` · `game/scripts/systems/formulas.gd::node_slot_cost` · `game/autoload/profile.gd::node_level_cost` · `game/autoload/profile.gd::node_next_fee` · `game/autoload/profile.gd::node_refund` · `game/autoload/profile.gd::respec` · `game/autoload/profile.gd::fill_template` · `game/autoload/save_manager.gd::_to_v2` · `game/scenes/ui/node_tree_screen.gd::link_points` · `game/scenes/ui/node_tree_screen.gd::_cost_text` |
 | Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` · `game/scripts/systems/hero_anim.gd::end_clip` · `game/scripts/systems/visuals.gd::draw_hero` · `game/scripts/systems/visuals.gd::hero_frame` · `game/scenes/realm/world_view.gd::pace_target` · `game/scenes/realm/world_view.gd::_on_hero_hp` · `tools/art_import.py::hero_anims` |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` · `game/scenes/ui/run_end_banner.gd::_draw` · `game/scenes/ui/run_end_banner.gd::skip` · `game/scenes/realm/realm.gd::show_run_end` · `game/scenes/main.gd::_on_run_ended` · `game/scenes/main.gd::_after_run_end` |
 | Revive esi | `tools/content.py::PARAMS` · `game/autoload/run_manager.gd::begin_intro` · `game/scenes/main.gd::revive` |
@@ -620,6 +621,16 @@ _MAJIMON — TEK VERI KAYNAGI (Single Source of Truth)_
 | `NODE_LEVEL_TF_FIX` | sabit | Rapor onerisi 3 (karar 12 Aralik 2026 (3)): 2. kademe duvarlari x10-20 (onceden x100+) — bu Node'larin seviye hedef kat… |
 | `node_cost_log10(tf)` | def |  |
 | `node_cost_from_tf(tf)` | def |  |
+| `NODE_COST_FIX` | sabit | Round 56 D (28 Aralik 2026): hedef kat yerine dogrudan fiyat verilen Node'lar (merdiven kurali islemez: tek seviye) |
+| `SLOT_UNLOCK_NC` | sabit | Round 56 D: ALIM SIRASINA GORE FIYAT. Bir element sinifinin Node'lari, o sinifin kacinci acildigina (yuva, 0..7) gore |
+| `SLOT_PASSIVE_TF` | sabit |  |
+| `SLOT_AFFINITY_ADD` | sabit |  |
+| `SLOT_EVO_START_TF` | sabit |  |
+| `SLOT_TREE_ORDER` | sabit | Eski kayitlarin yuva sirasi (alim sirasi kaydedilmemis profil): siniflar agactaki sirayla sayilir |
+| `LEGACY_NODE_COSTS` | sabit | Kayit gocu (save_version 1 -> 2): Round 56 D'de fiyati / seviye sayisi degisen Node'larin ESKI fiyatlari. Eski kayitta |
+| `LEGACY_NODE_LEVELS` | sabit | Eski seviye -> yeni seviye (etki dusmesin): Upgrade Cap II 3 x +50 idi, simdi 5 x +30 |
+| `node_slot(n)` | def | Node bir element sinifinin yuva fiyatli Node'u ise (tur, sinif), degilse None. |
+| `apply_slots()` | def | Yuva fiyat tablolarini PARAMS'a yazar; yuva Node'larinin statik `costs` alani ILK yuvanin fiyatidir (belgeler icin), |
 | `apply_node_tf()` | def |  |
 | `apply_level_costs()` | def | content_levels.json (calibrate.py ciktisi) varsa: her seviyenin hedef kati -> o seviyenin ham fiyati (her biri AYRI |
 | `node_chain_child(n)` | def | Ayni ailenin bir ust basamagi (endurance_1 -> endurance_2), yalnizca dogrudan cocugu ise; yoksa None. |
@@ -807,7 +818,10 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `class_units(L)` | def | Round 47 A (karar 17 Aralik 2026): sinif basina tek MajiMon, alim yok. Eski ordunun birim sayisinin yerini MajiMon |
 | `evolve_star_mult(stars)` | def | Evolved formun yildiz carpani: 1 + evolve_star_bonus x (yildiz - 1); her sonraki yildiz asamasi guc ekler. |
 | `evolve_cost(F, density, stars, price, cost_mult)` | def | Round 47 B: Evolve (ilk ★ ve sonraki her ★ asamasi) MonCoin fiyati: o katin evolve_cost_floors katlik MonCoin |
-| `node_level_cost(node, L)` | def | L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi). |
+| `class_slot(order, cid)` | def | Bir element sinifinin fiyat yuvasi (Round 56 D): kacinci acildigi (0 = ilk); acilmamissa siradaki yuva. |
+| `node_slot_cost(kind, slot, L)` | def | Yuva fiyatli Node'un NodeCoin fiyati (Round 56 D): kind = unlock (NodeCoin ucreti; 1 MutateCoin ayrica) / passive / |
+| `node_level_cost(node, L, order)` | def | L = satin alinacak seviye (1..max). Fiyat her seviye icin AYRI yuvarlanir (inceleme maddesi). |
+| `node_nc_fee(node, order)` | def | Unlock Node'unun MutateCoin'e EK NodeCoin ucreti (Round 56 D): k. acilan sinif slot_unlock_nc[k]; baska Node'da 0. |
 | `floor_slots(density)` | def | Katin canavar yuvasi (karar 10 Aralik 2026 (5): dalga yok, kat tek akistir): floor_slots + density_slots x Crowd Densit… |
 | `floor_coin_units(density, F, count)` | def | Katin ilk `count` yuvasinin (varsayilan hepsi) toplam coin carpani (Front = 1.0). Yuva i'nin rolu |
 | `map_spawn_distance(F)` | def | Haritanin dogus mesafesi (GDD 2.3): ilk haritalar kucuk, canavar yakindan gelir; bolge basina buyur, tavanli. |
@@ -878,7 +892,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `do_run(profile, rng, start_floor, verbose)` | def | Tek bir run'i bastan sona oynatir (Momentum Climb: atlanan katlar / Cruise / yeni katlar, Boss, olum / Stamina |
 | `finish_run(profile, run, verbose, rebirth)` | def | Run sonu: NC/Ascension/rekor guncellemesi ve istatistikler. |
 | **§ 9) NODE / MC / RC SATIN ALMA POLITIKASI** | bolum |  |
-| `MC_PRIORITY` | sabit |  |
+| `MC_PRIORITY` | sabit | Round 56 D: Evolve'un ust Node'u Unlock (Passive degil), NovajiMon Evolve NodeCoin ile alinir (listede yok) |
 | `RC_PRIORITY` | sabit |  |
 | `node_parent_ok(profile, n)` | def | Ust Node sarti (GDD 6.2): ust Node en az 1 seviye. Basamak zincirinin ust basamagi icin daha siki kural yoktur |
 | `node_available(profile, n)` | def | Node satin alinabilir mi (maks seviye, muhur, ust Node). |
@@ -1071,10 +1085,13 @@ _extends Node — Persistent player state (GDD 14.3); the single source of truth
 | `add_mutatecoin(v: int)` | func | Adds MutateCoin. |
 | `node_parent_ok(id: String)` | func | True when the parent of a node has at least one level (root has no parent; GDD 6.2). A chain step (Endurance II) has |
 | `node_barred_by(id: String)` | func | Id of an owned node that excludes this one (mutually exclusive paths, GDD 6.6), or "" when none does. |
+| `node_level_cost(id: String, L: int)` | func | Price of level L of a node in its own currency (GDD 6.6, Round 56 D): the Passive, Affinity and Evolved Start of an |
 | `node_next_cost(id: String)` | func | Price of the next level of a node, or -1 when maxed. |
+| `node_next_fee(id: String)` | func | NodeCoin fee an Unlock node costs next to its MutateCoin (GDD 6.6, Round 56 D): by the number of classes unlocked |
 | `can_buy_node(id: String)` | func | True when the next level can be bought now. |
 | `buy_node(id: String)` | func | Buys one level of a node; returns true on success. |
-| `respec()` | func | Free respec: refunds every node except the root (GDD 6.1). |
+| `node_refund(id: String)` | func | What the owned levels of a node cost: the recorded payment (node_paid), else its list prices (a save from before |
+| `respec()` | func | Free respec: refunds every node except the root (GDD 6.1) with exactly what was paid for it, and clears the class |
 | `discover_fusion(fid: String)` | func | Adds a recipe to the Fusion Collection; true when it is new (GDD 4.5). |
 | `toggle_favorite(fid: String)` | func | Adds or removes a discovered recipe from the favourites (Auto-Fusion Favorite makes them). |
 | `excluded(cid: String)` | func | The class is in Excluded Classes: auto-spend never buys or evolves it (manual buys stay free; GDD 5.4). |
@@ -1216,7 +1233,8 @@ _extends Node — Save files (GDD 14.3): one JSON per profile slot, atomic write
 | `build()` | func | The whole save document: profile plus the run in progress (null between runs). |
 | `write_slot(s: int, data: Dictionary)` | func | Atomic write: .tmp is written and closed, the old .json becomes .bak, then .tmp becomes .json. |
 | `read_slot(s: int)` | func | Reads a slot: the .json, or the .bak when the .json is missing or broken; {} when neither parses. |
-| `migrate(data: Dictionary)` | func | Lifts an older save to SAVE_VERSION one version at a time (none yet: version 1 is the first). |
+| `migrate(data: Dictionary)` | func | Lifts an older save to SAVE_VERSION one version at a time. |
+| `_to_v2(data: Dictionary)` | func | Version 2 (Round 56 D, GDD 6.6): node prices follow the order the classes were unlocked in. An old save gets the |
 | `load_slot(s: int)` | func | Loads a slot into Profile (a fresh profile when the slot is empty) and makes it active; returns the saved run or null. |
 | `delete_slot(s: int)` | func | Deletes a slot's save files (.json, .bak, .tmp): the slot is empty again (GDD 14.3). The caller reloads the active |
 | `slot_info(s: int)` | func | Short facts of a slot for the profile picker ({} when empty). |
@@ -1855,6 +1873,8 @@ _extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree fro
 | `ascension_pressed` | signal | Player opened the Eternal Ascension screen (Endless). |
 | `CELL` | const | Grid cell size in pixels at zoom 1. |
 | `TILE` | const | Node tile size at zoom 1. |
+| `LINK_BOW` | const | how far a link bows out when it has to pass a tile that lies between its two ends |
+| `LINK_BOW_STEPS` | const |  |
 | `ICON` | const | Icon box inside a tile: 32 px icon art is drawn at twice its size, a form's sprite is fitted; glyphs use GLYPH. |
 | `GLYPH` | const |  |
 | `REQ_W` | const | Width of a tile's requirement line: a cell less a gap, so the lines of side-by-side tiles stay apart. |
@@ -1889,12 +1909,14 @@ _extends Control — Node Tree screen (GDD 6.1, UI reference): pan/zoom tree fro
 | `_badge_box(col: Color, fill := Color("#121A31")` | func | Badge style: dark pill with a coloured border. |
 | `_build_links_layer()` | func | The layer the link lines are drawn on: a Control is only drawn while its own rect is on screen, and _world is a |
 | `_draw_links()` | func | Links between visible nodes; owned links take the branch colour (drawn on _links, in its own coordinates). |
+| `link_points(parent: String, id: String, a: Vector2, b: Vector2)` | static func | Points of the link from a parent tile to its child: a straight line, or an arc around a tile that sits between the |
 | `_build_detail()` | func | Right-hand detail panel: icon, branch, name, level, description, next costs, Buy, legend. |
 | `_build_templates(v: VBoxContainer)` | func | Node Template block (GDD 6.1): five slot chips, Save Template and Load Template (respec + cheapest-first rebuy). |
 | `_refresh_templates()` | func | Highlights the selected template slot; Load works only on a saved slot. |
 | `_cost_row(parent: Node)` | func | Inset row "Next: Lv N ... Cost: X"; returns {panel, a, b}. |
 | `_legend(parent: Node, key: String, fill: Color, border: Color, width: int)` | func | One legend entry: outlined square swatch and label. |
 | `_update_detail()` | func | Fills the detail panel for the selected node. |
+| `_cost_text(id: String)` | func | "Cost: N <currency>" of the next level of a node; an Unlock with a NodeCoin fee names both currencies. |
 | `_on_tile(id: String)` | func | Selects a node on click (ignored after a drag). |
 | `_on_tile_input(id: String, event: InputEvent)` | func | A double click on a node tile buys one level of it (the same purchase as the Buy button; ignored after a drag). |
 | `_buy(id: String)` | func | Buys a level of Node id with its sound (a soft "no" when it cannot be bought); true when bought. |
@@ -2353,6 +2375,8 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `region_index(F: int)` | static func | Region index 1..20; Endless floors cycle back to region 1. |
 | `boss_hp(F: int, asc: int = 0)` | static func | Boss HP on floor F (milestone bosses get an extra multiplier); a boss is one body: only horde^boss_horde_share (MC Round 14). |
 | `boss_hp_region(F: int)` | static func | HP factor of an Act 1 Region Boss by region (GDD 3.4, Round 56 C): boss_hp_act1[region - 1] up to the last floor |
+| `class_slot(order: Array, cid: String)` | static func | Price slot of an element class (GDD 6.6, Round 56 D): its place in the order the classes were unlocked (0 = first); |
+| `node_slot_cost(kind: String, slot: int, L: int = 1)` | static func | NodeCoin price of a slot-priced node (GDD 6.6, Round 56 D). kind: "unlock" (the NodeCoin fee next to its 1 |
 | `horde_hp_mult(F: int)` | static func | Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses |
 | `act2_steps(F: int)` | static func | Act 2 step (continuous, decision 13 Dec 2026 (4)): 0 up to F100, then 0.1 a floor (F110 = 1, F200 = 10; the old |
 | `threat(F: int, top: float)` | static func | Threat ramp of normal monsters (GDD 2.3, Round 56 C): 1 up to threat_from_floor, linear to `top` over |
@@ -2755,6 +2779,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_err(msg: String)` | func | Records and prints one failure. |
 | `_run_r54()` | func | Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name, |
 | `_run_r56()` | func | Round 56 A, hit sync: every step in which the hero loses HP shows it in the same step (tint, a red number and a |
+| `_r56_tree()` | func | Round 56 D (Node Tree): Evolve hangs on Unlock, an Unlock costs 1 MutateCoin + a NodeCoin fee by its place in the |
 | `_boss_dps_probe()` | func | Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as |
 
 ### game/tests/run_tests.tscn
@@ -3011,7 +3036,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
   - 19.3. Belge Sürüm Geçmişi
 - 20. Kaynaklar
 - 21. Ek: Oyun İçi İngilizce Metin Kataloğu
-  - 21.1. Arayüz Metinleri (`ui.*`, 382 anahtar)
+  - 21.1. Arayüz Metinleri (`ui.*`, 383 anahtar)
   - 21.2. Hikâye Altyazıları (`story.*`, 18 anahtar)
   - 21.3. Node Açıklamaları (`node.<id>.desc`)
   - 21.4. Rebirth Node Açıklamaları (`rb.<id>.desc`)
@@ -3059,7 +3084,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 128 kayıt |
-| `godot_data/params.json` | nesne, 272 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 279 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

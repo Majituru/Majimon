@@ -218,7 +218,7 @@ for n in C.NODES:
         parent=n["parent"], max_lv=n["max_lv"], currency=n["currency"], costs=n["costs"], level_tf=n["level_tf"],
         effects=[[s, v] for s, v in n["effects"]], unlocks=n["unlocks"], sealed_until_rebirth=n["sealed_until_rebirth"],
         excludes=n["excludes"], needs=n["needs"], per_class=n["per_class"], req_rebirth=n["req_rebirth"],
-        icon=C.node_icon(n)))
+        slot=list(n["slot"]) if n["slot"] else None, icon=C.node_icon(n)))
 dump("nodes.json", nodes_out)
 
 dump("rebirth_nodes.json", [dict(id=n["id"], name=n["name"], path=n["path"], cost=n["cost"], parent=n["parent"],
@@ -402,6 +402,16 @@ for F in [1, 5, 6, 10, 15, 24, 25, 26, 60, 100, 150, 201, 999]:
     tv("threat_dmg", [F], S.threat_dmg(F))
 for F in [1, 50, 51, 55, 60, 75, 99, 100, 101, 105, 110, 119, 120, 121, 200, 500]:
     tv("stamina_late_mult", [F], S.stamina_late_mult(F))
+# Round 56 D: alim sirasina gore Node fiyati (sinifin yuvasi + yuva tablosu)
+for order, cid in [([], "fire"), (["fire"], "fire"), (["fire"], "water"), (["light", "fire", "water"], "water"),
+                   (["light", "fire", "water"], "death"), (["fire", "water", "earth", "air", "light", "void", "life", "death"], "death"),
+                   (["fire", "water", "earth", "air", "light", "void", "life"], "death")]:
+    tv("class_slot", [order, cid], S.class_slot(order, cid))
+for slot in range(8):
+    for kind in ["unlock", "passive", "evo_start"]:
+        tv("node_slot_cost", [kind, slot, 1], S.node_slot_cost(kind, slot, 1))
+    for L in range(1, 6):
+        tv("node_slot_cost", ["affinity", slot, L], S.node_slot_cost("affinity", slot, L))
 for F in [1, 10, 11, 20, 30, 45, 50, 60, 70, 80, 90, 100, 101, 110, 200, 210, 300]:
     tv("boss_hp_region", [F], S.boss_hp_region(F))
     tv("act2_ward", [F], S.act2_ward(F))

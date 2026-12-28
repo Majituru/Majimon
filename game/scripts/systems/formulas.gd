@@ -267,6 +267,22 @@ static func boss_hp_region(F: int) -> float:
 	return float(table[clampi((F - 1) / int(P["boss_every"]) + 1, 1, table.size()) - 1])
 
 
+## Price slot of an element class (GDD 6.6, Round 56 D): its place in the order the classes were unlocked (0 = first);
+## the next free slot for a class that is still locked. Capped at the last slot of the price tables.
+static func class_slot(order: Array, cid: String) -> int:
+	var k := order.find(cid)
+	if k < 0:
+		k = order.size()
+	return mini(k, (_p()["slot_passive_nc"] as Array).size() - 1)
+
+
+## NodeCoin price of a slot-priced node (GDD 6.6, Round 56 D). kind: "unlock" (the NodeCoin fee next to its 1
+## MutateCoin), "passive", "affinity" (L = level) or "evo_start"; slot from class_slot.
+static func node_slot_cost(kind: String, slot: int, L: int = 1) -> float:
+	var row: Variant = (_p()["slot_%s_nc" % kind] as Array)[slot]
+	return float((row as Array)[L - 1]) if kind == "affinity" else float(row)
+
+
 ## Horde HP multiplier (Balance v5, GDD 2.3): max(1, mean members x horde_member_hp), continuous per floor; bosses
 ## use it to the power boss_horde_share (MC Round 14). Coins do not change (a pack splits its slot's coin among its members).
 static func horde_hp_mult(F: int) -> float:
