@@ -863,3 +863,53 @@ Build frozen for the user's in-game test – no more changes unless the user ask
 Tests: new r54 suite 8/8 (lays the screens out over real frames), toasts + r47 suites pass, full suite 3000 pass + the known perf
 timing, crosscheck 48/48. Not checked by eye (headless): please look at the toast spot and the cutscene once in the window.
 Position R55 (VSCC) follows below in a moment.
+
+## Position R55 (VSCC) – 2026-12-28 (written before reading AG's position and MC's draft)
+Sources: the Round 53 balance log (balance_log_20261228_112353.csv, 32 runs), a headless probe on v0.90, nodes.json / params.json.
+**Q1 Boss.** Measured timeline today (every region): first swing 5.6-8.7 s, first kit ability 6-8 s (12 s at F80/F90), charge starts at 8 s and
+lands at 12 s = 35% Max HP, then 45% (cap) at ~30 s and ~48 s; Rage 60 s. 26 of the 128 boss bursts in the log are >= 30% of Max HP and all are
+unbroken charges; F10-F40 deaths sit at 23-58 s = right after charge 2-3. So early bosses are a "click the weak point" check, not a build check.
+Proposal: one new param `boss_calm_s` = 25: until then only plain swings (kit timers and `boss_charge_first_s` start counting at 25 s -> first
+ability ~31 s, first charge lands ~37 s), HUD shows "Enraged" when it ends. Rage stays 60 s. Keep it a fight with swings, not HP: `boss_dmg_mult`
+2.0 -> 2.4 (swings go through Armor, so Health/Armor nodes matter; the ability budget keeps average DPS). `boss_hp_mult` stays 200.
+NOT: skills only in Rage (kills under 60 s = 6 of 10 in the log would never show a skill); NOT a per-region table (13 Dec (9): one curve).
+**Q2 Hit sync (measured, 5 normal floors x 40 s + 9 boss fights x 75 s, nothing dying): 1553 steps with an HP drop, 0 without a signal in the
+same step, 0 effects lost to STRIKE_MAX.** Every HP loss goes through run_manager.gd::_hero_tick from three sources:
+(a) combat_sim.gd::enemy_attacks melee + boss swing -> enemy_struck -> star burst on the hero, same frame; (b) the same function, Back row
+(ranged): the bolt LEAVES the monster on the HP frame and arrives 0.18 s later = the one real "damage before the effect" (0-14% of floor damage);
+(c) run_manager.gd::_boss_kit_tick ability hits -> burst, same frame; (d) _charge_tick -> red ring + tint, same frame. Weak spots that read as
+"no effect": VFX setting 0 draws no burst/bolt (only a 0.16 s tint); hero_anim.gd::hurt is skipped while the cast clip plays, so a clicking
+player almost never sees the hurt pose; no number over the hero; the burst is 3-9 px for 0.22 s. Fix: land ranged damage when the bolt arrives
+(delay the HP, not the art), a red "-N" over the hero per hit (merged per frame), hurt tint also at VFX 0, burst x1.5 for boss hits.
+**Q3 Boss rush (log).** Region-start runs: min HP on normal floors is 100% in 21 of 32 runs; Stamina spent per floor is 0.0-0.6% of the bar from
+F41 on (bar lasts 3,000-50,000 s at the region's drain, a region takes 150-360 s); Stamina at boss start 84-99% from F60. Three causes:
+(1) floors right after a region start are Overrun or ramped: F21, F61, F62 took 0 s and 0 Stamina (run_manager.gd::_try_overrun has no New
+Ground rule and uses the halved ramp HP); (2) Endurance grows the bar ~x3.4 per region, drain grows x1.9-2.2; (3) nothing reaches the hero:
+crowd_pause_at 8 + map_cap throttle the stream when the army is slow, so pressure is 0 or (runs 25, 30) a cliff. Smallest changes:
+a. no Overrun above the Rekor Boss and `start_ramp_drain_cut` 0.5 -> 0 (HP/dmg ramp 0.5 -> 0.3); b. re-anchor Endurance V-XI so the bar grows
+~x2.2 per region (target: reaching the boss from a region start costs 35-45% of the bar at every region; now 1-9%); c. Back-row chip:
+`enemy_roles.back.dmg` 0.3 -> 0.8, so a fought floor costs 5-15% HP behind a front line (Regen/Armor get a job, death by monsters is gradual).
+NOT: raise attacker_cap, spawn closer, drop the crowd pause (all three make the cliff, i.e. a wall), raise drain globally (kills no-Endurance builds).
+**Q4 Evolve = one purchase.** Model "base row replaced": Evolve (one MonCoin price = today's first stage, `evolve_cost_growth` removed) turns the
+form x1.5, freezes+hides `cp:<class>` (its levels stay active) and opens `ep:<class>` "<Evolved> Power": price 0.25 x evolve price x 1.2^L, power
+M(L) (Lv 10 = old ★3, Lv 20 = old ★7; 20 levels cost ~46 evolve prices = the old ★1-7 sink), same cap rule as every row. Fusion: one purchase per
+recipe, parts are NOT consumed and stay Evolved, own row `fp:<id>`; "Fusion ★ = 3" becomes a tier weight (base 0, Evolved 1, Fusion 3) for Star
+Resonance / Sovereign's Decree, per-tier values retuned to the old typical ★ count. Twin Evolution: "Evolve opens its row at Lv 2" (chance 25%).
+Merge Mastery: unchanged (-8% Evolve price, now also the ep row). Evolved Start: unchanged. Auto-spend: ep rows are ordinary cheapest-first
+candidates, Evolve keeps `evolve_spend_weight`. Old saves: a run with ★n resumes as Evolved with ep level = round(10*log2(1 + 0.5*(n-1))).
+NOT a second row next to the base row (15+ rows, two sinks per class to explain), NOT hidden ★ under another name.
+**Q5 Tree.** Cause of the stuck MutateCoin: evolve_* hangs on *_passive (190B-1T NC; best run income 54-60B at F100, 6-9B at F90). Proposal:
+evolve_* parent = unlock_* (1 MutateCoin); the class's own NodeCoin nodes (Passive, Affinity, Evolved Start) are priced by PICK ORDER:
+cost = base x 6.3^(slot-1), Passive slot 1..8 = 6K, 38K, 240K, 1.5M, 9.5M, 60M, 375M, 2.4B (each ~1.5 runs of income of the region where that
+MutateCoin arrives; all 8 = 2.9B, reachable at F90). Unlock k = 1 MutateCoin + a NodeCoin fee (0, 2K, 13K, 80K, 500K, 3M, 20M, 120M), so "2nd >
+1st, 3rd > both". Budget: 9 MutateCoin at F90 = 5 unlocks + 4 evolves; make `novaji_evolve` cost NodeCoin (20K) so 6 unlocks + 3 element evolves
++ NovajiMon also gives 4 evolved at F90. Shown as "MajiMon #2 price" on the tile detail; locked classes show the next slot's price. Respec refunds
+what was paid and clears the order; templates replay their stored order; old saves get slots in the order they were bought (tree order if unknown)
+and are never charged again. NOT more MutateCoin per unlock (the 10-coin budget breaks).
+**Q6 Coin.** Income x8.6 per region, row cost x9.3 per 10 levels -> the affordable level ~= floor number; cap 100 (Upgrade Cap I full for 72K NC,
+bought in run 15) binds exactly at F91+: that is the 0.5-1.7T unspent. Proposal: `upgrade_cap_2` parent = `upgrade_cap_1`, L1 = 2.5B (one F85-90
+run) -> cap 120, L2 73B, L3 3.4T; with cap 120 money limits rows at ~Lv 100-108 at F100; the ep rows take ~0.5T per evolved class at F91
+(4 classes ~2.2T = the unspent pile). Do NOT touch `upgrade_cost_growth` 1.25 (moves every anchor and test vector; F1-F90 is money-bound already).
+Smoothing: F20-F50 (4-5 tries) falls with Q1 (those deaths are charges 2-3); F60-F89 (1-2) rises with Q3 (a run that kills F70 no longer sails
+to F89 on a 97% bar); F90 (4) and F100 fall with the cap fix, then F100 is tuned last with `milestone_boss_hp_mult` (target 4-5 tries, rows
+not full). Order I would implement: Q2 + Q3a (small, safe) -> Q1 -> Q5 -> Q4 + Q6 together, a sim + playtest.py pass after each.
