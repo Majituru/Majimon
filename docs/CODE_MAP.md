@@ -42,6 +42,7 @@
 | Elle vuruş (serbest tıklama), Auto-Strike hızı, sağ tık anahtarı | `tools/sim.py::mouse_rate` · `tools/sim.py::auto_strike_rate` · `game/autoload/run_manager.gd::click` · `game/autoload/run_manager.gd::_mouse_tick` · `game/autoload/run_manager.gd::toggle_auto_strike` · `game/scripts/systems/formulas.gd::auto_strike_rate` · `game/scenes/realm/world_view.gd::_unhandled_input` |
 | Majimon / LunaMon / canavar animasyon üretimi (PixelLab Character) | `tools/art_import.py::char_plan` · `tools/art_import.py::enemy_plan` · `tools/art_import.py::char_ref` · `tools/art_import.py::chars_create` · `tools/art_import.py::chars_animate` · `tools/art_import.py::characters` |
 | Tıklayınca kapanan bildirimler | `game/ui/theme/ui_theme.gd::click_to_close` · `game/scenes/ui/achievement_toast.gd::_dismiss` · `game/scenes/ui/hud.gd::_build_notice` |
+| Başarım bildiriminin yeri (hiçbir düğme, kart ya da yazıyı örtmez; alttan yukarı, ortadan dışa ilk boş yer; sığmazsa açıklamasız kısa kart) | `game/scenes/ui/achievement_toast.gd::fit` · `game/scenes/ui/achievement_toast.gd::spot` · `game/scenes/ui/achievement_toast.gd::taken` |
 | Vuruş ve skill efektleri (üretim, sinyal, çizim) | `tools/art_import.py::vfx_fetch` · `tools/art_import.py::vfx` · `game/scripts/combat/army.gd::_attack` · `game/scenes/realm/world_view.gd::_on_hit_fx` · `game/scenes/realm/world_view.gd::_fx_busy` · `game/scenes/realm/world_view.gd::_tick_fx` · `game/scenes/realm/world_view.gd::_draw_fx` · `game/scripts/systems/visuals.gd::fx_spec` · `game/scripts/systems/visuals.gd::fx_scale` · `game/scripts/systems/visuals.gd::draw_fx` |
 | Ordunun sahnedeki dizilişi (sınıf başına tek gövde, sabit yuva) | `game/scenes/realm/world_view.gd::_sync_army` · `game/scenes/realm/world_view.gd::_draw_army` · `game/scenes/realm/world_view.gd::_slot_pos` · `game/scenes/realm/world_view.gd::_on_shot` |
 | DPS metre (kim ne kadar hasar veriyor) | `game/scripts/systems/damage_meter.gd::add` · `game/scripts/systems/damage_meter.gd::rows` · `game/scripts/combat/combat_sim.gd::hit` · `game/scripts/combat/combat_sim.gd::_dot_damage` · `game/scenes/ui/dps_meter.gd::toggle` · `game/scenes/ui/dps_meter.gd::_draw` |
@@ -104,6 +105,7 @@
 | Node satın alınabilirlik (seviye, mühür, üst Node) | `tools/sim.py::node_available` |
 | Sınıf/Evolve/pasif kilidi | `tools/sim.py::class_unlocked` · `tools/sim.py::evolve_unlocked` · `tools/sim.py::passive_active` · `game/autoload/profile.gd::class_unlocked` · `game/autoload/profile.gd::evolve_unlocked` · `game/autoload/profile.gd::passive_active` |
 | Sağ panel (Upgrade satırları, MajiMon sekmesi) | `game/scenes/ui/right_panel.gd::_sync_upgrade_rows` · `game/scenes/ui/right_panel.gd::_make_card` |
+| Upgrade satırının genişliği (ayrıntı metni satırı genişletmez; uzun ad küçük yazıyla sığar) | `game/scenes/ui/right_panel.gd::_make_row` · `game/scenes/ui/right_panel.gd::name_room` · `game/scenes/ui/right_panel.gd::name_size` |
 | Kayıt (atomik yazma, .bak, göç, profil yuvaları, kayıt silme) | `game/autoload/save_manager.gd::write_slot` · `game/autoload/save_manager.gd::delete_slot` · `game/scenes/main.gd::_delete_profile` · `game/scenes/ui/main_menu.gd::_delete_button` · `game/autoload/save_manager.gd::read_slot` · `game/autoload/save_manager.gd::migrate` · `game/autoload/save_manager.gd::load_slot` · `game/autoload/save_manager.gd::request_save` · `game/autoload/profile.gd::to_dict` · `game/autoload/profile.gd::from_dict` |
 | Test tıklayıcısı (F10, [ / ], F11, insan hızında tıklama, yalnızca debug) | `game/autoload/test_clicker.gd::tick` · `game/autoload/test_clicker.gd::target` · `game/autoload/test_clicker.gd::_send` · `game/autoload/test_clicker.gd::set_on` · `game/autoload/test_clicker.gd::step_rate` · `game/autoload/test_clicker.gd::next_rate` · `game/autoload/telemetry.gd::_on_test_clicker` · `game/scenes/realm/world_view.gd::_unhandled_input` |
 | Tester köprüsü (dış tester: saat tutma, advance, observe, olaylar, el modeli, eylemler, arayüz katmanı; yalnızca debug) | `game/autoload/test_bridge.gd::_run` · `game/autoload/test_bridge.gd::_start_advance` · `game/autoload/test_bridge.gd::_finish_advance` · `game/autoload/test_bridge.gd::_blocked` · `game/autoload/test_bridge.gd::observe` · `game/autoload/test_bridge.gd::_event` · `game/autoload/test_bridge.gd::_act` · `game/autoload/test_bridge.gd::_hold` · `game/autoload/test_bridge.gd::_hand_tick` · `game/autoload/test_bridge.gd::_set_hands` · `game/autoload/test_bridge.gd::_condition` · `game/autoload/test_bridge.gd::_panel` · `game/autoload/test_bridge.gd::_node_tree` · `game/autoload/test_bridge.gd::_clickable` · `game/autoload/test_bridge.gd::_ui` · `game/autoload/test_bridge.gd::_ui_click` · `game/autoload/test_bridge.gd::_ui_key` · `game/autoload/test_bridge.gd::_screenshot` · `game/autoload/test_bridge.gd::_settle` · `game/autoload/test_bridge.gd::_brief_state` · `tools/tester_mcp.py::handle` · `tools/tester_mcp.py::call` · `tools/tester_mcp.py::launch` · `tools/tester_mcp.py::send` |
@@ -193,7 +195,7 @@
 | `game/scenes/main.tscn` | kök: Main (Control) · 1 node · script: res://scenes/main.gd |
 | `game/scenes/realm/realm.gd` | extends Control — Realm screen: the world fills the field (left 900 px) under a floating HUD; right purchase panel (380 px). |
 | `game/scenes/realm/world_view.gd` | extends Node2D — Draws the world (fills the Realm field): region layers, sprites (or placeholder shapes) and effects; forwards mouse |
-| `game/scenes/ui/achievement_toast.gd` | extends CanvasLayer — Achievement toast (GDD 14.6): a card slides in at the top of any screen when an achievement unlocks; several |
+| `game/scenes/ui/achievement_toast.gd` | extends CanvasLayer — Achievement toast (GDD 14.6): a card slides in on any screen when an achievement unlocks, at the lowest free spot |
 | `game/scenes/ui/achievements_screen.gd` | extends Control — Achievements screen (main menu; GDD 12.1, 21.6): every achievement of the game with its icon, text and progress. |
 | `game/scenes/ui/ascension_screen.gd` | extends Control — Eternal Ascension screen (GDD 8, 12.1; UI reference Ascension): Endless level, record, enemy shift, Endless RC |
 | `game/scenes/ui/card_picker.gd` | extends Control — Card Pick layer (UI reference 07, GDD 9.1 / 12.1): opened from Select Card over the Realm; the game waits while open. |
@@ -1288,7 +1290,7 @@ _extends Node — Balance log (test telemetry): one CSV per game session and one
 | `_log(event: String, r: RunState, extra: Dictionary)` | func | Writes one log row: the run's values when a run is given, then the extra columns. |
 | `_write_summary(r: RunState, why: String)` | func | The run summary: one small CSV per run. |
 | `_write(files: Array, cells: Array)` | func | Writes one CSV line to each open file (the log and its mirror copy) and flushes it to disk (nothing is lost if the |
-| `_num(x: float)` | func | A number for the log: two decimals, scientific above 1e15. |
+| `_num(x: float)` | func | A number for the log: two decimals, scientific (mantissa "e" exponent, six decimals) from 1e15. Godot's format |
 | `_stamp()` | func | Local time as YYYYMMDD_HHMMSS. |
 | `_unique(stem: String)` | func | A file name (stem + ".csv", then _2, _3 ...) that exists neither in dir nor in mirror_dir, so no old log or copy is |
 | `_show_path()` | func | Shows the absolute path of the session log for NOTICE_S seconds. |
@@ -1459,6 +1461,9 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `RING_LIFE` | const | Strike ring lifetime in seconds. |
 | `FORMATION_X` | const | Army formation slots left of the hero (world px, front column first; GDD 13.2: x 24-150). |
 | `FORMATION_Y` | const |  |
+| `TAG_RISE` | const | ★ tag of an army body: it sits on the body's own feet (its bottom edge is TAG_DROP + TAG_H - TAG_RISE = 2 px below |
+| `TAG_DROP` | const | Offset from the tag anchor down to the tag box. |
+| `TAG_H` | const | Height of the tag box. |
 | `HERO_SPRITE_OFFSET` | const | The hero sprite stands a little left of the combat point so melee enemies meet it instead of covering it. |
 | `HERO_SHADOW_W` | const | Width of the hero's ground shadow as a share of the figure height (the animation cell is wider than the figure). |
 | `PACE_RUN` | const | Running pace of the hero in world px per second; the region layers scroll left by it. The hero stands while it |
@@ -1518,7 +1523,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_draw_boss_kit()` | func | Boss kit effects (GDD 3.4): Heavy Strike warning ring on the hero, Flame Breath cone, projectiles (shootable), |
 | `_sync_army()` | func | Army on the field (GDD 13.2): one entry per class (its Evolved form once it has one, the base units counted under |
 | `_draw_army()` | func | The body of every army entry in its slot, with its counters (xN power, ★ stars), then the "+N" badge for |
-| `_draw_tag(p: Vector2, tag: String, gold: bool)` | func | The ★N counter under an Evolved form or a Fusion. |
+| `_draw_tag(p: Vector2, tag: String, gold: bool)` | func | The ★N counter at the feet of an Evolved form or a Fusion (p = body centre + half height - TAG_RISE). |
 | `_crisp_text(p: Vector2, text: String, size: int, col: Color)` | func | Text drawn at the world texture's own pixel size (user bug list #6): the glyphs are rasterised at size x the |
 | `_slot_pos(i: int)` | func | Formation slot i: columns from the hero outward, rows centre / up / down. |
 | `_ground_tex()` | func | Ground layer of the current region, or null (no run, or the art does not exist yet). |
@@ -1548,16 +1553,25 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 
 ### game/scenes/ui/achievement_toast.gd
 
-_extends CanvasLayer — Achievement toast (GDD 14.6): a card slides in at the top of any screen when an achievement unlocks; several_
+_extends CanvasLayer — Achievement toast (GDD 14.6): a card slides in on any screen when an achievement unlocks, at the lowest free spot_
 
 | Sembol | Tür | Açıklama |
 |---|---|---|
 | `SHOW_S` | const | Seconds each toast stays fully visible. |
 | `FADE_S` | const | Slide / fade time. |
+| `SCREEN` | const | The design screen the card is placed on. |
+| `GAP` | const | Free space kept between the card and the screen edge / the things it must not cover. |
+| `STEP` | const | Scan step of the placement search (px). |
+| `FULL_W` | const | Least width of the full card (the short one is as wide as its name). |
 | `_ready()` | func | Builds the hidden card and listens for unlocks. |
 | `_on_unlocked(id: String)` | func | Queues an unlock and starts showing if idle. |
-| `_next()` | func | Shows the next queued achievement: slide down, wait, fade out. |
+| `_next()` | func | Shows the next queued achievement: slide up into its spot, wait, fade out. |
 | `_dismiss()` | func | A click on the card closes it at once; the next queued achievement follows. |
+| `fit(busy: Array[Rect2])` | func | Sizes the card and returns its place among the busy rectangles: the full card where it covers nothing, otherwise |
+| `cover(mine: Rect2, busy: Array[Rect2])` | func | Area of the busy rectangles under a rectangle. |
+| `spot(card: Vector2, busy: Array[Rect2])` | func | Top-left corner for a card of this size: rows are tried from the bottom up and, in a row, from the centre outward; |
+| `taken()` | func | Screen rectangles the card must not cover: every visible button, card and text of the screens below it, grown by |
+| `collect(n: Node, out: Array[Rect2], clip: Rect2)` | func | Adds the rectangles of n and everything under it to out (see taken()); only the part inside clip counts, so rows |
 
 ### game/scenes/ui/achievements_screen.gd
 
@@ -1632,10 +1646,11 @@ _extends Control — Panel cutscene (Prologue "Realm Collapse", GDD 6.2/11, UI r
 |---|---|---|
 | `finished` | signal | The cutscene finished or was skipped. |
 | `DOT_DONE_W` | const | Width one done card takes in the progress row (a long gold bar and its gap). |
+| `PICTURE_H` | const | Height of a card's picture; its text starts below it. |
 | `_ready()` | func | Builds the title, cards, progress dots and Skip. |
-| `_make_card(i: int, pos: Vector2, sz: Vector2)` | func | One story card: placeholder picture, number badge and text. |
-| `_draw_picture(c: Control, i: int)` | func | Placeholder story pictures drawn with simple shapes (art replaces them later). |
-| `_draw_region(c: Control, w: float, h: float)` | func | Draws the region map of this story (scenery strip, ground below, foreground strip) scaled to the picture width; |
+| `_make_card(i: int, pos: Vector2, sz: Vector2)` | func | One story card: picture (clipped to its own box, so the map never runs under the text), number badge and text. |
+| `_draw_picture(c: Control, i: int)` | func | Story pictures: a region map with the actors of the card; simple shapes only where the art is missing. |
+| `_draw_region(c: Control, w: float, h: float, i: int)` | func | Draws the region map of card i (scenery strip, ground below, foreground strip) scaled to the picture width; false |
 | `_actor(c: CanvasItem, kind: String, id: String, role: String, p: Vector2, h: float, col: Color)` | func | Draws a sprite of the given height, or its placeholder shape when the art is missing. |
 | `_monster(role: String, region: int)` | func | File name of the first region's monster that plays a role ("" when the data has none). |
 | `_draw_dots()` | func | Progress dots: done cards are long gold bars. |
@@ -1926,6 +1941,11 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `AUTO` | const | Auto strip: switch key, small label key, label key, tooltip key, node or rebirth node that unlocks it. |
 | `EVOLVE_SEGMENTS` | const | Segments of a class card's Evolve bar (MonCoin progress toward the next Evolve stage). |
 | `ROW_BG` | const | Row background and the blue Evolve button colour. |
+| `ROW_PAD` | const | Side padding inside an Upgrade row. |
+| `ROW_GAP` | const | Gap between a row's tile, texts and buy button. |
+| `BUY_W` | const | Width of a row's buy button. |
+| `NAME_MAX` | const | Largest font size of a row name; it shrinks until the name fits (name_size). |
+| `NAME_MIN` | const | Smallest font size of a row name. |
 | `EVOLVE_BLUE` | const |  |
 | `_ready()` | func | Builds the panel. |
 | `_unhandled_key_input(event: InputEvent)` | func | Tab keys (default 1/2/3, rebindable) switch tabs (GDD 12.3); the Fusion tab stays locked in Act 1. |
@@ -1945,6 +1965,8 @@ _extends Panel — Right purchase panel (GDD 12.2): the tab bar, Upgrade rows (M
 | `_icon_tile_shape(icon: String, tile_col: Color, icon_col: Color)` | func | Icon tile with a vector icon. |
 | `_icon_tile_majimon(cid: String, sz := 42.0)` | func | Icon tile with the class's placeholder Majimon (Evolved look once it has stars). |
 | `_make_row(line: String, tile: Control, title: String, detail_key: String, fn: String)` | func | One upgrade row: icon tile, name, level detail and the gold buy button. |
+| `name_room(tile_w: float)` | func | Width left for a row's name and detail next to a tile of this width, with the scrollbar showing. |
+| `name_size(title: String, room: float)` | func | Largest font size (NAME_MAX down to NAME_MIN) at which a row name fits the room. |
 | `_gold_button(min_size: Vector2)` | func | Gold buy button with a MonCoin icon on its left. |
 | `_build_majimon_page()` | func | MajiMon tab: a card per unlocked class (no buying: one MajiMon per class, Round 47 A). |
 | `_sync_cards()` | func | Rebuilds class cards when the unlocked set changes. |
@@ -2699,6 +2721,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_run_settings()` | func | GDD 12.3 Settings: key rebinding (duplicate key moves, Esc refused, reset), scientific numbers, settings merge, |
 | `_check(ok: bool, name: String)` | func | Counts one named assertion. |
 | `_err(msg: String)` | func | Records and prints one failure. |
+| `_run_r54()` | func | Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name, |
 
 ### game/tests/run_tests.tscn
 

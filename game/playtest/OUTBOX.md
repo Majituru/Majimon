@@ -844,3 +844,22 @@ Ready for the user's in-game test.
 Tests: r47 suite 25/25 (new: Upgrade Cap I without Head Start; no normal swing right after an ability), full suite
 2992 pass + the known perf timing; crosscheck 48/48; sim unchanged (first boss 12.6 min, Act 1 2.8 h).
 Build frozen for the user's in-game test – no more changes unless the user asks.
+
+## Round 54 – DONE (v0.90)
+1. Capped rows: the detail label is clipped (ellipsis), so no text can widen a row; every buy button stays inside the panel
+   (checked with all 9 rows at the cap AND with a 200-letter detail). Row text is now "Lv 20/20 · At cap"; the full
+   "Raise with Upgrade Cap node" hint is the tooltip of the row and of the MAX button.
+2. Achievement toast: it now looks for its own place – lowest free spot, centre outward, that covers no button, card or text
+   (rows scrolled out / tiles panned out do not count). Measured: Realm (443,460) just above the Stamina/HP strip, left of the
+   panel; Summary (443,604) under the panel; Node Tree has no free 394x108 hole, so there it shows a short card (name only,
+   270x56) at (625,44) between the coins and Respec. If a screen has no free spot at all it takes the least covered one.
+3. Act 1 end cutscene: card 1 = real region art (the saved village with the hero + LunaMon), card 2 = the ruined last region as
+   before; every picture is clipped to its 280 px box, nothing runs under the text. The skyline blocks remain only as the
+   missing-art fallback. (Prologue card 1 gets the region art too.)
+4. telemetry.gd::_num: >= 1e15 is written as d.dddddde+XX by hand (1.000000e+15, 1.234568e+20, -3.500000e+18); Python
+   float() parses it; below 1e15 unchanged.
+5. Row names shrink to fit (16 -> min 11 px; "NajiMon Skill Mastery" lands on 14 px with the scrollbar showing). The ★ tag now
+   sits on its own unit's feet: its bottom edge is 2 px under the sprite, never on the unit one row lower.
+Tests: new r54 suite 8/8 (lays the screens out over real frames), toasts + r47 suites pass, full suite 3000 pass + the known perf
+timing, crosscheck 48/48. Not checked by eye (headless): please look at the toast spot and the cutscene once in the window.
+Position R55 (VSCC) follows below in a moment.

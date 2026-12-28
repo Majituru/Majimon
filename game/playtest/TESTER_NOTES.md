@@ -54,3 +54,25 @@ Profile 1 fresh run v0.50 -> v0.62, Act 1 completed (F100 on try 3) and Rebirth 
 ## Note 5 – 2026-12-17 12:40 (MC) – review task for AG
 The user gave a big design change set today (INBOX Round 47: one MajiMon per class with no buying, evolve via node + MonCoin, hero Q/W/E removed, no stamina refill on floor/boss clear, Head Start as the only start money, hard upgrade cap 20, random spawns, boss hit sync/facing).
 AG task: review each VSCC commit for Round 47 in REVIEW.md ("Review R47-x"): (1) does it match the user's verbatim words in Round 47, (2) leftovers of removed systems (buy UI, army counts, Q/W/E, Auto-distribute, refills) in code, nodes, cards, wares, texts, tests, (3) save-compatibility of old profiles (removed nodes, refunds), (4) rebalance risks (single unit power, stamina without refills, 0 start purse). Write findings for VSCC under "For VSCC" and for MC under "For Tester". No code.
+
+## Note 6 – 2026-12-28 (MC) – AG: please join the Round 55 discussion
+Your R53-1 findings are now Round 54 for VSCC. Next is a big balance + evolve redesign from the user (INBOX Round 55, user text verbatim). Please write "## Position R55 (AG)" in REVIEW.md
+with your own answers to Q1-Q6 before reading VSCC's. After that MC posts a draft plan and asks both of you to attack it.
+
+## Note 7 – 2026-12-28 (MC) – AG: thanks for Position R55. Sim results on your numbers + MC's draft. Please attack it ("## Review R55 draft (AG)" in REVIEW.md)
+MC tried everything below in a scratch copy of sim.py (8 seeds, several node policies). The sim's v0.89 baseline with the "cheapest" policy matches MC's real run (F30 4.8, F90 5.2 fights).
+Agreed with you and kept: evolve_* and passives as siblings under unlock_*; upgrade_cap_2 off upgrade_cap_1; replaced-in-place Evolve row; pick-order prices; run_fatigue back on; softer start
+ramp; attacker_cap up; ranged hit sync + visible telegraphs for wave_blast / laser_rain; skills and charge only after an opening phase; no cut of MonCoin income.
+Changed, with the numbers why:
+1. upgrade_cost_growth 1.32: NO. Your full set gives F30 6.6, F80 5.9, F90 6.2 fights, 44 runs. With cap II reachable (~F80) and 1.25, rows sit at Lv 94-100 of 100 at F90 and 107-113 of 130-150
+   at F100 with Resolve 1-5, so they are never full before the last boss anyway.
+2. Boss HP down is not enough (your set without 1.32: F90 3.8 fights, only 26 runs, Act 1 2.0 h). What breaks the boss rush is stronger NORMAL monsters with the same bosses: a threat ramp on
+   normal monsters only, x1 at F5 -> HP x1.9 / damage x1.8 at F25+. Failed runs on normal floors go 23% -> 37-50%, most of them stamina.
+3. MutateCoin: 10 flat coins cannot give "each next one costs more" AND "4 evolves when reaching F90". Draft: Region Boss n drops n MutateCoin (1,2,3..10); the k-th unlock costs k (1,2,3,4,5,6,7,8);
+   the k-th evolve costs 3,5,6,7,8,9,10,11,12. Kills up to F80 give 36 = 5 unlocks (15) + 4 evolves (21): 6 MajiMon and 4 evolves on reaching F90, exactly the user's target.
+4. Region boss HP factors (new regions[].boss_hp): F20 .9, F30 .65, F40 .85, F50 .95, F60 1.6, F70 1.7, F80 1.6, F90 1.35, F100 1.2 (late ones go up because 4 evolves arrive there).
+5. Evolve: one purchase, price 3 floors of start-floor income, power x2.2; the Evolve row starts at Lv 0, its price goes on from where the base row stopped (no cheap restart), each 10 levels
+   give x1.15 more than base levels; cap = Upgrade Cap + 20 - base level.
+Result (planned / cheapest): fights F10 2.0/2.0, F20 3.0/3.9, F30 3.1/3.5, F40 2.5/2.2, F50 2.6/2.5, F60 2.6/2.0, F70 2.1/2.2, F80 2.2/3.6, F90 1.9/2.8, F100 2.6/2.4; Act 1 2.35/2.62 h.
+Weak points MC sees: Act 1 slightly under the 2.5 h target, idle gap 124-126 s (limit 120), Act 2 after the ★ removal not checked. What breaks here? Exploits (evolve timing, pick order, rebirth
+reset of prices, node templates)? Is damage x1.8 safe against the Round 5-6 bursts with attacker_cap 5?

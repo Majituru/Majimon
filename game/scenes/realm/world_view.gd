@@ -15,6 +15,13 @@ const RING_LIFE := 0.18
 ## Army formation slots left of the hero (world px, front column first; GDD 13.2: x 24-150).
 const FORMATION_X := [106.0, 64.0, 22.0]
 const FORMATION_Y := [-48.0, 16.0, -112.0, 80.0]
+## ★ tag of an army body: it sits on the body's own feet (its bottom edge is TAG_DROP + TAG_H - TAG_RISE = 2 px below
+## the sprite), so it never reaches the unit standing one row lower (MC Round 53: it covered FajiMon).
+const TAG_RISE := 23.0
+## Offset from the tag anchor down to the tag box.
+const TAG_DROP := 11.0
+## Height of the tag box.
+const TAG_H := 14.0
 ## The hero sprite stands a little left of the combat point so melee enemies meet it instead of covering it.
 const HERO_SPRITE_OFFSET := Vector2(0, -8)
 ## Width of the hero's ground shadow as a share of the figure height (the animation cell is wider than the figure).
@@ -769,7 +776,7 @@ func _draw_army() -> void:
 				Visuals.draw_sprite(self, tex, p, h)
 			else:
 				Visuals.draw_fusion(self, cid, p)
-			tags.append([p + Vector2(0, half - 6.0), "★%d" % int(a["stars"]), true])
+			tags.append([p + Vector2(0, half - TAG_RISE), "★%d" % int(a["stars"]), true])
 			continue
 		var n := int(a["base"])
 		if not evo and Visuals.stack_tier(n) >= 2 and GameSettings.vfx_level() >= 2:
@@ -784,7 +791,7 @@ func _draw_army() -> void:
 		else:
 			Visuals.draw_majimon(self, cid, evo, p)
 		if evo:   # base forms carry no counter (Round 49: no xN or Lv tag on the field)
-			tags.append([p + Vector2(0, half - 9.0), "★%d" % int(a["stars"]), true])
+			tags.append([p + Vector2(0, half - TAG_RISE), "★%d" % int(a["stars"]), true])
 	for t: Array in tags:
 		_draw_tag(t[0], str(t[1]), bool(t[2]))
 	if _army.size() > shown.size():
@@ -794,11 +801,11 @@ func _draw_army() -> void:
 		draw_string(_font, bp + Vector2(-13, 4), "+%d" % (_army.size() - shown.size()), HORIZONTAL_ALIGNMENT_CENTER, 26, 9, UiTheme.TEXT)
 
 
-## The ★N counter under an Evolved form or a Fusion.
+## The ★N counter at the feet of an Evolved form or a Fusion (p = body centre + half height - TAG_RISE).
 func _draw_tag(p: Vector2, tag: String, gold: bool) -> void:
 	var tw := _font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
-	var tp := p + Vector2(-tw * 0.5, 11)
-	draw_style_box(UiTheme.box(Color(0, 0, 0, 0.6), 6), Rect2(tp, Vector2(tw, 14)))
+	var tp := p + Vector2(-tw * 0.5, TAG_DROP)
+	draw_style_box(UiTheme.box(Color(0, 0, 0, 0.6), 6), Rect2(tp, Vector2(tw, TAG_H)))
 	_crisp_text(tp + Vector2(4, 11), tag, 11, UiTheme.GOLD if gold else UiTheme.TEXT)
 
 

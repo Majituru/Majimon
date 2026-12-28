@@ -497,9 +497,22 @@ func _write(files: Array, cells: Array) -> void:
 			f.flush()
 
 
-## A number for the log: two decimals, scientific above 1e15.
+## A number for the log: two decimals, scientific (mantissa "e" exponent, six decimals) from 1e15. Godot's format
+## strings have no %e (MC Round 53), so the mantissa and exponent are written by hand; Python float() reads both.
 func _num(x: float) -> String:
-	return "%.2f" % x if absf(x) < 1.0e15 else "%.6e" % x
+	if is_nan(x) or is_inf(x):
+		return "nan" if is_nan(x) else ("inf" if x > 0.0 else "-inf")
+	if absf(x) < 1.0e15:
+		return "%.2f" % x
+	var e := int(floor(log(absf(x)) / log(10.0)))
+	var m := x / pow(10.0, e)
+	if absf(m) >= 9.9999995:   # 9.9999999e20 would print as 10.000000e20
+		m /= 10.0
+		e += 1
+	elif absf(m) < 1.0:        # log() landed one step high
+		m *= 10.0
+		e -= 1
+	return "%.6fe+%02d" % [m, e]
 
 
 ## Local time as YYYYMMDD_HHMMSS.

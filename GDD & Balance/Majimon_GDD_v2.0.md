@@ -1082,7 +1082,7 @@ Her temel Majimon sınıfının kendi Node ağacındaki **Evolve Node**'u (1 Mut
 - **Pasif etkisi:** `P(L) = 1 + 0.1 × L` (§4.4).
 - **Sert tavan (karar 17 Aralık 2026, Round 47 F; Denge v3.1'in yumuşak tavanının yerine):** her satırın (Skill Mastery dahil) tavanı `20 + Upgrade Cap I/II`'dir: Upgrade Cap I seviye başına +20 (40 / 60 / 80 / 100), Upgrade Cap II +50 (250). Endless'ta tavan `+1 × (F − 200)` kadar esner. **Tavandaki satır alınmaz** (x1 / x10 / Max durur, otomatik alım geçer; `Spending.at_cap`); fiyat tavandan etkilenmez (`UpgradeCost(satır, L) = round_coin(taban × 1.25^L)`).
   - **Neden:** kullanıcı: "Önce Cap koyalım sonra oyuncu bu Upgrade cap alınca 20+ yapabilsin". MonCoin'in tavanda kalan kullanımı Evolve ve sonraki ★ aşamalarıdır (sınırsız, her biri ×1.6).
-  - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve "Lv 20/20 · Raise with Upgrade Cap node" der, düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
+  - Arayüzde satır `Lv n/20` yazar; tavanda ayrıntı satırı altın olur ve kısa "Lv 20/20 · At cap" der (uzun "Raise with Upgrade Cap node" ipucu satırın ve düğmenin üstüne gelince çıkar; ayrıntı metni satırı asla genişletmez, fiyat düğmeleri hep ekranda kalır: Round 54), düğme MAX olur; ilk kez tavana gelen satır kılavuzu açar (Upgrade Cap Node'unu gösterir).
 - **Sınıfın kendi fiyatı (kullanıcı hata listesi #4, 13 Aralık 2026 (16)):** "<Sınıf> Gücü" satırının tabanı sınıfın birim fiyat çarpanıyla (`classes.json` `price`) çarpılır, büyümesi `upgrade_cost_growth × price_step^0.3`'dir (`sim.py::class_power_cost`, `Spending.base_cost` / `Spending.growth`): sınıflar aynı seviyede aynı fiyatta durmaz.
 - **Görünürlük:** "<Sınıf> Gücü" satırı o sınıftan sahnede birim varken, "<Sınıf> Pasifi" satırı pasif Node'u alınmış ve sınıf sahnedeyken görünür.
 
@@ -3449,7 +3449,7 @@ Oyunda görünen metinlerin tamamı İngilizcedir ve `godot_data/i18n/strings.cs
 | `ui.buy.detail_dmg` | Lv {level}/{cap} · dmg ×{mult} |
 | `ui.buy.detail_hp` | Lv {level}/{cap} · HP ×{mult} |
 | `ui.buy.at_cap` | Lv {cap}/{cap}: this row is at its cap. Raise with Upgrade Cap node (Node Tree, Utility branch, left). |
-| `ui.buy.detail_at_cap` | Lv {cap}/{cap} · Raise with Upgrade Cap node |
+| `ui.buy.detail_at_cap` | Lv {cap}/{cap} · At cap |
 | `ui.majimon.evolve` | Evolve |
 | `ui.majimon.only_unlocked` | Only unlocked classes |
 | `ui.majimon.evolve_cost` | Evolve · {cost} |

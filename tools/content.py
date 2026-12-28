@@ -1876,7 +1876,7 @@ UI_STRINGS = {
     "ui.buy.detail_dmg": "Lv {level}/{cap} · dmg ×{mult}",
     "ui.buy.detail_hp": "Lv {level}/{cap} · HP ×{mult}",
     "ui.buy.at_cap": "Lv {cap}/{cap}: this row is at its cap. Raise with Upgrade Cap node (Node Tree, Utility branch, left).",
-    "ui.buy.detail_at_cap": "Lv {cap}/{cap} · Raise with Upgrade Cap node",
+    "ui.buy.detail_at_cap": "Lv {cap}/{cap} · At cap",
     "ui.majimon.evolve": "Evolve",
     "ui.majimon.only_unlocked": "Only unlocked classes",
     "ui.majimon.evolve_cost": "Evolve · {cost}",

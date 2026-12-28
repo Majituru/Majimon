@@ -29,6 +29,16 @@ const AUTO := [
 const EVOLVE_SEGMENTS := 10
 ## Row background and the blue Evolve button colour.
 const ROW_BG := Color("#22305A")
+## Side padding inside an Upgrade row.
+const ROW_PAD := 10.0
+## Gap between a row's tile, texts and buy button.
+const ROW_GAP := 12.0
+## Width of a row's buy button.
+const BUY_W := 104.0
+## Largest font size of a row name; it shrinks until the name fits (name_size).
+const NAME_MAX := 16
+## Smallest font size of a row name.
+const NAME_MIN := 11
 const EVOLVE_BLUE := Color("#4A6FD8")
 
 var _tab := 0
@@ -40,6 +50,7 @@ var _pip_t := 0.0
 var _rows: Dictionary = {}               # upgrade line -> {detail, buy, fn, key}
 var _row_sig := ""
 var _upgrade_box: VBoxContainer
+var _upgrade_scroll: ScrollContainer
 var _upgrade_page: Control
 var _majimon_page: Control
 var _cards_box: VBoxContainer
@@ -264,6 +275,7 @@ func _build_upgrade_page() -> void:
 	modes.size = Vector2(_upgrade_page.size.x, 44)
 	_upgrade_page.add_child(modes)
 	var sc := _scroll(Vector2(0, 54), Vector2(_upgrade_page.size.x, _upgrade_page.size.y - 54))
+	_upgrade_scroll = sc
 	_upgrade_page.add_child(sc)
 	_upgrade_box = VBoxContainer.new()
 	_upgrade_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -381,13 +393,13 @@ func _icon_tile_majimon(cid: String, sz := 42.0) -> Control:
 func _make_row(line: String, tile: Control, title: String, detail_key: String, fn: String) -> Control:
 	var pc := PanelContainer.new()
 	var rs := UiTheme.box(ROW_BG, 16, Color(1, 1, 1, 0.08), 1)
-	rs.content_margin_left = 10
-	rs.content_margin_right = 10
+	rs.content_margin_left = ROW_PAD
+	rs.content_margin_right = ROW_PAD
 	rs.content_margin_top = 6
 	rs.content_margin_bottom = 6
 	pc.add_theme_stylebox_override("panel", rs)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
+	h.add_theme_constant_override("separation", int(ROW_GAP))
 	pc.add_child(h)
 	h.add_child(tile)
 	var texts := VBoxContainer.new()
@@ -397,14 +409,35 @@ func _make_row(line: String, tile: Control, title: String, detail_key: String, f
 	h.add_child(texts)
 	var name_l := UiTheme.label(title, 16, UiTheme.TEXT, "button")
 	name_l.clip_text = true
+	name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# a long name ("NajiMon Skill Mastery") gets a smaller font instead of being cut, also with the scrollbar showing
+	name_l.add_theme_font_size_override("font_size", name_size(title, name_room(tile.custom_minimum_size.x)))
 	texts.add_child(name_l)
+	# the detail never widens the row: whatever its text, the buy buttons of every row stay on screen (MC Round 53)
 	var detail := UiTheme.label("", 13, UiTheme.TEXT_DIM)
+	detail.clip_text = true
+	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	texts.add_child(detail)
-	var buy := _gold_button(Vector2(104, 40))
+	var buy := _gold_button(Vector2(BUY_W, 40))
 	buy.pressed.connect(func() -> void: _buy(line))
 	h.add_child(buy)
-	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key, "panel": pc}
+	_rows[line] = {"detail": detail, "buy": buy, "fn": fn, "key": detail_key, "panel": pc, "name": name_l}
 	return pc
+
+
+## Width left for a row's name and detail next to a tile of this width, with the scrollbar showing.
+func name_room(tile_w: float) -> float:
+	var bar := 0.0 if _upgrade_scroll == null else _upgrade_scroll.get_v_scroll_bar().get_combined_minimum_size().x
+	return _upgrade_page.size.x - bar - 2.0 * ROW_PAD - tile_w - 2.0 * ROW_GAP - BUY_W
+
+
+## Largest font size (NAME_MAX down to NAME_MIN) at which a row name fits the room.
+func name_size(title: String, room: float) -> int:
+	var f := UiTheme.font("button")
+	for fs in range(NAME_MAX, NAME_MIN, -1):
+		if f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room:
+			return fs
+	return NAME_MIN
 
 
 ## Gold buy button with a MonCoin icon on its left.
@@ -732,6 +765,7 @@ func _refresh_rows() -> void:
 		(r["detail"] as Label).text = tr("ui.buy.detail_at_cap").format({"cap": cap}) if full else detail
 		(r["detail"] as Label).add_theme_color_override("font_color", UiTheme.GOLD if full else UiTheme.TEXT_DIM)
 		b.tooltip_text = tr("ui.buy.at_cap").format({"cap": cap}) if full else ""
+		(r["panel"] as Control).tooltip_text = b.tooltip_text   # the short row text + the full hint on hover
 		if full:
 			b.text = tr("ui.nodes.max")
 			b.disabled = true

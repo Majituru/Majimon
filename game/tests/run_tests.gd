@@ -56,6 +56,8 @@ func _ready() -> void:
 				"endless", "achievements", "mouse", "hero", "atmosphere", "toasts", "anims", "menus", "tree", "playtest_ui", "vfx", "meter", "field", "audio", "perf", "scenarios", "r47"]:
 			if only == "" or only.split(",").has(suite):
 				call("_run_" + suite)
+		if only == "" or only.split(",").has("r54"):   # lays screens out over real frames, so it runs after the loop
+			await _run_r54()
 		if only.split(",").has("horde"):   # developer: how a fought floor looks at each stage (enemy lifetimes), never default
 			_horde_probe()
 		if only.split(",").has("dev_dump"):   # developer: what the Act 1 test profiles own, never part of the default run
@@ -4981,6 +4983,8 @@ func _run_settings() -> void:
 func _check(ok: bool, name: String) -> void:
 	if ok:
 		_pass += 1
+		if OS.get_cmdline_user_args().has("--show"):   # developer: also print what passed (the measured numbers)
+			print("PASS " + name)
 	else:
 		_err(name)
 
@@ -4990,3 +4994,155 @@ func _err(msg: String) -> void:
 	_fail += 1
 	printerr("FAIL " + msg)
 
+
+## Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name,
+## the achievement toast covers nothing on Realm / Node Tree / Summary, the ★ tag stays on its own unit, the cutscene
+## pictures are clipped above their text, and the balance log writes big numbers without Godot's missing %e.
+func _run_r54() -> void:
+	var RM: Node = RunManager
+	Profile.reset()
+	Profile.nodes = {"awakening": 1, "unlock_fire": 1, "fire_passive": 1, "unlock_water": 1}
+	Profile.runs = 5
+	RNG.seed_run(Profile.run_seed())
+	RM.start_run()
+	# 1 + 5a: Upgrade rows
+	var panel: Panel = load("res://scenes/ui/right_panel.gd").new()
+	panel.size = Vector2(380, 720)
+	panel.position = Vector2(900, 0)
+	add_child(panel)
+	panel.call("_process", 0.0)
+	var rows: Dictionary = panel.get("_rows")
+	for line: String in rows:
+		RM.run.upg[line] = Spending.level_cap(RM.run)
+	RM.run.moncoin = 1.0e30
+	panel.call("_refresh_rows")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var sc: ScrollContainer = panel.get("_upgrade_scroll")
+	var box: VBoxContainer = panel.get("_upgrade_box")
+	var bar_w := sc.get_v_scroll_bar().get_combined_minimum_size().x
+	var edge := sc.get_global_rect().end.x
+	var fits := rows.size() >= 8 and sc.get_v_scroll_bar().visible
+	var short := true
+	var worst := ""
+	for pass_i in 2:
+		if pass_i == 1:   # any text: a detail far longer than the row
+			for line: String in rows:
+				((rows[line] as Dictionary)["detail"] as Label).text = "W".repeat(200)
+			await get_tree().process_frame
+			await get_tree().process_frame
+		fits = fits and box.get_combined_minimum_size().x <= sc.size.x - bar_w + 0.5 and box.size.x <= sc.size.x + 0.5
+		for line: String in rows:
+			var r: Dictionary = rows[line]
+			var b: Button = r["buy"]
+			var br := b.get_global_rect()
+			if br.end.x > edge - bar_w + 0.5 or br.position.x < sc.global_position.x or br.size.x < 100.0:
+				fits = false
+				worst = "%s %s" % [line, str(br)]
+			if pass_i == 0:
+				short = short and (r["detail"] as Label).text == tr("ui.buy.detail_at_cap").format({"cap": Spending.level_cap(RM.run)}) \
+					and (r["panel"] as Control).tooltip_text.contains("Upgrade Cap") and b.tooltip_text.contains("Upgrade Cap")
+	_check(fits, "R54 #1: with every row at its cap and with any detail text, all %d buy buttons stay inside the panel (%s)" % [rows.size(), worst])
+	_check(short and tr("ui.buy.detail_at_cap").length() < 28, "R54 #1: a capped row reads short (\"%s\"), the Upgrade Cap hint is its tooltip"
+		% tr("ui.buy.detail_at_cap").format({"cap": 20}))
+	var named := true
+	var smallest := 99
+	var f := UiTheme.font("button")
+	for line: String in rows:
+		var nl: Label = (rows[line] as Dictionary)["name"]
+		var fs := nl.get_theme_font_size("font_size")
+		smallest = mini(smallest, fs)
+		if f.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > nl.size.x + 0.5:
+			named = false
+			worst = "%s (%d px font, room %d)" % [nl.text, fs, int(nl.size.x)]
+	_check(named and smallest >= 11, "R54 #5: no row name is clipped with the scrollbar showing (smallest font %d px) %s" % [smallest, "" if named else worst])
+	# 2: the achievement toast covers no button, card or text on Realm, Node Tree and Summary
+	var toast: CanvasLayer = load("res://scenes/ui/achievement_toast.gd").new()
+	add_child(toast)
+	(toast.get("_name") as Label).text = tr("ach.chancellor.name") if tr("ach.chancellor.name") != "ach.chancellor.name" else "The Chancellor Falls"
+	var longest := ""
+	for a: Dictionary in GameData.achievements:
+		if tr("ach.%s.desc" % a["id"]).length() > longest.length():
+			longest = tr("ach.%s.desc" % a["id"])
+	(toast.get("_desc") as Label).text = longest   # the tallest card
+	var tc: PanelContainer = toast.get("_card")
+	var hud: Control = load("res://scenes/ui/hud.gd").new()
+	hud.size = Vector2(900, 720)
+	add_child(hud)
+	var tree: Control = load("res://scenes/ui/node_tree_screen.gd").new()
+	tree.size = Vector2(1280, 720)
+	tree.visible = false
+	add_child(tree)
+	var sm: Control = load("res://scenes/ui/summary.gd").new()
+	sm.size = Vector2(1280, 720)
+	sm.visible = false
+	add_child(sm)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var free_all := true
+	var where := ""
+	for sname: String in ["realm", "tree", "summary"]:
+		hud.visible = sname == "realm"
+		panel.visible = sname == "realm"
+		tree.visible = sname == "tree"
+		sm.visible = sname == "summary"
+		await get_tree().process_frame
+		var busy: Array[Rect2] = []
+		for n: Node in ([hud, panel] if sname == "realm" else ([tree] if sname == "tree" else [sm])):
+			toast.call("collect", n, busy, Rect2(0, 0, 1280, 720))
+		var at: Vector2 = toast.call("fit", busy)
+		var mine := Rect2(at, tc.size)
+		var hit := 0
+		for t: Rect2 in busy:
+			if t.intersects(mine):
+				hit += 1
+		free_all = free_all and hit == 0 and busy.size() > 5 and Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(mine)
+		where += "%s (%d,%d %dx%d)%s " % [sname, int(at.x), int(at.y), int(tc.size.x), int(tc.size.y), "" if hit == 0 else " COVERS %d" % hit]
+	_check(free_all, "R54 #2: the achievement toast finds a spot that covers no button, card or text: " + where)
+	hud.queue_free()
+	tree.queue_free()
+	sm.queue_free()
+	toast.queue_free()
+	panel.queue_free()
+	# 5b: the star tag ends above the body one formation row lower
+	var WV: GDScript = load("res://scenes/realm/world_view.gd")
+	var ys: Array = (WV.get_script_constant_map()["FORMATION_Y"] as Array).duplicate()
+	ys.sort()
+	var gap := INF
+	for i in range(1, ys.size()):
+		gap = minf(gap, float(ys[i]) - float(ys[i - 1]))
+	var k: Dictionary = WV.get_script_constant_map()
+	var tag_ok := true
+	for up: String in ["evo", "fusion"]:
+		for low: String in ["base", "evo", "fusion"]:
+			var bottom := float(Visuals.SPRITE_H[up]) * 0.5 - float(k["TAG_RISE"]) + float(k["TAG_DROP"]) + float(k["TAG_H"])
+			tag_ok = tag_ok and bottom <= gap - float(Visuals.SPRITE_H[low]) * 0.5 + 0.01
+	_check(tag_ok, "R54 #5: a star tag never reaches the unit one row lower (rows %d px apart)" % int(gap))
+	# 3: cutscene pictures are clipped above their text, and the Act 1 ending has its region art
+	Profile.hints_seen.erase("cutscene.story.act1_end.title")
+	var cs: Control = load("res://scenes/ui/cutscene.gd").new()
+	cs.set("keys", ["story.act1_end.line1", "story.act1_end.line2"])
+	cs.set("title_key", "story.act1_end.title")
+	cs.set("label_key", "ui.cutscene.act1")
+	add_child(cs)
+	var clipped := (cs.get("_cards") as Array).size() == 2
+	for c: Control in cs.get("_cards"):
+		var pic: Control = c.get_child(0)
+		var body: Control = c.get_child(2)
+		clipped = clipped and pic.clip_contents and pic.size.y <= body.position.y and pic.size.y <= (c.get_child(1) as Control).position.y
+	_check(clipped, "R54 #3: every cutscene picture is clipped to its own box above the card text")
+	_check(Visuals.region_layer(5, "top") != null and Visuals.region_layer(5, "ground") != null and Visuals.region_layer(95, "top") != null
+		and FileAccess.get_file_as_string("res://scenes/ui/cutscene.gd").contains("_draw_region(c, w, h, 0)"),
+		"R54 #3: card 1 draws real region art (the saved village), the placeholder skyline is only the missing-art fallback")
+	cs.queue_free()
+	# 4: big numbers in the balance log
+	var num_ok := true
+	var shown := ""
+	var re := RegEx.create_from_string("^-?[1-9]\\.[0-9]{6}e\\+[0-9]{2,3}$")
+	for x: float in [1.0e15, 1.2345678e20, -3.5e18, 9.99999999e20, 9.9999994e15, 1.0e300, 4.2e15]:
+		var t: String = Telemetry.call("_num", x)
+		num_ok = num_ok and re.search(t) != null and absf(t.to_float() / x - 1.0) < 1.0e-6
+		shown += t + " "
+	num_ok = num_ok and str(Telemetry.call("_num", 999999999999999.0)) == "999999999999999.00" and str(Telemetry.call("_num", -12.345)) == "-12.35" \
+		and str(Telemetry.call("_num", 0.0)) == "0.00"
+	_check(num_ok, "R54 #4: the balance log writes numbers from 1e15 as mantissa e exponent that parses back: " + shown.left(60))

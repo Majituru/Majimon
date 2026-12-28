@@ -16,6 +16,8 @@ var _cards: Array[Control] = []
 var _dots: Control
 ## Width one done card takes in the progress row (a long gold bar and its gap).
 const DOT_DONE_W := 36.0
+## Height of a card's picture; its text starts below it.
+const PICTURE_H := 280.0
 
 
 ## Builds the title, cards, progress dots and Skip.
@@ -52,7 +54,7 @@ func _ready() -> void:
 	_show()
 
 
-## One story card: placeholder picture, number badge and text.
+## One story card: picture (clipped to its own box, so the map never runs under the text), number badge and text.
 func _make_card(i: int, pos: Vector2, sz: Vector2) -> Control:
 	var pc := Panel.new()
 	pc.position = pos
@@ -62,7 +64,8 @@ func _make_card(i: int, pos: Vector2, sz: Vector2) -> Control:
 	pc.add_theme_stylebox_override("panel", UiTheme.box(Color("#1D2A4D"), 26, Color(1, 1, 1, 0.08), 1))
 	add_child(pc)
 	var pic := Control.new()
-	pic.size = Vector2(sz.x, 280)
+	pic.size = Vector2(sz.x, PICTURE_H)
+	pic.clip_contents = true
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pic.draw.connect(func() -> void: _draw_picture(pic, i))
 	pc.add_child(pic)
@@ -77,27 +80,33 @@ func _make_card(i: int, pos: Vector2, sz: Vector2) -> Control:
 	return pc
 
 
-## Placeholder story pictures drawn with simple shapes (art replaces them later).
+## Story pictures: a region map with the actors of the card; simple shapes only where the art is missing.
 func _draw_picture(c: Control, i: int) -> void:
 	var w := c.size.x
 	var h := c.size.y
 	match i:
 		0:
-			c.draw_rect(Rect2(0, 0, w, h), Color("#2E1A35"))
-			c.draw_rect(Rect2(0, h * 0.35, w, h * 0.12), Color("#5A2A45"))
-			for k in 7:
-				var bw := 22.0 + (k * 13) % 30
-				c.draw_rect(Rect2(k * 56.0 + 10, h * 0.42 - (k * 17) % 40, bw, 80), Color("#1A1020"))
-			c.draw_rect(Rect2(0, h * 0.62, w, h * 0.38), Color("#3A2A3E"))
-			c.draw_circle(Vector2(w * 0.8, 40), 16, Color("#FF9F80"))
+			if not _draw_region(c, w, h, 0):   # MC Round 53: the skyline blocks read as placeholder
+				c.draw_rect(Rect2(0, 0, w, h), Color("#2E1A35"))
+				c.draw_rect(Rect2(0, h * 0.35, w, h * 0.12), Color("#5A2A45"))
+				for k in 7:
+					var bw := 22.0 + (k * 13) % 30
+					c.draw_rect(Rect2(k * 56.0 + 10, h * 0.42 - (k * 17) % 40, bw, 80), Color("#1A1020"))
+				c.draw_rect(Rect2(0, h * 0.62, w, h * 0.38), Color("#3A2A3E"))
+				c.draw_circle(Vector2(w * 0.8, 40), 16, Color("#FF9F80"))
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
+			if title_key.begins_with("story.act1_end"):   # the saved village: the hero and LunaMon stand, no monsters left
+				_actor(c, "hero", "hero", "hero", Vector2(w / 6.0, h / 4.6), 40.0, Visuals.HERO_COLOR)
+				if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 6.0 + 20, h / 4.6 + 12), 16.0):
+					Visuals.draw_shape(c, "swarm", Vector2(w / 6.0 + 15, h / 6.0), Visuals.element_color("light"))
+				return
 			_actor(c, "enemy", _monster("back", 0), "back", Vector2(w / 9.0, h / 6.0), 26.0, Color("#8A3FC0"))
 			_actor(c, "enemy", _monster("back", 0), "back", Vector2(w / 4.2, h / 6.4), 26.0, Color("#8A3FC0"))
 			_actor(c, "enemy", _monster("tank", 0), "tank", Vector2(w / 6.0, h / 3.9), 40.0, Color("#B83350"))
 			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 14.0, h / 3.5), 26.0, Color("#B83350"))
 			_actor(c, "enemy", _monster("front", 0), "front", Vector2(w / 3.5, h / 3.4), 26.0, Color("#B83350"))
 		1:
-			if _draw_region(c, w, h):   # a region map behind the hero (MC Round 41: the shapes read as placeholder)
+			if _draw_region(c, w, h, 1):   # a region map behind the hero (MC Round 41: the shapes read as placeholder)
 				c.draw_set_transform(Vector2.ZERO, 0.0, Vector2(3, 3))
 				_actor(c, "hero", "hero", "hero", Vector2(w / 6.0, h / 4.6), 40.0, Visuals.HERO_COLOR)
 				if not Visuals.draw_art(c, "companion", "lunamon", Vector2(w / 6.0 + 20, h / 4.6 + 12), 16.0):
@@ -131,10 +140,15 @@ func _draw_picture(c: Control, i: int) -> void:
 				Visuals.draw_shape(c, "swarm", Vector2(w / 11.0 + 14, h / 7.5), Visuals.element_color("light"))
 
 
-## Draws the region map of this story (scenery strip, ground below, foreground strip) scaled to the picture width;
-## false when the art is missing. The Act 1 ending shows the ruined last region, the finale an Act 2 one, else region 1.
-func _draw_region(c: Control, w: float, h: float) -> bool:
-	var F := 95 if title_key.begins_with("story.act1_end") else (195 if title_key.begins_with("story.finale") else 5)
+## Draws the region map of card i (scenery strip, ground below, foreground strip) scaled to the picture width; false
+## when the art is missing. The Act 1 ending shows the saved village and then the ruined last region, the finale an
+## Act 2 one, every other story region 1.
+func _draw_region(c: Control, w: float, h: float, i: int) -> bool:
+	var F := 5
+	if title_key.begins_with("story.act1_end"):
+		F = 5 if i == 0 else 95
+	elif title_key.begins_with("story.finale"):
+		F = 195
 	var top := Visuals.region_layer(F, "top")
 	var ground := Visuals.region_layer(F, "ground")
 	if top == null or ground == null:

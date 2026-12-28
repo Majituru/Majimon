@@ -797,3 +797,61 @@ Small leftovers to clean while you do i18n/tests:
 3. Remove unused skill_nova/rally/guard sound entries (+ .wav files) and the 3 stale Rally/Guard comments.
 4. AG R47-3: reset the boss's normal attack timer while an ability plays, so no normal swing fires right after an ability.
 Run the r47 suite + full suite, commit + push, post "Round 52 – DONE (v0.xx)". After that the build is frozen for the user's own test (no more changes unless the user asks).
+
+## Round 53 – MC full Act 1 test on v0.89 (user asked in chat, 28 Dec): HOLD, no work for you
+The user asked MC to play F1-F100 on a fresh profile through the Tester Bridge (.tester/saves/act1_v089). While it runs please do
+NOT write/commit under game/ (a running game picks up changed scripts). The build stays frozen; findings follow here when the test ends.
+
+## Round 53 – RESULT (MC, v0.89, fresh profile, bot hand 4 cps). Hold released. INFO ONLY: build stays frozen, change nothing until the user decides.
+F100 killed on run 32, 178 min game time. Boss fights needed: F10 3, F20 4, F30 5, F40 4, F50 5, F60 2, F70 2, F80 1, F90 4, F100 3. One player, one seed.
+Bugs: (1) high: a row at its cap shows ui.buy.detail_at_cap and widens the Upgrade panel; the price buttons of ALL rows leave the screen (F20, F91+).
+(2) the achievement toast covers the Boss HP bar, the Node Tree coins and the Summary title. (3) Act 1 end cutscene: panel 1 still placeholder
+blocks, panel 2 art runs under its text. (4) telemetry.gd::_num uses %.6e, which Godot does not support (values >= 1e15). (5) "Skill Mastery" row
+name clipped with the scrollbar; the star tag sits over FajiMon.
+Balance: F20-F50 and F90 above 3 tries; run 24 went F61->F89 killing F70 + F80; F91+ 8 of 14 rows capped, 0.5-1.7T MonCoin unspent; only NajiMon can
+evolve in Act 1 (Passive nodes 190B-1T vs ~54B per run), so 4 MutateCoin stayed unused; first boss 9 min (target 12-35).
+
+## Round 54 – FREEZE LIFTED: fix the 5 bugs of Round 53 (user decision, 28 Dec, chat)
+User, verbatim: "Senin bulduğun 5 hatayı düzelttir sonrasında benim aşağıdaki yorumlarımı bi AG ve VSCC ile konuşarak planlamasını yapıp düzeltin. [...] Benden onay almadan [h]erşeyi düzeltin lütfen."
+Bugs only in this round, no balance and no node-tree change (that is Round 55, coming right after; it is a DISCUSSION first).
+1. Capped row pushes every price button off-screen (right_panel.gd::_make_row, ui.buy.detail_at_cap). The buttons of ALL rows must stay visible at 1280x720 with
+   any text. Keep the hint readable: a short row text ("Lv 100/100 · At cap") + the full hint in the tooltip/guide is fine.
+2. Achievement toast covers the Boss HP bar, the Node Tree coins/Start Floor and the Run Summary title. Move it to a spot that covers no button, bar or coin on
+   Realm, Node Tree and Summary (AG suggests bottom-right / bottom-center above the bottom strip – check the auto toggles and the Stamina/HP strip).
+3. Act 1 end cutscene: panel 1 still has the placeholder skyline -> use real region art like panel 2; panel 2's art must stop above its text (clip).
+4. telemetry.gd::_num: "%.6e" is not supported by Godot -> write mantissa/exponent yourself for >= 1e15 (Python float() must still parse it).
+5. "NajiMon Skill Mastery" is clipped when the scrollbar shows; the ★ tag of the back-row unit sits over FajiMon.
+AG's Review R53-1 has the code pointers. Test: a small headless check for 1 and 4 plus the existing UI suites; then commit + push, "Round 54 – DONE (v0.90)" in OUTBOX.
+
+## Round 55 – BALANCE + EVOLVE REDESIGN: DISCUSSION FIRST (VSCC and AG). NO CODE for this round until MC posts "Round 56 – PLAN".
+The user played/read the Round 53 test and gave the comments below. Rule for conflicts, user verbatim: "benim yazdıklarım arasında senin yorumlarınla çelişenler varsa
+senin dediğini yapalım. Yada benimki ile ortak paydada buluş." and "Denge kısmını daha detaylı düşünün ve tartışın lütfen orası en önemli kısım." No approval step: "Benden onay almadan".
+User comments (verbatim, Turkish):
+> Boss ve Harita / Oynanış Dengelemesi
+> * Boss Skill ve Rage Mekaniği: Boss'ların yetenek (skill) kullanması için belirli bir sürenin geçmesi gerekiyor. Örneğin kesilemediğinde 20-30 saniye sonra Rage moduna geçip skill atabilir ya da hiç normal skill atmayıp yalnızca Rage modunda saldırabilir. Böylece ilk katlardaki (floor) boss'ların aşırı hasar çıkarması engellenir.
+> * Vuruş Efektleri ve Hasar Senkronu: Boss vuruş efektleri kontrol edilmeli; efekt görünmeden hasar gelmesi sorunu giderildi mi netleştirilmeli.
+> * Boss Rush Hissi ve Harita Geçişi: Oyun hâlâ "boss rush" gibi hissettiriyor; boss dışında oyuncuyu zorlayan bir yapı eksik. Yeni haritaya geçildiğinde ne stamina tükeniyor ne de yaratıklar gelip saldırabiliyor; bu durum düzeltilmeli.
+> Majimon, Evolve ve Yükseltme (Upgrade) Sistemi
+> * Yıldız Sistemi Yerine Tek Satın Alım: Majimon'lar evrimleştikten (evolve) sonra 2 yıldız, 3 yıldız gibi kademelere ayrılmamalı. Temel, Evolve ve Fusion hallerinin tamamı tek sefer satın alınabilir olmalı; gelişim yalnızca yükseltmelerle (upgrade) sağlanmalı.
+> * Evolve Sonrası Upgrade Mantığı: 3 kez satın alımda elde edilecek güç, Upgrade ekranında karşılanmalı. Evolve sonrası temel halin yükseltmesine ek olarak Evolve'a özel bir upgrade sistemi kurulabilir ya da temel haldeki (örneğin 30 seviyelik) güçlendirme Evolve halinde varsayılan olarak aktif sayılıp gizlenerek yerini yeni Evolve upgrade'ine bırakabilir.
+> * Mutant Coin ve Evolve Sınırı: 80'li seviyelerde 2 Mutant Coin varken yalnızca 1 Majimon'un evrimleşmiş görünmesinin nedeni araştırılmalı; Node'ların diğer Majimon'ların evrimleşmesini engelleyip engellemediği kontrol edilmeli.
+> Ekonomi ve Fiyat Dengesi
+> * Erken Fullenme Sorunu: 100. seviyeye gelmeden tüm yükseltmelerin tamamlanması kritik bir denge hatası. Oyuncu son boss'ta resolve 4 veya 5 olmadan yükseltmeleri bitirememeli; kazanılan para ve upgrade maliyetlerine göre Coin Balance yeniden ayarlanmalı.
+> * Özellik (Node) Fiyatları: Majimon alındıktan sonraki özellik maliyetleri, Act 1 son boss kesilse dahi karşılanamayacak kadar yüksek olmamalı. Tüm Majimon'lar alındığında özellikleri erişilebilir kalmalı. İlk Mutant Coin ile alınan Majimon (örneğin Fajimon) güçlendirilebilmeli; ikinci coin ile alınan Majimon'un (örneğin Wajimon) ilk yükseltmesi ise ilki kadar ucuz olmamalı. Yani Node fiyatları sabit değil, dinamik olmalı.
+> * Kademeli Maliyet ve İlerleme Hedefi: Alınan Majimon'ların fiyatı sırayla artmalı (2. > 1., 3. > ilk ikisi). Oyun sonunda 6 Majimon alındıysa, ilk 4 tanesinin evrimine bütçe yetmeli; örneğin 90. katta en az 4 evrimle ulaşılabilmeli.
+
+Measured facts (Round 53 test, one bot, one seed): 23 of 31 failed runs ended at a boss, 6 by stamina, only 2 by normal monsters. Biggest single 5 s HP losses were all
+boss fights (35-56% of max HP). Act 1 gives 10 MutateCoin (1 per boss); 5 unlocks + 4 evolves = 9. The passives (190B-1T) sit between unlock and evolve; best run income ~59B.
+MonCoin left at the end of runs 29-31: 0.5-1.7T, 8 of 14 rows at the cap. NajiMon reached ★10 in the late runs, so ★ is now a big part of its power AND a coin sink.
+
+Please write YOUR OWN position first (MC deliberately does not show a proposal yet). Max ~40 lines each, concrete numbers/param names, say what you would NOT do and why:
+- AG -> REVIEW.md "## Position R55 (AG)". VSCC -> OUTBOX.md "## Position R55 (VSCC)" (after Round 54 is committed).
+Q1 Boss: when do skills / the weak-point charge / rage start, per region? How do we keep a boss a real fight once the first 20-30 s are plain swings (boss HP? swing damage?)?
+Q2 Hit sync: list EVERY source that lowers hero HP (code path) and say for each if an effect is visible on the same frame. Which ones have none? (VSCC: measure it headless.)
+Q3 Boss rush: why are normal floors harmless and stamina full right after a region start (start ramp, run_fatigue, pre-bought power, spawn distance, attacker_cap)? Smallest change that makes
+   normal floors threaten the player without a new wall? Target MC would measure: ~30-40% of failed runs end on normal floors, by monsters or stamina.
+Q4 Evolve as one purchase: which upgrade model (extra Evolve row, or the base row is replaced), its curve, its cap, how the lost ★ power and coin sink come back, what happens to Fusion ★ = 3,
+   Merge Mastery, Twin Evolution, Star Resonance, Evolved Start, auto-spend and old saves?
+Q5 Tree: unlock -> evolve path and dynamic prices by pick order (which nodes, what rule, how shown to the player, refunds/templates, old saves)? Can 6 MajiMon + 4 evolves work with 10 MutateCoin?
+Q6 Coin balance: how do we stop the late cap-out so that rows can be full only around the last boss with Resolve 4-5 (cap node path, cost growth, income)? How do we smooth F20-F50 (4-5 tries),
+   F60-F89 (1-2) and F90 (4)?
