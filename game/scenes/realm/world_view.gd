@@ -164,6 +164,7 @@ func _ready() -> void:
 	EventBus.enemy_fell.connect(_on_enemy_fell)
 	# a damaging ability plays the attack clip timed to its hits (UnitAnim.enemy_pose); the others the skill clip
 	EventBus.boss_ability.connect(_on_boss_ability)
+	EventBus.boss_rage.connect(_on_boss_rage)
 
 
 ## Updates camera, cursor and effects, and redraws every frame.
@@ -704,6 +705,8 @@ func _draw_boss_kit() -> void:
 	var br := Visuals.body_radius("boss")
 	if RunManager.run != null and Visuals.enemy_texture(RunManager.run.floor_num, "boss") != null:
 		br = float(Visuals.SPRITE_H["boss"]) * 0.5
+	if ai.calm_left <= 0.0:   # in Rage since its calm opening ended (Round 56 B)
+		draw_arc(bp, br + 10.0, 0.0, TAU, 32, Color(UiTheme.HP, 0.22 + 0.16 * sin(_clock * 5.0)), 2.0)
 	if ai.phase2:
 		var pulse := 0.5 + 0.5 * sin(_clock * 8.0)
 		draw_arc(bp, br + 6.0, 0.0, TAU, 32, Color(UiTheme.HP, 0.45 + 0.35 * pulse), 3.0)
@@ -986,6 +989,16 @@ func _on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: floa
 	_casts.append({"from": from + Vector2(10, -10), "at": CombatSim.pos_of(enemy), "e": enemy, "left": seconds,
 		"total": seconds, "c": Visuals.class_color(cid.get_slice("+", 0)), "big": evolved or cid.contains("+"),
 		"bend": (1.0 if randf() < 0.5 else -1.0) * randf_range(SPELL_BEND.x, SPELL_BEND.y)})
+
+
+## The Boss enters Rage (Round 56 B): red rings burst from its body; a faint red aura stays (_draw_boss_kit).
+func _on_boss_rage() -> void:
+	var ai := RunManager.combat.boss_ai
+	if ai == null:
+		return
+	var bp := CombatSim.pos_of(ai.boss)
+	for r: float in [30.0, 54.0, 80.0]:
+		_rings.append({"p": bp, "r": r, "t": 0.0, "c": UiTheme.HP})
 
 
 ## The boss began an ability: a non-damaging one plays the skill clip (a damaging one plays the attack clip on its

@@ -84,6 +84,8 @@ signal boss_ability(id: String)
 signal projectile_destroyed(pos: Vector2)
 ## A Milestone Boss entered Phase 2 (GDD 3.4).
 signal boss_phase()
+## The Boss's calm opening ended (Round 56 B): it enters Rage, its abilities and the charged attack start now.
+signal boss_rage()
 ## A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world
 ## position with an optional radius; the world view draws a ring.
 signal card_effect(kind: StringName, pos: Vector2, radius: float)

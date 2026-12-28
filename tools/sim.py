@@ -306,6 +306,14 @@ def boss_act2_mult(F):
     return P["boss_act2_growth"] ** act2_steps(F)
 
 
+def boss_calm_s(F):
+    """Boss'un sakin acilis evresi (Round 56 B, karar 28 Aralik 2026): savasin ilk bu kadar saniyesinde Boss yalnizca
+    duz vurur; yetenek sayaclari ve yuklu saldiri bu an baslar, Boss gorunur sekilde Ofke'ye girer. boss_calm_s,
+    bolge boss_calm_from_region'dan sonra bolge basina boss_calm_step_s kisalir, en az boss_calm_min_s."""
+    over = max(0, region_number(F) - int(P["boss_calm_from_region"]))
+    return max(P["boss_calm_min_s"], P["boss_calm_s"] - P["boss_calm_step_s"] * over)
+
+
 def boss_hp(F):
     """Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani^boss_horde_share
     (13 Aralik 2026 (13), MC Round 14/14b: Boss tek govdedir; tam suru carpani tek hedef hasarini cezalandiriyordu)."""
@@ -488,18 +496,20 @@ def with_hands(pw, profile, boss=False):
     """Savas gucune oyuncunun ELLE yaptigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_interrupt kesme orani).
     compute_power'a dokunmaz: Godot'un Army.expected aynasi elsiz gucu olcer. Ana karakterin Q/W/E yetenekleri
     17 Aralik 2026'da kalkti (Round 47).
-      Boss : kesilen yuklu saldiri -> sersemleme (hasar bonusu, sure / periyot); kesilmeyen -> Max HP payi hasar"""
-    pw = dict(pw)
-    if boss:
-        hit = P["sim_interrupt"]
-        m = 1.0 + P["boss_stagger_bonus"] * P["boss_stagger_s"] / P["boss_charge_every_s"] * hit
-        pw["mouse_st"] *= m
-        pw["maj_st"] *= m
-        pw["mouse_aoe"] = [x * m for x in pw["mouse_aoe"]]
-        pw["maj_aoe"] = [x * m for x in pw["maj_aoe"]]
-        pw["skills"] = [(k, cd, d * m, n) for k, cd, d, n in pw.get("skills", ())]
-        pw["regen"] = pw["regen"] - (1.0 - hit) * P["boss_charge_hp_pct"] * pw["max_hp"] / P["boss_charge_every_s"]
-    return pw
+      Boss : kesilen yuklu saldiri -> sersemleme (hasar bonusu, sure / periyot); kesilmeyen -> Max HP payi hasar.
+             Round 56 B: yuklu saldiri sakin evreden sonra basladigi icin bu etki guce gomulmez; boss_hands onu
+             fight'a "su saniyeden sonra" diye verir."""
+    return dict(pw)
+
+
+def boss_hands(pw, F):
+    """Boss'un yuklu saldirisinin ortalama etkisi (sim oyuncusu sim_interrupt kadarini keser): (baslangic sn, Boss'un
+    aldigi hasar carpani, ana karakterin sn basina kaybi). Ilk yuklu saldiri sakin evre + boss_charge_first_s'de
+    yuklenir, boss_charge_s sonra sonuclanir; ondan once etki yoktur (Round 56 B)."""
+    hit = P["sim_interrupt"]
+    m = 1.0 + P["boss_stagger_bonus"] * P["boss_stagger_s"] / P["boss_charge_every_s"] * hit
+    drain = (1.0 - hit) * P["boss_charge_hp_pct"] * pw["max_hp"] / P["boss_charge_every_s"]
+    return boss_calm_s(F) + P["boss_charge_first_s"] + P["boss_charge_s"], m, drain
 
 
 def chest_bonus():
@@ -997,10 +1007,12 @@ SPILL_MAX = 3   # oldurmeyi asan yetenek hasari en cok bu kadar kez siradakine g
 
 
 def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_regen=0.0, time_cap=180.0, harmless=False,
-          kit=()):
+          kit=(), hands=None):
     """Doner: ('win'|'dead'|'stall', sure, oldurulenler listesi). harmless=True: dusmanlar hasar vermez.
     Kat akisi: sahnede ayni anda en cok map_cap(F) paket bulunur, fazlasi kapida bekler (Boss savasinda sinir yok).
-    kit: Boss yetenekleri (GDD 3.4). Hasarli yetenekler butce kurali geregi ortalama DPS'i degistirmez (modellenmez);
+    hands: boss_hands uclusu (yuklu saldirinin ortalama etkisi, baslangic saniyesinden sonra).
+    kit: Boss yetenekleri (GDD 3.4); sayaclari sakin evre (boss_calm_s) bitince baslar (Round 56 B).
+    Hasarli yetenekler butce kurali geregi ortalama DPS'i degistirmez (modellenmez);
     Armor Stance (direnc penceresi), Milestone Faz 2 (hiz, kisa bekleme) ve Royal Summons (Tank cagrisi) modellenir.
     Majimon yetenekleri (pw["skills"]) surekli DPS degil, Godot'taki gibi patlamadir: her formun sayaci savasta isler,
     bekleme dolunca ilk n hedefe birden vurur ve sifirlanir; sahne bosken bekleme dolu kalir. Sayaclar run boyunca
@@ -1025,9 +1037,11 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
     AB = BOSS_ABILITIES
     cd_mult = 1.0
     phase2 = False
-    stance_next = AB["armor_stance"]["cd"] if "armor_stance" in kit else None
+    calm = boss_calm_s(F) if is_boss else 0.0
+    stance_next = calm + AB["armor_stance"]["cd"] if "armor_stance" in kit else None
     stance_until = -1.0
-    summon_next = AB["summon_adds"]["cd"] if "summon_adds" in kit else None
+    summon_next = calm + AB["summon_adds"]["cd"] if "summon_adds" in kit else None
+    late = hands is not None   # yuklu saldiri evresi: hands[0] saniyesinden sonra
     cap = None if is_boss else map_cap(F)
     while alive:
         t += DT
@@ -1089,6 +1103,7 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
             mouse_order = back + front if (front and back) else active
             # Majimon yetenekleri: bekleme dolan form ilk n hedefe birden vurur (Godot Army._attack, skill=true)
             maj_targets = front or active
+            boss_hp0 = boss["hp"] if boss is not None else 0.0
             for k, cd, d, n in skills:
                 sk_t[k] += DT
                 if sk_t[k] >= cd:
@@ -1118,6 +1133,8 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
                     e = targets[j]
                     res = max(0.0, e["resist"] - pw["shred"])
                     e["hp"] -= src_aoe[j - 1] * DT * (1 - res) * (1 + pw["mark"] * 0.5)
+            if late and t >= hands[0] and boss["hp"] < boss_hp0:
+                boss["hp"] -= (boss_hp0 - boss["hp"]) * (hands[1] - 1.0)   # kesilen yuklu saldiri: sersemleyen Boss fazla hasar alir
             if is_boss and boss_regen > 0:
                 for e in active:
                     e["hp"] += boss_regen * DT
@@ -1151,6 +1168,8 @@ def fight(enemies, pw, run, profile, st, F, is_boss=False, rage=False, boss_rege
                 cc = pw["cc_factor"] if not is_boss else (1 - (1 - pw["cc_factor"]) * 0.25)
                 incoming += per_hit / e["interval"] * cc
         hp = min(pw["max_hp"], hp + pw["regen"] * DT) - incoming * DT
+        if late and t >= hands[0]:
+            hp -= hands[2] * DT   # kesilmeyen yuklu saldirilarin ortalama can kaybi
         if hp <= 0:
             if pw["second_wind"] and not run.second_wind_used:
                 run.second_wind_used = True
@@ -1417,6 +1436,7 @@ def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
     """F katinin Region Boss savasi (kit, yenilenme, ofke dahil). Doner: (sonuc, sure, oldurulenler, guc).
     time_cap: Stamina'nin yettigi sure (karar 12 Aralik 2026 (3): Boss savasinda da Stamina azalir)."""
     pw = with_hands(compute_power(profile, run, st, F, vs_boss=True), profile, boss=True)
+    hands = boss_hands(pw, F)
     reg_d = REGIONS[region_index(F) - 1]
     rm = rebirth_enemy_dmg_mult(profile.rebirths)
     bhp = boss_hp(F)
@@ -1431,7 +1451,7 @@ def boss_fight(profile, run, st, F, espeed=1.0, time_cap=240.0):
         f["stars"] > 0 and "earth" in key for key, f in run.fusions.items())
     regen = BOSS_ABILITIES["regen"]["regen_pct"] * bhp if ("regen" in kit and pw["mark"] <= 0 and not poisoned) else 0.0
     res, t, killed = fight([boss], pw, run, profile, st, F, is_boss=True, rage=True, boss_regen=regen,
-                           time_cap=min(240.0, time_cap), kit=kit)
+                           time_cap=min(240.0, time_cap), kit=kit, hands=hands)
     return res, t, [e for e in killed if not e.get("add")], pw
 
 

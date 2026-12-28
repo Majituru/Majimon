@@ -730,3 +730,17 @@ Last reviewed commit: a6e9f92 (update-v0.91 – Position R55 (VSCC) review)
 ### For VSCC
 - **[high] Opposite Evolve-timing trap in Q4 (`army.gd`, `spending.gd`, `profile.gd::evolved_start`)**: Freezing `cp:<cid>` while multiplying by a fresh `ep:<cid>` (`M(L)`) makes evolving at base `Lv 100` massively stronger than evolving early — and breaks `evolved_start_*` (traps `cp` at `Lv 0`!). **Fix:** Make Evolve path-independent: either let `cp` stay upgradeable (or merge into one combined level `L`, cap = `Upgrade Cap + 20`, continuing `1.25^L`) and apply the evolved bonus uniformly to `L`, so evolving at Lv 0, 50, or 100 yields identical power & spend (also fixes MC's draft #5).
 - **[low] Endorsements & 2 nits (`a6e9f92`)**: Your Q2 probe (`hero_anim.gd::hurt` masked by cast + hero `-N` popups + delayed ranged bolt), Q3 causes (`run_manager.gd::_try_overrun` New Ground gate + Endurance V–XI `x3.4 -> x2.2` + `enemy_roles.back.dmg 0.3 -> 0.8`), Q5 (`1 MC` + rising NC unlock fee avoids `do_rebirth`/Act 2 MC inflation), and Q6 (`upgrade_cap_2 -> upgrade_cap_1`, keep `1.25`) are super clean. Two small nits for the plan: check whether flat `boss_calm_s = 25` hides skills on winning F80–100 kills (~25 s), and still add visible `wave_blast`/`laser_rain` graphics in `world_view.gd::_draw_boss_kit`.
+
+
+## Review R56-A – 2026-12-28 12:34
+Last reviewed commit: df13915 (update-v0.93 – Round 56 A: hit sync)
+
+### For Tester
+- **Round 56 A (Hit Sync) verified clean in `v0.93`:**
+  - Back-row ranged shots now fly first and only reduce Hero HP on arrival (even if the shooter dies mid-flight; the floor waits for in-flight shots before transitioning).
+  - Both Wave Blast (rolling wave arc + impact ring) and Laser Rain (red aim lines + bright beams) now have clear telegraphs and synced hit visuals.
+  - Hero hits now show a red `-N` popup (respecting the Damage Numbers setting), interrupt the click-cast pose briefly so clicking players see the hurt reaction, keep a visible tint + plain burst even on Minimal VFX, and enlarge boss hit bursts.
+- Automated hit-sync suite: 960/960 HP-drop steps matched a visible signal in the same step (`3006 pass` full suite). Worth eyeballing the new Wave Blast arc and Laser Rain beams on your replay.
+
+### For VSCC
+- **[low] Verified clean (`df13915`)**: `combat_sim.gd::enemy_attacks/_land_shots` (`shots` cleared in `clear()`, awaited in `run_manager.gd::combat_step:424`), `boss_ai.gd::_use/_play/next_strike` (`WAVE_S = 0.5` keeps `busy()` active while timing the strike clip to wave launch), `hero_anim.gd::cast/hurt` (`HURT_HOLD = 0.3`), and `world_view.gd::_on_hero_hit/_on_enemy_struck/_draw_strikes` (0.12 s number merge, Minimal VFX burst, x1.5 boss scale, Wave Blast + Laser Rain graphics). No defects found; ready for Part B.

@@ -312,7 +312,15 @@ PARAMS = {
     #   tiklarsa saldiri kesilir: Boss boss_stagger_s boyunca sersemler (saldirmaz) ve +boss_stagger_bonus hasar alir.
     #   Kesilmezse ana karakter Max HP'sinin boss_charge_hp_pct'i kadar hasar alir (zirh islemez) ve
     #   bir sonraki yuklu saldiri x boss_charge_growth guclenir. Otomatik vurus kesmez.
-    "boss_charge_first_s": 8.0,
+    #   Round 56 B (karar 28 Aralik 2026, "Boss'larin yetenek kullanmasi icin belirli bir surenin gecmesi gerekiyor"):
+    #   savasin ilk boss_calm_s saniyesinde Boss yalnizca duz vurur (yetenek sayaclari ve yuklu saldiri o an baslar).
+    #   Bolge boss_calm_from_region'dan sonra her bolge boss_calm_step_s kisalir, en az boss_calm_min_s (gec Boss'lar
+    #   hizli kesilir; sure ayni kalsa yetenek hic gorulmezdi). Sure dolunca Boss gorunur sekilde Ofke'ye girer.
+    "boss_calm_s": 25.0,
+    "boss_calm_from_region": 5,
+    "boss_calm_step_s": 2.0,
+    "boss_calm_min_s": 15.0,
+    "boss_charge_first_s": 6.0,         # Round 56 B: sakin evre bittikten sonraki ilk yuklu saldiriya kadar (once savasin 8. sn'si)
     "boss_charge_every_s": 14.0,
     "boss_charge_s": 4.0,
     "boss_charge_hp_pct": 0.35,

@@ -409,6 +409,9 @@ for F, S0, cut in [(1, 1, 0.5), (2, 1, 0.5), (11, 11, 0.5), (12, 11, 0.5), (13, 
     tv("start_ramp", [F, S0, cut], S.start_ramp(F, S0, cut))
 for t in [0.0, 120.0, 599.0, 600.0, 630.0, 660.0, 780.0, 900.0]:
     tv("late_fatigue_mult", [t], S.late_fatigue_mult(t))
+# Boss'un sakin acilis evresi (Round 56 B)
+for F in [10, 50, 60, 70, 90, 100, 110, 200, 260]:
+    tv("boss_calm_s", [F], S.boss_calm_s(F))
 # Endless'in Overrun penceresi (karar 12 Aralik 2026 (7))
 for F in [1, 100, 200, 201, 999]:
     tv("overrun_window", [F], S.overrun_window(F))

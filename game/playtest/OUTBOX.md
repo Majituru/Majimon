@@ -939,3 +939,16 @@ tree (evolve parent, pick order, cap II) -> evolve row + coin -> boss/monster nu
 3. Hero: red "-N" over the head per hit (hits of the same moment add up; Damage Numbers "off" hides it), hurt pose also while casting (holds 0.3 s against clicks), tint + plain burst also at Minimal VFX, boss bursts x1.5.
 4. Test `--only=r56`: 960 steps with an HP drop (melee, ranged, boss swing, 6 abilities, missed charge; Full and Minimal), 0 without tint + number + effect in the same step, 0 effects without an HP drop. Full suite 3006 pass, 1 fail = the known perf timing.
 Not seen by eye (headless): how the wave arc and the beams look. Part B next.
+
+## Round 56 B – DONE (v0.94) – boss calm opening, then Rage
+1. `Formulas.boss_calm_s(F)`: 25 s in regions 1-5, 23 / 21 / 19 / 17 s in regions 6-9, 15 s from region 10 (params `boss_calm_s`, `boss_calm_from_region`, `boss_calm_step_s`, `boss_calm_min_s`). Until then only plain swings: no kit timer runs, no charge.
+   Measured (F10 / F30 / F80 / F100): Rage at 25.0 / 25.0 / 19.0 / 15.0 s, first ability 31.0 / 35.0 / 29.0 / 21.0 s, first charge starts 32.0 / 31.0 / 25.0 / 22.0 s (calm + 6 s; 1 s later when an ability began in the same moment), 14 / 13 / 8 / 4 plain swings before Rage.
+2. Rage is shown when the calm ends: HUD notice + "BOSS RAGE" badge (stays; from 60 s it also shows the multiplier, same badge), three red rings and a faint red aura on the Boss, the boss roar. The 60 s damage growth is unchanged.
+3. `boss_dmg_mult` 2.0 unchanged. **Boss damage in the first 60 s of a fight, before -> after** (multiples of the hero's Max HP; Max HP = the median of your Round 53 run at that boss, no armor; probe `--only=boss_dps`):
+   every charge MISSED: F10 2.77 -> 2.25 (-19%), F20 2.67 -> 2.22 (-17%), F30 2.52 -> 2.06 (-18%), F40 2.48 -> 1.98 (-20%), F50 2.31 -> 1.64 (-29%); F60-F100 -15% .. -21%.
+   every charge BROKEN: F10 1.11 -> 1.31 (+18%), F20 +14%, F30 +15%, F40 +21%, F50 +19% (fewer charges = fewer staggers, so more swings land).
+   **This is over your 15% line for a player who misses charges. Not tuned, as agreed.** In the first 45 s the gap is larger (F10 1.87 -> 1.40).
+4. sim.py: the charge's average effect (stagger bonus, missed-charge HP loss) now starts at calm + 6 + 4 s instead of second 0; kit timers after the calm.
+   **Sim after B alone: first boss (F10) 11.3 min mean (10.4-12.9), target 12-35, so crosscheck has 1 red check (47 of 48) in this commit.** Act 1 2.86 h, first run 62 s, idle max 112 s.
+   I expect C's threat ramp (x1.28 HP at F10) to bring it back; if not I report it with C instead of tuning the boss alone.
+Checks: `r56` B (calm lengths, swings only before Rage, kit / charge start), full suite 3017 pass, 1 fail = the known perf timing. Part C next.

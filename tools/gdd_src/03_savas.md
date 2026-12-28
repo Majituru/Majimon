@@ -56,7 +56,7 @@
 |---|---|
 | Boss HP | `HP(F) × {{P:boss_hp_mult}} × sürü çarpanı^{{P:boss_horde_share}}` (Milestone: ek x{{P:milestone_boss_hp_mult}}) |
 | Boss normal vuruşu | `DMG(F) × {{P:boss_dmg_mult}}` (karar 13 Aralık 2026 (9): 3 → {{P:boss_dmg_mult}}, bölge istisnaları kaldırıldı), {{X:boss_interval}} sn arayla, direnç {{X:boss_resist}}, hız {{X:boss_speed}} px/sn, durma {{X:boss_stop}} px |
-| Boss Öfkesi | Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` |
+| Boss Öfkesi | **İki adım, oyuncu için tek ad (Round 56 B, karar 28 Aralık 2026).** 1) Sakin açılış: savaşın ilk `Formulas.boss_calm_s(F)` saniyesinde ({{P:boss_calm_s}} sn; bölge {{P:boss_calm_from_region}}'ten sonra bölge başına −{{P:boss_calm_step_s}} sn, en az {{P:boss_calm_min_s}} sn) Boss yalnızca düz vurur; süre dolunca görünür şekilde Öfke'ye girer (HUD'da `BOSS RAGE`, Boss'un çevresinde kısa bir patlama): yetenek sayaçları ve yüklü saldırı o an başlar. 2) Savaş {{P:boss_rage_start_s}} sn'yi geçerse Boss hasarı `x{{P:boss_rage_mult}}^(1 + ⌊(t − {{P:boss_rage_start_s}}) / {{P:boss_rage_step_s}}⌋)` (aynı rozet çarpanı da yazar) |
 | Kat Öfkesi | Bir katın canavar akışı {{P:floor_rage_start_s}} sn'de temizlenmezse (kalabalık duraklamasının tuttuğu süre sayılmaz, karar 13 Aralık 2026 (11)) tüm düşman hasarı `x{{P:floor_rage_mult}}^(1 + ⌊(t − {{P:floor_rage_start_s}}) / {{P:floor_rage_step_s}}⌋)`. Ekranda kırmızı uyarı (`FLOOR RAGE`) gösterilir. |
 | Yetenek hasar bütçesi | Bir Boss yeteneği kullanıldığında Boss, yeteneğin toplam hasar çarpanı kadar normal vuruşu atlar. Örnek: Heavy Strike 2.5x → sonraki normal vuruş 2.5 × aralık sonra gelir. Böylece yetenekler ortalama Boss DPS'ini değiştirmez, yalnızca ritim ve uyarı verir. |
 | Milestone Faz 2 | %50 HP'de saldırı hızı +%25, yetenek bekleme süreleri −%20 (bütçe kuralı yine geçerli) |
@@ -174,12 +174,12 @@
 
 **Boss'un yüklü saldırısı** (her Region Boss; "Boss'lar can yakmalı"):
 
-- Savaşın {{P:boss_charge_first_s}}. saniyesinde, sonra her {{P:boss_charge_every_s}} saniyede bir Boss bir saldırı **yükler**: {{P:boss_charge_s}} sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
+- Sakin açılış evresi bittikten {{P:boss_charge_first_s}} sn sonra (Round 56 B; F10–F50'de savaşın 31. saniyesi), sonra her {{P:boss_charge_every_s}} saniyede bir Boss bir saldırı **yükler**: {{P:boss_charge_s}} sn sürer; HUD uyarır (`ui.hud.boss_charge`) ve Boss'un yanında parlayan bir **zayıf nokta** belirir (daralan kırmızı halka kalan süreyi gösterir).
 - Zayıf nokta hiçbir HUD kartının altına düşmez (alanın kartsız bölgesine çekilir, `world_view.gd::WEAK_SAFE`); yüklü saldırı sırasında üst çubuk Boss'un kalan canını can renginde gösterir; Özet açılınca düğmeler {{P:summary_click_guard_s}} sn tıklanmaz (MC Round 34).
 - Boss kesiminden sonra hiç canavar kesilmeden Stamina biterse Özet sebebi "Boss defeated, Stamina spent" yazar (`ui.summary.cause_boss_spent`, `RunState.kills_at_boss_win`); Rebirth'ten sonra Node ağacı yeniden Root'ta açılır (MC Round 42).
 - Oyuncu zayıf noktaya **elle tıklarsa** (yarıçap {{P:boss_weak_radius_px}} px) saldırı kesilir: Boss {{P:boss_stagger_s}} sn sersemler (saldırmaz) ve bu sürede +%{{X:stagger_pct}} hasar alır.
 - Kesilmezse ana karakter Max HP'sinin %{{X:charge_pct}}'i kadar hasar alır (zırh işlemez) ve sonraki yüklü saldırı ×{{P:boss_charge_growth}} güçlenir (%35 → %52 → %79 → %118: dördüncü kesilmeyen saldırı öldürür).
-- Hızlı ölen Boss ({{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
+- Hızlı ölen Boss (sakin evre + {{P:boss_charge_first_s}} sn'den kısa savaş) hiç yüklemez. Boss Pass'te ve atlanan katlarda Boss savaşı yoktur.
 
 **Sandık:**
 

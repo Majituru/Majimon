@@ -88,6 +88,7 @@ func _ready() -> void:
 	EventBus.class_evolved.connect(_on_class_evolved)
 	EventBus.boss_ability.connect(func(id: String) -> void: _notify(tr("boss_ability.%s.name" % id), true))
 	EventBus.boss_phase.connect(func() -> void: _notify(tr("ui.hud.boss_phase"), true))
+	EventBus.boss_rage.connect(func() -> void: _notify(tr("ui.hud.boss_rage"), true))
 	EventBus.card_earned.connect(_on_card_earned)
 	EventBus.card_picked.connect(_on_card_picked)
 
@@ -461,10 +462,13 @@ func _process(delta: float) -> void:
 		_wave.text = tr("ui.hud.wave_boss")
 	else:
 		_wave.text = tr("ui.hud.wave").format({"left": RunManager.creatures_left(), "total": RunManager.floor_creatures})
-	_rage.visible = RunManager.rage_mult() > 1.0 and (st == RunManager.State.FIGHT or st == RunManager.State.BOSS)
-	if _rage.visible:   # the multiplier on the badge (MC Round 18c: Floor Rage reached x25 unseen)
+	var growing := RunManager.rage_mult() > 1.0 and (st == RunManager.State.FIGHT or st == RunManager.State.BOSS)
+	_rage.visible = growing or RunManager.boss_enraged()   # a Boss is in Rage from the end of its calm opening (Round 56 B)
+	if growing:   # the multiplier on the badge (MC Round 18c: Floor Rage reached x25 unseen)
 		(_rage.get_node("Text") as Label).text = tr("ui.hud.rage_mult").format({"name": tr("ui.hud.boss_rage"
 			if st == RunManager.State.BOSS else "ui.hud.wave_rage"), "mult": NumberFormat.fmt(RunManager.rage_mult())})
+	elif _rage.visible:
+		(_rage.get_node("Text") as Label).text = tr("ui.hud.boss_rage")
 	_segments.queue_redraw()
 	_retreat_arm = maxf(0.0, _retreat_arm - delta)
 	_retreat_button.modulate = Color.WHITE if _retreat_arm <= 0.0 else Color(1.0, 1.0, 1.0).lerp(Color(1.7, 1.2, 1.2), 0.5 + 0.5 * sin(_retreat_arm * 12.0))

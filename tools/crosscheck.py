@@ -78,7 +78,8 @@ fns = {"hp": lambda F, a: _asc(a, S.hp_base, F), "dmg": lambda F, a: _asc(a, S.d
        "boss_act2_mult": S.boss_act2_mult, "head_start_moncoin": S.head_start_moncoin,
        "horde_hp_mult": S.horde_hp_mult, "crowd_hit_mult": S.crowd_hit_mult, "pack_hp_mult": S.pack_hp_mult, "act2_ward": S.act2_ward,
        "rebirth_enemy_dmg_mult": S.rebirth_enemy_dmg_mult, "resolve_after_run": S.resolve_after_run, "resolve_bonus": S.resolve_bonus,
-       "skill_mastery_mult": S.skill_mastery_mult, "shop_floor": lambda F: bool(S.shop_floor(F)), "ware_price": S.ware_price}
+       "skill_mastery_mult": S.skill_mastery_mult, "shop_floor": lambda F: bool(S.shop_floor(F)), "ware_price": S.ware_price,
+       "boss_calm_s": S.boss_calm_s}
 
 
 def _asc(a, f, F):

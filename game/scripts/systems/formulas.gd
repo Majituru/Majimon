@@ -158,6 +158,15 @@ static func start_ramp(F: int, S: int, cut: float) -> float:
 	return 1.0 - cut * float(n - k) / float(n)
 
 
+## Boss calm opening (GDD 3.4, Round 56 B): for this many seconds of a boss fight the Boss only swings; then it enters
+## Rage: its kit timers and the charged attack start. boss_calm_s, minus boss_calm_step_s per region after region
+## boss_calm_from_region, at least boss_calm_min_s (late bosses die fast and would never show an ability).
+static func boss_calm_s(F: int) -> float:
+	var P := _p()
+	var over := maxi(0, region_number(F) - int(P["boss_calm_from_region"]))
+	return maxf(float(P["boss_calm_min_s"]), float(P["boss_calm_s"]) - float(P["boss_calm_step_s"]) * over)
+
+
 ## Run Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): Stamina drain x run_fatigue for each new region of the run.
 static func run_fatigue_mult(F: int, S: int) -> float:
 	return pow(float(_p()["run_fatigue"]), run_region(F, S))

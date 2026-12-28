@@ -37,6 +37,9 @@ var projectiles: Array[Dictionary] = []
 ## Spawn delays of projectiles not yet fired (seconds).
 var volley_spawns: Array[float] = []
 var volley_mult := 0.0
+## Seconds left of the calm opening (Formulas.boss_calm_s): until it ends the Boss only swings, no kit timer runs and
+## RunManager starts no charge; when it ends the Boss enters Rage (EventBus.boss_rage). Round 56 B.
+var calm_left := 0.0
 ## Seconds since an ability strike last landed or let a projectile go (display: the attack clip's follow-through).
 var since_strike := 99.0
 
@@ -51,6 +54,7 @@ func _init(e: Dictionary, F: int, ascension: int) -> void:
 	boss = e
 	floor_num = F
 	asc = ascension
+	calm_left = Formulas.boss_calm_s(F)
 	for id in GameData.region_for_floor(F)["boss_kit"]:
 		kit.append(str(id))
 		timers[str(id)] = 0.0
@@ -86,6 +90,12 @@ func tick(dt: float, cs: CombatSim) -> Dictionary:
 	_move_projectiles(dt, out)
 	gap_left = float(GameData.P["boss_ability_gap_s"]) if pending() else maxf(0.0, gap_left - dt)
 	var stunned := float(boss["stun_t"]) > 0.0
+	if calm_left > 0.0:   # the calm opening: plain swings only (Round 56 B)
+		calm_left -= dt
+		if calm_left > 0.0:
+			return out
+		calm_left = 0.0
+		EventBus.boss_rage.emit()
 	for id: String in kit:
 		var cd := float(ab(id)["cd"])
 		if cd <= 0.0:

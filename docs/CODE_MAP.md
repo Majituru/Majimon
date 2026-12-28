@@ -51,6 +51,7 @@
 | Majimon / LunaMon / canavar animasyonu (sayfa, klip seçimi, çizim, ölüm) | `tools/art_import.py::unit_anims` · `game/scripts/systems/unit_anim.gd::tick` · `game/scripts/systems/unit_anim.gd::play` · `game/scripts/systems/unit_anim.gd::enemy_pose` · `game/scripts/systems/visuals.gd::unit_sheet` · `game/scripts/systems/visuals.gd::draw_unit` · `game/scripts/systems/visuals.gd::drop_unit_sheets` · `game/scenes/realm/world_view.gd::_tick_units` · `game/scenes/realm/world_view.gd::_on_enemy_fell` · `game/scenes/realm/world_view.gd::_on_shot` |
 | Majimon yeteneğinin uçuşu ve canavar vuruş efekti (MC Round 27) | `game/scripts/combat/army.gd::_land_skills` · `game/scripts/combat/army.gd::_resolve_skill` · `game/scenes/realm/world_view.gd::_on_skill_cast` · `game/scenes/realm/world_view.gd::_draw_casts` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_strikes` · `tools/art_import.py::walk_reverse` · `tools/art_import.py::scrub_effects` |
 | Ana karakterin aldığı vuruşun görünmesi (Round 56 A: Arka Sıra atışı varınca vurur, "-N", dalga / ışın) | `game/scripts/combat/combat_sim.gd::enemy_attacks` · `game/scripts/combat/combat_sim.gd::_land_shots` · `game/scripts/combat/boss_ai.gd::_hit` · `game/autoload/run_manager.gd::_hero_tick` · `game/scenes/realm/world_view.gd::_on_hero_hit` · `game/scenes/realm/world_view.gd::_on_enemy_struck` · `game/scenes/realm/world_view.gd::_draw_boss_kit` · `game/scripts/systems/hero_anim.gd::hurt` |
+| Boss'un sakin açılışı ve Öfke'ye girişi (Round 56 B) | `tools/sim.py::boss_calm_s` · `tools/sim.py::boss_hands` · `game/scripts/systems/formulas.gd::boss_calm_s` · `game/scripts/combat/boss_ai.gd::tick` · `game/autoload/run_manager.gd::_charge_tick` · `game/autoload/run_manager.gd::boss_enraged` · `game/scenes/realm/world_view.gd::_on_boss_rage` |
 | Ana karakter animasyonu (klip seçimi, çizim) | `game/scripts/systems/hero_anim.gd::tick` · `game/scripts/systems/hero_anim.gd::end_clip` · `game/scripts/systems/visuals.gd::draw_hero` · `game/scripts/systems/visuals.gd::hero_frame` · `game/scenes/realm/world_view.gd::pace_target` · `game/scenes/realm/world_view.gd::_on_hero_hp` · `tools/art_import.py::hero_anims` |
 | Run bitiş yazısı ve esi | `tools/content.py::PARAMS` · `game/scenes/ui/run_end_banner.gd::_draw` · `game/scenes/ui/run_end_banner.gd::skip` · `game/scenes/realm/realm.gd::show_run_end` · `game/scenes/main.gd::_on_run_ended` · `game/scenes/main.gd::_after_run_end` |
 | Revive esi | `tools/content.py::PARAMS` · `game/autoload/run_manager.gd::begin_intro` · `game/scenes/main.gd::revive` |
@@ -782,6 +783,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `is_milestone_floor(F)` | def | Her 50. kat ve F999 Milestone Boss katidir. |
 | `region_index(F)` | def | 1..20; Endless (F201+) bolgeleri 1'den itibaren dongusel tekrar eder. |
 | `boss_act2_mult(F)` | def | Act 2 Boss dayanikliligi: x boss_act2_growth^act2_steps(F) (F110 = 1 basamak ... F200 = 10; Endless'ta F200 |
+| `boss_calm_s(F)` | def | Boss'un sakin acilis evresi (Round 56 B, karar 28 Aralik 2026): savasin ilk bu kadar saniyesinde Boss yalnizca |
 | `boss_hp(F)` | def | Boss HP'si = taban HP x boss_hp_mult (Milestone ise ek carpan) x Act 2 carpani x suru carpani^boss_horde_share |
 | `boss_coin_mult(F)` | def | Boss coin carpani (Milestone ise ek carpan). |
 | `upg_dmg_mult(L)` | def | Upgrade hasar egrisi M(L) (Mouse Attack / Majimon Damage). |
@@ -813,6 +815,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `head_start_moncoin(F, density, floors)` | def | Head Start (GDD 6): run'in baslangic katinin `floors` katlik MonCoin geliri (carpanlardan once). |
 | `rebirth_enemy_dmg_mult(rebirths)` | def | Rebirth basina dusman hasari: x rebirth_enemy_dmg_mult^R (R0'da 1). Rebirth'in MonCoin carpani ana karakterin |
 | `with_hands(pw, profile, boss)` | def | Savas gucune oyuncunun ELLE yaptigi seylerin ortalama etkisini ekler (sim oyuncusu: sim_interrupt kesme orani). |
+| `boss_hands(pw, F)` | def | Boss'un yuklu saldirisinin ortalama etkisi (sim oyuncusu sim_interrupt kadarini keser): (baslangic sn, Boss'un |
 | `chest_bonus()` | def | Savasilan bir katin sandiktan gelen ortalama ek coin payi (sim oyuncusu sim_chest_collect kadarini toplar). |
 | `resolve_bonus(stacks)` | def | Resolve yukunun hasar / Max HP / Max Stamina payi (GDD 2.4): ilk resolve_late_from yuk resolve_per_stack, sonraki |
 | `resolve_after_run(resolve, new_boss, lost)` | def | Run bitince Resolve yuku (GDD 2.4): bu run'da yeni bir Region Boss kesildiyse yariya iner (asagi yuvarlanir; |
@@ -848,7 +851,7 @@ _MAJIMON denge simulatoru (referans uygulama)._
 | `army_total_dps(pw)` | def | Ordunun tum hedeflere toplam saniyelik hasari (tek hedef + AoE yuvalari). |
 | `overrun(enemies, pw, F)` | def | Ezici guc (Overrun): toplam DPS, katin toplam canini overrun_window(F) icinde eritiyor mu (kat aninda duser). |
 | `make_floor(F, density, enemy_speed_mult, execute, rebirths, count, ramp)` | def | Bir katin canavar akisi (GDD 2.3, karar 10 Aralik 2026 (7)): yuvalar gruplar halinde slot_spawn_s'de haritanin |
-| `fight(enemies, pw, run, profile, st, F, is_boss, rage, boss_regen, time_cap, harmless, kit)` | def | Doner: ('win'\|'dead'\|'stall', sure, oldurulenler listesi). harmless=True: dusmanlar hasar vermez. |
+| `fight(enemies, pw, run, profile, st, F, is_boss, rage, boss_regen, time_cap, harmless, kit, hands)` | def | Doner: ('win'\|'dead'\|'stall', sure, oldurulenler listesi). harmless=True: dusmanlar hasar vermez. |
 | **§ 6) RUN-ICI SATIN ALMA POLITIKASI (Auto-Upgrade ile ayni mantik: en ucuz once)** | bolum |  |
 | `upgrade_cap(st, profile)` | def | Upgrade seviye tavani (taban + Node + Rebirth basina). |
 | `spend(profile, run, st, F)` | def | Otomatik harcama algoritmasi (GDD §5.4): en ucuz aday (Upgrade satirlari, Evolve asamalari), Fusion en son. |
@@ -999,6 +1002,7 @@ _extends Node — Global signal hub: game logic emits, UI listens. Holds no stat
 | `boss_ability(id: String)` | signal | The Region Boss used a kit ability (boss_abilities.json id): HUD toast and world effects. |
 | `projectile_destroyed(pos: Vector2)` | signal | A Mouse strike shot down a boss projectile (world position). |
 | `boss_phase()` | signal | A Milestone Boss entered Phase 2 (GDD 3.4). |
+| `boss_rage()` | signal | The Boss's calm opening ended (Round 56 B): it enters Rage, its abilities and the charged attack start now. |
 | `card_effect(kind: StringName, pos: Vector2, radius: float)` | signal | A card mechanic fired (kind: chain, kinetic, echo, nova, astral, poison_wave, freeze, frenzy, vampiric) at a world |
 | `card_picked(card_id: String, auto: bool)` | signal | A card was added to the run (auto = Auto-Pick). |
 | `army_changed()` | signal | Units were bought or a class evolved; stats and the army rebuild. |
@@ -1149,6 +1153,7 @@ _extends Node — Run state machine and fixed-step combat loop (GDD 2.3, 15.4, 1
 | `_pay(units: float, of_floor := 0, acc: Dictionary = {}, last := true)` | func | Pays front-equivalent coin units of the current floor (or of floor `of_floor`, for a chest opened later); returns |
 | `regen_per_s()` | func | Hero HP regenerated per second (capped share of max HP); also shown on the HUD. |
 | `_hero_tick(dt: float, incoming: float)` | func | Regen then damage; Second Wind once per run; death ends the run. |
+| `boss_enraged()` | func | True once the Boss on the field has left its calm opening (GDD 3.4, Round 56 B): the HUD shows the Rage badge. |
 | `rage_mult()` | func | Floor or boss rage multiplier for the current fight (GDD 3.4). |
 | `floor_hit(F: int)` | static func | The floor's typical hit (GDD 3.5): a front-row monster's base damage times the Rebirth enemy multiplier; armor |
 | `damage_reduction()` | func | Share of every hit armor cuts on this floor (GDD 3.5, decision 12 Dec 2026 (3)): A / (A + armor_k x floor hit / Max HP), |
@@ -1540,6 +1545,7 @@ _extends Node2D — Draws the world (fills the Realm field): region layers, spri
 | `_on_damage(pos: Vector2, amount: float, crit: bool)` | func | Adds a floating damage number. |
 | `_on_shot(cid: String, _evolved: bool, target: Vector2, skill: bool, _bolts: int)` | func | A Majimon form attacked one target: its body plays the attack or skill clip (a class shows one body for its base |
 | `_on_skill_cast(cid: String, evolved: bool, enemy: Dictionary, seconds: float)` | func | A Majimon form cast its skill (MC Round 27): its body plays the skill clip and a spell in the class colour flies |
+| `_on_boss_rage()` | func | The Boss enters Rage (Round 56 B): red rings burst from its body; a faint red aura stays (_draw_boss_kit). |
 | `_on_boss_ability(id: String)` | func | The boss began an ability: a non-damaging one plays the skill clip (a damaging one plays the attack clip on its |
 | `_region_color()` | func | The region's element colour (enemy strikes and boss abilities are drawn in it). |
 | `beam_x(k: int)` | static func | Lane x of Laser Rain beam k around the hero. |
@@ -2327,6 +2333,7 @@ _class_name Formulas · extends RefCounted — Core balance formulas; a 1:1 port
 | `stamina_drain_mult(pct_mult: float)` | static func | Stamina drain multiplier from Nodes, never below stamina_drain_min_mult. |
 | `run_region(F: int, S: int)` | static func | Regions entered in this run after its first one (0 in the run's first region). |
 | `start_ramp(F: int, S: int, cut: float)` | static func | Region-start ramp (GDD 2.4, decision 13 Dec 2026): a run that starts at a region's first floor above F1 meets lighter |
+| `boss_calm_s(F: int)` | static func | Boss calm opening (GDD 3.4, Round 56 B): for this many seconds of a boss fight the Boss only swings; then it enters |
 | `run_fatigue_mult(F: int, S: int)` | static func | Run Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): Stamina drain x run_fatigue for each new region of the run. |
 | `late_fatigue_mult(run_seconds: float)` | static func | Late Fatigue (GDD 2.6, decision 12 Dec 2026 (5)): after late_fatigue_start_s of a run the drain doubles every late_fatigue_double_s. |
 | `overrun_window(F: int)` | static func | Overrun window in seconds: overrun_s in Acts 1-2, endless_overrun_s above F200 (decision 12 Dec 2026 (7)). |
@@ -2737,6 +2744,7 @@ _extends Node — Headless test scene: Formulas vectors, NumberFormat, run loop,
 | `_err(msg: String)` | func | Records and prints one failure. |
 | `_run_r54()` | func | Round 54 (MC Round 53 bug list): the Upgrade rows never push their buy buttons off screen and never clip a name, |
 | `_run_r56()` | func | Round 56 A, hit sync: every step in which the hero loses HP shows it in the same step (tint, a red number and a |
+| `_boss_dps_probe()` | func | Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as |
 
 ### game/tests/run_tests.tscn
 
@@ -3040,7 +3048,7 @@ _class_name UiTheme · extends RefCounted — Builds the single UI theme in code
 | `godot_data/enemy_roles.json` | nesne, 3 anahtar: roles, wave_pattern, role_unlock_floor |
 | `godot_data/fusions.json` | liste, 28 kayıt |
 | `godot_data/nodes.json` | liste, 128 kayıt |
-| `godot_data/params.json` | nesne, 260 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
+| `godot_data/params.json` | nesne, 264 anahtar: version, language, floor_slots, density_slots, floor_groups, group_every_s, … |
 | `godot_data/passives.json` | nesne, 8 anahtar: fire, water, earth, air, light, void, … |
 | `godot_data/rebirth_nodes.json` | liste, 18 kayıt |
 | `godot_data/regions.json` | liste, 20 kayıt |

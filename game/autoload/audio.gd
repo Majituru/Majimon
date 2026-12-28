@@ -310,6 +310,7 @@ func _connect_events() -> void:
 	EventBus.majimon_hit.connect(_on_majimon_hit)
 	EventBus.run_state_changed.connect(_on_state)
 	EventBus.boss_charge.connect(_on_boss_charge)
+	EventBus.boss_rage.connect(func() -> void: play(&"boss_appear"))   # the Boss enters Rage: its roar again (Round 56 B)
 	EventBus.boss_ability.connect(func(_id: String) -> void: _boss_skill.call_deferred())
 	EventBus.boss_killed.connect(func(_f: int, _first: bool) -> void: play(&"boss_die"))
 	EventBus.chest_dropped.connect(func(_p: Vector2, _s: float) -> void: play(&"chest_drop"))

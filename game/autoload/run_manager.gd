@@ -815,6 +815,11 @@ func _hero_tick(dt: float, incoming: float) -> void:
 	EventBus.hero_hp_changed.emit(run.hero_hp, run.max_hp)
 
 
+## True once the Boss on the field has left its calm opening (GDD 3.4, Round 56 B): the HUD shows the Rage badge.
+func boss_enraged() -> bool:
+	return state == State.BOSS and combat.boss_ai != null and combat.boss_ai.calm_left <= 0.0
+
+
 ## Floor or boss rage multiplier for the current fight (GDD 3.4).
 func rage_mult() -> float:
 	var P := GameData.P
@@ -860,6 +865,9 @@ func _charge_tick(dt: float, other := 0.0) -> float:
 		return 0.0
 	var P := GameData.P
 	var boss := ai.boss
+	if ai.calm_left > 0.0:   # the calm opening (Round 56 B): no charge yet; the first one comes boss_charge_first_s after it
+		charge_next = state_t + float(P["boss_charge_first_s"])
+		return 0.0
 	if float(boss.get("stagger_t", 0.0)) > 0.0:
 		boss["stagger_t"] = maxf(0.0, float(boss["stagger_t"]) - dt)
 		return 0.0
@@ -1302,8 +1310,8 @@ func auto_pick_cards() -> void:
 func _enter(s: State) -> void:
 	state = s
 	state_t = 0.0
-	if s == State.BOSS:   # a new fight: the first charge comes after boss_charge_first_s
-		charge_next = float(GameData.P["boss_charge_first_s"])
+	if s == State.BOSS:   # a new fight: the first charge comes boss_charge_first_s after the calm opening (_charge_tick)
+		charge_next = Formulas.boss_calm_s(run.floor_num) + float(GameData.P["boss_charge_first_s"])
 		charge_left = 0.0
 		charge_n = 0
 	EventBus.run_state_changed.emit(s)

@@ -58,6 +58,8 @@ func _ready() -> void:
 				call("_run_" + suite)
 		if only == "" or only.split(",").has("r54"):   # lays screens out over real frames, so it runs after the loop
 			await _run_r54()
+		if only.split(",").has("boss_dps"):   # developer: boss damage per second with / without the calm opening (Round 56 B3), never default
+			_boss_dps_probe()
 		if only.split(",").has("horde"):   # developer: how a fought floor looks at each stage (enemy lifetimes), never default
 			_horde_probe()
 		if only.split(",").has("dev_dump"):   # developer: what the Act 1 test profiles own, never part of the default run
@@ -1653,8 +1655,10 @@ func _run_hands() -> void:
 	var cb := func(what: StringName, _pos: Vector2, value: float) -> void: events.append([what, value])
 	EventBus.boss_charge.connect(cb)
 	RM.dev_boss(10)
-	_step_until(func() -> bool: return RM.charge_left > 0.0, 60 * 20)
-	_check(RM.charge_left > 0.0 and absf(RM.state_t - float(P["boss_charge_first_s"])) < 0.1, "hands: the Boss charges after boss_charge_first_s")
+	_step_until(func() -> bool: return RM.charge_left > 0.0, 60 * 45)
+	var late_by: float = RM.state_t - Formulas.boss_calm_s(10) - float(P["boss_charge_first_s"])   # an ability that began in the same moment plays out first
+	_check(RM.charge_left > 0.0 and late_by > -0.1 and late_by < 2.5,
+		"hands: the Boss charges boss_charge_first_s after its calm opening (%.1f s into the fight)" % RM.state_t)
 	RM.click(RM.weak_at + Vector2(float(P["boss_weak_radius_px"]) + 5.0, 0.0))
 	_check(RM.charge_left > 0.0, "hands: a click beside the weak point does not break the charge")
 	RM.click(RM.weak_at)
@@ -2647,6 +2651,7 @@ func _run_boss() -> void:
 	cs4.add_boss(20, 1.0)
 	var b4: Dictionary = cs4.enemies[0]
 	var st := BossAI.ab("armor_stance")
+	cs4.boss_ai.calm_left = 0.0
 	cs4.boss_ai.tick(float(st["cd"]) + 0.01, cs4)
 	_check(is_equal_approx(float(b4["resist"]), float(b4["base_resist"]) + float(st["resist_add"])), "boss: Armor Stance adds resist_add")
 	cs4.boss_ai.tick(float(st["duration"]) + 0.01, cs4)
@@ -2671,6 +2676,7 @@ func _run_boss() -> void:
 	var pv := BossAI.ab("projectile_volley")
 	cs6.boss_ai.kit.clear()
 	cs6.boss_ai.kit.append("projectile_volley")
+	cs6.boss_ai.calm_left = 0.0
 	cs6.boss_ai.tick(float(pv["cd"]) + 0.01, cs6)
 	for i in int((float(pv.get("warn_s", 0.0)) + 0.1) / RunManager.DT):   # the first projectile leaves after the warning ring
 		cs6.boss_ai.tick(RunManager.DT, cs6)   # small steps: one long step would fly it into the hero at once
@@ -5278,3 +5284,115 @@ func _run_r56() -> void:
 	_check(ghost == 0, "R56 A1: no strike effect without an HP drop in its step (%d)" % ghost)
 	_check(plain, "R56 A3: with effects at Minimal a blow still flashes a plain burst, never nothing")
 	_check(shaped, "R56 A2/A3: boss blows burst x1.5, Wave Blast and a missed charge ring the hero, Laser Rain lights a beam")
+	# B: the calm opening. Until Formulas.boss_calm_s the Boss only swings; then Rage: abilities and the charge start
+	var calm_ok := Formulas.boss_calm_s(10) == 25.0 and Formulas.boss_calm_s(50) == 25.0 and Formulas.boss_calm_s(60) == 23.0 \
+		and Formulas.boss_calm_s(100) == 15.0 and Formulas.boss_calm_s(200) == 15.0
+	_check(calm_ok, "R56 B1: the calm opening lasts 25 s in regions 1-5, 2 s less per region after, 15 s from region 10")
+	var raged := [-1.0]
+	var early := [0]
+	var first_ab := [-1.0]
+	var first_charge := [-1.0]
+	var on_rage := func() -> void: raged[0] = RM.state_t
+	var on_ab := func(_id: String) -> void:
+		if first_ab[0] < 0.0:
+			first_ab[0] = RM.state_t
+		if RM.combat.boss_ai.calm_left > 0.0:
+			early[0] += 1
+	var on_ch := func(what: StringName, _p: Vector2, _v: float) -> void:
+		if what == &"start" and first_charge[0] < 0.0:
+			first_charge[0] = RM.state_t
+	EventBus.boss_rage.connect(on_rage)
+	EventBus.boss_ability.connect(on_ab)
+	EventBus.boss_charge.connect(on_ch)
+	var line := ""
+	var timing := true
+	for F: int in [10, 30, 80, 100]:
+		Profile.reset()
+		Profile.nodes = {"awakening": 1}
+		RM.dev_bonus = {"hero_hp_add": 1.0e13}
+		RNG.seed_run(Profile.run_seed())
+		RM.start_run()
+		raged[0] = -1.0
+		first_ab[0] = -1.0
+		first_charge[0] = -1.0
+		RM.dev_boss(F)
+		var swings := 0
+		var badge_early := false
+		for i in int(60.0 / RM.DT):
+			RM.run.hero_hp = RM.run.max_hp
+			var hp0: float = RM.run.hero_hp
+			if RM.state != RM.State.BOSS:
+				break
+			RM.combat_step(RM.DT)
+			if RM.run == null:
+				break
+			if RM.run.hero_hp < hp0 and raged[0] < 0.0:
+				swings += 1
+			badge_early = badge_early or (raged[0] < 0.0 and RM.boss_enraged())
+		var calm := Formulas.boss_calm_s(F)
+		timing = timing and absf(raged[0] - calm) < 0.05 and first_ab[0] > calm and first_charge[0] - calm - float(GameData.P["boss_charge_first_s"]) > -0.05 \
+			and first_charge[0] - calm - float(GameData.P["boss_charge_first_s"]) < 2.5 \
+			and swings >= 3 and not badge_early and RM.boss_enraged()
+		line += "F%d rage %.1f ability %.1f charge %.1f swings %d; " % [F, raged[0], first_ab[0], first_charge[0], swings]
+	EventBus.boss_rage.disconnect(on_rage)
+	EventBus.boss_ability.disconnect(on_ab)
+	EventBus.boss_charge.disconnect(on_ch)
+	RM.dev_bonus = {}
+	_check(timing and early[0] == 0, "R56 B1/B2: plain swings only until Rage, then the kit and the charge (calm + 6 s, after an ability that began in the same moment): " + line)
+
+
+## Developer probe (Round 56 B3, `--only=boss_dps`): damage a Region Boss deals in the first 45 / 60 s of its fight, as
+## multiples of the hero's Max HP (the median Max HP of the Round 53 run at that boss; no armor), before (no calm
+## opening, first charge at 8 s) and after (Formulas.boss_calm_s), with every charge missed and with every charge broken.
+func _boss_dps_probe() -> void:
+	var RM: Node = RunManager
+	var P: Dictionary = GameData.P
+	var hp_at := {10: 197.0, 20: 765.0, 30: 3126.0, 40: 11800.0, 50: 64696.0, 60: 198858.0, 70: 769824.0, 80: 1580197.0,
+		90: 6011280.0, 100: 13172544.0}
+	var keep := {}
+	for k: String in ["boss_calm_s", "boss_calm_min_s", "boss_charge_first_s"]:
+		keep[k] = P[k]
+	print("BOSS DPS  floor | Max HP | missed charges: before 45s 60s -> after 45s 60s (change at 60s) | broken charges: before 60s -> after 60s (change)")
+	for F: int in hp_at:
+		var row := []
+		for broken: bool in [false, true]:
+			for mode: String in ["before", "after"]:
+				for k: String in keep:
+					P[k] = keep[k]
+				if mode == "before":
+					P["boss_calm_s"] = 0.0
+					P["boss_calm_min_s"] = 0.0
+					P["boss_charge_first_s"] = 8.0
+				Profile.reset()
+				Profile.nodes = {"awakening": 1}
+				Profile.runs = 5              # not the forgiving first run
+				RM.dev_bonus = {}
+				RNG.seed_run(4242 + F)
+				RM.start_run()
+				RM.run.packs_killed = 1       # past the soft hits before the run's first kill
+				RM.dev_bonus = {"hero_hp_add": float(hp_at[F]) - RM.run.max_hp}
+				RM.set("_stats_dirty", true)
+				RM.dev_boss(F)
+				var lost := 0.0
+				var at45 := 0.0
+				for i in int(60.0 / RM.DT):
+					if RM.state != RM.State.BOSS or RM.run == null:
+						break
+					RM.run.hero_hp = RM.run.max_hp
+					var hp0: float = RM.run.hero_hp
+					if broken and RM.charge_left > 0.0 and RM.charge_left < float(P["boss_charge_s"]) - 1.0:
+						RM.click(RM.weak_at)
+					RM.combat_step(RM.DT)
+					if RM.run == null:
+						break
+					lost += maxf(0.0, hp0 - RM.run.hero_hp)
+					if i == int(45.0 / RM.DT):
+						at45 = lost
+				row.append(at45 / float(hp_at[F]))
+				row.append(lost / float(hp_at[F]))
+		print("BOSS DPS  F%-3d | %10.0f | %5.2f %5.2f -> %5.2f %5.2f (%+.0f%%) | %5.2f -> %5.2f (%+.0f%%)" % [F, hp_at[F], row[0], row[1], row[2], row[3],
+			(row[3] / maxf(row[1], 1.0e-9) - 1.0) * 100.0, row[5], row[7], (row[7] / maxf(row[5], 1.0e-9) - 1.0) * 100.0])
+	for k: String in keep:
+		P[k] = keep[k]
+	RM.dev_bonus = {}
+
